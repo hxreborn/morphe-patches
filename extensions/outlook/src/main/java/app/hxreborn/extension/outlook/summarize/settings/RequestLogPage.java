@@ -32,6 +32,7 @@ import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
 import android.view.Gravity;
@@ -264,20 +265,21 @@ public final class RequestLogPage {
         }
         boolean selected = chipFilter == this.filter;
         TextView chip = this.style.text(label, PanelStyle.LABEL_LARGE_SP,
-                selected ? SettingsStyle.contentColorOn(this.style.secondaryContainer) : this.style.secondaryText,
+                selected ? SettingsStyle.contentColorOn(this.style.tonalContainer) : this.style.secondaryText,
                 this.style.medium);
         chip.setGravity(Gravity.CENTER_VERTICAL);
-        chip.setMinHeight(this.style.dp(CHIP_HEIGHT_DP));
-        int horizontal = this.style.dp(CHIP_HORIZONTAL_PADDING_DP);
-        chip.setPaddingRelative(horizontal, 0, horizontal, 0);
-        GradientDrawable shape = this.style.rounded(selected ? this.style.secondaryContainer : 0, CHIP_RADIUS_DP);
+        chip.setMinHeight(this.style.dp(PanelStyle.TOUCH_TARGET_DP));
+        GradientDrawable shape = this.style.rounded(selected ? this.style.tonalContainer : 0, CHIP_RADIUS_DP);
         if (!selected) {
             shape.setStroke(this.style.dp(CHIP_STROKE_DP), this.style.divider);
         }
-        chip.setBackground(shape);
+        int inset = (this.style.dp(PanelStyle.TOUCH_TARGET_DP) - this.style.dp(CHIP_HEIGHT_DP)) / 2;
+        chip.setBackground(new InsetDrawable(shape, 0, inset, 0, inset));
+        int horizontal = this.style.dp(CHIP_HORIZONTAL_PADDING_DP);
+        chip.setPaddingRelative(horizontal, 0, horizontal, 0);
         if (selected) {
             Drawable check = this.colors.icon(PanelStyle.checkIcon(),
-                    SettingsStyle.contentColorOn(this.style.secondaryContainer));
+                    SettingsStyle.contentColorOn(this.style.tonalContainer));
             if (check != null) {
                 int size = this.style.dp(CHIP_ICON_DP);
                 check.setBounds(0, 0, size, size);
@@ -354,7 +356,7 @@ public final class RequestLogPage {
         code.setPadding(padding, padding, padding, padding);
         code.setBackground(this.style.rounded(this.style.screenBackground, CODE_RADIUS_DP));
         block.addView(code, PanelStyle.matchWidth(0));
-        TextView copy = this.style.text(this.strings.copy(), PanelStyle.LABEL_LARGE_SP, this.style.accent,
+        TextView copy = this.style.text(this.strings.copy(), PanelStyle.LABEL_LARGE_SP, this.style.accentText,
                 this.style.medium);
         copy.setGravity(Gravity.CENTER_VERTICAL);
         copy.setMinHeight(this.style.dp(PanelStyle.TOUCH_TARGET_DP));

@@ -9,61 +9,69 @@ package app.morphe.patches.bereal.misc.late
 
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
 import app.morphe.patches.bereal.misc.settings.instructionMatch
 import app.morphe.patches.bereal.misc.settings.markFeaturePatched
 import app.morphe.patches.bereal.misc.settings.settingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS = "${BEREAL_EXTENSION_PACKAGE}latelabel/LateLabel;"
+private const val IS_LATE = "$EXTENSION_CLASS->isLate(Z)Z"
 
-private class LateRead(val opcode: Opcode, val definingClass: String, val name: String, val filter: String)
+private class LateFlag(val definingClass: String, val name: String)
 
-private fun Match.lateFlagFieldName() =
-    instructionMatch(Opcode.IGET_BOOLEAN)
-        .fieldReference.name
-
-private fun lateReads(): List<LateRead> {
-    val corePost = CorePostToStringFingerprint.match()
-    val lateBy = corePost.classDef.fields.single { it.type == "J" && it.accessFlags and AccessFlags.STATIC.value == 0 }
-    return listOf(
-        LateRead(Opcode.IGET_WIDE, corePost.classDef.type, lateBy.name, "lateBy(J)J"),
-        LateRead(Opcode.IGET_BOOLEAN, corePost.classDef.type, corePost.lateFlagFieldName(), "isLate(Z)Z"),
-    ) + listOf(MomentPostToStringFingerprint, ChatPostToStringFingerprint).map {
-        val match = it.match()
-        LateRead(Opcode.IGET_BOOLEAN, match.classDef.type, match.lateFlagFieldName(), "isLate(Z)Z")
-    }
+private fun lateFlags() = listOf(MomentPostToStringFingerprint, ChatPostToStringFingerprint).map {
+    val match = it.match()
+    LateFlag(match.classDef.type, match.instructionMatch(Opcode.IGET_BOOLEAN).fieldReference.name)
 }
 
-private fun filterLateReads(methods: List<MutableMethod>, reads: List<LateRead>): Int {
-    val targets = methods.flatMap { method ->
-        reads.mapNotNull { read ->
-            lateReadFingerprint(read.definingClass, read.name, read.opcode).matchOrNull(method)
-                ?.let { Triple(it.method, it.instructionMatches.single(), read) }
+private fun filterLateFlagReads(methods: List<MutableMethod>): Int {
+    val flags = lateFlags()
+    val reads = methods.flatMap { method ->
+        flags.mapNotNull { flag ->
+            lateFlagReadFingerprint(flag.definingClass, flag.name).matchOrNull(method)
+                ?.let { method to it.instructionMatches.single() }
         }
     }
-    targets.sortedByDescending { (_, match, _) -> match.index }.forEach { (method, match, read) ->
-        val register = match.getInstruction<OneRegisterInstruction>().registerA
-        val wide = read.opcode == Opcode.IGET_WIDE
-        val last = if (wide) register + 1 else register
+    reads.sortedByDescending { (_, read) -> read.index }.forEach { (method, read) ->
+        val register = read.getInstruction<OneRegisterInstruction>().registerA
         method.addInstructions(
-            match.index + 1,
+            read.index + 1,
             """
-                invoke-static/range { v$register .. v$last }, $EXTENSION_CLASS->${read.filter}
-                move-result${if (wide) "-wide" else ""} v$register
+                invoke-static/range { v$register .. v$register }, $IS_LATE
+                move-result v$register
             """,
         )
     }
-    return targets.size
+    return reads.size
 }
+
+private fun filterLateDurationBranches(formatter: Match) =
+    lateDurationBranchFingerprint(formatter.method).matchAll(1..2).forEach { match ->
+        val branch = match.instructionMatch(Opcode.IF_EQZ)
+        val register = branch.getInstruction<OneRegisterInstruction>().registerA
+        val notLate = match.method.getInstruction<BuilderOffsetInstruction>(branch.index).target.location.instruction!!
+        match.method.replaceInstruction(branch.index, "invoke-static/range { v$register .. v$register }, $IS_LATE")
+        match.method.addInstructions(
+            branch.index + 1,
+            """
+                move-result v$register
+                if-eqz v$register, :not_late
+            """,
+            ExternalLabel("not_late", notLate),
+        )
+    }
 
 @Suppress("unused")
 val removeLateLabelPatch: Patch = patch(
@@ -75,29 +83,29 @@ val removeLateLabelPatch: Patch = patch(
 
     execute {
         markFeaturePatched(EXTENSION_CLASS, removeLateLabelPatch)
-        val reads = lateReads()
 
         val formatter = LateDurationFormatterFingerprint.match()
         val labelMethods = mutableClassDefBy(formatter.classDef.type).methods.toList() +
             LateDurationLiteralFingerprint.matchAll(1..5).map { it.method } +
             LateTagLiteralFingerprint.matchAll(1..10).map { it.method } +
             PostedLateLiteralFingerprint.matchAll(1..3).map { it.method }
-        val patched = filterLateReads(
+        val patched = filterLateFlagReads(
             labelMethods.distinctBy { "${it.definingClass}->${it.name}${it.parameterTypes}${it.returnType}" },
-            reads,
         )
-        if (patched == 0) throw PatchException("No lateBy or isLate read found in the late label methods")
+        if (patched == 0) throw PatchException("No isLate read found in the late label methods")
+        filterLateDurationBranches(formatter)
 
         val placeholder = PostPlaceholderToStringFingerprint.match().classDef
-        val getter = placeholderLateSecondsGetterFingerprint(placeholder.type).match()
-        val read = getter.instructionMatches.single()
-        val register = read.getInstruction<OneRegisterInstruction>().registerA
-        getter.method.addInstructions(
-            read.index + 1,
-            """
-                invoke-static { v$register }, $EXTENSION_CLASS->lateSeconds(Ljava/lang/Integer;)Ljava/lang/Integer;
-                move-result-object v$register
-            """,
-        )
+        placeholderLateSecondsGetterFingerprint(placeholder.type).matchOrNull()?.let { getter ->
+            val read = getter.instructionMatches.single()
+            val register = read.getInstruction<OneRegisterInstruction>().registerA
+            getter.method.addInstructions(
+                read.index + 1,
+                """
+                    invoke-static { v$register }, $EXTENSION_CLASS->lateSeconds(Ljava/lang/Integer;)Ljava/lang/Integer;
+                    move-result-object v$register
+                """,
+            )
+        }
     }
 }

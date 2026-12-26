@@ -18,9 +18,9 @@ import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.torrent.removeProtectionPatch
 import app.morphe.patches.shared.misc.extension.utorrentFixScreenInsetsExtensionPatch
 import app.morphe.patches.shared.misc.extension.utorrentSettingsExtensionPatch
+import app.morphe.patches.shared.misc.extension.TORRENT_SETTINGS_ACTIVITY_CLASS
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/utorrent/insets/ScreenInsets;"
-private const val SETTINGS_ACTIVITY_CLASS = "Lapp/hxreborn/extension/utorrent/settings/PatchesSettingsActivity;"
 
 @Suppress("unused")
 val fixScreenInsetsPatch: Patch = patch(
@@ -58,6 +58,6 @@ val fixScreenInsetsPatch: Patch = patch(
     }
 
     finalize {
-        fillPatchNameIfPresent(SETTINGS_ACTIVITY_CLASS, "fixScreenInsetsName", fixScreenInsetsPatch)
+        fillPatchNameIfPresent(TORRENT_SETTINGS_ACTIVITY_CLASS, "fixScreenInsetsName", fixScreenInsetsPatch)
     }
 }

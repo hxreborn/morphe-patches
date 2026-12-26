@@ -41,6 +41,8 @@ final class HotspotHost {
 
     private static HotspotCredentials credentials;
 
+    private static boolean pending;
+
     private static WeakReference<HotspotListener> listener = new WeakReference<>(null);
 
     private HotspotHost() {
@@ -48,6 +50,10 @@ final class HotspotHost {
 
     static synchronized HotspotCredentials running() {
         return credentials;
+    }
+
+    static synchronized boolean pending() {
+        return pending;
     }
 
     static synchronized void attach(HotspotListener target) {
@@ -61,13 +67,15 @@ final class HotspotHost {
     }
 
     static synchronized void start(Context context) {
-        if (reservation != null) {
+        if (reservation != null || pending) {
             return;
         }
         WifiManager wifi = (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+        pending = true;
         try {
             wifi.startLocalOnlyHotspot(new HotspotCallback(), null);
         } catch (SecurityException ex) {
+            pending = false;
             Log.w(PatchSettings.LOG_TAG, "Local-only hotspot start was not allowed", ex);
             notifyFailed(FAILED_NOT_ALLOWED);
         }
@@ -87,6 +95,7 @@ final class HotspotHost {
     }
 
     static synchronized void onStarted(WifiManager.LocalOnlyHotspotReservation started) {
+        pending = false;
         HotspotCredentials read = read(started);
         if (read == null) {
             started.close();
@@ -102,6 +111,7 @@ final class HotspotHost {
     }
 
     static synchronized void onStopped() {
+        pending = false;
         reservation = null;
         credentials = null;
         HotspotListener target = listener.get();
@@ -111,6 +121,7 @@ final class HotspotHost {
     }
 
     static synchronized void onFailed(int reason) {
+        pending = false;
         notifyFailed(reason);
     }
 

@@ -188,58 +188,20 @@ public final class PatchedBuild {
         }
 
         @Implementation
-        public static String hideUpgradePromotionsName() {
-            return "Hide upgrade promotions";
-        }
-
-        @Implementation
-        public static String hideUpgradePromotionsDescription() {
-            return "Injected hideUpgradePromotions description.";
-        }
-
-        @Implementation
-        public static String accentColorName() {
-            return "Custom accent color";
-        }
-
-        @Implementation
-        public static String amoledDarkThemeName() {
-            return "AMOLED dark theme";
-        }
-
-        @Implementation
-        public static String amoledDarkThemeDescription() {
-            return "Injected amoledDarkTheme description.";
-        }
-
-        @Implementation
-        public static String materialSwitchesName() {
-            return "Material 3 switches";
-        }
-
-        @Implementation
-        public static String materialSwitchesDescription() {
-            return "Injected materialSwitches description.";
-        }
-
-        @Implementation
-        public static String loadingIndicatorName() {
-            return "M3E loading indicator";
-        }
-
-        @Implementation
-        public static String loadingIndicatorDescription() {
-            return "Injected loadingIndicator description.";
-        }
-
-        @Implementation
-        public static String hideLayoutComponentsName() {
-            return "Hide layout components";
-        }
-
-        @Implementation
-        public static String floatingNavigationBarName() {
-            return "Floating navigation bar";
+        public static String metadata(String key, boolean description) {
+            if (description) {
+                return "Injected " + key + " description.";
+            }
+            return switch (key) {
+                case AppliedPatches.ACCENT_COLOR -> "Custom accent color";
+                case AppliedPatches.AMOLED_DARK_THEME -> "AMOLED dark theme";
+                case AppliedPatches.HIDE_UPGRADE_PROMOTIONS -> "Hide upgrade promotions";
+                case AppliedPatches.MATERIAL_SWITCHES -> "Material 3 switches";
+                case AppliedPatches.LOADING_INDICATOR -> "M3E loading indicator";
+                case AppliedPatches.HIDE_LAYOUT_COMPONENTS -> "Hide layout components";
+                case AppliedPatches.FLOATING_NAVIGATION_BAR -> "Floating navigation bar";
+                default -> null;
+            };
         }
 
     }
@@ -413,6 +375,16 @@ public final class PatchedBuild {
         @Implementation
         public static String pauseVpnName() {
             return "Pause VPN";
+        }
+
+        @Implementation
+        public static boolean hideUpdateAndFeedbackPrompts() {
+            return true;
+        }
+
+        @Implementation
+        public static String hideUpdateAndFeedbackPromptsName() {
+            return "Hide update and feedback prompts";
         }
 
         @Implementation

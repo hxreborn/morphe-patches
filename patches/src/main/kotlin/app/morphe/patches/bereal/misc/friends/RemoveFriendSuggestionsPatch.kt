@@ -10,7 +10,7 @@ package app.morphe.patches.bereal.misc.friends
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
@@ -88,7 +88,7 @@ val removeFriendSuggestionsPatch: Patch = patch(
                 .map { (it as ReferenceInstruction).getReference<FieldReference>()!! }
                 .single {
                     it.type != visibleType.type &&
-                        classDefByOrNull(it.type)?.interfaces?.contains(stateInterface) == true
+                        classDefBy(it.type).interfaces.contains(stateInterface)
                 }
             popularAccounts.method.filterRegisterAfter(constructionIndex) { register ->
                 """

@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.viber.settings;
 
+import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.EnumSet;
 import java.util.List;
@@ -29,18 +31,22 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
-import android.os.Bundle;
+import android.graphics.Color;
+import android.os.Build;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
-import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
+import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 import app.hxreborn.extension.viber.PatchSettings;
 import app.hxreborn.extension.viber.chatbackup.BackupFolderUsage;
 import app.hxreborn.extension.viber.folders.StartFolder;
@@ -49,12 +55,6 @@ import app.hxreborn.extension.viber.folders.StartFolder;
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
-
-    private static final String NAVIGATION_BAR_ICON = "hx_viber_ic_tune";
-
-    private static final String SECTION_PREFIX = "hx_viber_section_";
-
     private SettingsStyle style;
 
     private SettingsRows rows;
@@ -62,19 +62,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private BusinessChatSelection businessChatSelection;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(createScreen());
-    }
-
-    @Override
     protected int settingsTheme() {
         return SettingsStyle.theme();
-    }
-
-    @Override
-    protected boolean showScreenOnCreate() {
-        return false;
     }
 
     @Override
@@ -115,7 +104,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     @Override
     protected void styleSystemBars(Window window) {
         window.setStatusBarColor(this.style.screenBackground);
-        window.setNavigationBarColor(this.style.screenBackground);
+        window.setNavigationBarColor((Build.VERSION.SDK_INT < Build.VERSION_CODES.O && !this.style.dark) ? Color.BLACK
+                : this.style.screenBackground);
         window.getDecorView()
             .setSystemUiVisibility(this.style.dark ? 0
                     : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
@@ -131,97 +121,93 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected View createContent() {
-        LinearLayout column = new LinearLayout(this);
-        column.setOrientation(LinearLayout.VERTICAL);
-        column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
-                this.style.dp(CONTENT_BOTTOM_PADDING_DP));
-
-        String section = null;
+        SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
         for (PatchSetting setting : PatchSetting.values()) {
-            if (setting.applied() && !setting.section.equals(section)) {
-                section = setting.section;
-                LinearLayout card = this.rows.card();
-                addSectionSettings(card, section);
-                addSection(column, section, card);
+            if (setting.isApplied()) {
+                addSetting(cards, setting);
             }
         }
-        column.addView(this.rows.resetButton(this::confirmReset));
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+        return createSectionedContent(cards.sections(), this::confirmReset);
     }
 
-    private void addSectionSettings(LinearLayout card, String section) {
-        for (PatchSetting setting : PatchSetting.values()) {
-            if (setting.applied() && setting.section.equals(section)) {
-                addSetting(card, setting);
+    private void addSetting(SectionCards<SettingSection> cards, PatchSetting setting) {
+        LinearLayout card = cards.card(setting.section);
+        switch (setting) {
+            case KEEP_EDIT_HISTORY:
+                this.rows.searchablePageRow(card, setting.iconName(),
+                        MenuStrings.text(this, "hx_viber_edit_history_title", "Edit history"), MenuStrings.text(this,
+                                "hx_viber_edit_history_summary", "Exports, imports or clears saved versions"),
+                        () -> openEditHistory(this));
+                break;
+            case CHAT_BACKUP_TO_FILE:
+                this.rows.searchablePageRow(card, setting.iconName(),
+                        MenuStrings.text(this, "hx_viber_chat_backups_title", "Chat backups"),
+                        MenuStrings.text(this, "hx_viber_chat_backups_summary",
+                                "Back up and restore chats, scheduled backups"),
+                        () -> new ChatBackupsPage(this, this.style, this.rows).open());
+                break;
+            case HIDE_NAVIGATION_BUTTONS:
+                String hiddenTabs = hiddenTabLabels();
+                this.rows.choiceRow(card, setting.iconName(), setting.title(this),
+                        hiddenTabs.isEmpty() ? setting.description(this) : hiddenTabs,
+                        setting(setting.id, setting.restartPolicy(), PatchSettings::hiddenTabs),
+                        (change) -> showHiddenTabSelection(setting, change));
+                break;
+            case START_FOLDER:
+                TextView startFolder = this.rows.choiceRow(card, setting.iconName(), setting.title(this),
+                        setting.description(this), startFolderTitle(),
+                        setting(PatchSettings.START_FOLDER, setting.restartPolicy(), PatchSettings::startFolder),
+                        (change) -> showStartFolderSelection(setting, change));
+                this.rows.showAsDefault(startFolder, PatchSettings.startFolder().isEmpty());
+                break;
+            case FLOATING_NAVIGATION_BAR:
+                View floatingBar = cards.addSwitch(setting.section, setting);
+                addNavigationBarRow(this, card, floatingBar);
+                break;
+            case FILTER_BUSINESS_CHATS:
+                View filter = cards.addSwitch(setting.section, setting);
+                int selected = PatchSettings.selectedBusinessChats().size();
+                this.rows.choiceRow(card, "hx_viber_ic_select_business_chats",
+                        MenuStrings.text(this, "hx_viber_business_chats", "Business chats"),
+                        MenuStrings.text(this, "hx_viber_business_chats_summary",
+                                "Choose chats to filter after reading"),
+                        (selected > 0) ? NumberFormat.getIntegerInstance().format(selected) : "",
+                        setting(PatchSettings.SELECTED_BUSINESS_CHATS, RestartPolicy.REQUIRED,
+                                PatchSettings::selectedBusinessChats),
+                        (change) -> this.businessChatSelection.show(() -> applyChoice(change)));
+                this.rows.requires(SettingsRows.lastRow(card), filter);
+                break;
+            default:
+                cards.addSwitch(setting.section, setting);
+                break;
+        }
+    }
+
+    private void applyChoice(RestartSetting change) {
+        refreshContent();
+        change.changed();
+    }
+
+    private String startFolderTitle() {
+        List<Object> folders = StartFolder.folders();
+        return folders.isEmpty() ? ""
+                : StartFolder.folderTitle(folders.get(StartFolder.savedFolderIndexOrAll()), getResources());
+    }
+
+    private String hiddenTabLabels() {
+        List<String> labels = new ArrayList<>();
+        for (HomeTab tab : PatchSettings.offeredTabs()) {
+            if (PatchSettings.hiddenTabs().contains(tab)) {
+                labels.add(tab.label(this));
             }
         }
-    }
-
-    private void addSetting(LinearLayout card, PatchSetting setting) {
-        if (setting == PatchSetting.KEEP_EDIT_HISTORY) {
-            this.rows.pageRow(card, setting.icon(),
-                    MenuStrings.text(this, "hx_viber_edit_history_title", "Edit history"), MenuStrings.text(this,
-                            "hx_viber_edit_history_summary", "Exports, imports or clears saved versions"),
-                    () -> openEditHistory(this));
-            return;
-        }
-        if (setting == PatchSetting.CHAT_BACKUP_TO_FILE) {
-            this.rows.pageRow(card, setting.icon(),
-                    MenuStrings.text(this, "hx_viber_chat_backups_title", "Chat backups"),
-                    MenuStrings.text(this, "hx_viber_chat_backups_summary",
-                            "Back up and restore chats, scheduled backups"),
-                    () -> new ChatBackupsPage(this, this.style, this.rows).open());
-            return;
-        }
-        if (setting == PatchSetting.HIDE_NAVIGATION_BUTTONS) {
-            this.rows.choiceRow(card, setting.icon(), setting.title(this), setting.description(this),
-                    setting(setting.key, setting.restartPolicy, PatchSettings::hiddenTabs),
-                    (change) -> showHiddenTabSelection(setting, change));
-            return;
-        }
-        if (setting.choice) {
-            this.rows.choiceRow(card, setting.icon(), setting.title(this), setting.description(this),
-                    setting(PatchSettings.START_FOLDER, setting.restartPolicy, PatchSettings::startFolder),
-                    (change) -> showStartFolderSelection(setting, change));
-            return;
-        }
-        this.rows.patchSwitchRow(card, setting.icon(), setting.title(), setting.description(this),
-                PatchSettings.isEnabled(setting.key), setting(PatchSettings.DISABLED_KEY_PREFIX + setting.key,
-                        setting.restartPolicy, () -> PatchSettings.isEnabled(setting.key)),
-                (enabled) -> {
-                    PatchSettings.setEnabled(setting.key, enabled);
-                    if (setting == PatchSetting.FLOATING_NAVIGATION_BAR) {
-                        refreshSection(card, setting);
-                    }
-                });
-        if (setting == PatchSetting.FLOATING_NAVIGATION_BAR && PatchSettings.isEnabled(setting.key)) {
-            this.rows.pageRow(card, NAVIGATION_BAR_ICON,
-                    MenuStrings.text(this, "hx_navbar_title", NavigationBarPage.TITLE),
-                    MenuStrings.text(this, "hx_navbar_summary_styles", NavigationBarPage.STYLES_SUMMARY),
-                    () -> openNavigationBar(this, this.style, this.rows));
-        }
-        if (setting == PatchSetting.FILTER_BUSINESS_CHATS) {
-            this.rows.choiceRow(card, "hx_viber_ic_select_business_chats",
-                    MenuStrings.text(this, "hx_viber_business_chats", "Business chats"),
-                    MenuStrings.text(this, "hx_viber_business_chats_summary", "Choose chats to filter after reading"),
-                    setting(PatchSettings.SELECTED_BUSINESS_CHATS, RestartPolicy.REQUIRED,
-                            PatchSettings::selectedBusinessChats),
-                    this.businessChatSelection::show);
-        }
-    }
-
-    private void refreshSection(LinearLayout card, PatchSetting setting) {
-        card.removeAllViews();
-        addSectionSettings(card, setting.section);
+        return TextUtils.join(", ", labels);
     }
 
     static void chooseBackupFolder(Activity activity, Runnable chosen) {
     }
 
-    private static void openNavigationBar(PatchesSettingsActivityBase menu,
-            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style,
-            app.hxreborn.extension.shared.patchesmenu.SettingsRows rows) {
+    private static void addNavigationBarRow(PatchesMenuScreen menu, LinearLayout card, View floatingBarSwitch) {
     }
 
     private static void openEditHistory(PatchesSettingsActivityBase menu) {
@@ -261,7 +247,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 String folderId = StartFolder.folderId(choices.get(index));
                 PatchSettings.setStartFolder(folderId);
                 dialog.dismiss();
-                change.changed();
+                applyChoice(change);
             })
             .setNegativeButton(MenuStrings.text(this, "hx_menu_cancel", "Cancel"), null));
     }
@@ -289,7 +275,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                     return;
                 }
                 PatchSettings.setHiddenTabs(hidden);
-                change.changed();
+                applyChoice(change);
             })
             .setNegativeButton(MenuStrings.text(this, "hx_menu_cancel", "Cancel"), null));
     }
@@ -297,15 +283,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     @Override
     protected android.content.SharedPreferences preferencesForRestart() {
         return getSharedPreferences(PatchSettings.PREFERENCES_NAME, MODE_PRIVATE);
-    }
-
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(this.rows
-            .sectionHeader(MenuStrings.text(this, MenuStrings.resourceName(SECTION_PREFIX, title), title)));
-        column.addView(card);
     }
 
     @Override

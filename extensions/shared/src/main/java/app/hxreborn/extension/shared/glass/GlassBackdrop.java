@@ -61,7 +61,7 @@ public final class GlassBackdrop {
 
     private final GlassLens edgeLens = GlassShaders.isSupported() ? GlassLens.surfaceEdge() : null;
 
-    private final float edgeRefraction;
+    private float edgeRefraction;
 
     private float radius;
 
@@ -102,6 +102,14 @@ public final class GlassBackdrop {
 
     public void setRadius(float radius) {
         this.radius = radius;
+        updateEffect();
+    }
+
+    void setEdgeRefraction(float edgeRefraction) {
+        if (edgeRefraction == this.edgeRefraction) {
+            return;
+        }
+        this.edgeRefraction = edgeRefraction;
         updateEffect();
     }
 

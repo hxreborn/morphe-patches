@@ -14,11 +14,13 @@ import app.morphe.patches.shared.misc.arm64.MaskedPattern
 import app.morphe.patches.shared.misc.dart.appendNativeCode
 import app.morphe.patches.shared.readInt
 import app.morphe.patches.shared.writeInt
+import kotlin.math.abs
 
 private const val TITLE = "hxreborn patches"
 
-private val REMOVE_ADS_ROW = MaskedPattern(
-    "Remove Ads row of the About card",
+private const val ROW_NAME = "Remove Ads row of the About card"
+
+private val REMOVE_ADS_ROW_PATTERNS = listOf(
     "a2 83 5e f8 43 b0 41 b8 63 80 1c 8b a3 03 1f f8 " +
         "61 ?? ?? 91 21 ?? ?? f9 ?? ?? ?? ?? a2 83 5e f8 " +
         "a0 03 1c f8 41 b0 41 b8 21 80 1c 8b 23 30 45 b8 " +
@@ -31,25 +33,29 @@ private val REMOVE_ADS_ROW = MaskedPattern(
         "?? ?? ?? ?? e0 01 00 f9 a1 83 5f f8 a3 03 5f f8 " +
         "a5 03 5c f8 a6 83 5d f8 62 ?? ?? 91 42 ?? ?? f9 " +
         "64 ?? ?? 91 84 ?? ?? f9 ?? ?? ?? ??",
-)
-private const val ROW_LABEL_KEY = 0x10
-private const val ROW_LABEL_CALL = 0x18
-private const val ROW_ICON_CALL = 0x38
-private const val ROW_CLOSURE_CALL = 0x90
-private const val ROW_CLOSURE_STORE = 0x94
-private const val ROW_ICON = 0xa8
+    "61 ?? ?? 91 21 ?? ?? f9 64 ?? ?? f9 ?? ?? ?? ?? " +
+        "a0 83 1b f8 ?? ?? ?? ?? e1 03 00 aa 60 ?? ?? 91 " +
+        "00 ?? ?? f9 a1 83 1a f8 20 b0 00 b8 62 ?? ?? 91 " +
+        "42 ?? ?? f9 22 f0 00 b8 a3 03 5e f8 23 30 02 b8 " +
+        "?? ?? ?? ?? e2 03 00 aa 60 ?? ?? 91 00 ?? ?? f9 " +
+        "a2 03 1a f8 40 f0 00 b8 a1 83 5a f8 41 b0 00 b8 " +
+        "a3 83 5e f8 61 ?? ?? 91 21 ?? ?? f9 02 08 80 d2 " +
+        "?? ?? ?? ?? e0 01 00 f9 a1 83 5f f8 a3 83 5c f8 " +
+        "a5 83 5b f8 a6 03 5a f8 62 ?? ?? 91 42 ?? ?? f9 " +
+        "64 ?? ?? 91 84 ?? ?? f9 ?? ?? ?? ??",
+).map { MaskedPattern(ROW_NAME, it) }
+private val ROW_LABEL_KEY_LOAD = MaskedPattern("row label key load", "61 ?? ?? 91 21 ?? ?? f9")
+private const val ROW_ICON_LOAD_AFTER_CLOSURE_CALL = 0x18
 
-private val SETTINGS_TITLE_ICON = MaskedPattern(
-    "gear icon of the Settings title",
+private val APP_BAR_ICON = MaskedPattern(
+    "app bar title icon",
     "?? ?? ?? ?? e2 03 00 aa 60 ?? ?? 91 00 ?? ?? f9 " +
-        "a2 83 1e f8 40 b0 00 b8 60 ?? ?? 91 00 ?? ?? f9 " +
-        "40 f0 00 b8 a0 83 5f f8 40 30 02 b8 61 ?? ?? 91 " +
-        "21 ?? ?? f9 ?? ?? ?? ?? e1 03 00 aa a0 03 5f f8 " +
-        "a1 83 1d f8 02 b0 41 b8 42 80 1c 8b 40 70 48 b8",
+        "a2 ?? ?? f8 40 b0 00 b8 60 ?? ?? 91 00 ?? ?? f9 " +
+        "40 f0 00 b8 a0 ?? ?? f8 40 30 02 b8 61 ?? ?? 91 " +
+        "21 ?? ?? f9",
 )
-private const val TITLE_ICON_CALL = 0x0
-private const val TITLE_ICON = 0x8
-private const val TITLE_LABEL_CALL = 0x34
+private const val APP_BAR_ICON_LOAD = 0x8
+private const val MAX_TITLE_ICON_POOL_DISTANCE = 0x100
 
 private val LAUNCH_URL = MaskedPattern(
     "Settings link launcher",
@@ -89,15 +95,17 @@ private const val STRING_TAGS_HIGH = 0x5c
 
 private val CLOSURE_ALLOCATION = MaskedPattern(
     "closure allocation stub",
-    "40 13 46 a9 00 c0 00 91 9f 00 00 eb ?? ?? ?? 54 " +
-        "40 33 00 f9 00 bc 00 d1 ?? ?? ?? d2 ?? ?? ?? f2 " +
-        "04 f0 1f f8 bf 3a 03 d5 e4 03 16 aa 04 70 00 b8 " +
-        "04 b0 00 b8 04 f0 00 b8 01 30 01 b8 02 70 01 b8 " +
-        "04 b0 01 b8 24 70 40 f8 04 ?? ?? f8 c0 03 5f d6",
+    "40 13 46 a9 00 c0 00 91 9f 00 00 eb ?? ?? ?? 54 40 33 00 f9 00 bc 00 d1",
 )
-private const val CLOSURE_ENTRY_POINT_STORE = 0x48
+private val CLOSURE_ENTRY_POINT_COPY = MaskedPattern(
+    "closure entry point copy",
+    "24 70 40 f8 04 ?? ?? f8 c0 03 5f d6",
+)
+private const val CLOSURE_ALLOCATION_WINDOW = 0x50
 
 private const val POOL_OFFSET_FIELDS = 0x007ffc00
+private const val ARITHMETIC_IMMEDIATE_MASK = 0xfff
+private const val POOL_PAGE_SHIFT = 12
 private const val MOVE_WIDE_IMMEDIATE_SHIFT = 5
 private const val MOVE_WIDE_IMMEDIATE_MASK = 0xffff
 private const val MOVE_WIDE_HALFWORD_SHIFT = 21
@@ -149,11 +157,14 @@ private val TITLE_OBJECT_BYTES =
 private class StringAllocation(val heapTop: Int, val heapEnd: Int, val tags: Int)
 
 private class RowTargets(
-    val row: Int,
+    val labelKeyLoad: Int,
+    val labelCall: Int,
+    val closureStore: Int,
+    val rowIconLoad: Int,
     val labelLookup: Int,
     val entryPointOffset: Int,
     val launchCall: Int,
-    val iconPoolLoad: Int,
+    val titleIconLoad: Int,
 )
 
 private class RowCode(
@@ -172,12 +183,11 @@ internal fun ByteArray.addPatchesRow() {
 
     writeInt(address(code.launchBranch), branchTo(address(code.launchBranch), targets.launchCall))
     writeInt(address(code.labelLookupBranch), branchTo(address(code.labelLookupBranch), targets.labelLookup))
-    val row = targets.row
-    writeInt(row + ROW_LABEL_CALL, branchLinkTo(row + ROW_LABEL_CALL, address(code.titleStub)))
-    writeInt(row + ROW_CLOSURE_STORE, branchLinkTo(row + ROW_CLOSURE_STORE, address(code.entryStub)))
+    writeInt(targets.labelCall, branchLinkTo(targets.labelCall, address(code.titleStub)))
+    writeInt(targets.closureStore, branchLinkTo(targets.closureStore, address(code.entryStub)))
     repeat(POOL_LOAD_INSTRUCTIONS) { slot ->
-        val iconLoad = readInt(targets.iconPoolLoad + slot * INSTRUCTION_BYTES)
-        val rowLoad = row + ROW_ICON + slot * INSTRUCTION_BYTES
+        val iconLoad = readInt(targets.titleIconLoad + slot * INSTRUCTION_BYTES)
+        val rowLoad = targets.rowIconLoad + slot * INSTRUCTION_BYTES
         writeInt(rowLoad, (readInt(rowLoad) and POOL_OFFSET_FIELDS.inv()) or (iconLoad and POOL_OFFSET_FIELDS))
     }
 }
@@ -189,15 +199,15 @@ private fun ByteArray.rowCode(targets: RowTargets, allocation: StringAllocation)
     val callbackStub = code.size
     code += ENTER_FRAME
     code += Arm64.moveRegister(FRAME, STACK)
-    code += readInt(targets.row + ROW_LABEL_KEY)
-    code += readInt(targets.row + ROW_LABEL_KEY + INSTRUCTION_BYTES)
+    code += readInt(targets.labelKeyLoad)
+    code += readInt(targets.labelKeyLoad + INSTRUCTION_BYTES)
     val launchBranch = code.size
     code += 0
 
     val entryStub = code.size
     code += addressOf(SCRATCH, callbackStub - code.size)
     code += storeUnscaled(SCRATCH, RESULT, targets.entryPointOffset)
-    code += readInt(targets.row + ROW_CLOSURE_STORE)
+    code += readInt(targets.closureStore)
     code += Arm64.RETURN
 
     val titleStub = code.size
@@ -226,26 +236,50 @@ private fun ByteArray.rowCode(targets: RowTargets, allocation: StringAllocation)
     return RowCode(bytes, entryStub, titleStub, launchBranch, labelLookupBranch)
 }
 
+private fun ByteArray.closureEntryPointOffset(allocation: Int): Int {
+    if (!CLOSURE_ALLOCATION.matchesAt(this, allocation)) {
+        throw PatchException("$ROW_NAME call 0x${allocation.toString(16)} is not the closure allocation stub")
+    }
+    val copy = (allocation until allocation + CLOSURE_ALLOCATION_WINDOW step INSTRUCTION_BYTES)
+        .firstOrNull { CLOSURE_ENTRY_POINT_COPY.matchesAt(this, it) }
+        ?: throw PatchException("The closure allocation stub at 0x${allocation.toString(16)} copies no entry point")
+    return unscaledOffset(readInt(copy + INSTRUCTION_BYTES))
+}
+
+private fun ByteArray.poolOffset(load: Int): Long {
+    val page = (readInt(load) ushr ARITHMETIC_IMMEDIATE_SHIFT) and ARITHMETIC_IMMEDIATE_MASK
+    return (page.toLong() shl POOL_PAGE_SHIFT) + Arm64.load64Offset(readInt(load + INSTRUCTION_BYTES))
+}
+
+private fun ByteArray.titleIconLoad(iconWidget: Int, rowIconPoolOffset: Long): Int {
+    val candidates = APP_BAR_ICON.indicesIn(this)
+        .filter { Arm64.isBranchLink(readInt(it)) && callTarget(it) == iconWidget }
+        .map { it + APP_BAR_ICON_LOAD }
+        .filter { abs(poolOffset(it) - rowIconPoolOffset) <= MAX_TITLE_ICON_POOL_DISTANCE }
+        .distinctBy { poolOffset(it) }
+    return candidates.singleOrNull() ?: throw PatchException(
+        "Expected 1 app bar title icon pooled near the icon of the $ROW_NAME, found ${candidates.size}",
+    )
+}
+
 private fun ByteArray.rowTargets(): RowTargets {
-    val row = REMOVE_ADS_ROW.singleIn(this)
-    val icon = SETTINGS_TITLE_ICON.singleIn(this)
-    val labelLookup = callTarget(row + ROW_LABEL_CALL)
-    if (callTarget(icon + TITLE_LABEL_CALL) != labelLookup || callTarget(icon + TITLE_ICON_CALL) != callTarget(row + ROW_ICON_CALL)) {
-        throw PatchException("The Settings title icon and the Remove Ads row use different widget calls")
-    }
-    val closureAllocation = callTarget(row + ROW_CLOSURE_CALL)
-    if (!CLOSURE_ALLOCATION.matchesAt(this, closureAllocation)) {
-        throw PatchException("Remove Ads row call 0x${closureAllocation.toString(16)} is not the closure allocation stub")
-    }
+    val rows = REMOVE_ADS_ROW_PATTERNS.flatMap { pattern -> pattern.indicesIn(this).map { it until it + pattern.size } }
+    val row = rows.singleOrNull() ?: throw PatchException("$ROW_NAME: expected 1 match, found ${rows.size}")
+    val (labelCall, iconCall, _, closureCall) = (row step INSTRUCTION_BYTES)
+        .filter { Arm64.isBranchLink(readInt(it)) }
+    val rowIconLoad = closureCall + ROW_ICON_LOAD_AFTER_CLOSURE_CALL
     val launch = LAUNCH_URL.singleIn(this)
     val launchCall = LINK_CALLBACK.indicesIn(this).map { it + LINK_CALLBACK_LAUNCH_CALL }.firstOrNull { callTarget(it) == launch }
         ?: throw PatchException("No Contact link callback calls the link launcher")
     return RowTargets(
-        row,
-        labelLookup,
-        unscaledOffset(readInt(closureAllocation + CLOSURE_ENTRY_POINT_STORE)),
-        launchCall,
-        icon + TITLE_ICON,
+        labelKeyLoad = (labelCall downTo row.first step INSTRUCTION_BYTES).first { ROW_LABEL_KEY_LOAD.matchesAt(this, it) },
+        labelCall = labelCall,
+        closureStore = closureCall + INSTRUCTION_BYTES,
+        rowIconLoad = rowIconLoad,
+        labelLookup = callTarget(labelCall),
+        entryPointOffset = closureEntryPointOffset(callTarget(closureCall)),
+        launchCall = launchCall,
+        titleIconLoad = titleIconLoad(callTarget(iconCall), poolOffset(rowIconLoad)),
     )
 }
 

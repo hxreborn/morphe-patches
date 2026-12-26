@@ -20,8 +20,11 @@
  */
 package app.hxreborn.extension.deepseek.settings;
 
+import java.lang.ref.WeakReference;
+
 import android.app.Activity;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import org.junit.Assert;
 import org.junit.Test;
@@ -29,21 +32,22 @@ import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
+import org.robolectric.annotation.Implementation;
+import org.robolectric.annotation.Implements;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 28)
 public final class LoginEntryTest {
 
-    private static final String ENTRY_DESTINATION =
-            "Destination(0x1f) route=com.deepseek.chat.ui.pages.AuthNestedGraph.MainEntryRoute";
+    private static final int MIN_TOUCH_TARGET_DP = 48;
 
-    private static final String PASSWORD_DESTINATION =
-            "Destination(0x2a) route=com.deepseek.chat.ui.pages.AuthNestedGraph.PasswordLoginRoute";
+    private static final String ENTRY_DESTINATION = "Destination(0x1f) route=com.deepseek.chat.ui.pages.AuthNestedGraph.MainEntryRoute";
+
+    private static final String PASSWORD_DESTINATION = "Destination(0x2a) route=com.deepseek.chat.ui.pages.AuthNestedGraph.PasswordLoginRoute";
 
     private static final String CHAT_DESTINATION = "Destination(0x3b) route=com.deepseek.chat.ui.pages.ChatRoute";
 
-    private static final String LONGER_ENTRY_NAME =
-            "Destination(0x1f) route=com.deepseek.chat.ui.pages.AuthNestedGraph.MainEntryRouteExtra";
+    private static final String LONGER_ENTRY_NAME = "Destination(0x1f) route=com.deepseek.chat.ui.pages.AuthNestedGraph.MainEntryRouteExtra";
 
     private static final String GRAPH_DESTINATION = "NavGraph(0x4c) route=com.deepseek.chat.ui.pages.AuthNestedGraph"
             + " startDestination={ComposeNavigator.Destination(0x1f)"
@@ -113,6 +117,26 @@ public final class LoginEntryTest {
 
         Assert.assertEquals(0, content.getChildCount());
         Assert.assertNull(content.findViewWithTag(LoginEntry.PILL_TAG));
+    }
+
+    @Test
+    @Config(shadows = LoginEntryTest.HostAccent.class)
+    public void signInButtonIsTallEnoughToTap() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        new LoginEntry(new WeakReference<>(activity)).update(ENTRY_DESTINATION);
+        TextView pill = activity.<ViewGroup>findViewById(android.R.id.content).findViewWithTag(LoginEntry.PILL_TAG);
+        float density = activity.getResources().getDisplayMetrics().density;
+        Assert.assertTrue(pill.getMinHeight() >= Math.round(MIN_TOUCH_TARGET_DP * density));
+    }
+
+    @Implements(value = MenuPalette.class, isInAndroidSdk = false)
+    public static final class HostAccent {
+
+        @Implementation
+        protected static int accentColorId() {
+            return android.R.color.black;
+        }
+
     }
 
 }

@@ -75,14 +75,37 @@ const replyWith = (reply) => { answerRequest = () => Promise.resolve(reply); };
 const rejectWith = (data) => { answerRequest = () => Promise.reject({ data }); };
 const trackings = (...entries) => entries.map(([asin, createDate]) => ({ asin, createDate }));
 
+const autoSyncs = () => bridgeCalls.filter(([, method]) => method === "autoSync");
+
 async function connection() {
   wishlist.attach({ hxSecondary: true }, (path) => modules[path]);
   await flush();
   assert.equal(receiver, null, "a secondary account socket never connects the sync");
+  assert.equal(autoSyncs().length, 0, "nor does it start a sync");
   wishlist.attach(network, (path) => modules[path]);
   await flush();
   assert.ok(receiver);
   assert.equal(bridgeCalls[0][0], "app.hxreborn.extension.keepa.wishlist.WishlistBridge");
+  assert.deepEqual(autoSyncs().map(([, , values]) => values), [["application"]], "a signed-in start asks for the weekly sync");
+}
+
+async function automatic() {
+  bridgeCalls.length = 0;
+  wishlist.resumed({ storageService: network.storageService });
+  assert.equal(autoSyncs().length, 0, "a resume of a secondary socket is ignored");
+  wishlist.resumed(network);
+  assert.equal(autoSyncs().length, 1, "a return to the front asks again");
+  settings.accountType = 0;
+  wishlist.resumed(network);
+  assert.equal(autoSyncs().length, 1, "nothing is asked while signed out");
+  settings.accountType = 2;
+
+  errors.length = 0;
+  const { getInstance } = com.tns.NativeScriptApplication;
+  com.tns.NativeScriptApplication.getInstance = () => { throw new Error("no application"); };
+  assert.doesNotThrow(() => wishlist.resumed(network), "Keepa's resume handler is never broken");
+  com.tns.NativeScriptApplication.getInstance = getInstance;
+  assert.equal(errors.length, 1);
 }
 
 async function overview() {
@@ -313,6 +336,7 @@ async function selecting() {
 
 (async () => {
   await connection();
+  await automatic();
   await overview();
   await session();
   await foreground();

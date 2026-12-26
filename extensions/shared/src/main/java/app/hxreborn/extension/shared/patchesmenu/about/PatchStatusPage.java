@@ -34,12 +34,15 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import app.hxreborn.extension.shared.patchesmenu.PageRoutes;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 final class PatchStatusPage {
 
     static final String TITLE = "Patch status";
+
+    static final String ROUTE = "patch_status";
 
     static final String COPY_DESCRIPTION = "Copy patch status";
 
@@ -80,7 +83,9 @@ final class PatchStatusPage {
     }
 
     static void open(AboutContent content) {
-        content.host.menu().openPage(create(content));
+        View page = create(content);
+        PageRoutes.page(page, ROUTE);
+        content.host.menu().openPage(page);
     }
 
     static View create(AboutContent content) {

@@ -64,6 +64,8 @@ final class LoginEntry {
 
     private static final int TOP_MARGIN_DP = 10;
 
+    private static final int MIN_TOUCH_TARGET_DP = 48;
+
     private static final float LABEL_SP = 14f;
 
     private final WeakReference<Activity> activity;
@@ -158,6 +160,7 @@ final class LoginEntry {
         view.setTextSize(TypedValue.COMPLEX_UNIT_SP, LABEL_SP);
         view.setTextColor(palette.primaryText);
         view.setGravity(Gravity.CENTER);
+        view.setMinHeight(Dimensions.dp(host, MIN_TOUCH_TARGET_DP));
         view.setPadding(Dimensions.dp(host, HORIZONTAL_PADDING_DP), Dimensions.dp(host, VERTICAL_PADDING_DP),
                 Dimensions.dp(host, HORIZONTAL_PADDING_DP), Dimensions.dp(host, VERTICAL_PADDING_DP));
         GradientDrawable background = new GradientDrawable();

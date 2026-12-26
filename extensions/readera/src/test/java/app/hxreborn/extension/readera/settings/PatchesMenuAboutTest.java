@@ -20,8 +20,16 @@
  */
 package app.hxreborn.extension.readera.settings;
 
+import static org.robolectric.Shadows.shadowOf;
+
+import java.time.Duration;
+import java.util.List;
+
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.os.Looper;
+import android.view.View;
+import android.view.ViewGroup;
 import hx.testing.AboutAssertions;
 import hx.testing.AboutInfoShadow;
 import hx.testing.AboutRowsShadow;
@@ -31,6 +39,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
@@ -62,6 +71,35 @@ public final class PatchesMenuAboutTest {
     @After
     public void resetSettings() {
         PatchSettings.resetToDefaults();
+    }
+
+    @Test
+    public void resumingKeepsTheOpenPage() {
+        ActivityController<PatchesSettingsActivity> controller = Robolectric
+            .buildActivity(PatchesSettingsActivity.class)
+            .setup();
+        PatchesSettingsActivity activity = controller.get();
+        View page = new View(activity);
+        activity.openPage(page);
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1));
+
+        controller.pause().resume();
+
+        ViewGroup content = activity.findViewById(android.R.id.content);
+        Assert.assertSame(page, content.getChildAt(0));
+    }
+
+    @Test
+    public void rowsSitUnderTheirSectionsInMenuOrder() {
+        List<String> texts = ViewTexts.texts(activity());
+
+        int appearance = texts.indexOf("Appearance");
+        int readAloud = texts.indexOf("Read aloud");
+        Assert.assertTrue(appearance >= 0);
+        Assert.assertTrue(appearance < texts.indexOf(APP_THEME_TITLE));
+        Assert.assertTrue(texts.indexOf(APP_THEME_TITLE) < readAloud);
+        Assert.assertTrue(readAloud < texts.indexOf(FOOTNOTES_TITLE));
+        Assert.assertFalse(texts.contains("Library"));
     }
 
     @Test

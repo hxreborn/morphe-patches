@@ -66,8 +66,8 @@ public final class MessageLimitsTest {
     public static final class AppliedLiftLimits {
 
         @Implementation
-        protected static boolean liftEditAndRegenerateLimits() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.LIFT_EDIT_AND_REGENERATE_LIMITS.equals(key)) ? key : null;
         }
 
     }

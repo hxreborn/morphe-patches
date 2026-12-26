@@ -23,6 +23,7 @@ package app.hxreborn.extension.deepseek.behavior;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.deepseek.settings.AppliedPatches;
@@ -56,16 +57,17 @@ public final class BehaviorRows {
             anyChosen |= setting.isOverridden();
             addRow(card, setting);
         }
-        this.menu.rows().patchStates().report(AppliedPatches.chatBehaviorOptionsName(), anyChosen);
+        this.menu.rows().patchStates().report(AppliedPatches.name(AppliedPatches.CHAT_BEHAVIOR_OPTIONS), anyChosen);
     }
 
     private void addRow(LinearLayout card, BehaviorSetting setting) {
         RestartSetting restart = this.menu.setting(setting.preferenceKey, setting.policy, setting::saved);
         String title = MenuStrings.text(this.activity, setting.titleResource, setting.titleEnglish);
-        this.menu.rows()
+        TextView value = this.menu.rows()
             .choiceRow(card, setting.iconName, title,
                     MenuStrings.text(this.activity, setting.descriptionResource, setting.descriptionEnglish),
                     label(setting, setting.saved()), restart, (change) -> show(setting, title, change));
+        this.menu.rows().showAsDefault(value, !setting.isOverridden());
     }
 
     private void show(BehaviorSetting setting, String title, RestartSetting change) {

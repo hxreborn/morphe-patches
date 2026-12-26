@@ -20,17 +20,26 @@
  */
 package app.hxreborn.extension.bereal.settings;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 
+import android.animation.LayoutTransition;
+import android.annotation.SuppressLint;
+import android.annotation.TargetApi;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -38,16 +47,27 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
+import app.morphe.extension.shared.settings.BooleanSetting;
 
 import app.hxreborn.extension.bereal.PatchSettings;
 import app.hxreborn.extension.bereal.backup.MemoriesBackup;
+import app.hxreborn.extension.bereal.camera.RetakeCount;
 import app.hxreborn.extension.bereal.download.DownloadFolder;
+import app.hxreborn.extension.bereal.download.FolderMenu;
+import app.hxreborn.extension.bereal.feed.SponsoredPosts;
+import app.hxreborn.extension.bereal.location.CustomLocation;
+import app.hxreborn.extension.bereal.location.LocationRows;
+import app.hxreborn.extension.bereal.privacy.ContactsPermission;
+import app.hxreborn.extension.bereal.privacy.DataCollection;
+import app.hxreborn.extension.bereal.promos.YearlyRecap;
+import app.hxreborn.extension.bereal.update.UpdatePrompts;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
-import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanelBase;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.RowLabels;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 
 @SuppressWarnings({ "unused", "deprecation" })
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase implements PageHost {
@@ -60,19 +80,27 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
     private static final int DOWNLOAD_FOLDER_REQUEST = 1;
 
+    private static final int STATUS_PADDING_DP = 4;
+
+    private static final int UNDO_BAR_SPACE_DP = 64;
+
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private final Runnable undoTimeout = this::expireUndo;
 
+    private final List<BooleanSetting> shownSwitches = new ArrayList<>();
+
     private SettingsStyle style;
+
+    private SettingsRows rows;
 
     private RestartSetting folderChange;
 
-    private SettingsPages pages;
+    private int rowsWithoutSwitch;
 
-    private PatchCatalog catalog;
+    private TextView status;
 
-    private LinearLayout content;
+    private LinearLayout backupRow;
 
     private View undoBar;
 
@@ -85,10 +113,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         // Hosted on mount installs by an activity that uses BeReal's theme.
         setTheme(android.R.style.Theme_DeviceDefault_NoActionBar);
         super.onCreate(savedInstanceState);
-        this.pages = new SettingsPages(this, this.style, (SettingsRows) rows(), this.catalog, this);
-
-        setContentView(new SettingsPanel().createContent());
-        showPage();
         restoreUndo(savedInstanceState);
     }
 
@@ -112,12 +136,20 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     }
 
     @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && this.backupRow != null) {
+            showBackupSummary();
+        }
+    }
+
+    @Override
     protected boolean resetToDefaults() {
         if (this.undoSnapshot == null) {
             this.undoSnapshot = SettingsSnapshot.capture();
         }
         SettingsSnapshot.resetToDefaults();
-        showPage();
+        refreshContent();
         this.undoBar.setVisibility(View.VISIBLE);
         this.undoDeadline = SystemClock.elapsedRealtime() + UNDO_WINDOW_MS;
         this.handler.removeCallbacks(this.undoTimeout);
@@ -126,13 +158,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     }
 
     @Override
-    public void requestReset() {
-        confirmReset(this::resetToDefaults);
-    }
-
-    @Override
     protected void initializeSettings() {
-        this.catalog = PatchCatalog.collect();
     }
 
     @Override
@@ -143,17 +169,190 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
     @Override
     protected SettingsRows createRows(app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
-        return new SettingsRows(this, this.style);
+        this.rows = new SettingsRows(this, this.style, this::refreshStatus);
+        return this.rows;
     }
 
     @Override
-    protected boolean showScreenOnCreate() {
-        return false;
+    protected View createScreen() {
+        final FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(SettingsStyle.SCREEN_BACKGROUND);
+        root.setFitsSystemWindows(true);
+        root.addView(super.createScreen(),
+                new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        root.addView(undoBar(), undoBarParams());
+        return root;
     }
 
     @Override
+    @TargetApi(Build.VERSION_CODES.S_V2)
+    @SuppressLint("UseRequiresApi")
     protected View createContent() {
-        return new SettingsPanel().createContent();
+        this.shownSwitches.clear();
+        this.rowsWithoutSwitch = 0;
+        this.backupRow = null;
+        final SectionCards<BeRealSection> cards = new SectionCards<>(this, BeRealSection.class);
+        addPostingRows(cards);
+        addFriendsRows(cards);
+        addFeedRows(cards);
+        addPrivacyRows(cards);
+        if (UpdatePrompts.isPatchIncluded()) {
+            addAlwaysOnRow(cards.card(BeRealSection.UPDATES), "ic_arrow_up_circle_fill", UpdatePrompts.patchName(),
+                    UpdatePrompts.patchDescription());
+        }
+
+        final LinearLayout content = new ColumnLayout(this, this.style.dp(SettingsStyle.CONTENT_MAX_DP));
+        content.setPadding(0, 0, 0, this.style.dp(UNDO_BAR_SPACE_DP));
+        this.status = statusLine();
+        refreshStatus();
+        content.addView(this.status);
+        content.addView(createSectionedContent(cards.sections(), () -> confirmReset(this::resetToDefaults)));
+        final FrameLayout centered = new FrameLayout(this);
+        centered.addView(content, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL));
+        return centered;
+    }
+
+    private void addPostingRows(SectionCards<BeRealSection> cards) {
+        addSwitch(cards, BeRealSection.POSTING, BeRealSwitch.GALLERY_PHOTOS);
+        if (CustomLocation.isPatchIncluded()) {
+            addLocationRows(cards.card(BeRealSection.POSTING));
+        }
+        if (RetakeCount.isPatchIncluded()) {
+            addRetakeRow(cards.card(BeRealSection.POSTING));
+        }
+        addSwitch(cards, BeRealSection.POSTING, BeRealSwitch.LATE_FLAG);
+    }
+
+    private void addFriendsRows(SectionCards<BeRealSection> cards) {
+        addSwitch(cards, BeRealSection.FRIENDS, BeRealSwitch.FRIENDS_POSTS);
+        addSwitch(cards, BeRealSection.FRIENDS, BeRealSwitch.FRIENDS_DOWNLOAD);
+        addSwitch(cards, BeRealSection.FRIENDS, BeRealSwitch.DOWNLOAD_WATERMARK);
+        if (DownloadFolder.isPatchIncluded()) {
+            addFolderRows(cards.card(BeRealSection.FRIENDS));
+        }
+        if (MemoriesBackup.isPatchIncluded()) {
+            addBackupRow(cards.card(BeRealSection.FRIENDS));
+        }
+    }
+
+    private void addFeedRows(SectionCards<BeRealSection> cards) {
+        if (SponsoredPosts.isPatchIncluded()) {
+            addAlwaysOnRow(cards.card(BeRealSection.FEED), "ic_grid_view", SponsoredPosts.patchName(),
+                    SponsoredPosts.patchDescription());
+        }
+        addSwitch(cards, BeRealSection.FEED, BeRealSwitch.FRIEND_SUGGESTIONS);
+        addSwitch(cards, BeRealSection.FEED, BeRealSwitch.STREAK_PROMPTS);
+        addSwitch(cards, BeRealSection.FEED, BeRealSwitch.PROMOTIONS);
+        if (YearlyRecap.isPatchIncluded()) {
+            addAlwaysOnRow(cards.card(BeRealSection.FEED), "ic_calendar", YearlyRecap.patchName(),
+                    YearlyRecap.patchDescription());
+        }
+        addSwitch(cards, BeRealSection.FEED, BeRealSwitch.FRIENDS_OF_FRIENDS_PROMPTS);
+        addSwitch(cards, BeRealSection.FEED, BeRealSwitch.LATE_LABEL);
+        addSwitch(cards, BeRealSection.FEED, BeRealSwitch.BEFAKE_HEADER);
+        addSwitch(cards, BeRealSection.FEED, BeRealSwitch.FRIENDS_OF_FRIENDS_TAB);
+    }
+
+    private void addPrivacyRows(SectionCards<BeRealSection> cards) {
+        addSwitch(cards, BeRealSection.PRIVACY, BeRealSwitch.VIEW_RECEIPTS);
+        addSwitch(cards, BeRealSection.PRIVACY, BeRealSwitch.TYPING_INDICATOR);
+        if (DataCollection.isPatchIncluded()) {
+            addAlwaysOnRow(cards.card(BeRealSection.PRIVACY), "ic_lock_shield", DataCollection.patchName(),
+                    DataCollection.patchDescription());
+        }
+        if (ContactsPermission.isPatchIncluded()) {
+            addAlwaysOnRow(cards.card(BeRealSection.PRIVACY), "ic_person_crop_rectangle",
+                    ContactsPermission.patchName(), ContactsPermission.patchDescription());
+        }
+    }
+
+    private void addSwitch(SectionCards<BeRealSection> cards, BeRealSection section, BeRealSwitch patchSwitch) {
+        if (cards.addSwitch(section, patchSwitch) != null) {
+            this.shownSwitches.add(patchSwitch.setting);
+        }
+    }
+
+    private void addAlwaysOnRow(LinearLayout card, String iconName, String title, String description) {
+        this.rows.alwaysOnRow(card, iconName, title, description);
+        this.rowsWithoutSwitch++;
+    }
+
+    @TargetApi(Build.VERSION_CODES.S_V2)
+    @SuppressLint("UseRequiresApi")
+    private void addLocationRows(LinearLayout card) {
+        final BooleanSetting enabled = PatchSettings.CUSTOM_LOCATION;
+        final LocationRows location = new LocationRows(this, this.style,
+                setting(PatchSettings.LOCATION_LATITUDE.key, RestartPolicy.LIVE,
+                        () -> new ArrayList<>(Arrays.asList(PatchSettings.LOCATION_LATITUDE.get(),
+                                PatchSettings.LOCATION_LONGITUDE.get(), PatchSettings.LOCATION_LABEL.get()))));
+        final LinearLayout row = this.rows.patchSwitchRow(card, "ic_location_fill", CustomLocation.patchName(),
+                CustomLocation.patchDescription(), enabled.get(),
+                setting(enabled.key, RestartPolicy.LIVE, enabled::get), (checked) -> {
+                    enabled.save(checked);
+                    location.refresh();
+                });
+        final LinearLayout group = this.rows.addPanel(card, row, location.build(row));
+        group.post(() -> group.setLayoutTransition(new LayoutTransition()));
+        this.shownSwitches.add(enabled);
+    }
+
+    private void addRetakeRow(LinearLayout card) {
+        final BooleanSetting enabled = PatchSettings.CUSTOM_RETAKE_COUNT;
+        this.rows.patchSwitchRow(card, retakeIconId(), RetakeCount.patchName(), RetakeCount.patchDescription(),
+                enabled.get(), setting(enabled.key, RestartPolicy.LIVE, enabled::get), enabled::save);
+        this.shownSwitches.add(enabled);
+    }
+
+    private static int retakeIconId() {
+        return 0;
+    }
+
+    private void addFolderRows(LinearLayout card) {
+        final View row = this.rows.patchRow(card, "ic_folder", "Download folder",
+                "Saves downloaded BeReals to this folder");
+        final RestartSetting change = setting(PatchSettings.DOWNLOAD_FOLDER.key, RestartPolicy.LIVE,
+                PatchSettings.DOWNLOAD_FOLDER::get);
+        this.rows.addPanel(card, row, new FolderMenu(this, this.style, this).build(change));
+        this.rowsWithoutSwitch++;
+    }
+
+    private void addBackupRow(LinearLayout card) {
+        this.backupRow = this.rows.actionRow(card, "ic_tray_fill", MemoriesBackup.patchName(), "",
+                () -> MemoriesBackup.start(this));
+        this.rowsWithoutSwitch++;
+        showBackupSummary();
+    }
+
+    private void showBackupSummary() {
+        final String summary = MemoriesBackup.summary();
+        RowLabels.of(this.backupRow).describe(summary, summary);
+    }
+
+    private TextView statusLine() {
+        final TextView view = this.style.text("", SettingsStyle.SECTION_SP, SettingsStyle.SECONDARY_TEXT,
+                this.style.fonts.regular);
+        view.setGravity(Gravity.CENTER);
+        view.setPadding(0, this.style.dp(STATUS_PADDING_DP), 0, this.style.dp(STATUS_PADDING_DP));
+        return view;
+    }
+
+    private void refreshStatus() {
+        final boolean[] states = new boolean[this.shownSwitches.size()];
+        for (int index = 0; index < states.length; index++) {
+            states[index] = this.shownSwitches.get(index).get();
+        }
+        final int applied = this.rowsWithoutSwitch + states.length;
+        final int on = PatchSummary.countOn(this.rowsWithoutSwitch, states);
+        final String text = PatchSummary.status(on, applied - on, applied);
+        final SpannableString spanned = new SpannableString(text);
+        for (int index = 0; index < text.length(); index++) {
+            if (Character.isDigit(text.charAt(index))) {
+                spanned.setSpan(new ForegroundColorSpan(SettingsStyle.PRIMARY_TEXT), index, index + 1,
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+        }
+        this.status.setText(spanned);
     }
 
     @Override
@@ -203,7 +402,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         DownloadFolder.usePreset(folder);
         change.changed();
         releaseReplacedFolderGrant(replacedFolder);
-        showPage();
+        refreshContent();
     }
 
     @Override
@@ -224,7 +423,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
             Log.e(TAG, "Download folder not saved", ex);
         }
         releaseReplacedFolderGrant(replacedFolder);
-        showPage();
+        refreshContent();
     }
 
     private void releaseReplacedFolderGrant(String folder) {
@@ -253,12 +452,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         this.handler.postDelayed(this.undoTimeout, remaining);
     }
 
-    private void showPage() {
-        this.content.removeAllViews();
-        this.pages.page(this.content);
-        rows().addAboutSection(this.content, aboutRows());
-    }
-
     private void expireUndo() {
         this.undoBar.setVisibility(View.GONE);
         if (this.undoSnapshot != null) {
@@ -273,7 +466,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         if (this.undoSnapshot != null) {
             this.undoSnapshot.restore(getContentResolver());
             this.undoSnapshot = null;
-            showPage();
+            refreshContent();
         }
     }
 
@@ -284,7 +477,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setBackground(this.style.rounded(SettingsStyle.FIELD_SURFACE, SettingsStyle.FIELD_RADIUS_DP));
         bar.setPadding(this.style.dp(16), 0, 0, 0);
-        bar.setVisibility(View.GONE);
+        bar.setVisibility((this.undoSnapshot != null) ? View.VISIBLE : View.GONE);
         bar.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         bar.addView(
                 this.style.text("Defaults restored", SettingsStyle.ROW_TITLE_SP, SettingsStyle.PRIMARY_TEXT,
@@ -310,38 +503,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         final int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
         params.setMargins(inset, 0, inset, this.style.dp(16));
         return params;
-    }
-
-    private final class SettingsPanel extends PatchesSettingsPanelBase {
-
-        SettingsPanel() {
-            super(PatchesSettingsActivity.this);
-        }
-
-        @Override
-        public View createContent() {
-            final SettingsStyle style = PatchesSettingsActivity.this.style;
-            final int inset = style.dp(SettingsStyle.SCREEN_INSET_DP);
-            PatchesSettingsActivity.this.content = new ColumnLayout(PatchesSettingsActivity.this,
-                    style.dp(SettingsStyle.CONTENT_MAX_DP));
-            PatchesSettingsActivity.this.content.setPadding(inset, 0, inset, style.dp(88));
-            final ScrollView scroll = new ScrollView(PatchesSettingsActivity.this);
-            final LinearLayout page = createColumn();
-            final LinearLayout titledContent = addLargeTopAppBar(page, scroll)
-                .wrapWithLargeTitle(PatchesSettingsActivity.this.content);
-            titledContent.setGravity(Gravity.CENTER_HORIZONTAL);
-            scroll.addView(titledContent, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT));
-            addWeightedContent(page, scroll);
-            final FrameLayout root = new FrameLayout(PatchesSettingsActivity.this);
-            root.setBackgroundColor(SettingsStyle.SCREEN_BACKGROUND);
-            root.setFitsSystemWindows(true);
-            root.addView(page, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT));
-            root.addView(undoBar(), undoBarParams());
-            return root;
-        }
-
     }
 
 }

@@ -40,7 +40,6 @@ private val ICONS = arrayOf(
     "hx_keepa_ic_back.xml",
     "hx_keepa_ic_offer_counts.xml",
     "hx_keepa_ic_price_increase.xml",
-    "hx_keepa_ic_reset.xml",
 )
 
 internal fun markPatchApplied(key: String, patch: Patch) =

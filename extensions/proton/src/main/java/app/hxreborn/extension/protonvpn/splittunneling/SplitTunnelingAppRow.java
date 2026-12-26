@@ -60,7 +60,7 @@ final class SplitTunnelingAppRow extends LinearLayout {
         this.name.setTextSize(TypedValue.COMPLEX_UNIT_SP, NAME_TEXT_SP);
         this.name.setTextColor(PatchesTheme.textNorm(activity));
         final LayoutParams nameParams = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f);
-        nameParams.leftMargin = PatchesTheme.dpToPx(activity, ICON_GAP_DP);
+        nameParams.setMarginStart(PatchesTheme.dpToPx(activity, ICON_GAP_DP));
         addView(this.name, nameParams);
     }
 

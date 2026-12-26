@@ -23,6 +23,7 @@ package app.hxreborn.extension.keepa.wishlist;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.pm.ActivityInfo;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -41,11 +42,16 @@ import app.hxreborn.extension.keepa.theme.StartupTheme;
 import app.hxreborn.extension.shared.patchesmenu.MaterialSwitch;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
+import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 @SuppressWarnings("unused")
 public final class WishlistActivity extends Activity implements SyncListener {
 
     private static final int[] DROP_PERCENTS = { 5, 10, 15, 20, 25, 30, 40, 50 };
+
+    private static final long SYNC_CHECK_INTERVAL_MS = 500;
+
+    private final Runnable renderAfterSync = this::renderAfterSync;
 
     private KeepaViews views;
 
@@ -101,6 +107,7 @@ public final class WishlistActivity extends Activity implements SyncListener {
     @Override
     protected void onStop() {
         super.onStop();
+        this.scroll.removeCallbacks(this.renderAfterSync);
         this.inBackground = true;
         suspendKeepaInBackground();
     }
@@ -138,8 +145,7 @@ public final class WishlistActivity extends Activity implements SyncListener {
 
     private void suspendKeepaInBackground() {
         if (this.inBackground && !isFinishing()) {
-            WishlistBridge.send("suspend", new JSONObject(), (reply) -> {
-            });
+            WishlistBridge.suspendKeepa(WishlistBridge::send);
         }
     }
 
@@ -151,10 +157,9 @@ public final class WishlistActivity extends Activity implements SyncListener {
         } else if (list == null) {
             chooseList(null);
         } else if (WishlistSync.isRunning()) {
-            Toast
-                .makeText(this, text("hx_keepa_wishlist_still_stopping", "The last sync is still stopping"),
-                        Toast.LENGTH_SHORT)
-                .show();
+            String message = WishlistSync.isStopping()
+                    ? text("hx_keepa_wishlist_still_stopping", "The last sync is still stopping") : syncRunningText();
+            Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
         } else {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LOCKED);
             this.sync = new WishlistSync(list, SyncOptions.read(this), new WishlistReader(this), WishlistBridge::send,
@@ -176,6 +181,18 @@ public final class WishlistActivity extends Activity implements SyncListener {
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         this.syncButton.setEnabled(true);
         this.syncButton.setText(syncButtonLabel(list));
+        this.scroll.removeCallbacks(this.renderAfterSync);
+        if (this.sync == null && WishlistSync.isSyncing()) {
+            this.scroll.postDelayed(this.renderAfterSync, SYNC_CHECK_INTERVAL_MS);
+        }
+    }
+
+    private void renderAfterSync() {
+        if (WishlistSync.isRunning()) {
+            this.scroll.postDelayed(this.renderAfterSync, SYNC_CHECK_INTERVAL_MS);
+        } else {
+            render();
+        }
     }
 
     private String syncButtonLabel(Wishlist list) {
@@ -188,6 +205,7 @@ public final class WishlistActivity extends Activity implements SyncListener {
 
     private View listCard(Wishlist list) {
         LinearLayout card = this.views.card();
+        boolean syncing = this.sync != null || WishlistSync.isSyncing();
         if (list == null) {
             card.addView(
                     this.views
@@ -200,8 +218,9 @@ public final class WishlistActivity extends Activity implements SyncListener {
             card.addView(this.views.row(list.name, this.views.secondaryLine(this.syncText.products(list)),
                     trailingText(text("hx_keepa_wishlist_change", "Change"), this.views.accent),
                     this.views.topRoundedRipple(), () -> chooseList(list)));
-            if (this.sync != null) {
-                this.syncSummary = this.views.secondaryLine(this.syncText.reading(0));
+            if (syncing) {
+                this.syncSummary = this.views
+                    .secondaryLine((this.sync != null) ? this.syncText.reading(0) : syncRunningText());
                 card.addView(this.views.divider());
                 card.addView(this.views.row(text("hx_keepa_wishlist_syncing", "Syncing"), this.syncSummary, null, null,
                         null));
@@ -212,12 +231,23 @@ public final class WishlistActivity extends Activity implements SyncListener {
                     card.addView(lastSyncRow(list, last));
                 }
             }
+            card.addView(this.views.divider());
+            card.addView(weeklyRow(syncing ? this.views.bottomRoundedRipple() : this.views.rectangularRipple()));
         }
-        if (this.sync == null) {
+        if (!syncing) {
             card.addView(this.views.divider());
             card.addView(linkRow());
         }
         return card;
+    }
+
+    private View weeklyRow(Drawable ripple) {
+        String title = text("hx_keepa_wishlist_weekly", "Sync every week");
+        MaterialSwitch weekly = materialSwitch(title, SyncOptions.syncsWeekly(this),
+                (enabled) -> SyncOptions.saveSyncWeekly(this, enabled));
+        return this.views.row(title, this.views.secondaryLine(
+                text("hx_keepa_wishlist_weekly_description", "When Keepa opens and the last sync is over a week old")),
+                weekly, ripple, weekly::toggle);
     }
 
     private View linkRow() {
@@ -258,15 +288,24 @@ public final class WishlistActivity extends Activity implements SyncListener {
                 this.dropPercentText, this.views.topRoundedRipple(), this::chooseDropPercent));
         card.addView(this.views.divider());
         String removeTitle = text("hx_keepa_wishlist_remove_deleted", "Remove deleted products");
-        MaterialSwitch remove = new MaterialSwitch(this, new SettingsStyle(this));
-        remove.setChecked(options.removeDeleted);
-        remove.setListener(this::setRemoveDeleted);
-        remove.setContentDescription(removeTitle);
+        MaterialSwitch remove = materialSwitch(removeTitle, options.removeDeleted, this::setRemoveDeleted);
         card.addView(this.views.row(removeTitle,
                 this.views.secondaryLine(text("hx_keepa_wishlist_remove_deleted_description",
                         "Also bought ones. Only products added by this sync")),
                 remove, this.views.bottomRoundedRipple(), remove::toggle));
         return card;
+    }
+
+    private MaterialSwitch materialSwitch(String title, boolean checked, SwitchChangeListener listener) {
+        MaterialSwitch view = new MaterialSwitch(this, new SettingsStyle(this));
+        view.setChecked(checked);
+        view.setListener(listener);
+        view.setContentDescription(title);
+        return view;
+    }
+
+    private String syncRunningText() {
+        return text("hx_keepa_wishlist_running", "A sync is running");
     }
 
     private void setRemoveDeleted(boolean enabled) {

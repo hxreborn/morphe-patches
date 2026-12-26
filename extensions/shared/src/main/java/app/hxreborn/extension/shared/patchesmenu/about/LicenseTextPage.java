@@ -24,12 +24,15 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
+import app.hxreborn.extension.shared.patchesmenu.PageRoutes;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 final class LicenseTextPage {
 
     static final String READ_ON_GNU = "Read on gnu.org";
+
+    static final String ROUTE = "license_text";
 
     static final String GNU_URL = "https://www.gnu.org/licenses/gpl-3.0.html";
 
@@ -52,7 +55,9 @@ final class LicenseTextPage {
     }
 
     static void open(AboutContent content) {
-        content.host.menu().openPage(new LicenseTextPage(content).create());
+        View page = new LicenseTextPage(content).create();
+        PageRoutes.page(page, ROUTE);
+        content.host.menu().openPage(page);
     }
 
     private View create() {
@@ -71,7 +76,7 @@ final class LicenseTextPage {
 
     private View gnuCard() {
         LinearLayout group = this.rows.card();
-        LinearLayout row = IconRow.create(this.content.host, AboutIcons.external(this.style.secondaryText),
+        LinearLayout row = IconRow.create(this.content.host, AboutIcons.external(this.style.primaryText),
                 this.content.text("hx_menu_read_on_gnu", READ_ON_GNU), GNU_URL_LABEL);
         row.setOnClickListener((view) -> AboutLinks.openUrl(this.content.host.activity(), GNU_URL));
         PressFeedback.scaleOnPress(row);

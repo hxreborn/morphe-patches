@@ -40,7 +40,6 @@ import hx.debuginfo.DebugReport;
 import hx.downloads.DownloadConnections;
 import hx.laboratory.LaboratoryCountry;
 import hx.menu.SettingsEntry;
-import hx.platform.PatchSwitches;
 import hx.tabs.HiddenHomeItems;
 import hx.tabs.HomeCache;
 
@@ -49,26 +48,14 @@ import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
-    private static final String PATCHES_SECTION = "Patches";
-
-    private static final String SUPPORT_SECTION = "Support";
-
     private static final String DEBUG_INFO_DESCRIPTION = "Streams, downloads and network";
 
-    private static final String MIDNIGHT_PATCH = "Hide Midnight tab";
-
-    private static final String MIDNIGHT_DESCRIPTION = "Removes the Midnight 18+ tab";
-
-    private static final String MIDNIGHT_ICON = "hx_moviebox_ic_visibility_off";
-
-    private static final String SAVE_DOWNLOADS_PATCH = "Save downloads to phone";
-
-    private static final String SAVE_DOWNLOADS_DESCRIPTION = "Adds Save to phone to Downloads";
-
-    private static final String SAVE_DOWNLOADS_ICON = "hx_moviebox_ic_download";
+    private static final String DEBUG_ICON = "hx_moviebox_ic_debug";
 
     private static final String PREMIUM_PATCH = "Unlock premium";
 
@@ -127,46 +114,28 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     @Override
     protected View createContent() {
-        LinearLayout column = new LinearLayout(this.activity);
-        column.setOrientation(LinearLayout.VERTICAL);
-        int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
-        column.setPadding(inset, 0, inset, inset);
-
         Set<String> applied = AppliedPatches.names();
-        LinearLayout patches = this.rows.card();
-        if (applied.contains(MIDNIGHT_PATCH)) {
-            addSwitch(patches, MIDNIGHT_ICON, MIDNIGHT_PATCH, MIDNIGHT_DESCRIPTION, PatchSwitches.HIDE_MIDNIGHT_TAB);
-        }
+        SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
+        LinearLayout patches = cards.card(SettingSection.PATCHES);
+        cards.addSwitch(SettingSection.PATCHES, MenuSwitch.HIDE_MIDNIGHT_TAB);
         if (applied.contains(HOME_ITEMS_PATCH)) {
             addHomeItemRows(patches, applied.contains(BUZZBOX_PATCH));
         }
-        if (applied.contains(SAVE_DOWNLOADS_PATCH)) {
-            addSwitch(patches, SAVE_DOWNLOADS_ICON, SAVE_DOWNLOADS_PATCH, SAVE_DOWNLOADS_DESCRIPTION,
-                    PatchSwitches.SAVE_DOWNLOADS);
-        }
+        cards.addSwitch(SettingSection.PATCHES, MenuSwitch.SAVE_DOWNLOADS);
         if (applied.contains(PREMIUM_PATCH)) {
             addDownloadConnectionsRow(patches);
         }
-        addSection(column, PATCHES_SECTION, patches);
 
-        LinearLayout contentCard = this.rows.card();
         if (applied.contains(PREMIUM_PATCH)) {
-            addCountryRow(contentCard);
+            addCountryRow(cards.card(SettingSection.CONTENT));
         }
-        addSection(column, MenuStrings.text(this.activity, "hx_moviebox_content_section", "Content"), contentCard);
 
-        LinearLayout support = this.rows.card();
         if (DebugInfo.isInstalled()) {
-            this.rows.actionRow(support, SettingsRows.DEBUG_ICON, DebugReport.LABEL, DEBUG_INFO_DESCRIPTION,
-                    () -> DebugReport.copyAndShare(this.activity));
+            this.rows.actionRow(cards.card(SettingSection.SUPPORT), DEBUG_ICON, DebugReport.LABEL,
+                    DEBUG_INFO_DESCRIPTION, () -> DebugReport.copyAndShare(this.activity));
         }
-        addSection(column, SUPPORT_SECTION, support);
 
-        column.addView(this.rows.resetButton(() -> confirmReset(this::resetToDefaults,
-                () -> refreshContent(this.scroll), this::requestRestartIfPending)));
-
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+        return createSectionedContent(cards.sections(), () -> confirmReset(this::resetToDefaults));
     }
 
     @Override
@@ -177,13 +146,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     @Override
     public SettingsRows rows() {
         return this.rows;
-    }
-
-    private void addSwitch(LinearLayout card, String icon, String patchName, String description, String key) {
-        RestartSetting setting = setting(key, RestartPolicy.REQUIRED,
-                () -> PatchSwitches.isEnabled(this.activity, key));
-        this.rows.savedPatchSwitchRow(card, icon, patchName, description, PatchSwitches.isEnabled(this.activity, key),
-                setting, (enabled) -> PatchSettings.setEnabled(this.activity, key, enabled));
     }
 
     private void resetToDefaults() {
@@ -290,14 +252,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     @Override
     protected void styleConfirmation(AlertDialog confirmation) {
         this.style.styleDialog(confirmation);
-    }
-
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(this.rows.sectionHeader(title));
-        column.addView(card);
     }
 
     private void restartApp() {

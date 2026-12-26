@@ -26,9 +26,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.InsetDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.widget.Button;
 import org.assertj.core.api.Assertions;
 import org.junit.Test;
@@ -52,19 +49,12 @@ public final class BugReportDialogTest {
 
     private static final int[] ACCENTS = { PEPPER_ORANGE, MYDEALZ_GREEN, TRADINGVIEW_BLUE };
 
-    private static final double MINIMUM_LABEL_CONTRAST = 4.5;
-
     private final Activity activity = AboutFixtures.activity();
 
     private Button openForm(boolean dark, int accent) {
         FakeAboutHost host = new FakeAboutHost(this.activity, AboutFixtures.style(this.activity, dark, accent),
                 new HashSet<>(), AboutFixtures.BUNDLE);
         return dialog(host).getButton(AlertDialog.BUTTON_POSITIVE);
-    }
-
-    private static int fillColor(Button button) {
-        RippleDrawable ripple = (RippleDrawable) ((InsetDrawable) button.getBackground()).getDrawable();
-        return ((GradientDrawable) ripple.getDrawable(0)).getColor().getDefaultColor();
     }
 
     private AlertDialog dialog() {
@@ -89,29 +79,12 @@ public final class BugReportDialogTest {
     }
 
     @Test
-    @Config(sdk = 30)
-    public void openFormFillsWithTheAccentInBothThemes() {
+    public void openFormLabelIsReadableInBothThemes() {
         for (boolean dark : new boolean[] { false, true }) {
             for (int accent : ACCENTS) {
-                Button open = openForm(dark, accent);
+                SettingsStyle style = AboutFixtures.style(this.activity, dark, accent);
 
-                Assertions.assertThat(open.getBackgroundTintList()).isNull();
-                Assertions.assertThat(fillColor(open)).isEqualTo(accent);
-            }
-        }
-    }
-
-    @Test
-    public void openFormLabelTakesTheHigherContrastColor() {
-        for (boolean dark : new boolean[] { false, true }) {
-            for (int accent : ACCENTS) {
-                int label = openForm(dark, accent).getCurrentTextColor();
-                int other = (label == Color.BLACK) ? Color.WHITE : Color.BLACK;
-
-                Assertions.assertThat(label).isIn(Color.BLACK, Color.WHITE);
-                Assertions.assertThat(SettingsStyle.contrastRatio(label, accent))
-                    .isGreaterThanOrEqualTo(MINIMUM_LABEL_CONTRAST)
-                    .isGreaterThanOrEqualTo(SettingsStyle.contrastRatio(other, accent));
+                Assertions.assertThat(openForm(dark, accent).getCurrentTextColor()).isEqualTo(style.accentText);
             }
         }
     }

@@ -10,8 +10,11 @@ package app.morphe.patches.bereal.misc.privacy
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterLast
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -44,6 +47,10 @@ internal fun amplitudeResponseFactoryFingerprint(responseType: String) = Fingerp
 internal object TrackingConsentEnumFingerprint : Fingerprint(
     name = "<clinit>",
     strings = listOf("GRANTED", "NOT_GRANTED", "PENDING"),
+    filters = listOf(
+        string("NOT_GRANTED"),
+        fieldAccess(opcode = Opcode.SPUT_OBJECT, location = MatchAfterWithin(4)),
+    ),
 )
 
 internal fun trackingConsentSetterFingerprint(consentType: String) = Fingerprint(
@@ -51,6 +58,17 @@ internal fun trackingConsentSetterFingerprint(consentType: String) = Fingerprint
     returnType = "V",
     parameters = listOf(consentType),
     filters = listOf(methodCall(opcode = Opcode.INVOKE_INTERFACE, definingClass = "Ljava/lang/Iterable;", name = "iterator")),
+)
+
+internal fun grantedConsentSetterFingerprint(consentType: String) = Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.DECLARED_SYNCHRONIZED),
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.SGET_OBJECT, type = consentType),
+        methodCall(opcode = Opcode.INVOKE_INTERFACE, definingClass = "Ljava/lang/Iterable;", name = "iterator"),
+        fieldAccess(opcode = Opcode.SGET_OBJECT, type = consentType),
+    ),
 )
 
 internal object DatadogUploadRequestFingerprint : Fingerprint(

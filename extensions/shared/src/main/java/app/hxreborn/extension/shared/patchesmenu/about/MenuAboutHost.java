@@ -27,6 +27,7 @@ import android.app.Activity;
 import android.view.View;
 
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
+import app.hxreborn.extension.shared.patchesmenu.SearchEntry;
 import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
@@ -42,6 +43,17 @@ public final class MenuAboutHost implements AboutHost {
 
     public static void add(PatchesMenuScreen menu, List<View> rows) {
         rows.add(AboutMenuRow.row(new MenuAboutHost(menu)));
+    }
+
+    public static void addPatchStatusRow(PatchesMenuScreen menu, List<View> rows) {
+        rows.add(AboutPage.patchStatusRow(AboutContent.of(new MenuAboutHost(menu))));
+    }
+
+    public static void addNotApplied(PatchesMenuScreen menu, List<SearchEntry> entries) {
+        AboutContent content = AboutContent.of(new MenuAboutHost(menu));
+        for (CatalogEntry entry : content.catalog.notApplied()) {
+            entries.add(new SearchEntry(content.patchName(entry), content.patchDescription(entry), ""));
+        }
     }
 
     @Override

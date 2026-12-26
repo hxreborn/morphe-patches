@@ -21,6 +21,7 @@ SHARED_GROUP = "Shared"
 SCOPE_KIND = "scope"
 FAMILY_KIND = "family"
 APPS_PREFIX = "  * "
+SCOPE_APPS_SEPARATOR = " / "
 
 
 class ChangelogGroups:
@@ -30,12 +31,12 @@ class ChangelogGroups:
         self.scope_packages = {}
         self.family_packages = {}
         self.patch_names = set()
-        self.bundle_app_names = set()
+        self.app_packages = {}
         for patch in patches_list["patches"]:
             self.patch_names.add(patch["name"])
             for package in patch.get("compatiblePackages") or []:
                 self.scope_packages.setdefault(patch["name"], set()).add(package["packageName"])
-                self.bundle_app_names.add(package.get("name"))
+                self.app_packages.setdefault(package.get("name"), set()).add(package["packageName"])
         for number, row in enumerate(changelog_scopes.splitlines(), start=1):
             fields = row.split("\t")
             if len(fields) != 3 or fields[0] not in (SCOPE_KIND, FAMILY_KIND):
@@ -43,6 +44,8 @@ class ChangelogGroups:
             kind, name, package = fields
             rows = self.family_packages if kind == FAMILY_KIND else self.scope_packages
             rows.setdefault(name, set()).add(package)
+        for group, packages in self.family_packages.items():
+            packages |= self.app_packages.get(group, set())
 
     def entry(self, line):
         match = GROUPED_ENTRY.match(line)
@@ -51,7 +54,10 @@ class ChangelogGroups:
         return None, None
 
     def manager_badges(self, group, scope):
-        return scope in self.patch_names and group not in self.bundle_app_names
+        return group == SHARED_GROUP and scope in self.patch_names
+
+    def needs_apps_in_scope(self, group):
+        return group in self.family_packages and group not in self.app_packages
 
     def group_packages(self, group, scope):
         if scope is None:
@@ -59,9 +65,19 @@ class ChangelogGroups:
         packages = self.scope_packages.get(scope, set())
         return packages if group == SHARED_GROUP else packages & self.family_packages[group]
 
+    def sorted_app_names(self, packages):
+        return sorted(app_names(self.patches_list, packages), key=str.casefold)
+
     def apps_line(self, group, packages):
-        names = sorted(app_names(self.patches_list, packages) - {group}, key=str.casefold)
+        names = [name for name in self.sorted_app_names(packages) if name != group]
         return APPS_PREFIX + join_names(names) if names else None
+
+    def with_apps_in_scope(self, line, group, packages):
+        names = self.sorted_app_names(packages)
+        if not names:
+            return line
+        owner = names[0] if len(names) == 1 else f"{SCOPE_APPS_SEPARATOR.join(names)}, {group}"
+        return line.replace(f"**{group}", f"**{owner}", 1)
 
 
 def newest_section_end(lines):
@@ -70,7 +86,8 @@ def newest_section_end(lines):
 
 def add_app_lines(changelog, groups):
     # Morphe Manager offers a repatch only when a changelog line names the app, or names a patch it carries under a
-    # group that is no app's name, so Patches menu, bare family and app-named family lines still need their apps
+    # group that is no app's name, so Patches menu and app-named family lines still need their apps, and a family
+    # named after no app carries them in its scope
     lines = changelog.split("\n")
     end = newest_section_end(lines)
     section = lines[:end]
@@ -79,19 +96,24 @@ def add_app_lines(changelog, groups):
     position = 0
     for group, run in groupby(section, key=lambda line: groups.entry(line)[0]):
         run = list(run)
-        annotated += run
         position += len(run)
         if group is None:
+            annotated += run
             continue
         run_packages = set()
         for line in run:
             scope = groups.entry(line)[1]
             if groups.manager_badges(group, scope):
+                annotated.append(line)
                 continue
             scope_packages = groups.group_packages(group, scope)
             if not scope_packages:
                 unmatched_scopes.append(" - ".join(filter(None, (group, scope))))
-            run_packages |= scope_packages
+            if groups.needs_apps_in_scope(group):
+                annotated.append(groups.with_apps_in_scope(line, group, scope_packages))
+            else:
+                annotated.append(line)
+                run_packages |= scope_packages
         apps_line = groups.apps_line(group, run_packages)
         following = section[position] if position < len(section) else ""
         if apps_line and following != apps_line:

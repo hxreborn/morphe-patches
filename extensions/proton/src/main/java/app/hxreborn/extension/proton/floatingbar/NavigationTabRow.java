@@ -34,6 +34,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import app.hxreborn.extension.proton.theme.AmoledTheme;
 import app.hxreborn.extension.proton.theme.PatchesTheme;
 import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.hxreborn.extension.shared.glass.FloatingNavigationView;
@@ -87,7 +88,7 @@ final class NavigationTabRow implements TabRowFactory {
 
     void fill(LinearLayout row) {
         this.row = row;
-        row.setBackground(new ColorDrawable(PatchesTheme.backgroundSecondary(row.getContext())));
+        row.setBackground(new ColorDrawable(fillColor(row.getContext())));
         addItems();
     }
 
@@ -196,11 +197,15 @@ final class NavigationTabRow implements TabRowFactory {
         GradientDrawable dot = new GradientDrawable();
         dot.setShape(GradientDrawable.OVAL);
         dot.setColor(PatchesTheme.resolveColorAttribute(context, dotAttribute(), FALLBACK_DOT));
-        dot.setStroke(Dimensions.dp(context, DOT_BORDER_DP), PatchesTheme.backgroundSecondary(context));
+        dot.setStroke(Dimensions.dp(context, DOT_BORDER_DP), fillColor(context));
         View view = new View(context);
         view.setBackground(dot);
         view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return view;
+    }
+
+    private static int fillColor(Context context) {
+        return AmoledTheme.transformArgbBackground(PatchesTheme.backgroundSecondary(context));
     }
 
     private static FrameLayout.LayoutParams dotParams(Context context) {

@@ -25,6 +25,13 @@ internal fun applyWishlistRuntime(bundle: String, runtime: String): String {
             """globalThis.hxKeepaWishlist.attach(this,@{require});this.reconnect(!0);this.listenForTurnstileEvents()}""",
         ),
     )
+    source.splice(
+        Edit(
+            "NetworkService resume listener",
+            """this._resumeHandler=()=>this.handleAppResume();""",
+            """this._resumeHandler=()=>{this.handleAppResume();globalThis.hxKeepaWishlist.resumed(this)};""",
+        ),
+    )
     return insertAfterBundleImport(source.toString(), runtime)
 }
 

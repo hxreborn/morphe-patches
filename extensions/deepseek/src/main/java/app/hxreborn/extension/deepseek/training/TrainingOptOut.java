@@ -50,8 +50,8 @@ public final class TrainingOptOut {
         return !(PatchSettings.keepChatsOutOfTraining() && requested);
     }
 
-    public static boolean requestValue(boolean stock) {
-        return stock && !PatchSettings.keepChatsOutOfTraining();
+    public static Boolean requestValue(Boolean stock) {
+        return (Boolean.TRUE.equals(stock) && PatchSettings.keepChatsOutOfTraining()) ? Boolean.FALSE : stock;
     }
 
 }

@@ -44,6 +44,12 @@ public final class AmoledThemeTest {
 
     private static final long PACKED_DIMMED_SURFACE = 0xFF15151CL << 32;
 
+    private static final int DARK_ARGB = 0xFF292733;
+
+    private static final int LIGHT_ARGB = 0xFFF5F4F2;
+
+    private static final int BLACK_ARGB = 0xFF000000;
+
     private Context context;
 
     @Before
@@ -78,6 +84,7 @@ public final class AmoledThemeTest {
             assertEquals(color, AmoledTheme.transformPackedBackground(color));
             assertEquals(color, AmoledTheme.transformPackedSurface(color));
         }
+        assertEquals(DARK_ARGB, AmoledTheme.transformArgbBackground(DARK_ARGB));
     }
 
     @Test
@@ -271,6 +278,33 @@ public final class AmoledThemeTest {
         PatchedBuild.setAmoledEnabled(false);
 
         assertEquals(packed(0xFF292733), AmoledTheme.transformPackedRaisedSurface(packed(0xFF292733)));
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Amoled.class, PatchedBuild.Accent.class, PatchedBuild.Upselling.class,
+            PatchedBuild.Applied.class })
+    public void enabledThemeTurnsADarkArgbBackgroundBlackWithOrWithoutDim() {
+        assertEquals(BLACK_ARGB, AmoledTheme.transformArgbBackground(DARK_ARGB));
+
+        PatchedBuild.setDimRaisedSurfacesEnabled(true);
+
+        assertEquals(BLACK_ARGB, AmoledTheme.transformArgbBackground(DARK_ARGB));
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Amoled.class, PatchedBuild.Accent.class, PatchedBuild.Upselling.class,
+            PatchedBuild.Applied.class })
+    public void enabledThemeLeavesALightArgbBackgroundAlone() {
+        assertEquals(LIGHT_ARGB, AmoledTheme.transformArgbBackground(LIGHT_ARGB));
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Amoled.class, PatchedBuild.Accent.class, PatchedBuild.Upselling.class,
+            PatchedBuild.Applied.class })
+    public void disabledThemeLeavesAnArgbBackgroundAlone() {
+        PatchedBuild.setAmoledEnabled(false);
+
+        assertEquals(DARK_ARGB, AmoledTheme.transformArgbBackground(DARK_ARGB));
     }
 
 }

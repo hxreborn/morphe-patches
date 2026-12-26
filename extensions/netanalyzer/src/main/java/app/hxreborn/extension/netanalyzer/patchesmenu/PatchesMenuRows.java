@@ -22,6 +22,7 @@ package app.hxreborn.extension.netanalyzer.patchesmenu;
 
 import android.annotation.TargetApi;
 import android.content.Context;
+import android.view.View;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.netanalyzer.ui.MaterialSwitch;
@@ -47,6 +48,7 @@ final class PatchesMenuRows extends SettingsRows {
         MaterialSwitch toggle = new MaterialSwitch(this.context, this.style.palette);
         toggle.setChecked(checked);
         toggle.setListener(listener);
+        toggle.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         row.addView(toggle, params);
         row.setOnClickListener((view) -> toggle.toggle());
     }

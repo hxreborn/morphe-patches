@@ -21,6 +21,7 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.audiomackExportDownloadsExtensionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
@@ -60,7 +61,7 @@ val exportDownloadedSongsPatch: Patch = patch(
         "Requires Android 10 or later.",
 ) {
     compatibleWith(AppCompatibilities.AUDIOMACK)
-    dependsOn(audiomackExportDownloadsExtensionPatch, exportRowLabelsPatch)
+    dependsOn(audiomackExportDownloadsExtensionPatch, exportRowLabelsPatch, spoofCertificateHeaderPatch)
 
     execute {
         ApplicationCreateFingerprint.method.addInstruction(

@@ -46,7 +46,7 @@ final class SyncText {
     String products(Wishlist list) {
         String site = AmazonSite.name(list.domain);
         return (list.products > 0)
-                ? site + SEPARATOR + text("hx_keepa_wishlist_products", "%1$d products", list.products) : site;
+                ? site + SEPARATOR + text("hx_keepa_wishlist_products", "products: %1$d", list.products) : site;
     }
 
     String percent(int percent) {
@@ -54,7 +54,7 @@ final class SyncText {
     }
 
     String reading(int products) {
-        return text("hx_keepa_wishlist_reading", "Reading the list, %1$d products", products);
+        return text("hx_keepa_wishlist_reading", "Reading the list, products: %1$d", products);
     }
 
     String adding(int added, int total) {

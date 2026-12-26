@@ -6,3 +6,5 @@ app/hxreborn/extension/vpnsuper/settings/PatchesMenuRow
 app/hxreborn/extension/vpnsuper/settings/PatchesSettingsDialog
 app/hxreborn/extension/vpnsuper/settings/SettingsRows
 app/hxreborn/extension/vpnsuper/settings/SettingsStyle
+app/hxreborn/extension/vpnsuper/settings/SettingSection
+app/hxreborn/extension/vpnsuper/settings/PatchToggle

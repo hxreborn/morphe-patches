@@ -81,7 +81,7 @@ public final class ToolsHistoryActivity extends HostScreenActivity {
         this.list.removeAllViews();
         final List<JSONObject> entries = ToolsHistory.load(this);
         if (entries.isEmpty()) {
-            introRow("Tap the New button above to perform ping, traceroute, port scan, whois, or DNS query");
+            introRow("Run a ping, traceroute, port scan, whois or DNS query from the Tools tab to see it here");
         }
         final List<JSONObject> starred = new ArrayList<>();
         final List<JSONObject> others = new ArrayList<>();

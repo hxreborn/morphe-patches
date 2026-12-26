@@ -19,6 +19,7 @@ import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.torrent.ProStatusFingerprint
 import app.morphe.patches.shared.misc.torrent.removeAdsPatch
 import app.morphe.patches.shared.misc.extension.utorrentSettingsExtensionPatch
+import app.morphe.patches.shared.misc.extension.TORRENT_SETTINGS_ACTIVITY_CLASS
 
 @Suppress("unused")
 val unlockPremiumPatch: Patch = patch(
@@ -31,7 +32,7 @@ val unlockPremiumPatch: Patch = patch(
     dependsOn(removeAdsPatch)
 
     execute {
-        fillPatchNameIfPresent("Lapp/hxreborn/extension/utorrent/settings/PatchesSettingsActivity;", "premiumPatchName", unlockPremiumPatch)
+        fillPatchNameIfPresent(TORRENT_SETTINGS_ACTIVITY_CLASS, "premiumPatchName", unlockPremiumPatch)
         val (_, paidStatusAssignment) = ProStatusFingerprint.match().instructionMatches
         val paidStatus = paidStatusAssignment.fieldReference
         proStatusGetterFingerprint(paidStatus.type).method.addInstructions(

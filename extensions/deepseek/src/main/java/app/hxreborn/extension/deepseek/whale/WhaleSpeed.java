@@ -28,6 +28,8 @@ public enum WhaleSpeed {
 
     SLOW(20000, "Slow"), MEDIUM(10000, "Medium"), FAST(4000, "Fast");
 
+    static final WhaleSpeed DEFAULT = MEDIUM;
+
     private final int periodMillis;
 
     private final String label;
@@ -51,7 +53,7 @@ public enum WhaleSpeed {
                 return speed;
             }
         }
-        return MEDIUM;
+        return DEFAULT;
     }
 
     static int periodMillis(boolean active, String savedKey) {

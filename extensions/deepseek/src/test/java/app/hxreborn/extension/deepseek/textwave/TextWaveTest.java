@@ -218,8 +218,8 @@ public final class TextWaveTest {
     public static final class AppliedTextWave {
 
         @Implementation
-        protected static boolean animatedReplyTextWave() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.ANIMATED_REPLY_TEXT_WAVE.equals(key)) ? key : null;
         }
 
     }

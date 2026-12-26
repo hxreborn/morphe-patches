@@ -10,25 +10,20 @@ package app.morphe.patches.deepseek.chat.longpaste
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
-import app.morphe.patcher.util.getReference
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
+import app.morphe.patches.deepseek.shared.ModelConfigDecoderFingerprint
 import app.morphe.patches.deepseek.shared.markPatchApplied
+import app.morphe.patches.deepseek.shared.modelConfigParameter
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.deepseekPasteExtensionPatch
-import com.android.tools.smali.dexlib2.Opcode
+import app.morphe.patches.shared.misc.smali.parameterPosition
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val PASTED_TEXT_ATTACHMENT_CLASS = "Lapp/hxreborn/extension/deepseek/paste/PastedTextAttachment;"
-
-private const val INPUT_LIMIT_ELEMENT = "input_character_limit"
-
-private const val INPUT_LIMIT_ARGUMENT = 10
 
 @Suppress("unused")
 val attachLongPastedTextPatch: Patch = patch(
@@ -64,20 +59,19 @@ val attachLongPastedTextPatch: Patch = patch(
             """,
         )
 
-        val decoder = ModelConfigDecoderFingerprint.match()
-        val (configConstructor) = decoder.instructionMatches
-        val configElements = classDefBy(decoder.method.definingClass).methods.single { it.name == "<clinit>" }
-        val namesInputLimit = configElements.implementation!!.instructions.any {
-            (it.opcode == Opcode.CONST_STRING || it.opcode == Opcode.CONST_STRING_JUMBO) && it.getReference<StringReference>()?.string == INPUT_LIMIT_ELEMENT
+        val (constructorCall) = ModelConfigDecoderFingerprint.instructionMatches
+        val constructor = constructorCall.getMethodCalled()
+        val inputLimitIndex = modelConfigParameter("input_character_limit")
+        val inputLimitType = constructor.parameterTypes[inputLimitIndex].toString()
+        if (inputLimitType != "Ljava/lang/Integer;") {
+            throw PatchException("Model config input limit is $inputLimitType, expected an Integer")
         }
-        if (!namesInputLimit) {
-            throw PatchException("Model config decoder ${decoder.method.definingClass} does not describe $INPUT_LIMIT_ELEMENT")
-        }
-        val arguments = configConstructor.instruction as RegisterRangeInstruction
-        decoder.method.addInstructions(
-            configConstructor.index,
+        val arguments = constructorCall.instruction as RegisterRangeInstruction
+        val inputLimit = arguments.startRegister + constructor.parameterPosition(inputLimitIndex)
+        ModelConfigDecoderFingerprint.method.addInstructions(
+            constructorCall.index,
             """
-                invoke-static { v${arguments.startRegister + INPUT_LIMIT_ARGUMENT} }, $PASTED_TEXT_ATTACHMENT_CLASS->recordInputLimit(Ljava/lang/Integer;)V
+                invoke-static/range { v$inputLimit .. v$inputLimit }, $PASTED_TEXT_ATTACHMENT_CLASS->recordInputLimit(Ljava/lang/Integer;)V
             """,
         )
     }

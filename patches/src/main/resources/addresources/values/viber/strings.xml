@@ -70,7 +70,7 @@
   <string name="hx_patch_description_explain_google_drive_errors">Shows how to fix Google Drive backup and restore errors when GmsCore support is not applied.</string>
   <string name="hx_patch_description_fix_chat_time_after_draft">Restores a chat\'s last message time and list position when you delete its draft.</string>
   <string name="hx_patch_description_filter_business_chats">Filters selected business chats after reading and removes inbox discovery prompts. Shows unread chats and verification-code chats.</string>
-  <string name="hx_patch_description_gmscore_support">Signs in through MicroG instead of Google Play Services. Google Drive backup and restore work only with this patch. Requires MicroG 7, or MicroG 8 if selected in the options.</string>
+  <string name="hx_patch_description_gmscore_support">Signs in through MicroG instead of Google Play Services. Google Drive backup and restore work only with this patch. Requires MicroG 8, or MicroG 7 if selected in the options.</string>
   <string name="hx_patch_description_hide_more_screen_items">Hides selected entries from the main screen and More screen.</string>
   <string name="hx_patch_description_hide_polish_message">Hides the AI Polish message button above the message input.</string>
   <string name="hx_patch_description_hide_viber_dating">Hides the Viber Dating entry in Settings and the Start dating banner in Chats, and sets the top bar dating icon to Hide by default.</string>
@@ -85,8 +85,8 @@
   <string name="hx_patch_description_keep_edit_history">Keeps earlier versions of messages that you or other people edit and adds Edit history to the message menu. Saves the versions on this device, outside Viber backups.</string>
   <string name="hx_patch_description_chat_backup_to_file">Adds a Chat backups screen to the patches menu. Back up chats saves messages to a file you choose and Restore chats reads them back, without Google Drive. Scheduled backups save to a folder on a timer while Viber is open.</string>
   <string name="hx_patch_description_send_any_file_type">Lets you pick and send files of any type, such as APK files, from the Send file browser and from other apps.</string>
-  <string name="hx_patch_description_clone_app">Installs Viber as a separate app with its own data. Also applies Spoof signature.</string>
-  <string name="hx_patch_description_link_as_secondary_device">Links to your main Viber phone.</string>
+  <string name="hx_patch_description_clone_app">Installs Viber as a separate app with its own data. The copy starts as a linked device when Link as secondary device is included. Also applies Spoof signature.</string>
+  <string name="hx_patch_description_link_as_secondary_device">Starts a new install as a device linked to your main Viber phone. Viber hides Add contact and Hide chat on linked devices.</string>
   <string name="hx_patch_description_raise_folder_limit">Allows up to 10 chat folders.</string>
   <string name="hx_patch_description_remove_caller_id_prompts">Removes Caller ID introduction sheets and the Calls tab banner.</string>
   <string name="hx_patch_description_remove_chat_payment_actions">Removes payment actions from chat menus.</string>
@@ -148,4 +148,19 @@
   <string name="hx_viber_tab_shortica">Shortica</string>
   <string name="hx_viber_unfiled_empty_title">No unfiled chats</string>
   <string name="hx_viber_unfiled_empty_subtitle">Chats in your folders appear in All.</string>
+  <string name="hx_viber_section_summary_chats">Deleted messages, backups, AI, business chats</string>
+  <string name="hx_viber_section_summary_folders">Start folder, unfiled chats, folder limit</string>
+  <string name="hx_viber_section_summary_ads">Ads, Viber Out and channel promotions</string>
+  <string name="hx_viber_section_summary_navigation">Bottom tabs, floating bar, More screen</string>
+  <string name="hx_viber_section_summary_privacy">Online status, media, analytics</string>
+  <string name="hx_viber_section_summary_app">Linked devices, Viber Plus</string>
+  <string name="hx_patch_summary_remove_deleted_message_notices">Deleted messages leave no notice in chats</string>
+  <string name="hx_patch_summary_keep_deleted_messages">Keeps and marks messages the sender deleted</string>
+  <string name="hx_patch_summary_disable_ai_features">Removes AI, Dailies and inline Translate</string>
+  <string name="hx_patch_summary_compact_chatgpt_replies">Shows replies as one line you can expand</string>
+  <string name="hx_patch_summary_filter_business_chats">Filters the chats you choose after you read them</string>
+  <string name="hx_patch_summary_snooze_chats_forever">Keeps chats muted until you unsnooze them</string>
+  <string name="hx_patch_summary_hide_viber_out_and_channel_promotions">Hides Viber Out banners and channel suggestions</string>
+  <string name="hx_patch_summary_floating_navigation_bar">Shows the bottom tabs in a floating bar over the page</string>
+  <string name="hx_patch_summary_disable_analytics">Stops Viber and its trackers from sending usage data</string>
 </resources>

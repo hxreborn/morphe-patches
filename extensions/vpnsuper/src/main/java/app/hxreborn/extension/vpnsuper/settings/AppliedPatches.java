@@ -20,74 +20,35 @@
  */
 package app.hxreborn.extension.vpnsuper.settings;
 
-import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 @SuppressWarnings("unused")
 public final class AppliedPatches {
 
-    private AppliedPatches() {
-    }
+    public static final String DISCONNECT_FROM_NOTIFICATION = "disconnectFromNotification";
 
-    public static List<String> appliedNames() {
-        List<String> names = new ArrayList<>();
-        if (disconnectFromNotification()) {
-            names.add(disconnectFromNotificationName());
-        }
-        if (gmsCoreSupport()) {
-            names.add(gmsCoreSupportName());
-        }
-        if (hideSetupBanner()) {
-            names.add(hideSetupBannerName());
-        }
-        if (unlockPremium()) {
-            names.add(unlockPremiumName());
-        }
-        return names;
+    private static final List<String> KEYS = Collections.unmodifiableList(
+            Arrays.asList(DISCONNECT_FROM_NOTIFICATION, "gmsCoreSupport", "hideSetupBanner", "unlockPremium"));
+
+    private AppliedPatches() {
     }
 
     private static String metadata(String key, boolean description) {
         return null;
     }
 
-    static boolean isApplied(String key) {
+    public static List<String> keys() {
+        return KEYS;
+    }
+
+    public static boolean isApplied(String key) {
         return name(key) != null;
     }
 
-    static String name(String key) {
+    public static String name(String key) {
         return metadata(key, false);
-    }
-
-    public static boolean disconnectFromNotification() {
-        return isApplied("disconnectFromNotification");
-    }
-
-    public static String disconnectFromNotificationName() {
-        return name("disconnectFromNotification");
-    }
-
-    public static boolean gmsCoreSupport() {
-        return isApplied("gmsCoreSupport");
-    }
-
-    public static String gmsCoreSupportName() {
-        return name("gmsCoreSupport");
-    }
-
-    public static boolean hideSetupBanner() {
-        return isApplied("hideSetupBanner");
-    }
-
-    public static String hideSetupBannerName() {
-        return name("hideSetupBanner");
-    }
-
-    public static boolean unlockPremium() {
-        return isApplied("unlockPremium");
-    }
-
-    public static String unlockPremiumName() {
-        return name("unlockPremium");
     }
 
 }

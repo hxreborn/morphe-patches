@@ -19,6 +19,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.protonvpn.misc.settings.WidgetSettingsRowFingerprint
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.string
 import app.morphe.patches.protonvpn.misc.anchors.ToStringFingerprint
 import app.morphe.patches.protonvpn.misc.anchors.resourceField
 import app.morphe.patches.protonvpn.misc.restrictions.freeUserCheckFingerprint
@@ -143,6 +144,16 @@ internal object UpgradeDialogCreateFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Landroid/os/Bundle;"),
     filters = listOf(methodCall(name = "onCreate", parameters = listOf("Landroid/os/Bundle;"))),
+)
+
+internal object StreamingUpsellNotificationFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        methodCall(definingClass = "Landroid/app/NotificationManager;", name = "areNotificationsEnabled"),
+        opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+        string("ShowStreamingRestrictionUpsell", location = MatchAfterWithin(8)),
+    ),
 )
 
 internal object AccountSettingsViewStateToStringFingerprint : ToStringFingerprint("AccountSettingsViewState(userId=")

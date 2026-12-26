@@ -27,12 +27,15 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.PageRoutes;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 final class NoticesPage {
 
     static final String MORPHE = "Morphe";
+
+    static final String ROUTE = "notices";
 
     static final String DETAILS = "Details";
 
@@ -67,7 +70,9 @@ final class NoticesPage {
     }
 
     static void open(AboutContent content) {
-        content.host.menu().openPage(new NoticesPage(content).create());
+        View page = new NoticesPage(content).create();
+        PageRoutes.page(page, ROUTE);
+        content.host.menu().openPage(page);
     }
 
     private View create() {
@@ -126,7 +131,7 @@ final class NoticesPage {
 
     private View noticeFileCard() {
         LinearLayout group = this.rows.card();
-        LinearLayout row = IconRow.create(this.content.host, AboutIcons.code(this.style.secondaryText),
+        LinearLayout row = IconRow.create(this.content.host, AboutIcons.code(this.style.primaryText),
                 this.content.text("hx_menu_notice_file", NOTICE_FILE),
                 this.content.text("hx_menu_notice_file_summary", NOTICE_FILE_SUMMARY));
         IconRow.addTrailingIcon(this.content.host, row, AboutIcons.external(this.style.secondaryText));

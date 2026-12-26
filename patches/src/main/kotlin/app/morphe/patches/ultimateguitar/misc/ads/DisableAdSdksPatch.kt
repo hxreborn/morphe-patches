@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.ads.removeMobileAdsInitProviderPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.ultimateguitar.misc.pairip.restoreVirtualizedMethodsPatch
 import app.morphe.util.asSequence
 import app.morphe.util.removeFromParent
@@ -33,7 +34,12 @@ val disableAdSdksPatch = patch(
     description = "Stops AdMob, AppLovin, Unity Ads, Vungle and Facebook Audience Network from starting with the app.",
 ) {
     compatibleWith(AppCompatibilities.ULTIMATE_GUITAR)
-    dependsOn(restoreVirtualizedMethodsPatch, removePairipProtectionPatch, removeMobileAdsInitProviderPatch)
+    dependsOn(
+        restoreVirtualizedMethodsPatch,
+        removePairipProtectionPatch,
+        removeMobileAdsInitProviderPatch,
+        spoofCertificateHeaderPatch,
+    )
 
     execute {
         document("AndroidManifest.xml").use { document ->

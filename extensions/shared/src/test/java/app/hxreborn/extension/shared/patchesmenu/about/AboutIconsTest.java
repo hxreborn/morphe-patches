@@ -40,7 +40,7 @@ public final class AboutIconsTest {
     public void everyIconDraws() {
         Drawable[] icons = { AboutIcons.info(Color.BLACK), AboutIcons.warning(Color.BLACK),
                 AboutIcons.checkCircle(Color.BLACK), AboutIcons.checklist(Color.BLACK), AboutIcons.history(Color.BLACK),
-                AboutIcons.bug(Color.BLACK), AboutIcons.heart(Color.BLACK), AboutIcons.sparkle(Color.BLACK),
+                AboutIcons.report(Color.BLACK), AboutIcons.coffee(Color.BLACK), AboutIcons.sparkle(Color.BLACK),
                 AboutIcons.wrench(Color.BLACK), AboutIcons.upArrow(Color.BLACK), AboutIcons.code(Color.BLACK),
                 AboutIcons.copy(Color.BLACK), AboutIcons.chevron(Color.BLACK), AboutIcons.expand(Color.BLACK) };
         for (Drawable icon : icons) {

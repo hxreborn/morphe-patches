@@ -138,7 +138,8 @@ final class HomeItemsPicker {
         SpannableStringBuilder sb = new SpannableStringBuilder(category.name).append(COUNT_GAP);
         int start = sb.length();
         sb.append(hiddenCount(count));
-        sb.setSpan(new ForegroundColorSpan(this.style.accent), start, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sb.setSpan(new ForegroundColorSpan(this.style.accentText), start, sb.length(),
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return sb;
     }
 

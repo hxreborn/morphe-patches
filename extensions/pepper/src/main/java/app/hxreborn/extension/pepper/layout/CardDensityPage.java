@@ -147,7 +147,7 @@ public final class CardDensityPage {
         }
         if (selectedRow != null && selectedRow.getBackground() instanceof RippleDrawable ripple
                 && ripple.getDrawable(0) instanceof GradientDrawable surface) {
-            surface.setColor(this.style.secondaryContainer);
+            surface.setColor(this.style.tonalContainer);
         }
         this.preview.show(selected);
     }

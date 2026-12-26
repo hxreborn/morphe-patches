@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.tradingview.settings;
 
+import java.util.List;
+
 import android.app.Activity;
 import hx.testing.AboutAssertions;
 import hx.testing.AboutInfoShadow;
@@ -37,6 +39,7 @@ import org.robolectric.annotation.Implements;
 
 import app.hxreborn.extension.shared.patchesmenu.about.SwitchState;
 import app.hxreborn.extension.tradingview.PatchSettings;
+import app.hxreborn.extension.tradingview.chart.ChartRefreshRate;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 33, shadows = { AboutInfoShadow.class, PatchesMenuAboutTest.CommunityMenuRowsAndAdsApplied.class,
@@ -48,6 +51,8 @@ public final class PatchesMenuAboutTest {
     private static final String MENU_ROWS_PATCH = "Hide menu rows";
 
     private static final String ADS_PATCH = "Hide ads";
+
+    private static final String CHART_REFRESH_ROW = "Chart refresh speed";
 
     private final Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
 
@@ -92,6 +97,58 @@ public final class PatchesMenuAboutTest {
         PatchSettings.setEnabled(this.activity, PatchSettings.HIDE_RATE_US, true);
         this.menu.createContent();
         Assert.assertEquals(SwitchState.ON, AboutAssertions.switchState(this.menu, MENU_ROWS_PATCH));
+    }
+
+    @Test
+    public void chartRefreshRowNeedsUnlockChartFeatures() {
+        Assert.assertFalse(ViewTexts.texts(this.menu.createContent()).contains(CHART_REFRESH_ROW));
+    }
+
+    @Test
+    @Config(shadows = UnlockChartFeaturesApplied.class)
+    public void chartRefreshRowShowsTheSavedSpeed() {
+        Assert.assertTrue(ViewTexts.texts(this.menu.createContent())
+            .containsAll(List.of(CHART_REFRESH_ROW, ChartRefreshRate.EVERY_SECOND.label())));
+
+        PatchSettings.setChartRefreshRate(this.activity, ChartRefreshRate.EVERY_10_SECONDS);
+
+        Assert
+            .assertTrue(ViewTexts.texts(this.menu.createContent()).contains(ChartRefreshRate.EVERY_10_SECONDS.label()));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void menuListsSectionsAndRowsInOrder() {
+        List<String> expected = List.of("Appearance", "materialYouColors", "Chart", CHART_REFRESH_ROW, "Interface",
+                "hideCommunityTab", "hideBrokerUi", "hideMindsIdeasTabs", "hideWatchlistBar", "floatingNavigationBar",
+                "Menu tab", "showUltimateBadge", "Hide Refer a friend", "Hide Rate us");
+        List<String> texts = ViewTexts.texts(this.menu.createContent());
+
+        texts.retainAll(expected);
+
+        Assert.assertEquals(expected, texts);
+    }
+
+    @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
+    @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
+    public static final class EveryPatchApplied {
+
+        @Implementation
+        protected static String metadata(String key, boolean description) {
+            return description ? "Description." : key;
+        }
+
+    }
+
+    @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
+    @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
+    public static final class UnlockChartFeaturesApplied {
+
+        @Implementation
+        protected static String metadata(String key, boolean description) {
+            return AppliedPatches.UNLOCK_CHART_FEATURES.equals(key) ? "Unlock chart features" : null;
+        }
+
     }
 
     @Implements(value = AppliedPatches.class, isInAndroidSdk = false)

@@ -59,10 +59,6 @@ private const val ROW_DEFAULTS_INDEX = 4
 
 private const val ROW_RECEIVER_REGISTERS = 1
 
-private const val MESSAGE_PARAMETER_INDEX = 0
-
-private const val USER_SESSION_PARAMETER_INDEX = 1
-
 private const val HOST_ITEM_REGISTERS = 9
 
 internal const val ICON_STUB_REGISTERS = 1
@@ -86,7 +82,7 @@ internal val messageMenuHookPatch: Patch = patch {
     execute {
         val row = hostRow()
         val messageType = MessageTextFingerprint.classDef.type
-        val sessionType = sessionType(messageType)
+        val sessionType = ChatSessionFingerprint.originalClassDef.type
 
         fillRowStubs(row, messageType)
         implementHostClickInterface(row.clickType)
@@ -112,24 +108,6 @@ private fun hostRow(): HostRow {
         parameters[ROW_CLICK_INDEX],
         select.method.literalWrittenTo(defaultsRegister, constructorCall.index),
     )
-}
-
-internal fun userSessionType(): String =
-    UserMenuItemsFingerprint.method.parameterTypes[USER_SESSION_PARAMETER_INDEX].toString()
-
-private fun sessionType(messageType: String): String {
-    val user = UserMenuItemsFingerprint.method
-    val sessionType = user.parameterTypes[USER_SESSION_PARAMETER_INDEX].toString()
-    if (user.parameterTypes[MESSAGE_PARAMETER_INDEX] != messageType || sessionType == messageType ||
-        !sessionType.startsWith("L")
-    ) {
-        throw PatchException("User menu builder has unexpected parameters: ${user.parameterTypes}")
-    }
-    val sessionParameters = AssistantMenuItemsFingerprint.method.parameterTypes.count { it == sessionType }
-    if (sessionParameters != 1) {
-        throw PatchException("Assistant menu builder has $sessionParameters session parameters, expected 1")
-    }
-    return sessionType
 }
 
 private fun rowArgumentRegister(index: Int) = ROW_RECEIVER_REGISTERS + index

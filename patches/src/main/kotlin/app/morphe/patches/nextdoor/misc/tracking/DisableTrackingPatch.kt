@@ -16,6 +16,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
 import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 
 @Suppress("unused")
@@ -26,7 +27,7 @@ val disableTrackingPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.NEXTDOOR)
 
-    dependsOn(disableAnalyticsCollectionPatch, deactivateFirebaseAnalyticsPatch)
+    dependsOn(disableAnalyticsCollectionPatch, deactivateFirebaseAnalyticsPatch, spoofCertificateHeaderPatch)
 
     execute {
         SentryInitFingerprint.method.returnEarly()

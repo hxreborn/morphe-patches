@@ -32,7 +32,9 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 final class AboutLinks {
 
-    static final String GITHUB_URL = "https://github.com/hxreborn/morphe-patches";
+    static final String AUTHOR_URL = "https://github.com/hxreborn";
+
+    static final String GITHUB_URL = AUTHOR_URL + "/morphe-patches";
 
     static final String CHANGELOG_URL = "https://github.com/hxreborn/morphe-patches/releases";
 

@@ -1,4 +1,6 @@
 app/hxreborn/extension/bereal/camera/CameraScreenState
+app/hxreborn/extension/bereal/settings/BeRealSection
+app/hxreborn/extension/bereal/settings/BeRealSwitch
 app/hxreborn/extension/bereal/settings/ColumnLayout
 app/hxreborn/extension/bereal/settings/ConfirmDialog
 app/hxreborn/extension/bereal/location/Coordinates
@@ -32,16 +34,13 @@ app/hxreborn/extension/bereal/location/OsmTileLoadListener
 app/hxreborn/extension/bereal/location/OsmTiles
 app/hxreborn/extension/bereal/location/OsmTiles$1
 app/hxreborn/extension/bereal/settings/PageHost
-app/hxreborn/extension/bereal/settings/PatchCatalog
 app/hxreborn/extension/bereal/settings/PatchContext
 app/hxreborn/extension/bereal/settings/PatchContext$1
-app/hxreborn/extension/bereal/settings/PatchGroup
-app/hxreborn/extension/bereal/settings/PatchGroup$Kind
-app/hxreborn/extension/bereal/settings/PatchGroup$Row
 app/hxreborn/extension/bereal/PatchSettings
+app/hxreborn/extension/bereal/settings/PatchInclusion
+app/hxreborn/extension/bereal/settings/PatchText
 app/hxreborn/extension/bereal/settings/PatchSummary
 app/hxreborn/extension/bereal/settings/PatchesSettingsActivity
-app/hxreborn/extension/bereal/settings/PatchesSettingsActivity$SettingsPanel
 app/hxreborn/extension/bereal/gallery/PickSelection
 app/hxreborn/extension/bereal/gallery/PickSelection$Side
 app/hxreborn/extension/bereal/gallery/RecentPhotos
@@ -49,13 +48,8 @@ app/hxreborn/extension/bereal/camera/RetakeCount
 app/hxreborn/extension/bereal/camera/RetakeCountActivity
 app/hxreborn/extension/bereal/camera/RetakeCountActivity$1
 app/hxreborn/extension/bereal/location/SearchIconDrawable
-app/hxreborn/extension/bereal/settings/SettingsPages
-app/hxreborn/extension/bereal/settings/SettingsPages$1
 app/hxreborn/extension/bereal/settings/SettingsRows
 app/hxreborn/extension/bereal/settings/SettingsRows$1
-app/hxreborn/extension/bereal/settings/SettingsRows$2
-app/hxreborn/extension/bereal/settings/SettingsRows$3
-app/hxreborn/extension/bereal/settings/SettingsRows$Row
 app/hxreborn/extension/bereal/settings/SettingsSnapshot
 app/hxreborn/extension/bereal/settings/SettingsStyle
 app/hxreborn/extension/bereal/backup/BackupProgress
@@ -95,6 +89,7 @@ app/hxreborn/extension/bereal/fof/FriendsOfFriendsTab
 app/hxreborn/extension/bereal/header/BeFakeHeader
 app/hxreborn/extension/bereal/latelabel/LateLabel
 app/hxreborn/extension/bereal/promos/Promotions
+app/hxreborn/extension/bereal/promos/YearlyRecap
 app/hxreborn/extension/bereal/seen/ViewReceipts
 app/hxreborn/extension/bereal/streak/StreakPrompts
 app/hxreborn/extension/bereal/typing/TypingIndicator

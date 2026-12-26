@@ -55,11 +55,11 @@ final class ChatBackupsPage {
 
     private static final String FOLDER_ICON = "hx_viber_ic_start_folder";
 
-    private static final String INTERVAL_ICON = "hx_viber_ic_reset";
+    private static final String INTERVAL_ICON = "hx_viber_ic_auto_backup_interval";
 
-    private static final String KEEP_ICON = "hx_viber_ic_clear";
+    private static final String KEEP_ICON = "hx_viber_ic_chat_backup_to_file";
 
-    private static final String LAST_ICON = "hx_viber_ic_auto_backup_last";
+    private static final String LAST_ICON = "hx_viber_ic_keep_edit_history";
 
     private final PatchesSettingsActivity activity;
 
@@ -81,8 +81,19 @@ final class ChatBackupsPage {
     }
 
     void open() {
-        this.activity.openPage(create());
-        readUsage();
+        View page = create();
+        page.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(View view) {
+                view.removeOnAttachStateChangeListener(this);
+                readUsage();
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(View view) {
+            }
+        });
+        this.activity.openPage(page);
     }
 
     private void reload() {
@@ -124,8 +135,8 @@ final class ChatBackupsPage {
         column.addView(manual);
         column.addView(this.rows.sectionHeader(text("hx_viber_chat_backups_scheduled", "Scheduled")));
         column.addView(this.scheduled);
-        this.scheduledNote = this.rows.footerNote(column, text("hx_viber_auto_backup_note",
-                "Each backup is an unencrypted zip in Viber's local backup format"));
+        this.scheduledNote = this.rows.footerNote(column,
+                text("hx_viber_auto_backup_note", "Each backup is an unencrypted zip in Viber's local backup format"));
         fillScheduled();
         LargeTopAppBar appBar = this.style.largeTopAppBar(text("hx_viber_chat_backups_title", "Chat backups"),
                 this.activity::closePage, null);
@@ -150,12 +161,13 @@ final class ChatBackupsPage {
         this.scheduled.removeAllViews();
         int hours = PatchSettings.autoBackupHours();
         showScheduledNote();
-        this.rows.choiceRow(this.scheduled, INTERVAL_ICON, text("hx_viber_auto_backup_interval_title", "Interval"),
-                text("hx_viber_auto_backup_interval_summary", "Saves chats this often while Viber is open"),
-                BackupInterval.of(hours).label(this.activity),
-                this.activity.setting(PatchSettings.AUTO_BACKUP_HOURS, RestartPolicy.LIVE,
-                        PatchSettings::autoBackupHours),
-                this::showIntervalSelection);
+        TextView interval = this.rows
+            .choiceRow(this.scheduled, INTERVAL_ICON, text("hx_viber_auto_backup_interval_title", "Interval"),
+                    text("hx_viber_auto_backup_interval_summary", "Saves chats this often while Viber is open"),
+                    BackupInterval.of(hours).label(this.activity), this.activity
+                        .setting(PatchSettings.AUTO_BACKUP_HOURS, RestartPolicy.LIVE, PatchSettings::autoBackupHours),
+                    this::showIntervalSelection);
+        this.rows.showAsDefault(interval, hours <= 0);
         if (hours <= 0) {
             return;
         }
@@ -166,12 +178,13 @@ final class ChatBackupsPage {
         if (this.usage != null) {
             folder.setText(Formatter.formatShortFileSize(this.activity, this.usage.totalBytes()));
         }
-        this.rows.choiceRow(this.scheduled, KEEP_ICON, text("hx_viber_auto_backup_keep_title", "Maximum backups"),
+        TextView keep = this.rows.choiceRow(this.scheduled, KEEP_ICON,
+                text("hx_viber_auto_backup_keep_title", "Maximum backups"),
                 text("hx_viber_auto_backup_keep_summary", "Deletes older scheduled backups past this limit"),
-                BackupKeep.label(this.activity, PatchSettings.autoBackupKeep()),
-                this.activity.setting(PatchSettings.AUTO_BACKUP_KEEP, RestartPolicy.LIVE,
-                        PatchSettings::autoBackupKeep),
+                BackupKeep.label(this.activity, PatchSettings.autoBackupKeep()), this.activity
+                    .setting(PatchSettings.AUTO_BACKUP_KEEP, RestartPolicy.LIVE, PatchSettings::autoBackupKeep),
                 this::showKeepSelection);
+        this.rows.showAsDefault(keep, PatchSettings.autoBackupKeep() == BackupKeep.DEFAULT);
         this.rows.valueRow(this.scheduled, LAST_ICON, text("hx_viber_auto_backup_last_title", "Last backup"),
                 lastBackupText());
     }

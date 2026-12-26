@@ -10,28 +10,30 @@ package app.morphe.patches.bereal.misc.promos
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val COMPOSER = "Landroidx/compose/runtime/Composer;"
 private const val MODIFIER = "Landroidx/compose/ui/Modifier;"
 
-internal object YearRecapWidgetToStringFingerprint : Fingerprint(
-    name = "toString",
+internal object YearRecapWidgetContentTypeFingerprint : Fingerprint(
+    name = "getContentType",
     returnType = "Ljava/lang/String;",
     parameters = emptyList(),
-    strings = listOf("Recap2025(shouldDisplay="),
+    filters = listOf(string("recap_20", StringComparisonType.STARTS_WITH)),
 )
 
 internal fun yearRecapWidgetConstructorFingerprint(widgetType: String) = Fingerprint(
     definingClass = widgetType,
     name = "<init>",
-    parameters = listOf("Z"),
+    custom = { method, _ -> method.parameterTypes.firstOrNull() == "Z" },
 )
 
 internal object MonthlyRecapWidgetToStringFingerprint : Fingerprint(
@@ -86,4 +88,12 @@ internal object MusicButtonFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L", "Z", "L", "L", COMPOSER, "I"),
     strings = listOf("music"),
+)
+
+internal object YearlyRecapExperimentFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        string("yearly-recap-2026"),
+        methodCall(name = "<init>", parameters = List(6) { "Z" }),
+    ),
 )

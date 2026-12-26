@@ -340,7 +340,7 @@ final class SplitTunnelingRuleEditor {
         chip.setOrientation(LinearLayout.HORIZONTAL);
         chip.setGravity(Gravity.CENTER_VERTICAL);
         chip.setMinimumHeight(dp(TOUCH_TARGET_DP));
-        chip.setPadding(dp(12), 0, dp(4), 0);
+        chip.setPaddingRelative(dp(12), 0, dp(4), 0);
         final GradientDrawable background = new GradientDrawable();
         background.setCornerRadius(dp(TOUCH_TARGET_DP / 2));
         background.setColor(PatchesTheme.backgroundSecondary(this.activity));
@@ -356,7 +356,7 @@ final class SplitTunnelingRuleEditor {
         action.setGravity(Gravity.CENTER);
         action.setMinimumWidth(dp(TOUCH_TARGET_DP));
         action.setMinimumHeight(dp(TOUCH_TARGET_DP));
-        action.setContentDescription(word);
+        action.setContentDescription((selected ? "Remove " : "Add ") + word);
         chip.addView(action, wrapContent());
         chip.setOnClickListener((ignored) -> showWordApps(word));
         action.setOnClickListener((ignored) -> {
@@ -658,7 +658,9 @@ final class SplitTunnelingRuleEditor {
                 }
                 final int childLeft = x + params.leftMargin;
                 final int childTop = y + params.topMargin;
-                child.layout(childLeft, childTop, childLeft + child.getMeasuredWidth(),
+                final int placedLeft = (getLayoutDirection() == LAYOUT_DIRECTION_RTL)
+                        ? width - childLeft - child.getMeasuredWidth() : childLeft;
+                child.layout(placedLeft, childTop, placedLeft + child.getMeasuredWidth(),
                         childTop + child.getMeasuredHeight());
                 x += childWidth;
                 rowHeight = Math.max(rowHeight, childHeight);

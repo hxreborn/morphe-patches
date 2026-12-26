@@ -37,12 +37,13 @@ public final class StatisticsRow {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.chatStatisticsName();
+        String name = AppliedPatches.name(AppliedPatches.CHAT_STATISTICS);
         menu.rows().patchStates().report(name, true);
         String title = MenuStrings.patchName(activity, name);
         menu.rows()
             .actionRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.chatStatisticsDescription()),
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.description(AppliedPatches.CHAT_STATISTICS)),
                     () -> new StatisticsDialog(activity, menu.style()).show(title));
     }
 

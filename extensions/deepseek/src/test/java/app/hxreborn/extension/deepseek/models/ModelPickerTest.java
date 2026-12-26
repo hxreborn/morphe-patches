@@ -103,8 +103,8 @@ public final class ModelPickerTest {
     public static final class AppliedShowExpertAndVisionModels {
 
         @Implementation
-        protected static boolean showExpertAndVisionModels() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.SHOW_EXPERT_AND_VISION_MODELS.equals(key)) ? key : null;
         }
 
     }

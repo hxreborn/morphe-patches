@@ -201,7 +201,9 @@ public final class ToolOptionsActivity extends HostScreenActivity {
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         sliderParams.setMarginStart(dp(CONTROL_GAP_DP));
         row.addView(slider, sliderParams);
-        final TextView label = text(value.describe(position), BODY_MEDIUM, this.palette.accent);
+        final String described = value.describe(position);
+        slider.setContentDescription(title + ". " + described);
+        final TextView label = text(described, BODY_MEDIUM, this.palette.accent);
         label.setGravity(Gravity.END);
         label.setSingleLine(true);
         label.setMinWidth(dp(VALUE_WIDTH_DP));
@@ -209,7 +211,11 @@ public final class ToolOptionsActivity extends HostScreenActivity {
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         labelParams.setMarginStart(dp(CONTROL_GAP_DP));
         row.addView(label, labelParams);
-        slider.setListener((next) -> label.setText(value.describe(next)));
+        slider.setListener((next) -> {
+            final String moved = value.describe(next);
+            label.setText(moved);
+            slider.setContentDescription(title + ". " + moved);
+        });
     }
 
     private void numberRow(String title, String key, int fallback, int min, int max) {
@@ -224,9 +230,22 @@ public final class ToolOptionsActivity extends HostScreenActivity {
             } catch (NumberFormatException ex) {
                 this.preferences.edit().remove(key).apply();
             }
+            field.setError(outOfRange(text, min, max) ? String.format(Locale.US, "%d-%d", min, max) : null);
         }));
         row.addView(field,
                 new LinearLayout.LayoutParams(dp(NUMBER_FIELD_WIDTH_DP), ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    private static boolean outOfRange(String text, int min, int max) {
+        if (text.isEmpty()) {
+            return false;
+        }
+        try {
+            final int value = Integer.parseInt(text);
+            return value < min || value > max;
+        } catch (NumberFormatException ex) {
+            return true;
+        }
     }
 
     private void serverRow(String title, String key) {

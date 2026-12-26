@@ -63,7 +63,7 @@ public class FolderedGroupsTest {
     public void createConversations() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
         PatchSettings.resetToDefaults();
-        PatchSettings.setEnabled(PatchSetting.HIDE_FOLDERED_GROUPS.key, true);
+        PatchSettings.setEnabled(PatchSetting.HIDE_FOLDERED_GROUPS.id, true);
         FolderedGroups.selectFolder(ALL_TAB);
         this.database = SQLiteDatabase.create(null);
         this.database.execSQL("CREATE TABLE conversations (_id INTEGER PRIMARY KEY, conversation_type INTEGER,"
@@ -176,7 +176,7 @@ public class FolderedGroupsTest {
 
     @Test
     public void leaveQueryUnchangedWhenSwitchIsOff() {
-        PatchSettings.setEnabled(PatchSetting.HIDE_FOLDERED_GROUPS.key, false);
+        PatchSettings.setEnabled(PatchSetting.HIDE_FOLDERED_GROUPS.id, false);
         Assert.assertSame(WHERE, FolderedGroups.filterSelection(WHERE));
         Assert.assertEquals(Arrays.asList(1L, 2L, 3L, 4L, 5L, 7L, 8L), readChats(WHERE));
     }
@@ -220,8 +220,8 @@ public class FolderedGroupsTest {
     public static final class AppliedFolderedGroups {
 
         @Implementation
-        public static boolean hideFolderedGroups() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "hideFolderedGroups".equals(key) ? "hideFolderedGroups" : null;
         }
 
     }

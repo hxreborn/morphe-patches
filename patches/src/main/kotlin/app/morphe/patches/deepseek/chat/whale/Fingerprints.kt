@@ -14,6 +14,7 @@ import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.deepseek.shared.composableKey
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -22,7 +23,7 @@ internal object ChatWelcomeLogoFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("I", "I", "L", "L", "Z"),
     filters = listOf(
-        string("ChatWelcomeLogo (ChatWelcomeLogo.kt:", StringComparisonType.STARTS_WITH),
+        composableKey(0x222fbc5b),
         methodCall(
             parameters = listOf("L", "Ljava/lang/Object;", "Landroidx/compose/ui/input/pointer/PointerInputEventHandler;"),
             returnType = "L",

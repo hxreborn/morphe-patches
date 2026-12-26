@@ -24,8 +24,6 @@ import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
-import app.morphe.util.ResourceGroup
-import app.morphe.util.copyResources
 import app.morphe.util.findElementByAttributeValueOrThrow
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
@@ -90,10 +88,6 @@ private fun hookPreferenceClick() {
 }
 
 private fun resolveMenuResources() {
-    copyResources(
-        "pepper",
-        ResourceGroup("drawable", "hx_pepper_ic_reset.xml"),
-    )
     mutableClassDefBy(PATCHES_SETTINGS_STYLE).apply {
         replaceResourceIdStubs(
             ResourceType.COLOR,

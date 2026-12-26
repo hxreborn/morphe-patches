@@ -42,21 +42,15 @@ public final class FloatingBarRows {
     private FloatingBarRows() {
     }
 
-    public static void add(PatchesMenuScreen screen, LinearLayout card, Runnable refresh) {
-        screen.rows()
+    public static void add(PatchesMenuScreen screen, LinearLayout card) {
+        LinearLayout floatingBar = screen.rows()
             .patchSwitchRow(card, SWITCH_ICON, AppliedPatches.name(AppliedPatches.FLOATING_NAVIGATION_BAR),
                     FloatingBarSetting.STYLED_SWITCH_DESCRIPTION, PatchSettings.floatingNavigationBar(),
                     screen.setting(PatchSettings.FLOATING_NAVIGATION_BAR, RestartPolicy.ON_LEAVE,
                             PatchSettings::floatingNavigationBar),
-                    (enabled) -> {
-                        PatchSettings.setFloatingNavigationBar(enabled);
-                        refresh.run();
-                    });
-        if (PatchSettings.floatingNavigationBar()) {
-            screen.rows()
-                .pageRow(card, PAGE_ICON, NavigationBarPage.TITLE, NavigationBarPage.summary(screen.activity()),
-                        () -> open(screen));
-        }
+                    PatchSettings::setFloatingNavigationBar);
+        NavigationBarPage.addRow(screen, card, floatingBar, PAGE_ICON, List.of(GlassSetting.values()),
+                () -> open(screen));
     }
 
     private static void open(PatchesMenuScreen screen) {

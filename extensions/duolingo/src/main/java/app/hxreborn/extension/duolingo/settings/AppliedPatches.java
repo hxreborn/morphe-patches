@@ -20,6 +20,10 @@
  */
 package app.hxreborn.extension.duolingo.settings;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 @SuppressWarnings("unused")
 public final class AppliedPatches {
 
@@ -31,6 +35,11 @@ public final class AppliedPatches {
 
     public static final String UNLIMITED_RAMPUP_TIME = "Unlimited RampUp time";
 
+    private static final List<String> KEYS = Collections
+        .unmodifiableList(Arrays.asList("amoledDarkTheme", "disableDynamicAppIcon", "disableTracking",
+                "enableDebugMode", "linearLessonProgress", "preventScreenshotDetection", "skipCollectedPuzzlePieces",
+                "skipLessonWidgetPromos", "unlimitedRampUpTime", "unlockPremium"));
+
     private AppliedPatches() {
     }
 
@@ -38,88 +47,20 @@ public final class AppliedPatches {
         return null;
     }
 
-    static boolean isApplied(String key) {
+    public static List<String> keys() {
+        return KEYS;
+    }
+
+    public static boolean isApplied(String key) {
         return name(key) != null;
     }
 
-    static String name(String key) {
+    public static String name(String key) {
         return metadata(key, false);
     }
 
-    static String description(String key) {
+    public static String description(String key) {
         return metadata(key, true);
-    }
-
-    public static boolean unlockPremium() {
-        return isApplied("unlockPremium");
-    }
-
-    public static boolean disableDynamicAppIcon() {
-        return isApplied("disableDynamicAppIcon");
-    }
-
-    public static boolean enableDebugMode() {
-        return isApplied("enableDebugMode");
-    }
-
-    public static boolean unlimitedRampUpTime() {
-        return isApplied("unlimitedRampUpTime");
-    }
-
-    public static String unlockPremiumDescription() {
-        return description("unlockPremium");
-    }
-
-    public static String unlockPremiumName() {
-        return name("unlockPremium");
-    }
-
-    public static String disableDynamicAppIconName() {
-        return name("disableDynamicAppIcon");
-    }
-
-    public static String disableDynamicAppIconDescription() {
-        return description("disableDynamicAppIcon");
-    }
-
-    public static String enableDebugModeDescription() {
-        return description("enableDebugMode");
-    }
-
-    public static String enableDebugModeName() {
-        return name("enableDebugMode");
-    }
-
-    public static String unlimitedRampUpTimeName() {
-        return name("unlimitedRampUpTime");
-    }
-
-    public static String unlimitedRampUpTimeDescription() {
-        return description("unlimitedRampUpTime");
-    }
-
-    public static String amoledDarkThemeName() {
-        return name("amoledDarkTheme");
-    }
-
-    public static String preventScreenshotDetectionName() {
-        return name("preventScreenshotDetection");
-    }
-
-    public static String skipCollectedPuzzlePiecesName() {
-        return name("skipCollectedPuzzlePieces");
-    }
-
-    public static String skipLessonWidgetPromosName() {
-        return name("skipLessonWidgetPromos");
-    }
-
-    public static String linearLessonProgressName() {
-        return name("linearLessonProgress");
-    }
-
-    public static String disableTrackingName() {
-        return name("disableTracking");
     }
 
 }

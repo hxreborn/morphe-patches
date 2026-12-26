@@ -154,6 +154,16 @@ public final class MailSettings implements AppSettings {
     }
 
     @Override
+    public String generalSummary() {
+        return "Accounts, deletion, lists and upgrades";
+    }
+
+    @Override
+    public String layoutSummary() {
+        return "Subscription and problem report entries";
+    }
+
+    @Override
     public boolean hasLayoutComponents() {
         return SidebarEntries.isPatched();
     }

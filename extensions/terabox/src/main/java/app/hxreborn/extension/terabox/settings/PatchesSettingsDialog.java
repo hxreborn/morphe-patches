@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.terabox.settings;
 
+import java.util.Arrays;
 import java.util.Collection;
 
 import android.app.Activity;
@@ -35,18 +36,18 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 import app.hxreborn.extension.terabox.PatchSettings;
 import app.hxreborn.extension.terabox.navigation.NavigationTab;
 import app.hxreborn.extension.terabox.navigation.StartPage;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
-
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
     private static final int CONFIRMATION_MAX_WIDTH_DP = 360;
 
@@ -63,6 +64,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private final Dialog dialog;
 
     private final ScrollView scroll;
+
+    private TextView startPageValue;
 
     PatchesSettingsDialog(Activity activity) {
         this(activity, new SettingsStyle(activity));
@@ -102,60 +105,33 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     @Override
     protected View createContent() {
-        LinearLayout column = new LinearLayout(this.activity);
-        column.setOrientation(LinearLayout.VERTICAL);
-        int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
-        column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
-        LinearLayout navigation = this.rows.card();
-        if (AppliedPatches.startPage()) {
-            this.rows.choiceRow(navigation, "hx_terabox_ic_start_page", AppliedPatches.startPageName(),
-                    START_PAGE_DESCRIPTION, StartPage.saved().label,
+        SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
+        LinearLayout navigation = cards.card(SettingSection.NAVIGATION);
+        addStartPageRow(navigation);
+        addNavigationTabRows(navigation);
+        for (PatchSetting patchSetting : PatchSetting.values()) {
+            cards.addSwitch(patchSetting.section, patchSetting);
+        }
+        return createSectionedContent(cards.sections(), () -> confirmReset(PatchSettings::resetToDefaults));
+    }
+
+    private void addStartPageRow(LinearLayout card) {
+        this.startPageValue = null;
+        if (AppliedPatches.isApplied("startPage")) {
+            this.startPageValue = this.rows.choiceRow(card, "hx_terabox_ic_start_page",
+                    AppliedPatches.name("startPage"), START_PAGE_DESCRIPTION, shownStartPage().label,
                     setting(StartPage.KEY, RestartPolicy.REQUIRED, StartPage::saved), this::chooseStartPage);
         }
-        if (AppliedPatches.hideNavigationButtons()) {
-            for (NavigationTab tab : NavigationTab.values()) {
-                this.rows.switchRow(navigation, tab.icon, tab.title(), tab.description(), tab.isHidden(),
-                        setting(tab.key(), RestartPolicy.REQUIRED, tab::isHidden), tab::setHidden);
-            }
+    }
+
+    private void addNavigationTabRows(LinearLayout card) {
+        if (!AppliedPatches.isApplied("hideNavigationButtons")) {
+            return;
         }
-        addSection(column, "Navigation", navigation);
-        LinearLayout home = this.rows.card();
-        addSwitch(home, AppliedPatches.hideHomeShortcuts(), AppliedPatches.hideHomeShortcutsName(),
-                AppliedPatches.HIDE_HOME_SHORTCUTS, AppliedPatches.hideHomeShortcutsDescription(),
-                "hx_terabox_ic_shortcuts", RestartPolicy.REQUIRED);
-        addSwitch(home, AppliedPatches.removeRecentPanel(), AppliedPatches.removeRecentPanelName(),
-                AppliedPatches.REMOVE_RECENT_PANEL, AppliedPatches.removeRecentPanelDescription(),
-                "hx_terabox_ic_recent", RestartPolicy.LIVE);
-        addSection(column, "Home", home);
-        LinearLayout backup = this.rows.card();
-        addSwitch(backup, AppliedPatches.showBackupCount(), AppliedPatches.showBackupCountName(),
-                AppliedPatches.SHOW_BACKUP_COUNT, "Shows remaining backup files", "hx_terabox_ic_backup",
-                RestartPolicy.REQUIRED);
-        addSection(column, "Backup", backup);
-        LinearLayout files = this.rows.card();
-        addSwitch(files, AppliedPatches.sortByOriginalDate(), AppliedPatches.sortByOriginalDateName(),
-                AppliedPatches.SORT_BY_ORIGINAL_DATE, AppliedPatches.sortByOriginalDateDescription(),
-                "hx_terabox_ic_sort", RestartPolicy.REQUIRED);
-        addSection(column, "Files", files);
-        LinearLayout videos = this.rows.card();
-        addSwitch(videos, AppliedPatches.hideVideoRecommendations(), AppliedPatches.hideVideoRecommendationsName(),
-                AppliedPatches.HIDE_VIDEO_RECOMMENDATIONS, AppliedPatches.hideVideoRecommendationsDescription(),
-                "hx_terabox_ic_video", RestartPolicy.LIVE);
-        addSwitch(videos, AppliedPatches.unlockPremium(), AppliedPatches.unlockPremiumName(),
-                AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.unlockPremiumDescription(), "hx_terabox_ic_premium",
-                RestartPolicy.LIVE);
-        addSection(column, "Videos", videos);
-        LinearLayout ads = this.rows.card();
-        addSwitch(ads, AppliedPatches.hideAds(), AppliedPatches.hideAdsName(), AppliedPatches.HIDE_ADS,
-                AppliedPatches.hideAdsDescription(), "hx_terabox_ic_ads", RestartPolicy.LIVE);
-        addSwitch(ads, AppliedPatches.hidePromotions(), AppliedPatches.hidePromotionsName(),
-                AppliedPatches.HIDE_PROMOTIONS, AppliedPatches.hidePromotionsDescription(), "hx_terabox_ic_promotions",
-                RestartPolicy.LIVE);
-        addSection(column, "Ads", ads);
-        column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
-                () -> refreshContent(this.scroll), this::requestRestartIfPending)));
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+        for (NavigationTab tab : NavigationTab.values()) {
+            this.rows.switchRow(card, tab.icon, tab.title(), tab.description(), tab.isHidden(),
+                    setting(tab.key(), RestartPolicy.REQUIRED, tab::isHidden), (hidden) -> setTabHidden(tab, hidden));
+        }
     }
 
     @Override
@@ -170,28 +146,29 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     @Override
     protected Collection<String> extraAppliedPatchNames() {
-        return AppliedPatches.patchNames();
+        return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
     }
 
-    private void addSwitch(LinearLayout card, boolean applied, String title, String key, String description,
-            String icon, RestartPolicy policy) {
-        if (!applied) {
-            return;
+    private static StartPage shownStartPage() {
+        return NavigationTab.HOME.isHidden() ? StartPage.FILES : StartPage.saved();
+    }
+
+    private void setTabHidden(NavigationTab tab, boolean hidden) {
+        tab.setHidden(hidden);
+        if (this.startPageValue != null) {
+            this.startPageValue.setText(shownStartPage().label);
         }
-        this.rows.patchSwitchRow(card, icon, title, description, PatchSettings.isEnabled(key),
-                setting(key, policy, () -> PatchSettings.isEnabled(key)),
-                (enabled) -> PatchSettings.setEnabled(key, enabled));
     }
 
     private void chooseStartPage(RestartSetting setting) {
-        StartPage current = StartPage.saved();
-        StartPage[] pages = StartPage.values();
+        StartPage current = shownStartPage();
+        StartPage[] pages = NavigationTab.HOME.isHidden() ? new StartPage[] { StartPage.FILES } : StartPage.values();
         String[] labels = new String[pages.length];
         for (int index = 0; index < pages.length; index++) {
             labels[index] = pages[index].label;
         }
-        AlertDialog chooser = new AlertDialog.Builder(this.activity).setTitle(AppliedPatches.startPageName())
-            .setSingleChoiceItems(labels, current.ordinal(), (dialog, which) -> {
+        AlertDialog chooser = new AlertDialog.Builder(this.activity).setTitle(AppliedPatches.name("startPage"))
+            .setSingleChoiceItems(labels, Arrays.asList(pages).indexOf(current), (dialog, which) -> {
                 dialog.dismiss();
                 if (pages[which] != current) {
                     StartPage.save(pages[which]);
@@ -202,14 +179,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             .setNegativeButton("Cancel", null)
             .show();
         styleConfirmation(chooser);
-    }
-
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(this.rows.sectionHeader(title));
-        column.addView(card);
     }
 
     @Override
@@ -243,13 +212,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 android.content.Context.MODE_PRIVATE), PatchSettings.LOG_TAG);
     }
 
-    @SuppressWarnings("deprecation")
     private void styleWindow(Window window) {
         window.setBackgroundDrawable(new ColorDrawable(this.style.screenBackground));
-        window.setStatusBarColor(this.style.screenBackground);
-        window.setNavigationBarColor(this.style.screenBackground);
-        int flags = this.activity.getWindow().getDecorView().getSystemUiVisibility();
-        window.getDecorView().setSystemUiVisibility(flags);
+        this.style.styleSystemBars(window);
     }
 
     @SuppressWarnings("deprecation")

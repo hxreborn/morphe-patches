@@ -41,6 +41,8 @@ public final class WishlistBridge {
 
     private static final Map<String, KeepaReply> PENDING = new HashMap<>();
 
+    private static final WishlistAutoSync AUTO_SYNC = new WishlistAutoSync(WishlistBridge::send);
+
     private static ValueCallback<String> keepa;
 
     private static int lastRequest;
@@ -50,6 +52,10 @@ public final class WishlistBridge {
 
     public static void connect(ValueCallback<String> receiver) {
         keepa = receiver;
+    }
+
+    public static void autoSync(Context context) {
+        AUTO_SYNC.startIfDue(context, new WishlistReader(context));
     }
 
     public static void answer(String id, String json) throws JSONException {
@@ -79,6 +85,11 @@ public final class WishlistBridge {
             .setClassName(context.getPackageName(), WishlistActivity.class.getName())
             .addFlags(
                     Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+    }
+
+    static void suspendKeepa(KeepaRequests requests) {
+        requests.send("suspend", new JSONObject(), (reply) -> {
+        });
     }
 
     static void send(String operation, JSONObject arguments, KeepaReply reply) {

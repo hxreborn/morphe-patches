@@ -173,6 +173,16 @@ public final class AvatarSwitchStyleDialog {
 
             final ValueAnimator loop = previewLoop(avatar);
             dialog.setOnDismissListener((ignored) -> loop.cancel());
+            avatar.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(View view) {
+                }
+
+                @Override
+                public void onViewDetachedFromWindow(View view) {
+                    loop.cancel();
+                }
+            });
             dialog.show();
             loop.start();
         }

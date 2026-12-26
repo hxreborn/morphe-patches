@@ -25,6 +25,7 @@ const script = fs.readFileSync(__dirname + '/../../main/js/tradingview-plan-limi
 
 const LIVE = 'widgetdata.tradingview.com';
 const REPLAY = 'history-data.tradingview.com';
+const PAGE = 'data.tradingview.com';
 const LIVE_SYMBOL = '={"currency-id":"USD","symbol":"NZDUSD"}';
 const REPLAY_SYMBOL = '={"replay":"rs_1","symbol":{"currency-id":"USD","symbol":"NZDUSD"}}';
 const POINT = 1766440799;
@@ -41,7 +42,9 @@ function loadScript() {
       super();
       this.url = url;
       this.sent = [];
+      window.onSocket?.(this);
     }
+    close() { setTimeout(() => this.dispatchEvent(new Event('close')), 0); }
     get onmessage() { return this.handler; }
     set onmessage(handler) { this.handler = handler; }
     send(data) { this.sent.push(...decode(data)); }
@@ -74,6 +77,121 @@ function openReplayBeforeStartPoint() {
   assert.deepStrictEqual(chart.sent('create_series'), [], 'series waits for the start point');
   return chart;
 }
+
+const REALTIME_UPDATES = { m: 'set_data_quality', p: ['high'] };
+
+withTimers('live chart hosts send updates in real time after every connect', () => {
+  const page = loadScript();
+  page.WEBSOCKET_HOST = PAGE;
+  for (const host of [LIVE, LIVE, PAGE]) {
+    const socket = new page.WebSocket('wss://' + host + '/socket.io/websocket');
+    assert.deepStrictEqual(socket.sent, [], host + ': nothing is sent before the socket opens');
+    socket.dispatchEvent(new Event('open'));
+    assert.deepStrictEqual(socket.sent, [REALTIME_UPDATES], host);
+  }
+});
+
+test('other hosts keep their own update pace', () => {
+  const page = loadScript();
+  for (const host of [REPLAY, 'prodata.tradingview.com']) {
+    const socket = new page.WebSocket('wss://' + host + '/socket.io/websocket');
+    socket.dispatchEvent(new Event('open'));
+    assert.deepStrictEqual(socket.sent, [], host);
+  }
+});
+
+function openLiveChart(refreshMs) {
+  const chart = openChart(LIVE);
+  window.hxChartRefreshMs = refreshMs;
+  chart.receive('series_completed', 'cs_1', 's1', 'streaming', 't1');
+  mock.timers.tick(1000);
+  chart.received.length = 0;
+  chart.tick = close => chart.receive('du', 'cs_1', { s1: { s: [{ i: 9, v: [60, 1, 1, 1, close, close * 10] }], t: 't1' } });
+  chart.closes = () => chart.received.filter(message => message.m === 'du').map(message => message.p[1].s1.s[0].v[4]);
+  return chart;
+}
+
+withTimers('without a chosen speed every update passes at once', () => {
+  const chart = openLiveChart(0);
+  chart.tick(1);
+  chart.tick(2);
+  assert.deepStrictEqual(chart.closes(), [1, 2]);
+});
+
+withTimers('a slower speed releases all updates together, the last one last', () => {
+  const chart = openLiveChart(5000);
+  let deliveries = 0;
+  const deliver = chart.socket.onmessage;
+  chart.socket.onmessage = event => { deliveries++; deliver(event); };
+  for (let elapsed = 500; elapsed <= 9500; elapsed += 100) {
+    mock.timers.tick(100);
+    if (elapsed % 1000 === 0) chart.tick(elapsed / 1000);
+  }
+  assert.deepStrictEqual(chart.closes(), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  assert.strictEqual(deliveries, 2);
+});
+
+withTimers('held updates arrive without another message', () => {
+  const chart = openLiveChart(5000);
+  chart.tick(1);
+  mock.timers.tick(3999);
+  assert.deepStrictEqual(chart.closes(), []);
+  mock.timers.tick(1);
+  assert.deepStrictEqual(chart.closes(), [1]);
+});
+
+withTimers('a new bar closes the last one on time', () => {
+  const chart = openLiveChart(10000);
+  chart.tick(1);
+  chart.receive('timescale_update', 'cs_1', { s1: { s: [{ i: 10, v: [120, 2, 2, 2, 2, 5] }] } }, { index: 10, changes: [120] });
+  assert.deepStrictEqual(chart.received.map(message => message.m), ['du', 'timescale_update']);
+});
+
+withTimers('indicator values that follow a new bar do not wait', () => {
+  const chart = openLiveChart(10000);
+  chart.receive('timescale_update', 'cs_1', { s1: { s: [{ i: 10, v: [120, 2, 2, 2, 2, 5] }] } }, { index: 10, changes: [120] });
+  mock.timers.tick(100);
+  chart.receive('du', 'cs_1', { st1: { st: [{ i: 10, v: [120, 2] }], t: 'st1' } });
+  assert.deepStrictEqual(chart.received.map(message => message.m), ['timescale_update', 'du']);
+  mock.timers.tick(1000);
+  chart.tick(3);
+  assert.deepStrictEqual(chart.received.length, 2, 'the next price update waits again');
+});
+
+withTimers('quotes, heartbeats and drawings do not wait', () => {
+  const chart = openLiveChart(10000);
+  const passed = [];
+  chart.socket.onmessage = event => passed.push(event.data);
+  chart.tick(1);
+  chart.receive('qsd', 'qs_1', { n: 'NZDUSD', s: 'ok', v: { lp: 1 } });
+  chart.socket.handler({ data: '~m~4~m~~h~7' });
+  assert.deepStrictEqual(passed, [encode('qsd', ['qs_1', { n: 'NZDUSD', s: 'ok', v: { lp: 1 } }]), '~m~4~m~~h~7']);
+  chart.receive('du', 'cs_1', { pointset_1: DRAWING });
+  assert.deepStrictEqual(decode(passed[2]).map(message => Object.keys(message.p[1])), [['s1'], ['pointset_1']]);
+});
+
+withTimers('returning to the fastest speed releases held updates', () => {
+  const chart = openLiveChart(10000);
+  chart.tick(1);
+  window.hxChartRefreshMs = 0;
+  chart.tick(2);
+  assert.deepStrictEqual(chart.closes(), [1, 2]);
+});
+
+withTimers('a closed connection drops its held updates', () => {
+  const chart = openLiveChart(5000);
+  chart.tick(1);
+  chart.socket.dispatchEvent(new Event('close'));
+  mock.timers.tick(5000);
+  assert.deepStrictEqual(chart.closes(), []);
+});
+
+withTimers('replay keeps its own pace', () => {
+  const chart = openReplayBeforeStartPoint();
+  window.hxChartRefreshMs = 10000;
+  chart.receive('du', 'cs_2', { s1: { s: [{ i: 9, v: [60, 1, 1, 1, 7, 1] }] } });
+  assert.deepStrictEqual(chart.received.filter(message => message.m === 'du').length, 1);
+});
 
 const localRange = (point, seconds) => `r,${point - seconds * 1500}:${point}`;
 
@@ -242,31 +360,48 @@ for (const [name, method, params] of [
   });
 }
 
-function openPage() {
+function openPage(reachable = {}) {
   const page = loadScript();
-  const network = { live: true, replay: true };
+  const network = { live: true, replay: true, page: true, connectMs: 300, ...reachable };
+  const hosts = { [LIVE]: 'live', [REPLAY]: 'replay', [PAGE]: 'page' };
+  page.onSocket = socket => {
+    const reachable = network[hosts[new URL(socket.url).host]];
+    if (reachable !== 'silent') setTimeout(() => socket.dispatchEvent(new Event(reachable ? 'open' : 'close')), network.connectMs);
+  };
+  page.WEBSOCKET_HOST = PAGE;
   const reached = [];
   const connection = {
     _suggestedHost: LIVE,
-    connected: true,
+    connected: network.live === true,
+    socket: null,
     listeners: [],
+    getHost() { return this._suggestedHost; },
     isConnected() { return this.connected; },
     on(event, listener) { if (event === 'disconnect') this.listeners.push(listener); },
     drop() {
-      if (!this.connected) return;
-      this.connected = false;
-      this.listeners.splice(0).forEach(listener => listener());
+      const { socket } = this;
+      this.socket = null;
+      if (this.connected) {
+        this.connected = false;
+        this.listeners.splice(0).forEach(listener => listener());
+      }
+      socket?.close();
     },
     disconnect() {
       clearTimeout(this.retry);
       this.drop();
     },
     connect() {
-      this.retry = setTimeout(() => {
-        this.connected = this._suggestedHost === LIVE ? network.live : network.replay;
-        if (!this.connected) this.retry = setTimeout(() => this.connect(), 5000);
-        else if (this.replaying) restoreReplay();
-      }, 300);
+      const socket = new page.WebSocket(`wss://${this._suggestedHost}/socket.io/websocket`);
+      this.socket = socket;
+      socket.addEventListener('open', () => {
+        if (this.socket !== socket) return;
+        this.connected = true;
+        if (this.replaying) restoreReplay();
+      });
+      socket.addEventListener('close', () => {
+        if (this.socket === socket) this.retry = setTimeout(() => this.connect(), 5000);
+      });
     },
     send(message) {
       if (this.connected) reached.push([this._suggestedHost, JSON.parse(message).m]);
@@ -282,14 +417,15 @@ function openPage() {
       send('replay_reset', 'rs_1', 'reset', POINT);
     }, 0);
   }
+  if (!connection.connected) connection.connect();
   return {
     network,
     connection,
     send,
     restoreReplay,
     reached: method => reached.filter(([, name]) => name === method).map(([host]) => host),
-    cut() {
-      network.live = network.replay = false;
+    cut(...hosts) {
+      hosts.forEach(host => { network[host] = false; });
       connection.drop();
       connection.connect();
     },
@@ -314,9 +450,9 @@ function startReplay() {
 for (const seconds of [4, 12, 17, 20, 28, 60]) {
   withTimers(`Replay comes back after ${seconds} s without network`, () => {
     const page = startReplay();
-    page.cut();
+    page.cut('live', 'replay', 'page');
     page.wait(seconds * 1000);
-    page.network.live = page.network.replay = true;
+    page.network.live = page.network.replay = page.network.page = true;
     page.wait(30000);
     assert.strictEqual(page.connection._suggestedHost, REPLAY);
     assert.deepStrictEqual(page.reached('replay_reset'), [REPLAY, REPLAY]);
@@ -325,9 +461,7 @@ for (const seconds of [4, 12, 17, 20, 28, 60]) {
 
 withTimers('unreachable replay server ends on the live server and refuses the start point', () => {
   const page = startReplay();
-  page.network.replay = false;
-  page.connection.drop();
-  page.connection.connect();
+  page.cut('replay');
   page.wait(40000);
   assert.strictEqual(page.connection._suggestedHost, LIVE);
   assert.deepStrictEqual(page.reached('replay_reset').slice(-1), [LIVE], 'request reaches the socket that refuses it');
@@ -352,6 +486,75 @@ withTimers('Replay closed right after opening keeps the live server', () => {
   page.wait(1000);
   assert.strictEqual(page.connection._suggestedHost, LIVE);
   assert.ok(page.connection.connected);
+});
+
+for (const [name, live, milliseconds] of [['refused', false, 1000], ['silent', 'silent', 7000]]) {
+  withTimers(`${name} live server hands the chart to the page server`, () => {
+    const page = openPage({ live });
+    page.wait(milliseconds);
+    assert.strictEqual(page.connection.getHost(), PAGE);
+    assert.ok(page.connection.connected);
+    page.wait(60000);
+    assert.strictEqual(page.connection.getHost(), PAGE, 'the live server is still unreachable');
+    page.network.live = true;
+    page.wait(31000);
+    assert.strictEqual(page.connection.getHost(), LIVE);
+    assert.ok(page.connection.connected);
+  });
+}
+
+withTimers('live server lost while the chart is open hands it to the page server', () => {
+  const page = openPage();
+  page.cut('live');
+  page.wait(1000);
+  assert.strictEqual(page.connection.getHost(), PAGE);
+  assert.ok(page.connection.connected);
+});
+
+withTimers('short interruption keeps the live server', () => {
+  const page = openPage({ connectMs: 4000 });
+  page.cut();
+  page.wait(10000);
+  assert.strictEqual(page.connection.getHost(), LIVE);
+  assert.ok(page.connection.connected);
+});
+
+withTimers('slow connection still opens', () => {
+  const page = openPage({ live: 'silent', page: 'silent' });
+  page.wait(5000);
+  page.network.live = page.network.page = true;
+  page.network.connectMs = 15000;
+  page.wait(60000);
+  assert.ok(page.connection.connected);
+});
+
+withTimers('chart comes back after both servers were unreachable', () => {
+  const page = openPage({ live: false, page: false });
+  page.wait(20000);
+  page.network.live = page.network.page = true;
+  page.wait(40000);
+  assert.strictEqual(page.connection.getHost(), LIVE);
+  assert.ok(page.connection.connected);
+});
+
+withTimers('Replay on the page server keeps its server and returns there', () => {
+  const page = openPage({ live: false });
+  page.wait(10000);
+  assert.strictEqual(page.connection.getHost(), PAGE);
+  page.connection.replaying = true;
+  page.send('replay_create_session', 'rs_1');
+  page.wait(1000);
+  page.network.live = true;
+  page.wait(60000);
+  assert.strictEqual(page.connection.getHost(), REPLAY);
+  page.network.live = page.connection.replaying = false;
+  page.send('replay_delete_session', 'rs_1');
+  page.wait(1000);
+  assert.strictEqual(page.connection.getHost(), PAGE);
+  assert.ok(page.connection.connected);
+  page.network.live = true;
+  page.wait(31000);
+  assert.strictEqual(page.connection.getHost(), LIVE);
 });
 
 for (const [name, replaySymbol, plainSymbol] of [

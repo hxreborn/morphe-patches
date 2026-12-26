@@ -28,6 +28,8 @@ import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 
+import app.hxreborn.extension.shared.patchesmenu.PathIcon;
+
 final class GplLogoDrawable extends Drawable {
 
     static final float VIEWPORT_WIDTH = 196f;

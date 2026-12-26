@@ -85,7 +85,8 @@ public final class PatchesMenuAboutTest {
         PatchSettings.setEnabled(AppliedPatches.UNLOCK_CUSTOMIZATIONS, false);
 
         // then
-        assertEquals(SwitchState.OFF, AboutAssertions.switchState(dialog, AppliedPatches.unlockCustomizationsName()));
+        assertEquals(SwitchState.OFF,
+                AboutAssertions.switchState(dialog, AppliedPatches.name(AppliedPatches.UNLOCK_CUSTOMIZATIONS_PATCH)));
     }
 
     @Test

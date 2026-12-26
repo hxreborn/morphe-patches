@@ -825,8 +825,8 @@ public class FineEqualizerTest {
     public static class AppliedFlagsShadow {
 
         @Implementation
-        protected static boolean localEqualizerPresets() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "localEqualizerPresets".equals(key) ? key : null;
         }
 
     }

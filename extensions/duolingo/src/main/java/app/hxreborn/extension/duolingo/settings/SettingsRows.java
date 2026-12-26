@@ -21,29 +21,19 @@
 package app.hxreborn.extension.duolingo.settings;
 
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
 import android.widget.LinearLayout;
 
-import app.hxreborn.extension.duolingo.PatchSettings;
-import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
-
-    private static final String RESET_ICON = "hx_duolingo_ic_reset";
 
     private final SettingsStyle style;
 
     SettingsRows(SettingsStyle style) {
         super(style.context, style);
         this.style = style;
-    }
-
-    @Override
-    protected int resetIconResource() {
-        return this.style.iconResource(RESET_ICON);
     }
 
     @Override
@@ -62,11 +52,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     @Override
-    protected LinearLayout.LayoutParams switchLayoutParams() {
-        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-    }
-
-    @Override
     protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
             LinearLayout.LayoutParams params) {
         SettingsStyle.Toggle toggle = new SettingsStyle.Toggle(this.style, checked);
@@ -78,19 +63,19 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         });
     }
 
-    void patchSwitchRow(LinearLayout card, String iconName, String key, String patchName, String description,
-            RestartSetting setting) {
-        boolean enabled = PatchSettings.isEnabled(key, PatchSettings.defaultEnabled(key));
-        LinearLayout row = super.patchSwitchRow(card, iconName, patchName, description, enabled, setting,
-                (checked) -> PatchSettings.setEnabled(key, checked));
+    @Override
+    protected LinearLayout createSwitchRow(LinearLayout card, int iconId, String title, String description,
+            boolean checked, SwitchChangeListener listener) {
+        LinearLayout row = super.createSwitchRow(card, iconId, title, description, checked, listener);
         row.setContentDescription(null);
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+        return row;
     }
 
     @Override
-    public void actionRow(LinearLayout card, String iconName, String title, String description, Runnable action) {
-        super.actionRow(card, iconName, title, description, action);
-        View row = card.getChildAt(card.getChildCount() - 1);
+    public LinearLayout actionRow(LinearLayout card, String iconName, String title, String description,
+            Runnable action) {
+        LinearLayout row = super.actionRow(card, iconName, title, description, action);
         row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override
             @SuppressWarnings("NullableProblems")
@@ -99,6 +84,7 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
                 info.setClassName(Button.class.getName());
             }
         });
+        return row;
     }
 
 }

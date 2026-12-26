@@ -21,14 +21,10 @@
 package app.hxreborn.extension.patreon.settings;
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
-
-    private static final String RESET_ICON = "hx_patreon_ic_reset";
 
     private final Context context;
 
@@ -41,34 +37,11 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     @Override
-    protected int resetIconResource() {
-        return this.style.iconResource(RESET_ICON);
-    }
-
-    @Override
     protected void attachSwitch(LinearLayout row, boolean checked, int accent,
             app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener listener, LinearLayout.LayoutParams params) {
         Switch toggle = new Switch(this.context);
-        toggle.setChecked(checked);
         this.style.styleSwitch(toggle);
-        toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
-        row.addView(toggle, params);
-        row.setOnClickListener((view) -> toggle.toggle());
-    }
-
-    @Override
-    protected LinearLayout createSwitchRow(LinearLayout card, String iconName, String title, String description,
-            boolean checked, app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener listener) {
-        LinearLayout row = super.createSwitchRow(card, iconName, title, description, checked, listener);
-        row.setContentDescription(null);
-        row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
-        ((Switch) row.getChildAt(row.getChildCount() - 1)).setContentDescription(title);
-        return row;
-    }
-
-    @Override
-    protected LinearLayout.LayoutParams switchLayoutParams() {
-        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        attachHostSwitch(row, toggle, checked, listener, params);
     }
 
 }

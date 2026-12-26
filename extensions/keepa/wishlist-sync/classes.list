@@ -13,6 +13,7 @@ app/hxreborn/extension/keepa/wishlist/SyncText
 app/hxreborn/extension/keepa/wishlist/SyncText$1
 app/hxreborn/extension/keepa/wishlist/Wishlist
 app/hxreborn/extension/keepa/wishlist/WishlistActivity
+app/hxreborn/extension/keepa/wishlist/WishlistAutoSync
 app/hxreborn/extension/keepa/wishlist/WishlistBridge
 app/hxreborn/extension/keepa/wishlist/WishlistItem
 app/hxreborn/extension/keepa/wishlist/WishlistLink

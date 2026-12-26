@@ -21,7 +21,9 @@
 package app.hxreborn.extension.proton.settings;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import android.annotation.SuppressLint;
@@ -42,9 +44,11 @@ import app.hxreborn.extension.proton.theme.AmoledTheme;
 import app.hxreborn.extension.proton.theme.PatchesTheme;
 import app.hxreborn.extension.shared.patchesmenu.ChoiceAction;
 import app.hxreborn.extension.shared.patchesmenu.LargeTopAppBar;
+import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
@@ -57,12 +61,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     public static final int ROW_SUMMARY_SP = 14;
 
     public static final float DISABLED_ROW_ALPHA = 0.5f;
-
-    private static final int SCREEN_INSET_DP = 16;
-
-    private static final int SCREEN_TOP_PADDING_DP = 0;
-
-    private static final int SCREEN_BOTTOM_PADDING_DP = 24;
 
     private static final int SWATCH_SIZE_DP = 26;
 
@@ -85,6 +83,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     private ScrollView content;
 
     private LargeTopAppBar largeTopAppBar;
+
+    private final Map<View, View> requiredSwitches = new LinkedHashMap<>();
 
     @Override
     protected void attachBaseContext(Context base) {
@@ -134,7 +134,15 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
     @Override
     protected View createContent() {
-        return new PatchesSettingsPanel(this).createContent();
+        final LinearLayout screen = MenuLayout.createColumn(this);
+        screen.setBackgroundColor(this.screenBackgroundColor);
+        screen.setOnApplyWindowInsetsListener(this::applySystemBarInsets);
+        this.content = new ScrollView(this);
+        style().fadeScrollEdges(this.content);
+        this.largeTopAppBar = addLargeTopAppBar(screen, this.content);
+        MenuLayout.addWeightedContent(screen, this.content);
+        recreateContent();
+        return screen;
     }
 
     @Override
@@ -165,72 +173,72 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         recreateContent();
     }
 
-    ScrollView prepareScreen(LinearLayout screen) {
-        screen.setBackgroundColor(this.screenBackgroundColor);
-        screen.setPadding(0, systemBarHeight("status_bar_height", 24), 0, systemBarHeight("navigation_bar_height", 0));
-        this.content = new ScrollView(this);
-        style().fadeScrollEdges(this.content);
-        this.largeTopAppBar = addLargeTopAppBar(screen, this.content);
-        return this.content;
-    }
-
     @Override
     public void recreateContent() {
-        if (this.content == null) {
-            return;
+        if (this.content != null) {
+            rebuildContent(this::showSections);
         }
+    }
 
+    private void showSections() {
         this.content.removeAllViews();
         rows().patchStates().clear();
-        final LinearLayout column = new LinearLayout(this);
-        column.setOrientation(LinearLayout.VERTICAL);
-        column.setPadding(dp(SCREEN_INSET_DP), dp(SCREEN_TOP_PADDING_DP), dp(SCREEN_INSET_DP),
-                dp(SCREEN_BOTTOM_PADDING_DP));
-
+        final SectionCards<ProtonSection> cards = new SectionCards<>(this, ProtonSection.class);
         final AppSettings appSettings = AppSettingsBinding.current();
+
         final List<View> generalRows = new ArrayList<>();
         appSettings.generalRows(this, generalRows);
         addUpgradePromotionRows(this, generalRows);
-        addSection(column, "General", generalRows);
+        addRows(cards.card(ProtonSection.GENERAL), generalRows);
 
         final List<View> layoutRows = new ArrayList<>();
         addNavigationRows(this, layoutRows);
         appSettings.layoutRows(this, layoutRows);
-        addSection(column, "Layout", layoutRows);
+        addRows(cards.card(ProtonSection.LAYOUT), layoutRows);
 
+        addRows(cards.card(ProtonSection.APPEARANCE), appearanceRows());
+
+        for (Map.Entry<View, View> required : this.requiredSwitches.entrySet()) {
+            rows().requires(required.getKey(), required.getValue());
+        }
+        this.requiredSwitches.clear();
+
+        final View column = createSectionedContent(cards.sections(), this::confirmSettingsReset);
+        this.content.addView(this.largeTopAppBar.wrapWithLargeTitle(column),
+                new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    private List<View> appearanceRows() {
         final List<View> appearanceRows = new ArrayList<>();
         addAccentColorRows(this, appearanceRows);
         if (AmoledTheme.isPatched()) {
-            appearanceRows.add(patchSwitchRow(PatchesIcons.DARK_MODE, AppliedPatches.amoledDarkThemeName(),
-                    AppliedPatches.amoledDarkThemeDescription(), AmoledTheme.isEnabled(),
-                    setting(AmoledTheme.KEY, RestartPolicy.REQUIRED, AmoledTheme::isEnabled), (enabled) -> {
-                        AmoledTheme.setEnabled(enabled);
-                        recreateContent();
-                    }));
-            if (AmoledTheme.isEnabled()) {
-                appearanceRows.add(switchRow(PatchesIcons.BRIGHTNESS_MEDIUM, "Dim raised surfaces",
-                        "Dims bars, cards, banners and sheets", AmoledTheme.isDimRaisedSurfacesEnabled(),
-                        setting(AmoledTheme.DIM_RAISED_SURFACES_KEY, RestartPolicy.REQUIRED,
-                                () -> PatchSettings.isEnabled(AmoledTheme.DIM_RAISED_SURFACES_KEY, false)),
-                        (enabled) -> AmoledTheme.setDimRaisedSurfacesEnabled(enabled)));
-            }
+            final View amoledRow = patchSwitchRow(PatchesIcons.DARK_MODE,
+                    AppliedPatches.name(AppliedPatches.AMOLED_DARK_THEME),
+                    AppliedPatches.description(AppliedPatches.AMOLED_DARK_THEME), AmoledTheme.isEnabled(),
+                    setting(AmoledTheme.KEY, RestartPolicy.REQUIRED, AmoledTheme::isEnabled), AmoledTheme::setEnabled);
+            final View dimRow = switchRow(PatchesIcons.BRIGHTNESS_MEDIUM, "Dim raised surfaces",
+                    "Dims bars, cards, banners and sheets", AmoledTheme.isDimRaisedSurfacesEnabled(),
+                    setting(AmoledTheme.DIM_RAISED_SURFACES_KEY, RestartPolicy.REQUIRED,
+                            () -> PatchSettings.isEnabled(AmoledTheme.DIM_RAISED_SURFACES_KEY, false)),
+                    AmoledTheme::setDimRaisedSurfacesEnabled);
+            appearanceRows.add(amoledRow);
+            appearanceRows.add(dimRow);
+            requireSwitch(dimRow, amoledRow);
         }
         if (MaterialSwitches.isPatched()) {
-            appearanceRows.add(patchSwitchRow(PatchesIcons.TOGGLE_ON, AppliedPatches.materialSwitchesName(),
-                    AppliedPatches.materialSwitchesDescription(), MaterialSwitches.isEnabled(),
-                    setting(MaterialSwitches.KEY, RestartPolicy.REQUIRED, MaterialSwitches::isEnabled),
-                    (enabled) -> MaterialSwitches.setEnabled(enabled)));
+            appearanceRows
+                .add(patchSwitchRow(PatchesIcons.TOGGLE_ON, AppliedPatches.name(AppliedPatches.MATERIAL_SWITCHES),
+                        AppliedPatches.description(AppliedPatches.MATERIAL_SWITCHES), MaterialSwitches.isEnabled(),
+                        setting(MaterialSwitches.KEY, RestartPolicy.REQUIRED, MaterialSwitches::isEnabled),
+                        MaterialSwitches::setEnabled));
         }
         addLoadingIndicatorRows(this, appearanceRows);
         addLauncherIconRows(this, appearanceRows);
-        addSection(column, "Appearance", appearanceRows);
+        return appearanceRows;
+    }
 
-        column.addView(rows().resetButton(this::confirmSettingsReset));
-
-        rows().addAboutSection(column, aboutRows());
-
-        this.content.addView(this.largeTopAppBar.wrapWithLargeTitle(column),
-                new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    public void requireSwitch(View row, View switchRow) {
+        this.requiredSwitches.put(row, switchRow);
     }
 
     @Override
@@ -267,7 +275,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     @Override
     public View switchRow(String iconName, String title, String summary, boolean checked, RestartSetting change,
             final CheckedChangeListener onChange) {
-        return switchRow(iconName, title, summary, checked, change, onChange, true);
+        final LinearLayout scratch = rows().card();
+        rows().switchRow(scratch, iconName, title, summary, checked, change, onChange::onCheckedChanged);
+        return detach(scratch);
     }
 
     @Override
@@ -276,19 +286,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         final LinearLayout scratch = rows().card();
         rows().patchSwitchRow(scratch, iconName, patchName, summary, checked, change, onChange::onCheckedChanged);
         return detach(scratch);
-    }
-
-    private View switchRow(String iconName, String title, String summary, boolean checked, RestartSetting change,
-            final CheckedChangeListener onChange, boolean enabled) {
-        final LinearLayout scratch = rows().card();
-        final LinearLayout row = rows().switchRow(scratch, iconName, title, summary, checked, change,
-                onChange::onCheckedChanged);
-        detach(scratch);
-        if (!enabled) {
-            row.setAlpha(DISABLED_ROW_ALPHA);
-            disable(row);
-        }
-        return row;
     }
 
     @Override
@@ -345,15 +342,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         return PatchesTheme.dpToPx(this, value);
     }
 
-    private static void disable(View view) {
-        view.setEnabled(false);
-        if (view instanceof ViewGroup group) {
-            for (int index = 0; index < group.getChildCount(); index++) {
-                disable(group.getChildAt(index));
-            }
-        }
-    }
-
     private static View detach(LinearLayout scratch) {
         final View row = scratch.getChildAt(0);
         scratch.removeView(row);
@@ -367,16 +355,16 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         }
 
         column.addView(rows().sectionHeader(title));
-        addCard(column, sectionRows);
+        final LinearLayout card = rows().card();
+        addRows(card, sectionRows);
+        column.addView(card, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
-    private void addCard(LinearLayout column, List<View> cardRows) {
-        final LinearLayout group = rows().card();
-        for (View row : cardRows) {
-            rows().addRow(group, row);
+    private void addRows(LinearLayout card, List<View> sectionRows) {
+        for (View row : sectionRows) {
+            rows().addRow(card, row);
         }
-        column.addView(group, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     private void confirmSettingsReset() {
@@ -389,12 +377,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
             }
             confirmRestartIfPending();
         });
-    }
-
-    @SuppressLint("DiscouragedApi")
-    private int systemBarHeight(String name, int fallbackDp) {
-        final int identifier = getResources().getIdentifier(name, "dimen", "android");
-        return (identifier > 0) ? getResources().getDimensionPixelSize(identifier) : dp(fallbackDp);
     }
 
 }

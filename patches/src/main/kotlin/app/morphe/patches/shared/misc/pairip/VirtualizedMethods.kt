@@ -20,7 +20,7 @@ import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-private const val VM_RUNNER = "Lcom/pairip/VMRunner;"
+internal const val VM_RUNNER = "Lcom/pairip/VMRunner;"
 private const val PAIRIP_PACKAGE = "Lcom/pairip/"
 
 private fun Method.callsVmRunner() = implementation?.instructions?.any {

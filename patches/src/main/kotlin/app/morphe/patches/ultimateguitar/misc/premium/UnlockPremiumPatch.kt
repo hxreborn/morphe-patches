@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.ultimateguitar.misc.pairip.restoreVirtualizedMethodsPatch
 import app.morphe.patches.shared.misc.extension.ultimateguitarUnlockPremiumExtensionPatch
 
@@ -24,7 +25,7 @@ val unlockPremiumPatch = patch(
     dependsOn(ultimateguitarUnlockPremiumExtensionPatch)
     compatibleWith(AppCompatibilities.ULTIMATE_GUITAR)
 
-    dependsOn(restoreVirtualizedMethodsPatch, removePairipProtectionPatch)
+    dependsOn(restoreVirtualizedMethodsPatch, removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         ResponseReceivedFingerprint.method.addInstructions(

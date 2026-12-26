@@ -54,6 +54,7 @@ internal class WishlistScriptEditsTest {
         for (edited in listOf(alone, wishlistFirst, accountsFirst)) {
             assertValidScript(edited)
             assertTrue("globalThis.hxKeepaWishlist.attach(this," in edited)
+            assertTrue("this.handleAppResume();globalThis.hxKeepaWishlist.resumed(this)" in edited)
         }
         for (edited in listOf(wishlistFirst, accountsFirst)) assertTrue("hxAccountsRuntime.attach(this," in edited)
         assertTrue("\"./src/app/services/network/web-socket-message.ts\"(" in bundle)
@@ -104,6 +105,15 @@ internal class WishlistScriptEditsTest {
     fun `runtime edit fails closed without the network module`() {
         val bundle = stock("bundle.mjs")
         val without = bundle.replace("\"./src/app/services/network/network.service.ts\"(", "\"./missing.ts\"(")
+
+        assertNotEquals(bundle, without)
+        assertFailsWith<PatchException> { wishlistBundle(without) }
+    }
+
+    @Test
+    fun `runtime edit fails closed without the resume listener`() {
+        val bundle = stock("bundle.mjs")
+        val without = bundle.replace("this._resumeHandler=()=>this.handleAppResume();", "")
 
         assertNotEquals(bundle, without)
         assertFailsWith<PatchException> { wishlistBundle(without) }

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.112.0",
+  "version": "1.113.0-dev.7",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -145,15 +145,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -170,12 +170,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -348,6 +348,18 @@
                 "ARMEABI_V7A": 1021747,
                 "X86_64": 1021747,
                 "X86": 1021747
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "7.50",
+              "versionCodes": {
+                "ARM64_V8A": 1021751,
+                "ARMEABI_V7A": 1021751,
+                "X86_64": 1021751,
+                "X86": 1021751
               },
               "isExperimental": false,
               "minSdk": 28,
@@ -2439,15 +2451,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -2464,12 +2476,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -2577,15 +2589,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -2602,12 +2614,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -2636,18 +2648,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -2656,6 +2656,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -2838,18 +2850,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -2858,6 +2858,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -2943,15 +2955,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -2968,12 +2980,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -3049,15 +3061,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -3074,12 +3086,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -3201,15 +3213,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -3226,12 +3238,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -3501,7 +3513,7 @@
     },
     {
       "name": "Clone app",
-      "description": "Installs Viber as a separate app with its own data. Also applies Spoof signature.",
+      "description": "Installs Viber as a separate app with its own data. The copy starts as a linked device when Link as secondary device is included. Also applies Spoof signature.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -4208,15 +4220,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -4233,12 +4245,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -4302,15 +4314,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -4327,12 +4339,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -4362,15 +4374,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -4387,12 +4399,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -4465,18 +4477,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -4485,6 +4485,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -4512,15 +4524,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -4537,12 +4549,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -4830,15 +4842,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -4855,12 +4867,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -4968,15 +4980,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -4993,12 +5005,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -5028,15 +5040,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -5053,12 +5065,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -5087,18 +5099,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -5107,6 +5107,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -5133,18 +5145,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -5153,6 +5153,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -5226,15 +5238,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -5251,12 +5263,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -6814,18 +6826,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -6834,6 +6834,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -7155,15 +7167,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -7180,12 +7192,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -7232,7 +7244,7 @@
     },
     {
       "name": "Disable telemetry",
-      "description": "Stops sending usage statistics and diagnostics to Proton.",
+      "description": "Stops sending usage statistics, crash reports and the install source.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -8135,15 +8147,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -8160,12 +8172,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -11208,18 +11220,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -11228,6 +11228,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -11459,15 +11471,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -11484,12 +11496,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -11780,18 +11792,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -11800,6 +11800,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -12009,15 +12021,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -12034,12 +12046,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -13482,15 +13494,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -13507,12 +13519,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -14198,15 +14210,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -14223,12 +14235,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -16085,7 +16097,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Google Drive backup and restore of Fusions work only with this patch. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Google Drive backup and restore of Fusions work only with this patch. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16122,7 +16134,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16132,7 +16144,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -16181,7 +16193,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16191,7 +16203,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16228,7 +16240,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16238,7 +16250,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -16287,7 +16299,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16297,7 +16309,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -16346,7 +16358,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16356,7 +16368,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16405,7 +16417,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16415,7 +16427,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16464,7 +16476,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16474,7 +16486,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -16511,7 +16523,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16521,7 +16533,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -16570,7 +16582,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16580,7 +16592,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -16641,7 +16653,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16651,7 +16663,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -16700,7 +16712,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16710,7 +16722,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Opens Chipolo with its map and Google sign-in on phones without Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Opens Chipolo with its map and Google sign-in on phones without Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -16747,7 +16759,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16757,7 +16769,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Shows the map and its price markers through MicroG. Requires MicroG 7, or MicroG 8 if selected in the options. It must match the device's architecture. The position dot also needs MicroG to have precise location access all the time. Price alerts keep using Google Play Services.",
+      "description": "Shows the map and its price markers through MicroG. Requires MicroG 8, or MicroG 7 if selected in the options. It must match the device's architecture. The position dot also needs MicroG to have precise location access all the time. Price alerts keep using Google Play Services.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -16794,7 +16806,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16804,7 +16816,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Opens DeepSeek on phones without Google Play Services and signs in with Google through MicroG. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Opens DeepSeek on phones without Google Play Services and signs in with Google through MicroG. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -16857,7 +16869,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16867,7 +16879,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -16904,7 +16916,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16914,7 +16926,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -16963,7 +16975,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -16973,7 +16985,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17022,7 +17034,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17032,7 +17044,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -17081,7 +17093,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17091,7 +17103,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -17117,6 +17129,18 @@
               "isExperimental": false,
               "minSdk": 28,
               "description": null
+            },
+            {
+              "version": "7.50",
+              "versionCodes": {
+                "ARM64_V8A": 1021751,
+                "ARMEABI_V7A": 1021751,
+                "X86_64": 1021751,
+                "X86": 1021751
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
             }
           ]
         }
@@ -17128,7 +17152,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17138,7 +17162,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17187,7 +17211,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17197,7 +17221,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -17246,7 +17270,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17256,7 +17280,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17330,7 +17354,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17340,7 +17364,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -17377,7 +17401,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17387,7 +17411,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -17424,7 +17448,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17434,7 +17458,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17483,7 +17507,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17493,7 +17517,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -17542,7 +17566,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17552,7 +17576,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17589,7 +17613,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17599,7 +17623,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -17648,7 +17672,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17658,7 +17682,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17695,7 +17719,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17705,7 +17729,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17742,7 +17766,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17752,7 +17776,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -17802,7 +17826,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17812,7 +17836,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Google Drive sync works only with this patch. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Google Drive sync works only with this patch. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17861,7 +17885,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17871,7 +17895,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in to Google accounts through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in to Google accounts through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -17920,7 +17944,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17930,7 +17954,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -17977,7 +18001,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -17987,7 +18011,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Receives push notifications through MicroG. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Receives push notifications through MicroG. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -18036,7 +18060,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18046,7 +18070,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -18095,7 +18119,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18105,7 +18129,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -18154,7 +18178,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18164,7 +18188,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -18213,7 +18237,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18223,7 +18247,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -18347,7 +18371,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18357,7 +18381,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -18394,7 +18418,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18404,7 +18428,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -18441,7 +18465,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18451,7 +18475,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -18488,7 +18512,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18498,7 +18522,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -18547,7 +18571,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18557,7 +18581,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -18606,7 +18630,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18616,7 +18640,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -18665,7 +18689,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18675,7 +18699,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -18712,7 +18736,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18722,7 +18746,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Google Drive backup and restore work only with this patch. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Google Drive backup and restore work only with this patch. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -18783,7 +18807,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18793,7 +18817,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -18840,7 +18864,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18850,7 +18874,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -18899,7 +18923,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -18909,7 +18933,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 7, or MicroG 8 if selected in the options.",
+      "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -18946,7 +18970,7 @@
           "description": "The MicroG that must be installed. MicroG 7 is app.revanced.android.gms. MicroG 8 is app.morphe.android.gms.",
           "required": true,
           "type": "kotlin.String",
-          "default": "7",
+          "default": "8",
           "values": {
             "MicroG 7": "7",
             "MicroG 8": "8"
@@ -24050,6 +24074,89 @@
       "options": []
     },
     {
+      "name": "Hide update and feedback prompts",
+      "description": "Hides update prompts, review requests, the connection feedback card and What's new.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ch.protonvpn.android",
+          "name": "Proton VPN",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.22.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 605220300,
+                "ARMEABI_V7A": 605220300,
+                "X86_64": 605220300,
+                "X86": 605220300
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "5.22.38.0",
+              "versionCodes": {
+                "ARM64_V8A": 605223800,
+                "ARMEABI_V7A": 605223800,
+                "X86_64": 605223800,
+                "X86": 605223800
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "ch.protonvpn.android.reproducible",
+          "name": "Proton VPN (F-Droid)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.22.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 605220300,
+                "ARMEABI_V7A": 605220300,
+                "X86_64": 605220300,
+                "X86": 605220300
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "5.22.38.0",
+              "versionCodes": {
+                "ARM64_V8A": 605223800,
+                "ARMEABI_V7A": 605223800,
+                "X86_64": 605223800,
+                "X86": 605223800
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide upgrade promotions",
       "description": "Hides the Pro button on the home screen, the Pro banner and promotions on the Me tab, free trial tips in the editor and on export, and Plans & billing in Settings. Closes subscription pages before they show.",
       "default": true,
@@ -24316,7 +24423,7 @@
     },
     {
       "name": "Hide upgrade promotions",
-      "description": "Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers.",
+      "description": "Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel, special offers and surveys.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -24906,15 +25013,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -24931,12 +25038,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -25952,15 +26059,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -25977,12 +26084,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -26012,15 +26119,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -26037,12 +26144,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -26101,7 +26208,7 @@
     },
     {
       "name": "Link as secondary device",
-      "description": "Links to your main Viber phone.",
+      "description": "Starts a new install as a device linked to your main Viber phone. Viber hides Add contact and Hide chat on linked devices.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -29907,15 +30014,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -29932,12 +30039,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -30365,15 +30472,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -30390,12 +30497,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -30550,18 +30657,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -30570,6 +30665,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -31930,18 +32037,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -31950,6 +32045,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -31976,18 +32083,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -31996,6 +32091,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -32323,18 +32430,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -32343,6 +32438,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -32850,6 +32957,18 @@
                 "ARMEABI_V7A": 1021747,
                 "X86_64": 1021747,
                 "X86": 1021747
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "7.50",
+              "versionCodes": {
+                "ARM64_V8A": 1021751,
+                "ARMEABI_V7A": 1021751,
+                "X86_64": 1021751,
+                "X86": 1021751
               },
               "isExperimental": false,
               "minSdk": 28,
@@ -34206,15 +34325,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -34231,12 +34350,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -34717,18 +34836,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -34737,6 +34844,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -35698,18 +35817,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -35718,6 +35825,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -35824,18 +35943,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -35844,6 +35951,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -35870,18 +35989,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -35890,6 +35997,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -36033,15 +36152,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -36058,12 +36177,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -36520,18 +36639,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -36540,6 +36647,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -37938,18 +38057,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -37958,6 +38065,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -38136,18 +38255,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -38156,6 +38263,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -38262,18 +38381,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -38282,6 +38389,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -38470,15 +38589,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -38495,12 +38614,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -38621,18 +38740,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -38641,6 +38748,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -39275,15 +39394,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -39300,12 +39419,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -39473,15 +39592,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -39498,12 +39617,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -39533,15 +39652,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -39558,12 +39677,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -40054,18 +40173,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "3.98.0",
-              "versionCodes": {
-                "ARM64_V8A": 3600852,
-                "ARMEABI_V7A": 3600852,
-                "X86_64": 3600852,
-                "X86": 3600852
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
               "version": "3.101.1",
               "versionCodes": {
                 "ARM64_V8A": 3606462,
@@ -40074,6 +40181,18 @@
                 "X86": 3606462
               },
               "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
               "minSdk": 26,
               "description": null
             }
@@ -40289,15 +40408,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -40314,12 +40433,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -40774,15 +40893,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -40799,12 +40918,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -42288,15 +42407,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -42313,12 +42432,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -43669,15 +43788,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -43694,12 +43813,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -43775,15 +43894,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -43800,12 +43919,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -43835,15 +43954,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -43860,12 +43979,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -43895,15 +44014,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -43920,12 +44039,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -44516,6 +44635,52 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock 2026 recap",
+      "description": "Shows your 2026 recap before BeReal turns it on for your account. Needs BeReal 3.105.1.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.bereal.ft",
+          "name": "BeReal",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#000000",
+          "signatures": [
+            "2efdbd738f3fdae901ecb96ead2d7b9b1ee6d2ceab911bdf7b1a3df812f3cfc4"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.101.1",
+              "versionCodes": {
+                "ARM64_V8A": 3606462,
+                "ARMEABI_V7A": 3606462,
+                "X86_64": 3606462,
+                "X86": 3606462
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -45792,7 +45957,7 @@
     },
     {
       "name": "Unlock chart features",
-      "description": "Unlocks layouts with up to 8 charts, more than 3 indicators per chart, bar replay on intraday timeframes and the Renko, Kagi, Point & Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan.",
+      "description": "Unlocks layouts with up to 8 charts, more than 3 indicators per chart, bar replay on intraday timeframes and the Renko, Kagi, Point & Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan. Live charts refresh every second, or at a slower speed you pick in the Patches menu.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -48386,6 +48551,18 @@
                 "ARMEABI_V7A": 1021747,
                 "X86_64": 1021747,
                 "X86": 1021747
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "7.50",
+              "versionCodes": {
+                "ARM64_V8A": 1021751,
+                "ARMEABI_V7A": 1021751,
+                "X86_64": 1021751,
+                "X86": 1021751
               },
               "isExperimental": false,
               "minSdk": 28,
@@ -53413,15 +53590,15 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
-              "minSdk": 32,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -53438,12 +53615,12 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.10.4",
+              "version": "2.11.1",
               "versionCodes": {
-                "ARM64_V8A": 310,
-                "ARMEABI_V7A": 310,
-                "X86_64": 310,
-                "X86": 310
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,

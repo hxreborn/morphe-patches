@@ -43,30 +43,33 @@ public final class PatchSettings {
     }
 
     public static boolean removeDistractions() {
-        return AppliedPatches.removeDistractions() && isEnabled(REMOVE_DISTRACTIONS, true);
+        return AppliedPatches.isApplied(AppliedPatches.REMOVE_DISTRACTIONS) && isEnabled(REMOVE_DISTRACTIONS, true);
     }
 
     public static boolean removePopups() {
-        return AppliedPatches.removePopups() && isEnabled(REMOVE_POPUPS, true);
+        return AppliedPatches.isApplied(AppliedPatches.REMOVE_POPUPS) && isEnabled(REMOVE_POPUPS, true);
     }
 
     public static boolean stopFirmwareReminders() {
-        return AppliedPatches.stopFirmwareReminders() && isEnabled(STOP_FIRMWARE_REMINDERS, true);
+        return AppliedPatches.isApplied(AppliedPatches.STOP_FIRMWARE_REMINDERS)
+                && isEnabled(STOP_FIRMWARE_REMINDERS, true);
     }
 
-    @SuppressWarnings("SameParameterValue")
-    static boolean isEnabled(String key, boolean fallback) {
+    public static boolean isEnabled(String key, boolean fallback) {
         SharedPreferences preferences = preferences();
         return (preferences != null) ? preferences.getBoolean(key, fallback) : fallback;
     }
 
-    public static void setEnabled(String key, boolean enabled) {
+    public static boolean setEnabled(String key, boolean enabled) {
         SharedPreferences preferences = preferences();
-        if (preferences != null) {
-            if (!preferences.edit().putBoolean(key, enabled).commit()) {
-                Log.e(LOG_TAG, "Patch switch could not be saved");
-            }
+        if (preferences == null) {
+            return false;
         }
+        boolean saved = preferences.edit().putBoolean(key, enabled).commit();
+        if (!saved) {
+            Log.e(LOG_TAG, "Patch switch could not be saved");
+        }
+        return saved;
     }
 
     @SuppressLint("ApplySharedPref")

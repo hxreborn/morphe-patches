@@ -9,11 +9,11 @@ package app.morphe.patches.deepseek.chat.details
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
-import app.morphe.patcher.string
+import app.morphe.patches.deepseek.chat.menu.ASSISTANT_MENU_ITEMS_KEY
+import app.morphe.patches.deepseek.shared.composableKey
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -53,10 +53,7 @@ internal object MessageRecordFingerprint : Fingerprint(
 internal object UsageRowFingerprint : Fingerprint(
     isStatic = true,
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.session.components.message_items.menu.buildAssistantMenuItems (ContextMenu.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        composableKey(ASSISTANT_MENU_ITEMS_KEY),
         resourceLiteral(ResourceType.STRING, "message_usage"),
         methodCall(
             name = "<init>",

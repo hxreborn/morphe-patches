@@ -92,7 +92,7 @@ public class PatchSettingsTest {
     @Test
     @Config(shadows = AppliedTypingBanner.class)
     public void restoreTypingBannerWithDisabledSwitch() {
-        PatchSettings.setEnabled(PatchSetting.REMOVE_TYPING_PRIVACY_BANNER.key, false);
+        PatchSettings.setEnabled(PatchSetting.REMOVE_TYPING_PRIVACY_BANNER.id, false);
         Assert.assertFalse(PatchSettings.removeTypingPrivacyBanner());
     }
 
@@ -129,7 +129,7 @@ public class PatchSettingsTest {
     @Test
     @Config(shadows = AppliedPlus.class)
     public void preserveTypingPrivacyWithDisabledPatch() {
-        PatchSettings.setEnabled(PatchSetting.UNLOCK_VIBER_PLUS.key, false);
+        PatchSettings.setEnabled(PatchSetting.UNLOCK_VIBER_PLUS.id, false);
         Assert.assertFalse(PatchSettings.unlockTypingPrivacy(false));
         Assert.assertTrue(PatchSettings.unlockTypingPrivacy(true));
     }
@@ -148,7 +148,7 @@ public class PatchSettingsTest {
     @Test
     @Config(shadows = AppliedOnlineStatusLimit.class)
     public void keepOnlineStatusChangeTimeWithDisabledPatch() {
-        PatchSettings.setEnabled(PatchSetting.REMOVE_ONLINE_STATUS_LIMIT.key, false);
+        PatchSettings.setEnabled(PatchSetting.REMOVE_ONLINE_STATUS_LIMIT.id, false);
         Assert.assertEquals(LAST_CHANGE_TIME, PatchSettings.lastOnlineChangeTime(LAST_CHANGE_TIME));
     }
 
@@ -166,7 +166,7 @@ public class PatchSettingsTest {
     @Test
     @Config(shadows = AppliedSnoozeChatsForever.class)
     public void keepSnoozeEndTimeWithDisabledPatch() {
-        PatchSettings.setEnabled(PatchSetting.SNOOZE_CHATS_FOREVER.key, false);
+        PatchSettings.setEnabled(PatchSetting.SNOOZE_CHATS_FOREVER.id, false);
         Assert.assertEquals(SNOOZE_END_TIME, PatchSettings.snoozeEndTime(SNOOZE_END_TIME));
     }
 
@@ -184,7 +184,7 @@ public class PatchSettingsTest {
     @Test
     @Config(shadows = AppliedMuteReactionSound.class)
     public void playReactionSoundWithDisabledPatch() {
-        PatchSettings.setEnabled(PatchSetting.MUTE_REACTION_SOUND.key, false);
+        PatchSettings.setEnabled(PatchSetting.MUTE_REACTION_SOUND.id, false);
         Assert.assertFalse(PatchSettings.muteReactionSound());
     }
 
@@ -193,8 +193,8 @@ public class PatchSettingsTest {
     public static class AppliedTypingBanner {
 
         @Implementation
-        protected static boolean removeTypingPrivacyBanner() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "removeTypingPrivacyBanner".equals(key) ? "removeTypingPrivacyBanner" : null;
         }
 
     }
@@ -204,8 +204,8 @@ public class PatchSettingsTest {
     public static class AppliedSnoozeChatsForever {
 
         @Implementation
-        protected static boolean snoozeChatsForever() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "snoozeChatsForever".equals(key) ? "snoozeChatsForever" : null;
         }
 
     }
@@ -215,8 +215,8 @@ public class PatchSettingsTest {
     public static class AppliedMuteReactionSound {
 
         @Implementation
-        protected static boolean muteReactionSound() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "muteReactionSound".equals(key) ? "muteReactionSound" : null;
         }
 
     }
@@ -226,8 +226,8 @@ public class PatchSettingsTest {
     public static class AppliedOnlineStatusLimit {
 
         @Implementation
-        protected static boolean removeOnlineStatusLimit() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "removeOnlineStatusLimit".equals(key) ? "removeOnlineStatusLimit" : null;
         }
 
     }
@@ -246,7 +246,7 @@ public class PatchSettingsTest {
     @Test
     @Config(shadows = AppliedPromotions.class)
     public void showPromotionWithDisabledPatch() {
-        PatchSettings.setEnabled(PatchSetting.HIDE_PROMOTIONS.key, false);
+        PatchSettings.setEnabled(PatchSetting.HIDE_PROMOTIONS.id, false);
         Assert.assertTrue(PatchSettings.showPromotion(true));
     }
 
@@ -260,8 +260,8 @@ public class PatchSettingsTest {
     public static class AppliedPromotions {
 
         @Implementation
-        protected static boolean hidePromotions() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "hidePromotions".equals(key) ? "hidePromotions" : null;
         }
 
     }
@@ -280,14 +280,14 @@ public class PatchSettingsTest {
     @Test
     @Config(shadows = AppliedSecondaryDevice.class)
     public void keepPhoneActivationWithDisabledPatch() {
-        PatchSettings.setEnabled(PatchSetting.LINK_AS_SECONDARY_DEVICE.key, false);
+        PatchSettings.setEnabled(PatchSetting.LINK_AS_SECONDARY_DEVICE.id, false);
         Assert.assertFalse(PatchSettings.activateAsSecondary(false));
     }
 
     @Test
     @Config(shadows = AppliedSecondaryDevice.class)
     public void keepTabletActivationWithDisabledPatch() {
-        PatchSettings.setEnabled(PatchSetting.LINK_AS_SECONDARY_DEVICE.key, false);
+        PatchSettings.setEnabled(PatchSetting.LINK_AS_SECONDARY_DEVICE.id, false);
         Assert.assertTrue(PatchSettings.activateAsSecondary(true));
     }
 
@@ -304,7 +304,7 @@ public class PatchSettingsTest {
     @Config(shadows = AppliedSecondaryDevice.class)
     public void restoreBackupPermissionsWhenDisabled() {
         String[] permissions = { "android.permission.READ_CONTACTS" };
-        PatchSettings.setEnabled(PatchSetting.LINK_AS_SECONDARY_DEVICE.key, false);
+        PatchSettings.setEnabled(PatchSetting.LINK_AS_SECONDARY_DEVICE.id, false);
         Assert.assertSame(permissions, PatchSettings.filterBackupPermissions(permissions));
         Assert.assertTrue(PatchSettings.restrictBackupToPrimary(true));
         Assert.assertFalse(PatchSettings.restrictBackupToPrimary(false));
@@ -324,7 +324,7 @@ public class PatchSettingsTest {
     @Test
     @Config(shadows = AppliedFolderLimit.class)
     public void keepServerFolderLimitWithDisabledPatch() {
-        PatchSettings.setEnabled(PatchSetting.RAISE_FOLDER_LIMIT.key, false);
+        PatchSettings.setEnabled(PatchSetting.RAISE_FOLDER_LIMIT.id, false);
         Assert.assertEquals(SERVER_FOLDER_LIMIT, PatchSettings.folderLimit(SERVER_FOLDER_LIMIT));
     }
 
@@ -348,7 +348,7 @@ public class PatchSettingsTest {
     @Test
     @Config(shadows = AppliedDisappearingMediaSave.class)
     public void blockDisappearingMediaSaveWithDisabledPatch() {
-        PatchSettings.setEnabled(PatchSetting.SAVE_DISAPPEARING_MEDIA.key, false);
+        PatchSettings.setEnabled(PatchSetting.SAVE_DISAPPEARING_MEDIA.id, false);
         Assert.assertTrue(PatchSettings.blocksMediaSave(true));
     }
 
@@ -363,8 +363,8 @@ public class PatchSettingsTest {
     public static class AppliedDisappearingMediaSave {
 
         @Implementation
-        protected static boolean saveDisappearingMedia() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "saveDisappearingMedia".equals(key) ? "saveDisappearingMedia" : null;
         }
 
     }
@@ -374,8 +374,8 @@ public class PatchSettingsTest {
     public static class AppliedFolderLimit {
 
         @Implementation
-        protected static boolean raiseFolderLimit() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "raiseFolderLimit".equals(key) ? "raiseFolderLimit" : null;
         }
 
     }
@@ -385,8 +385,8 @@ public class PatchSettingsTest {
     public static class AppliedSecondaryDevice {
 
         @Implementation
-        protected static boolean linkAsSecondaryDevice() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "linkAsSecondaryDevice".equals(key) ? "linkAsSecondaryDevice" : null;
         }
 
     }
@@ -407,7 +407,7 @@ public class PatchSettingsTest {
     @Test
     @Config(shadows = AppliedAnalytics.class)
     public void keepAnalyticsCollectionWithDisabledPatch() {
-        PatchSettings.setEnabled(PatchSetting.DISABLE_ANALYTICS.key, false);
+        PatchSettings.setEnabled(PatchSetting.DISABLE_ANALYTICS.id, false);
         Assert.assertEquals(Boolean.TRUE, PatchSettings.analyticsCollectionEnabled(Boolean.TRUE));
     }
 
@@ -416,8 +416,8 @@ public class PatchSettingsTest {
     public static class AppliedAnalytics {
 
         @Implementation
-        protected static boolean disableAnalytics() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "disableAnalytics".equals(key) ? "disableAnalytics" : null;
         }
 
     }
@@ -427,18 +427,8 @@ public class PatchSettingsTest {
     public static class AppliedPlus {
 
         @Implementation
-        protected static boolean unlockViberPlus() {
-            return true;
-        }
-
-        @Implementation
-        protected static String unlockViberPlusName() {
-            return "Plus controls";
-        }
-
-        @Implementation
-        protected static String unlockViberPlusDescription() {
-            return "Plus controls";
+        protected static String metadata(String key, boolean description) {
+            return "unlockViberPlus".equals(key) ? (description ? "Plus controls" : "Plus controls") : null;
         }
 
     }

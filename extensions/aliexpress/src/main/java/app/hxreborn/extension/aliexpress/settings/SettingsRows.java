@@ -21,8 +21,6 @@
 package app.hxreborn.extension.aliexpress.settings;
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
 import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 
@@ -32,42 +30,16 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
 
     private final Context context;
 
-    private final SettingsStyle style;
-
     SettingsRows(Context context, SettingsStyle style) {
         super(context, style);
         this.context = context;
-        this.style = style;
-    }
-
-    @Override
-    protected LinearLayout.LayoutParams switchLayoutParams() {
-        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
     @Override
     protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
             LinearLayout.LayoutParams params) {
         CompoundButton toggle = SettingsStyle.createSwitch(this.context);
-        toggle.setChecked(checked);
-        toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
-        row.addView(toggle, params);
-        row.setOnClickListener((view) -> toggle.toggle());
-    }
-
-    @Override
-    protected LinearLayout createSwitchRow(LinearLayout card, String icon, String title, String description,
-            boolean checked, SwitchChangeListener listener) {
-        LinearLayout row = super.createSwitchRow(card, icon, title, description, checked, listener);
-        row.setContentDescription(null);
-        row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
-        row.getChildAt(row.getChildCount() - 1).setContentDescription(title);
-        return row;
-    }
-
-    @Override
-    protected int resetIconResource() {
-        return this.style.iconResource("hx_aliexpress_ic_reset");
+        attachHostSwitch(row, toggle, checked, listener, params);
     }
 
 }

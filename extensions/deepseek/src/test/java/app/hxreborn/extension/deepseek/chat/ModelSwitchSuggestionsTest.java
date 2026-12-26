@@ -35,7 +35,8 @@ import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.deepseek.settings.AppliedPatches;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(manifest = Config.NONE, sdk = 28, shadows = ModelSwitchSuggestionsTest.AppliedRemoveModelSwitchSuggestions.class)
+@Config(manifest = Config.NONE, sdk = 28,
+        shadows = ModelSwitchSuggestionsTest.AppliedRemoveModelSwitchSuggestions.class)
 public final class ModelSwitchSuggestionsTest {
 
     @Before
@@ -83,8 +84,8 @@ public final class ModelSwitchSuggestionsTest {
     public static final class AppliedRemoveModelSwitchSuggestions {
 
         @Implementation
-        protected static boolean removeModelSwitchSuggestions() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.REMOVE_MODEL_SWITCH_SUGGESTIONS.equals(key)) ? key : null;
         }
 
     }

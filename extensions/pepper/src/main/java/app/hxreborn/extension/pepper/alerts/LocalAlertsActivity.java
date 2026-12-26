@@ -47,6 +47,7 @@ import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -73,6 +74,14 @@ public final class LocalAlertsActivity extends Activity {
     private static final int CHIP_GAP_DP = 8;
 
     private static final int LABEL_GAP_DP = 4;
+
+    private static final String KEYWORD_STATE = "keyword";
+
+    private static final String CUSTOM_TEXT_STATE = "custom_temperature_text";
+
+    private static final String MIN_TEMPERATURE_STATE = "min_temperature";
+
+    private static final String CUSTOM_CHOSEN_STATE = "custom_temperature_chosen";
 
     private static final String TITLE = "Local keyword alerts";
 
@@ -158,6 +167,8 @@ public final class LocalAlertsActivity extends Activity {
 
     private EditText customTemperatureField;
 
+    private RadioGroup temperatureChips;
+
     private int minTemperature;
 
     private boolean customTemperature;
@@ -201,6 +212,9 @@ public final class LocalAlertsActivity extends Activity {
         this.notificationsBanner = notificationsBanner();
         content.addView(this.notificationsBanner, spaced(AlertsScreenStyle.CARD_GAP_DP));
         content.addView(newAlertCard(), spaced(AlertsScreenStyle.CARD_GAP_DP));
+        if (state != null) {
+            restoreNewAlert(state);
+        }
         content.addView(sectionHeader(UPDATE_FREQUENCY), spaced(AlertsScreenStyle.SECTION_GAP_DP));
         content.addView(this.updateFrequency.createRow(), spaced(AlertsScreenStyle.CARD_GAP_DP));
         LinearLayout alertsHeader = sectionHeader(YOUR_ALERTS);
@@ -239,6 +253,24 @@ public final class LocalAlertsActivity extends Activity {
         });
         setContentView(root);
         root.requestApplyInsets();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putString(KEYWORD_STATE, this.keywordField.getText().toString());
+        state.putString(CUSTOM_TEXT_STATE, this.customTemperatureField.getText().toString());
+        state.putInt(MIN_TEMPERATURE_STATE, this.minTemperature);
+        state.putBoolean(CUSTOM_CHOSEN_STATE, this.customTemperature);
+    }
+
+    private void restoreNewAlert(Bundle state) {
+        this.keywordField.setText(state.getString(KEYWORD_STATE));
+        this.customTemperatureField.setText(state.getString(CUSTOM_TEXT_STATE));
+        selectTemperature(state.getInt(MIN_TEMPERATURE_STATE), state.getBoolean(CUSTOM_CHOSEN_STATE));
+        int chosen = this.customTemperature ? PRESET_MIN_TEMPERATURES.size()
+                : PRESET_MIN_TEMPERATURES.indexOf(this.minTemperature);
+        this.temperatureChips.check(this.temperatureChips.getChildAt(chosen).getId());
     }
 
     @Override
@@ -285,7 +317,12 @@ public final class LocalAlertsActivity extends Activity {
         this.keywordField.setOnEditorActionListener(addAlertOnImeDone());
         card.addView(this.keywordField, spaced(AlertsScreenStyle.FIELD_GAP_DP));
         card.addView(this.style.detail(MIN_TEMPERATURE), spaced(AlertsScreenStyle.SECTION_GAP_DP));
-        card.addView(temperatureChips(), spaced(LABEL_GAP_DP));
+        this.temperatureChips = temperatureChips();
+        HorizontalScrollView chipScroll = new HorizontalScrollView(this);
+        chipScroll.setFillViewport(true);
+        chipScroll.setHorizontalScrollBarEnabled(false);
+        chipScroll.addView(this.temperatureChips);
+        card.addView(chipScroll, spaced(LABEL_GAP_DP));
         this.customTemperatureField = this.style.outlinedField(CUSTOM_HINT, InputType.TYPE_CLASS_NUMBER);
         this.customTemperatureField.setOnEditorActionListener(addAlertOnImeDone());
         this.customTemperatureField.setVisibility(View.GONE);
@@ -315,6 +352,7 @@ public final class LocalAlertsActivity extends Activity {
     private RadioGroup temperatureChips() {
         RadioGroup chips = new RadioGroup(this);
         chips.setOrientation(LinearLayout.HORIZONTAL);
+        chips.setSaveFromParentEnabled(false);
         for (final int temperature : PRESET_MIN_TEMPERATURES) {
             RadioButton chip = this.style.filterChip((temperature == 0) ? ANY : temperature + DEGREE);
             chip.setOnClickListener(new View.OnClickListener() {
@@ -346,7 +384,8 @@ public final class LocalAlertsActivity extends Activity {
     }
 
     private RadioGroup.LayoutParams chipParams(boolean spaced) {
-        RadioGroup.LayoutParams params = new RadioGroup.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        RadioGroup.LayoutParams params = new RadioGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         if (spaced) {
             params.setMarginStart(this.style.dp(CHIP_GAP_DP));
         }
@@ -442,18 +481,20 @@ public final class LocalAlertsActivity extends Activity {
     }
 
     private void showMoveResult(LocalAlert alert, View button, boolean added) {
+        if (added) {
+            this.store.remove(alert.getId());
+            AlertScheduler.ensureScheduled(getApplicationContext());
+        }
+        String result = added ? alert.getKeyword() + MOVED_SUFFIX
+                : MOVE_FAILED_PREFIX + alert.getKeyword() + MOVE_FAILED_SUFFIX;
+        Toast.makeText(getApplicationContext(), result, Toast.LENGTH_LONG).show();
         if (isDestroyed()) {
             return;
         }
         if (!added) {
             AlertsScreenStyle.setBusy(button, false);
-            Toast.makeText(this, MOVE_FAILED_PREFIX + alert.getKeyword() + MOVE_FAILED_SUFFIX, Toast.LENGTH_LONG)
-                .show();
             return;
         }
-        this.store.remove(alert.getId());
-        AlertScheduler.ensureScheduled(this);
-        Toast.makeText(this, alert.getKeyword() + MOVED_SUFFIX, Toast.LENGTH_LONG).show();
         showAlerts();
     }
 

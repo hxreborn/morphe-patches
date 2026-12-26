@@ -345,7 +345,7 @@ public final class TestConnectionDialogTest {
         // then
         TextView send = (TextView) sendButton();
         TextView close = this.dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
-        assertEquals(SettingsStyle.contentColorOn(this.style.primaryContainer), send.getCurrentTextColor());
+        assertEquals(SettingsStyle.contentColorOn(this.style.tonalContainer), send.getCurrentTextColor());
         assertEquals(this.style.accent, close.getCurrentTextColor());
         assertEquals(View.VISIBLE, close.getVisibility());
         assertEquals(View.GONE, this.dialog.getButton(AlertDialog.BUTTON_POSITIVE).getVisibility());

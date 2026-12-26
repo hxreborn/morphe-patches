@@ -59,7 +59,7 @@ public enum NavigationTab {
     }
 
     public boolean isHidden() {
-        return AppliedPatches.hideNavigationButtons()
+        return AppliedPatches.isApplied("hideNavigationButtons")
                 && PatchSettings.isEnabled(key(), Arrays.asList(defaultHiddenTabs().split(",")).contains(name()));
     }
 

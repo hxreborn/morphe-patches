@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -34,21 +35,32 @@ public final class LargeTitlePage {
     }
 
     public static View create(PatchesMenuScreen menu, String title, LinearLayout content) {
-        SettingsStyle style = menu.style();
+        return create(menu.activity(), menu.style(), title, menu::closePage, content, null);
+    }
+
+    public static View create(Context context, SettingsStyle style, String title, Runnable close, LinearLayout content,
+            View pinned) {
         int inset = style.dp(SettingsStyle.SCREEN_INSET_DP);
         content.setPadding(inset, 0, inset, style.dp(CONTENT_BOTTOM_PADDING_DP));
-        LargeTopAppBar appBar = style.largeTopAppBar(title, menu::closePage, null);
-        ScrollView scroll = new ScrollView(menu.activity());
+        LargeTopAppBar appBar = style.largeTopAppBar(title, close, null);
+        ScrollView scroll = new ScrollView(context);
         style.fadeScrollEdges(scroll);
         scroll.addView(appBar.wrapWithLargeTitle(content),
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (pinned != null) {
+            appBar.pinBelow(pinned);
+        }
         appBar.collapseOnScroll(scroll);
-        LinearLayout page = MenuLayout.createColumn(menu.activity());
+        LinearLayout page = MenuLayout.createColumn(context);
         page.setBackgroundColor(style.screenBackground);
         page.setOnApplyWindowInsetsListener(LargeTitlePage::applySystemBarInsets);
         page.addView(appBar.pinnedRow());
         MenuLayout.addWeightedContent(page, scroll);
         return page;
+    }
+
+    static ScrollView scrollOf(View page) {
+        return (ScrollView) ((ViewGroup) page).getChildAt(1);
     }
 
     @SuppressWarnings("deprecation")

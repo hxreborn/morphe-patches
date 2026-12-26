@@ -200,8 +200,8 @@ public final class ChatBehaviorTest {
     public static final class AppliedChatBehaviorOptions {
 
         @Implementation
-        protected static boolean chatBehaviorOptions() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.CHAT_BEHAVIOR_OPTIONS.equals(key)) ? key : null;
         }
 
     }

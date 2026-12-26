@@ -153,8 +153,8 @@ public final class AttachmentLimitsTest {
     public static final class AppliedLiftAttachmentLimits {
 
         @Implementation
-        protected static boolean liftAttachmentLimits() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.LIFT_ATTACHMENT_LIMITS.equals(key)) ? key : null;
         }
 
     }

@@ -14,6 +14,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.arm64.Arm64
 import app.morphe.patches.shared.misc.arm64.Arm64ElfReader
 import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
@@ -27,6 +28,7 @@ val fixSilentAudioPatch = patch(
     description = "Keeps strumming patterns audible after a long pause on phones where they go silent until the app is restarted.",
 ) {
     compatibleWith(AppCompatibilities.ULTIMATE_GUITAR)
+    dependsOn(spoofCertificateHeaderPatch)
     availability(requireArm64)
 
     execute {

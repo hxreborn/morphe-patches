@@ -73,7 +73,7 @@ public final class AccentColor {
     }
 
     public static boolean isPatched() {
-        return AppliedPatches.accentColor();
+        return AppliedPatches.isApplied(AppliedPatches.ACCENT_COLOR);
     }
 
     public static int primary(Context context, boolean dark) {

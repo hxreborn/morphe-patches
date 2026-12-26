@@ -40,7 +40,6 @@ private const val APPLICATION_PREFERENCES_ACTION = "android.intent.action.APPLIC
 private const val TILE_PREFERENCES_ACTION = "android.service.quicksettings.action.QS_TILE_PREFERENCES"
 private val ICONS = arrayOf(
     "hx_localsend_ic_back.xml",
-    "hx_localsend_ic_reset.xml",
     "hx_localsend_ic_receive.xml",
     "hx_localsend_ic_timer.xml",
     "hx_localsend_ic_notification.xml",

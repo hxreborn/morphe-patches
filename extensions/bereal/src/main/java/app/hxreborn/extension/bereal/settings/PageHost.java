@@ -20,15 +20,9 @@
  */
 package app.hxreborn.extension.bereal.settings;
 
-import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
-import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 
 public interface PageHost {
-
-    void requestReset();
-
-    RestartSetting setting(String key, RestartPolicy policy, SettingValue value);
 
     void chooseDownloadFolder(RestartSetting change);
 

@@ -5,5 +5,5 @@ app/hxreborn/extension/showly/navigation/NavigationBarSetting
 app/hxreborn/extension/showly/PatchSettings
 app/hxreborn/extension/showly/settings/PatchesMenuRow
 app/hxreborn/extension/showly/settings/PatchesSettingsActivity
-app/hxreborn/extension/showly/settings/SettingsRows
 app/hxreborn/extension/showly/settings/SettingsStyle
+app/hxreborn/extension/showly/settings/ShowlySection

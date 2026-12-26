@@ -21,7 +21,6 @@
 package app.hxreborn.extension.viber.settings;
 
 import android.content.Context;
-import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 
@@ -31,28 +30,16 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
 
     private final Context context;
 
-    private final SettingsStyle style;
-
     SettingsRows(Context context, SettingsStyle style) {
         super(context, style);
         this.context = context;
-        this.style = style;
     }
 
     @Override
     protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
             LinearLayout.LayoutParams params) {
         Switch toggle = new Switch(this.context);
-        toggle.setChecked(checked);
-        toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
-        toggle.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        row.addView(toggle, params);
-        row.setOnClickListener((view) -> toggle.toggle());
-    }
-
-    @Override
-    protected int resetIconResource() {
-        return this.style.iconResource("hx_viber_ic_reset");
+        attachHostSwitch(row, toggle, checked, listener, params);
     }
 
 }

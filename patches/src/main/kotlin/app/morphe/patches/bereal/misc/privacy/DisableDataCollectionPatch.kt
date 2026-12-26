@@ -7,8 +7,10 @@
  */
 package app.morphe.patches.bereal.misc.privacy
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
@@ -17,12 +19,15 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.bereal.misc.base.beRealBasePatch
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
+import app.morphe.patches.bereal.misc.settings.instructionMatch
 import app.morphe.patches.bereal.misc.settings.markFeaturePatched
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
 import app.morphe.patches.shared.misc.analytics.putApplicationMetaData
 import app.morphe.util.asSequence
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import org.w3c.dom.Element
@@ -72,8 +77,9 @@ val disableDataCollectionPatch: Patch = patch(
     execute {
         markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}privacy/DataCollection;", disableDataCollectionPatch)
 
-        val start = ShakeStartCallFingerprint.match()
-        start.method.removeInstruction(start.instructionMatches.single().index)
+        ShakeStartCallFingerprint.matchOrNull()?.let { start ->
+            start.method.removeInstruction(start.instructionMatches.single().index)
+        }
 
         val upload = AmplitudeUploadFingerprint.match()
         val factory = amplitudeResponseFactoryFingerprint(upload.method.returnType).method
@@ -88,18 +94,18 @@ val disableDataCollectionPatch: Patch = patch(
             """,
         )
 
-        val consentType = TrackingConsentEnumFingerprint.match().classDef.type
-        trackingConsentSetterFingerprint(consentType).method.apply {
-            addInstructions(
-                0,
-                """
-                    const-string t0, "NOT_GRANTED"
-                    const-class t1, $consentType
-                    invoke-static { t1, t0 }, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
-                    move-result-object p1
-                    check-cast p1, $consentType
-                """,
-            )
+        val consent = TrackingConsentEnumFingerprint.match()
+        val consentType = consent.classDef.type
+        val notGranted = consent.instructionMatch(Opcode.SPUT_OBJECT).fieldReference
+        val consentSetter = trackingConsentSetterFingerprint(consentType).matchOrNull()
+        if (consentSetter != null) {
+            consentSetter.method.addInstruction(0, "sget-object p1, $notGranted")
+        } else {
+            val grantedSetter = grantedConsentSetterFingerprint(consentType).match()
+            grantedSetter.instructionMatches.filter { it.instruction.opcode == Opcode.SGET_OBJECT }.forEach { granted ->
+                val register = granted.getInstruction<OneRegisterInstruction>().registerA
+                grantedSetter.method.replaceInstruction(granted.index, "sget-object v$register, $notGranted")
+            }
         }
 
         val datadogUpload = DatadogUploadRequestFingerprint.match()

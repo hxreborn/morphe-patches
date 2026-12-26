@@ -322,9 +322,11 @@ public final class WishlistSyncTest {
         // given
         sync(ADD_ONLY, item("A1"));
         this.reader.next = read(item("B1"));
+        Wishlist other = new Wishlist(3, "LIST000002", "Other", 0);
+        this.store.selectList(other);
 
         // when
-        SyncResult result = start(new Wishlist(3, "LIST000002", "Other", 0), REMOVE_DELETED);
+        SyncResult result = start(other, REMOVE_DELETED);
 
         // then
         assertEquals(0, result.removed);
@@ -623,6 +625,24 @@ public final class WishlistSyncTest {
     }
 
     @Test
+    public void listChosenDuringTheReadStaysChosenAndNothingChanges() throws JSONException {
+        // given
+        this.store.selectList(LIST);
+        this.reader.next = null;
+        create(LIST, ADD_ONLY).start();
+        this.store.selectList(new Wishlist(3, "LIST000002", "Other", 0));
+
+        // when
+        this.reader.listener.onRead(read(item("A1")));
+
+        // then
+        assertEquals(SyncStatus.STOPPED, this.listener.result.status);
+        assertEquals("LIST000002", this.store.list().id);
+        assertEquals(List.of("overview", "overview"), this.server.operations);
+        assertNull(this.store.lastSync());
+    }
+
+    @Test
     public void secondSyncWithNothingNewImportsNothing() throws JSONException {
         sync(ADD_ONLY, items(3));
         this.server.operations.clear();
@@ -689,11 +709,11 @@ public final class WishlistSyncTest {
         return asins;
     }
 
-    private static WishlistRead read(WishlistItem... items) {
+    static WishlistRead read(WishlistItem... items) {
         return new WishlistRead(SyncStatus.DONE, "New name", List.of(items));
     }
 
-    private static WishlistItem item(String asin) {
+    static WishlistItem item(String asin) {
         return new WishlistItem("item-" + asin, asin);
     }
 
@@ -705,9 +725,9 @@ public final class WishlistSyncTest {
         return items;
     }
 
-    private static final class FakeReader implements ListReader {
+    static final class FakeReader implements ListReader {
 
-        private WishlistRead next;
+        WishlistRead next;
 
         private ReadListener listener;
 
@@ -754,17 +774,17 @@ public final class WishlistSyncTest {
 
     }
 
-    private static final class FakeServer implements KeepaRequests {
+    static final class FakeServer implements KeepaRequests {
 
-        private final Map<String, Long> tracked = new LinkedHashMap<>();
+        final Map<String, Long> tracked = new LinkedHashMap<>();
 
         private final Set<String> unknown = new HashSet<>();
 
-        private final List<String> operations = new ArrayList<>();
+        final List<String> operations = new ArrayList<>();
 
         private final List<JSONObject> requests = new ArrayList<>();
 
-        private final Deque<String> overviewRefusals = new ArrayDeque<>();
+        final Deque<String> overviewRefusals = new ArrayDeque<>();
 
         private int limit = 200;
 
@@ -782,7 +802,7 @@ public final class WishlistSyncTest {
 
         private static final String ANSWER = "answer";
 
-        private boolean holdOverviews;
+        boolean holdOverviews;
 
         private Runnable afterImport;
 
@@ -812,7 +832,7 @@ public final class WishlistSyncTest {
             }
         }
 
-        private void release() {
+        void release() {
             this.held.run();
         }
 
@@ -826,7 +846,7 @@ public final class WishlistSyncTest {
             return matching;
         }
 
-        private List<String> imported() throws JSONException {
+        List<String> imported() throws JSONException {
             List<String> asins = new ArrayList<>();
             for (JSONObject arguments : arguments("importProducts")) {
                 JSONArray batch = arguments.getJSONArray("asins");
@@ -849,6 +869,8 @@ public final class WishlistSyncTest {
                         this.afterImport.run();
                     }
                     return reply;
+                case "suspend":
+                    return new JSONObject();
                 default:
                     throw new AssertionError(operation);
             }

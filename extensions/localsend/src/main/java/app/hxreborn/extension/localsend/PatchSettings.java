@@ -66,7 +66,8 @@ public final class PatchSettings {
     }
 
     public static boolean receiveInBackground(Context context) {
-        return AppliedPatches.receiveInBackground() && isEnabled(context, RECEIVE_IN_BACKGROUND);
+        return AppliedPatches.isApplied(AppliedPatches.RECEIVE_IN_BACKGROUND)
+                && isEnabled(context, RECEIVE_IN_BACKGROUND);
     }
 
     public static int sessionMinutes(Context context) {
@@ -75,40 +76,45 @@ public final class PatchSettings {
     }
 
     public static boolean receivedNotification(Context context) {
-        return AppliedPatches.receivedFilesNotification() && isEnabled(context, RECEIVED_NOTIFICATION);
+        return AppliedPatches.isApplied(AppliedPatches.RECEIVED_FILES_NOTIFICATION)
+                && isEnabled(context, RECEIVED_NOTIFICATION);
     }
 
     public static boolean sendSelectionEntry(Context context) {
-        return AppliedPatches.sendTextAndClipboard() && isEnabled(context, SEND_SELECTION_ENTRY);
+        return AppliedPatches.isApplied(AppliedPatches.SEND_TEXT_AND_CLIPBOARD)
+                && isEnabled(context, SEND_SELECTION_ENTRY);
     }
 
     public static boolean sendClipboardShortcut(Context context) {
-        return AppliedPatches.sendTextAndClipboard() && isEnabled(context, SEND_CLIPBOARD_SHORTCUT);
+        return AppliedPatches.isApplied(AppliedPatches.SEND_TEXT_AND_CLIPBOARD)
+                && isEnabled(context, SEND_CLIPBOARD_SHORTCUT);
     }
 
     public static boolean keepOpenFilePrompt(Context context) {
-        return AppliedPatches.keepOpenFilePrompt() && !openFileAutoCloseFile(context).exists();
+        return AppliedPatches.isApplied(AppliedPatches.KEEP_OPEN_FILE_PROMPT)
+                && !openFileAutoCloseFile(context).exists();
     }
 
-    public static void setKeepOpenFilePrompt(Context context, boolean enabled) {
+    public static boolean setKeepOpenFilePrompt(Context context, boolean enabled) {
         File autoClose = openFileAutoCloseFile(context);
         try {
             if (enabled ? (!autoClose.exists() || autoClose.delete())
                     : (autoClose.exists() || autoClose.createNewFile())) {
-                return;
+                return true;
             }
             Log.e(LOG_TAG, "Open file prompt setting could not be saved");
         } catch (IOException ex) {
             Log.e(LOG_TAG, "Open file prompt setting could not be saved", ex);
         }
+        return false;
     }
 
     public static boolean isEnabled(Context context, String key) {
         return preferences(context).getBoolean(key, true);
     }
 
-    public static void setEnabled(Context context, String key, boolean enabled) {
-        save(preferences(context).edit().putBoolean(key, enabled), key);
+    public static boolean setEnabled(Context context, String key, boolean enabled) {
+        return save(preferences(context).edit().putBoolean(key, enabled), key);
     }
 
     public static void setSessionMinutes(Context context, int minutes) {
@@ -126,10 +132,12 @@ public final class PatchSettings {
     }
 
     @SuppressLint("ApplySharedPref")
-    private static void save(SharedPreferences.Editor editor, String key) {
-        if (!editor.commit()) {
+    private static boolean save(SharedPreferences.Editor editor, String key) {
+        boolean saved = editor.commit();
+        if (!saved) {
             Log.e(LOG_TAG, "Patch setting could not be saved: " + key);
         }
+        return saved;
     }
 
     private static File openFileAutoCloseFile(Context context) {

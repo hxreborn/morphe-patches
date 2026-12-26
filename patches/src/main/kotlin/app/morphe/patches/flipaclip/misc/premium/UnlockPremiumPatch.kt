@@ -12,7 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.flipaclip.misc.billing.ProductPurchaseFingerprint
-import app.morphe.patches.flipaclip.shared.restoreProjectExportPatch
+import app.morphe.patches.flipaclip.shared.disableNativeSignatureCheckPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipVirtualizationPatch
@@ -36,7 +36,7 @@ val unlockPremiumPatch = patch(
     description = "Unlocks paid editing tools and export options. Voice maker and Magic Cut are excluded.",
 ) {
     compatibleWith(AppCompatibilities.FLIPACLIP)
-    dependsOn(removePairipVirtualizationPatch, removePairipProtectionPatch, restoreProjectExportPatch)
+    dependsOn(removePairipVirtualizationPatch, removePairipProtectionPatch, disableNativeSignatureCheckPatch)
     availability(requireArm64)
 
     execute {

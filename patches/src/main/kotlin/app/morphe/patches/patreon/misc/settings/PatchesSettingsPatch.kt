@@ -53,8 +53,7 @@ private const val SETTINGS_ROW_METHOD = "patchesSettingsRow"
 private val DRAWABLE_RESOURCES = listOf(
     "hx_patreon_ic_recommended", "hx_patreon_ic_home_tab", "hx_patreon_ic_feed",
     "hx_patreon_ic_library", "hx_patreon_ic_quip", "hx_patreon_ic_community", "hx_patreon_ic_notifications",
-    "hx_patreon_ic_reset", "hx_patreon_ic_promotions",
-    "hx_patreon_ic_prompts", "hx_patreon_ic_tracking", "hx_patreon_ic_quips", "hx_patreon_ic_search",
+    "hx_patreon_ic_promotions", "hx_patreon_ic_prompts", "hx_patreon_ic_tracking", "hx_patreon_ic_quips", "hx_patreon_ic_search",
     "hx_patreon_switch_thumb", "hx_patreon_switch_thumb_checked", "hx_patreon_switch_thumb_unchecked",
     "hx_patreon_switch_thumb_pressed", "hx_patreon_switch_track", "hx_patreon_switch_track_decoration",
     "hx_patreon_switch_check",

@@ -41,6 +41,8 @@ public final class ReceiveService extends Service {
 
     private static final String ACTION_EXTEND = "app.hxreborn.localsend.receive.EXTEND";
 
+    private static final String ACTION_REFRESH = "app.hxreborn.localsend.receive.REFRESH";
+
     private static final int NOTIFICATION_ID = 0x4C53;
 
     private static final int STOP_REQUEST_CODE = 0;
@@ -82,6 +84,12 @@ public final class ReceiveService extends Service {
         context.startService(actionIntent(context, ACTION_STOP));
     }
 
+    public static void refreshNotification(Context context) {
+        if (running) {
+            context.startService(actionIntent(context, ACTION_REFRESH));
+        }
+    }
+
     private static Intent actionIntent(Context context, String action) {
         return new Intent(context, ReceiveService.class).setAction(action);
     }
@@ -104,6 +112,10 @@ public final class ReceiveService extends Service {
         String action = (intent != null) ? intent.getAction() : null;
         if (ACTION_STOP.equals(action)) {
             endSession();
+            return START_NOT_STICKY;
+        }
+        if (ACTION_REFRESH.equals(action) && !running) {
+            stopSelf(startId);
             return START_NOT_STICKY;
         }
         long nowMs = SystemClock.elapsedRealtime();

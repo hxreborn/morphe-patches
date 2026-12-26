@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="hx_deepseek_restart_message">%1$s 必須重新啟動才能套用變更</string>
+  <string name="hx_deepseek_reset_also_deletes">同時刪除已儲存的文字與圖片</string>
   <string name="hx_deepseek_section_privacy">隱私權</string>
   <string name="hx_patch_name_disable_root_checks">停用 Root 偵測</string>
   <string name="hx_patch_description_disable_root_checks">向裝置檢查隱藏 Root 跡象</string>
@@ -240,7 +241,7 @@
   <string name="hx_deepseek_reply_ready">回覆已完成</string>
   <string name="hx_deepseek_reply_ready_channel">已完成的回覆</string>
   <string name="hx_patch_name_gmscore_support">GmsCore 支援</string>
-  <string name="hx_patch_description_gmscore_support">沒有 Google Play 服務的手機也能開啟 DeepSeek，並透過 MicroG 登入 Google 帳號。需要安裝 MicroG 7，若在選項中選擇 MicroG 8 則需要 MicroG 8</string>
+  <string name="hx_patch_description_gmscore_support">沒有 Google Play 服務的手機也能開啟 DeepSeek，並透過 MicroG 登入 Google 帳號。需要安裝 MicroG 8，若在選項中選擇 MicroG 7 則需要 MicroG 7</string>
   <string name="hx_deepseek_section_accounts">帳號</string>
   <string name="hx_patch_name_switch_between_saved_accounts">切換已儲存的帳號</string>
   <string name="hx_patch_description_switch_between_saved_accounts">切換帳號時不必登出</string>
@@ -266,4 +267,14 @@
   <string name="hx_deepseek_accounts_save_failed">無法儲存帳號。未做任何變更</string>
   <string name="hx_deepseek_accounts_remove_failed">無法移除帳號。請再試一次</string>
   <string name="hx_deepseek_accounts_sign_in_label">已儲存的帳號</string>
+  <string name="hx_deepseek_section_summary_replies">複製、匯出、限制、表情符號雨</string>
+  <string name="hx_deepseek_section_summary_message_box">附件、指令、模型</string>
+  <string name="hx_deepseek_section_summary_home">問候語、鯨魚、滑動手勢</string>
+  <string name="hx_deepseek_section_summary_appearance">主題、顏色、桌布、頭像</string>
+  <string name="hx_deepseek_section_summary_voice_input">按住時間、逾時、音質</string>
+  <string name="hx_deepseek_section_summary_privacy">Root 檢查、追蹤、訓練</string>
+  <string name="hx_deepseek_section_summary_storage">統計、備份、圖片快取</string>
+  <string name="hx_deepseek_section_summary_accounts">切換已儲存的帳號</string>
+  <string name="hx_deepseek_section_summary_updates">封鎖應用程式更新提示</string>
+  <string name="hx_deepseek_section_summary_stability">當機後暫停修補程式</string>
 </resources>

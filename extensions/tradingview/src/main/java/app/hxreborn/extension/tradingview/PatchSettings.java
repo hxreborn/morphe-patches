@@ -27,6 +27,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
 
+import app.hxreborn.extension.tradingview.chart.ChartRefreshRate;
 import app.hxreborn.extension.tradingview.theme.ColorStyle;
 
 public final class PatchSettings {
@@ -51,6 +52,8 @@ public final class PatchSettings {
 
     public static final String MATERIAL_YOU_COLORS = "material_you_colors";
 
+    public static final String CHART_REFRESH_RATE = "chart_refresh_rate";
+
     static final String PREFERENCES_NAME = "hx_tradingview_patches";
 
     private static final Set<String> OFF_BY_DEFAULT = Set.of(HIDE_COMMUNITY_TAB, HIDE_MINDS_IDEAS_TABS,
@@ -68,8 +71,8 @@ public final class PatchSettings {
     }
 
     @SuppressLint("ApplySharedPref")
-    public static void setEnabled(Context context, String key, boolean enabled) {
-        preferences(context).edit().putBoolean(key, enabled).commit();
+    public static boolean setEnabled(Context context, String key, boolean enabled) {
+        return preferences(context).edit().putBoolean(key, enabled).commit();
     }
 
     public static ColorStyle colorStyle(Context context) {
@@ -79,6 +82,16 @@ public final class PatchSettings {
     @SuppressLint("ApplySharedPref")
     public static void setColorStyle(Context context, ColorStyle style) {
         preferences(context).edit().putString(MATERIAL_YOU_COLORS, style.name()).commit();
+    }
+
+    public static ChartRefreshRate chartRefreshRate(Context context) {
+        return ChartRefreshRate
+            .fromName(preferences(context).getString(CHART_REFRESH_RATE, ChartRefreshRate.EVERY_SECOND.name()));
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static void setChartRefreshRate(Context context, ChartRefreshRate rate) {
+        preferences(context).edit().putString(CHART_REFRESH_RATE, rate.name()).commit();
     }
 
     @SuppressLint("ApplySharedPref")

@@ -76,8 +76,8 @@ public final class AmoledThemeTest {
     public static final class AppliedAmoledTheme {
 
         @Implementation
-        protected static boolean amoledTheme() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.AMOLED_THEME.equals(key)) ? key : null;
         }
 
     }

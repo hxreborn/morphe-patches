@@ -229,7 +229,11 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         this.widthFraction = FloatingBarSetting.WIDTH.fractionOfRange(FloatingBarSetting.WIDTH.value(context));
         this.bottomMargin = Math.round(Dimensions.dpExact(context, FloatingBarSetting.BOTTOM_MARGIN.value(context)));
         this.buttonSpacing = Dimensions.dpExact(context, FloatingBarSetting.BUTTON_SPACING.value(context));
-        this.surface.setEdgeStrength(FloatingBarSetting.fraction(FloatingBarSetting.EDGE.value(context)));
+        this.surface.applyLook(context);
+        final View navigation = getChildAt(0);
+        if (navigation != null) {
+            navigation.invalidateOutline();
+        }
         applyStyle(BarStyleSetting.style(context));
     }
 
@@ -764,6 +768,7 @@ public final class FloatingNavigationView extends FrameLayout implements ViewTre
         if (accent != this.accent) {
             this.accent = accent;
             this.accentPaint.setColorFilter(tabTint(accent));
+            this.surface.setAccent(accent);
             updateIndicatorInk();
         }
         if (neutral != this.neutral) {

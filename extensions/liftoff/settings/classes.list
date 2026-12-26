@@ -9,3 +9,5 @@ app/hxreborn/extension/liftoff/settings/PatchesSettingsDialog
 app/hxreborn/extension/liftoff/settings/SettingsColors
 app/hxreborn/extension/liftoff/settings/SettingsRows
 app/hxreborn/extension/liftoff/settings/SettingsStyle
+app/hxreborn/extension/liftoff/settings/LiftoffSection
+app/hxreborn/extension/liftoff/settings/LiftoffSwitch

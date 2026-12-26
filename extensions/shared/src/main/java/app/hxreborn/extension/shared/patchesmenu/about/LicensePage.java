@@ -27,6 +27,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
+import app.hxreborn.extension.shared.patchesmenu.PageRoutes;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
@@ -45,13 +46,13 @@ final class LicensePage {
 
     static final String TITLE = "License";
 
+    static final String ROUTE = "license";
+
     static final String LICENSE_NAME = "GPLv3";
 
     static final String COPYRIGHT = "\u00a9 2026 hxreborn";
 
     static final String READ_LICENSE = "Read the license";
-
-    static final String LOGO_DESCRIPTION = "GPLv3 logo";
 
     static final String TERMS = "Terms";
 
@@ -104,7 +105,9 @@ final class LicensePage {
     }
 
     static void open(AboutContent content) {
-        content.host.menu().openPage(new LicensePage(content).create());
+        View page = new LicensePage(content).create();
+        PageRoutes.page(page, ROUTE);
+        content.host.menu().openPage(page);
     }
 
     private View create() {
@@ -124,7 +127,7 @@ final class LicensePage {
         Activity activity = this.content.host.activity();
         LinearLayout card = new LinearLayout(activity);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(this.style.rounded(this.style.primaryContainer, CARD_RADIUS_DP));
+        card.setBackground(this.style.rounded(this.style.tonalContainer, CARD_RADIUS_DP));
         int padding = this.style.dp(CARD_PADDING_DP);
         card.setPadding(padding, padding, padding, padding);
         card.addView(this.style.text(PatchesMenuText.MENU_TITLE, NAME_SP, this.style.primaryText, this.style.medium));
@@ -134,6 +137,7 @@ final class LicensePage {
         actions.setGravity(Gravity.CENTER_VERTICAL);
         ActionButton button = ActionButton.create(this.style, activity,
                 this.content.text("hx_menu_read_license", READ_LICENSE), null, this::openLicenseText);
+        PageRoutes.opener(button, LicenseTextPage.ROUTE);
         PressFeedback.scaleOnPress(button);
         actions.addView(button, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         LinearLayout.LayoutParams logoParams = new LinearLayout.LayoutParams(this.style.dp(LOGO_WIDTH_DP),
@@ -148,7 +152,7 @@ final class LicensePage {
         ImageView logo = new ImageView(this.content.host.activity());
         logo.setImageDrawable(new GplLogoDrawable(this.style.accent, this.style.primaryText));
         logo.setScaleType(ImageView.ScaleType.FIT_END);
-        logo.setContentDescription(LOGO_DESCRIPTION);
+        logo.setContentDescription(this.content.text("hx_menu_read_license", READ_LICENSE));
         logo.setOnClickListener((view) -> openLicenseText());
         PressFeedback.scaleOnPress(logo);
         return logo;
@@ -157,11 +161,11 @@ final class LicensePage {
     private View termsCard() {
         LinearLayout group = this.rows.card();
         this.rows.addRow(group,
-                IconRow.create(this.content.host, AboutIcons.info(this.style.secondaryText),
+                IconRow.create(this.content.host, AboutIcons.info(this.style.primaryText),
                         this.content.text("hx_menu_warranty", WARRANTY),
                         this.content.text("hx_menu_warranty_none", WARRANTY_NONE)));
         this.rows.addRow(group,
-                IconRow.create(this.content.host, AboutIcons.copy(this.style.secondaryText),
+                IconRow.create(this.content.host, AboutIcons.copy(this.style.primaryText),
                         this.content.text("hx_menu_redistribution", REDISTRIBUTION),
                         this.content.text("hx_menu_redistribution_allowed", REDISTRIBUTION_ALLOWED)));
         return group;
@@ -169,11 +173,12 @@ final class LicensePage {
 
     private View noticesCard() {
         LinearLayout group = this.rows.card();
-        LinearLayout row = IconRow.create(this.content.host, AboutIcons.document(this.style.secondaryText),
+        LinearLayout row = IconRow.create(this.content.host, AboutIcons.document(this.style.primaryText),
                 this.content.text("hx_menu_third_party_notices", THIRD_PARTY_NOTICES),
                 this.content.text("hx_menu_third_party_summary", THIRD_PARTY_SUMMARY));
         IconRow.addTrailingIcon(this.content.host, row, AboutIcons.chevron(this.style.secondaryText));
         row.setOnClickListener((view) -> NoticesPage.open(this.content));
+        PageRoutes.opener(row, NoticesPage.ROUTE);
         PressFeedback.scaleOnPress(row);
         this.rows.addRow(group, row);
         return group;

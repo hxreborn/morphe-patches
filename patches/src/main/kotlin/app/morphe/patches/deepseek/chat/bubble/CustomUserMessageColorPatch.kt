@@ -122,7 +122,7 @@ val customUserMessageColorPatch: Patch = patch(
         )
 
         val preview = FontSizePreviewFingerprint.match()
-        val (_, previewFill, previewText) = preview.instructionMatches
+        val (_, _, previewFill, _, previewText) = preview.instructionMatches
         preview.method.rewriteColorRead(previewText.index, "Font size preview text", TEXT_CALL)
         preview.method.rewriteColorRead(previewFill.index, "Font size preview fill", FILL_CALL)
     }

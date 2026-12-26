@@ -12,10 +12,14 @@ package app.morphe.patches.protonvpn.misc.telemetry
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.StringComparisonType
+import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.string
 import app.morphe.patches.protonvpn.misc.anchors.resourceField
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -55,4 +59,38 @@ internal object PaymentsObservabilityWorkerFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
     parameters = listOf("L"),
     custom = { method, classDef -> classDef.type == PAYMENT_FFI && method.implementation != null },
+)
+
+internal object SentryDsnFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("@vpn-api.proton.me/core/v4/reports/sentry/", StringComparisonType.CONTAINS),
+    ),
+)
+
+internal object MmpReferrerFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("L"),
+    filters = listOf(
+        checkCast("Ljava/lang/Boolean;"),
+        checkCast("Lcom/protonvpn/android/mmp/referrer/MmpReferrer;", MatchAfterWithin(15)),
+    ),
+)
+
+internal object NotificationsInstallReferrerFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("L"),
+    filters = listOf(
+        methodCall(
+            definingClass = "Lcom/protonvpn/android/installreferrer/InstallReferrer;",
+            name = "getInstallBeginTimestampSeconds",
+        ),
+    ),
+)
+
+internal object PlayBillingLogFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(string("PLAY_BILLING_LIBRARY")),
 )

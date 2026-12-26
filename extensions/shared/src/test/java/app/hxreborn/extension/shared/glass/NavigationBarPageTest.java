@@ -61,6 +61,8 @@ public class NavigationBarPageTest {
 
     private static final String BLUR_KEY = "floating_navigation_bar_blur_radius";
 
+    private static final String OPACITY_KEY = "floating_navigation_bar_surface_tint";
+
     private static final String UNRELATED_KEY = "material_you";
 
     private static final int BLUR_DEFAULT = 7;
@@ -446,6 +448,70 @@ public class NavigationBarPageTest {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
 
         Assertions.assertThat(NavigationBarPage.summary(activity)).isEqualTo(NavigationBarPage.SUMMARY);
+    }
+
+    @Test
+    public void defaultGlassValuesShowTheDefaultPreset() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+
+        RecordingSettingsMenu menu = openPresetPage(activity, preferences(activity));
+
+        View row = clickableParent(viewWithText(menu.page, "Preset"));
+        Assertions.assertThat(viewsWithText(row, "Default")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Tint color")).hasSize(1);
+        Assertions.assertThat(viewsWithText(menu.page, "Roundness")).hasSize(1);
+    }
+
+    @Test
+    public void choosingAPresetWritesTheGlassValues() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = preferences(activity);
+        RecordingSettingsMenu menu = openPresetPage(activity, preferences);
+        clickableParent(viewWithText(menu.page, "Preset")).performClick();
+        ListView list = ShadowAlertDialog.getLatestAlertDialog().getListView();
+
+        list.performItemClick(list.getAdapter().getView(GlassPreset.CLEAR.ordinal(), null, list),
+                GlassPreset.CLEAR.ordinal(), 0);
+
+        Assertions.assertThat(preferences.getInt(BLUR_KEY, 0)).isEqualTo(2);
+        Assertions.assertThat(preferences.getInt(OPACITY_KEY, 0)).isEqualTo(15);
+    }
+
+    @Test
+    public void unmatchedGlassValuesShowACustomPreset() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = preferences(activity);
+        preferences.edit().putInt(BLUR_KEY, CHANGED_BLUR).commit();
+
+        RecordingSettingsMenu menu = openPresetPage(activity, preferences);
+
+        Assertions.assertThat(viewsWithText(menu.page, "Custom")).hasSize(1);
+    }
+
+    @Test
+    public void registeredBarSettingsAskForARestartWithoutOpeningThePage() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        SharedPreferences preferences = preferences(activity);
+        preferences.edit().putInt(BLUR_KEY, CHANGED_BLUR).commit();
+        RecordingSettingsMenu menu = new RecordingSettingsMenu();
+        NavigationBarPage.register(menu, activity, List.of(new PreferenceSlider(preferences, BLUR_KEY, BLUR_DEFAULT)));
+        Assertions.assertThat(menu.reminder.requiresRestart()).isFalse();
+
+        preferences.edit().clear().commit();
+
+        Assertions.assertThat(menu.reminder.requiresRestart()).isTrue();
+    }
+
+    private static RecordingSettingsMenu openPresetPage(Activity activity, SharedPreferences preferences) {
+        SettingsStyle style = style(activity);
+        RecordingSettingsMenu menu = new RecordingSettingsMenu();
+        new NavigationBarPage.Builder(menu).style(style)
+            .rows(rows(activity, style))
+            .preview(preview(activity))
+            .glassSettings(List.of(new PreferenceSlider(preferences, BLUR_KEY, 4),
+                    new PreferenceSlider(preferences, OPACITY_KEY, 40)))
+            .open();
+        return menu;
     }
 
     private static void pick(AlertDialog dialog, BarStyle selected) {

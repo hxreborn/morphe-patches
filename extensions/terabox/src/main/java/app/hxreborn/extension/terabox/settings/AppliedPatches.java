@@ -21,6 +21,7 @@
 package app.hxreborn.extension.terabox.settings;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 @SuppressWarnings("unused")
@@ -42,171 +43,33 @@ public final class AppliedPatches {
 
     public static final String UNLOCK_PREMIUM = "Unlock Premium Plus";
 
-    private AppliedPatches() {
-    }
+    private static final List<String> KEYS = Collections
+        .unmodifiableList(Arrays.asList("cloneApp", "downloadAiFiles", "fixGoogleLogin", "fixTransfersOverVpn",
+                "gmsCoreSupport", "hideAds", "hideConsentForm", "hideHomeShortcuts", "hideNavigationButtons",
+                "hidePendingBackupCard", "hidePromotions", "hideVideoRecommendations", "multiLineFileNames",
+                "removeRecentPanel", "showBackupCount", "sortByOriginalDate", "startPage", "unlockPremium"));
 
-    static List<String> patchNames() {
-        return Arrays.asList(cloneAppName(), downloadAiFilesName(), fixGoogleLoginName(), fixTransfersOverVpnName(),
-                gmsCoreSupportName(), hideAdsName(), hideConsentFormName(), hideHomeShortcutsName(),
-                hideNavigationButtonsName(), hidePendingBackupCardName(), hidePromotionsName(),
-                hideVideoRecommendationsName(), multiLineFileNamesName(), removeRecentPanelName(),
-                showBackupCountName(), sortByOriginalDateName(), startPageName(), unlockPremiumName());
+    private AppliedPatches() {
     }
 
     private static String metadata(String key, boolean description) {
         return null;
     }
 
-    static boolean isApplied(String key) {
+    public static List<String> keys() {
+        return KEYS;
+    }
+
+    public static boolean isApplied(String key) {
         return name(key) != null;
     }
 
-    static String name(String key) {
+    public static String name(String key) {
         return metadata(key, false);
     }
 
-    static String description(String key) {
+    public static String description(String key) {
         return metadata(key, true);
-    }
-
-    public static String cloneAppName() {
-        return name("cloneApp");
-    }
-
-    public static String downloadAiFilesName() {
-        return name("downloadAiFiles");
-    }
-
-    public static String fixGoogleLoginName() {
-        return name("fixGoogleLogin");
-    }
-
-    public static String fixTransfersOverVpnName() {
-        return name("fixTransfersOverVpn");
-    }
-
-    public static String gmsCoreSupportName() {
-        return name("gmsCoreSupport");
-    }
-
-    public static boolean hideAds() {
-        return isApplied("hideAds");
-    }
-
-    public static String hideAdsName() {
-        return name("hideAds");
-    }
-
-    public static String hideAdsDescription() {
-        return description("hideAds");
-    }
-
-    public static String hideConsentFormName() {
-        return name("hideConsentForm");
-    }
-
-    public static boolean hideHomeShortcuts() {
-        return isApplied("hideHomeShortcuts");
-    }
-
-    public static String hideHomeShortcutsName() {
-        return name("hideHomeShortcuts");
-    }
-
-    public static String hideHomeShortcutsDescription() {
-        return description("hideHomeShortcuts");
-    }
-
-    public static boolean hideNavigationButtons() {
-        return isApplied("hideNavigationButtons");
-    }
-
-    public static String hideNavigationButtonsName() {
-        return name("hideNavigationButtons");
-    }
-
-    public static String hidePendingBackupCardName() {
-        return name("hidePendingBackupCard");
-    }
-
-    public static boolean hidePromotions() {
-        return isApplied("hidePromotions");
-    }
-
-    public static String hidePromotionsName() {
-        return name("hidePromotions");
-    }
-
-    public static String hidePromotionsDescription() {
-        return description("hidePromotions");
-    }
-
-    public static boolean hideVideoRecommendations() {
-        return isApplied("hideVideoRecommendations");
-    }
-
-    public static String hideVideoRecommendationsName() {
-        return name("hideVideoRecommendations");
-    }
-
-    public static String hideVideoRecommendationsDescription() {
-        return description("hideVideoRecommendations");
-    }
-
-    public static String multiLineFileNamesName() {
-        return name("multiLineFileNames");
-    }
-
-    public static boolean removeRecentPanel() {
-        return isApplied("removeRecentPanel");
-    }
-
-    public static String removeRecentPanelName() {
-        return name("removeRecentPanel");
-    }
-
-    public static String removeRecentPanelDescription() {
-        return description("removeRecentPanel");
-    }
-
-    public static boolean showBackupCount() {
-        return isApplied("showBackupCount");
-    }
-
-    public static String showBackupCountName() {
-        return name("showBackupCount");
-    }
-
-    public static boolean sortByOriginalDate() {
-        return isApplied("sortByOriginalDate");
-    }
-
-    public static String sortByOriginalDateName() {
-        return name("sortByOriginalDate");
-    }
-
-    public static String sortByOriginalDateDescription() {
-        return description("sortByOriginalDate");
-    }
-
-    public static boolean startPage() {
-        return isApplied("startPage");
-    }
-
-    public static String startPageName() {
-        return name("startPage");
-    }
-
-    public static boolean unlockPremium() {
-        return isApplied("unlockPremium");
-    }
-
-    public static String unlockPremiumName() {
-        return name("unlockPremium");
-    }
-
-    public static String unlockPremiumDescription() {
-        return description("unlockPremium");
     }
 
 }

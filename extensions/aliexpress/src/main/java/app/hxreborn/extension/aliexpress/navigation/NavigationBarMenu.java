@@ -22,24 +22,30 @@ package app.hxreborn.extension.aliexpress.navigation;
 
 import java.util.List;
 
-import android.app.Activity;
+import android.view.View;
+import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.glass.GlassSetting;
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
-import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
-import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
-import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
+import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 
 @SuppressWarnings("unused")
 public final class NavigationBarMenu {
 
+    private static final String PAGE_ICON = "hx_aliexpress_ic_tune";
+
     private NavigationBarMenu() {
     }
 
-    public static void open(Activity activity, SettingsMenu menu, SettingsStyle style, SettingsRows rows) {
-        new NavigationBarPage.Builder(menu).style(style)
-            .rows(rows)
-            .preview(NavigationBarPreview.create(activity))
+    public static void addRow(PatchesMenuScreen menu, LinearLayout card, View floatingBarSwitch) {
+        NavigationBarPage.addRow(menu, card, floatingBarSwitch, PAGE_ICON, List.of(GlassSetting.values()),
+                () -> open(menu));
+    }
+
+    private static void open(PatchesMenuScreen menu) {
+        new NavigationBarPage.Builder(menu).style(menu.style())
+            .rows(menu.rows())
+            .preview(NavigationBarPreview.create(menu.activity()))
             .glassSettings(List.of(GlassSetting.values()))
             .open();
     }

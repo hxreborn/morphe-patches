@@ -72,7 +72,7 @@ public final class PatchesMenuAboutTest {
         PatchSettings.setEnabled(AppliedPatches.UNLOCK_PREMIUM, false);
 
         // then
-        assertEquals(SwitchState.OFF, AboutAssertions.switchState(dialog, AppliedPatches.unlockPremiumName()));
+        assertEquals(SwitchState.OFF, AboutAssertions.switchState(dialog, AppliedPatches.name("unlockPremium")));
     }
 
     @Test

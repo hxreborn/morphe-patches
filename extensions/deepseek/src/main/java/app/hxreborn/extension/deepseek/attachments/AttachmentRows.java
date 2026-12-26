@@ -22,6 +22,7 @@ package app.hxreborn.extension.deepseek.attachments;
 
 import android.app.Activity;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.deepseek.settings.AppliedPatches;
@@ -53,14 +54,14 @@ public final class AttachmentRows {
     }
 
     private void addTo(LinearLayout card) {
-        String name = AppliedPatches.liftAttachmentLimitsName();
+        String name = AppliedPatches.name(AppliedPatches.LIFT_ATTACHMENT_LIMITS);
         String key = PatchSettings.ACCEPT_EVERY_FILE_TYPE;
         this.menu.rows()
             .savedPatchSwitchRow(card, FILE_TYPES_ICON, name,
-                    MenuStrings.patchDescription(this.activity, name, AppliedPatches.liftAttachmentLimitsDescription()),
+                    MenuStrings.patchDescription(this.activity, name,
+                            AppliedPatches.description(AppliedPatches.LIFT_ATTACHMENT_LIMITS)),
                     PatchSettings.isEnabled(key),
-                    this.menu.setting(key, RestartPolicy.LIVE,
-                            () -> PatchSettings.isEnabled(key) || anyLimitChosen()),
+                    this.menu.setting(key, RestartPolicy.LIVE, () -> PatchSettings.isEnabled(key) || anyLimitChosen()),
                     (enabled) -> PatchSettings.setEnabled(key, enabled));
         for (AttachmentLimit limit : AttachmentLimit.values()) {
             addChoiceRow(card, limit);
@@ -79,10 +80,11 @@ public final class AttachmentRows {
     private void addChoiceRow(LinearLayout card, AttachmentLimit limit) {
         String title = MenuStrings.text(this.activity, limit.titleResource, limit.titleEnglish);
         RestartSetting restart = this.menu.setting(limit.preferenceKey, RestartPolicy.REQUIRED, limit::saved);
-        this.menu.rows()
+        TextView value = this.menu.rows()
             .choiceRow(card, limit.iconName, title,
                     MenuStrings.text(this.activity, limit.descriptionResource, limit.descriptionEnglish),
                     label(limit, limit.saved()), restart, (change) -> show(limit, title, change));
+        this.menu.rows().showAsDefault(value, limit.saved() == AttachmentLimit.APP_DEFAULT);
     }
 
     private void show(AttachmentLimit limit, String title, RestartSetting change) {

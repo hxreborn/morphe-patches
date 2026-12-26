@@ -31,6 +31,7 @@ import app.hxreborn.extension.liftoff.settings.AppliedPatches;
 public final class PatchSettings {
 
     public static final String LOG_TAG = "hxLiftoff";
+
     public static final String PREFERENCES_NAME = "hx_liftoff_patches";
 
     private PatchSettings() {
@@ -54,14 +55,16 @@ public final class PatchSettings {
     }
 
     @SuppressLint("ApplySharedPref")
-    public static void setEnabled(String key, boolean enabled) {
+    public static boolean setEnabled(String key, boolean enabled) {
         SharedPreferences preferences = preferences();
-        if (preferences != null) {
-            preferences.edit().putBoolean(key, enabled).commit();
-            if (AppliedPatches.UNLOCK_PREMIUM.equals(key)) {
-                invalidatePremiumCache();
-            }
+        if (preferences == null) {
+            return false;
         }
+        boolean saved = preferences.edit().putBoolean(key, enabled).commit();
+        if (AppliedPatches.UNLOCK_PREMIUM.equals(key)) {
+            invalidatePremiumCache();
+        }
+        return saved;
     }
 
     @SuppressLint("ApplySharedPref")

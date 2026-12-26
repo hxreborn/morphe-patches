@@ -43,8 +43,9 @@ val removePromotionsPatch: Patch = patch(
     execute {
         markFeaturePatched(EXTENSION_CLASS, removePromotionsPatch)
 
-        val yearRecapType = YearRecapWidgetToStringFingerprint.match().classDef.type
-        yearRecapWidgetConstructorFingerprint(yearRecapType).method.filterBoolean(0, "p1", "shown")
+        YearRecapWidgetContentTypeFingerprint.matchAll().forEach { yearRecap ->
+            yearRecapWidgetConstructorFingerprint(yearRecap.classDef.type).method.filterBoolean(0, "p1", "shown")
+        }
 
         val monthlyRecapType = MonthlyRecapWidgetToStringFingerprint.match().classDef.type
         val monthlyRecap = monthlyRecapDismissedFingerprint(monthlyRecapType).match()

@@ -50,6 +50,8 @@ import app.hxreborn.extension.duolingo.PatchSettings;
 @Config(shadows = FakeHostResources.class)
 public final class PatchesSettingsDialogTest {
 
+    private static final String PREMIUM_SUMMARY = "Unlocks Super or Max and keeps energy full";
+
     private Activity activity;
 
     @Before
@@ -121,6 +123,21 @@ public final class PatchesSettingsDialogTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
+    public void listsRowsInOrderUnderTheirSections() {
+        String shown = String.join("\n", shownTexts());
+
+        int previous = -1;
+        for (String text : new String[] { "Learning", AppliedPatches.UNLOCK_PREMIUM, "Subscription",
+                AppliedPatches.UNLIMITED_RAMPUP_TIME, "App", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
+                AppliedPatches.ENABLE_DEBUG_MODE }) {
+            int index = shown.indexOf(text + "\n", previous + 1);
+            assertTrue(text + " is missing or out of order", index > previous);
+            previous = index;
+        }
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
     public void asksToRestartWhenPremiumSwitchChanges() {
         // given
         showDialog();
@@ -138,7 +155,7 @@ public final class PatchesSettingsDialogTest {
     public void showsSharedPremiumDescriptionAndSelectedSuperSubscription() {
         List<String> texts = shownTexts();
 
-        assertTrue(texts.contains(AppliedPatches.unlockPremiumDescription()));
+        assertTrue(texts.contains(PREMIUM_SUMMARY));
         assertTrue(texts.contains(PatchSettings.Subscription.SUPER.description));
     }
 
@@ -149,7 +166,7 @@ public final class PatchesSettingsDialogTest {
 
         List<String> texts = shownTexts();
 
-        assertTrue(texts.contains(AppliedPatches.unlockPremiumDescription()));
+        assertTrue(texts.contains(PREMIUM_SUMMARY));
         assertTrue(texts.contains(PatchSettings.Subscription.MAX.description));
     }
 

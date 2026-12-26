@@ -9,7 +9,6 @@ package app.morphe.patches.deepseek.misc.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -20,7 +19,6 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.numberOfParameterRegisters
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
@@ -45,12 +43,9 @@ import app.morphe.util.copyResources
 import app.morphe.util.inputStreamFromBundledResource
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val ACTIVITY = "app.hxreborn.extension.deepseek.settings.PatchesSettingsActivity"
 
@@ -60,27 +55,17 @@ private const val SETTINGS_ROW_METHOD = "hxPatchesRow"
 
 private const val HOST_ACTIVITY = "com.deepseek.chat.ui.pages.table.TablePreviewActivity"
 
-private const val SETTING_ITEM_PARAMETER_COUNT = 13
-
-private const val SETTING_ITEM_COLOR_INDEX = 4
-
 private const val SETTING_ITEM_ONCLICK_INDEX = 1
 
-private const val SETTING_ITEM_ICON_LAMBDA_INDEX = 5
+private const val SETTING_ITEM_ICON_LAMBDA_INDEX = 6
 
-private const val SETTING_ITEM_TITLE_LAMBDA_INDEX = 9
+private const val SETTING_ITEM_TRAILING_INDEX = 8
 
-private const val SETTING_ITEM_TRAILING_INDEX = 7
+private const val SETTING_ITEM_TITLE_LAMBDA_INDEX = 12
 
-private const val SETTING_ITEM_SIZE_INDEX = 8
+private const val SETTING_ITEM_COMPOSER_INDEX = 13
 
-private const val SETTING_ITEM_COMPOSER_INDEX = 10
-
-private const val SETTINGS_PAGE_FLAG_INDEX = 1
-
-private const val ROW_DEFAULTS_MASK = "0x15d"
-
-private const val TEXT_DEFAULTS_MASK = "0x3fffe"
+private const val ROW_DEFAULTS_MASK = "0xebd"
 
 private const val ICON_CHANGED_MASK = "0x38"
 
@@ -144,7 +129,6 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_avatar.xml",
                         "hx_deepseek_ic_image.xml",
                         "hx_deepseek_ic_image_off.xml",
-                        "hx_deepseek_ic_restart_alt.xml",
                         "hx_deepseek_ic_shield.xml",
                         "hx_deepseek_ic_update.xml",
                         "hx_deepseek_ic_visibility_off.xml",
@@ -221,26 +205,10 @@ internal val patchesSettingsPatch = patch {
 private fun abstractMethodName(type: String) =
     classDefBy(type).methods.single { AccessFlags.ABSTRACT.isSet(it.accessFlags) }.name
 
-private fun fontSizeCallIndex(page: MutableMethod, settingItem: Method): Int {
-    val flagRegister = checkNotNull(page.implementation).registerCount -
-        page.numberOfParameterRegisters + page.parameterPosition(SETTINGS_PAGE_FLAG_INDEX)
-    val guards = page.instructions.withIndex().filter { (_, instruction) ->
-        instruction.opcode == Opcode.IF_EQZ && (instruction as OneRegisterInstruction).registerA == flagRegister
-    }
-    val guard = guards.singleOrNull()
-        ?: throw PatchException("Settings page has ${guards.size} visibility guards on its first flag, expected 1")
-    val settingItemDescriptor = descriptor(settingItem)
-    return (guard.index - 1 downTo 0).firstOrNull { index ->
-        val instruction = page.getInstruction(index)
-        instruction.opcode == Opcode.INVOKE_STATIC_RANGE &&
-            instruction.getReference<MethodReference>()?.let(::descriptor) == settingItemDescriptor
-    } ?: throw PatchException("Settings page has no SettingItem call before its visibility guard")
-}
-
-private fun trailingArrow(page: MutableMethod, callIndex: Int, register: Int): FieldReference {
-    val write = page.indexOfLastWriteOrNull(register, callIndex)
+private fun trailingArrow(section: MutableMethod, callIndex: Int, register: Int): FieldReference {
+    val write = section.indexOfLastWriteOrNull(register, callIndex)
         ?: throw PatchException("Nothing writes the trailing lambda register before the Font size row")
-    val instruction = page.getInstruction(write)
+    val instruction = section.getInstruction(write)
     if (instruction.opcode != Opcode.SGET_OBJECT) {
         throw PatchException("Trailing lambda of the Font size row is not a static field read")
     }
@@ -248,30 +216,32 @@ private fun trailingArrow(page: MutableMethod, callIndex: Int, register: Int): F
 }
 
 private fun addSettingsEntry() {
-    val settingItem = SettingItemFingerprint.method
+    val section = AppSettingsSectionFingerprint.method
+    val (_, _, fontSizeRow) = AppSettingsSectionFingerprint.instructionMatches
+    val settingItem = fontSizeRow.methodReference
     val parameters = settingItem.parameterTypes.map(CharSequence::toString)
-    if (parameters.size != SETTING_ITEM_PARAMETER_COUNT || parameters[SETTING_ITEM_COLOR_INDEX] != "J" ||
-        parameters[SETTING_ITEM_SIZE_INDEX] != "F" ||
-        parameters[SETTING_ITEM_TITLE_LAMBDA_INDEX] != parameters[SETTING_ITEM_ICON_LAMBDA_INDEX]
-    ) {
+    if (parameters[SETTING_ITEM_TITLE_LAMBDA_INDEX] != parameters[SETTING_ITEM_ICON_LAMBDA_INDEX]) {
         throw PatchException("SettingItem has unexpected parameters: $parameters")
     }
     val onClickType = parameters[SETTING_ITEM_ONCLICK_INDEX]
     val lambdaType = parameters[SETTING_ITEM_ICON_LAMBDA_INDEX]
     val composerType = parameters[SETTING_ITEM_COMPOSER_INDEX]
 
-    val page = SettingsPageContentFingerprint.method
-    val callIndex = fontSizeCallIndex(page, settingItem)
-    val call = page.getInstruction<RegisterRangeInstruction>(callIndex)
-    val composerRegister = call.startRegister + settingItem.parameterPosition(SETTING_ITEM_COMPOSER_INDEX)
+    val settingItemMethod = fontSizeRow.getMethodCalled()
+    val scope = settingItem.definingClass
+    val scopeInstance = classDefBy(scope).fields.singleOrNull {
+        it.type == scope && AccessFlags.STATIC.isSet(it.accessFlags)
+    } ?: throw PatchException("$scope is not a singleton")
+    val firstArgument = (fontSizeRow.instruction as RegisterRangeInstruction).startRegister
+    val composerRegister = firstArgument + settingItemMethod.parameterPosition(SETTING_ITEM_COMPOSER_INDEX)
     val trailing = trailingArrow(
-        page,
-        callIndex,
-        call.startRegister + settingItem.parameterPosition(SETTING_ITEM_TRAILING_INDEX),
+        section,
+        fontSizeRow.index,
+        firstArgument + settingItemMethod.parameterPosition(SETTING_ITEM_TRAILING_INDEX),
     )
 
-    val (_, _, textCall) = FontSizeTitleFingerprint.match().instructionMatches
-    val text = textCall.instruction.getReference<MethodReference>()!!
+    val textCall = FontSizeTitleFingerprint.instructionMatches.last()
+    val text = textCall.methodReference
     mutableClassDefBy("${SETTINGS}PatchesRowTitle;").addPatchInterface(
         lambdaType,
         abstractMethodName(lambdaType),
@@ -303,10 +273,10 @@ private fun addSettingsEntry() {
         """,
     )
 
-    val (_, iconLiteral, painterCall, iconCall) = FontSizeIconFingerprint.match().instructionMatches
+    val (iconLiteral, painterCall, iconCall) = FontSizeIconFingerprint.instructionMatches
     val hostIconId = (iconLiteral.instruction as WideLiteralInstruction).wideLiteral.toInt()
-    val painter = painterCall.instruction.getReference<MethodReference>()!!
-    val icon = iconCall.instruction.getReference<MethodReference>()!!
+    val painter = painterCall.methodReference
+    val icon = iconCall.methodReference
     mutableClassDefBy("${SETTINGS}PatchesRowIcon;").addPatchInterface(
         lambdaType,
         abstractMethodName(lambdaType),
@@ -341,31 +311,36 @@ private fun addSettingsEntry() {
         """,
     )
 
-    val settingsRow = SettingsPageContentFingerprint.classDef.addMethod(
+    val settingsRow = AppSettingsSectionFingerprint.classDef.addMethod(
         name = SETTINGS_ROW_METHOD,
         accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
         returnType = "V",
         parameters = listOf(composerType),
         smali = """
-            const/4 v0, 0x0
-            sget-object v1, ${SETTINGS}PatchesRowClick;->INSTANCE:${SETTINGS}PatchesRowClick;
-            const/4 v2, 0x0
+            sget-object v0, ${descriptor(scopeInstance)}
+            const/4 v1, 0x0
+            sget-object v2, ${SETTINGS}PatchesRowClick;->INSTANCE:${SETTINGS}PatchesRowClick;
             const/4 v3, 0x0
-            const-wide/16 v4, 0x0
-            sget-object v6, ${SETTINGS}PatchesRowIcon;->INSTANCE:${SETTINGS}PatchesRowIcon;
-            const/4 v7, 0x0
-            sget-object v8, ${descriptor(trailing)}
+            const/4 v4, 0x0
+            const/4 v5, 0x0
+            const-wide/16 v6, 0x0
+            sget-object v8, ${SETTINGS}PatchesRowIcon;->INSTANCE:${SETTINGS}PatchesRowIcon;
             const/4 v9, 0x0
-            sget-object v10, ${SETTINGS}PatchesRowTitle;->INSTANCE:${SETTINGS}PatchesRowTitle;
-            move-object/from16 v11, p0
+            sget-object v10, ${descriptor(trailing)}
+            const/4 v11, 0x0
             const/4 v12, 0x0
-            const/16 v13, $ROW_DEFAULTS_MASK
-            invoke-static/range { v0 .. v13 }, ${descriptor(settingItem)}
+            const/4 v13, 0x0
+            sget-object v14, ${SETTINGS}PatchesRowTitle;->INSTANCE:${SETTINGS}PatchesRowTitle;
+            move-object/from16 v15, p0
+            const/16 v16, 0x0
+            const/16 v17, 0x0
+            const/16 v18, $ROW_DEFAULTS_MASK
+            invoke-virtual/range { v0 .. v18 }, ${descriptor(settingItem)}
             return-void
         """,
     )
-    page.addInstruction(
-        callIndex + 1,
+    section.addInstruction(
+        fontSizeRow.index + 1,
         "invoke-static/range { v$composerRegister .. v$composerRegister }, ${descriptor(settingsRow)}",
     )
 }

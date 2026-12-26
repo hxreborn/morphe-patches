@@ -43,17 +43,10 @@ import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
-import app.hxreborn.extension.shared.patchesmenu.SettingValue;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
-
-    private static final String SECTION_TITLE = "Appearance";
-
-    private static final String FEED_SECTION_TITLE = "Feed";
-
-    private static final String ALERTS_SECTION_TITLE = "Alerts";
-
-    private static final String MARK_ALERTS_READ_ICON = "hx_pepper_ic_done_all";
 
     private static final String ACCENT_ICON = "hx_pepper_ic_accent";
 
@@ -63,15 +56,13 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String ACCENT_UNSUPPORTED = "Requires Android 12 or later";
 
-    private static final int SCREEN_INSET_DP = 16;
-
     private static final float DISABLED_ALPHA = 0.5f;
 
     private final Activity activity;
 
     private final PatchesSettingsStyle style;
 
-    private final PatchesSettingsRows rows;
+    private final SettingsRows rows;
 
     private final ScrollView scroll;
 
@@ -79,7 +70,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         super(activity, createMenuDialog(activity, menuTheme(activity)));
         this.activity = activity;
         this.style = new PatchesSettingsStyle(activity);
-        this.rows = new PatchesSettingsRows(activity, this.style);
+        this.rows = new SettingsRows(activity, this.style);
         this.scroll = new ScrollView(activity);
         this.scroll.setClipToPadding(false);
         configureRestart(null, PatchSettings.LOG_TAG,
@@ -129,31 +120,19 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     @Override
     protected View createContent() {
-        LinearLayout column = new LinearLayout(this.activity);
-        column.setOrientation(LinearLayout.VERTICAL);
-        int inset = this.style.dp(SCREEN_INSET_DP);
-        column.setPaddingRelative(inset, 0, inset, inset);
-        LinearLayout appearance = this.rows.card();
+        SectionCards<PepperSection> cards = new SectionCards<>(this, PepperSection.class);
+        LinearLayout appearance = cards.card(PepperSection.APPEARANCE);
         if (AppliedPatches.name(AppliedPatches.MATERIAL_YOU_ACCENT) != null) {
             addAccentRow(appearance);
         }
         addCardDensityRow(appearance, this, () -> refreshContent(this.scroll));
         for (RuntimePatch patch : RuntimePatch.values()) {
-            addRuntimePatchRow(appearance, patch);
+            cards.addSwitch(patch.section, patch);
         }
-        addSection(column, SECTION_TITLE, appearance);
-        LinearLayout feed = this.rows.card();
-        addFilterDealsRow(feed, this, () -> refreshContent(this.scroll));
-        addSection(column, FEED_SECTION_TITLE, feed);
-        LinearLayout alerts = this.rows.card();
-        addMarkAlertsReadRow(alerts);
-        addSection(column, ALERTS_SECTION_TITLE, alerts);
-        addNavigationSection(column, this);
-        if (column.getChildCount() > 0) {
-            addResetButton(column);
-        }
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+        addFilterDealsRow(cards.card(PepperSection.FEED), this, () -> refreshContent(this.scroll));
+        addNavigationSection(cards.card(PepperSection.INTERFACE), this);
+        return createSectionedContent(cards.sections(),
+                () -> confirm(MenuConfirmation.reset(this.activity, this::resetToDefaults)));
     }
 
     @Override
@@ -162,7 +141,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     @Override
-    public PatchesSettingsRows rows() {
+    public SettingsRows rows() {
         return this.rows;
     }
 
@@ -171,25 +150,13 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
     }
 
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() != 0) {
-            column.addView(this.rows.sectionHeader(title));
-            column.addView(card);
-        }
-    }
-
     private static void addCardDensityRow(LinearLayout card, PatchesSettingsDialogBase menu, Runnable refreshMenu) {
     }
 
     private static void addFilterDealsRow(LinearLayout card, PatchesSettingsDialogBase menu, Runnable refreshMenu) {
     }
 
-    private static void addNavigationSection(LinearLayout column, PatchesSettingsDialogBase menu) {
-    }
-
-    private void addResetButton(LinearLayout column) {
-        column.addView(
-                this.rows.resetButton(() -> confirm(MenuConfirmation.reset(this.activity, this::resetToDefaults))));
+    private static void addNavigationSection(LinearLayout card, PatchesSettingsDialogBase menu) {
     }
 
     @Override
@@ -222,9 +189,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     boolean previous = PatchSettings.materialYou(this.activity);
                     if (!PatchSettings.setMaterialYou(this.activity, checked)) {
                         PatchSettings.setMaterialYou(this.activity, previous);
-                        Toast.makeText(this.activity, "Couldn't save settings. Try again", Toast.LENGTH_SHORT).show();
-                        card.removeAllViews();
-                        addAccentRow(card);
+                        showSaveFailure();
                     }
                 });
         if (!supported) {
@@ -236,30 +201,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
     }
 
-    private void addMarkAlertsReadRow(LinearLayout card) {
-        addPatchSwitchRow(card, AppliedPatches.MARK_ALERTS_READ_ON_OPEN, PatchSettings.MARK_ALERTS_READ_ON_OPEN,
-                MARK_ALERTS_READ_ICON, RestartPolicy.LIVE, () -> PatchSettings.markAlertsReadOnOpen(this.activity));
-    }
-
-    private void addRuntimePatchRow(LinearLayout card, RuntimePatch patch) {
-        addPatchSwitchRow(card, patch.appliedKey, patch.preferenceKey, patch.iconName, RestartPolicy.REQUIRED,
-                () -> PatchSettings.isEnabled(this.activity, patch.preferenceKey));
-    }
-
-    private void addPatchSwitchRow(LinearLayout card, String appliedKey, String preferenceKey, String iconName,
-            RestartPolicy policy, SettingValue value) {
-        String patchName = AppliedPatches.name(appliedKey);
-        if (patchName == null) {
-            return;
-        }
-        RestartSetting setting = setting(preferenceKey, policy, value);
-        this.rows.patchSwitchRow(card, iconName, patchName, AppliedPatches.description(appliedKey),
-                Boolean.TRUE.equals(value.read()), setting, (checked) -> {
-                    if (!PatchSettings.setEnabled(this.activity, preferenceKey, checked)) {
-                        Toast.makeText(this.activity, "Couldn't save settings. Try again", Toast.LENGTH_SHORT).show();
-                        refreshContent(this.scroll);
-                    }
-                });
+    private void showSaveFailure() {
+        Toast.makeText(this.activity, "Couldn't save settings. Try again", Toast.LENGTH_SHORT).show();
+        refreshContent(this.scroll);
     }
 
 }

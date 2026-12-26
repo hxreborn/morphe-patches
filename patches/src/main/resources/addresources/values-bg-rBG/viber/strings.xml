@@ -43,6 +43,8 @@
   <string name="hx_patch_name_keep_deleted_messages">Запазване на изтритите съобщения</string>
   <string name="hx_patch_name_keep_edit_history">Запазване на историята на редакциите</string>
   <string name="hx_patch_name_chat_backup_to_file">Резервно копие на чатовете във файл</string>
+  <string name="hx_patch_name_send_any_file_type">Изпращане на всякакъв тип файл</string>
+  <string name="hx_patch_name_clone_app">Клониране на приложението</string>
   <string name="hx_patch_name_link_as_secondary_device">Свързване като второ устройство</string>
   <string name="hx_patch_name_raise_folder_limit">Увеличаване на лимита за папки</string>
   <string name="hx_patch_name_remove_caller_id_prompts">Премахване на подканите за Разпознаване на обаждането</string>
@@ -68,7 +70,7 @@
   <string name="hx_patch_description_explain_google_drive_errors">Показва как да оправиш грешките при архивиране и възстановяване в Google Drive, когато пачът \"Поддръжка на GmsCore\" не е приложен.</string>
   <string name="hx_patch_description_fix_chat_time_after_draft">Връща часа на последното съобщение и мястото на чата в списъка, когато изтриеш чернова.</string>
   <string name="hx_patch_description_filter_business_chats">Филтрира избраните бизнес чатове след прочитане и премахва подканите за откриване във входящата кутия. Непрочетените чатове и чатовете с кодове за потвърждение остават видими.</string>
-  <string name="hx_patch_description_gmscore_support">Влиза през MicroG вместо през Google Play Services. Архивирането и възстановяването в Google Drive работят само с този пач. Изисква MicroG 7 или MicroG 8, ако е избран в опциите.</string>
+  <string name="hx_patch_description_gmscore_support">Влиза през MicroG вместо през Google Play Services. Архивирането и възстановяването в Google Drive работят само с този пач. Изисква MicroG 8 или MicroG 7, ако е избран в опциите.</string>
   <string name="hx_patch_description_hide_more_screen_items">Скрива избрани елементи от главния екран и екрана Още.</string>
   <string name="hx_patch_description_hide_polish_message">Скрива бутона за AI изглаждане на съобщението над полето за писане.</string>
   <string name="hx_patch_description_hide_viber_dating">Скрива Viber Dating от Настройки и банера за запознанства в Чатове и задава иконата за запознанства в горната лента на Скриване по подразбиране.</string>
@@ -82,7 +84,9 @@
   <string name="hx_patch_description_keep_deleted_messages">Запазва входящите съобщения, които подателят е изтрил за всички, и ги маркира като изтрити. За тези съобщения има предимство пред \"Премахване на бележките за изтрити съобщения\".</string>
   <string name="hx_patch_description_keep_edit_history">Запазва по-ранните версии на съобщенията, които ти или други хора редактирате, и добавя \"История на редакциите\" в менюто на съобщението. Пази версиите на това устройство, извън резервните копия на Viber.</string>
   <string name="hx_patch_description_chat_backup_to_file">Добавя \"Архивиране на чатовете\" и \"Възстановяване на чатовете\" в менюто с пачове. Записва съобщенията във файл по твой избор и ги чете обратно без Google Drive. Може да записва и резервно копие в папка по график. Планираните копия се правят, докато Viber е отворен.</string>
-  <string name="hx_patch_description_link_as_secondary_device">Свързва се с основния ти телефон с Viber.</string>
+  <string name="hx_patch_description_send_any_file_type">Позволява да избираш и изпращаш файлове от всякакъв тип, например APK, от екрана за изпращане на файлове и от други приложения.</string>
+  <string name="hx_patch_description_clone_app">Инсталира Viber като отделно приложение със собствени данни. Копието стартира като свързано устройство, когато е включен пачът \"Свързване като второ устройство\". Прилага и \"Подправяне на подписа\".</string>
+  <string name="hx_patch_description_link_as_secondary_device">Стартира новата инсталация като устройство, свързано с основния ти телефон с Viber. На свързаните устройства Viber скрива \"Добавяне на контакт\" и \"Скрий чат\".</string>
   <string name="hx_patch_description_raise_folder_limit">Позволява до 10 папки с чатове.</string>
   <string name="hx_patch_description_remove_caller_id_prompts">Премахва въвеждащите прозорци на Разпознаване на обаждането и банера в раздела Обаждания.</string>
   <string name="hx_patch_description_remove_chat_payment_actions">Премахва действията за плащане от менютата в чатовете.</string>
@@ -144,4 +148,19 @@
   <string name="hx_viber_tab_shortica">Shortica</string>
   <string name="hx_viber_unfiled_empty_title">Няма чатове извън папки</string>
   <string name="hx_viber_unfiled_empty_subtitle">Чатовете от папките ти се показват във Всички.</string>
+  <string name="hx_viber_section_summary_chats">Изтрити съобщения, архиви, ИИ, бизнес чатове</string>
+  <string name="hx_viber_section_summary_folders">Начална папка, чатове без папка, лимит на папките</string>
+  <string name="hx_viber_section_summary_ads">Реклами, промоции на Viber Out и канали</string>
+  <string name="hx_viber_section_summary_navigation">Долни раздели, плаваща лента, екран \"Още\"</string>
+  <string name="hx_viber_section_summary_privacy">Онлайн статус, медия, анализи</string>
+  <string name="hx_viber_section_summary_app">Свързани устройства, Viber Plus</string>
+  <string name="hx_patch_summary_remove_deleted_message_notices">Изтритите съобщения не оставят следа в чатовете</string>
+  <string name="hx_patch_summary_keep_deleted_messages">Запазва и отбелязва съобщенията, изтрити от подателя</string>
+  <string name="hx_patch_summary_disable_ai_features">Премахва ИИ, Dailies и вградения превод</string>
+  <string name="hx_patch_summary_compact_chatgpt_replies">Показва отговорите на един ред, който може да разгънете</string>
+  <string name="hx_patch_summary_filter_business_chats">Филтрира избраните чатове, след като ги прочетете</string>
+  <string name="hx_patch_summary_snooze_chats_forever">Държи чатовете заглушени, докато не ги включите</string>
+  <string name="hx_patch_summary_hide_viber_out_and_channel_promotions">Скрива банерите на Viber Out и предложенията за канали</string>
+  <string name="hx_patch_summary_floating_navigation_bar">Показва долните раздели в плаваща лента над страницата</string>
+  <string name="hx_patch_summary_disable_analytics">Спира Viber и тракерите му да изпращат данни за употреба</string>
 </resources>
