@@ -28,7 +28,7 @@
 ### New Features
 
 * **Keepa - Amazon wishlist sync:** track new products every week ([0fcff26](https://github.com/hxreborn/morphe-patches/commit/0fcff26b4786dc5b41d481db66234c7e41e8f6a9))
-* **Proton - Floating navigation bar:** use pure black with AMOLED theme ([a1ab1a6](https://github.com/hxreborn/morphe-patches/commit/a1ab1a65b7cdde6b6ca865e4d4f89e5a22ef0a2c)), closes [#1705](https://github.com/hxreborn/morphe-patches/issues/1705)
+* **Proton Pass / Proton Pass (F-Droid) / Proton VPN / Proton VPN (F-Droid), Proton - Floating navigation bar:** use pure black with AMOLED theme ([a1ab1a6](https://github.com/hxreborn/morphe-patches/commit/a1ab1a65b7cdde6b6ca865e4d4f89e5a22ef0a2c)), closes [#1705](https://github.com/hxreborn/morphe-patches/issues/1705)
 
 ### Updated App Support
 
