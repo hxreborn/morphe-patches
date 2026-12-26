@@ -20,7 +20,7 @@ private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/tradingview/chart/C
 @Suppress("unused")
 val unlockChartFeaturesPatch: Patch = patch(
     name = "Unlock chart features",
-    description = "Unlocks layouts with up to 8 charts, more than 3 indicators per chart, bar replay on intraday timeframes and the Renko, Kagi, Point & Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan.",
+    description = "Unlocks layouts with up to 8 charts, more than 3 indicators per chart, bar replay on intraday timeframes and the Renko, Kagi, Point & Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan. Live charts refresh every second, or at a slower speed you pick in the Patches menu.",
 ) {
     dependsOn(tradingviewUnlockChartFeaturesExtensionPatch)
     compatibleWith(AppCompatibilities.TRADINGVIEW)

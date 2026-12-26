@@ -96,6 +96,99 @@ test('other hosts keep their own update pace', () => {
   }
 });
 
+function openLiveChart(refreshMs) {
+  const chart = openChart(LIVE);
+  window.hxChartRefreshMs = refreshMs;
+  chart.receive('series_completed', 'cs_1', 's1', 'streaming', 't1');
+  mock.timers.tick(1000);
+  chart.received.length = 0;
+  chart.tick = close => chart.receive('du', 'cs_1', { s1: { s: [{ i: 9, v: [60, 1, 1, 1, close, close * 10] }], t: 't1' } });
+  chart.closes = () => chart.received.filter(message => message.m === 'du').map(message => message.p[1].s1.s[0].v[4]);
+  return chart;
+}
+
+withTimers('without a chosen speed every update passes at once', () => {
+  const chart = openLiveChart(0);
+  chart.tick(1);
+  chart.tick(2);
+  assert.deepStrictEqual(chart.closes(), [1, 2]);
+});
+
+withTimers('a slower speed releases all updates together, the last one last', () => {
+  const chart = openLiveChart(5000);
+  let deliveries = 0;
+  const deliver = chart.socket.onmessage;
+  chart.socket.onmessage = event => { deliveries++; deliver(event); };
+  for (let elapsed = 500; elapsed <= 9500; elapsed += 100) {
+    mock.timers.tick(100);
+    if (elapsed % 1000 === 0) chart.tick(elapsed / 1000);
+  }
+  assert.deepStrictEqual(chart.closes(), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  assert.strictEqual(deliveries, 2);
+});
+
+withTimers('held updates arrive without another message', () => {
+  const chart = openLiveChart(5000);
+  chart.tick(1);
+  mock.timers.tick(3999);
+  assert.deepStrictEqual(chart.closes(), []);
+  mock.timers.tick(1);
+  assert.deepStrictEqual(chart.closes(), [1]);
+});
+
+withTimers('a new bar closes the last one on time', () => {
+  const chart = openLiveChart(10000);
+  chart.tick(1);
+  chart.receive('timescale_update', 'cs_1', { s1: { s: [{ i: 10, v: [120, 2, 2, 2, 2, 5] }] } }, { index: 10, changes: [120] });
+  assert.deepStrictEqual(chart.received.map(message => message.m), ['du', 'timescale_update']);
+});
+
+withTimers('indicator values that follow a new bar do not wait', () => {
+  const chart = openLiveChart(10000);
+  chart.receive('timescale_update', 'cs_1', { s1: { s: [{ i: 10, v: [120, 2, 2, 2, 2, 5] }] } }, { index: 10, changes: [120] });
+  mock.timers.tick(100);
+  chart.receive('du', 'cs_1', { st1: { st: [{ i: 10, v: [120, 2] }], t: 'st1' } });
+  assert.deepStrictEqual(chart.received.map(message => message.m), ['timescale_update', 'du']);
+  mock.timers.tick(1000);
+  chart.tick(3);
+  assert.deepStrictEqual(chart.received.length, 2, 'the next price update waits again');
+});
+
+withTimers('quotes, heartbeats and drawings do not wait', () => {
+  const chart = openLiveChart(10000);
+  const passed = [];
+  chart.socket.onmessage = event => passed.push(event.data);
+  chart.tick(1);
+  chart.receive('qsd', 'qs_1', { n: 'NZDUSD', s: 'ok', v: { lp: 1 } });
+  chart.socket.handler({ data: '~m~4~m~~h~7' });
+  assert.deepStrictEqual(passed, [encode('qsd', ['qs_1', { n: 'NZDUSD', s: 'ok', v: { lp: 1 } }]), '~m~4~m~~h~7']);
+  chart.receive('du', 'cs_1', { pointset_1: DRAWING });
+  assert.deepStrictEqual(decode(passed[2]).map(message => Object.keys(message.p[1])), [['s1'], ['pointset_1']]);
+});
+
+withTimers('returning to the fastest speed releases held updates', () => {
+  const chart = openLiveChart(10000);
+  chart.tick(1);
+  window.hxChartRefreshMs = 0;
+  chart.tick(2);
+  assert.deepStrictEqual(chart.closes(), [1, 2]);
+});
+
+withTimers('a closed connection drops its held updates', () => {
+  const chart = openLiveChart(5000);
+  chart.tick(1);
+  chart.socket.dispatchEvent(new Event('close'));
+  mock.timers.tick(5000);
+  assert.deepStrictEqual(chart.closes(), []);
+});
+
+withTimers('replay keeps its own pace', () => {
+  const chart = openReplayBeforeStartPoint();
+  window.hxChartRefreshMs = 10000;
+  chart.receive('du', 'cs_2', { s1: { s: [{ i: 9, v: [60, 1, 1, 1, 7, 1] }] } });
+  assert.deepStrictEqual(chart.received.filter(message => message.m === 'du').length, 1);
+});
+
 const localRange = (point, seconds) => `r,${point - seconds * 1500}:${point}`;
 
 function withTimers(name, body) {

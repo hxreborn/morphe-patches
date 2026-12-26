@@ -26,6 +26,7 @@
   var REPLAY_SESSION_TIMEOUT_MS = 15000;
   var REPLAY_ANSWER_TIMEOUT_MS = 5000;
   var REPLAY_CONNECT_DELAY_MS = 100;
+  var RELATED_UPDATES_WINDOW_MS = 250;
   var REPLAY_PREFIX = '{"m":"replay_';
   var REPLAY_CREATE_PREFIX = '{"m":"replay_create_session"';
   var REPLAY_DELETE_PREFIX = '{"m":"replay_delete_session"';
@@ -94,6 +95,9 @@
     var depthRequests = {};
     var seriesAwaitingPoint = {};
     var refusedPoints = {};
+    var heldUpdates = [];
+    var releaseTimer = null;
+    var releasedAt = 0;
     var closed = false;
     function deliver(method, params) {
       if (!closed && pageOnMessage) pageOnMessage.call(socket, {data: frame(method, params)});
@@ -398,6 +402,44 @@
         if (series.replaySession === replaySession) requestLocalSeries(series.params, series.isCreate);
       }
     }
+    function isLiveUpdate(body) {
+      return body.indexOf('{"m":"du"') === 0 && body.indexOf('"plots"') < 0 && !Object.keys(replaySymbols).length;
+    }
+    function isIndependentOfUpdates(body) {
+      return body.indexOf('~h~') === 0 || body.indexOf('{"m":"qsd"') === 0;
+    }
+    function takeHeldUpdates() {
+      clearTimeout(releaseTimer);
+      releaseTimer = null;
+      return heldUpdates.splice(0);
+    }
+    function releaseHeldUpdates() {
+      var updates = takeHeldUpdates();
+      releasedAt = Date.now();
+      if (pageOnMessage) pageOnMessage.call(socket, {data: encodeFrames(updates)});
+    }
+    function paceUpdates(data) {
+      var bodies = decodeFrames(data);
+      if (!bodies) return data;
+      var interval = window.hxChartRefreshMs || 0;
+      var now = Date.now();
+      var ready = [];
+      bodies.forEach(function (body) {
+        if (isIndependentOfUpdates(body)) ready.push(body);
+        else if (isLiveUpdate(body)) heldUpdates.push(body);
+        else {
+          ready = ready.concat(takeHeldUpdates(), body);
+          releasedAt = now;
+        }
+      });
+      if (heldUpdates.length) {
+        var elapsed = now - releasedAt;
+        if (elapsed >= interval) releasedAt = now;
+        if (elapsed >= interval || elapsed < RELATED_UPDATES_WINDOW_MS) ready = ready.concat(takeHeldUpdates());
+        else if (!releaseTimer) releaseTimer = setTimeout(releaseHeldUpdates, interval - elapsed);
+      }
+      return encodeFrames(ready);
+    }
     function encodeSymbol(symbol) {
       return Object.keys(symbol).length === 1 ? symbol.symbol : '=' + JSON.stringify(symbol);
     }
@@ -496,6 +538,7 @@
       chartResolutions = {};
       depthRequests = {};
       seriesAwaitingPoint = {};
+      takeHeldUpdates();
     });
     Object.defineProperty(socket, 'onmessage', {
       configurable: true,
@@ -505,10 +548,13 @@
         nativeOnMessageSetter.call(socket, handler && function (event) {
           var data = event.data;
           if (typeof data !== 'string' || data.indexOf(FRAME) !== 0) return handler.call(socket, event);
-          if (data.indexOf('"replay_') < 0 && !hasLocalRequests()) return handler.call(socket, event);
+          var isUnfiltered = data.indexOf('"replay_') < 0 && !hasLocalRequests();
+          var isPaced = window.hxChartRefreshMs || heldUpdates.length;
+          if (isUnfiltered && !isPaced) return handler.call(socket, event);
           var kept;
           try {
-            kept = filterFrames(data, filterIncoming);
+            kept = isUnfiltered ? data : filterFrames(data, filterIncoming);
+            if (isPaced) kept = paceUpdates(kept);
           } catch (e) {
             kept = data;
           }

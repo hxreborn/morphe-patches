@@ -20,12 +20,8 @@
  */
 package app.hxreborn.extension.tradingview.chart;
 
-import java.util.Collections;
-import java.util.Set;
-
 import android.util.Log;
 import android.webkit.WebView;
-import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 
 import app.hxreborn.extension.tradingview.WebAssets;
@@ -35,15 +31,13 @@ public final class ChartPlanLimits {
 
     private static final String TAG = "hxTradingView";
 
-    private static final Set<String> ANY_ORIGIN_RULES = Collections.singleton("*");
-
     private ChartPlanLimits() {
     }
 
     public static void addPlanLimitsScript(WebView view) {
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
-            WebViewCompat.addDocumentStartJavaScript(view, WebAssets.TRADINGVIEW_PLAN_LIMITS_WEBVIEW,
-                    ANY_ORIGIN_RULES);
+            ChartRefresh.addStartScript(view, WebAssets.TRADINGVIEW_PLAN_LIMITS_WEBVIEW);
+            ChartRefresh.attach(view);
             return;
         }
         Log.w(TAG, "WebView cannot run document start scripts, chart plan limits unchanged");
