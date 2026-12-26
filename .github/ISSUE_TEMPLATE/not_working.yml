@@ -735,11 +735,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.113.0-dev.4"
         - "1.113.0-dev.3"
         - "1.113.0-dev.2"
         - "1.113.0-dev.1"
         - "1.112.0-dev.8"
-        - "1.112.0-dev.7"
         - "1.112.0"
         - "Older than these"
         # /generated
@@ -1777,6 +1777,7 @@ body:
         - "Proton VPN (F-Droid) \u00b7 Disable telemetry"
         - "Proton VPN (F-Droid) \u00b7 Enable guest mode"
         - "Proton VPN (F-Droid) \u00b7 Floating navigation bar"
+        - "Proton VPN (F-Droid) \u00b7 Hide update and feedback prompts"
         - "Proton VPN (F-Droid) \u00b7 Hide upgrade promotions"
         - "Proton VPN (F-Droid) \u00b7 Material 3 switches"
         - "Proton VPN (F-Droid) \u00b7 Pause VPN"
@@ -1794,6 +1795,7 @@ body:
         - "Proton VPN \u00b7 Disable telemetry"
         - "Proton VPN \u00b7 Enable guest mode"
         - "Proton VPN \u00b7 Floating navigation bar"
+        - "Proton VPN \u00b7 Hide update and feedback prompts"
         - "Proton VPN \u00b7 Hide upgrade promotions"
         - "Proton VPN \u00b7 Material 3 switches"
         - "Proton VPN \u00b7 Pause VPN"

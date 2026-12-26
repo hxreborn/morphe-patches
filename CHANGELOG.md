@@ -1,3 +1,10 @@
+## [1.113.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.3...v1.113.0-dev.4) (2026-12-26)
+
+### New Features
+
+* **Proton VPN:** add Hide update and feedback prompts patch ([5970a5e](https://github.com/hxreborn/morphe-patches/commit/5970a5e2e4ae66bb3493db7aace4e40669bb65b1))
+  * Proton VPN (F-Droid)
+
 ## [1.113.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.2...v1.113.0-dev.3) (2026-12-26)
 
 ### Bug Fixes
