@@ -125,8 +125,6 @@ public final class HotspotActivity extends Activity implements HotspotListener {
 
     private TextView toggle;
 
-    private boolean starting;
-
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -145,6 +143,7 @@ public final class HotspotActivity extends Activity implements HotspotListener {
             started(running);
         } else {
             stopped();
+            this.toggle.setEnabled(!HotspotHost.pending());
         }
     }
 
@@ -350,10 +349,13 @@ public final class HotspotActivity extends Activity implements HotspotListener {
             HotspotHost.stop();
             return;
         }
-        String permission = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-                ? Manifest.permission.NEARBY_WIFI_DEVICES : Manifest.permission.ACCESS_FINE_LOCATION;
+        boolean nearbyDevices = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU;
+        String permission = nearbyDevices ? Manifest.permission.NEARBY_WIFI_DEVICES
+                : Manifest.permission.ACCESS_FINE_LOCATION;
         if (checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[] { permission }, PERMISSION_REQUEST);
+            String[] requested = nearbyDevices ? new String[] { permission }
+                    : new String[] { permission, Manifest.permission.ACCESS_COARSE_LOCATION };
+            requestPermissions(requested, PERMISSION_REQUEST);
             return;
         }
         begin();
@@ -373,14 +375,12 @@ public final class HotspotActivity extends Activity implements HotspotListener {
     }
 
     private void begin() {
-        this.starting = true;
         this.toggle.setEnabled(false);
         HotspotHost.start(this);
     }
 
     @Override
     public void started(HotspotCredentials credentials) {
-        this.starting = false;
         this.body.setText(this.strings.scan());
         this.code.setImageDrawable(qrDrawable(credentials.qrPayload()));
         this.art.setVisibility(View.GONE);
@@ -396,9 +396,6 @@ public final class HotspotActivity extends Activity implements HotspotListener {
 
     @Override
     public void stopped() {
-        if (this.starting) {
-            return;
-        }
         this.body.setText(this.strings.idle());
         this.art.setVisibility(View.VISIBLE);
         this.codeCard.setVisibility(View.GONE);
@@ -411,7 +408,6 @@ public final class HotspotActivity extends Activity implements HotspotListener {
 
     @Override
     public void failed(int reason) {
-        this.starting = false;
         stopped();
         this.body
             .setText((reason == HotspotHost.FAILED_NOT_ALLOWED) ? this.strings.notAllowed() : this.strings.failed());
