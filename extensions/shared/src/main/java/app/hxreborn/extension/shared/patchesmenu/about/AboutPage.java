@@ -131,7 +131,8 @@ final class AboutPage {
         column.addView(new LinkButtons(this.content));
         AboutFooter.addTo(column, this.content);
         String title = this.content.text("hx_menu_about", TITLE);
-        return PageFrame.create(this.content.host, title, null, column);
+        return ChristmasSeason.isNow() ? PageFrame.createForChristmas(this.content.host, title, column)
+                : PageFrame.create(this.content.host, title, null, column);
     }
 
     static View patchStatusRow(AboutContent content) {

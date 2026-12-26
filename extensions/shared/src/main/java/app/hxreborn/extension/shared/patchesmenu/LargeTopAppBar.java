@@ -23,6 +23,7 @@ package app.hxreborn.extension.shared.patchesmenu;
 import android.content.Context;
 import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -59,6 +60,14 @@ public final class LargeTopAppBar {
     private static final int SEARCH_FIELD_MARGIN_DP = 8;
 
     private static final int SEARCH_MOVE_MS = 250;
+
+    private static final float ORNAMENT_WIDTH_PER_TEXT_SIZE = 0.83f;
+
+    private static final float ORNAMENT_OVERHANG_PER_TEXT_SIZE = 0.25f;
+
+    private static final float ORNAMENT_RISE_PER_TEXT_SIZE = 1.15f;
+
+    private static final float ORNAMENT_SPACE_PER_TEXT_SIZE = 0.39f;
 
     private static final float EXPANDED = 0f;
 
@@ -189,6 +198,27 @@ public final class LargeTopAppBar {
         Rect position = new Rect();
         scroll.offsetDescendantRectToMyCoords(this.pinnedContent, position);
         this.pinnedContent.setTranslationY(Math.max(0, scroll.getScrollY() - position.top));
+    }
+
+    public void setTitleOrnament(Drawable ornament) {
+        float textSize = this.largeTitle.getTextSize();
+        this.largeTitle.setPaddingRelative(this.largeTitle.getPaddingStart(),
+                Math.round(textSize * ORNAMENT_SPACE_PER_TEXT_SIZE), this.largeTitle.getPaddingEnd(),
+                this.largeTitle.getPaddingBottom());
+        this.largeTitle.getOverlay().add(ornament);
+        this.largeTitle.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight,
+                oldBottom) -> placeOrnament(ornament, textSize));
+    }
+
+    private void placeOrnament(Drawable ornament, float textSize) {
+        int width = Math.round(textSize * ORNAMENT_WIDTH_PER_TEXT_SIZE);
+        int height = width * ornament.getIntrinsicHeight() / ornament.getIntrinsicWidth();
+        int overhang = Math.round(textSize * ORNAMENT_OVERHANG_PER_TEXT_SIZE);
+        boolean rightToLeft = this.largeTitle.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        int left = rightToLeft ? this.largeTitle.getWidth() - this.largeTitle.getPaddingRight() + overhang - width
+                : this.largeTitle.getPaddingLeft() - overhang;
+        int top = this.largeTitle.getBaseline() - Math.round(textSize * ORNAMENT_RISE_PER_TEXT_SIZE);
+        ornament.setBounds(left, top, left + width, top + height);
     }
 
     public LinearLayout pinnedRow() {

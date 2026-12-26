@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.shared.patchesmenu.about;
 
+import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -28,6 +29,7 @@ import android.widget.ScrollView;
 
 import app.hxreborn.extension.shared.patchesmenu.LargeTopAppBar;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
+import app.hxreborn.extension.shared.patchesmenu.MenuMotion;
 
 final class PageFrame {
 
@@ -35,10 +37,23 @@ final class PageFrame {
     }
 
     static View create(AboutHost host, String title, View action, LinearLayout content) {
+        return create(host, title, action, content, null);
+    }
+
+    static View createForChristmas(AboutHost host, String title, LinearLayout content) {
+        View page = create(host, title, null, content, new SantaHatDrawable());
+        page.setBackground(new SnowDrawable(host.style(), MenuMotion.isEnabled(host.activity())));
+        return page;
+    }
+
+    private static View create(AboutHost host, String title, View action, LinearLayout content, Drawable ornament) {
         if (!host.usesLargeTopAppBar()) {
             return frame(host, host.style().appBar(title, host.menu()::closePage, action), scrollOf(host, content));
         }
         LargeTopAppBar appBar = host.style().largeTopAppBar(title, host.menu()::closePage, action);
+        if (ornament != null) {
+            appBar.setTitleOrnament(ornament);
+        }
         ScrollView scroll = scrollOf(host, appBar.wrapWithLargeTitle(content));
         appBar.collapseOnScroll(scroll);
         return frame(host, appBar.pinnedRow(), scroll);

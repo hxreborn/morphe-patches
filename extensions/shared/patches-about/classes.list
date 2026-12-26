@@ -19,6 +19,7 @@ app/hxreborn/extension/shared/patchesmenu/about/ChangeChip$1
 app/hxreborn/extension/shared/patchesmenu/about/ChangelogPage
 app/hxreborn/extension/shared/patchesmenu/about/ChangelogPage$1
 app/hxreborn/extension/shared/patchesmenu/about/ChangelogPage$2
+app/hxreborn/extension/shared/patchesmenu/about/ChristmasSeason
 app/hxreborn/extension/shared/patchesmenu/about/DeviceInfo
 app/hxreborn/extension/shared/patchesmenu/about/GplLogoDrawable
 app/hxreborn/extension/shared/patchesmenu/about/IconRow
@@ -41,6 +42,9 @@ app/hxreborn/extension/shared/patchesmenu/about/ParagraphStyle
 app/hxreborn/extension/shared/patchesmenu/about/PatchCatalog
 app/hxreborn/extension/shared/patchesmenu/about/PatchStatusPage
 app/hxreborn/extension/shared/patchesmenu/about/PressFeedback
+app/hxreborn/extension/shared/patchesmenu/about/SantaHatDrawable
+app/hxreborn/extension/shared/patchesmenu/about/SnowDrawable
+app/hxreborn/extension/shared/patchesmenu/about/Snowflake
 app/hxreborn/extension/shared/patchesmenu/about/SummaryCard
 app/hxreborn/extension/shared/patchesmenu/about/SummaryCard$1
 app/hxreborn/extension/shared/patchesmenu/about/SupportState
