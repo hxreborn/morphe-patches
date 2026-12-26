@@ -62,10 +62,10 @@ public final class PageRoutes {
         state.putIntArray(SCROLLS_KEY, scrolls);
     }
 
-    static void reopen(Bundle state, View content) {
+    static void open(Bundle state, View content) {
         String[] routes = state.getStringArray(ROUTES_KEY);
         int[] scrolls = state.getIntArray(SCROLLS_KEY);
-        if (routes == null || scrolls == null) {
+        if (routes == null) {
             return;
         }
         for (int index = 0; index < routes.length; index++) {
@@ -79,7 +79,7 @@ public final class PageRoutes {
                 return;
             }
             ScrollView scroll = LargeTitlePage.scrollOf(page);
-            int scrollY = scrolls[index];
+            int scrollY = (scrolls != null) ? scrolls[index] : 0;
             AfterLayout.run(scroll, () -> scroll.scrollTo(0, scrollY));
         }
     }

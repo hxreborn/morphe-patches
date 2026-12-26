@@ -21,6 +21,7 @@
 package app.hxreborn.extension.shared.patchesmenu;
 
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.graphics.Insets;
 import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
@@ -213,6 +214,31 @@ public class PatchesSettingsActivityBaseTest {
 
         View content = controller.get().findViewById(android.R.id.content);
         Assertions.assertThat(findText(content, "Page body")).isNotNull();
+    }
+
+    @Test
+    public void openPageNamedByTheLaunchIntent() {
+        Intent intent = new Intent().putExtra("hx_menu_routes", new String[] { "test" });
+
+        TestPatchesSettingsActivity activity = Robolectric.buildActivity(TestPatchesSettingsActivity.class, intent)
+            .setup()
+            .get();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        View content = activity.findViewById(android.R.id.content);
+        Assertions.assertThat(findText(content, "Page body")).isNotNull();
+    }
+
+    @Test
+    public void ignoreUnknownPageInTheLaunchIntent() {
+        Intent intent = new Intent().putExtra("hx_menu_routes", new String[] { "missing" });
+
+        TestPatchesSettingsActivity activity = Robolectric.buildActivity(TestPatchesSettingsActivity.class, intent)
+            .setup()
+            .get();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        Assertions.assertThat(findText(installedScreen(activity), "Open page")).isNotNull();
     }
 
     @Test
