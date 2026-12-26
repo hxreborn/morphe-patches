@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.113.0-dev.6** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**919 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.113.0-dev.7** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**920 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -502,7 +502,7 @@
 
 **Supported versions:**
 
-| 3.98.0 | 3.101.1 |
+| 3.101.1 | 🧪&nbsp;3.105.1 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -529,6 +529,7 @@
 | <a id="bereal-remove-watermark"></a>[**Remove watermark**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/download/RemoveWatermarkPatch.kt) | Saves downloaded BeReals at full size without the BeReal logo. |
 | <a id="bereal-save-friends-bereals"></a>[**Save friends' BeReals**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/download/SaveFriendsBeRealsPatch.kt) | Adds Download to the 3-dot menu of friends' BeReals in the feed and on the RealMoji screen. |
 | <a id="bereal-show-friends-posts-before-posting"></a>[**Show friends' posts before posting**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/blur/ShowFriendsPostsPatch.kt) | Shows friends' BeReals in My Friends and Friends of Friends before you post your own. |
+| <a id="bereal-unlock-2026-recap"></a>[**Unlock 2026 recap**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/promos/UnlockYearlyRecapPatch.kt) | Shows your 2026 recap before BeReal turns it on for your account. Needs BeReal 3.105.1. |
 
 ---
 
@@ -1163,7 +1164,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.10.4 |
+| 2.11.1 |
 | :---: |
 
 | Patch | Details |
@@ -1281,7 +1282,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.10.4 |
+| 2.11.1 |
 | :---: |
 
 | Patch | Details |

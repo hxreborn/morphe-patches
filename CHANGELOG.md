@@ -1,3 +1,31 @@
+## [1.113.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.6...v1.113.0-dev.7) (2026-12-26)
+
+### Bug Fixes
+
+* **BeReal - Remove late label:** show post age instead of on time ([bae8d07](https://github.com/hxreborn/morphe-patches/commit/bae8d07e33967a6941b3402aa4493a08bf1314c3))
+* **BeReal - Remove promotions:** hide 2026 recap card ([04532db](https://github.com/hxreborn/morphe-patches/commit/04532db865b3239e7fc5408b2e6dd51b136032d5))
+* **BeReal - Remove promotions:** turn off by default ([164c7fd](https://github.com/hxreborn/morphe-patches/commit/164c7fd8ad3910ccea741b102c280b13ba55c370))
+* **BeReal - Remove streak prompts:** hide comeback banners ([06b29dd](https://github.com/hxreborn/morphe-patches/commit/06b29dd0223ecc970fbdd66a68656ad10c806ca1))
+* **BeReal - Save friends' BeReals:** add Download to the 3.105.1 menu ([bcd0dcd](https://github.com/hxreborn/morphe-patches/commit/bcd0dcda0e8f6601238427f76a7f1cb5064022b6))
+* **BeReal:** mark `3.105.1` as experimental ([3905673](https://github.com/hxreborn/morphe-patches/commit/3905673d590d6377e548f15c5986cfaa4ae14c70))
+* **BeReal:** remove `3.98.0` app target ([a9ccd90](https://github.com/hxreborn/morphe-patches/commit/a9ccd90f41a720d632eae61846ce1fb0fbde6efe))
+* **LocalSend - Share over hotspot:** follow Android 12 location rules ([17fa0ab](https://github.com/hxreborn/morphe-patches/commit/17fa0abe34e3a5068757924216cf961580cb405e))
+* **Network Analyzer - Patches menu:** show title at full size ([45fad8c](https://github.com/hxreborn/morphe-patches/commit/45fad8c6a8349c3fcc9a7699e04209933fcdb442))
+* **Shared - Patches menu:** keep status bar icons readable ([6962007](https://github.com/hxreborn/morphe-patches/commit/69620072a18673165939a13d79f35d5f43d91dd3))
+  * AliExpress, BeReal, BitTorrent, Chollometro, Dealabs, DeepSeek, DSeek, Duolingo, Hidden Settings, HotUKDeals, Keepa, Liftoff, LocalSend, Mydealz, Network Analyzer, Outlook, Patreon, Pepper, Pepper NL, Pepper PL, Pepper SE, Photo Editor Pro, Preisjäger, PromoDescuentos, Proton Authenticator, Proton Mail, Proton Pass, Proton Pass (F-Droid), Proton VPN, Proton VPN (F-Droid), ReadEra, RedReader, RedReader Alpha, Showly, TeraBox, TradingView, ULTIMEA, Viber, VPN Super Unlimited Proxy and µTorrent
+
+### New Features
+
+* **BeReal:** add Unlock 2026 recap patch ([e4c4a58](https://github.com/hxreborn/morphe-patches/commit/e4c4a58708ab5bef03596c5aff9223f260beb770))
+* **Shared - Patches menu:** add search and sections ([3ec89da](https://github.com/hxreborn/morphe-patches/commit/3ec89daf54058fa48da09ee9eb9b6743bd6a6cd3))
+* **Shared - Patches menu:** add winter theme to About page ([d34c9c6](https://github.com/hxreborn/morphe-patches/commit/d34c9c673cac919111f7c3703b2bd4f4409e6da8))
+  * AliExpress, BeReal, BitTorrent, Chollometro, Dealabs, DeepSeek, DSeek, Duolingo, Hidden Settings, HotUKDeals, Keepa, Liftoff, LocalSend, Mydealz, Network Analyzer, Outlook, Patreon, Pepper, Pepper NL, Pepper PL, Pepper SE, Photo Editor Pro, Preisjäger, PromoDescuentos, Proton Authenticator, Proton Mail, Proton Pass, Proton Pass (F-Droid), Proton VPN, Proton VPN (F-Droid), ReadEra, RedReader, RedReader Alpha, Showly, TeraBox, TradingView, ULTIMEA, Viber, VPN Super Unlimited Proxy and µTorrent
+
+### Updated App Support
+
+* **BeReal:** add support for `3.105.1` ([dc615c7](https://github.com/hxreborn/morphe-patches/commit/dc615c7303cf988d852c48c2182e72b06bea5afd))
+* **DeepSeek:** add support for `2.11.1` ([00a5572](https://github.com/hxreborn/morphe-patches/commit/00a5572f4c7808e54de1689ce6b06f9377fc4cb3)), closes [#1669](https://github.com/hxreborn/morphe-patches/issues/1669)
+
 ## [1.113.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.5...v1.113.0-dev.6) (2026-12-26)
 
 ### Bug Fixes

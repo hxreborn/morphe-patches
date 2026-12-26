@@ -23,7 +23,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.113.0-dev.6](https://github.com/hxreborn/morphe-patches/releases/tag/v1.113.0-dev.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**919 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.113.0-dev.7](https://github.com/hxreborn/morphe-patches/releases/tag/v1.113.0-dev.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**920 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <!--
 ### Featured apps
@@ -36,7 +36,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 </tr>
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#outlook-commicrosoftofficeoutlook"><img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="40" height="40" align="top" alt=""><br>Outlook</a><br><sub>13&nbsp;patches</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#bereal-comberealft"><img src="https://publicmetadata.co.uk/com.bereal.ft" width="40" height="40" align="top" alt=""><br>BeReal</a><br><sub>22&nbsp;patches</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#bereal-comberealft"><img src="https://publicmetadata.co.uk/com.bereal.ft" width="40" height="40" align="top" alt=""><br>BeReal</a><br><sub>23&nbsp;patches</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>41&nbsp;patches</sub></td>
 </tr>
 </table>
@@ -48,12 +48,12 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>3&nbsp;new&nbsp;patches<br>7&nbsp;improved<br>11&nbsp;fixed</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>2&nbsp;new&nbsp;patches<br>8&nbsp;improved<br>10&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>6&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>4&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>2&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>6&nbsp;fixed</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>2&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>6&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>6&nbsp;new&nbsp;patches<br>1&nbsp;improved<br>4&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#bereal-comberealft"><img src="https://publicmetadata.co.uk/com.bereal.ft" width="40" height="40" align="top" alt=""><br>BeReal</a><br><sub>1&nbsp;new&nbsp;patch<br>1&nbsp;improved<br>9&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#duolingo-comduolingo"><img src="https://publicmetadata.co.uk/com.duolingo" width="40" height="40" align="top" alt=""><br>Duolingo</a><br><sub>3&nbsp;new&nbsp;patches<br>1&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>2&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>2&nbsp;fixed</sub></td>
 </tr>
 </table>
 
@@ -93,7 +93,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 27 | <img src="https://publicmetadata.co.uk/com.audiomack" width="24" height="24" align="top" alt=""> [**Audiomack**](PATCHES.md#audiomack-comaudiomack) | 4 | `8.12.1`, `8.13.0` | [`com.audiomack`](https://play.google.com/store/apps/details?id=com.audiomack) |
 | 28 | <img src="https://publicmetadata.co.uk/com.outscar.bd.bongcal" width="24" height="24" align="top" alt=""> [**Bangla Calendar**](PATCHES.md#bangla-calendar-comoutscarbdbongcal) | 2 | `3.0.01q` | [`com.outscar.bd.bongcal`](https://play.google.com/store/apps/details?id=com.outscar.bd.bongcal) |
 | 29 | <img src="https://publicmetadata.co.uk/com.neonbhoot.behisabi" width="24" height="24" align="top" alt=""> [**BeHisabi**](PATCHES.md#behisabi-comneonbhootbehisabi) | 1 | `1.0.8`, `1.0.9` | [`com.neonbhoot.behisabi`](https://play.google.com/store/apps/details?id=com.neonbhoot.behisabi) |
-| 30 | <img src="https://publicmetadata.co.uk/com.bereal.ft" width="24" height="24" align="top" alt=""> [**BeReal**](PATCHES.md#bereal-comberealft) | 22 | `3.98.0`, `3.101.1` | [`com.bereal.ft`](https://play.google.com/store/apps/details?id=com.bereal.ft) |
+| 30 | <img src="https://publicmetadata.co.uk/com.bereal.ft" width="24" height="24" align="top" alt=""> [**BeReal**](PATCHES.md#bereal-comberealft) | 23 | `3.101.1`&nbsp;+1 | [`com.bereal.ft`](https://play.google.com/store/apps/details?id=com.bereal.ft) |
 | 31 | <img src="https://publicmetadata.co.uk/ipnossoft.rma.free" width="24" height="24" align="top" alt=""> [**BetterSleep**](PATCHES.md#bettersleep-ipnossoftrmafree) | 2 | `26.20` | [`ipnossoft.rma.free`](https://play.google.com/store/apps/details?id=ipnossoft.rma.free) |
 | 32 | <img src="https://publicmetadata.co.uk/com.biobird.exvee" width="24" height="24" align="top" alt=""> [**Biobird Flashcards**](PATCHES.md#biobird-flashcards-combiobirdexvee) | 2 | `2.0.2`, `3.0.0`&nbsp;+1 | [`com.biobird.exvee`](https://play.google.com/store/apps/details?id=com.biobird.exvee) |
 | 33 | <img src="https://publicmetadata.co.uk/com.bittorrent.client" width="24" height="24" align="top" alt=""> [**BitTorrent**](PATCHES.md#bittorrent-combittorrentclient) | 4 | `8.4.3` | [`com.bittorrent.client`](https://play.google.com/store/apps/details?id=com.bittorrent.client) |
@@ -127,12 +127,12 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 61 | <img src="https://publicmetadata.co.uk/ru.iiec.cxxdroid" width="24" height="24" align="top" alt=""> [**Cxxdroid**](PATCHES.md#cxxdroid-ruiieccxxdroid) | 3 | `5.6_arm64`&nbsp;+2 | [`ru.iiec.cxxdroid`](https://play.google.com/store/apps/details?id=ru.iiec.cxxdroid) |
 | 62 | <img src="https://publicmetadata.co.uk/com.digitalindiacorporation.datalake" width="24" height="24" align="top" alt=""> [**DataLake 3.0**](PATCHES.md#datalake-30-comdigitalindiacorporationdatalake) | 1 | `experimental 1.…` | [`com.digitalindiacorpora…`](https://play.google.com/store/apps/details?id=com.digitalindiacorporation.datalake "com.digitalindiacorporation.datalake") |
 | 63 | <img src="https://publicmetadata.co.uk/com.dealabs.apps.android" width="24" height="24" align="top" alt=""> [**Dealabs**](PATCHES.md#dealabs-comdealabsappsandroid) | 28 | `8.22.05`, `8.23.02` | [`com.dealabs.apps.android`](https://play.google.com/store/apps/details?id=com.dealabs.apps.android) |
-| 64 | <img src="https://publicmetadata.co.uk/com.deepseek.chat" width="24" height="24" align="top" alt=""> [**DeepSeek**](PATCHES.md#deepseek-comdeepseekchat) | 40 | `2.10.4` | [`com.deepseek.chat`](https://play.google.com/store/apps/details?id=com.deepseek.chat) |
+| 64 | <img src="https://publicmetadata.co.uk/com.deepseek.chat" width="24" height="24" align="top" alt=""> [**DeepSeek**](PATCHES.md#deepseek-comdeepseekchat) | 40 | `2.11.1` | [`com.deepseek.chat`](https://play.google.com/store/apps/details?id=com.deepseek.chat) |
 | 65 | <img src="https://publicmetadata.co.uk/com.androholic.wallpapersdepthpix" width="24" height="24" align="top" alt=""> [**DepthPix**](PATCHES.md#depthpix-comandroholicwallpapersdepthpix) | 3 | `1.0.42` | [`com.androholic.wallpape…`](https://play.google.com/store/apps/details?id=com.androholic.wallpapersdepthpix "com.androholic.wallpapersdepthpix") |
 | 66 | <img src="https://publicmetadata.co.uk/com.telug.keyboard.for.android" width="24" height="24" align="top" alt=""> [**Desh Telugu Keyboard**](PATCHES.md#desh-telugu-keyboard-comtelugkeyboardforandroid) | 2 | `17.7.5`, `17.7.6` | [`com.telug.keyboard.for.…`](https://play.google.com/store/apps/details?id=com.telug.keyboard.for.android "com.telug.keyboard.for.android") |
 | 67 | <img src="https://publicmetadata.co.uk/flar2.devcheck" width="24" height="24" align="top" alt=""> [**DevCheck**](PATCHES.md#devcheck-flar2devcheck) | 2 | `6.63`, `6.68` | [`flar2.devcheck`](https://play.google.com/store/apps/details?id=flar2.devcheck) |
 | 68 | <img src="https://publicmetadata.co.uk/io.github.dokuendev.dokuenreader" width="24" height="24" align="top" alt=""> [**Dokuen Japanese…**](PATCHES.md#dokuen-japanese-reader-iogithubdokuendevdokuenreader "Dokuen Japanese Reader") | 1 | `1.11.0`, `1.10.1` | [`io.github.dokuendev.dok…`](https://play.google.com/store/apps/details?id=io.github.dokuendev.dokuenreader "io.github.dokuendev.dokuenreader") |
-| 69 | <img src="https://publicmetadata.co.uk/com.deepseek.chat.nov" width="24" height="24" align="top" alt=""> [**DSeek**](PATCHES.md#dseek-comdeepseekchatnov) | 40 | `2.10.4` | [`com.deepseek.chat.nov`](https://play.google.com/store/apps/details?id=com.deepseek.chat.nov) |
+| 69 | <img src="https://publicmetadata.co.uk/com.deepseek.chat.nov" width="24" height="24" align="top" alt=""> [**DSeek**](PATCHES.md#dseek-comdeepseekchatnov) | 40 | `2.11.1` | [`com.deepseek.chat.nov`](https://play.google.com/store/apps/details?id=com.deepseek.chat.nov) |
 | 70 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="top" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 10 | `6.108.3`, `6.109.5` | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
 | 71 | <img src="https://publicmetadata.co.uk/com.gstarmc.android" width="24" height="24" align="top" alt=""> [**DWG FastView**](PATCHES.md#dwg-fastview-comgstarmcandroid) | 3 | `5.20.0`, `5.21.0` | [`com.gstarmc.android`](https://play.google.com/store/apps/details?id=com.gstarmc.android) |
 | 72 | <img src="https://publicmetadata.co.uk/com.aaltostudio.sa.buds.android" width="24" height="24" align="top" alt=""> [**Earbuds for Galaxy…**](PATCHES.md#earbuds-for-galaxy-buds-comaaltostudiosabudsandroid "Earbuds for Galaxy Buds") | 2 | `experimental 1.…` | [`com.aaltostudio.sa.buds…`](https://play.google.com/store/apps/details?id=com.aaltostudio.sa.buds.android "com.aaltostudio.sa.buds.android") |

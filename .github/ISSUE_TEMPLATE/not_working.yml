@@ -104,7 +104,7 @@ body:
         - "BeHisabi 1.0.9"
         - "BeHisabi (another version, type it below)"
         - "BeReal 3.101.1"
-        - "BeReal 3.98.0"
+        - "BeReal 3.105.1"
         - "BeReal (another version, type it below)"
         - "BetterSleep 26.20"
         - "BetterSleep (another version, type it below)"
@@ -196,7 +196,7 @@ body:
         - "Dealabs 8.22.05"
         - "Dealabs 8.23.02"
         - "Dealabs (another version, type it below)"
-        - "DeepSeek 2.10.4"
+        - "DeepSeek 2.11.1"
         - "DeepSeek (another version, type it below)"
         - "DepthPix 1.0.42"
         - "DepthPix (another version, type it below)"
@@ -209,7 +209,7 @@ body:
         - "Dokuen Japanese Reader 1.10.1"
         - "Dokuen Japanese Reader 1.11.0"
         - "Dokuen Japanese Reader (another version, type it below)"
-        - "DSeek 2.10.4"
+        - "DSeek 2.11.1"
         - "DSeek (another version, type it below)"
         - "Duolingo 6.108.3"
         - "Duolingo 6.109.5"
@@ -735,11 +735,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.113.0-dev.7"
         - "1.113.0-dev.6"
         - "1.113.0-dev.5"
         - "1.113.0-dev.4"
         - "1.113.0-dev.3"
-        - "1.113.0-dev.2"
         - "1.112.0"
         - "Older than these"
         # /generated
@@ -896,6 +896,7 @@ body:
         - "BeReal \u00b7 Remove watermark"
         - "BeReal \u00b7 Save friends' BeReals"
         - "BeReal \u00b7 Show friends' posts before posting"
+        - "BeReal \u00b7 Unlock 2026 recap"
         - "BetterSleep \u00b7 Skip rating screens"
         - "BetterSleep \u00b7 Unlock premium"
         - "Biobird Flashcards \u00b7 GmsCore support"
