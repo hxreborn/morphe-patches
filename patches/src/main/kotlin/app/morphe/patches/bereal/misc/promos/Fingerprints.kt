@@ -89,3 +89,11 @@ internal object MusicButtonFingerprint : Fingerprint(
     parameters = listOf("L", "Z", "L", "L", COMPOSER, "I"),
     strings = listOf("music"),
 )
+
+internal object YearlyRecapExperimentFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        string("yearly-recap-2026"),
+        methodCall(name = "<init>", parameters = List(6) { "Z" }),
+    ),
+)

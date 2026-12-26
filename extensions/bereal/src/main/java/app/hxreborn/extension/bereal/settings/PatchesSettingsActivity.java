@@ -60,6 +60,7 @@ import app.hxreborn.extension.bereal.location.CustomLocation;
 import app.hxreborn.extension.bereal.location.LocationRows;
 import app.hxreborn.extension.bereal.privacy.ContactsPermission;
 import app.hxreborn.extension.bereal.privacy.DataCollection;
+import app.hxreborn.extension.bereal.promos.YearlyRecap;
 import app.hxreborn.extension.bereal.update.UpdatePrompts;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
@@ -243,6 +244,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         addSwitch(cards, BeRealSection.FEED, BeRealSwitch.FRIEND_SUGGESTIONS);
         addSwitch(cards, BeRealSection.FEED, BeRealSwitch.STREAK_PROMPTS);
         addSwitch(cards, BeRealSection.FEED, BeRealSwitch.PROMOTIONS);
+        if (YearlyRecap.isPatchIncluded()) {
+            addAlwaysOnRow(cards.card(BeRealSection.FEED), "ic_calendar", YearlyRecap.patchName(),
+                    YearlyRecap.patchDescription());
+        }
         addSwitch(cards, BeRealSection.FEED, BeRealSwitch.FRIENDS_OF_FRIENDS_PROMPTS);
         addSwitch(cards, BeRealSection.FEED, BeRealSwitch.LATE_LABEL);
         addSwitch(cards, BeRealSection.FEED, BeRealSwitch.BEFAKE_HEADER);

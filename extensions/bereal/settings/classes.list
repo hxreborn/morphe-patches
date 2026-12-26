@@ -89,6 +89,7 @@ app/hxreborn/extension/bereal/fof/FriendsOfFriendsTab
 app/hxreborn/extension/bereal/header/BeFakeHeader
 app/hxreborn/extension/bereal/latelabel/LateLabel
 app/hxreborn/extension/bereal/promos/Promotions
+app/hxreborn/extension/bereal/promos/YearlyRecap
 app/hxreborn/extension/bereal/seen/ViewReceipts
 app/hxreborn/extension/bereal/streak/StreakPrompts
 app/hxreborn/extension/bereal/typing/TypingIndicator
