@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.113.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**918 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.113.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**918 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -3623,10 +3623,10 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="proton-vpn-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black and can dim menus, bars and buttons. |
 | <a id="proton-vpn-custom-accent-color"></a>[**Custom accent color**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/theme/AccentColorPatch.kt) | Changes the accent color. Choose a color in the patches menu. |
-| <a id="proton-vpn-disable-telemetry"></a>[**Disable telemetry**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/telemetry/DisableTelemetryPatch.kt) | Stops sending usage statistics and diagnostics to Proton. |
+| <a id="proton-vpn-disable-telemetry"></a>[**Disable telemetry**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/telemetry/DisableTelemetryPatch.kt) | Stops sending usage statistics, crash reports and the install source. |
 | <a id="proton-vpn-enable-guest-mode"></a>[**Enable guest mode**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/guest/EnableGuestModePatch.kt) | Adds Continue as guest to the welcome screen and the Android TV sign-in screen, and moves the human check puzzle piece with remote arrow keys. |
 | <a id="proton-vpn-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
-| <a id="proton-vpn-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers. |
+| <a id="proton-vpn-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel, special offers and surveys. |
 | <a id="proton-vpn-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/theme/MaterialSwitchesPatch.kt) | Adds check and close icons to switches. |
 | <a id="proton-vpn-pause-vpn"></a>[**Pause VPN**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/pause/PauseVpnPatch.kt) | Adds a Pause button to the connection card. A tap disconnects for the default time, and holding it shows other times. A notification counts down to the reconnect and has a Resume button. The VPN reconnects to the same location when the time is up. |
 | <a id="proton-vpn-remove-server-change-delay"></a>[**Remove server change delay**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/delay/RemoveServerChangeDelayPatch.kt) | Removes the wait between server changes on free plans. |
@@ -3654,10 +3654,10 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="proton-vpn-f-droid-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black and can dim menus, bars and buttons. |
 | <a id="proton-vpn-f-droid-custom-accent-color"></a>**Custom accent color** | Changes the accent color. Choose a color in the patches menu. |
-| <a id="proton-vpn-f-droid-disable-telemetry"></a>**Disable telemetry** | Stops sending usage statistics and diagnostics to Proton. |
+| <a id="proton-vpn-f-droid-disable-telemetry"></a>**Disable telemetry** | Stops sending usage statistics, crash reports and the install source. |
 | <a id="proton-vpn-f-droid-enable-guest-mode"></a>**Enable guest mode** | Adds Continue as guest to the welcome screen and the Android TV sign-in screen, and moves the human check puzzle piece with remote arrow keys. |
 | <a id="proton-vpn-f-droid-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
-| <a id="proton-vpn-f-droid-hide-upgrade-promotions"></a>**Hide upgrade promotions** | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers. |
+| <a id="proton-vpn-f-droid-hide-upgrade-promotions"></a>**Hide upgrade promotions** | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel, special offers and surveys. |
 | <a id="proton-vpn-f-droid-material-3-switches"></a>**Material 3 switches** | Adds check and close icons to switches. |
 | <a id="proton-vpn-f-droid-pause-vpn"></a>**Pause VPN** | Adds a Pause button to the connection card. A tap disconnects for the default time, and holding it shows other times. A notification counts down to the reconnect and has a Resume button. The VPN reconnects to the same location when the time is up. |
 | <a id="proton-vpn-f-droid-remove-server-change-delay"></a>**Remove server change delay** | Removes the wait between server changes on free plans. |

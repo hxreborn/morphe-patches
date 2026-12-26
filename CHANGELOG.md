@@ -1,3 +1,12 @@
+## [1.113.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.2...v1.113.0-dev.3) (2026-12-26)
+
+### Bug Fixes
+
+* **Proton VPN - Disable telemetry:** stop crash and install reports ([cb5bde8](https://github.com/hxreborn/morphe-patches/commit/cb5bde8347a8de0f8dcdbe5a2632c53143e7dcac))
+* **Proton VPN - Hide upgrade promotions:** skip recommendation surveys ([3e42bab](https://github.com/hxreborn/morphe-patches/commit/3e42babffdd380eab226100796910312bbcd268b))
+* **Proton VPN - Hide upgrade promotions:** skip streaming upgrade offers ([1230fa4](https://github.com/hxreborn/morphe-patches/commit/1230fa45abb20610e881bce207436a6e4b821cc7))
+  * Proton VPN (F-Droid)
+
 ## [1.113.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.1...v1.113.0-dev.2) (2026-12-26)
 
 ### Bug Fixes

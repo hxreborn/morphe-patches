@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.113.0-dev.2",
+  "version": "1.113.0-dev.3",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -7244,7 +7244,7 @@
     },
     {
       "name": "Disable telemetry",
-      "description": "Stops sending usage statistics and diagnostics to Proton.",
+      "description": "Stops sending usage statistics, crash reports and the install source.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -24340,7 +24340,7 @@
     },
     {
       "name": "Hide upgrade promotions",
-      "description": "Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers.",
+      "description": "Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel, special offers and surveys.",
       "default": true,
       "category": null,
       "compatiblePackages": [
