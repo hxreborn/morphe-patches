@@ -15,13 +15,6 @@ import app.morphe.patcher.newInstance
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
-internal object StreakRecoveryOfferEligibleToStringFingerprint : Fingerprint(
-    name = "toString",
-    returnType = "Ljava/lang/String;",
-    parameters = emptyList(),
-    strings = listOf("Eligible(offerId="),
-)
-
 internal object ComebackRecoveryToStringFingerprint : Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",

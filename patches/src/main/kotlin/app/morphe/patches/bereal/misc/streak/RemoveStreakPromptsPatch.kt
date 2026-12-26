@@ -33,12 +33,7 @@ val removeStreakPromptsPatch: Patch = patch(
     execute {
         markFeaturePatched(EXTENSION_CLASS, removeStreakPromptsPatch)
 
-        val recoveryEligible = StreakRecoveryOfferEligibleToStringFingerprint.matchOrNull()
-        if (recoveryEligible != null) {
-            returnNotEligible(recoveryEligible.classDef)
-        } else {
-            replaceComebackOffer()
-        }
+        replaceComebackOffer()
         returnNotEligible(StreakSaveOfferEligibleToStringFingerprint.match().classDef)
     }
 }
