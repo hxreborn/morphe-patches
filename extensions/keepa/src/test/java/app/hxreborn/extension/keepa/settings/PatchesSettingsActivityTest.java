@@ -73,6 +73,8 @@ public final class PatchesSettingsActivityTest {
         assertTrue(texts.containsAll(List.of("Accounts", "Amazon wishlist", "Appearance", "AMOLED dark theme",
                 "Products", "Show offer counts", "Unlock price increase tracking", "Reset to defaults")));
         assertFalse(texts.contains("Disable tracking"));
+        assertTrue(texts.indexOf("Accounts") < texts.indexOf("Appearance"));
+        assertTrue(texts.indexOf("Appearance") < texts.indexOf("Products"));
     }
 
     @Test

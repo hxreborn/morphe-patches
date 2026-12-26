@@ -65,6 +65,7 @@ public final class MaterialDialogStyle {
         }
         TextView headline = dialog.findViewById(systemId("alertTitle"));
         if (headline != null) {
+            headline.setSingleLine(false);
             headline.setTextSize(TypedValue.COMPLEX_UNIT_SP, HEADLINE_SP);
             headline.setTextColor(style.primaryText);
             headline.setTypeface(style.regularTypeface());
@@ -117,7 +118,7 @@ public final class MaterialDialogStyle {
             return;
         }
         action.setAllCaps(false);
-        action.setTextColor(style.accent);
+        action.setTextColor(style.accentText);
         action.setTextSize(TypedValue.COMPLEX_UNIT_SP, LABEL_SP);
         action.setLetterSpacing(LABEL_LETTER_SPACING);
         action.setTypeface(style.medium);

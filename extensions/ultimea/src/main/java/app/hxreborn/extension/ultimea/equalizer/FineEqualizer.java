@@ -287,7 +287,8 @@ public final class FineEqualizer extends ActivityCallbacksAdapter {
         this.custom = remote || this.lastCurve != null && this.lastCurve.mode() >= EqualizerCurve.CUSTOM_MODE;
         this.presetKey = null;
         this.pendingPresetId = null;
-        this.session = new EqualizerSession(this.activity, AppliedPatches.localEqualizerPresets(), this::render);
+        this.session = new EqualizerSession(this.activity,
+                AppliedPatches.isApplied(AppliedPatches.LOCAL_EQUALIZER_PRESETS), this::render);
         this.writes = new EqualizerWrites(this.session, () -> render(this.session.state()));
         LinearLayout screen = this.views.column();
         screen.setBackgroundColor(this.views.style.background);
@@ -305,6 +306,8 @@ public final class FineEqualizer extends ActivityCallbacksAdapter {
         header.addView(this.undo, target());
         this.more = this.views.icon("More options", EqualizerIcon.Glyph.MORE);
         this.more.setOnClickListener((view) -> showMenu());
+        this.more
+            .setVisibility(AppliedPatches.isApplied(AppliedPatches.LOCAL_EQUALIZER_PRESETS) ? View.VISIBLE : View.GONE);
         header.addView(this.more, target());
         screen.addView(header);
         ScrollView scroll = new ScrollView(this.activity);

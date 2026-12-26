@@ -68,6 +68,14 @@ public class FilterRulesTest {
     }
 
     @Test
+    public void matchSubredditNamesTypedWithPrefix() {
+        FilterRules rules = rules(FilterField.SUBREDDIT, "r/Pics\n/r/news");
+        assertTrue(rules.matches(post("Title", "pics", null)));
+        assertTrue(rules.matches(post("Title", "news", null)));
+        assertFalse(rules.matches(post("Title", "worldnews", null)));
+    }
+
+    @Test
     public void matchSubredditRegularExpressions() {
         FilterRules rules = rules(FilterField.SUBREDDIT, "/^(world)?news$/");
         assertTrue(rules.matches(post("Title", "WorldNews", null)));

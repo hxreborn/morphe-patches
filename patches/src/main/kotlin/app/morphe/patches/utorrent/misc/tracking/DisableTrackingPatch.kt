@@ -17,6 +17,7 @@ import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
 import app.morphe.patches.shared.misc.torrent.removeProtectionPatch
+import app.morphe.patches.shared.misc.extension.TORRENT_SETTINGS_ACTIVITY_CLASS
 
 @Suppress("unused")
 val disableTrackingPatch: Patch = patch(
@@ -37,7 +38,7 @@ val disableTrackingPatch: Patch = patch(
 
     execute {
         fillPatchNameIfPresent(
-            "Lapp/hxreborn/extension/utorrent/settings/PatchesSettingsActivity;",
+            TORRENT_SETTINGS_ACTIVITY_CLASS,
             "disableTrackingName",
             disableTrackingPatch,
         )

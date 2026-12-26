@@ -23,11 +23,13 @@ package app.hxreborn.extension.photoeditorpro.settings;
 import java.util.List;
 
 import android.app.Activity;
+
 import app.morphe.extension.shared.Utils;
 import hx.testing.AboutAssertions;
 import hx.testing.AboutInfoShadow;
 import hx.testing.AboutRowsShadow;
 import hx.testing.ViewTexts;
+import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -35,6 +37,10 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.annotation.Implementation;
+import org.robolectric.annotation.Implements;
+
+import app.hxreborn.extension.photoeditorpro.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28, shadows = FakeHostAccent.class)
@@ -42,6 +48,8 @@ import org.robolectric.annotation.Config;
 public final class PatchesMenuAboutTest {
 
     private static final String SPOOF_SIGNATURE_KEY = "pep_spoof_signature";
+
+    private static final String HIDE_ADS_NAME = "Hide ads";
 
     @Before
     public void installSpoofSignature() {
@@ -59,10 +67,40 @@ public final class PatchesMenuAboutTest {
         AboutAssertions.assertAboutRowReplacesOldSections(texts);
     }
 
+    @Test
+    @Config(shadows = { FakeHostAccent.class, PatchesMenuAboutTest.HideAdsNamed.class })
+    public void appliedSwitchesAreListedUnderTheirSection() {
+        // given
+        PatchPanel.markInstalled(PatchSettings.HIDE_ADS.key);
+
+        // when
+        List<String> texts = shownTexts();
+
+        // then
+        Assert.assertTrue(texts.indexOf("General") < texts.indexOf(HIDE_ADS_NAME));
+        Assert.assertFalse(texts.contains("Diagnostics"));
+    }
+
     private static List<String> shownTexts() {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
         PatchPanel.show(activity);
         return ViewTexts.latestDialogTexts();
+    }
+
+    @Implements(PatchPanel.class)
+    @SuppressWarnings("unused")
+    public static final class HideAdsNamed {
+
+        @Implementation
+        protected static String hideAdsName() {
+            return HIDE_ADS_NAME;
+        }
+
+        @Implementation
+        protected static String hideAdsDescription() {
+            return "Injected description.";
+        }
+
     }
 
 }

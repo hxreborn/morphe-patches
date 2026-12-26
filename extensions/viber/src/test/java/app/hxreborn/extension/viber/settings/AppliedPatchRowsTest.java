@@ -59,10 +59,10 @@ public final class AppliedPatchRowsTest {
         LinearLayout card = rows.card();
         app.hxreborn.extension.shared.patchesmenu.RestartReminder reminder = new app.hxreborn.extension.shared.patchesmenu.RestartReminder(
                 (prompt) -> Assert.fail("Unexpected reminder"), () -> Assert.fail("Unexpected app restart"));
-        rows.switchRow(card, PatchSetting.REMOVE_CHAT_PAYMENTS.icon(), PatchSetting.REMOVE_CHAT_PAYMENTS.title(),
-                PatchSetting.REMOVE_CHAT_PAYMENTS.description(context), true,
-                reminder.setting(PatchSetting.REMOVE_CHAT_PAYMENTS.key, PatchSetting.REMOVE_CHAT_PAYMENTS.restartPolicy,
-                        () -> true),
+        rows.patchSwitchRow(card, PatchSetting.REMOVE_CHAT_PAYMENTS.iconName(),
+                PatchSetting.REMOVE_CHAT_PAYMENTS.patchName(), PatchSetting.REMOVE_CHAT_PAYMENTS.description(context),
+                true, reminder.setting(PatchSetting.REMOVE_CHAT_PAYMENTS.id,
+                        PatchSetting.REMOVE_CHAT_PAYMENTS.restartPolicy(), () -> true),
                 (checked) -> {
                 });
         LinearLayout row = (LinearLayout) card.getChildAt(0);
@@ -74,7 +74,7 @@ public final class AppliedPatchRowsTest {
                 View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
         card.layout(0, 0, card.getMeasuredWidth(), card.getMeasuredHeight());
 
-        Assert.assertEquals(DESCRIPTION, description.getText().toString());
+        Assert.assertEquals("Explains the selected feature", description.getText().toString());
         Assert.assertNull(description.getEllipsize());
         Assert.assertTrue(description.getLineCount() > 1);
         for (int line = 0; line < description.getLineCount(); line++) {
@@ -99,13 +99,8 @@ public final class AppliedPatchRowsTest {
     public static final class LongPatchDescription {
 
         @Implementation
-        protected static String removeChatPaymentsName() {
-            return PATCH_NAME;
-        }
-
-        @Implementation
-        protected static String removeChatPaymentsDescription() {
-            return DESCRIPTION;
+        protected static String metadata(String key, boolean description) {
+            return "removeChatPayments".equals(key) ? (description ? DESCRIPTION : PATCH_NAME) : null;
         }
 
     }

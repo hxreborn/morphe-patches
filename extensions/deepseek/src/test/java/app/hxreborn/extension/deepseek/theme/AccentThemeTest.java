@@ -116,8 +116,8 @@ public final class AccentThemeTest {
         static boolean applied;
 
         @Implementation
-        protected static boolean customAccentColor() {
-            return applied;
+        protected static String metadata(String key, boolean description) {
+            return (applied && AppliedPatches.CUSTOM_ACCENT_COLOR.equals(key)) ? key : null;
         }
 
     }

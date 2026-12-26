@@ -11,7 +11,8 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.shared.misc.smali.replaceStub
 
 internal const val FLOATING_BAR_SETTING_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingBarSetting;"
-internal val FLOATING_BAR_ICONS = listOf("width", "edge", "height", "spacing", "margin")
+internal val FLOATING_BAR_ICONS =
+    listOf("width", "edge", "height", "spacing", "margin", "preset", "tint", "shine", "corner")
 
 internal fun MutableClass.fillFloatingBarSettings(
     preferences: String,

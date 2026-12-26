@@ -29,6 +29,7 @@ import java.util.Set;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.view.View;
@@ -42,20 +43,21 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
 import app.hxreborn.extension.aliexpress.navigation.NavigationTab;
-import app.hxreborn.extension.shared.glass.NavigationBarPage;
+import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
+import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
-import app.hxreborn.extension.shared.patchesmenu.SettingsMenu;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 
 @SuppressWarnings("deprecation")
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
-    private static final String FLOATING_NAVIGATION_BAR_ICON = "hx_aliexpress_ic_floating_navigation";
+    private static final String HIDE_NAVIGATION_BUTTONS_PATCH = "hideNavigationButtons";
 
-    private static final String NAVIGATION_BAR_ICON = "hx_aliexpress_ic_tune";
+    private static final String CHECKOUT_CURRENCY_PATCH = "chooseCheckoutCurrency";
 
     private static final String HIDE_NAVIGATION_BUTTONS_ICON = "hx_aliexpress_ic_bottom_navigation";
 
@@ -99,8 +101,13 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 | WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         window.setStatusBarColor(this.style.screenBackground);
-        window.setNavigationBarColor(this.style.screenBackground);
+        window.setNavigationBarColor(navigationBarColor());
         window.getDecorView().setSystemUiVisibility(systemBarIconFlags());
+    }
+
+    private int navigationBarColor() {
+        return (this.style.lightScreen && Build.VERSION.SDK_INT < Build.VERSION_CODES.O) ? Color.BLACK
+                : this.style.screenBackground;
     }
 
     private int systemBarIconFlags() {
@@ -116,91 +123,25 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     @Override
     protected View createContent() {
-        LinearLayout column = new LinearLayout(this.activity);
-        column.setOrientation(LinearLayout.VERTICAL);
-        int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
-        column.setPadding(inset, 0, inset, inset);
-        LinearLayout browsing = this.rows.card();
-        if (AppliedPatches.removeSponsoredItems()) {
-            addSwitch(browsing, "hx_aliexpress_ic_sponsored", AppliedPatches.removeSponsoredItemsName(),
-                    AppliedPatches.removeSponsoredItemsDescription(), AppliedPatches.REMOVE_SPONSORED_ITEMS,
-                    RestartPolicy.LIVE);
+        SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
+        for (PatchToggle toggle : PatchToggle.values()) {
+            LinearLayout row = cards.addSwitch(toggle.section, toggle);
+            if (row == null) {
+                continue;
+            }
+            if (toggle == PatchToggle.REMOVE_BUNDLE_DEALS) {
+                addSuperDealsSwitch(cards.card(toggle.section));
+            } else if (toggle == PatchToggle.FLOATING_NAVIGATION_BAR) {
+                addNavigationBarRow(this, cards.card(toggle.section), row);
+            }
         }
-        if (AppliedPatches.removeBundleDeals()) {
-            addSwitch(browsing, "hx_aliexpress_ic_bundles", AppliedPatches.removeBundleDealsName(),
-                    AppliedPatches.removeBundleDealsDescription(), AppliedPatches.REMOVE_BUNDLE_DEALS,
-                    RestartPolicy.LIVE);
-            addSuperDealsSwitch(browsing);
+        if (AppliedPatches.isApplied(HIDE_NAVIGATION_BUTTONS_PATCH)) {
+            addHiddenTabsRow(cards.card(SettingSection.NAVIGATION));
         }
-        if (AppliedPatches.removePromotionalPopups()) {
-            addSwitch(browsing, "hx_aliexpress_ic_promotions", AppliedPatches.removePromotionalPopupsName(),
-                    AppliedPatches.removePromotionalPopupsDescription(), AppliedPatches.REMOVE_PROMOTIONAL_POPUPS,
-                    RestartPolicy.LIVE);
+        if (AppliedPatches.isApplied(CHECKOUT_CURRENCY_PATCH)) {
+            addCheckoutCurrencyRow(cards.card(SettingSection.CHECKOUT));
         }
-        if (AppliedPatches.enableImageSaving()) {
-            addSwitch(browsing, "hx_aliexpress_ic_images", AppliedPatches.enableImageSavingName(),
-                    AppliedPatches.enableImageSavingDescription(), AppliedPatches.ENABLE_IMAGE_SAVING,
-                    RestartPolicy.LIVE);
-        }
-        addSection(column, "Browsing", browsing);
-        LinearLayout navigation = this.rows.card();
-        if (AppliedPatches.floatingNavigationBar()) {
-            addNavigationSettings(navigation);
-        }
-        if (AppliedPatches.hideNavigationButtons()) {
-            this.rows.choiceRow(navigation, HIDE_NAVIGATION_BUTTONS_ICON, AppliedPatches.hideNavigationButtonsName(),
-                    AppliedPatches.hideNavigationButtonsDescription(),
-                    setting(AppliedPatches.HIDE_NAVIGATION_BUTTONS, RestartPolicy.REQUIRED, PatchSettings::hiddenTabs),
-                    this::showHiddenTabSelection);
-        }
-        addSection(column, MenuStrings.text(this.activity, "hx_aliexpress_section_navigation", "Navigation"),
-                navigation);
-        LinearLayout rewards = this.rows.card();
-        if (AppliedPatches.collectDailyCoins()) {
-            addSwitch(rewards, "hx_aliexpress_ic_coins", AppliedPatches.collectDailyCoinsName(),
-                    withLastResult(withLastResult(AppliedPatches.collectDailyCoinsDescription(),
-                            AppliedPatches.COLLECT_DAILY_COINS), AppliedPatches.BROWSE_TASKS),
-                    AppliedPatches.COLLECT_DAILY_COINS, RestartPolicy.LIVE);
-        }
-        if (AppliedPatches.useDailySpin()) {
-            addSwitch(rewards, "hx_aliexpress_ic_spin", AppliedPatches.useDailySpinName(),
-                    withLastResult(AppliedPatches.useDailySpinDescription(), AppliedPatches.USE_DAILY_SPIN),
-                    AppliedPatches.USE_DAILY_SPIN, RestartPolicy.LIVE);
-        }
-        if (AppliedPatches.claimGoGoMatchCheckIn()) {
-            addSwitch(rewards, "hx_aliexpress_ic_check_in", AppliedPatches.claimGoGoMatchCheckInName(),
-                    withLastResult(AppliedPatches.claimGoGoMatchCheckInDescription(),
-                            AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN),
-                    AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN, RestartPolicy.LIVE);
-        }
-        addSection(column, "Rewards", rewards);
-        LinearLayout checkout = this.rows.card();
-        if (AppliedPatches.chooseCheckoutCurrency()) {
-            addCheckoutCurrencyRow(checkout);
-        }
-        addSection(column, "Checkout", checkout);
-        LinearLayout launch = this.rows.card();
-        if (AppliedPatches.skipSplashPromotions()) {
-            addSwitch(launch, "hx_aliexpress_ic_splash", AppliedPatches.skipSplashPromotionsName(),
-                    AppliedPatches.skipSplashPromotionsDescription(), AppliedPatches.SKIP_SPLASH_PROMOTIONS,
-                    RestartPolicy.LIVE);
-        }
-        if (AppliedPatches.disableUpdatePrompts()) {
-            addSwitch(launch, "hx_aliexpress_ic_updates", AppliedPatches.disableUpdatePromptsName(),
-                    AppliedPatches.disableUpdatePromptsDescription(), AppliedPatches.DISABLE_UPDATE_PROMPTS,
-                    RestartPolicy.LIVE);
-        }
-        addSection(column, "Launch", launch);
-        LinearLayout privacy = this.rows.card();
-        if (AppliedPatches.disableAnalytics()) {
-            addSwitch(privacy, "hx_aliexpress_ic_analytics", AppliedPatches.disableAnalyticsName(),
-                    AppliedPatches.disableAnalyticsDescription(), AppliedPatches.DISABLE_ANALYTICS, RestartPolicy.LIVE);
-        }
-        addSection(column, "Privacy", privacy);
-        column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
-                () -> refreshContent(this.scroll), this::requestRestartIfPending)));
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+        return createSectionedContent(cards.sections(), () -> confirmReset(PatchSettings::resetToDefaults));
     }
 
     @Override
@@ -215,14 +156,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     @Override
     protected Collection<String> extraAppliedPatchNames() {
-        return AppliedPatches.patchNames();
-    }
-
-    private void addSwitch(LinearLayout card, String icon, String title, String description, String key,
-            RestartPolicy policy) {
-        this.rows.patchSwitchRow(card, icon, title, description, PatchSettings.isEnabled(key),
-                setting(key, policy, () -> PatchSettings.isEnabled(key)),
-                (checked) -> PatchSettings.setEnabled(key, checked));
+        return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
     }
 
     private void addSuperDealsSwitch(LinearLayout card) {
@@ -235,23 +169,15 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 (checked) -> PatchSettings.setEnabled(key, checked));
     }
 
-    private void addNavigationSettings(LinearLayout card) {
-        String key = AppliedPatches.FLOATING_NAVIGATION_BAR;
-        this.rows.patchSwitchRow(card, FLOATING_NAVIGATION_BAR_ICON, AppliedPatches.floatingNavigationBarName(),
-                AppliedPatches.floatingNavigationBarDescription(), PatchSettings.isEnabled(key),
-                setting(key, RestartPolicy.REQUIRED, () -> PatchSettings.isEnabled(key)), (checked) -> {
-                    PatchSettings.setEnabled(key, checked);
-                    card.removeAllViews();
-                    addNavigationSettings(card);
-                });
-        if (PatchSettings.isEnabled(key)) {
-            this.rows.pageRow(card, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE, NavigationBarPage.STYLES_SUMMARY,
-                    () -> openNavigationBar(this.activity, this, this.style, this.rows));
-        }
+    private void addHiddenTabsRow(LinearLayout card) {
+        this.rows.choiceRow(card, HIDE_NAVIGATION_BUTTONS_ICON, AppliedPatches.name(HIDE_NAVIGATION_BUTTONS_PATCH),
+                AppliedPatches.description(HIDE_NAVIGATION_BUTTONS_PATCH),
+                setting(AppliedPatches.HIDE_NAVIGATION_BUTTONS, RestartPolicy.REQUIRED, PatchSettings::hiddenTabs),
+                this::showHiddenTabSelection);
     }
 
     private void addCheckoutCurrencyRow(LinearLayout card) {
-        String name = AppliedPatches.chooseCheckoutCurrencyName();
+        String name = AppliedPatches.name(CHECKOUT_CURRENCY_PATCH);
         String saved = PatchSettings.checkoutCurrency();
         this.rows.choiceRow(card, CHECKOUT_CURRENCY_ICON, MenuStrings.patchName(this.activity, name),
                 MenuStrings.text(this.activity, "hx_aliexpress_checkout_currency_summary",
@@ -269,7 +195,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             labels[index] = checkoutCurrencyLabel(currencies.get(index));
         }
         AlertDialog selection = new AlertDialog.Builder(this.activity, this.style.dialogTheme())
-            .setTitle(MenuStrings.patchName(this.activity, AppliedPatches.chooseCheckoutCurrencyName()))
+            .setTitle(MenuStrings.patchName(this.activity, AppliedPatches.name(CHECKOUT_CURRENCY_PATCH)))
             .setSingleChoiceItems(labels, currencies.indexOf(PatchSettings.checkoutCurrency()), (shown, index) -> {
                 PatchSettings.setCheckoutCurrency(currencies.get(index));
                 change.changed();
@@ -299,7 +225,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             checked[index] = saved.contains(tabs.get(index));
         }
         AlertDialog selection = new AlertDialog.Builder(this.activity)
-            .setTitle(AppliedPatches.hideNavigationButtonsName())
+            .setTitle(AppliedPatches.name(HIDE_NAVIGATION_BUTTONS_PATCH))
             .setMultiChoiceItems(labels, checked, (shown, index, enabled) -> {
                 if (enabled) {
                     hidden.add(tabs.get(index));
@@ -319,29 +245,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         styleConfirmation(selection);
     }
 
-    private static void openNavigationBar(Activity activity, SettingsMenu menu,
-            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style,
-            app.hxreborn.extension.shared.patchesmenu.SettingsRows rows) {
-    }
-
-    private static String withLastResult(String description, String key) {
-        String result = PatchSettings.lastResult(key);
-        return (result != null) ? description + "\n" + result : description;
-    }
-
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(this.rows.sectionHeader(title));
-        column.addView(card);
+    private static void addNavigationBarRow(PatchesMenuScreen menu, LinearLayout card, View floatingBarSwitch) {
     }
 
     @Override
     protected void styleConfirmation(AlertDialog dialog) {
         super.styleConfirmation(dialog);
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(this.style.accent);
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(this.style.accent);
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(this.style.accentText);
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(this.style.accentText);
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTypeface(this.style.medium);
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTypeface(this.style.medium);
     }

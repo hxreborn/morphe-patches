@@ -20,7 +20,6 @@
  */
 package app.hxreborn.extension.localsend.settings;
 
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
@@ -36,24 +35,22 @@ import app.hxreborn.extension.localsend.PatchSettings;
 import app.hxreborn.extension.localsend.receive.ReceiveService;
 import app.hxreborn.extension.localsend.receive.ReceiveTileService;
 import app.hxreborn.extension.localsend.send.SendEntries;
-import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
+import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
-
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
     private static final String HOTSPOT_ACTIVITY = "app.hxreborn.extension.localsend.hotspot.HotspotActivity";
 
     private static final String NETWORK_ACTIVITY = "app.hxreborn.extension.localsend.network.NetworkAddressesActivity";
 
     private SettingsStyle style;
-
-    private SettingsRows rows;
 
     @Override
     protected int settingsTheme() {
@@ -66,95 +63,49 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected View createContent() {
-        LinearLayout column = MenuLayout.createColumn(this);
-        column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
-                this.style.dp(CONTENT_BOTTOM_PADDING_DP));
+        SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
 
-        LinearLayout receiving = this.rows.card();
-        if (AppliedPatches.receiveInBackground()) {
-            addReceiveInBackgroundRows(receiving);
+        LinearLayout receive = cards.addSwitch(SettingSection.RECEIVING, PatchToggle.RECEIVE_IN_BACKGROUND);
+        if (receive != null) {
+            addReceiveTimeRow(cards.card(SettingSection.RECEIVING), receive);
         }
-        if (AppliedPatches.receivedFilesNotification()) {
-            addReceivedNotificationRow(receiving);
-        }
-        if (AppliedPatches.keepOpenFilePrompt()) {
-            addKeepOpenFilePromptRow(receiving);
-        }
-        addSection(column, text("hx_localsend_menu_receiving", "Receiving"), receiving);
+        cards.addSwitch(SettingSection.RECEIVING, PatchToggle.RECEIVED_NOTIFICATION);
+        cards.addSwitch(SettingSection.RECEIVING, PatchToggle.KEEP_OPEN_FILE_PROMPT);
 
-        LinearLayout sending = this.rows.card();
-        if (AppliedPatches.sendTextAndClipboard()) {
-            addSendRows(sending);
+        if (AppliedPatches.isApplied(AppliedPatches.SEND_TEXT_AND_CLIPBOARD)) {
+            addSendRows(cards.card(SettingSection.SENDING));
         }
-        addSection(column, text("hx_localsend_menu_sending", "Sending"), sending);
 
-        LinearLayout connecting = this.rows.card();
-        if (AppliedPatches.hotspotQr() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        LinearLayout connecting = cards.card(SettingSection.CONNECTING);
+        if (AppliedPatches.isApplied(AppliedPatches.HOTSPOT_QR) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             addHotspotRow(connecting);
         }
-        if (AppliedPatches.networkAddresses()) {
+        if (AppliedPatches.isApplied(AppliedPatches.NETWORK_ADDRESSES)) {
             addNetworkAddressesRow(connecting);
         }
-        addSection(column, text("hx_localsend_menu_connecting", "Connecting"), connecting);
 
-        column.addView(this.rows.resetButton(this::confirmReset));
-
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+        return createSectionedContent(cards.sections(), this::confirmReset);
     }
 
-    private void addReceiveInBackgroundRows(LinearLayout card) {
-        String name = AppliedPatches.receiveInBackgroundName();
-        boolean enabled = PatchSettings.receiveInBackground(this);
-        this.rows.patchSwitchRow(card, "hx_localsend_ic_receive", name,
-                MenuStrings.patchDescription(this, name,
-                        "Adds a quick settings tile that receives files with the screen off. "
-                                + "A notification shows the stop time plus Stop now and Add 10 min."),
-                enabled, setting(PatchSettings.RECEIVE_IN_BACKGROUND, RestartPolicy.LIVE,
-                        () -> PatchSettings.receiveInBackground(this)),
-                this::setReceiveInBackground);
-        if (!enabled) {
-            return;
-        }
+    private void addReceiveTimeRow(LinearLayout card, LinearLayout receive) {
         int minutes = PatchSettings.sessionMinutes(this);
-        this.rows.choiceRow(card, "hx_localsend_ic_timer", text("hx_localsend_menu_receive_time", "Receive time"),
+        rows().choiceRow(card, "hx_localsend_ic_timer", text("hx_localsend_menu_receive_time", "Receive time"),
                 text("hx_localsend_menu_receive_time_summary", "How long one tap on the tile keeps receiving"),
                 minutesLabel(minutes),
                 setting(PatchSettings.SESSION_MINUTES, RestartPolicy.LIVE, () -> PatchSettings.sessionMinutes(this)),
                 this::chooseSessionLength);
-    }
-
-    private void addReceivedNotificationRow(LinearLayout card) {
-        String name = AppliedPatches.receivedFilesNotificationName();
-        this.rows.patchSwitchRow(card, "hx_localsend_ic_notification", name,
-                MenuStrings.patchDescription(this, name,
-                        "Shows a notification when a file arrives while LocalSend is closed."),
-                PatchSettings.receivedNotification(this),
-                setting(PatchSettings.RECEIVED_NOTIFICATION, RestartPolicy.LIVE,
-                        () -> PatchSettings.receivedNotification(this)),
-                (enabled) -> PatchSettings.setEnabled(this, PatchSettings.RECEIVED_NOTIFICATION, enabled));
-    }
-
-    private void addKeepOpenFilePromptRow(LinearLayout card) {
-        String name = AppliedPatches.keepOpenFilePromptName();
-        this.rows.patchSwitchRow(card, "hx_localsend_ic_pin", name,
-                MenuStrings.patchDescription(this, name,
-                        "Keeps the Open file prompt on screen after a Quick Save until you close it."),
-                PatchSettings.keepOpenFilePrompt(this),
-                setting(PatchSettings.KEEP_OPEN_FILE_PROMPT, RestartPolicy.LIVE,
-                        () -> PatchSettings.keepOpenFilePrompt(this)),
-                (enabled) -> PatchSettings.setKeepOpenFilePrompt(this, enabled));
+        rows().requires(SettingsRows.lastRow(card), receive);
     }
 
     private void addSendRows(LinearLayout card) {
-        this.rows.switchRow(card, "hx_localsend_ic_text",
+        rows().switchRow(card, "hx_localsend_ic_text",
                 text("hx_localsend_menu_selection_entry", "Selection menu entry"),
                 text("hx_localsend_menu_selection_entry_description",
                         "Adds Send with LocalSend to the text selection menu"),
                 PatchSettings.sendSelectionEntry(this), setting(PatchSettings.SEND_SELECTION_ENTRY, RestartPolicy.LIVE,
                         () -> PatchSettings.sendSelectionEntry(this)),
                 this::setSelectionEntry);
-        this.rows.switchRow(card, "hx_localsend_ic_clipboard",
+        rows().switchRow(card, "hx_localsend_ic_clipboard",
                 text("hx_localsend_menu_clipboard_shortcut", "Clipboard shortcut"),
                 text("hx_localsend_menu_clipboard_shortcut_description",
                         "Lets the Send clipboard shortcut on the app icon send what you copied"),
@@ -165,28 +116,17 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private void addNetworkAddressesRow(LinearLayout card) {
-        this.rows.pageRow(card, "hx_localsend_ic_network",
-                text("hx_localsend_menu_network", "Show all network addresses"),
+        rows().pageRow(card, "hx_localsend_ic_network", text("hx_localsend_menu_network", "Show all network addresses"),
                 text("hx_localsend_menu_network_description",
                         "Shows this device's addresses with their port and network names"),
                 () -> startActivity(new Intent().setClassName(this, NETWORK_ACTIVITY)));
     }
 
     private void addHotspotRow(LinearLayout card) {
-        this.rows.pageRow(card, "hx_localsend_ic_hotspot",
-                text("hx_localsend_menu_hotspot", "Share over hotspot"),
+        rows().pageRow(card, "hx_localsend_ic_hotspot", text("hx_localsend_menu_hotspot", "Share over hotspot"),
                 text("hx_localsend_menu_hotspot_description",
                         "Starts a hotspot and shows a code the other device scans to join"),
                 () -> startActivity(new Intent().setClassName(this, HOTSPOT_ACTIVITY)));
-    }
-
-    private void setReceiveInBackground(boolean enabled) {
-        PatchSettings.setEnabled(this, PatchSettings.RECEIVE_IN_BACKGROUND, enabled);
-        if (!enabled && ReceiveService.isRunning()) {
-            ReceiveService.stop(this);
-        }
-        ReceiveTileService.refresh();
-        refreshContent();
     }
 
     private void setSelectionEntry(boolean enabled) {
@@ -204,6 +144,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             .setTitle(text("hx_localsend_menu_receive_time", "Receive time"))
             .setSingleChoiceItems(labels, choices.indexOf(PatchSettings.sessionMinutes(this)), (picker, which) -> {
                 PatchSettings.setSessionMinutes(this, choices.get(which));
+                ReceiveService.refreshNotification(this);
                 setting.changed();
                 picker.dismiss();
                 refreshContent();
@@ -220,20 +161,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         return MenuStrings.text(this, name, english);
     }
 
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(this.rows.sectionHeader(title));
-        column.addView(card);
-    }
-
     @Override
     protected Collection<String> extraAppliedPatchNames() {
-        return Arrays.asList(AppliedPatches.sendTextAndClipboardName(), AppliedPatches.patchesRowName(),
-                AppliedPatches.hotspotQrName(), AppliedPatches.filePickingName(),
-                AppliedPatches.replaceExistingFilesName(), AppliedPatches.keepScreenOnName(),
-                AppliedPatches.networkAddressesName(), AppliedPatches.fullIpAddressName());
+        return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
     }
 
     @Override
@@ -247,13 +177,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     @Override
-    protected app.hxreborn.extension.shared.patchesmenu.SettingsRows createRows(
-            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
-        this.rows = new SettingsRows(this, this.style);
-        return this.rows;
-    }
-
-    @Override
     protected SharedPreferences preferencesForRestart() {
         return getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
@@ -261,10 +184,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     @Override
     protected boolean resetToDefaults() {
         boolean saved = PatchSettings.resetToDefaults(this);
-        if (AppliedPatches.sendTextAndClipboard()) {
+        if (AppliedPatches.isApplied(AppliedPatches.SEND_TEXT_AND_CLIPBOARD)) {
             SendEntries.syncSelectionEntry(this);
         }
-        if (AppliedPatches.receiveInBackground()) {
+        if (AppliedPatches.isApplied(AppliedPatches.RECEIVE_IN_BACKGROUND)) {
+            ReceiveService.refreshNotification(this);
             ReceiveTileService.refresh();
         }
         return saved;

@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.patreon.settings;
 
+import java.util.List;
 import java.util.Set;
 
 import hx.testing.AboutAssertions;
@@ -41,6 +42,8 @@ import app.hxreborn.extension.patreon.navigation.NavigationButtons;
 import app.hxreborn.extension.shared.patchesmenu.about.SwitchState;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 30,
@@ -97,6 +100,18 @@ public final class PatchesMenuAboutTest {
     @Config(shadows = { NavigationButtonsApplied.class })
     public void appliedPatchNamesIncludeAPatchWithoutASingleSwitch() {
         assertEquals(Set.of(RECOMMENDED_CREATORS_PATCH, NAVIGATION_BUTTONS_PATCH), activity().appliedPatchNames());
+    }
+
+    @Test
+    @Config(shadows = { NavigationButtonsApplied.class })
+    public void rowsAreListedUnderTheirAppliedSectionsOnly() {
+        // when
+        List<String> texts = ViewTexts.texts(activity());
+
+        // then
+        assertTrue(texts.indexOf("Feed") < texts.indexOf("Navigation bar"));
+        assertFalse(texts.contains("Search"));
+        assertFalse(texts.contains("App"));
     }
 
     @SuppressWarnings("resource")

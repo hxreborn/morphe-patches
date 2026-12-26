@@ -37,7 +37,9 @@ import android.graphics.Color;
 import android.graphics.Outline;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
@@ -94,15 +96,21 @@ final class GalleryAlbumDialog {
 
     private static final int DONE_DP = 36;
 
+    private static final int TOUCH_TARGET_DP = 48;
+
     private static final int SLOT_MAX_DP = 128;
 
-    private static final int SLOT_GAP_DP = 18;
+    private static final int SLOT_GAP_DP = 14;
 
-    private static final int SWAP_DP = 40;
+    private static final int SWAP_DP = 48;
+
+    private static final int SWAP_INSET_DP = 4;
 
     private static final int PILL_DP = 22;
 
     private static final int REMOVE_DP = 24;
+
+    private static final int REMOVE_MARGIN_DP = 6;
 
     private static final int WIDE_SCREEN_DP = 600;
 
@@ -236,7 +244,7 @@ final class GalleryAlbumDialog {
         styleSlot(this.frontSlot, selection.front() != null, target == PickSelection.Side.FRONT);
         final boolean canSwap = !selection.isEmpty() && !this.owner.isSaving();
         this.swap.setEnabled(canSwap);
-        this.swap.setBackground(circle(canSwap ? Color.WHITE : TILE_FILL));
+        this.swap.setBackground(new InsetDrawable(circle(canSwap ? Color.WHITE : TILE_FILL), dp(SWAP_INSET_DP)));
         this.swap.setTextColor(canSwap ? Color.BLACK : DISABLED_ICON);
         this.hint.setText(hintText(selection));
         for (View tile : this.tileViews) {
@@ -247,6 +255,8 @@ final class GalleryAlbumDialog {
             badge.setVisibility((isBack || isFront) ? View.VISIBLE : View.GONE);
             badge.setText(isBack ? "Back" : "Front");
             tile.setForeground((isBack || isFront) ? border() : null);
+            tile.setSelected(isBack || isFront);
+            tile.setContentDescription((isBack || isFront) ? "Photo, " + badge.getText() : "Photo");
         }
     }
 
@@ -266,6 +276,7 @@ final class GalleryAlbumDialog {
         this.sheet.addView(slots(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         this.hint = label(13, Typeface.NORMAL, GREY);
+        this.hint.setSingleLine(false);
         this.hint.setGravity(Gravity.CENTER);
         this.hint.setPadding(dp(SIDE_DP), dp(8), dp(SIDE_DP), dp(12));
         this.sheet.addView(this.hint, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -335,10 +346,11 @@ final class GalleryAlbumDialog {
         final TextView done = label(15, Typeface.BOLD, Color.BLACK);
         done.setText("Done");
         done.setGravity(Gravity.CENTER);
+        final int inset = dp(TOUCH_TARGET_DP - DONE_DP) / 2;
+        done.setBackground(new InsetDrawable(pill(Color.WHITE, DONE_DP / 2f), 0, inset, 0, inset));
         done.setPadding(dp(18), 0, dp(18), 0);
-        done.setBackground(pill(Color.WHITE, DONE_DP / 2f));
         done.setOnClickListener((view) -> dismiss());
-        header.addView(done, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(DONE_DP)));
+        header.addView(done, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(TOUCH_TARGET_DP)));
         return header;
     }
 
@@ -398,13 +410,11 @@ final class GalleryAlbumDialog {
         slot.removeButton = label(13, Typeface.BOLD, Color.WHITE);
         slot.removeButton.setText("✕");
         slot.removeButton.setGravity(Gravity.CENTER);
-        slot.removeButton.setBackground(circle(Color.BLACK));
+        slot.removeButton.setBackground(removeBackground());
         slot.removeButton.setContentDescription("Use the camera for the " + name.toLowerCase(Locale.ROOT));
         slot.removeButton.setOnClickListener((view) -> this.owner.useCamera(side));
-        final FrameLayout.LayoutParams removeButtonParams = new FrameLayout.LayoutParams(dp(REMOVE_DP), dp(REMOVE_DP),
-                Gravity.TOP | Gravity.END);
-        removeButtonParams.setMargins(0, dp(6), dp(6), 0);
-        slot.frame.addView(slot.removeButton, removeButtonParams);
+        slot.frame.addView(slot.removeButton,
+                new FrameLayout.LayoutParams(dp(TOUCH_TARGET_DP), dp(TOUCH_TARGET_DP), Gravity.TOP | Gravity.END));
 
         slot.column.addView(slot.frame, new LinearLayout.LayoutParams(slotWidth(), slotHeight()));
         final TextView caption = label(13, Typeface.BOLD, Color.WHITE);
@@ -530,6 +540,12 @@ final class GalleryAlbumDialog {
         drawable.setColor(color);
         drawable.setCornerRadius(Dimensions.dpExact(this.activity, radiusDp));
         return drawable;
+    }
+
+    private Drawable removeBackground() {
+        final int margin = dp(REMOVE_MARGIN_DP);
+        final int rest = dp(TOUCH_TARGET_DP) - dp(REMOVE_DP) - margin;
+        return new InsetDrawable(circle(Color.BLACK), rest, margin, margin, rest);
     }
 
     private TextView label(float sp, int style, int color) {

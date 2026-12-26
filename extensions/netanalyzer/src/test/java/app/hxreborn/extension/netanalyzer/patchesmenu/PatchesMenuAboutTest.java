@@ -53,6 +53,10 @@ public final class PatchesMenuAboutTest {
 
     private static final String MENU_ENTRIES = "Tools|Speed Test|app.hxreborn.extension.netanalyzer.speedtest.SpeedTestActivity";
 
+    private static final String TWO_SECTION_ENTRIES = "Network|Bonjour Browser|BonjourActivity;" + MENU_ENTRIES;
+
+    private static final String UNKNOWN_SECTION_ENTRIES = MENU_ENTRIES + ";Other|Wake on LAN|WakeOnLanActivity";
+
     @Test
     @Config(shadows = { AboutInfoShadow.class, AboutRowsShadow.class })
     public void filledStubReplacesTheOldSectionsWithTheAboutRow() {
@@ -79,9 +83,35 @@ public final class PatchesMenuAboutTest {
         }
     }
 
+    @Test
+    public void entriesAreListedUnderTheirSections() {
+        try (ActivityController<PatchesMenuActivity> controller = menu(TWO_SECTION_ENTRIES)) {
+            List<String> texts = ViewTexts.texts(controller.get());
+
+            Assert.assertTrue(texts.indexOf("Network") < texts.indexOf("Bonjour Browser"));
+            Assert.assertTrue(texts.indexOf("Bonjour Browser") < texts.indexOf("Tools"));
+            Assert.assertTrue(texts.indexOf("Tools") < texts.indexOf("Speed Test"));
+            Assert.assertFalse(texts.contains("Settings"));
+        }
+    }
+
+    @Test
+    public void entryFromAnUnknownSectionIsListedInTheLastSection() {
+        try (ActivityController<PatchesMenuActivity> controller = menu(UNKNOWN_SECTION_ENTRIES)) {
+            List<String> texts = ViewTexts.texts(controller.get());
+
+            Assert.assertTrue(texts.indexOf("Settings") >= 0);
+            Assert.assertTrue(texts.indexOf("Settings") < texts.indexOf("Wake on LAN"));
+        }
+    }
+
     private static ActivityController<PatchesMenuActivity> menu() {
+        return menu(MENU_ENTRIES);
+    }
+
+    private static ActivityController<PatchesMenuActivity> menu(String entries) {
         Intent intent = new Intent(RuntimeEnvironment.getApplication(), PatchesMenuActivity.class)
-            .putExtra(PatchesMenuActivity.EXTRA_ENTRIES, MENU_ENTRIES);
+            .putExtra(PatchesMenuActivity.EXTRA_ENTRIES, entries);
         return Robolectric.buildActivity(PatchesMenuActivity.class, intent).setup();
     }
 

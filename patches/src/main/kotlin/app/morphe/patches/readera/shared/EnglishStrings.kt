@@ -14,9 +14,12 @@ import app.morphe.patcher.resource.resourceId
 import app.morphe.util.asSequence
 import org.w3c.dom.Element
 
+private const val PATCH_STRING_PREFIX = "hx_"
+
 internal fun stringNamesByEnglishText(): Map<String, List<String>> =
     document("res/values/strings.xml").use { document ->
         document.getElementsByTagName("string").asSequence().map { it as Element }
+            .filterNot { it.getAttribute("name").startsWith(PATCH_STRING_PREFIX) }
             .groupBy({ it.textContent }, { it.getAttribute("name") })
     }
 

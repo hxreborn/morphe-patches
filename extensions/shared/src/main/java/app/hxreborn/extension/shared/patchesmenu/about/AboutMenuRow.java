@@ -24,6 +24,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 import android.widget.LinearLayout;
 
+import app.hxreborn.extension.shared.patchesmenu.PageRoutes;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckListener;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckResult;
@@ -50,7 +51,7 @@ public final class AboutMenuRow implements CheckListener<CheckResult>, View.OnAt
         this.content = content;
         AboutHost host = content.host;
         SettingsStyle style = host.style();
-        this.row = IconRow.create(host, AboutIcons.info(style.secondaryText), content.text("hx_menu_about", TITLE),
+        this.row = IconRow.create(host, AboutIcons.info(style.primaryText), content.text("hx_menu_about", TITLE),
                 content.appLabel(), versionLine(content));
         this.dot = new View(host.activity());
         GradientDrawable dotShape = new GradientDrawable();
@@ -64,6 +65,7 @@ public final class AboutMenuRow implements CheckListener<CheckResult>, View.OnAt
         IconRow.addTrailingIcon(host, this.row, AboutIcons.chevron(style.secondaryText));
         this.row.setContentDescription(description(false));
         this.row.setOnClickListener((view) -> AboutPage.open(content));
+        PageRoutes.opener(this.row, AboutPage.ROUTE);
         this.row.addOnAttachStateChangeListener(this);
     }
 

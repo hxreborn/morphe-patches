@@ -175,6 +175,8 @@ public final class HighlightColorPicker {
         for (int color = 0; color < this.swatches.length; color++) {
             this.swatches[color].setChecked(color == current);
         }
+        this.collapsed.setContentDescription(
+                "Highlight color, " + COLOR_NAMES[Math.max(0, Math.min(COLOR_NAMES.length - 1, current))]);
     }
 
     private void select(int color) {

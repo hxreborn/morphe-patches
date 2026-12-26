@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="hx_deepseek_restart_message">%1$s must restart to apply the change</string>
+  <string name="hx_deepseek_reset_also_deletes">Also deletes your saved text and pictures</string>
   <string name="hx_deepseek_section_privacy">Privacy</string>
   <string name="hx_patch_name_disable_root_checks">Disable root checks</string>
   <string name="hx_patch_description_disable_root_checks">Hides root traces from the device check</string>
@@ -270,4 +271,14 @@
   <string name="hx_deepseek_accounts_save_failed">Couldn\'t save the account. Nothing was changed</string>
   <string name="hx_deepseek_accounts_remove_failed">Couldn\'t remove the account. Try again</string>
   <string name="hx_deepseek_accounts_sign_in_label">Saved accounts</string>
+  <string name="hx_deepseek_section_summary_replies">Copy, export, limits, emoji rain</string>
+  <string name="hx_deepseek_section_summary_message_box">Attachments, instructions, models</string>
+  <string name="hx_deepseek_section_summary_home">Greeting, whale, swipe gestures</string>
+  <string name="hx_deepseek_section_summary_appearance">Theme, colors, wallpaper, avatar</string>
+  <string name="hx_deepseek_section_summary_voice_input">Hold time, timeout, quality</string>
+  <string name="hx_deepseek_section_summary_privacy">Root checks, tracking, training</string>
+  <string name="hx_deepseek_section_summary_storage">Statistics, backup, image cache</string>
+  <string name="hx_deepseek_section_summary_accounts">Switch between saved sign-ins</string>
+  <string name="hx_deepseek_section_summary_updates">Block the app\'s update prompts</string>
+  <string name="hx_deepseek_section_summary_stability">Pause patches after a crash</string>
 </resources>

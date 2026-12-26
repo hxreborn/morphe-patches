@@ -2,6 +2,6 @@ app/hxreborn/extension/pepper/settings/AppliedPatches
 app/hxreborn/extension/pepper/PatchSettings
 app/hxreborn/extension/pepper/settings/PatchesMenu
 app/hxreborn/extension/pepper/settings/PatchesSettingsDialog
-app/hxreborn/extension/pepper/settings/PatchesSettingsRows
 app/hxreborn/extension/pepper/settings/PatchesSettingsStyle
 app/hxreborn/extension/pepper/settings/RuntimePatch
+app/hxreborn/extension/pepper/settings/PepperSection

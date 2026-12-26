@@ -46,7 +46,7 @@ import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
-import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 import app.hxreborn.extension.tradingview.PatchSettings;
 import app.hxreborn.extension.tradingview.chart.ChartRefresh;
 import app.hxreborn.extension.tradingview.chart.ChartRefreshRate;
@@ -56,18 +56,6 @@ import app.hxreborn.extension.tradingview.theme.ColorStyle;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
-
-    private static final String COMMUNITY_ICON = "hx_tradingview_ic_community";
-
-    private static final String BROKERS_ICON = "hx_tradingview_ic_brokers";
-
-    private static final String IDEAS_ICON = "hx_tradingview_ic_ideas";
-
-    private static final String WATCHLIST_ICON = "hx_tradingview_ic_watchlist";
-
-    private static final String FLOATING_NAVIGATION_BAR_ICON = "hx_tradingview_ic_navigation";
-
     private static final String NAVIGATION_BAR_ICON = "hx_tradingview_ic_tune";
 
     private static final String COLOR_STYLE_ICON = "hx_tradingview_ic_colors";
@@ -75,8 +63,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final String CHART_REFRESH_ICON = "hx_tradingview_ic_refresh";
 
     private static final String CHART_REFRESH_TITLE = "Chart refresh speed";
-
-    private static final String BADGE_ICON = "hx_tradingview_ic_badge";
 
     private static final String REFER_ICON = "hx_tradingview_ic_refer";
 
@@ -134,43 +120,29 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     @Override
     protected View createContent() {
-        LinearLayout column = new LinearLayout(this.activity);
-        column.setOrientation(LinearLayout.VERTICAL);
-        int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
-        column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
-        LinearLayout appearanceCard = this.rows.card();
-        addColorStyleRow(appearanceCard);
-        addSection(column, "Appearance", appearanceCard);
-        LinearLayout chartCard = this.rows.card();
-        addChartRefreshRow(chartCard);
-        addSection(column, "Chart", chartCard);
-        LinearLayout interfaceCard = this.rows.card();
-        addSwitch(interfaceCard, COMMUNITY_ICON, AppliedPatches.HIDE_COMMUNITY_TAB, PatchSettings.HIDE_COMMUNITY_TAB);
-        addSwitch(interfaceCard, BROKERS_ICON, AppliedPatches.HIDE_BROKER_UI, PatchSettings.HIDE_BROKER_UI);
-        addSwitch(interfaceCard, IDEAS_ICON, AppliedPatches.HIDE_MINDS_IDEAS_TABS, PatchSettings.HIDE_MINDS_IDEAS_TABS);
-        addSwitch(interfaceCard, WATCHLIST_ICON, AppliedPatches.HIDE_WATCHLIST_BAR, PatchSettings.HIDE_WATCHLIST_BAR);
-        addSwitch(interfaceCard, FLOATING_NAVIGATION_BAR_ICON, AppliedPatches.FLOATING_NAVIGATION_BAR,
-                PatchSettings.FLOATING_NAVIGATION_BAR);
-        if (AppliedPatches.isApplied(AppliedPatches.FLOATING_NAVIGATION_BAR)
-                && PatchSettings.isEnabled(this.activity, PatchSettings.FLOATING_NAVIGATION_BAR)) {
-            this.rows.pageRow(interfaceCard, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE,
-                    NavigationBarPage.summary(this.activity), this::openNavigationBar);
+        SectionCards<TradingViewSection> cards = new SectionCards<>(this, TradingViewSection.class);
+        addColorStyleRow(cards.card(TradingViewSection.APPEARANCE));
+        addChartRefreshRow(cards.card(TradingViewSection.CHART));
+        for (TradingViewSwitch patchSwitch : TradingViewSwitch.values()) {
+            LinearLayout row = cards.addSwitch(patchSwitch.section, patchSwitch);
+            if (patchSwitch == TradingViewSwitch.FLOATING_NAVIGATION_BAR && row != null) {
+                addNavigationBarRow(cards.card(patchSwitch.section), row);
+            }
         }
-        addSection(column, "Interface", interfaceCard);
-        LinearLayout menuCard = this.rows.card();
-        addSwitch(menuCard, BADGE_ICON, AppliedPatches.SHOW_ULTIMATE_BADGE, PatchSettings.SHOW_ULTIMATE_BADGE);
         if (AppliedPatches.isApplied(AppliedPatches.HIDE_MENU_ROWS)) {
+            LinearLayout menuCard = cards.card(TradingViewSection.MENU_TAB);
             addMenuRowSwitch(menuCard, REFER_ICON, "Hide Refer a friend", "Removes the Refer a friend row",
                     PatchSettings.HIDE_REFER_FRIEND);
             addMenuRowSwitch(menuCard, RATE_ICON, "Hide Rate us", "Removes the Rate us row",
                     PatchSettings.HIDE_RATE_US);
             reportMenuRowsState();
         }
-        addSection(column, "Menu tab", menuCard);
-        column.addView(this.rows.resetButton(() -> confirmReset(this::resetToDefaults,
-                () -> refreshContent(this.scroll), this::requestRestartIfPending)));
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+        return createSectionedContent(cards.sections(), () -> confirmReset(this::resetToDefaults));
+    }
+
+    private void addNavigationBarRow(LinearLayout card, View floatingBar) {
+        NavigationBarPage.addRow(this, card, floatingBar, NAVIGATION_BAR_ICON, List.of(NavigationBarSetting.values()),
+                this::openNavigationBar);
     }
 
     @Override
@@ -265,33 +237,13 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             .open();
     }
 
-    private void addSwitch(LinearLayout card, String icon, String patchKey, String settingKey) {
-        if (AppliedPatches.isApplied(patchKey)) {
-            this.rows.patchSwitchRow(card, icon, AppliedPatches.name(patchKey), AppliedPatches.description(patchKey),
-                    PatchSettings.isEnabled(this.activity, settingKey), switchSetting(settingKey),
-                    switchListener(settingKey));
-        }
-    }
-
     private void addMenuRowSwitch(LinearLayout card, String icon, String title, String description, String settingKey) {
         this.rows.switchRow(card, icon, title, description, PatchSettings.isEnabled(this.activity, settingKey),
-                switchSetting(settingKey), (enabled) -> {
+                setting(settingKey, RestartPolicy.REQUIRED, () -> PatchSettings.isEnabled(this.activity, settingKey)),
+                (enabled) -> {
                     PatchSettings.setEnabled(this.activity, settingKey, enabled);
                     reportMenuRowsState();
                 });
-    }
-
-    private RestartSetting switchSetting(String settingKey) {
-        return setting(settingKey, restartPolicy(settingKey), () -> PatchSettings.isEnabled(this.activity, settingKey));
-    }
-
-    private SwitchChangeListener switchListener(String settingKey) {
-        return (enabled) -> {
-            PatchSettings.setEnabled(this.activity, settingKey, enabled);
-            if (PatchSettings.FLOATING_NAVIGATION_BAR.equals(settingKey)) {
-                refreshContent(this.scroll);
-            }
-        };
     }
 
     private void reportMenuRowsState() {
@@ -299,19 +251,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             .report(AppliedPatches.name(AppliedPatches.HIDE_MENU_ROWS),
                     PatchSettings.isEnabled(this.activity, PatchSettings.HIDE_REFER_FRIEND)
                             || PatchSettings.isEnabled(this.activity, PatchSettings.HIDE_RATE_US));
-    }
-
-    private static RestartPolicy restartPolicy(String settingKey) {
-        return PatchSettings.FLOATING_NAVIGATION_BAR.equals(settingKey) ? RestartPolicy.ON_LEAVE
-                : RestartPolicy.REQUIRED;
-    }
-
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(this.rows.sectionHeader(title));
-        column.addView(card);
     }
 
     @Override

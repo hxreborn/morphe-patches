@@ -22,7 +22,6 @@ package app.hxreborn.extension.vpnsuper.settings;
 
 import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 
@@ -43,11 +42,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     @Override
-    protected LinearLayout.LayoutParams switchLayoutParams() {
-        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-    }
-
-    @Override
     protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
             LinearLayout.LayoutParams params) {
         Switch toggle = new Switch(this.context);
@@ -64,21 +58,12 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     protected LinearLayout createSwitchRow(LinearLayout card, String icon, String title, String description,
             boolean checked, SwitchChangeListener listener) {
         LinearLayout row = super.createSwitchRow(card, icon, title, description, checked, listener);
-        describeRow(row, title, description);
-        row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        row.getChildAt(row.getChildCount() - 1).setContentDescription(title + ". " + description);
-        return row;
-    }
-
-    @Override
-    public void actionRow(LinearLayout card, String icon, String title, String description, Runnable action) {
-        super.actionRow(card, icon, title, description, action);
-        describeRow((LinearLayout) card.getChildAt(card.getChildCount() - 1), title, description);
-    }
-
-    private void describeRow(LinearLayout row, String title, String description) {
-        row.setContentDescription(title + ". " + description);
+        String label = title + ". " + description;
+        row.setContentDescription(label);
         row.getChildAt(1).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        row.getChildAt(row.getChildCount() - 1).setContentDescription(label);
+        return row;
     }
 
 }

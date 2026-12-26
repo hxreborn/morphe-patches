@@ -1,4 +1,5 @@
 app/hxreborn/extension/shared/patchesmenu/about/AboutContent
+app/hxreborn/extension/shared/patchesmenu/about/AboutFooter
 app/hxreborn/extension/shared/patchesmenu/about/AboutHost
 app/hxreborn/extension/shared/patchesmenu/about/AboutIcons
 app/hxreborn/extension/shared/patchesmenu/about/AboutInfo
@@ -7,6 +8,9 @@ app/hxreborn/extension/shared/patchesmenu/about/AboutLinks
 app/hxreborn/extension/shared/patchesmenu/about/AboutMenuRow
 app/hxreborn/extension/shared/patchesmenu/about/AboutPage
 app/hxreborn/extension/shared/patchesmenu/about/ActionButton
+app/hxreborn/extension/shared/patchesmenu/about/AuthorAvatar
+app/hxreborn/extension/shared/patchesmenu/about/AuthorPicture
+app/hxreborn/extension/shared/patchesmenu/about/AvatarOutline
 app/hxreborn/extension/shared/patchesmenu/about/BugReport
 app/hxreborn/extension/shared/patchesmenu/about/BugReportDialog
 app/hxreborn/extension/shared/patchesmenu/about/CatalogEntry
@@ -22,7 +26,7 @@ app/hxreborn/extension/shared/patchesmenu/about/LanguageRow
 app/hxreborn/extension/shared/patchesmenu/about/LicensePage
 app/hxreborn/extension/shared/patchesmenu/about/LicenseText
 app/hxreborn/extension/shared/patchesmenu/about/LicenseTextPage
-app/hxreborn/extension/shared/patchesmenu/about/LinkTiles
+app/hxreborn/extension/shared/patchesmenu/about/LinkButtons
 app/hxreborn/extension/shared/patchesmenu/about/ManualResultDelay
 app/hxreborn/extension/shared/patchesmenu/about/MenuAboutHost
 app/hxreborn/extension/shared/patchesmenu/about/NoticeEntries
@@ -36,13 +40,13 @@ app/hxreborn/extension/shared/patchesmenu/about/ParagraphCard$1
 app/hxreborn/extension/shared/patchesmenu/about/ParagraphStyle
 app/hxreborn/extension/shared/patchesmenu/about/PatchCatalog
 app/hxreborn/extension/shared/patchesmenu/about/PatchStatusPage
-app/hxreborn/extension/shared/patchesmenu/about/PathIcon
 app/hxreborn/extension/shared/patchesmenu/about/PressFeedback
 app/hxreborn/extension/shared/patchesmenu/about/SummaryCard
 app/hxreborn/extension/shared/patchesmenu/about/SummaryCard$1
 app/hxreborn/extension/shared/patchesmenu/about/SupportState
 app/hxreborn/extension/shared/patchesmenu/about/SwitchState
 app/hxreborn/extension/shared/patchesmenu/about/TextParagraph
+app/hxreborn/extension/shared/patchesmenu/about/WrappingRow
 app/hxreborn/extension/shared/patchesmenu/update/BundleVersion
 app/hxreborn/extension/shared/patchesmenu/update/CacheJson
 app/hxreborn/extension/shared/patchesmenu/update/CachedFile

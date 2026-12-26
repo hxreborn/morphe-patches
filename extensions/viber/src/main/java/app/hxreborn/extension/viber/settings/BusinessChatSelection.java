@@ -32,7 +32,6 @@ import android.database.sqlite.SQLiteDatabase;
 import android.util.Log;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
-import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.viber.PatchSettings;
 import app.hxreborn.extension.viber.chats.BusinessChats;
 
@@ -49,7 +48,7 @@ final class BusinessChatSelection {
 
     private final PatchesSettingsActivity activity;
 
-    private RestartSetting change;
+    private Runnable onSaved;
 
     private boolean showing;
 
@@ -57,11 +56,11 @@ final class BusinessChatSelection {
         this.activity = activity;
     }
 
-    void show(RestartSetting change) {
+    void show(Runnable onSaved) {
         if (this.showing) {
             return;
         }
-        this.change = change;
+        this.onSaved = onSaved;
         this.showing = true;
         new Thread(this::loadChats, "hxViber-business-chats").start();
     }
@@ -130,7 +129,7 @@ final class BusinessChatSelection {
                     return;
                 }
                 PatchSettings.setSelectedBusinessChats(selected);
-                this.change.changed();
+                this.onSaved.run();
             })
             .setNegativeButton(text("hx_menu_cancel", "Cancel"), null));
     }

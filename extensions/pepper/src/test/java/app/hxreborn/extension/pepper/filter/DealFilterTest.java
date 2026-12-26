@@ -31,6 +31,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.pepper.PatchSettings;
 
@@ -62,6 +63,18 @@ public final class DealFilterTest {
     @Test
     public void noRulesKeepEveryThread() {
         DealFilter.initialize(this.application);
+
+        assertFalse(DealFilter.isActive());
+        assertFalse(hides("Echo Show", "Amazon", DEAL));
+    }
+
+    @Test
+    @Config(sdk = 28)
+    public void resetToDefaultsDropsRulesBeforeAndroid11() {
+        this.preferences.edit().putString(FilterRules.KEYWORDS, "echo").commit();
+        DealFilter.initialize(this.application);
+
+        PatchSettings.resetToDefaults(this.application);
 
         assertFalse(DealFilter.isActive());
         assertFalse(hides("Echo Show", "Amazon", DEAL));

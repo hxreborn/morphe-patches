@@ -112,7 +112,7 @@ public final class ModelPicker {
         this.progress = progressRow();
         this.filter = new EditText(activity);
         this.list = new ListView(activity);
-        this.typeName = style.text(strings.enterModelName(), SettingsStyle.BODY_SP, style.accent, null);
+        this.typeName = style.text(strings.enterModelName(), SettingsStyle.BODY_SP, style.accentText, null);
     }
 
     public void show(String currentModel, Map<String, ModelList> lists, TextEntryListener onPicked,
@@ -165,6 +165,10 @@ public final class ModelPicker {
             ChatCall call = this.backend.newCall(this.backend.settings().readConfig());
             ModelList found = this.request.listModels(call);
             this.mainThread.post(() -> {
+                if (this.activity.isDestroyed() || this.activity.isFinishing()) {
+                    this.request.close();
+                    return;
+                }
                 if (this.request.isClosed() || generation != this.fetchGeneration) {
                     return;
                 }

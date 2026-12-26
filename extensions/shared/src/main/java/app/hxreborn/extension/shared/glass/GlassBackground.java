@@ -43,7 +43,7 @@ public final class GlassBackground extends Drawable
         final Context context = bar.getContext();
         this.bar = bar;
         this.surface = new GlassSurface(context, blurStrengthDp);
-        this.surface.setEdgeStrength(FloatingBarSetting.fraction(FloatingBarSetting.EDGE.value(context)));
+        this.surface.applyLook(context);
         this.surface.setTintAlpha(tintAlpha);
         this.surface.setTint(fill);
     }

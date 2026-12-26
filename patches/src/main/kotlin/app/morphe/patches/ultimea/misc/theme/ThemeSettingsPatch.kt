@@ -12,17 +12,14 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.util.getReference
 import app.morphe.patches.ultimea.misc.settings.patchesSettingsPatch
 import app.morphe.patches.ultimea.misc.settings.FlutterInitFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.misc.extension.ultimeaDarkThemeExtensionPatch
 
 private const val THEME_ARTWORK_CLASS = "Lapp/hxreborn/extension/ultimea/theme/ThemeArtwork;"
+private const val SETTINGS_ACTIVITY_CLASS = "Lapp/hxreborn/extension/ultimea/settings/PatchesSettingsActivity;"
 internal const val THEME_SETTINGS_CLASS = "Lapp/hxreborn/extension/ultimea/theme/ThemeSettings;"
 
 internal val themeSettingsPatch = patch {
@@ -53,30 +50,14 @@ internal val themeSettingsPatch = patch {
             0,
             "invoke-static { p0 }, $THEME_SETTINGS_CLASS->initialize(Landroid/app/Activity;)V",
         )
-        mutableClassDefBy("Lapp/hxreborn/extension/ultimea/settings/PatchesSettingsActivity;")
+        mutableClassDefBy(SETTINGS_ACTIVITY_CLASS)
             .methods.single { it.name == "onCreate" }.addInstructions(0,
                 "invoke-static { p0 }, $THEME_SETTINGS_CLASS->initialize(Landroid/app/Activity;)V")
         val style = mutableClassDefBy("Lapp/hxreborn/extension/ultimea/settings/SettingsStyle;")
         style.replaceStub("darkThemeApplied", 1, "const/4 v0, 0x1\nreturn v0")
         style.replaceStub("themedPageBackground", 1,
             "invoke-static {}, $THEME_SETTINGS_CLASS->pageBackground()I\nmove-result v0\nreturn v0")
-        val content = mutableClassDefBy("Lapp/hxreborn/extension/ultimea/settings/PatchesSettingsActivity;")
-            .methods.single { it.name == "createContent" }
-        val instructions = content.implementation!!.instructions.toList()
-        val cardCall = instructions.indexOfFirst { instruction ->
-            instruction is ReferenceInstruction && instruction.reference is MethodReference &&
-                instruction.getReference<MethodReference>()!!.definingClass in setOf(
-                    "Lapp/hxreborn/extension/ultimea/settings/SettingsRows;",
-                    "Lapp/hxreborn/extension/shared/patchesmenu/SettingsRows;",
-                ) &&
-                instruction.getReference<MethodReference>()!!.name == "card"
-        }
-        check(cardCall >= 0) { "Could not find the patches menu App card" }
-        val cardResult = cardCall + 1
-        val cardRegister = content.getInstruction<OneRegisterInstruction>(cardResult).registerA
-        content.addInstructions(
-            cardResult + 1,
-            "move-object/from16 t0, p0\ninvoke-static { t0, v$cardRegister }, $THEME_SETTINGS_CLASS->addMenuRow(Landroid/app/Activity;Landroid/widget/LinearLayout;)V",
-        )
+        mutableClassDefBy(SETTINGS_ACTIVITY_CLASS).replaceStub("addThemeRow", 2,
+            "invoke-static { p0, p1 }, $THEME_SETTINGS_CLASS->addMenuRow(Landroid/app/Activity;Landroid/widget/LinearLayout;)V\nreturn-void")
     }
 }

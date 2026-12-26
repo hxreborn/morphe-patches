@@ -148,4 +148,19 @@
   <string name="hx_viber_tab_shortica">Shortica</string>
   <string name="hx_viber_unfiled_empty_title">No unfiled chats</string>
   <string name="hx_viber_unfiled_empty_subtitle">Chats in your folders appear in All.</string>
+  <string name="hx_viber_section_summary_chats">Deleted messages, backups, AI, business chats</string>
+  <string name="hx_viber_section_summary_folders">Start folder, unfiled chats, folder limit</string>
+  <string name="hx_viber_section_summary_ads">Ads, Viber Out and channel promotions</string>
+  <string name="hx_viber_section_summary_navigation">Bottom tabs, floating bar, More screen</string>
+  <string name="hx_viber_section_summary_privacy">Online status, media, analytics</string>
+  <string name="hx_viber_section_summary_app">Linked devices, Viber Plus</string>
+  <string name="hx_patch_summary_remove_deleted_message_notices">Deleted messages leave no notice in chats</string>
+  <string name="hx_patch_summary_keep_deleted_messages">Keeps and marks messages the sender deleted</string>
+  <string name="hx_patch_summary_disable_ai_features">Removes AI, Dailies and inline Translate</string>
+  <string name="hx_patch_summary_compact_chatgpt_replies">Shows replies as one line you can expand</string>
+  <string name="hx_patch_summary_filter_business_chats">Filters the chats you choose after you read them</string>
+  <string name="hx_patch_summary_snooze_chats_forever">Keeps chats muted until you unsnooze them</string>
+  <string name="hx_patch_summary_hide_viber_out_and_channel_promotions">Hides Viber Out banners and channel suggestions</string>
+  <string name="hx_patch_summary_floating_navigation_bar">Shows the bottom tabs in a floating bar over the page</string>
+  <string name="hx_patch_summary_disable_analytics">Stops Viber and its trackers from sending usage data</string>
 </resources>

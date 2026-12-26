@@ -144,7 +144,6 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_avatar.xml",
                         "hx_deepseek_ic_image.xml",
                         "hx_deepseek_ic_image_off.xml",
-                        "hx_deepseek_ic_restart_alt.xml",
                         "hx_deepseek_ic_shield.xml",
                         "hx_deepseek_ic_update.xml",
                         "hx_deepseek_ic_visibility_off.xml",

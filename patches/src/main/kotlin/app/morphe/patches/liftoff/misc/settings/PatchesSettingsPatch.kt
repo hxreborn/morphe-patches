@@ -32,7 +32,7 @@ private const val LIFTOFF_PATCH_CONTEXT_CLASS = "Lapp/hxreborn/extension/liftoff
 private const val LIFTOFF_PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/liftoff/settings/PatchesMenu;"
 private const val LIFTOFF_APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/liftoff/settings/AppliedPatches;"
 private const val CACHE_INVALIDATION_REGISTERS = 0
-private val ICON_NAMES = listOf("back", "premium", "customizations", "reset", "entry")
+private val ICON_NAMES = listOf("back", "premium", "customizations", "entry")
 
 internal fun markPatchApplied(key: String, patch: Patch) =
     addAppliedPatchMetadata(LIFTOFF_APPLIED_PATCHES_CLASS, key, patch)

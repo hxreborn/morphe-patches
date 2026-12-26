@@ -3,7 +3,9 @@
   <string name="hx_keepa_menu_accounts">Акаунти</string>
   <string name="hx_keepa_menu_accounts_description">Управлява акаунтите в Keepa</string>
   <string name="hx_keepa_menu_appearance">Изглед</string>
+  <string name="hx_keepa_menu_summary_appearance">Чисто черна тъмна тема</string>
   <string name="hx_keepa_menu_products">Продукти</string>
+  <string name="hx_keepa_menu_summary_products">Брой оферти и ценови известия</string>
   <string name="hx_keepa_menu_amoled_description">Чисто черно в тъмната тема</string>
   <string name="hx_keepa_menu_offer_counts_description">Показва броя на новите и използваните оферти</string>
   <string name="hx_keepa_menu_price_increase_description">Добавя опция за поскъпване в ценовите известия</string>

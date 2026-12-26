@@ -94,7 +94,7 @@ public final class ChoiceListAdapter extends BaseAdapter {
         TextView label = this.style.text(option.label, LABEL_SP, this.style.primaryText, null);
         row.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (option.selected) {
-            row.addView(this.style.text(CHECK, CHECK_SP, this.style.accent, this.style.medium));
+            row.addView(this.style.text(CHECK, CHECK_SP, this.style.accentText, this.style.medium));
         }
         return row;
     }

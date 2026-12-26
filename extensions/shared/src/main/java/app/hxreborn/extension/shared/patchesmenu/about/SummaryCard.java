@@ -136,14 +136,14 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         this.content = content;
         this.style = content.host.style();
         setOrientation(VERTICAL);
-        setBackground(this.style.rounded(this.style.primaryContainer, RADIUS_DP));
+        setBackground(this.style.rounded(this.style.tonalContainer, RADIUS_DP));
         setClipToOutline(true);
         int padding = this.style.dp(PADDING_DP);
         setPadding(padding, padding, padding, padding);
         addIdentity();
         addSupport();
         this.divider = new View(getContext());
-        this.divider.setBackgroundColor(SettingsStyle.colorWithAlpha(this.style.secondaryText, DIVIDER_ALPHA));
+        this.divider.setBackgroundColor(SettingsStyle.colorWithAlpha(this.style.secondaryOnTonal, DIVIDER_ALPHA));
         LayoutParams dividerParams = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 this.style.dp(DIVIDER_HEIGHT_DP));
         dividerParams.topMargin = this.style.dp(DIVIDER_MARGIN_DP);
@@ -266,21 +266,22 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         line.setGravity(Gravity.CENTER_VERTICAL);
         Drawable appIcon = getContext().getPackageManager().getApplicationIcon(getContext().getApplicationInfo());
         line.addView(icon(appIcon), new LayoutParams(this.style.dp(APP_ICON_DP), this.style.dp(APP_ICON_DP)));
-        LayoutParams labelParams = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        labelParams.setMarginStart(this.style.dp(DEVICE_GAP_DP));
-        line.addView(this.style.text(this.content.appLabel(), DETAIL_SP, this.style.secondaryText, null), labelParams);
+        WrappingRow labels = new WrappingRow(getContext(), this.style.dp(DEVICE_GAP_DP));
+        labels.add(this.style.text(this.content.appLabel(), DETAIL_SP, this.style.secondaryOnTonal, null));
         if (tag != null) {
-            LayoutParams tagParams = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT);
-            tagParams.setMarginStart(this.style.dp(DEVICE_GAP_DP));
-            line.addView(OutlineTag.create(this.style, tag), tagParams);
+            labels.add(OutlineTag.create(this.style, tag));
         }
-        addView(line, wrapWidthWithTopMargin(GAP_DP));
+        LayoutParams labelsParams = new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        labelsParams.setMarginStart(this.style.dp(DEVICE_GAP_DP));
+        line.addView(labels, labelsParams);
+        LayoutParams lineParams = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        lineParams.topMargin = this.style.dp(GAP_DP);
+        addView(line, lineParams);
         if (note != null) {
             LayoutParams noteParams = wrapWidthWithTopMargin(NOTE_TOP_MARGIN_DP);
             noteParams.setMarginStart(this.style.dp(APP_ICON_DP + DEVICE_GAP_DP));
-            addView(this.style.text(note, NOTE_SP, this.style.secondaryText, null), noteParams);
+            addView(this.style.text(note, NOTE_SP, this.style.secondaryOnTonal, null), noteParams);
         }
     }
 
@@ -360,7 +361,7 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         list.setOrientation(VERTICAL);
         boolean first = true;
         for (ChangeEntry change : result.changes) {
-            list.addView(ChangeChip.item(getContext(), this.style, change),
+            list.addView(ChangeChip.row(getContext(), this.style, this.style.cardSurface, change),
                     wrapWidthWithTopMargin(first ? CHANGE_LIST_TOP_MARGIN_DP : CHANGE_GAP_DP));
             first = false;
         }
@@ -397,7 +398,7 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         labels.setOrientation(VERTICAL);
         labels.addView(this.style.text(title, TITLE_SP, this.style.primaryText, null));
         if (detail != null) {
-            labels.addView(this.style.text(detail, DETAIL_SP, this.style.secondaryText, null));
+            labels.addView(this.style.text(detail, DETAIL_SP, this.style.secondaryOnTonal, null));
         }
         LayoutParams params = new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         params.setMarginStart(this.style.dp(ICON_GAP_DP));

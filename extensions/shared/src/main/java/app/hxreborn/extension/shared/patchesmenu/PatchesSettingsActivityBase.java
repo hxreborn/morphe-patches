@@ -31,7 +31,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
 import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
@@ -40,7 +39,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
-import android.view.WindowInsetsController;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Toast;
@@ -53,9 +51,17 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
 
     private final MenuPages pages = new MenuPages();
 
+    private final MenuContent content = new MenuContent(this, this.pages);
+
     private SettingsStyle style;
 
     private SettingsRows rows;
+
+    private LargeTopAppBar appBar;
+
+    private ScrollView screenScroll;
+
+    private Bundle pagesToReopen;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -90,6 +96,24 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
     }
 
     @Override
+    protected void onPostCreate(Bundle savedInstanceState) {
+        super.onPostCreate(savedInstanceState);
+        if (savedInstanceState != null) {
+            this.content.restore(MenuPosition.restore(savedInstanceState), this.screenScroll);
+            this.pagesToReopen = savedInstanceState;
+        }
+    }
+
+    @Override
+    protected void onPostResume() {
+        super.onPostResume();
+        if (this.pagesToReopen != null) {
+            PageRoutes.reopen(this.pagesToReopen, findViewById(android.R.id.content));
+            this.pagesToReopen = null;
+        }
+    }
+
+    @Override
     public final void openPage(View page) {
         this.pages.open(findViewById(android.R.id.content), page);
     }
@@ -107,6 +131,8 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
     @Override
     protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
+        this.content.position(this.screenScroll).save(state);
+        PageRoutes.save(state, this.pages.openPages());
         this.restartReminder.save(state);
     }
 
@@ -126,9 +152,10 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
     }
 
     private void navigateBack() {
-        if (!this.pages.close()) {
-            finish();
+        if (this.pages.close() || this.content.closeSearch()) {
+            return;
         }
+        finish();
     }
 
     private void showRestartPrompt(RestartPrompt prompt) {
@@ -147,21 +174,8 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
         dialog.setOnDismissListener((shown) -> confirmation.dismissed());
     }
 
-    @SuppressWarnings({ "deprecation", "DataFlowIssue" })
-    @SuppressLint("InlinedApi")
     protected void styleSystemBars(Window window) {
-        window.setStatusBarColor(this.style.screenBackground);
-        window.setNavigationBarColor((Build.VERSION.SDK_INT < Build.VERSION_CODES.O && !this.style.dark) ? Color.BLACK
-                : this.style.screenBackground);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                    | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-            window.getInsetsController().setSystemBarsAppearance(this.style.dark ? 0 : lightBars, lightBars);
-            return;
-        }
-        window.getDecorView()
-            .setSystemUiVisibility(this.style.dark ? 0
-                    : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        this.style.styleSystemBars(window);
     }
 
     protected View createScreen() {
@@ -169,6 +183,7 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
         screen.setBackgroundColor(this.style.screenBackground);
         screen.setOnApplyWindowInsetsListener(this::applySystemBarInsets);
         ScrollView scroll = new ScrollView(this);
+        this.screenScroll = scroll;
         View content;
         if (usesLargeTopAppBar()) {
             content = addLargeTopAppBar(screen, scroll).wrapWithLargeTitle(createContent());
@@ -182,11 +197,20 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
         return screen;
     }
 
+    protected final View createSectionedContent(List<MenuSection> sections, Runnable reset) {
+        return this.content.create(sections, reset, this.appBar, this.screenScroll);
+    }
+
+    protected final void rebuildContent(Runnable build) {
+        this.content.rebuild(build);
+    }
+
     protected final LargeTopAppBar addLargeTopAppBar(LinearLayout screen, ScrollView scroll) {
-        LargeTopAppBar bar = this.style.largeTopAppBar(PatchesMenuText.MENU_TITLE, this::finish, null);
-        screen.addView(bar.pinnedRow());
-        bar.collapseOnScroll(scroll);
-        return bar;
+        this.screenScroll = scroll;
+        this.appBar = this.style.largeTopAppBar(PatchesMenuText.MENU_TITLE, this::navigateBack, null);
+        screen.addView(this.appBar.pinnedRow());
+        this.appBar.collapseOnScroll(scroll);
+        return this.appBar;
     }
 
     @SuppressWarnings("deprecation")
@@ -244,7 +268,10 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
     }
 
     protected final void refreshContent() {
+        MenuPosition position = this.content.position(this.screenScroll);
+        this.pages.clear();
         setContentView(createScreen());
+        this.content.restore(position, this.screenScroll);
     }
 
     protected boolean styleSystemBarsOnCreate() {
@@ -289,11 +316,16 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
     }
 
     protected final void confirmReset(Runnable resetAction) {
-        showConfirmation(MenuConfirmation.reset(this, resetDescription(), resetAction));
+        showConfirmation(MenuConfirmation.reset(this,
+                MenuConfirmation.withDeletions(resetDescription(), resetAlsoDeletes()), resetAction));
     }
 
     protected String resetDescription() {
         return MenuStrings.text(this, "hx_menu_reset_description", PatchesMenuText.RESET_DESCRIPTION);
+    }
+
+    protected String resetAlsoDeletes() {
+        return null;
     }
 
     protected boolean refreshAfterReset() {
@@ -333,7 +365,7 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
     protected abstract SettingsStyle createStyle();
 
     protected SettingsRows createRows(SettingsStyle style) {
-        return null;
+        return new SettingsRows(this, style);
     }
 
     protected abstract boolean resetToDefaults();

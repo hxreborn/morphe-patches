@@ -20,11 +20,15 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import android.content.Context;
+import android.provider.Settings;
 import android.view.animation.PathInterpolator;
 
 public final class MenuMotion {
 
     public static final long STANDARD_DURATION_MS = 300L;
+
+    private static final float DEFAULT_DURATION_SCALE = 1f;
 
     private static final float STANDARD_EASING_X1 = 0.2f;
 
@@ -56,6 +60,11 @@ public final class MenuMotion {
             DEFAULT_EFFECTS_STIFFNESS);
 
     private MenuMotion() {
+    }
+
+    public static boolean isEnabled(Context context) {
+        return Settings.Global.getFloat(context.getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE,
+                DEFAULT_DURATION_SCALE) > 0;
     }
 
     public static PathInterpolator standardEasing() {

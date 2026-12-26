@@ -308,8 +308,7 @@ public class DarkThemeTest {
         DarkTheme.recordHostDarkMode(true);
         AHEWidgetNode name = new AHEWidgetNode(Color.TRANSPARENT).onProfileScreen();
 
-        Assert.assertEquals(DarkColors.primaryText(),
-                DarkTheme.templateColor(name, DarkColors.TEXT_TYPE, 0xFF191919));
+        Assert.assertEquals(DarkColors.primaryText(), DarkTheme.templateColor(name, DarkColors.TEXT_TYPE, 0xFF191919));
     }
 
     @Test
@@ -428,18 +427,12 @@ public class DarkThemeTest {
     public static class AppliedTheme {
 
         @Implementation
-        protected static boolean darkTheme() {
-            return true;
-        }
-
-        @Implementation
-        protected static String darkThemeName() {
-            return "Fix dark mode";
-        }
-
-        @Implementation
-        protected static String darkThemeDescription() {
-            return "Fixes the screens and web pages the built-in Dark mode leaves white.";
+        protected static String metadata(String key, boolean description) {
+            if (!"darkTheme".equals(key)) {
+                return null;
+            }
+            return description ? "Fixes the screens and web pages the built-in Dark mode leaves white."
+                    : "Fix dark mode";
         }
 
     }

@@ -98,4 +98,17 @@ public class LargeTopAppBarTest {
         Assertions.assertThat(second.getChildAt(0)).isInstanceOf(TextView.class);
     }
 
+    @Test
+    public void searchFieldEndsWhereTheCardsEnd() {
+        LargeTopAppBar bar = bar();
+        bar.addAction(new View(this.activity), new View(this.activity));
+        View field = new View(this.activity);
+
+        bar.showSearchField(field);
+
+        int endMargin = ((LinearLayout.LayoutParams) field.getLayoutParams()).getMarginEnd();
+        Assertions.assertThat(bar.pinnedRow().getPaddingEnd() + endMargin)
+            .isEqualTo(this.style.dp(SettingsStyle.SCREEN_INSET_DP));
+    }
+
 }

@@ -33,4 +33,10 @@ public final class MenuAboutRows {
     public static void add(PatchesMenuScreen menu, List<View> rows) {
     }
 
+    static void addPatchStatusRow(PatchesMenuScreen menu, List<View> rows) {
+    }
+
+    static void addNotApplied(PatchesMenuScreen menu, List<SearchEntry> entries) {
+    }
+
 }

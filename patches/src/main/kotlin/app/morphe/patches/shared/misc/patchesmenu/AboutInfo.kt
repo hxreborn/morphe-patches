@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
+import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -22,7 +23,7 @@ import com.android.tools.smali.util.StringUtils.escapeString
 private const val ABOUT_INFO_CLASS = "Lapp/hxreborn/extension/shared/patchesmenu/about/AboutInfo;"
 private const val MENU_ABOUT_ROWS_CLASS = "Lapp/hxreborn/extension/shared/patchesmenu/MenuAboutRows;"
 private const val MENU_ABOUT_HOST_CLASS = "Lapp/hxreborn/extension/shared/patchesmenu/about/MenuAboutHost;"
-private const val ABOUT_ROWS_STUB = "add"
+private val ABOUT_ROWS_STUBS = listOf("add", "addPatchStatusRow", "addNotApplied")
 private const val BUNDLE_VERSION_RESOURCE = "/bundle-version.txt"
 private const val PATCH_CATALOG_RESOURCE = "/patch-catalog.tsv"
 private const val CATALOG_FIELDS = 3
@@ -143,17 +144,20 @@ private fun patchedCompatibility(compatibilities: Array<out Compatibility>): Com
         ?: throw PatchException("No compatibility of ${compatibilities.map { it.name }} has package $packageName")
 }
 
+internal fun MutableClass.forwardAboutRows() =
+    ABOUT_ROWS_STUBS.forEach { forwardStub(it, MENU_ABOUT_HOST_CLASS, targetName = it) }
+
 internal fun addAboutRow(
     vararg compatibilities: Compatibility,
     updateCheckEnabled: Boolean = true,
 ) {
     val compatibility = patchedCompatibility(compatibilities)
-    forwardStub(MENU_ABOUT_ROWS_CLASS, ABOUT_ROWS_STUB, MENU_ABOUT_HOST_CLASS)
+    mutableClassDefBy(MENU_ABOUT_ROWS_CLASS).forwardAboutRows()
     fillAboutInfo(compatibility, updateCheckEnabled)
 }
 
 internal fun addAboutRow(dex: ExtensionDex, vararg compatibilities: Compatibility) {
     val compatibility = patchedCompatibility(compatibilities)
-    dex.classDef(MENU_ABOUT_ROWS_CLASS).forwardStub(ABOUT_ROWS_STUB, MENU_ABOUT_HOST_CLASS)
+    dex.classDef(MENU_ABOUT_ROWS_CLASS).forwardAboutRows()
     fillAboutInfo(compatibility, methods = dex.classDef(ABOUT_INFO_CLASS).methods.toList())
 }

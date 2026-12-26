@@ -37,12 +37,11 @@ public final class AccountsRow {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.accountSwitcherName();
+        String name = AppliedPatches.name(AppliedPatches.ACCOUNT_SWITCHER);
         menu.rows().patchStates().report(name, true);
         menu.rows()
-            .pageRow(card, ICON, MenuStrings.patchName(activity, name),
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.accountSwitcherDescription()),
-                    () -> openPage(menu));
+            .pageRow(card, ICON, MenuStrings.patchName(activity, name), MenuStrings.patchDescription(activity, name,
+                    AppliedPatches.description(AppliedPatches.ACCOUNT_SWITCHER)), () -> openPage(menu));
     }
 
     public static void openPage(PatchesMenuScreen menu) {

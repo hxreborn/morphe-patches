@@ -56,7 +56,7 @@ public enum StartPage {
     }
 
     public static String startTab(String defaultTab) {
-        return (AppliedPatches.startPage() && saved() == FILES) ? FILES.tabTag : defaultTab;
+        return (AppliedPatches.isApplied("startPage") && saved() == FILES) ? FILES.tabTag : defaultTab;
     }
 
     static String defaultStartPage() {

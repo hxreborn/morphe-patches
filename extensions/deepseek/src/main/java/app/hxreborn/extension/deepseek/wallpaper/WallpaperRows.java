@@ -26,6 +26,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.net.Uri;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -38,6 +39,7 @@ import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.storage.DocumentRequest;
 
 @SuppressWarnings("unused")
@@ -84,7 +86,7 @@ public final class WallpaperRows {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.chatWallpaperName();
+        String name = AppliedPatches.name(AppliedPatches.CHAT_WALLPAPER);
         boolean hasPicture = hasPicture(activity);
         menu.rows().patchStates().report(name, hasPicture);
         RestartSetting picture = menu.setting(PatchSettings.CHAT_WALLPAPER_PICTURE, RestartPolicy.REQUIRED,
@@ -92,26 +94,31 @@ public final class WallpaperRows {
         String title = MenuStrings.patchName(activity, name);
         TextView value = menu.rows()
             .valueActionRow(card, PICTURE_ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.chatWallpaperDescription()),
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.description(AppliedPatches.CHAT_WALLPAPER)),
                     () -> openPicture(menu, picture, title, hasPicture, refresh));
         value.setText(text(activity, hasPicture ? PICTURE_SET_NAME : PICTURE_NONE_NAME,
                 hasPicture ? PICTURE_SET : PICTURE_NONE));
+        menu.rows().showAsDefault(value, !hasPicture);
         RestartSetting visibility = menu.setting(PatchSettings.CHAT_WALLPAPER_VISIBILITY, RestartPolicy.REQUIRED,
                 ChatWallpaper::visibility);
         WallpaperPreview preview = hasPicture
                 ? new WallpaperPreview(activity, menu.style(), WallpaperFit.fromIndex(savedFit())) : null;
-        menu.rows()
+        View visibilityRow = menu.rows()
             .sliderRow(card, new VisibilitySetting(), visibility, (preview != null) ? preview::invalidate : () -> {
             });
+        menu.rows().requires(visibilityRow, title, hasPicture);
         if (preview != null) {
             preview.addTo(card, menu.rows());
         }
         RestartSetting fit = menu.setting(PatchSettings.CHAT_WALLPAPER_FIT, RestartPolicy.REQUIRED,
                 WallpaperRows::savedFit);
-        menu.rows()
+        TextView fitValue = menu.rows()
             .choiceRow(card, FIT_ICON, text(activity, FIT_TITLE_NAME, FIT_TITLE),
                     text(activity, FIT_DESCRIPTION_NAME, FIT_DESCRIPTION), fitLabel(activity, savedFit()), fit,
                     (setting) -> chooseFit(menu, setting, refresh));
+        menu.rows().showAsDefault(fitValue, savedFit() == WallpaperFit.FILL.ordinal());
+        menu.rows().requires(SettingsRows.lastRow(card), title, hasPicture);
     }
 
     private static String savedPicture() {

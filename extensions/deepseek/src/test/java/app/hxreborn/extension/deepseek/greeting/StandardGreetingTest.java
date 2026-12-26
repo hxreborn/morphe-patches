@@ -76,8 +76,8 @@ public final class StandardGreetingTest {
     public static final class AppliedStandardHomeGreeting {
 
         @Implementation
-        protected static boolean standardHomeGreeting() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.STANDARD_HOME_GREETING.equals(key)) ? key : null;
         }
 
     }

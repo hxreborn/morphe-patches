@@ -20,7 +20,6 @@
  */
 package app.hxreborn.extension.duolingo.settings;
 
-import java.util.Arrays;
 import java.util.Collection;
 
 import android.app.Activity;
@@ -39,11 +38,13 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import app.hxreborn.extension.duolingo.PatchSettings;
+import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
@@ -72,8 +73,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     PatchesSettingsDialog(Activity activity) {
         super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
-        configureRestart(activity.getApplicationInfo().loadLabel(activity.getPackageManager())
-                + " must restart to apply the change", PatchSettings.LOG_TAG, this::restartApp);
+        configureRestart(null, PatchSettings.LOG_TAG, this::restartApp);
         this.style = new SettingsStyle(activity);
         this.rows = new SettingsRows(this.style);
         this.dialog = dialog();
@@ -92,53 +92,26 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     @Override
     protected Collection<String> extraAppliedPatchNames() {
-        return Arrays.asList(AppliedPatches.amoledDarkThemeName(), AppliedPatches.preventScreenshotDetectionName(),
-                AppliedPatches.skipCollectedPuzzlePiecesName(), AppliedPatches.skipLessonWidgetPromosName(),
-                AppliedPatches.linearLessonProgressName(), AppliedPatches.disableTrackingName());
+        return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
     }
 
     @Override
     protected View createContent() {
-        LinearLayout column = new LinearLayout(this.activity);
-        column.setOrientation(LinearLayout.VERTICAL);
-        int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
-        column.setPadding(inset, 0, inset, inset);
-
-        LinearLayout learning = this.rows.card();
-        if (AppliedPatches.unlockPremium()) {
-            PatchSettings.Subscription subscription = PatchSettings.subscription();
-            this.rows.patchSwitchRow(learning, "hx_duolingo_ic_premium", AppliedPatches.UNLOCK_PREMIUM,
-                    AppliedPatches.unlockPremiumName(), AppliedPatches.unlockPremiumDescription(),
-                    switchSetting(AppliedPatches.UNLOCK_PREMIUM, RestartPolicy.REQUIRED));
-            this.rows.choiceRow(learning, "hx_duolingo_ic_subscription", SUBSCRIPTION_TITLE, subscription.description,
-                    setting(PatchSettings.SUBSCRIPTION_KEY, RestartPolicy.REQUIRED, PatchSettings::subscription),
-                    this::chooseSubscription);
+        SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
+        for (PatchSetting patchSetting : PatchSetting.values()) {
+            LinearLayout row = cards.addSwitch(patchSetting.section, patchSetting);
+            if (row != null && patchSetting == PatchSetting.UNLOCK_PREMIUM) {
+                addSubscriptionRow(cards.card(patchSetting.section));
+            }
         }
-        if (AppliedPatches.unlimitedRampUpTime()) {
-            this.rows.patchSwitchRow(learning, "hx_duolingo_ic_rampup", AppliedPatches.UNLIMITED_RAMPUP_TIME,
-                    AppliedPatches.unlimitedRampUpTimeName(), AppliedPatches.unlimitedRampUpTimeDescription(),
-                    switchSetting(AppliedPatches.UNLIMITED_RAMPUP_TIME, RestartPolicy.LIVE));
-        }
-        addSection(column, "Learning", learning);
+        return createSectionedContent(cards.sections(), () -> confirmReset(PatchSettings::resetToDefaults));
+    }
 
-        LinearLayout app = this.rows.card();
-        if (AppliedPatches.disableDynamicAppIcon()) {
-            this.rows.patchSwitchRow(app, "hx_duolingo_ic_dynamic_icon", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
-                    AppliedPatches.disableDynamicAppIconName(), AppliedPatches.disableDynamicAppIconDescription(),
-                    switchSetting(AppliedPatches.DISABLE_DYNAMIC_APP_ICON, RestartPolicy.LIVE));
-        }
-        if (AppliedPatches.enableDebugMode()) {
-            this.rows.patchSwitchRow(app, "hx_duolingo_ic_debug", AppliedPatches.ENABLE_DEBUG_MODE,
-                    AppliedPatches.enableDebugModeName(), AppliedPatches.enableDebugModeDescription(),
-                    switchSetting(AppliedPatches.ENABLE_DEBUG_MODE, RestartPolicy.REQUIRED));
-        }
-        addSection(column, "App", app);
-
-        column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
-                () -> refreshContent(this.scroll), this::requestRestartIfPending)));
-
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+    private void addSubscriptionRow(LinearLayout card) {
+        this.rows.choiceRow(card, "hx_duolingo_ic_subscription", SUBSCRIPTION_TITLE,
+                PatchSettings.subscription().description,
+                setting(PatchSettings.SUBSCRIPTION_KEY, RestartPolicy.REQUIRED, PatchSettings::subscription),
+                this::chooseSubscription);
     }
 
     @Override
@@ -149,18 +122,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     @Override
     public SettingsRows rows() {
         return this.rows;
-    }
-
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(this.rows.sectionHeader(title));
-        column.addView(card);
-    }
-
-    private RestartSetting switchSetting(String key, RestartPolicy policy) {
-        return setting(key, policy, () -> PatchSettings.isEnabled(key, PatchSettings.defaultEnabled(key)));
     }
 
     private void chooseSubscription(RestartSetting setting) {

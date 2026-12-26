@@ -42,7 +42,6 @@ private const val CONTEXT_TYPE = "Landroid/content/Context;"
 private val ICON_RESOURCES = arrayOf(
     "hx_tradingview_ic_patches.xml",
     "hx_tradingview_ic_community.xml",
-    "hx_tradingview_ic_reset.xml",
     "hx_tradingview_ic_brokers.xml",
     "hx_tradingview_ic_refer.xml",
     "hx_tradingview_ic_rate.xml",

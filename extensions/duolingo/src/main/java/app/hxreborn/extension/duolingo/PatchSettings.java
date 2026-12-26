@@ -56,7 +56,7 @@ public final class PatchSettings {
     }
 
     public static boolean isPremiumUnlocked() {
-        return isFeatureEnabled(AppliedPatches.unlockPremium(), AppliedPatches.UNLOCK_PREMIUM);
+        return isFeatureEnabled(AppliedPatches.isApplied("unlockPremium"), AppliedPatches.UNLOCK_PREMIUM);
     }
 
     public static boolean isMaxUnlocked() {
@@ -68,15 +68,16 @@ public final class PatchSettings {
     }
 
     public static boolean isDynamicAppIconDisabled() {
-        return isFeatureEnabled(AppliedPatches.disableDynamicAppIcon(), AppliedPatches.DISABLE_DYNAMIC_APP_ICON);
+        return isFeatureEnabled(AppliedPatches.isApplied("disableDynamicAppIcon"),
+                AppliedPatches.DISABLE_DYNAMIC_APP_ICON);
     }
 
     public static boolean isDebugModeEnabled() {
-        return isFeatureEnabled(AppliedPatches.enableDebugMode(), AppliedPatches.ENABLE_DEBUG_MODE);
+        return isFeatureEnabled(AppliedPatches.isApplied("enableDebugMode"), AppliedPatches.ENABLE_DEBUG_MODE);
     }
 
     public static int rampUpSecondsOrUnlimited(int seconds) {
-        return isFeatureEnabled(AppliedPatches.unlimitedRampUpTime(), AppliedPatches.UNLIMITED_RAMPUP_TIME)
+        return isFeatureEnabled(AppliedPatches.isApplied("unlimitedRampUpTime"), AppliedPatches.UNLIMITED_RAMPUP_TIME)
                 ? UNLIMITED_RAMPUP_SECONDS : seconds;
     }
 
@@ -93,11 +94,10 @@ public final class PatchSettings {
         return (preferences != null) ? preferences.getBoolean(key, fallback) : fallback;
     }
 
-    public static void setEnabled(String key, boolean enabled) {
+    @SuppressLint("ApplySharedPref")
+    public static boolean setEnabled(String key, boolean enabled) {
         SharedPreferences preferences = preferences();
-        if (preferences != null) {
-            preferences.edit().putBoolean(key, enabled).apply();
-        }
+        return preferences != null && preferences.edit().putBoolean(key, enabled).commit();
     }
 
     public static Subscription subscription() {

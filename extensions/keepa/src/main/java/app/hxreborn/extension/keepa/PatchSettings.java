@@ -47,8 +47,9 @@ public final class PatchSettings {
         return preferences(context).getBoolean(key, true);
     }
 
-    public static void setEnabled(Context context, String key, boolean enabled) {
-        preferences(context).edit().putBoolean(key, enabled).apply();
+    @SuppressLint("ApplySharedPref")
+    public static boolean setEnabled(Context context, String key, boolean enabled) {
+        return preferences(context).edit().putBoolean(key, enabled).commit();
     }
 
     @SuppressLint("ApplySharedPref")

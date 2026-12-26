@@ -112,28 +112,12 @@ public final class PatchesMenuAboutTest {
     public static final class SponsoredItemsAndDarkTheme {
 
         @Implementation
-        protected static boolean removeSponsoredItems() {
-            return true;
-        }
-
-        @Implementation
-        protected static String removeSponsoredItemsName() {
-            return SPONSORED_ITEMS_PATCH;
-        }
-
-        @Implementation
-        protected static String removeSponsoredItemsDescription() {
-            return "Injected description.";
-        }
-
-        @Implementation
-        protected static boolean darkTheme() {
-            return true;
-        }
-
-        @Implementation
-        protected static String darkThemeName() {
-            return DARK_THEME_PATCH;
+        protected static String metadata(String key, boolean description) {
+            return switch (key) {
+                case "removeSponsoredItems" -> description ? "Injected description." : SPONSORED_ITEMS_PATCH;
+                case "darkTheme" -> description ? null : DARK_THEME_PATCH;
+                default -> null;
+            };
         }
 
     }

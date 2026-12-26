@@ -42,7 +42,6 @@ private val settingsHostActivity = ComponentHost(
 )
 private val icons = listOf(
     "hx_ultimea_ic_back",
-    "hx_ultimea_ic_reset",
     "hx_ultimea_ic_distractions",
     "hx_ultimea_ic_popups",
     "hx_ultimea_ic_firmware",

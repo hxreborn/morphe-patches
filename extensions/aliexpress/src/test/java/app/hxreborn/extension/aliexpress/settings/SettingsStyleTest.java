@@ -77,7 +77,9 @@ public class SettingsStyleTest {
         SettingsStyle style = styleOn(0xFF121212, 0xFF1F1F1F, 0xFFEEEEEE);
 
         Assert.assertEquals(0xFFEEEEEE, style.primaryText);
-        Assert.assertEquals(0xB3EEEEEE, style.secondaryText);
+        Assert.assertEquals(
+                app.hxreborn.extension.shared.patchesmenu.SettingsStyle.blend(0xFF1F1F1F, 0xFFEEEEEE, 0xB3 / 255f),
+                style.secondaryText);
         Assert.assertEquals(0x1FEEEEEE, style.divider);
     }
 

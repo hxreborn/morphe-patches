@@ -177,11 +177,15 @@ public final class PingStatisticsActivity extends HostScreenActivity {
         row.addView(square, squareParams);
         final TextView name = text(label, LEGEND, this.palette.rowTitle);
         name.setSingleLine(true);
-        row.addView(name, new LinearLayout.LayoutParams(dp(labelDp), ViewGroup.LayoutParams.WRAP_CONTENT));
+        name.setMinWidth(dp(labelDp));
+        row.addView(name, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
         final TextView value = text("", LEGEND, this.palette.valueText);
         value.setSingleLine(true);
         value.setPaddingRelative(0, value.getPaddingTop(), dp(GAP_DP), value.getPaddingBottom());
-        row.addView(value, new LinearLayout.LayoutParams(dp(valueDp), ViewGroup.LayoutParams.WRAP_CONTENT));
+        value.setMinWidth(dp(valueDp));
+        row.addView(value, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
         return value;
     }
 

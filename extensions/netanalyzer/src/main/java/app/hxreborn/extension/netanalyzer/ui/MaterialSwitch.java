@@ -26,7 +26,9 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Checkable;
+import android.widget.Switch;
 
 import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
@@ -92,6 +94,15 @@ public final class MaterialSwitch extends View implements Checkable {
     @Override
     public void toggle() {
         setChecked(!this.checked);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info) {
+        super.onInitializeAccessibilityNodeInfo(info);
+        info.setClassName(Switch.class.getName());
+        info.setCheckable(true);
+        info.setChecked(this.checked);
     }
 
     @Override

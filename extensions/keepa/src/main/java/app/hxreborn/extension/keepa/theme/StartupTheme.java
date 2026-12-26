@@ -40,14 +40,15 @@ public final class StartupTheme {
     }
 
     public static void selectLaunchScreen(Activity activity) {
-        if (AppliedPatches.amoledTheme() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (AppliedPatches.isApplied(AppliedPatches.AMOLED_THEME) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             activity.getSplashScreen()
                 .setSplashScreenTheme(isSelected(activity) ? Resources.ID_NULL : stockSplashStyle());
         }
     }
 
     static boolean isSelected(Context context) {
-        return AppliedPatches.amoledTheme() && PatchSettings.isEnabled(context, PatchSettings.AMOLED_THEME);
+        return AppliedPatches.isApplied(AppliedPatches.AMOLED_THEME)
+                && PatchSettings.isEnabled(context, PatchSettings.AMOLED_THEME);
     }
 
     private static int appTheme() {

@@ -41,7 +41,6 @@ private const val OPEN_PATCHES_MENU =
     "${EXTENSION}settings/PatchesRowLink;->openPatchesMenu(Landroid/app/Activity;Ljava/lang/String;)Z"
 private val ICONS = arrayOf(
     "hx_hiddensettings_ic_back.xml",
-    "hx_hiddensettings_ic_reset.xml",
     "hx_hiddensettings_ic_surfaces.xml",
     "hx_hiddensettings_ic_theme.xml",
 )

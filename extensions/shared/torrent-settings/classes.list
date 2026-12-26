@@ -1,0 +1,5 @@
+app/hxreborn/extension/shared/torrent/HostSwitch
+app/hxreborn/extension/shared/torrent/TorrentSettingSection
+app/hxreborn/extension/shared/torrent/TorrentSettingsActivity
+app/hxreborn/extension/shared/torrent/TorrentSettingsRows
+app/hxreborn/extension/shared/torrent/TorrentSettingsStyle

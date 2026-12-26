@@ -72,7 +72,7 @@ public class ListGapsTest {
 
     @Test
     public void preserveChatFooterWithDisabledSwitch() {
-        PatchSettings.setEnabled(PatchSetting.REMOVE_LIST_GAPS.key, false);
+        PatchSettings.setEnabled(PatchSetting.REMOVE_LIST_GAPS.id, false);
         Assert.assertEquals(FOOTER_HEIGHT, ListGaps.chatFooterHeight(FOOTER_HEIGHT));
     }
 
@@ -103,7 +103,7 @@ public class ListGapsTest {
     public void restoreScrollingWithDisabledSwitch() {
         FrameLayout list = list(SHORT_CONTENT_HEIGHT);
         list.getViewTreeObserver().dispatchOnGlobalLayout();
-        PatchSettings.setEnabled(PatchSetting.REMOVE_LIST_GAPS.key, false);
+        PatchSettings.setEnabled(PatchSetting.REMOVE_LIST_GAPS.id, false);
         list.getViewTreeObserver().dispatchOnGlobalLayout();
         Assert.assertTrue(list.isNestedScrollingEnabled());
     }
@@ -142,7 +142,7 @@ public class ListGapsTest {
         FrameLayout list = new FrameLayout(RuntimeEnvironment.getApplication());
         list.setNestedScrollingEnabled(false);
         ListGaps.observeList(list);
-        PatchSettings.setEnabled(PatchSetting.REMOVE_LIST_GAPS.key, false);
+        PatchSettings.setEnabled(PatchSetting.REMOVE_LIST_GAPS.id, false);
         list.getViewTreeObserver().dispatchOnGlobalLayout();
         Assert.assertFalse(list.isNestedScrollingEnabled());
     }
@@ -178,8 +178,8 @@ public class ListGapsTest {
     public static class AppliedGaps {
 
         @Implementation
-        protected static boolean removeListGaps() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "removeListGaps".equals(key) ? "removeListGaps" : null;
         }
 
     }

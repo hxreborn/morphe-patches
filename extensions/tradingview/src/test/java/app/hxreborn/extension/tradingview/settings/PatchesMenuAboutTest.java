@@ -116,6 +116,30 @@ public final class PatchesMenuAboutTest {
             .assertTrue(ViewTexts.texts(this.menu.createContent()).contains(ChartRefreshRate.EVERY_10_SECONDS.label()));
     }
 
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void menuListsSectionsAndRowsInOrder() {
+        List<String> expected = List.of("Appearance", "materialYouColors", "Chart", CHART_REFRESH_ROW, "Interface",
+                "hideCommunityTab", "hideBrokerUi", "hideMindsIdeasTabs", "hideWatchlistBar", "floatingNavigationBar",
+                "Menu tab", "showUltimateBadge", "Hide Refer a friend", "Hide Rate us");
+        List<String> texts = ViewTexts.texts(this.menu.createContent());
+
+        texts.retainAll(expected);
+
+        Assert.assertEquals(expected, texts);
+    }
+
+    @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
+    @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
+    public static final class EveryPatchApplied {
+
+        @Implementation
+        protected static String metadata(String key, boolean description) {
+            return description ? "Description." : key;
+        }
+
+    }
+
     @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
     @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
     public static final class UnlockChartFeaturesApplied {

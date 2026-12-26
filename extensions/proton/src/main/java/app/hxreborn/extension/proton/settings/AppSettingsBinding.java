@@ -40,6 +40,16 @@ public final class AppSettingsBinding {
         }
 
         @Override
+        public String generalSummary() {
+            return "Upgrade promotions and prompts";
+        }
+
+        @Override
+        public String layoutSummary() {
+            return "Navigation bar and hidden entries";
+        }
+
+        @Override
         public boolean hasLayoutComponents() {
             return false;
         }

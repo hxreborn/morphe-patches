@@ -39,11 +39,10 @@ public final class PatchSettings {
         return (preferences != null) ? preferences.getBoolean(key, fallback) : fallback;
     }
 
-    public static void setEnabled(String key, boolean enabled) {
+    @SuppressLint("ApplySharedPref")
+    public static boolean setEnabled(String key, boolean enabled) {
         SharedPreferences preferences = preferences();
-        if (preferences != null) {
-            preferences.edit().putBoolean(key, enabled).apply();
-        }
+        return preferences != null && preferences.edit().putBoolean(key, enabled).commit();
     }
 
     @SuppressLint("ApplySharedPref")

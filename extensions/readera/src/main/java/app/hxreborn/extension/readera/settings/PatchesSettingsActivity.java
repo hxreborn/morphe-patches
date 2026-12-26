@@ -29,10 +29,8 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 
 import app.hxreborn.extension.readera.PatchSettings;
 import app.hxreborn.extension.readera.speech.filter.SpeechFilterSettings;
@@ -43,16 +41,14 @@ import app.hxreborn.extension.readera.speech.screenlock.SpeechScreenLock;
 import app.hxreborn.extension.readera.theme.AccentColor;
 import app.hxreborn.extension.readera.theme.AccentPalette;
 import app.hxreborn.extension.readera.theme.AppTheme;
-import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity
         extends app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase {
-
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
     private static final int DIALOG_THEME = android.R.style.Theme_DeviceDefault_Dialog_Alert;
 
@@ -69,7 +65,7 @@ public final class PatchesSettingsActivity
 
     private SettingsRows rows;
 
-    private ScrollView scroll;
+    private View screen;
 
     @Override
     protected void attachBaseContext(Context base) {
@@ -95,25 +91,15 @@ public final class PatchesSettingsActivity
 
     @Override
     protected View createScreen() {
-        LinearLayout screen = MenuLayout.createColumn(this);
-        screen.setBackgroundColor(this.style.screenBackground);
-        screen.setOnApplyWindowInsetsListener(this::applySystemBarInsets);
-        this.scroll = new ScrollView(this);
-        this.scroll.addView(addLargeTopAppBar(screen, this.scroll).wrapWithLargeTitle(createContent()),
-                new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        MenuLayout.addWeightedContent(screen, this.scroll);
-        return screen;
+        this.screen = super.createScreen();
+        return this.screen;
     }
 
     @Override
     protected View createContent() {
-        LinearLayout column = new LinearLayout(this);
-        column.setOrientation(LinearLayout.VERTICAL);
-        column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
-                this.style.dp(CONTENT_BOTTOM_PADDING_DP));
-
         Map<String, String> explanations = appliedExplanations();
-        LinearLayout appearance = this.rows.card();
+        SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
+        LinearLayout appearance = cards.card(SettingSection.APPEARANCE);
         if (explanations.containsKey(APP_THEME_TITLE)) {
             RestartSetting theme = setting(AppTheme.THEME, RestartPolicy.REQUIRED, () -> AppTheme.amoledSelected(this));
             this.rows.patchChoiceRow(appearance, PatchIcons.of(APP_THEME_TITLE), APP_THEME_TITLE,
@@ -127,17 +113,15 @@ public final class PatchesSettingsActivity
                     (view, change) -> new AccentColorDialog(this, this.style, DIALOG_THEME, () -> onAccentSaved(change))
                         .show());
         }
-        addSection(column, "Appearance", appearance);
-
-        LinearLayout speech = this.rows.card();
+        LinearLayout speech = cards.card(SettingSection.READ_ALOUD);
         if (explanations.containsKey(SpeechScreenLock.TITLE)) {
             this.rows.patchSwitchRow(speech, PatchIcons.of(SpeechScreenLock.TITLE), SpeechScreenLock.TITLE,
                     explanations.get(SpeechScreenLock.TITLE), SpeechScreenLock.active(this),
                     setting(SpeechScreenLock.PREFERENCE, RestartPolicy.LIVE, () -> SpeechScreenLock.enabled(this)),
                     (enabled) -> SpeechScreenLock.onSwitchToggled(this, enabled));
         }
-        addMirror(speech, explanations, "Read footnotes aloud", PatchSettings.FOOTNOTES, RestartPolicy.LIVE);
-        addMirror(speech, explanations, "Skip headers and footers", PatchSettings.SKIP_HEADERS, RestartPolicy.LIVE);
+        cards.addSwitch(SettingSection.READ_ALOUD, SpeechSwitch.FOOTNOTES);
+        cards.addSwitch(SettingSection.READ_ALOUD, SpeechSwitch.SKIP_HEADERS);
         if (explanations.containsKey(SpeechFilterSettings.TITLE)) {
             this.rows.choiceRow(speech, PatchIcons.of(SpeechFilterSettings.TITLE), SpeechFilterSettings.TITLE,
                     explanations.get(SpeechFilterSettings.TITLE), SpeechFilterSettings.count(this) + " ›",
@@ -145,7 +129,7 @@ public final class PatchesSettingsActivity
                             () -> PatchSettings.speechPreferences(this)
                                 .getString(SpeechFilterSettings.OMITTED_TEXT, SpeechTextFilter.DEFAULT_CONFIGURATION)),
                     (view, change) -> SpeechFilterSettings.open(this, () -> {
-                        refresh();
+                        refreshContent();
                         change.changed();
                     }));
         }
@@ -155,9 +139,7 @@ public final class PatchesSettingsActivity
                     setting(SpeechHighlight.PREFERENCE_KEY, RestartPolicy.LIVE, () -> SpeechHighlight.selected(this)),
                     this::showHighlightMenu);
         }
-        addSection(column, "Read aloud", speech);
-
-        LinearLayout library = this.rows.card();
+        LinearLayout library = cards.card(SettingSection.LIBRARY);
         if (explanations.containsKey(LIBRARY_FULL_SCREEN_TITLE)) {
             RestartSetting fullScreen = setting(PatchSettings.FULL_LIBRARY, RestartPolicy.LIVE,
                     () -> PatchSettings.nativeEnabled(PatchSettings.FULL_LIBRARY, false));
@@ -166,15 +148,10 @@ public final class PatchesSettingsActivity
                     PatchSettings.nativeEnabled(PatchSettings.FULL_LIBRARY, false) ? "Always ▾" : "Never ▾", fullScreen,
                     this::showFullScreenMenu);
         }
-        addSection(column, "Library", library);
-
-        column.addView(this.rows.resetButton(this::confirmReset));
-
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+        return createSectionedContent(cards.sections(), this::confirmReset);
     }
 
-    private static Map<String, String> appliedExplanations() {
+    static Map<String, String> appliedExplanations() {
         Map<String, String> explanations = new TreeMap<>();
         for (String entry : PatchSettings.appliedPatches().split("\\n")) {
             String[] pair = entry.split("\t", 2);
@@ -202,14 +179,14 @@ public final class PatchesSettingsActivity
             return;
         }
         boolean saved = AppTheme.saveAmoledSelected(this, amoled);
-        refresh();
+        refreshContent();
         if (saved) {
             change.changed();
         }
     }
 
     private void onAccentSaved(RestartSetting change) {
-        refresh();
+        refreshContent();
         change.changed();
     }
 
@@ -230,7 +207,7 @@ public final class PatchesSettingsActivity
             return;
         }
         boolean saved = SpeechHighlight.save(this, color);
-        refresh();
+        refreshContent();
         if (saved) {
             change.changed();
         }
@@ -247,23 +224,7 @@ public final class PatchesSettingsActivity
     private void setLibraryFullScreen(boolean enabled, RestartSetting change) {
         PatchSettings.setNativeEnabled(PatchSettings.FULL_LIBRARY, enabled);
         change.changed();
-        refresh();
-    }
-
-    private void refresh() {
-        int position = (this.scroll != null) ? this.scroll.getScrollY() : 0;
-        setContentView(createScreen());
-        this.scroll.post(() -> this.scroll.scrollTo(0, position));
-    }
-
-    private void addMirror(LinearLayout card, Map<String, String> applied, String title, String key,
-            RestartPolicy policy) {
-        if (applied.containsKey(title)) {
-            this.rows.patchSwitchRow(card, PatchIcons.of(title), title, applied.get(title),
-                    PatchSettings.nativeEnabled(key, true),
-                    setting(key, policy, () -> PatchSettings.nativeEnabled(key, true)),
-                    (enabled) -> PatchSettings.setNativeEnabled(key, enabled));
-        }
+        refreshContent();
     }
 
     @Override
@@ -271,24 +232,16 @@ public final class PatchesSettingsActivity
         super.onActivityResult(requestCode, resultCode, intent);
         if (requestCode == SpeechScreenLock.ACTIVATION_REQUEST) {
             SpeechScreenLock.onActivationResult(this);
-            refresh();
+            refreshContent();
         }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (this.rows != null) {
-            refresh();
+        if (this.rows != null && (this.screen == null || this.screen.getParent() != null)) {
+            refreshContent();
         }
-    }
-
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(this.rows.sectionHeader(title));
-        column.addView(card);
     }
 
     @Override

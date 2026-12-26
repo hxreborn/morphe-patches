@@ -65,10 +65,10 @@ public final class PatchesMenuAboutTest {
     public void switchStateFollowsThePatchSwitch() {
         PatchesSettingsActivity activity = activity();
 
-        PatchSettings.setEnabled(PatchSetting.HIDE_ADS.key, false);
+        PatchSettings.setEnabled(PatchSetting.HIDE_ADS.id, false);
         Assert.assertEquals(SwitchState.OFF, AboutAssertions.switchState(activity, ADS_TITLE));
 
-        PatchSettings.setEnabled(PatchSetting.HIDE_ADS.key, true);
+        PatchSettings.setEnabled(PatchSetting.HIDE_ADS.id, true);
         Assert.assertEquals(SwitchState.ON, AboutAssertions.switchState(activity, ADS_TITLE));
         Assert.assertEquals(SwitchState.NONE, AboutAssertions.switchState(activity, POLISH_TITLE));
     }
@@ -83,23 +83,9 @@ public final class PatchesMenuAboutTest {
     public static final class AdsAndPolishApplied {
 
         @Implementation
-        protected static boolean hideAds() {
-            return true;
-        }
-
-        @Implementation
-        protected static String hideAdsName() {
-            return ADS_TITLE;
-        }
-
-        @Implementation
-        protected static String hideAdsDescription() {
-            return "Removes ads from the feed.";
-        }
-
-        @Implementation
         protected static String metadata(String key, boolean description) {
-            return (!description && POLISH_KEY.equals(key)) ? POLISH_TITLE : null;
+            return "hideAds".equals(key) ? (description ? "Removes ads from the feed." : ADS_TITLE)
+                    : ((!description && POLISH_KEY.equals(key)) ? POLISH_TITLE : null);
         }
 
     }

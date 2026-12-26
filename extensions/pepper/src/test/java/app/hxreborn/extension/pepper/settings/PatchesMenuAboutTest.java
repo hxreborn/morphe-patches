@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.pepper.settings;
 
+import java.util.List;
+
 import android.app.Activity;
 import hx.testing.AboutAssertions;
 import hx.testing.AboutInfoShadow;
@@ -78,6 +80,29 @@ public final class PatchesMenuAboutTest {
         PatchSettings.setMaterialYou(this.activity, false);
         Assert.assertEquals(SwitchState.OFF, AboutAssertions.switchState(this.menu, ACCENT_PATCH));
         Assert.assertEquals(SwitchState.NONE, AboutAssertions.switchState(this.menu, AMOLED_PATCH));
+    }
+
+    @Test
+    @Config(shadows = EverySwitchApplied.class)
+    public void menuListsSectionsAndRowsInOrder() {
+        List<String> expected = List.of("Appearance", "Accent colour", "material3Switches", "material3LoadingIndicator",
+                "Alerts", "markAlertsReadOnOpen");
+        List<String> texts = ViewTexts.texts(this.menu.createContent());
+
+        texts.retainAll(expected);
+
+        Assert.assertEquals(expected, texts);
+    }
+
+    @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
+    @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
+    public static final class EverySwitchApplied {
+
+        @Implementation
+        protected static String metadata(String key, boolean description) {
+            return description ? "Description." : key;
+        }
+
     }
 
     @Implements(value = AppliedPatches.class, isInAndroidSdk = false)

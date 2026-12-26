@@ -22,6 +22,8 @@ package app.hxreborn.extension.shared.patchesmenu.about;
 
 import android.graphics.drawable.Drawable;
 
+import app.hxreborn.extension.shared.patchesmenu.PathIcon;
+
 final class AboutIcons {
 
     private static final String INFO_STROKE = "M 3 12 C 3 7.03 7.03 3 12 3 C 16.97 3 21 7.03 21 12 C 21 16.97 16.97 "
@@ -51,16 +53,12 @@ final class AboutIcons {
 
     private static final String HISTORY_FILL = null;
 
-    private static final String BUG_STROKE = "M 9 8 Q 9 6 12 6 Q 15 6 15 8 L 15 15 Q 15 19 12 19 Q 9 19 9 15 Z M 9.5 "
-            + "5 L 8 3 M 14.5 5 L 16 3 M 9 10.5 L 5 10.5 M 15 10.5 L 19 10.5 M 9 14.5 L 5 14.5 M 15 14.5 L 19 14.5 M "
-            + "12 10 L 12 19";
+    private static final String REPORT_STROKE = "M 6 4 L 18 4 C 19.7 4 21 5.3 21 7 L 21 14 C 21 15.7 19.7 17 18 17 "
+            + "L 7.5 17 L 3 20.5 L 3 7 C 3 5.3 4.3 4 6 4 Z M 12 7.5 L 12 10.8 M 12 13.5 L 12 13.6";
 
-    private static final String BUG_FILL = null;
-
-    private static final String HEART_STROKE = "M 12 20 C 5 15 3 11 3 8.5 C 3 6 5 4.5 7 4.5 C 9 4.5 11 5.5 12 7.5 C "
-            + "13 5.5 15 4.5 17 4.5 C 19 4.5 21 6 21 8.5 C 21 11 19 15 12 20 Z";
-
-    private static final String HEART_FILL = null;
+    private static final String COFFEE_STROKE = "M 5 4 L 17 4 L 17 12 C 17 14.2 15.2 16 13 16 L 9 16 C 6.8 16 5 14.2 "
+            + "5 12 Z M 17 6 L 18.5 6 C 19.9 6 21 6.9 21 8 C 21 9.1 19.9 10 18.5 10 L 17 10 "
+            + "M 5 20 L 17 20 M 5 8 L 17 8";
 
     private static final String SPARKLE_STROKE = null;
 
@@ -124,8 +122,8 @@ final class AboutIcons {
 
     private static final String DOCUMENT_FILL = null;
 
-    private static final String EXTERNAL_STROKE = "M 14 4 L 20 4 L 20 10 M 20 4 L 11 13 M 18 13 L 18 19 "
-            + "Q 18 20 17 20 L 5 20 Q 4 20 4 19 L 4 7 Q 4 6 5 6 L 11 6";
+    private static final String EXTERNAL_STROKE = "M 10.5 4 L 5.5 4 Q 4 4 4 5.5 L 4 18.5 Q 4 20 5.5 20 L 18.5 20 Q 20"
+            + " 20 20 18.5 L 20 13.5 M 14 4 L 20 4 L 20 10 M 20 4 L 10 14";
 
     private static final String EXTERNAL_FILL = null;
 
@@ -156,12 +154,12 @@ final class AboutIcons {
         return new PathIcon(color, HISTORY_STROKE, HISTORY_FILL, false);
     }
 
-    static Drawable bug(int color) {
-        return new PathIcon(color, BUG_STROKE, BUG_FILL, false);
+    static Drawable report(int color) {
+        return new PathIcon(color, REPORT_STROKE, null, false);
     }
 
-    static Drawable heart(int color) {
-        return new PathIcon(color, HEART_STROKE, HEART_FILL, false);
+    static Drawable coffee(int color) {
+        return new PathIcon(color, COFFEE_STROKE, null, false);
     }
 
     static Drawable sparkle(int color) {

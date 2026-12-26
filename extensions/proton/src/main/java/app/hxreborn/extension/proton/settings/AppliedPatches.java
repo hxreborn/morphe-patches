@@ -32,20 +32,26 @@ import app.hxreborn.extension.proton.theme.AmoledTheme;
 @SuppressWarnings("unused")
 public final class AppliedPatches {
 
+    public static final String ACCENT_COLOR = "accentColor";
+
+    public static final String AMOLED_DARK_THEME = "amoledDarkTheme";
+
+    public static final String HIDE_UPGRADE_PROMOTIONS = "hideUpgradePromotions";
+
+    public static final String MATERIAL_SWITCHES = "materialSwitches";
+
+    public static final String LOADING_INDICATOR = "loadingIndicator";
+
+    public static final String HIDE_LAYOUT_COMPONENTS = "hideLayoutComponents";
+
+    public static final String FLOATING_NAVIGATION_BAR = "floatingNavigationBar";
+
     private AppliedPatches() {
 
     }
 
     private static String metadata(String key, boolean description) {
         return null;
-    }
-
-    public static boolean accentColor() {
-        return AccentColor.isPatched();
-    }
-
-    public static boolean amoledDarkTheme() {
-        return AmoledTheme.isPatched();
     }
 
     public static boolean hideUpgradePromotions() {
@@ -72,74 +78,38 @@ public final class AppliedPatches {
 
     static Map<String, String> iconsByName() {
         final Map<String, String> icons = new LinkedHashMap<>();
-        if (accentColor()) {
-            icons.put(accentColorName(), PatchesIcons.PALETTE);
+        if (AccentColor.isPatched()) {
+            icons.put(name(ACCENT_COLOR), PatchesIcons.PALETTE);
         }
-        if (amoledDarkTheme()) {
-            icons.put(amoledDarkThemeName(), PatchesIcons.DARK_MODE);
+        if (AmoledTheme.isPatched()) {
+            icons.put(name(AMOLED_DARK_THEME), PatchesIcons.DARK_MODE);
         }
         if (hideUpgradePromotions()) {
-            icons.put(hideUpgradePromotionsName(), PatchesIcons.REMOVE_SHOPPING_CART);
+            icons.put(name(HIDE_UPGRADE_PROMOTIONS), PatchesIcons.REMOVE_SHOPPING_CART);
         }
         if (MaterialSwitches.isPatched()) {
-            icons.put(materialSwitchesName(), PatchesIcons.TOGGLE_ON);
+            icons.put(name(MATERIAL_SWITCHES), PatchesIcons.TOGGLE_ON);
         }
         if (loadingIndicator()) {
-            icons.put(loadingIndicatorName(), PatchesIcons.PROGRESS_ACTIVITY);
+            icons.put(name(LOADING_INDICATOR), PatchesIcons.PROGRESS_ACTIVITY);
         }
         final AppSettings appSettings = AppSettingsBinding.current();
         if (appSettings.hasLayoutComponents()) {
-            icons.put(hideLayoutComponentsName(), PatchesIcons.VISIBILITY_OFF);
+            icons.put(name(HIDE_LAYOUT_COMPONENTS), PatchesIcons.VISIBILITY_OFF);
         }
         if (floatingNavigationBar()) {
-            icons.put(floatingNavigationBarName(), PatchesIcons.BOTTOM_NAVIGATION);
+            icons.put(name(FLOATING_NAVIGATION_BAR), PatchesIcons.BOTTOM_NAVIGATION);
         }
         icons.putAll(appSettings.appliedPatchIcons());
         return icons;
     }
 
-    public static String accentColorName() {
-        return metadata("accentColor", false);
+    public static String name(String key) {
+        return metadata(key, false);
     }
 
-    public static String amoledDarkThemeDescription() {
-        return metadata("amoledDarkTheme", true);
-    }
-
-    public static String amoledDarkThemeName() {
-        return metadata("amoledDarkTheme", false);
-    }
-
-    public static String hideUpgradePromotionsDescription() {
-        return metadata("hideUpgradePromotions", true);
-    }
-
-    public static String hideUpgradePromotionsName() {
-        return metadata("hideUpgradePromotions", false);
-    }
-
-    public static String materialSwitchesDescription() {
-        return metadata("materialSwitches", true);
-    }
-
-    public static String materialSwitchesName() {
-        return metadata("materialSwitches", false);
-    }
-
-    public static String loadingIndicatorDescription() {
-        return metadata("loadingIndicator", true);
-    }
-
-    public static String loadingIndicatorName() {
-        return metadata("loadingIndicator", false);
-    }
-
-    public static String hideLayoutComponentsName() {
-        return metadata("hideLayoutComponents", false);
-    }
-
-    public static String floatingNavigationBarName() {
-        return metadata("floatingNavigationBar", false);
+    public static String description(String key) {
+        return metadata(key, true);
     }
 
 }

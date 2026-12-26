@@ -20,8 +20,103 @@
  */
 package app.hxreborn.extension.deepseek.settings;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 @SuppressWarnings("unused")
 public final class AppliedPatches {
+
+    public static final String ACCOUNT_SWITCHER = "accountSwitcher";
+
+    public static final String AMOLED_THEME = "amoledTheme";
+
+    public static final String ANIMATED_REPLY_TEXT_WAVE = "animatedReplyTextWave";
+
+    public static final String ATTACH_LONG_PASTED_TEXT = "attachLongPastedText";
+
+    public static final String AUTO_CONTINUE = "autoContinue";
+
+    public static final String BACKGROUND_REPLIES = "backgroundReplies";
+
+    public static final String CHAT_BEHAVIOR_OPTIONS = "chatBehaviorOptions";
+
+    public static final String CHAT_STATISTICS = "chatStatistics";
+
+    public static final String CHAT_WALLPAPER = "chatWallpaper";
+
+    public static final String CHOOSE_LAUNCHER_ICON = "chooseLauncherIcon";
+
+    public static final String CLEAR_OLD_CACHED_IMAGES = "clearOldCachedImages";
+
+    public static final String COPY_REPLY_AS_MARKDOWN = "copyReplyAsMarkdown";
+
+    public static final String COPY_REPLY_REASONING = "copyReplyReasoning";
+
+    public static final String CUSTOM_ACCENT_COLOR = "customAccentColor";
+
+    public static final String CUSTOM_ASSISTANT_AVATAR = "customAssistantAvatar";
+
+    public static final String CUSTOM_GREETING = "customGreeting";
+
+    public static final String CUSTOM_INSTRUCTIONS = "customInstructions";
+
+    public static final String CUSTOM_USER_MESSAGE_COLOR = "customUserMessageColor";
+
+    public static final String DISABLE_ROOT_CHECKS = "disableRootChecks";
+
+    public static final String DISABLE_TRACKING = "disableTracking";
+
+    public static final String DISABLE_UPDATE_PROMPTS = "disableUpdatePrompts";
+
+    public static final String EXPORT_CHAT_BACKUP = "exportChatBackup";
+
+    public static final String GMS_CORE_SUPPORT = "gmsCoreSupport";
+
+    public static final String KEEP_CHATS_OUT_OF_TRAINING = "keepChatsOutOfTraining";
+
+    public static final String KEYWORD_RAIN = "keywordRain";
+
+    public static final String LIFT_ATTACHMENT_LIMITS = "liftAttachmentLimits";
+
+    public static final String LIFT_EDIT_AND_REGENERATE_LIMITS = "liftEditAndRegenerateLimits";
+
+    public static final String LOGIN_SCREEN_PATCHES_BUTTON = "loginScreenPatchesButton";
+
+    public static final String MESSAGE_DETAILS = "messageDetails";
+
+    public static final String PAUSE_PATCHES_AFTER_CRASH = "pausePatchesAfterCrash";
+
+    public static final String REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS = "removeAttachmentPromptSuggestions";
+
+    public static final String REMOVE_MODEL_SWITCH_SUGGESTIONS = "removeModelSwitchSuggestions";
+
+    public static final String SAVE_CHAT_AS_MARKDOWN = "saveChatAsMarkdown";
+
+    public static final String SHOW_EXPERT_AND_VISION_MODELS = "showExpertAndVisionModels";
+
+    public static final String SPIN_HOME_WHALE = "spinHomeWhale";
+
+    public static final String STANDARD_HOME_GREETING = "standardHomeGreeting";
+
+    public static final String SWIPE_TO_OPEN_SETTINGS = "swipeToOpenSettings";
+
+    public static final String SWIPE_UP_FOR_NEW_CHAT = "swipeUpForNewChat";
+
+    public static final String THINKING_CODE_COPY = "thinkingCodeCopy";
+
+    public static final String VOICE_RECORDING_TIMING = "voiceRecordingTiming";
+
+    private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList(ACCOUNT_SWITCHER, AMOLED_THEME,
+            ANIMATED_REPLY_TEXT_WAVE, ATTACH_LONG_PASTED_TEXT, AUTO_CONTINUE, BACKGROUND_REPLIES, CHAT_BEHAVIOR_OPTIONS,
+            CHAT_STATISTICS, CHAT_WALLPAPER, CHOOSE_LAUNCHER_ICON, CLEAR_OLD_CACHED_IMAGES, COPY_REPLY_AS_MARKDOWN,
+            COPY_REPLY_REASONING, CUSTOM_ACCENT_COLOR, CUSTOM_ASSISTANT_AVATAR, CUSTOM_GREETING, CUSTOM_INSTRUCTIONS,
+            CUSTOM_USER_MESSAGE_COLOR, DISABLE_ROOT_CHECKS, DISABLE_TRACKING, DISABLE_UPDATE_PROMPTS,
+            EXPORT_CHAT_BACKUP, GMS_CORE_SUPPORT, KEEP_CHATS_OUT_OF_TRAINING, KEYWORD_RAIN, LIFT_ATTACHMENT_LIMITS,
+            LIFT_EDIT_AND_REGENERATE_LIMITS, LOGIN_SCREEN_PATCHES_BUTTON, MESSAGE_DETAILS, PAUSE_PATCHES_AFTER_CRASH,
+            REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS, REMOVE_MODEL_SWITCH_SUGGESTIONS, SAVE_CHAT_AS_MARKDOWN,
+            SHOW_EXPERT_AND_VISION_MODELS, SPIN_HOME_WHALE, STANDARD_HOME_GREETING, SWIPE_TO_OPEN_SETTINGS,
+            SWIPE_UP_FOR_NEW_CHAT, THINKING_CODE_COPY, VOICE_RECORDING_TIMING));
 
     private AppliedPatches() {
     }
@@ -30,476 +125,20 @@ public final class AppliedPatches {
         return null;
     }
 
-    public static boolean disableRootChecks() {
-        return metadata("disableRootChecks", false) != null;
+    public static List<String> keys() {
+        return KEYS;
     }
 
-    public static String disableRootChecksName() {
-        return metadata("disableRootChecks", false);
+    public static boolean isApplied(String key) {
+        return name(key) != null;
     }
 
-    public static String disableRootChecksDescription() {
-        return metadata("disableRootChecks", true);
+    public static String name(String key) {
+        return metadata(key, false);
     }
 
-    public static boolean disableUpdatePrompts() {
-        return metadata("disableUpdatePrompts", false) != null;
-    }
-
-    public static String disableUpdatePromptsName() {
-        return metadata("disableUpdatePrompts", false);
-    }
-
-    public static String disableUpdatePromptsDescription() {
-        return metadata("disableUpdatePrompts", true);
-    }
-
-    public static boolean disableTracking() {
-        return metadata("disableTracking", false) != null;
-    }
-
-    public static String disableTrackingName() {
-        return metadata("disableTracking", false);
-    }
-
-    public static String disableTrackingDescription() {
-        return metadata("disableTracking", true);
-    }
-
-    public static boolean keepChatsOutOfTraining() {
-        return metadata("keepChatsOutOfTraining", false) != null;
-    }
-
-    public static String keepChatsOutOfTrainingName() {
-        return metadata("keepChatsOutOfTraining", false);
-    }
-
-    public static String keepChatsOutOfTrainingDescription() {
-        return metadata("keepChatsOutOfTraining", true);
-    }
-
-    public static boolean removeModelSwitchSuggestions() {
-        return metadata("removeModelSwitchSuggestions", false) != null;
-    }
-
-    public static String removeModelSwitchSuggestionsName() {
-        return metadata("removeModelSwitchSuggestions", false);
-    }
-
-    public static String removeModelSwitchSuggestionsDescription() {
-        return metadata("removeModelSwitchSuggestions", true);
-    }
-
-    public static boolean removeAttachmentPromptSuggestions() {
-        return metadata("removeAttachmentPromptSuggestions", false) != null;
-    }
-
-    public static String removeAttachmentPromptSuggestionsName() {
-        return metadata("removeAttachmentPromptSuggestions", false);
-    }
-
-    public static String removeAttachmentPromptSuggestionsDescription() {
-        return metadata("removeAttachmentPromptSuggestions", true);
-    }
-
-    public static boolean customGreeting() {
-        return metadata("customGreeting", false) != null;
-    }
-
-    public static String customGreetingName() {
-        return metadata("customGreeting", false);
-    }
-
-    public static String customGreetingDescription() {
-        return metadata("customGreeting", true);
-    }
-
-    public static boolean standardHomeGreeting() {
-        return metadata("standardHomeGreeting", false) != null;
-    }
-
-    public static String standardHomeGreetingName() {
-        return metadata("standardHomeGreeting", false);
-    }
-
-    public static String standardHomeGreetingDescription() {
-        return metadata("standardHomeGreeting", true);
-    }
-
-    public static boolean exportChatBackup() {
-        return metadata("exportChatBackup", false) != null;
-    }
-
-    public static String exportChatBackupName() {
-        return metadata("exportChatBackup", false);
-    }
-
-    public static String exportChatBackupDescription() {
-        return metadata("exportChatBackup", true);
-    }
-
-    public static boolean accountSwitcher() {
-        return metadata("accountSwitcher", false) != null;
-    }
-
-    public static String accountSwitcherName() {
-        return metadata("accountSwitcher", false);
-    }
-
-    public static String accountSwitcherDescription() {
-        return metadata("accountSwitcher", true);
-    }
-
-    public static boolean customAssistantAvatar() {
-        return metadata("customAssistantAvatar", false) != null;
-    }
-
-    public static String customAssistantAvatarName() {
-        return metadata("customAssistantAvatar", false);
-    }
-
-    public static String customAssistantAvatarDescription() {
-        return metadata("customAssistantAvatar", true);
-    }
-
-    public static boolean amoledTheme() {
-        return metadata("amoledTheme", false) != null;
-    }
-
-    public static String amoledThemeName() {
-        return metadata("amoledTheme", false);
-    }
-
-    public static String amoledThemeDescription() {
-        return metadata("amoledTheme", true);
-    }
-
-    public static boolean thinkingCodeCopy() {
-        return metadata("thinkingCodeCopy", false) != null;
-    }
-
-    public static String thinkingCodeCopyName() {
-        return metadata("thinkingCodeCopy", false);
-    }
-
-    public static String thinkingCodeCopyDescription() {
-        return metadata("thinkingCodeCopy", true);
-    }
-
-    public static boolean clearOldCachedImages() {
-        return metadata("clearOldCachedImages", false) != null;
-    }
-
-    public static String clearOldCachedImagesName() {
-        return metadata("clearOldCachedImages", false);
-    }
-
-    public static String clearOldCachedImagesDescription() {
-        return metadata("clearOldCachedImages", true);
-    }
-
-    public static boolean customAccentColor() {
-        return metadata("customAccentColor", false) != null;
-    }
-
-    public static String customAccentColorName() {
-        return metadata("customAccentColor", false);
-    }
-
-    public static String customAccentColorDescription() {
-        return metadata("customAccentColor", true);
-    }
-
-    public static boolean autoContinue() {
-        return metadata("autoContinue", false) != null;
-    }
-
-    public static String autoContinueName() {
-        return metadata("autoContinue", false);
-    }
-
-    public static String autoContinueDescription() {
-        return metadata("autoContinue", true);
-    }
-
-    public static boolean backgroundReplies() {
-        return metadata("backgroundReplies", false) != null;
-    }
-
-    public static String backgroundRepliesName() {
-        return metadata("backgroundReplies", false);
-    }
-
-    public static String backgroundRepliesDescription() {
-        return metadata("backgroundReplies", true);
-    }
-
-    public static boolean loginScreenPatchesButton() {
-        return metadata("loginScreenPatchesButton", false) != null;
-    }
-
-    public static String loginScreenPatchesButtonName() {
-        return metadata("loginScreenPatchesButton", false);
-    }
-
-    public static String loginScreenPatchesButtonDescription() {
-        return metadata("loginScreenPatchesButton", true);
-    }
-
-    public static boolean voiceRecordingTiming() {
-        return metadata("voiceRecordingTiming", false) != null;
-    }
-
-    public static String voiceRecordingTimingName() {
-        return metadata("voiceRecordingTiming", false);
-    }
-
-    public static String voiceRecordingTimingDescription() {
-        return metadata("voiceRecordingTiming", true);
-    }
-
-    public static boolean attachLongPastedText() {
-        return metadata("attachLongPastedText", false) != null;
-    }
-
-    public static String attachLongPastedTextName() {
-        return metadata("attachLongPastedText", false);
-    }
-
-    public static String attachLongPastedTextDescription() {
-        return metadata("attachLongPastedText", true);
-    }
-
-    public static boolean copyReplyAsMarkdown() {
-        return metadata("copyReplyAsMarkdown", false) != null;
-    }
-
-    public static String copyReplyAsMarkdownName() {
-        return metadata("copyReplyAsMarkdown", false);
-    }
-
-    public static String copyReplyAsMarkdownDescription() {
-        return metadata("copyReplyAsMarkdown", true);
-    }
-
-    public static boolean chatStatistics() {
-        return metadata("chatStatistics", false) != null;
-    }
-
-    public static String chatStatisticsName() {
-        return metadata("chatStatistics", false);
-    }
-
-    public static String chatStatisticsDescription() {
-        return metadata("chatStatistics", true);
-    }
-
-    public static boolean customUserMessageColor() {
-        return metadata("customUserMessageColor", false) != null;
-    }
-
-    public static String customUserMessageColorName() {
-        return metadata("customUserMessageColor", false);
-    }
-
-    public static String customUserMessageColorDescription() {
-        return metadata("customUserMessageColor", true);
-    }
-
-    public static boolean pausePatchesAfterCrash() {
-        return metadata("pausePatchesAfterCrash", false) != null;
-    }
-
-    public static String pausePatchesAfterCrashName() {
-        return metadata("pausePatchesAfterCrash", false);
-    }
-
-    public static String pausePatchesAfterCrashDescription() {
-        return metadata("pausePatchesAfterCrash", true);
-    }
-
-    public static boolean swipeToOpenSettings() {
-        return metadata("swipeToOpenSettings", false) != null;
-    }
-
-    public static String swipeToOpenSettingsName() {
-        return metadata("swipeToOpenSettings", false);
-    }
-
-    public static String swipeToOpenSettingsDescription() {
-        return metadata("swipeToOpenSettings", true);
-    }
-
-    public static boolean swipeUpForNewChat() {
-        return metadata("swipeUpForNewChat", false) != null;
-    }
-
-    public static String swipeUpForNewChatName() {
-        return metadata("swipeUpForNewChat", false);
-    }
-
-    public static String swipeUpForNewChatDescription() {
-        return metadata("swipeUpForNewChat", true);
-    }
-
-    public static boolean chooseLauncherIcon() {
-        return metadata("chooseLauncherIcon", false) != null;
-    }
-
-    public static String chooseLauncherIconName() {
-        return metadata("chooseLauncherIcon", false);
-    }
-
-    public static String chooseLauncherIconDescription() {
-        return metadata("chooseLauncherIcon", true);
-    }
-
-    public static boolean spinHomeWhale() {
-        return metadata("spinHomeWhale", false) != null;
-    }
-
-    public static String spinHomeWhaleName() {
-        return metadata("spinHomeWhale", false);
-    }
-
-    public static String spinHomeWhaleDescription() {
-        return metadata("spinHomeWhale", true);
-    }
-
-    public static boolean messageDetails() {
-        return metadata("messageDetails", false) != null;
-    }
-
-    public static String messageDetailsName() {
-        return metadata("messageDetails", false);
-    }
-
-    public static String messageDetailsDescription() {
-        return metadata("messageDetails", true);
-    }
-
-    public static boolean copyReplyReasoning() {
-        return metadata("copyReplyReasoning", false) != null;
-    }
-
-    public static String copyReplyReasoningName() {
-        return metadata("copyReplyReasoning", false);
-    }
-
-    public static String copyReplyReasoningDescription() {
-        return metadata("copyReplyReasoning", true);
-    }
-
-    public static boolean saveChatAsMarkdown() {
-        return metadata("saveChatAsMarkdown", false) != null;
-    }
-
-    public static String saveChatAsMarkdownName() {
-        return metadata("saveChatAsMarkdown", false);
-    }
-
-    public static String saveChatAsMarkdownDescription() {
-        return metadata("saveChatAsMarkdown", true);
-    }
-
-    public static boolean chatWallpaper() {
-        return metadata("chatWallpaper", false) != null;
-    }
-
-    public static String chatWallpaperName() {
-        return metadata("chatWallpaper", false);
-    }
-
-    public static String chatWallpaperDescription() {
-        return metadata("chatWallpaper", true);
-    }
-
-    public static boolean chatBehaviorOptions() {
-        return metadata("chatBehaviorOptions", false) != null;
-    }
-
-    public static String chatBehaviorOptionsName() {
-        return metadata("chatBehaviorOptions", false);
-    }
-
-    public static String chatBehaviorOptionsDescription() {
-        return metadata("chatBehaviorOptions", true);
-    }
-
-    public static boolean animatedReplyTextWave() {
-        return metadata("animatedReplyTextWave", false) != null;
-    }
-
-    public static String animatedReplyTextWaveName() {
-        return metadata("animatedReplyTextWave", false);
-    }
-
-    public static String animatedReplyTextWaveDescription() {
-        return metadata("animatedReplyTextWave", true);
-    }
-
-    public static boolean liftEditAndRegenerateLimits() {
-        return metadata("liftEditAndRegenerateLimits", false) != null;
-    }
-
-    public static String liftEditAndRegenerateLimitsName() {
-        return metadata("liftEditAndRegenerateLimits", false);
-    }
-
-    public static String liftEditAndRegenerateLimitsDescription() {
-        return metadata("liftEditAndRegenerateLimits", true);
-    }
-
-    public static boolean keywordRain() {
-        return metadata("keywordRain", false) != null;
-    }
-
-    public static String keywordRainName() {
-        return metadata("keywordRain", false);
-    }
-
-    public static String keywordRainDescription() {
-        return metadata("keywordRain", true);
-    }
-
-    public static boolean customInstructions() {
-        return metadata("customInstructions", false) != null;
-    }
-
-    public static String customInstructionsName() {
-        return metadata("customInstructions", false);
-    }
-
-    public static String customInstructionsDescription() {
-        return metadata("customInstructions", true);
-    }
-
-    public static boolean showExpertAndVisionModels() {
-        return metadata("showExpertAndVisionModels", false) != null;
-    }
-
-    public static String showExpertAndVisionModelsName() {
-        return metadata("showExpertAndVisionModels", false);
-    }
-
-    public static String showExpertAndVisionModelsDescription() {
-        return metadata("showExpertAndVisionModels", true);
-    }
-
-    public static boolean liftAttachmentLimits() {
-        return metadata("liftAttachmentLimits", false) != null;
-    }
-
-    public static String liftAttachmentLimitsName() {
-        return metadata("liftAttachmentLimits", false);
-    }
-
-    public static String liftAttachmentLimitsDescription() {
-        return metadata("liftAttachmentLimits", true);
-    }
-
-    public static String gmsCoreSupportName() {
-        return metadata("gmsCoreSupport", false);
+    public static String description(String key) {
+        return metadata(key, true);
     }
 
 }

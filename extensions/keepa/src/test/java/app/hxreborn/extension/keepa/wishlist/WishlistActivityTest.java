@@ -207,7 +207,7 @@ public final class WishlistActivityTest {
 
         List<String> texts = ViewTexts.texts(activity());
 
-        assertTrue(texts.containsAll(List.of("Gifts", "amazon.co.uk, 12 products", "Change", "Sync now", "Last sync",
+        assertTrue(texts.containsAll(List.of("Gifts", "amazon.co.uk, products: 12", "Change", "Sync now", "Last sync",
                 "3 added, 1 removed, 2 not on Keepa")));
         assertFalse(texts.contains("Open"));
     }

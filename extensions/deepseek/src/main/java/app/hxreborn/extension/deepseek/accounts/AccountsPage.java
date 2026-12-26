@@ -26,6 +26,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import app.hxreborn.extension.deepseek.settings.PatchesSettingsActivity;
 import app.hxreborn.extension.shared.patchesmenu.LargeTitlePage;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
@@ -63,7 +64,9 @@ final class AccountsPage {
 
     void open() {
         showRows();
-        this.menu.openPage(LargeTitlePage.create(this.menu, text("title", "Accounts"), this.column));
+        View page = LargeTitlePage.create(this.menu, text("title", "Accounts"), this.column);
+        page.setTag(PatchesSettingsActivity.ACCOUNTS_PAGE_TAG);
+        this.menu.openPage(page);
     }
 
     private void showRows() {
@@ -93,8 +96,8 @@ final class AccountsPage {
     }
 
     private void addCurrentRow(LinearLayout list, SavedAccount account) {
-        this.menu.rows().patchRow(list, CURRENT_ICON, label(account), text("current_description", "Current account"));
-        LinearLayout row = lastRow(list);
+        LinearLayout row = this.menu.rows()
+            .patchRow(list, CURRENT_ICON, label(account), text("current_description", "Current account"));
         ((ImageView) row.getChildAt(0))
             .setImageDrawable(this.menu.style().hostIcon(CURRENT_ICON, this.menu.style().accent));
     }
@@ -102,17 +105,13 @@ final class AccountsPage {
     private void addSavedRow(LinearLayout list, SavedAccount account) {
         String description = account.isReadable() ? text("switch_description", "Tap to switch")
                 : text("unreadable_description", "Can't be opened. Remove it and sign in again");
-        this.menu.rows().actionRow(list, ACCOUNT_ICON, label(account), description, () -> confirmSwitch(account));
-        LinearLayout row = lastRow(list);
+        LinearLayout row = this.menu.rows()
+            .actionRow(list, ACCOUNT_ICON, label(account), description, () -> confirmSwitch(account));
         SettingsStyle style = this.menu.style();
-        View remove = style.appBarAction(style.hostIcon(REMOVE_ICON, style.secondaryText),
+        View remove = style.iconButton(style.hostIcon(REMOVE_ICON, style.secondaryText),
                 text("remove_label", "Remove %1$s", label(account)), () -> confirmRemove(account));
         int size = style.dp(SettingsStyle.BACK_TOUCH_TARGET_DP);
         row.addView(remove, new LinearLayout.LayoutParams(size, size));
-    }
-
-    private static LinearLayout lastRow(LinearLayout list) {
-        return (LinearLayout) list.getChildAt(list.getChildCount() - 1);
     }
 
     private void confirmSwitch(SavedAccount account) {

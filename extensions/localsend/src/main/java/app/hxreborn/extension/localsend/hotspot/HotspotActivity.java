@@ -132,6 +132,7 @@ public final class HotspotActivity extends Activity implements HotspotListener {
         this.strings = new HotspotStrings(this);
         setTitle(this.strings.title());
         setContentView(createPage());
+        this.style.styleSystemBars(getWindow());
     }
 
     @Override

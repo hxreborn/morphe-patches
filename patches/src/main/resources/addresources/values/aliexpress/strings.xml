@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="hx_aliexpress_section_navigation">Navigation</string>
+  <string name="hx_aliexpress_section_browsing">Browsing</string>
+  <string name="hx_aliexpress_section_rewards">Rewards</string>
+  <string name="hx_aliexpress_section_checkout">Checkout</string>
+  <string name="hx_aliexpress_section_launch">Launch</string>
+  <string name="hx_aliexpress_section_privacy">Privacy</string>
+  <string name="hx_aliexpress_section_summary_browsing">Ads, deals, popups, image saving</string>
+  <string name="hx_aliexpress_section_summary_navigation">Floating bar and bottom buttons</string>
+  <string name="hx_aliexpress_section_summary_rewards">Daily coins, spin, GoGo Match</string>
+  <string name="hx_aliexpress_section_summary_checkout">Currency used for payment</string>
+  <string name="hx_aliexpress_section_summary_launch">Splash promotions and update prompts</string>
+  <string name="hx_aliexpress_section_summary_privacy">Analytics and usage tracking</string>
   <string name="hx_aliexpress_hide_super_deals">Hide SuperDeals</string>
   <string name="hx_aliexpress_hide_super_deals_summary">Hides the SuperDeals tile on Home</string>
   <string name="hx_aliexpress_tab_categories">Categories</string>

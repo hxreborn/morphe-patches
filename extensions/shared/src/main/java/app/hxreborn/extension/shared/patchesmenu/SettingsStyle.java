@@ -35,6 +35,8 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsetsController;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -56,6 +58,12 @@ public abstract class SettingsStyle {
 
     public static final int ICON_DP = 24;
 
+    public static final int GROUP_OUTER_RADIUS_DP = 20;
+
+    public static final int GROUP_INNER_RADIUS_DP = 4;
+
+    public static final int ROW_GAP_DP = 2;
+
     public static final int PRESSED_ALPHA = 0x1F;
 
     public static final int APP_BAR_HEIGHT_DP = 64;
@@ -63,6 +71,8 @@ public abstract class SettingsStyle {
     public static final int SCROLL_FADE_EDGE_DP = 24;
 
     public static final int BACK_TOUCH_TARGET_DP = 48;
+
+    static final int APP_BAR_EDGE_PADDING_DP = 12;
 
     private static final int SCROLLBAR_WIDTH_DP = 4;
 
@@ -72,15 +82,15 @@ public abstract class SettingsStyle {
 
     private static final int SCROLLBAR_FADE_DELAY_MS = 1000;
 
-    private static final int APP_BAR_START_PADDING_DP = 4;
-
     private static final int BACK_ICON_INSET_DP = 12;
+
+    private static final int ACTION_CIRCLE_INSET_DP = 4;
+
+    private static final float ACTION_CIRCLE_TONE = 0.06f;
 
     private static final int TITLE_START_PADDING_DP = 12;
 
-    private static final int ACTION_END_PADDING_DP = 4;
-
-    private static final int DARK_RIPPLE = 0x33FFFFFF;
+    private static final int DARK_RIPPLE = 0x1FFFFFFF;
 
     private static final int LIGHT_RIPPLE = 0x1F000000;
 
@@ -88,15 +98,11 @@ public abstract class SettingsStyle {
 
     private static final int DARK_CARD_SURFACE = 0xFF1C1C1E;
 
-    private static final float PRIMARY_CONTAINER_TONE = 0.24f;
+    private static final float TONAL_CONTAINER_TONE = 0.14f;
 
-    private static final float SECONDARY_CONTAINER_TONE = 0.14f;
-
-    private static final float DARK_SECONDARY_CONTAINER_TONE = 0.24f;
+    private static final float DARK_TONAL_CONTAINER_TONE = 0.24f;
 
     private static final float SURFACE_CONTAINER_TONE = 0.5f;
-
-    private static final int NEUTRAL_ACCENT_CHROMA = 32;
 
     private static final double RED_WEIGHT = 0.2126;
 
@@ -118,6 +124,14 @@ public abstract class SettingsStyle {
 
     private static final double CONTRAST_FLARE = 0.05;
 
+    private static final double READABLE_CONTRAST = 4.5;
+
+    private static final double WHITE_TEXT_CONTRAST = 4.4;
+
+    private static final float READABLE_STEP = 0.05f;
+
+    private static final int OPAQUE_ALPHA = 0xFF;
+
     public final boolean dark;
 
     public final int screenBackground;
@@ -132,9 +146,11 @@ public abstract class SettingsStyle {
 
     public final int accent;
 
-    public final int primaryContainer;
+    public final int accentText;
 
-    public final int secondaryContainer;
+    public final int tonalContainer;
+
+    public final int secondaryOnTonal;
 
     public final int surfaceContainer;
 
@@ -154,10 +170,11 @@ public abstract class SettingsStyle {
         this.cardSurface = this.dark ? DARK_CARD_SURFACE : LIGHT_CARD_SURFACE;
         this.divider = color(dividerId);
         this.primaryText = color(titleId);
-        this.secondaryText = color(labelId);
+        this.secondaryText = readable(color(labelId));
         this.accent = color(accentId);
-        this.secondaryContainer = secondaryContainer(this.dark, this.screenBackground, this.cardSurface, this.accent);
-        this.primaryContainer = primaryContainer(this.dark, this.cardSurface, this.accent, this.secondaryContainer);
+        this.accentText = readable(this.accent);
+        this.tonalContainer = tonalContainer(this.dark, this.screenBackground, this.cardSurface, this.accent);
+        this.secondaryOnTonal = readable(this.secondaryText, this.tonalContainer);
         this.surfaceContainer = blend(this.screenBackground, this.cardSurface, SURFACE_CONTAINER_TONE);
     }
 
@@ -175,12 +192,13 @@ public abstract class SettingsStyle {
         this.cardSurface = cardSurface;
         this.divider = divider;
         this.primaryText = primaryText;
-        this.secondaryText = secondaryText;
+        this.secondaryText = readable(secondaryText);
         this.accent = accent;
+        this.accentText = readable(accent);
         this.rippleColor = rippleColor;
         this.medium = medium;
-        this.secondaryContainer = secondaryContainer(dark, screenBackground, cardSurface, accent);
-        this.primaryContainer = primaryContainer(dark, cardSurface, accent, this.secondaryContainer);
+        this.tonalContainer = tonalContainer(dark, screenBackground, cardSurface, accent);
+        this.secondaryOnTonal = readable(this.secondaryText, this.tonalContainer);
         this.surfaceContainer = blend(screenBackground, cardSurface, SURFACE_CONTAINER_TONE);
     }
 
@@ -236,8 +254,8 @@ public abstract class SettingsStyle {
     public LinearLayout appBar(String title, Runnable back, View action) {
         LinearLayout bar = new LinearLayout(this.context);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(dp(APP_BAR_START_PADDING_DP), 0, dp((action != null) ? ACTION_END_PADDING_DP : SCREEN_INSET_DP),
-                0);
+        bar.setPaddingRelative(dp(APP_BAR_EDGE_PADDING_DP), 0,
+                dp((action != null) ? APP_BAR_EDGE_PADDING_DP : SCREEN_INSET_DP), 0);
         bar.setMinimumHeight(dp(APP_BAR_HEIGHT_DP));
         bar.addView(appBarAction(backIcon(this.primaryText), backLabel(), back),
                 new LinearLayout.LayoutParams(dp(BACK_TOUCH_TARGET_DP), dp(BACK_TOUCH_TARGET_DP)));
@@ -263,15 +281,35 @@ public abstract class SettingsStyle {
     }
 
     public View appBarAction(Drawable icon, String description, Runnable action) {
+        ImageView button = iconButton(icon, description, action);
+        GradientDrawable circle = rounded(
+                actionCircleColor(this.dark, this.screenBackground, this.cardSurface, this.primaryText),
+                BACK_TOUCH_TARGET_DP / 2);
+        setIconButtonBackground(button,
+                new InsetDrawable(new RippleDrawable(ColorStateList.valueOf(this.rippleColor), circle, null),
+                        dp(ACTION_CIRCLE_INSET_DP)));
+        return button;
+    }
+
+    public ImageView iconButton(Drawable icon, String description, Runnable action) {
         ImageView button = new ImageView(this.context);
         button.setImageDrawable(icon);
         button.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int inset = dp(BACK_ICON_INSET_DP);
-        button.setPadding(inset, inset, inset, inset);
         button.setContentDescription(description);
-        button.setBackground(ripple(BACK_TOUCH_TARGET_DP / 2));
+        setIconButtonBackground(button, ripple(BACK_TOUCH_TARGET_DP / 2));
         button.setOnClickListener((view) -> action.run());
         return button;
+    }
+
+    private void setIconButtonBackground(ImageView button, Drawable background) {
+        button.setBackground(background);
+        int inset = dp(BACK_ICON_INSET_DP);
+        button.setPadding(inset, inset, inset, inset);
+    }
+
+    Drawable pressable(Drawable surface) {
+        return new RippleDrawable(ColorStateList.valueOf(colorWithAlpha(this.primaryText, PRESSED_ALPHA)), surface,
+                null);
     }
 
     public GradientDrawable rounded(int color, int radiusDp) {
@@ -312,10 +350,50 @@ public abstract class SettingsStyle {
         return hostIcon(backIconResource(), tint);
     }
 
+    @SuppressWarnings({ "deprecation", "DataFlowIssue" })
+    @SuppressLint("InlinedApi")
+    public void styleSystemBars(Window window) {
+        window.setStatusBarColor(this.screenBackground);
+        window.setNavigationBarColor(
+                (Build.VERSION.SDK_INT < Build.VERSION_CODES.O && !this.dark) ? Color.BLACK : this.screenBackground);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                    | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            window.getDecorView()
+                .getWindowInsetsController()
+                .setSystemBarsAppearance(this.dark ? 0 : lightBars, lightBars);
+            return;
+        }
+        window.getDecorView()
+            .setSystemUiVisibility(
+                    this.dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+    }
+
     public static void markHeading(View view) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             view.setAccessibilityHeading(true);
         }
+    }
+
+    private int readable(int color) {
+        return readable(color, this.cardSurface, this.screenBackground);
+    }
+
+    private int readable(int color, int... surfaces) {
+        int text = blend(surfaces[0], color, Color.alpha(color) / (float) OPAQUE_ALPHA);
+        for (float amount = READABLE_STEP; amount <= 1f && !isReadable(text, surfaces); amount += READABLE_STEP) {
+            text = blend(text, this.primaryText, amount);
+        }
+        return text;
+    }
+
+    private static boolean isReadable(int text, int... surfaces) {
+        for (int surface : surfaces) {
+            if (contrastRatio(text, surface) < READABLE_CONTRAST) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private int color(int identifier) {
@@ -336,20 +414,9 @@ public abstract class SettingsStyle {
 
     protected abstract int backIconResource();
 
-    private static int primaryContainer(boolean dark, int cardSurface, int accent, int secondaryContainer) {
-        return (!dark && isNeutral(accent)) ? secondaryContainer : blend(cardSurface, accent, PRIMARY_CONTAINER_TONE);
-    }
-
-    private static boolean isNeutral(int color) {
-        int red = Color.red(color);
-        int green = Color.green(color);
-        int blue = Color.blue(color);
-        return Math.max(red, Math.max(green, blue)) - Math.min(red, Math.min(green, blue)) < NEUTRAL_ACCENT_CHROMA;
-    }
-
-    private static int secondaryContainer(boolean dark, int screenBackground, int cardSurface, int accent) {
-        return dark ? blend(cardSurface, accent, DARK_SECONDARY_CONTAINER_TONE)
-                : blend(screenBackground, accent, SECONDARY_CONTAINER_TONE);
+    private static int tonalContainer(boolean dark, int screenBackground, int cardSurface, int accent) {
+        return dark ? blend(cardSurface, accent, DARK_TONAL_CONTAINER_TONE)
+                : blend(screenBackground, accent, TONAL_CONTAINER_TONE);
     }
 
     public static int blend(int from, int to, float amount) {
@@ -366,10 +433,9 @@ public abstract class SettingsStyle {
     }
 
     public static int contentColorOn(int background) {
-        double luminance = relativeLuminance(background);
-        double blackContrast = (luminance + CONTRAST_FLARE) / CONTRAST_FLARE;
-        double whiteContrast = (1.0 + CONTRAST_FLARE) / (luminance + CONTRAST_FLARE);
-        return (blackContrast >= whiteContrast) ? Color.BLACK : Color.WHITE;
+        double whiteContrast = contrastRatio(Color.WHITE, background);
+        return (whiteContrast >= WHITE_TEXT_CONTRAST || whiteContrast >= contrastRatio(Color.BLACK, background))
+                ? Color.WHITE : Color.BLACK;
     }
 
     public static double contrastRatio(int first, int second) {
@@ -377,6 +443,11 @@ public abstract class SettingsStyle {
         double secondLuminance = relativeLuminance(second);
         return (Math.max(firstLuminance, secondLuminance) + CONTRAST_FLARE)
                 / (Math.min(firstLuminance, secondLuminance) + CONTRAST_FLARE);
+    }
+
+    static int actionCircleColor(boolean dark, int screenBackground, int cardSurface, int primaryText) {
+        boolean raisedCard = relativeLuminance(cardSurface) > relativeLuminance(screenBackground);
+        return blend((dark && raisedCard) ? cardSurface : screenBackground, primaryText, ACTION_CIRCLE_TONE);
     }
 
     private static double relativeLuminance(int color) {

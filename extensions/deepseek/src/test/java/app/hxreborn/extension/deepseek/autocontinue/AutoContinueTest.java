@@ -223,8 +223,8 @@ public final class AutoContinueTest {
     public static final class AppliedAutoContinue {
 
         @Implementation
-        protected static boolean autoContinue() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.AUTO_CONTINUE.equals(key)) ? key : null;
         }
 
     }

@@ -125,8 +125,8 @@ public final class TrainingOptOutTest {
     public static final class AppliedKeepChatsOutOfTraining {
 
         @Implementation
-        protected static boolean keepChatsOutOfTraining() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.KEEP_CHATS_OUT_OF_TRAINING.equals(key)) ? key : null;
         }
 
     }

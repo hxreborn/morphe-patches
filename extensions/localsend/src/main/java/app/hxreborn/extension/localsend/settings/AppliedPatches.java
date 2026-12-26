@@ -20,8 +20,28 @@
  */
 package app.hxreborn.extension.localsend.settings;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 @SuppressWarnings("unused")
 public final class AppliedPatches {
+
+    public static final String RECEIVE_IN_BACKGROUND = "receiveInBackground";
+
+    public static final String RECEIVED_FILES_NOTIFICATION = "receivedFilesNotification";
+
+    public static final String KEEP_OPEN_FILE_PROMPT = "keepOpenFilePrompt";
+
+    public static final String SEND_TEXT_AND_CLIPBOARD = "sendTextAndClipboard";
+
+    public static final String HOTSPOT_QR = "hotspotQr";
+
+    public static final String NETWORK_ADDRESSES = "networkAddresses";
+
+    private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList(RECEIVE_IN_BACKGROUND,
+            RECEIVED_FILES_NOTIFICATION, KEEP_OPEN_FILE_PROMPT, SEND_TEXT_AND_CLIPBOARD, "patchesRow", HOTSPOT_QR,
+            "filePicking", "replaceExistingFiles", "keepScreenOn", NETWORK_ADDRESSES, "fullIpAddress"));
 
     private AppliedPatches() {
     }
@@ -30,72 +50,16 @@ public final class AppliedPatches {
         return null;
     }
 
-    public static boolean receiveInBackground() {
-        return metadata("receiveInBackground", false) != null;
+    public static List<String> keys() {
+        return KEYS;
     }
 
-    public static String receiveInBackgroundName() {
-        return metadata("receiveInBackground", false);
+    public static boolean isApplied(String key) {
+        return name(key) != null;
     }
 
-    public static boolean receivedFilesNotification() {
-        return metadata("receivedFilesNotification", false) != null;
-    }
-
-    public static String receivedFilesNotificationName() {
-        return metadata("receivedFilesNotification", false);
-    }
-
-    public static boolean sendTextAndClipboard() {
-        return metadata("sendTextAndClipboard", false) != null;
-    }
-
-    public static String sendTextAndClipboardName() {
-        return metadata("sendTextAndClipboard", false);
-    }
-
-    public static boolean keepOpenFilePrompt() {
-        return metadata("keepOpenFilePrompt", false) != null;
-    }
-
-    public static String keepOpenFilePromptName() {
-        return metadata("keepOpenFilePrompt", false);
-    }
-
-    public static String patchesRowName() {
-        return metadata("patchesRow", false);
-    }
-
-    public static boolean hotspotQr() {
-        return metadata("hotspotQr", false) != null;
-    }
-
-    public static String hotspotQrName() {
-        return metadata("hotspotQr", false);
-    }
-
-    public static String filePickingName() {
-        return metadata("filePicking", false);
-    }
-
-    public static String replaceExistingFilesName() {
-        return metadata("replaceExistingFiles", false);
-    }
-
-    public static String keepScreenOnName() {
-        return metadata("keepScreenOn", false);
-    }
-
-    public static boolean networkAddresses() {
-        return metadata("networkAddresses", false) != null;
-    }
-
-    public static String networkAddressesName() {
-        return metadata("networkAddresses", false);
-    }
-
-    public static String fullIpAddressName() {
-        return metadata("fullIpAddress", false);
+    public static String name(String key) {
+        return metadata(key, false);
     }
 
 }

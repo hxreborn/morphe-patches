@@ -33,7 +33,7 @@ val customRetakeCountPatch: Patch = patch(
 
     execute {
         markFeaturePatched("${BEREAL_EXTENSION_PACKAGE}camera/RetakeCount;", customRetakeCountPatch)
-        mutableClassDefBy("${BEREAL_EXTENSION_PACKAGE}settings/PatchCatalog;").replaceResourceIdStubs(
+        mutableClassDefBy("${BEREAL_EXTENSION_PACKAGE}settings/PatchesSettingsActivity;").replaceResourceIdStubs(
             ResourceType.DRAWABLE,
             mapOf("retakeIconId" to "ic_repeat"),
         )

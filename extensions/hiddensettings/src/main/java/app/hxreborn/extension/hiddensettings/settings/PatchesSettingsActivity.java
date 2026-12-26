@@ -20,7 +20,6 @@
  */
 package app.hxreborn.extension.hiddensettings.settings;
 
-import java.util.Arrays;
 import java.util.Collection;
 
 import android.app.AlertDialog;
@@ -30,20 +29,18 @@ import android.widget.LinearLayout;
 
 import app.hxreborn.extension.hiddensettings.PatchSettings;
 import app.hxreborn.extension.hiddensettings.theme.AmoledSurfaces;
-import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
+import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
-
     private SettingsStyle style;
-
-    private SettingsRows rows;
 
     @Override
     protected int settingsTheme() {
@@ -56,35 +53,27 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected View createContent() {
-        LinearLayout column = MenuLayout.createColumn(this);
-        column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
-                this.style.dp(CONTENT_BOTTOM_PADDING_DP));
-        if (AppliedPatches.amoledTheme()) {
-            LinearLayout appearance = this.rows.card();
-            boolean amoled = PatchSettings.amoledTheme(this);
-            this.rows.patchSwitchRow(appearance, "hx_hiddensettings_ic_theme", AppliedPatches.amoledThemeName(),
-                    MenuStrings.text(this, "hx_hiddensettings_menu_amoled_description", "Makes dark mode pure black"),
-                    amoled,
-                    setting(PatchSettings.AMOLED_THEME, RestartPolicy.REQUIRED, () -> PatchSettings.amoledTheme(this)),
-                    (enabled) -> {
-                        PatchSettings.setAmoledTheme(this, enabled);
-                        refreshContent();
-                    });
-            if (amoled) {
-                this.rows.choiceRow(appearance, "hx_hiddensettings_ic_surfaces", surfacesTitle(),
-                        MenuStrings.text(this, "hx_hiddensettings_menu_surfaces_description",
-                                "Cards, drawer and bottom sheets"),
-                        surfacesLabel(PatchSettings.amoledSurfaces(this)), setting(PatchSettings.AMOLED_SURFACES,
-                                RestartPolicy.REQUIRED, () -> PatchSettings.amoledSurfaces(this)),
-                        this::chooseSurfaces);
-            }
-            column.addView(
-                    this.rows.sectionHeader(MenuStrings.text(this, "hx_hiddensettings_menu_appearance", "Appearance")));
-            column.addView(appearance);
+        SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
+        if (AppliedPatches.isApplied(AppliedPatches.AMOLED_THEME)) {
+            addAmoledRows(cards.card(SettingSection.APPEARANCE));
         }
-        column.addView(this.rows.resetButton(this::confirmReset));
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+        return createSectionedContent(cards.sections(), this::confirmReset);
+    }
+
+    private void addAmoledRows(LinearLayout card) {
+        View themeRow = rows().savedPatchSwitchRow(card, "hx_hiddensettings_ic_theme",
+                AppliedPatches.name(AppliedPatches.AMOLED_THEME),
+                MenuStrings.text(this, "hx_hiddensettings_menu_amoled_description", "Makes dark mode pure black"),
+                PatchSettings.amoledTheme(this),
+                setting(PatchSettings.AMOLED_THEME, RestartPolicy.REQUIRED, () -> PatchSettings.amoledTheme(this)),
+                (enabled) -> PatchSettings.setAmoledTheme(this, enabled));
+        rows().choiceRow(card, "hx_hiddensettings_ic_surfaces", surfacesTitle(),
+                MenuStrings.text(this, "hx_hiddensettings_menu_surfaces_description",
+                        "Cards, drawer and bottom sheets"),
+                surfacesLabel(PatchSettings.amoledSurfaces(this)), setting(PatchSettings.AMOLED_SURFACES,
+                        RestartPolicy.REQUIRED, () -> PatchSettings.amoledSurfaces(this)),
+                this::chooseSurfaces);
+        rows().requires(SettingsRows.lastRow(card), themeRow);
     }
 
     private void chooseSurfaces(RestartSetting setting) {
@@ -121,8 +110,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected Collection<String> extraAppliedPatchNames() {
-        return Arrays.asList(AppliedPatches.unlockPremiumName(), AppliedPatches.removeAdsName(),
-                AppliedPatches.gmsCoreSupportName());
+        return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
     }
 
     @Override
@@ -133,13 +121,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     protected app.hxreborn.extension.shared.patchesmenu.SettingsStyle createStyle() {
         this.style = new SettingsStyle(this);
         return this.style;
-    }
-
-    @Override
-    protected app.hxreborn.extension.shared.patchesmenu.SettingsRows createRows(
-            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
-        this.rows = new SettingsRows(this, this.style);
-        return this.rows;
     }
 
     @Override

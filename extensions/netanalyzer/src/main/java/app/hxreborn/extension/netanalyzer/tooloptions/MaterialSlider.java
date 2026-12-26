@@ -25,8 +25,13 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.SeekBar;
 
 import app.hxreborn.extension.netanalyzer.ui.HostPalette;
 import app.hxreborn.extension.shared.dimensions.Dimensions;
@@ -54,15 +59,25 @@ final class MaterialSlider extends View {
 
     private final int steps;
 
+    private final int touchSlop;
+
     private int position;
 
     private SliderPositionListener listener;
+
+    private float downX;
+
+    private float downY;
+
+    private boolean dragging;
 
     MaterialSlider(Context context, HostPalette palette, int steps) {
         super(context);
         this.steps = steps;
         this.active.setColor(palette.accent);
         this.inactive.setColor(palette.inactiveTrack);
+        this.touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
+        setFocusable(true);
     }
 
     void setPosition(int position) {
@@ -83,16 +98,86 @@ final class MaterialSlider extends View {
     @SuppressLint("ClickableViewAccessibility")
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
-            getParent().requestDisallowInterceptTouchEvent(true);
+        final float movedX = Math.abs(event.getX() - this.downX);
+        final float movedY = Math.abs(event.getY() - this.downY);
+        switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                this.downX = event.getX();
+                this.downY = event.getY();
+                this.dragging = false;
+                break;
+            case MotionEvent.ACTION_MOVE:
+                if (!this.dragging && movedX > this.touchSlop && movedX > movedY) {
+                    this.dragging = true;
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                if (this.dragging) {
+                    moveToTouch(event.getX());
+                }
+                break;
+            case MotionEvent.ACTION_UP:
+                if (this.dragging || (movedX <= this.touchSlop && movedY <= this.touchSlop)) {
+                    moveToTouch(event.getX());
+                }
+                break;
+            default:
+                break;
         }
+        return true;
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT) {
+            moveTo(this.position - 1);
+            return true;
+        }
+        if (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT) {
+            moveTo(this.position + 1);
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info) {
+        super.onInitializeAccessibilityNodeInfo(info);
+        info.setClassName(SeekBar.class.getName());
+        info.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(AccessibilityNodeInfo.RangeInfo.RANGE_TYPE_INT, 0,
+                this.steps, this.position));
+        if (this.position < this.steps) {
+            info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
+        }
+        if (this.position > 0) {
+            info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
+        }
+    }
+
+    @Override
+    public boolean performAccessibilityAction(int action, Bundle arguments) {
+        if (action == AccessibilityNodeInfo.ACTION_SCROLL_FORWARD) {
+            return moveTo(this.position + 1);
+        }
+        if (action == AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD) {
+            return moveTo(this.position - 1);
+        }
+        return super.performAccessibilityAction(action, arguments);
+    }
+
+    private void moveToTouch(float x) {
         final float usable = getWidth() - dp(THUMB_WIDTH_DP);
-        final int next = Math.round((event.getX() - dp(THUMB_WIDTH_DP) / 2) / usable * this.steps);
-        if (Math.max(0, Math.min(this.steps, next)) != this.position) {
-            setPosition(next);
-            if (this.listener != null) {
-                this.listener.onPosition(this.position);
-            }
+        moveTo(Math.round((x - dp(THUMB_WIDTH_DP) / 2) / usable * this.steps));
+    }
+
+    private boolean moveTo(int target) {
+        final int previous = this.position;
+        setPosition(target);
+        if (this.position == previous) {
+            return false;
+        }
+        if (this.listener != null) {
+            this.listener.onPosition(this.position);
         }
         return true;
     }

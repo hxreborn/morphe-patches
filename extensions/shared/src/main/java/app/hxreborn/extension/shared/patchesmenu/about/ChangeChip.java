@@ -57,8 +57,6 @@ final class ChangeChip {
 
     private static final int RADIUS_DP = 8;
 
-    private static final float TONE = 0.18f;
-
     private static final float SCOPE_SP = 13f;
 
     private static final int TEXT_GAP_DP = 10;
@@ -66,10 +64,10 @@ final class ChangeChip {
     private ChangeChip() {
     }
 
-    static LinearLayout item(Context context, SettingsStyle style, ChangeEntry change) {
-        LinearLayout item = new LinearLayout(context);
-        item.setGravity(Gravity.CENTER_VERTICAL);
-        item.addView(create(context, style, change.type));
+    static LinearLayout row(Context context, SettingsStyle style, int chipColor, ChangeEntry change) {
+        LinearLayout row = new LinearLayout(context);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(create(context, style, chipColor, change.type));
         LinearLayout block = new LinearLayout(context);
         block.setOrientation(LinearLayout.VERTICAL);
         if (change.scope != null) {
@@ -79,11 +77,11 @@ final class ChangeChip {
         LinearLayout.LayoutParams blockParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT,
                 1f);
         blockParams.setMarginStart(style.dp(TEXT_GAP_DP));
-        item.addView(block, blockParams);
-        return item;
+        row.addView(block, blockParams);
+        return row;
     }
 
-    private static View create(Context context, SettingsStyle style, ChangeType type) {
+    private static View create(Context context, SettingsStyle style, int chipColor, ChangeType type) {
         Drawable icon;
         String label;
         switch (type) {
@@ -103,9 +101,9 @@ final class ChangeChip {
         LinearLayout chip = new LinearLayout(context);
         chip.setGravity(Gravity.CENTER_VERTICAL);
         chip.setMinimumWidth(style.dp(MIN_WIDTH_DP));
+        chip.setMinimumHeight(style.dp(HEIGHT_DP));
         chip.setPadding(style.dp(START_PADDING_DP), 0, style.dp(END_PADDING_DP), 0);
-        chip.setBackground(
-                style.rounded(SettingsStyle.blend(style.primaryContainer, style.primaryText, TONE), RADIUS_DP));
+        chip.setBackground(style.rounded(chipColor, RADIUS_DP));
         ImageView image = new ImageView(context);
         image.setImageDrawable(icon);
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -115,7 +113,8 @@ final class ChangeChip {
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         labelParams.setMarginStart(style.dp(ICON_GAP_DP));
         chip.addView(style.text(label, LABEL_SP, style.primaryText, style.medium), labelParams);
-        chip.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, style.dp(HEIGHT_DP)));
+        chip.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
         return chip;
     }
 

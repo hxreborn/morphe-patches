@@ -54,7 +54,7 @@ public final class LauncherIconRow {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.chooseLauncherIconName();
+        String name = AppliedPatches.name(AppliedPatches.CHOOSE_LAUNCHER_ICON);
         LauncherIcon current = LauncherIcons.current(activity);
         menu.rows().patchStates().report(name, current != LauncherIcon.DEFAULT);
         RestartSetting setting = menu.setting(LauncherIcons.SETTING_KEY, RestartPolicy.LIVE,
@@ -64,12 +64,14 @@ public final class LauncherIconRow {
                 ROW_PREVIEW_DP);
         TextView value = menu.rows()
             .valueActionRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.chooseLauncherIconDescription()),
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.description(AppliedPatches.CHOOSE_LAUNCHER_ICON)),
                     preview, () -> choose(menu, title, () -> {
                         refresh.run();
                         setting.changed();
                     }));
         value.setText(label(activity, current));
+        menu.rows().showAsDefault(value, current == LauncherIcon.DEFAULT);
     }
 
     private static void choose(PatchesMenuScreen menu, String title, Runnable onSelected) {

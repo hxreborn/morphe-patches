@@ -43,7 +43,7 @@ public final class AccentRow {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.customAccentColorName();
+        String name = AppliedPatches.name(AppliedPatches.CUSTOM_ACCENT_COLOR);
         AccentPreset saved = AccentPreset.saved();
         menu.rows().patchStates().report(name, !saved.isStock());
         RestartSetting setting = menu.setting(PatchSettings.ACCENT_COLOR, RestartPolicy.REQUIRED,
@@ -53,13 +53,15 @@ public final class AccentRow {
                 AccentSwatch.ROW_DP);
         TextView value = menu.rows()
             .valueActionRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.customAccentColorDescription()), swatch,
-                    () -> new AccentDialog(activity, menu.style()).show(title, () -> {
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.description(AppliedPatches.CUSTOM_ACCENT_COLOR)),
+                    swatch, () -> new AccentDialog(activity, menu.style()).show(title, () -> {
                         refresh.run();
                         setting.changed();
                     }));
         value.setText(label(activity, saved));
         value.setMinWidth(0);
+        menu.rows().showAsDefault(value, saved.isStock());
     }
 
     static String label(Activity activity, AccentPreset preset) {

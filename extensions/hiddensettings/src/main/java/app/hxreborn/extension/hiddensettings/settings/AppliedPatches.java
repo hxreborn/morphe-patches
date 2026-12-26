@@ -20,8 +20,17 @@
  */
 package app.hxreborn.extension.hiddensettings.settings;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 @SuppressWarnings("unused")
 public final class AppliedPatches {
+
+    public static final String AMOLED_THEME = "amoledTheme";
+
+    private static final List<String> KEYS = Collections
+        .unmodifiableList(Arrays.asList(AMOLED_THEME, "gmsCoreSupport", "removeAds", "unlockPremium"));
 
     private AppliedPatches() {
     }
@@ -30,24 +39,16 @@ public final class AppliedPatches {
         return null;
     }
 
-    public static boolean amoledTheme() {
-        return metadata("amoledTheme", false) != null;
+    public static List<String> keys() {
+        return KEYS;
     }
 
-    public static String amoledThemeName() {
-        return metadata("amoledTheme", false);
+    public static boolean isApplied(String key) {
+        return name(key) != null;
     }
 
-    public static String unlockPremiumName() {
-        return metadata("unlockPremium", false);
-    }
-
-    public static String removeAdsName() {
-        return metadata("removeAds", false);
-    }
-
-    public static String gmsCoreSupportName() {
-        return metadata("gmsCoreSupport", false);
+    public static String name(String key) {
+        return metadata(key, false);
     }
 
 }

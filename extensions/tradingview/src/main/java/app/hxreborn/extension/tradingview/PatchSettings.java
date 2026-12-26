@@ -71,8 +71,8 @@ public final class PatchSettings {
     }
 
     @SuppressLint("ApplySharedPref")
-    public static void setEnabled(Context context, String key, boolean enabled) {
-        preferences(context).edit().putBoolean(key, enabled).commit();
+    public static boolean setEnabled(Context context, String key, boolean enabled) {
+        return preferences(context).edit().putBoolean(key, enabled).commit();
     }
 
     public static ColorStyle colorStyle(Context context) {

@@ -106,7 +106,7 @@ public class RestartExitTest {
         RestartSetting setting = reminder.setting("blur", RestartPolicy.ON_LEAVE, () -> value[0]);
         MenuPages pages = new MenuPages();
         PatchesMenuDialog dialog = new PatchesMenuDialog(activity, android.R.style.Theme_DeviceDefault_Dialog);
-        dialog.attach(reminder, pages);
+        dialog.attach(reminder, pages::close);
         View screen = new View(activity);
         dialog.setContentView(screen);
         dialog.show();
@@ -163,7 +163,7 @@ public class RestartExitTest {
         RestartSetting setting = reminder.setting("blur", RestartPolicy.ON_LEAVE, () -> value[0]);
         MenuPages pages = new MenuPages();
         PatchesMenuDialog dialog = new PatchesMenuDialog(activity, android.R.style.Theme_DeviceDefault_Dialog);
-        dialog.attach(reminder, pages);
+        dialog.attach(reminder, pages::close);
         View screen = new View(activity);
         dialog.setContentView(screen);
         dialog.show();
@@ -199,7 +199,7 @@ public class RestartExitTest {
         RestartReminder reminder = new RestartReminder(prompts::add, () -> value[0]++);
         RestartSetting setting = reminder.setting("mode", RestartPolicy.REQUIRED, () -> value[0]);
         PatchesMenuDialog dialog = new PatchesMenuDialog(activity, android.R.style.Theme_DeviceDefault_Dialog);
-        dialog.attach(reminder, new MenuPages());
+        dialog.attach(reminder, () -> false);
         dialog.show();
         value[0] = 1;
         setting.changed();

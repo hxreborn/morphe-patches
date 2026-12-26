@@ -31,6 +31,10 @@ public interface AppSettings {
 
     void layoutRows(SettingsScreen screen, List<View> rows);
 
+    String generalSummary();
+
+    String layoutSummary();
+
     boolean hasLayoutComponents();
 
     Map<String, String> appliedPatchIcons();

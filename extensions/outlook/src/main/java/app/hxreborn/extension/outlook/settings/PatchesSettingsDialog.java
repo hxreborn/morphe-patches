@@ -38,33 +38,12 @@ import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
-import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 
 @SuppressWarnings({ "deprecation", "NullableProblems" })
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements View.OnAttachStateChangeListener {
-
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
-
-    private static final String KEEP_MESSAGES_UNREAD_SUMMARY = "Opening a message, or flagging or moving it from "
-            + "the reading pane, leaves it unread";
-
-    private static final String REMOVE_INBOX_ADS_SUMMARY = "Removes sponsored messages from Focused and Other";
-
-    private static final String OPEN_EMAIL_TEMPLATES_SUMMARY = "Opens .oft template attachments as new drafts, "
-            + "without Microsoft 365";
-
-    private static final String SELECT_MULTIPLE_SEARCH_RESULTS_SUMMARY = "Long-press a result in the Mail tab of "
-            + "search to select several, then mark, move or delete them together";
-
-    private static final String HIDE_COPILOT_SUMMARY = "Hides the Copilot tab, inbox card, Get a Summary, Help me "
-            + "write and Schedule with Copilot";
-
-    private static final String ADD_UNREAD_SHORTCUT_SUMMARY = "Long-press the Outlook icon, then tap Unread";
-
-    private static final String MATERIAL3_LOADING_INDICATOR_SUMMARY = "Shows morphing shapes in place of loading "
-            + "spinners and the pull to refresh ring";
 
     private static final String HIDE_CALENDAR_TAB_TITLE = "Hide Calendar";
 
@@ -120,110 +99,42 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
     @Override
     protected View createContent() {
-        LinearLayout column = new LinearLayout(this.activity);
-        column.setOrientation(LinearLayout.VERTICAL);
-        int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
-        column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
-
-        LinearLayout mail = this.rows.card();
-        if (AppliedPatches.isApplied(AppliedPatches.KEEP_MESSAGES_UNREAD)) {
-            this.rows.patchSwitchRow(mail, PatchIcons.UNREAD, AppliedPatches.name(AppliedPatches.KEEP_MESSAGES_UNREAD),
-                    KEEP_MESSAGES_UNREAD_SUMMARY, PatchSettings.isEnabled(PatchSettings.KEEP_MESSAGES_UNREAD),
-                    setting(PatchSettings.KEEP_MESSAGES_UNREAD, RestartPolicy.LIVE,
-                            () -> PatchSettings.isEnabled(PatchSettings.KEEP_MESSAGES_UNREAD)),
-                    (enabled) -> PatchSettings.setEnabled(PatchSettings.KEEP_MESSAGES_UNREAD, enabled));
-        }
-        if (AppliedPatches.isApplied(AppliedPatches.REMOVE_INBOX_ADS)) {
-            this.rows.patchSwitchRow(mail, PatchIcons.ADS, AppliedPatches.name(AppliedPatches.REMOVE_INBOX_ADS),
-                    REMOVE_INBOX_ADS_SUMMARY, PatchSettings.isEnabled(PatchSettings.REMOVE_INBOX_ADS),
-                    setting(PatchSettings.REMOVE_INBOX_ADS, RestartPolicy.REQUIRED,
-                            () -> PatchSettings.isEnabled(PatchSettings.REMOVE_INBOX_ADS)),
-                    (enabled) -> saveOrRestore(PatchSettings.REMOVE_INBOX_ADS, enabled));
-        }
-        if (AppliedPatches.isApplied(AppliedPatches.OPEN_EMAIL_TEMPLATES)) {
-            this.rows.patchSwitchRow(mail, PatchIcons.TEMPLATES,
-                    AppliedPatches.name(AppliedPatches.OPEN_EMAIL_TEMPLATES), OPEN_EMAIL_TEMPLATES_SUMMARY,
-                    PatchSettings.isEnabled(PatchSettings.OPEN_EMAIL_TEMPLATES),
-                    setting(PatchSettings.OPEN_EMAIL_TEMPLATES, RestartPolicy.LIVE,
-                            () -> PatchSettings.isEnabled(PatchSettings.OPEN_EMAIL_TEMPLATES)),
-                    (enabled) -> PatchSettings.setEnabled(PatchSettings.OPEN_EMAIL_TEMPLATES, enabled));
+        SectionCards<OutlookSection> cards = new SectionCards<>(this, OutlookSection.class);
+        for (OutlookSwitch patchSwitch : OutlookSwitch.values()) {
+            cards.addSwitch(patchSwitch.section, patchSwitch);
         }
         if (AppliedPatches.isApplied(AppliedPatches.SUMMARIZE_MESSAGES_WITH_AI)) {
-            addProviderRows(this, mail);
+            addProviderRows(this, cards.card(OutlookSection.MAIL));
         }
-        addSection(column, "Mail", mail);
-
-        LinearLayout search = this.rows.card();
-        if (AppliedPatches.isApplied(AppliedPatches.SELECT_MULTIPLE_SEARCH_RESULTS)) {
-            this.rows.patchSwitchRow(search, PatchIcons.SEARCH,
-                    AppliedPatches.name(AppliedPatches.SELECT_MULTIPLE_SEARCH_RESULTS),
-                    SELECT_MULTIPLE_SEARCH_RESULTS_SUMMARY,
-                    PatchSettings.isEnabled(PatchSettings.SELECT_MULTIPLE_SEARCH_RESULTS),
-                    setting(PatchSettings.SELECT_MULTIPLE_SEARCH_RESULTS, RestartPolicy.LIVE,
-                            () -> PatchSettings.isEnabled(PatchSettings.SELECT_MULTIPLE_SEARCH_RESULTS)),
-                    (enabled) -> PatchSettings.setEnabled(PatchSettings.SELECT_MULTIPLE_SEARCH_RESULTS, enabled));
-        }
-        addSection(column, "Search", search);
-
-        LinearLayout app = this.rows.card();
-        if (AppliedPatches.isApplied(AppliedPatches.HIDE_COPILOT)) {
-            this.rows.patchSwitchRow(app, PatchIcons.COPILOT, AppliedPatches.name(AppliedPatches.HIDE_COPILOT),
-                    HIDE_COPILOT_SUMMARY, PatchSettings.isEnabled(PatchSettings.HIDE_COPILOT),
-                    setting(PatchSettings.HIDE_COPILOT, RestartPolicy.REQUIRED,
-                            () -> PatchSettings.isEnabled(PatchSettings.HIDE_COPILOT)),
-                    (enabled) -> saveOrRestore(PatchSettings.HIDE_COPILOT, enabled));
-        }
-        if (AppliedPatches.isApplied(AppliedPatches.ADD_UNREAD_SHORTCUT)) {
-            this.rows.patchSwitchRow(app, PatchIcons.SHORTCUT, AppliedPatches.name(AppliedPatches.ADD_UNREAD_SHORTCUT),
-                    ADD_UNREAD_SHORTCUT_SUMMARY, PatchSettings.isEnabled(PatchSettings.ADD_UNREAD_SHORTCUT),
-                    setting(PatchSettings.ADD_UNREAD_SHORTCUT, RestartPolicy.LIVE,
-                            () -> PatchSettings.isEnabled(PatchSettings.ADD_UNREAD_SHORTCUT)),
-                    (enabled) -> {
-                        PatchSettings.setEnabled(PatchSettings.ADD_UNREAD_SHORTCUT, enabled);
-                        PatchSettings.updateUnreadShortcut(this.activity);
-                    });
-        }
-        if (AppliedPatches.isApplied(AppliedPatches.MATERIAL3_LOADING_INDICATOR)) {
-            this.rows.patchSwitchRow(app, PatchIcons.PROGRESS_ACTIVITY,
-                    AppliedPatches.name(AppliedPatches.MATERIAL3_LOADING_INDICATOR),
-                    MATERIAL3_LOADING_INDICATOR_SUMMARY, PatchSettings.material3LoadingIndicator(),
-                    setting(PatchSettings.MATERIAL3_LOADING_INDICATOR, RestartPolicy.LIVE,
-                            PatchSettings::material3LoadingIndicator),
-                    (enabled) -> PatchSettings.setEnabled(PatchSettings.MATERIAL3_LOADING_INDICATOR, enabled));
-        }
-        addSection(column, "App", app);
-
-        LinearLayout navigation = this.rows.card();
+        LinearLayout navigation = cards.card(OutlookSection.BOTTOM_BAR);
         if (AppliedPatches.isApplied(AppliedPatches.HIDE_NAVIGATION_BUTTONS)) {
-            LinearLayout calendarRow = this.rows.switchRow(navigation, PatchIcons.CALENDAR, HIDE_CALENDAR_TAB_TITLE,
-                    HIDE_CALENDAR_TAB_SUMMARY, PatchSettings.hideCalendarTab(),
-                    setting(PatchSettings.HIDE_CALENDAR_TAB, RestartPolicy.REQUIRED,
-                            () -> PatchSettings.isEnabled(PatchSettings.HIDE_CALENDAR_TAB)),
-                    (enabled) -> saveOrRestore(PatchSettings.HIDE_CALENDAR_TAB, enabled));
-            LinearLayout appsRow = this.rows.switchRow(navigation, PatchIcons.APPS, HIDE_APPS_TAB_TITLE,
-                    HIDE_APPS_TAB_SUMMARY, PatchSettings.hideAppsTab(),
-                    setting(PatchSettings.HIDE_APPS_TAB, RestartPolicy.REQUIRED,
-                            () -> PatchSettings.isEnabled(PatchSettings.HIDE_APPS_TAB)),
-                    (enabled) -> saveOrRestore(PatchSettings.HIDE_APPS_TAB, enabled));
-            this.rows.switchRow(navigation, PatchIcons.NAVIGATION, HIDE_NAVIGATION_BAR_TITLE,
-                    HIDE_NAVIGATION_BAR_SUMMARY, PatchSettings.hideNavigationBar(),
-                    setting(PatchSettings.HIDE_NAVIGATION_BAR, RestartPolicy.REQUIRED,
-                            PatchSettings::hideNavigationBar),
-                    (enabled) -> {
-                        this.rows.setRowEnabled(calendarRow, !enabled);
-                        this.rows.setRowEnabled(appsRow, !enabled);
-                        saveOrRestore(PatchSettings.HIDE_NAVIGATION_BAR, enabled);
-                    });
-            this.rows.setRowEnabled(calendarRow, !PatchSettings.hideNavigationBar());
-            this.rows.setRowEnabled(appsRow, !PatchSettings.hideNavigationBar());
+            addNavigationButtonRows(navigation);
         }
-        addFloatingBarRows(this, navigation, () -> refreshContent(this.scroll));
-        addSection(column, "Bottom bar", navigation);
+        addFloatingBarRows(this, navigation);
+        return createSectionedContent(cards.sections(), this::confirmReset);
+    }
 
-        column.addView(this.rows.resetButton(this::confirmReset));
-
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+    private void addNavigationButtonRows(LinearLayout card) {
+        LinearLayout calendarRow = this.rows.switchRow(card, PatchIcons.CALENDAR, HIDE_CALENDAR_TAB_TITLE,
+                HIDE_CALENDAR_TAB_SUMMARY, PatchSettings.hideCalendarTab(),
+                setting(PatchSettings.HIDE_CALENDAR_TAB, RestartPolicy.REQUIRED,
+                        () -> PatchSettings.isEnabled(PatchSettings.HIDE_CALENDAR_TAB)),
+                (enabled) -> saveOrRestore(PatchSettings.HIDE_CALENDAR_TAB, enabled));
+        LinearLayout appsRow = this.rows.switchRow(card, PatchIcons.APPS, HIDE_APPS_TAB_TITLE, HIDE_APPS_TAB_SUMMARY,
+                PatchSettings.hideAppsTab(),
+                setting(PatchSettings.HIDE_APPS_TAB, RestartPolicy.REQUIRED,
+                        () -> PatchSettings.isEnabled(PatchSettings.HIDE_APPS_TAB)),
+                (enabled) -> saveOrRestore(PatchSettings.HIDE_APPS_TAB, enabled));
+        this.rows.switchRow(card, PatchIcons.NAVIGATION, HIDE_NAVIGATION_BAR_TITLE, HIDE_NAVIGATION_BAR_SUMMARY,
+                PatchSettings.hideNavigationBar(),
+                setting(PatchSettings.HIDE_NAVIGATION_BAR, RestartPolicy.REQUIRED, PatchSettings::hideNavigationBar),
+                (enabled) -> {
+                    this.rows.setRowEnabled(calendarRow, !enabled);
+                    this.rows.setRowEnabled(appsRow, !enabled);
+                    saveOrRestore(PatchSettings.HIDE_NAVIGATION_BAR, enabled);
+                });
+        this.rows.setRowEnabled(calendarRow, !PatchSettings.hideNavigationBar());
+        this.rows.setRowEnabled(appsRow, !PatchSettings.hideNavigationBar());
     }
 
     @Override
@@ -244,31 +155,19 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     static void addProviderRows(PatchesMenuScreen screen, LinearLayout card) {
     }
 
-    static void addFloatingBarRows(PatchesMenuScreen screen, LinearLayout card, Runnable refresh) {
-    }
-
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(this.rows.sectionHeader(title));
-        column.addView(card);
+    static void addFloatingBarRows(PatchesMenuScreen screen, LinearLayout card) {
     }
 
     private void confirmReset() {
-        AlertDialog confirmation = new AlertDialog.Builder(this.activity).setTitle("Reset to defaults?")
-            .setMessage(PatchesMenuText.RESET_DESCRIPTION)
-            .setNegativeButton("Cancel", null)
-            .setPositiveButton("Reset", (dialog, which) -> {
-                boolean saved = PatchSettings.resetToDefaults();
-                PatchSettings.updateUnreadShortcut(this.activity);
-                refreshContent(this.scroll);
-                if (saved) {
-                    requestRestartIfPending();
-                }
-            })
-            .create();
-        showConfirmation(confirmation);
+        boolean[] saved = new boolean[1];
+        confirmReset(() -> {
+            saved[0] = PatchSettings.resetToDefaults();
+            PatchSettings.updateUnreadShortcut(this.activity);
+        }, () -> refreshContent(this.scroll), () -> {
+            if (saved[0]) {
+                requestRestartIfPending();
+            }
+        });
     }
 
     private void saveOrRestore(String key, boolean enabled) {
@@ -282,11 +181,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     @Override
     protected void styleConfirmation(AlertDialog confirmation) {
         MaterialDialogStyle.apply(confirmation, this.style);
-    }
-
-    private void showConfirmation(AlertDialog confirmation) {
-        confirmation.show();
-        styleConfirmation(confirmation);
     }
 
     private void restartApp() {

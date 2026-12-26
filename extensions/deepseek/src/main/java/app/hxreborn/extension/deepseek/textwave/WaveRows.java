@@ -22,6 +22,7 @@ package app.hxreborn.extension.deepseek.textwave;
 
 import android.app.Activity;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.deepseek.settings.SpeedChoiceDialog;
@@ -47,13 +48,13 @@ public final class WaveRows {
         RestartSetting setting = menu.setting(PatchSettings.TEXT_WAVE_SPEED, RestartPolicy.LIVE,
                 () -> WaveSpeed.saved().key());
         String title = MenuStrings.text(activity, "hx_deepseek_wave_speed", TITLE);
-        menu.rows()
+        TextView value = menu.rows()
             .choiceRow(card, ICON, title, MenuStrings.text(activity, "hx_deepseek_wave_speed_description", DESCRIPTION),
-                    WaveSpeed.saved().label(activity), setting,
-                    (change) -> chooseSpeed(activity, menu, title, () -> {
+                    WaveSpeed.saved().label(activity), setting, (change) -> chooseSpeed(activity, menu, title, () -> {
                         refresh.run();
                         change.changed();
                     }));
+        menu.rows().showAsDefault(value, WaveSpeed.saved() == WaveSpeed.DEFAULT);
     }
 
     private static void chooseSpeed(Activity activity, PatchesMenuScreen menu, String title, Runnable onSaved) {

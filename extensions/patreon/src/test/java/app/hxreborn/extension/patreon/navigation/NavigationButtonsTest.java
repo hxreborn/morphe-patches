@@ -79,6 +79,12 @@ public final class NavigationButtonsTest {
         assertFalse(NavigationButtons.startsOnCommunity());
     }
 
+    @Test
+    public void feedDescriptionSaysWhenFeedStays() {
+        assertEquals("Removes Feed from the bottom bar unless Library and Community are hidden",
+                NavigationButtons.withFeedException("Removes Feed from the bottom bar."));
+    }
+
     private static final class Tab {
 
         private final String name;

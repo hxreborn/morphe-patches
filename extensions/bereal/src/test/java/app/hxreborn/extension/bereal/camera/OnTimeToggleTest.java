@@ -20,14 +20,17 @@
  */
 package app.hxreborn.extension.bereal.camera;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.robolectric.Shadows.shadowOf;
 
 import android.app.Activity;
 import android.os.Looper;
+import android.view.View;
 
 import app.hxreborn.extension.bereal.PatchSettings;
+import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.morphe.extension.shared.Utils;
 import org.junit.After;
 import org.junit.Before;
@@ -41,6 +44,8 @@ import org.robolectric.RuntimeEnvironment;
 public final class OnTimeToggleTest {
 
     private static final String VIEW_TAG = "hxreborn_on_time_toggle";
+
+    private static final int TOUCH_TARGET_DP = 48;
 
     private final Object cameraViewModel = new Object();
 
@@ -72,6 +77,20 @@ public final class OnTimeToggleTest {
         // then
         assertNotNull(camera.findViewById(android.R.id.content).findViewWithTag(VIEW_TAG));
         assertNull(dialog.findViewById(android.R.id.content).findViewWithTag(VIEW_TAG));
+    }
+
+    @Test
+    public void givesTheToggleAFullTouchTarget() {
+        // given
+        final Activity camera = Robolectric.buildActivity(Activity.class).setup().get();
+
+        // when
+        OnTimeToggle.cameraOpened(this.cameraViewModel, camera, this.cameraRoute);
+        shadowOf(Looper.getMainLooper()).idle();
+
+        // then
+        final View toggle = camera.findViewById(android.R.id.content).findViewWithTag(VIEW_TAG);
+        assertEquals(Dimensions.dp(camera, TOUCH_TARGET_DP), toggle.getLayoutParams().height);
     }
 
     @Test

@@ -164,6 +164,16 @@ public final class VpnSettings implements AppSettings {
     }
 
     @Override
+    public String generalSummary() {
+        return "Split tunneling, pause and prompts";
+    }
+
+    @Override
+    public String layoutSummary() {
+        return "Floating navigation bar settings";
+    }
+
+    @Override
     public boolean hasLayoutComponents() {
         return false;
     }

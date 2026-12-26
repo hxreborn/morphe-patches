@@ -21,7 +21,9 @@
 package app.hxreborn.extension.deepseek.whale;
 
 import android.app.Activity;
+import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.deepseek.settings.AppliedPatches;
@@ -30,6 +32,7 @@ import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 @SuppressWarnings("unused")
 public final class WhaleRows {
@@ -43,11 +46,12 @@ public final class WhaleRows {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.spinHomeWhaleName();
+        String name = AppliedPatches.name(AppliedPatches.SPIN_HOME_WHALE);
         String key = PatchSettings.SPIN_HOME_WHALE;
-        menu.rows()
+        View spin = menu.rows()
             .savedPatchSwitchRow(card, SPIN_ICON, name,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.spinHomeWhaleDescription()),
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.description(AppliedPatches.SPIN_HOME_WHALE)),
                     PatchSettings.isEnabled(key),
                     menu.setting(key, RestartPolicy.REQUIRED, () -> PatchSettings.isEnabled(key)),
                     (enabled) -> PatchSettings.setEnabled(key, enabled));
@@ -60,15 +64,16 @@ public final class WhaleRows {
         String title = MenuStrings.text(activity, "hx_deepseek_whale_speed_title", "Whale spin speed");
         RestartSetting speed = menu.setting(PatchSettings.WHALE_SPIN_SPEED, RestartPolicy.REQUIRED,
                 () -> WhaleSpeed.saved().key());
-        menu.rows()
+        TextView value = menu.rows()
             .choiceRow(card, SPEED_ICON, title,
                     MenuStrings.text(activity, "hx_deepseek_whale_speed_description", "Time for one full turn"),
-                    label(activity, WhaleSpeed.saved()), speed,
-                    (setting) -> dialog.show(title, labels, WhaleSpeed.saved().ordinal(),
-                            (index) -> WhaleSpeed.save(speeds[index]), () -> {
+                    label(activity, WhaleSpeed.saved()), speed, (setting) -> dialog.show(title, labels,
+                            WhaleSpeed.saved().ordinal(), (index) -> WhaleSpeed.save(speeds[index]), () -> {
                                 refresh.run();
                                 setting.changed();
                             }));
+        menu.rows().showAsDefault(value, WhaleSpeed.saved() == WhaleSpeed.DEFAULT);
+        menu.rows().requires(SettingsRows.lastRow(card), spin);
     }
 
     private static String label(Activity activity, WhaleSpeed speed) {

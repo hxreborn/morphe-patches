@@ -76,7 +76,6 @@ private val ICON_RESOURCES = arrayOf(
     "hx_proton_ic_progress_activity.xml",
     "hx_proton_ic_public.xml",
     "hx_proton_ic_remove_shopping_cart.xml",
-    "hx_proton_ic_restart_alt.xml",
     "hx_proton_ic_settings_ethernet.xml",
     "hx_proton_ic_share.xml",
     "hx_proton_ic_shield.xml",

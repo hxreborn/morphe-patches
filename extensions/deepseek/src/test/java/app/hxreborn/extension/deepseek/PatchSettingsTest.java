@@ -537,133 +537,22 @@ public final class PatchSettingsTest {
     public static final class AppliedEveryPatch {
 
         @Implementation
-        protected static boolean backgroundReplies() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean liftEditAndRegenerateLimits() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean animatedReplyTextWave() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean chatWallpaper() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean saveChatAsMarkdown() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean copyReplyReasoning() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean messageDetails() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean spinHomeWhale() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean disableRootChecks() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean disableUpdatePrompts() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean disableTracking() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean keepChatsOutOfTraining() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean removeModelSwitchSuggestions() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean showExpertAndVisionModels() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean liftAttachmentLimits() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean thinkingCodeCopy() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean standardHomeGreeting() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean removeAttachmentPromptSuggestions() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean amoledTheme() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean customAccentColor() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean autoContinue() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean loginScreenPatchesButton() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean attachLongPastedText() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean copyReplyAsMarkdown() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean swipeToOpenSettings() {
-            return true;
-        }
-
-        @Implementation
-        protected static boolean swipeUpForNewChat() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (List
+                .of(AppliedPatches.BACKGROUND_REPLIES, AppliedPatches.LIFT_EDIT_AND_REGENERATE_LIMITS,
+                        AppliedPatches.ANIMATED_REPLY_TEXT_WAVE, AppliedPatches.CHAT_WALLPAPER,
+                        AppliedPatches.SAVE_CHAT_AS_MARKDOWN, AppliedPatches.COPY_REPLY_REASONING,
+                        AppliedPatches.MESSAGE_DETAILS, AppliedPatches.SPIN_HOME_WHALE,
+                        AppliedPatches.DISABLE_ROOT_CHECKS, AppliedPatches.DISABLE_UPDATE_PROMPTS,
+                        AppliedPatches.DISABLE_TRACKING, AppliedPatches.KEEP_CHATS_OUT_OF_TRAINING,
+                        AppliedPatches.REMOVE_MODEL_SWITCH_SUGGESTIONS, AppliedPatches.SHOW_EXPERT_AND_VISION_MODELS,
+                        AppliedPatches.LIFT_ATTACHMENT_LIMITS, AppliedPatches.THINKING_CODE_COPY,
+                        AppliedPatches.STANDARD_HOME_GREETING, AppliedPatches.REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS,
+                        AppliedPatches.AMOLED_THEME, AppliedPatches.CUSTOM_ACCENT_COLOR, AppliedPatches.AUTO_CONTINUE,
+                        AppliedPatches.LOGIN_SCREEN_PATCHES_BUTTON, AppliedPatches.ATTACH_LONG_PASTED_TEXT,
+                        AppliedPatches.COPY_REPLY_AS_MARKDOWN, AppliedPatches.SWIPE_TO_OPEN_SETTINGS,
+                        AppliedPatches.SWIPE_UP_FOR_NEW_CHAT)
+                .contains(key)) ? key : null;
         }
 
     }
@@ -673,8 +562,8 @@ public final class PatchSettingsTest {
     public static final class AppliedMessageDetails {
 
         @Implementation
-        protected static boolean messageDetails() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.MESSAGE_DETAILS.equals(key)) ? key : null;
         }
 
     }
@@ -684,8 +573,8 @@ public final class PatchSettingsTest {
     public static final class AppliedCopyReplyReasoning {
 
         @Implementation
-        protected static boolean copyReplyReasoning() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.COPY_REPLY_REASONING.equals(key)) ? key : null;
         }
 
     }
@@ -695,8 +584,8 @@ public final class PatchSettingsTest {
     public static final class AppliedSaveChatAsMarkdown {
 
         @Implementation
-        protected static boolean saveChatAsMarkdown() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.SAVE_CHAT_AS_MARKDOWN.equals(key)) ? key : null;
         }
 
     }
@@ -706,8 +595,8 @@ public final class PatchSettingsTest {
     public static final class AppliedCopyReplyAsMarkdown {
 
         @Implementation
-        protected static boolean copyReplyAsMarkdown() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.COPY_REPLY_AS_MARKDOWN.equals(key)) ? key : null;
         }
 
     }
@@ -717,8 +606,8 @@ public final class PatchSettingsTest {
     public static final class AppliedLoginScreenButton {
 
         @Implementation
-        protected static boolean loginScreenPatchesButton() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.LOGIN_SCREEN_PATCHES_BUTTON.equals(key)) ? key : null;
         }
 
     }
@@ -728,8 +617,8 @@ public final class PatchSettingsTest {
     public static final class AppliedAutoContinue {
 
         @Implementation
-        protected static boolean autoContinue() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.AUTO_CONTINUE.equals(key)) ? key : null;
         }
 
     }
@@ -739,8 +628,8 @@ public final class PatchSettingsTest {
     public static final class AppliedTextWave {
 
         @Implementation
-        protected static boolean animatedReplyTextWave() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.ANIMATED_REPLY_TEXT_WAVE.equals(key)) ? key : null;
         }
 
     }
@@ -750,8 +639,8 @@ public final class PatchSettingsTest {
     public static final class AppliedAmoledTheme {
 
         @Implementation
-        protected static boolean amoledTheme() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.AMOLED_THEME.equals(key)) ? key : null;
         }
 
     }
@@ -824,8 +713,8 @@ public final class PatchSettingsTest {
     public static final class AppliedCustomAccentColor {
 
         @Implementation
-        protected static boolean customAccentColor() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.CUSTOM_ACCENT_COLOR.equals(key)) ? key : null;
         }
 
     }
@@ -835,8 +724,8 @@ public final class PatchSettingsTest {
     public static final class AppliedSwipeToOpenSettings {
 
         @Implementation
-        protected static boolean swipeToOpenSettings() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.SWIPE_TO_OPEN_SETTINGS.equals(key)) ? key : null;
         }
 
     }
@@ -846,8 +735,8 @@ public final class PatchSettingsTest {
     public static final class AppliedSwipeUpForNewChat {
 
         @Implementation
-        protected static boolean swipeUpForNewChat() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.SWIPE_UP_FOR_NEW_CHAT.equals(key)) ? key : null;
         }
 
     }
@@ -857,8 +746,8 @@ public final class PatchSettingsTest {
     public static final class AppliedDisableRootChecks {
 
         @Implementation
-        protected static boolean disableRootChecks() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.DISABLE_ROOT_CHECKS.equals(key)) ? key : null;
         }
 
     }
@@ -868,8 +757,8 @@ public final class PatchSettingsTest {
     public static final class AppliedDisableUpdatePrompts {
 
         @Implementation
-        protected static boolean disableUpdatePrompts() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.DISABLE_UPDATE_PROMPTS.equals(key)) ? key : null;
         }
 
     }
@@ -879,8 +768,8 @@ public final class PatchSettingsTest {
     public static final class AppliedDisableTracking {
 
         @Implementation
-        protected static boolean disableTracking() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.DISABLE_TRACKING.equals(key)) ? key : null;
         }
 
     }
