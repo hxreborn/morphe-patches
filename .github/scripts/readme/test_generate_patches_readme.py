@@ -10,12 +10,15 @@ from datetime import datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from versions import OFF_PLAY_PAGES
+
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = ROOT / ".github/scripts/readme/generate_patches_readme.py"
 ICON_SWITCH = re.compile(r"^INCLUDE_APP_ICONS = (True|False)$", re.MULTILINE)
 PLAY_STORE_ICON_HOST = "publicmetadata.co.uk"
 OVERRIDE_ICON_PACKAGE = "com.unbrokensoftware.launchbox"
-OVERRIDE_ICON_HOST = "launchbox-app.com"
+OVERRIDE_ICON_HOST = "launchbox-app.com/apple-touch-icon"
 RAW_OVERRIDE_ICON_HOST = "raw.githubusercontent.com/QuantumBadger"
 YUKA_HEADING_ANCHOR = "yuka-ioyukaandroid"
 UNIVERSAL_HEADING_ANCHOR = "universal"
@@ -137,6 +140,11 @@ with tempfile.TemporaryDirectory() as temp:
     names = [unescape(INDEX_NAME.search(row[1]).group(1)) for row in rows]
     packages = [match.group(1) for row in rows if (match := INDEX_CODE.search(row[4]))]
     versions = [", ".join(INDEX_CODE.findall(row[3])) for row in rows]
+    store_links = [link for row in rows if (link := re.search(r"`\]\(([^ )]+)", row[4]))]
+    assert len(store_links) == app_count, len(store_links)
+    off_play = {link.group(1) for link in store_links if not link.group(1).startswith("https://play.google.com/")}
+    listed_packages = {pkg["packageName"] for patch in data["patches"] for pkg in patch.get("compatiblePackages") or []}
+    assert off_play == {page for package, page in OFF_PLAY_PAGES.items() if package in listed_packages}, off_play
     assert max(map(len, names)) <= 20 and max(map(len, packages)) <= 24, (max(names, key=len), max(packages, key=len))
     assert all(len(version) <= 16 or ", " not in version for version in versions), max(versions, key=len)
     assert '[**Audiobook Unlimited…**](PATCHES.md#' in readme and ' "Audiobook Unlimited for Kindle")' in readme

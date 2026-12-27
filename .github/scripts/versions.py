@@ -30,6 +30,14 @@ APK_VERSION_URLS = {
         "symfonium-music-player-cast-android-tv-15-1-0-tv-release/"
     ),
 }
+OFF_PLAY_PAGES = {
+    "ch.protonvpn.android.reproducible": "https://f-droid.org/packages/ch.protonvpn.android.reproducible/",
+    "com.michaldrabik.showly_oss": "https://github.com/1RandomDev/showly-oss/releases",
+    "com.phlox.simpleserver.marketless": "https://shttps.phlox.dev/releases/",
+    "com.unbrokensoftware.launchbox": "https://www.launchbox-app.com/android/download",
+    "org.quantumbadger.redreaderalpha": "https://redreader.org/alpha/",
+    "proton.android.pass.fdroid": "https://f-droid.org/packages/proton.android.pass.fdroid/",
+}
 BUILD_TAG = re.compile(r"(?<![a-z0-9])(arm64(-v8a)?|armeabi(-v7a)?|armv7|x86(_64)?|tv|universal)(?![a-z0-9])")
 
 

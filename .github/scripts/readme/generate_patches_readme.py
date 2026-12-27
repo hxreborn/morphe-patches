@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import readme_graphics
-from versions import APK_DOWNLOAD_WARNING, APK_VERSION_URLS
+from versions import APK_DOWNLOAD_WARNING, APK_VERSION_URLS, OFF_PLAY_PAGES
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "release"))
 from changelog_apps import Apps
@@ -519,8 +519,9 @@ def index_row(index, app_name, package_name, count, labels):
     if INCLUDE_APP_ICONS and package_name:
         app_cell = f"{app_icon(package_name, 24)} {app_cell}"
     package = shortened(package_name, INDEX_PACKAGE_CHARS)
+    store_page = OFF_PLAY_PAGES.get(package_name, f"https://play.google.com/store/apps/details?id={package_name}")
     package_cell = (
-        f"[`{escape(package, quote=False)}`](https://play.google.com/store/apps/details?id={package_name}{hover_title(package_name, package)})"
+        f"[`{escape(package, quote=False)}`]({store_page}{hover_title(package_name, package)})"
         if package_name
         else "-"
     )
