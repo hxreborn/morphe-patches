@@ -37,7 +37,7 @@ private fun MutableMethod.returnBoolean(value: Boolean) {
 @Suppress("unused")
 val unlockPremiumPatch = patch(
     name = "Unlock premium",
-    description = "Unlocks full-length playback and VIP titles, and removes region blocks.",
+    description = "Unlocks full-length playback and VIP titles, and removes region blocks and the Premium button, card and promo banner on Home.",
 ) {
     dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.MOVIEBOX_TV)
@@ -58,5 +58,6 @@ val unlockPremiumPatch = patch(
         vipGetters.forEach { it.method.returnBoolean(it.classDef.type in accountBeans) }
         VipHeadersFingerprint.method.returnEarly()
         RegionBlockFingerprint.method.returnBoolean(false)
+        hidePremiumOffers()
     }
 }
