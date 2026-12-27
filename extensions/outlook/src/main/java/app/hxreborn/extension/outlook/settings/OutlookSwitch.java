@@ -31,6 +31,10 @@ enum OutlookSwitch implements PatchSwitch {
             PatchIcons.UNREAD, RestartPolicy.LIVE,
             "Opening a message, or flagging or moving it from the reading pane, leaves it unread"),
 
+    MOVE_ACTION_BUTTONS_TO_TOP(OutlookSection.MAIL, AppliedPatches.MOVE_ACTION_BUTTONS_TO_TOP,
+            PatchSettings.MOVE_ACTION_BUTTONS_TO_TOP, PatchIcons.ACTION_BUTTONS, RestartPolicy.REQUIRED,
+            "Shows Delete, Archive and the other buttons at the top when reading or selecting emails"),
+
     REMOVE_INBOX_ADS(OutlookSection.MAIL, AppliedPatches.REMOVE_INBOX_ADS, PatchSettings.REMOVE_INBOX_ADS,
             PatchIcons.ADS, RestartPolicy.REQUIRED, "Removes sponsored messages from Focused and Other"),
 

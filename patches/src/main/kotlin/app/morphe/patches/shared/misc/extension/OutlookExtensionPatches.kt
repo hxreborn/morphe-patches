@@ -28,6 +28,11 @@ internal val outlookHideNavigationButtonsExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/outlook-hide-navigation-buttons.mpe")
 }
 
+internal val outlookTopActionBarExtensionPatch = patch {
+    dependsOn(outlookSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/outlook-top-action-bar.mpe")
+}
+
 internal val outlookUnreadShortcutExtensionPatch = patch {
     dependsOn(outlookSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/outlook-unread-shortcut.mpe")
