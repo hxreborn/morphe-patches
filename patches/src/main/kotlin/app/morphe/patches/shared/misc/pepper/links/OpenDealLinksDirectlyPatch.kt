@@ -18,7 +18,19 @@ import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/pepper/links/DealLinkResolver;"
-private const val FIRST_PARTY_DOMAINS = "pepperdeals.com,chollometro.com"
+
+private val firstPartyDomains = listOf(
+    "chollometro.com",
+    "dealabs.com",
+    "hotukdeals.com",
+    "mydealz.de",
+    "pepper.com",
+    "pepper.pl",
+    "pepperdeals.com",
+    "pepperdeals.se",
+    "preisjaeger.at",
+    "promodescuentos.com",
+).joinToString(",")
 
 @Suppress("unused")
 val openDealLinksDirectlyPatch: Patch = patch(
@@ -33,7 +45,7 @@ val openDealLinksDirectlyPatch: Patch = patch(
             addInstructions(
                 0,
                 """
-                    const-string v0, "$FIRST_PARTY_DOMAINS"
+                    const-string v0, "$firstPartyDomains"
                     invoke-static { p0, p1, v0 }, $EXTENSION_CLASS->openDirectly(Landroid/content/Context;Landroid/net/Uri;Ljava/lang/String;)Z
                     move-result v0
                     if-eqz v0, :open_natively

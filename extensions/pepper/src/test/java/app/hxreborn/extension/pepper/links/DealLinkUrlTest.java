@@ -29,7 +29,8 @@ import org.junit.Test;
 
 public final class DealLinkUrlTest {
 
-    private static final String DOMAINS = "pepperdeals.com,chollometro.com";
+    private static final String DOMAINS = "chollometro.com,dealabs.com,hotukdeals.com,mydealz.de,pepper.com,pepper.pl,"
+            + "pepperdeals.com,pepperdeals.se,preisjaeger.at,promodescuentos.com";
 
     private static final String VISIT_LINK = "https://www.pepperdeals.com/visit/thread/18287?API=true";
 
@@ -41,6 +42,13 @@ public final class DealLinkUrlTest {
     public void recognisesAVisitLinkOnAFirstPartyHost() {
         assertTrue(DealLinkUrl.isVisitLink(VISIT_LINK, DOMAINS));
         assertTrue(DealLinkUrl.isVisitLink("https://www.chollometro.com/visit/thread/7", DOMAINS));
+        assertTrue(DealLinkUrl.isVisitLink("https://www.mydealz.de/visit/thread/7?API=true", DOMAINS));
+    }
+
+    @Test
+    public void recognisesTheRegionalPepperHosts() {
+        assertTrue(DealLinkUrl.isVisitLink("https://nl.pepper.com/visit/thread/431575?API=true", DOMAINS));
+        assertTrue(DealLinkUrl.isFirstParty("https://path-nl.pepper.com/pepper-nl/redirect?product=1", DOMAINS));
     }
 
     @Test
