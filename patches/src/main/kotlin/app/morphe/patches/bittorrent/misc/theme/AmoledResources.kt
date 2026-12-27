@@ -11,7 +11,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.decode
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.resourceFile
-import app.morphe.util.getNode
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
@@ -160,11 +160,7 @@ internal fun addAmoledResources(darkDrawables: Set<String>, settingsActivity: St
         nextRow.parentNode.insertBefore(entryChevron, nextRow)
     }
     document("AndroidManifest.xml").use { document ->
-        val activity = document.createElement("activity")
-        activity.setAttribute("android:name", settingsActivity)
-        activity.setAttribute("android:exported", "false")
-        activity.setAttribute("android:theme", "@style/$SETTINGS_STYLE")
-        document.getNode("application").appendChild(activity)
+        document.addPrivateActivity(settingsActivity, "@style/$SETTINGS_STYLE")
     }
     return resources
 }

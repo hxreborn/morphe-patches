@@ -21,6 +21,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
@@ -29,7 +30,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.viberSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -97,12 +97,7 @@ internal val patchesSettingsPatch = patch {
                 screen.insertBefore(row, screen.firstChild)
             }
             document("AndroidManifest.xml").use { document ->
-                val application = document.getElementsByTagName("application").item(0) as Element
-                val activity = document.createElement("activity")
-                activity.setAttribute("android:name", ACTIVITY)
-                activity.setAttribute("android:exported", "false")
-                activity.setAttribute("android:theme", ACTIVITY_THEME)
-                application.appendChild(activity)
+                document.addPrivateActivity(ACTIVITY, ACTIVITY_THEME)
             }
             val icons = mapOf(
                 "remove_chat_payments" to "money_off",

@@ -8,10 +8,10 @@
 package app.morphe.patches.keepa.misc.wishlist
 
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patches.keepa.misc.addPrivateActivity
 import app.morphe.patches.keepa.misc.keepaHostedComponents
 import app.morphe.patches.keepa.misc.settings.markPatchApplied
 import app.morphe.patches.keepa.misc.settings.patchesSettingsPatch
@@ -19,6 +19,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.keepaWishlistSyncExtensionPatch
 import app.morphe.patches.shared.misc.extension.readBundledText
 import app.morphe.patches.shared.misc.hostedcomponents.licenseCheckActivityHost
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.smali.forwardStub
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
@@ -66,6 +67,6 @@ val amazonWishlistSyncPatch: Patch = patch(
     }
 
     finalize {
-        addPrivateActivity(WISHLIST_ACTIVITY, "@style/$WISHLIST_THEME_NAME")
+        document("AndroidManifest.xml").use { it.addPrivateActivity(WISHLIST_ACTIVITY, "@style/$WISHLIST_THEME_NAME") }
     }
 }

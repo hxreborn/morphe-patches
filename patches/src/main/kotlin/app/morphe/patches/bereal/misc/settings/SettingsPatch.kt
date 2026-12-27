@@ -25,6 +25,7 @@ import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
 import app.morphe.patches.shared.misc.hostedcomponents.googleSignInActivityHost
 import app.morphe.patches.shared.misc.hostedcomponents.licenseCheckActivityHost
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.returnTrueFrom
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
@@ -33,7 +34,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.berealContactsPermissionExtensionPatch
 import app.morphe.patches.shared.misc.extension.berealDataCollectionExtensionPatch
 import app.morphe.patches.shared.misc.extension.berealSettingsExtensionPatch
@@ -110,26 +110,10 @@ internal val settingsPatch = patch {
         patch {
             finalize {
                 document("AndroidManifest.xml").use { document ->
-                    val application = document.getElementsByTagName("application").item(0) as Element
-                    val activity = document.createElement("activity")
-                    activity.setAttribute("android:name", SETTINGS_ACTIVITY_CLASS)
-                    activity.setAttribute("android:exported", "false")
-                    activity.setAttribute("android:theme", "@android:style/Theme.DeviceDefault.NoActionBar")
-                    application.appendChild(activity)
-
-                    val picker = document.createElement("activity")
-                    picker.setAttribute("android:name", GALLERY_PICKER_ACTIVITY_CLASS)
-                    picker.setAttribute("android:exported", "false")
-                    picker.setAttribute("android:excludeFromRecents", "true")
-                    picker.setAttribute("android:theme", "@android:style/Theme.Translucent.NoTitleBar")
-                    application.appendChild(picker)
-
-                    val retakes = document.createElement("activity")
-                    retakes.setAttribute("android:name", RETAKE_COUNT_ACTIVITY_CLASS)
-                    retakes.setAttribute("android:exported", "false")
-                    retakes.setAttribute("android:excludeFromRecents", "true")
-                    retakes.setAttribute("android:theme", "@android:style/Theme.Translucent.NoTitleBar")
-                    application.appendChild(retakes)
+                    document.addPrivateActivity(SETTINGS_ACTIVITY_CLASS, "@android:style/Theme.DeviceDefault.NoActionBar")
+                    listOf(GALLERY_PICKER_ACTIVITY_CLASS, RETAKE_COUNT_ACTIVITY_CLASS).forEach { name ->
+                        document.addPrivateActivity(name, "@android:style/Theme.Translucent.NoTitleBar", excludeFromRecents = true)
+                    }
                 }
             }
         },

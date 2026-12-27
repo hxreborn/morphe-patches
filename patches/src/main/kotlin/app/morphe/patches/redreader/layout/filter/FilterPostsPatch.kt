@@ -19,6 +19,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
@@ -26,7 +27,6 @@ import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.redreaderSettingsExtensionPatch
 import app.morphe.patches.shared.misc.fillPatchNameIfPresent
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
@@ -65,12 +65,7 @@ private val filterResourcesPatch = patch {
             mapOf("settingsTheme" to SETTINGS_THEME),
         )
         val packageName = document("AndroidManifest.xml").use { document ->
-            val application = document.getElementsByTagName("application").item(0) as Element
-            val activity = document.createElement("activity")
-            activity.setAttribute("android:name", SETTINGS_ACTIVITY)
-            activity.setAttribute("android:exported", "false")
-            activity.setAttribute("android:theme", "@style/$SETTINGS_THEME")
-            application.appendChild(activity)
+            document.addPrivateActivity(SETTINGS_ACTIVITY, "@style/$SETTINGS_THEME")
             document.documentElement.getAttribute("package")
         }
         document("res/xml/prefs_root.xml").use { document ->

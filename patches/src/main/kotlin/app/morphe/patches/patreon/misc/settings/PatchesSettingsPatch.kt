@@ -24,6 +24,7 @@ import app.morphe.patches.shared.misc.fillPatchDetails
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.returnTrueFrom
 import app.morphe.patches.shared.misc.smali.addMethod
@@ -39,7 +40,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstructio
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.logging.Logger
-import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.patreonSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
@@ -156,12 +156,7 @@ internal val patchesSettingsPatch = patch {
             }
             finalize {
                 document("AndroidManifest.xml").use { document ->
-                    val application = document.getElementsByTagName("application").item(0) as Element
-                    val activity = document.createElement("activity")
-                    activity.setAttribute("android:name", SETTINGS_ACTIVITY_CLASS)
-                    activity.setAttribute("android:exported", "false")
-                    activity.setAttribute("android:theme", "@android:style/Theme.DeviceDefault.NoActionBar")
-                    application.appendChild(activity)
+                    document.addPrivateActivity(SETTINGS_ACTIVITY_CLASS, "@android:style/Theme.DeviceDefault.NoActionBar")
                 }
             }
         },

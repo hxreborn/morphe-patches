@@ -28,6 +28,7 @@ import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
 import app.morphe.patches.shared.misc.hostedcomponents.addStyle
 import app.morphe.patches.shared.misc.hostedcomponents.replaceThemeStub
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
@@ -109,11 +110,7 @@ private val featureActivitiesPatch = patch {
         document("AndroidManifest.xml").use { document ->
             val application = document.getElementsByTagName("application").item(0) as Element
             featureActivities.distinct().forEach { name ->
-                val activity = document.createElement("activity")
-                activity.setAttribute("android:name", name)
-                activity.setAttribute("android:exported", "false")
-                activity.setAttribute("android:theme", "@style/$ACTIVITY_STYLE")
-                application.appendChild(activity)
+                document.addPrivateActivity(name, "@style/$ACTIVITY_STYLE")
             }
             val provider = document.createElement("provider")
             provider.setAttribute("android:name", EXPORT_FILE_PROVIDER)

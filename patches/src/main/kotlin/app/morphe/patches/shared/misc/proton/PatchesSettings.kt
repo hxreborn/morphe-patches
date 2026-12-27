@@ -25,6 +25,7 @@ import app.morphe.patcher.resource.hasResourceId
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.ResourceGroup
@@ -34,7 +35,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.logging.Logger
-import org.w3c.dom.Element
 
 private val logger = Logger.getLogger("PatchesSettings")
 
@@ -122,12 +122,7 @@ internal fun patchesSettingsActivityPatch(
         patch {
             finalize {
                 document("AndroidManifest.xml").use { document ->
-                    val application = document.getElementsByTagName("application").item(0) as Element
-                    val activity = document.createElement("activity")
-                    activity.setAttribute("android:name", SETTINGS_ACTIVITY_CLASS)
-                    activity.setAttribute("android:exported", "false")
-                    activity.setAttribute("android:theme", themeStyle)
-                    application.appendChild(activity)
+                    document.addPrivateActivity(SETTINGS_ACTIVITY_CLASS, themeStyle)
                 }
             }
         },
