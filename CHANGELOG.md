@@ -97,7 +97,7 @@
 ### Updated App Support
 
 * **BeReal:** add support for `3.105.1` ([dc615c7](https://github.com/hxreborn/morphe-patches/commit/dc615c7303cf988d852c48c2182e72b06bea5afd))
-* **DeepSeek:** add support for `2.11.1` ([00a5572](https://github.com/hxreborn/morphe-patches/commit/00a5572f4c7808e54de1689ce6b06f9377fc4cb3)), closes [#1669](https://github.com/hxreborn/morphe-patches/issues/1669)
+* **DeepSeek, DSeek:** add support for `2.11.1` ([00a5572](https://github.com/hxreborn/morphe-patches/commit/00a5572f4c7808e54de1689ce6b06f9377fc4cb3)), closes [#1669](https://github.com/hxreborn/morphe-patches/issues/1669)
 * **Hidden Settings:** add support for `7.50` ([6caef89](https://github.com/hxreborn/morphe-patches/commit/6caef8914af7281a33d7c5ea5303f4c9f7d912ba))
 
 ## [1.113.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.113.0-dev.6...v1.113.0-dev.7) (2026-12-26)
