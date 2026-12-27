@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.candycrushsaga.serverresponse;
 
+import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -231,6 +232,25 @@ public class ServerResponsesTest {
         Assert.assertEquals(response.replace("\"episode_race\",\"enabled\":true", "\"episode_race\",\"enabled\":false"),
                 ServerResponses.edit(response, Collections.singletonMap("1", "UopFeatureStatusApi.getAllPlugins"),
                         Collections.singleton("episode_race")));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    public void disableWeeklyContestAndExpeditions() throws JSONException, ReflectiveOperationException {
+        String weeklyContest = "{\"name\":\"weekly_race_ol\",\"featureId\":170099,\"enabled\":true,"
+                + "\"payload\":\"{\\\"wc_eventmodule_enabled\\\":true}\",\"strategy\":\"runtime\"}";
+        String expeditions = "{\"name\":\"expeditions\",\"featureId\":170146,\"enabled\":true,"
+                + "\"payload\":\"{\\\"fetch_meta_enabled\\\":true}\",\"strategy\":\"startup\"}";
+        String dailyStamps = "{\"name\":\"dailystamp\",\"featureId\":170007,\"enabled\":true,"
+                + "\"strategy\":\"runtime\"}";
+        String response = "[{\"id\":1,\"result\":[" + weeklyContest + "," + expeditions + "," + dailyStamps + "]}]";
+        Field eventPlugins = ServerResponses.class.getDeclaredField("EVENT_PLUGINS");
+        eventPlugins.setAccessible(true);
+        String edited = ServerResponses.edit(response,
+                Collections.singletonMap("1", "UopFeatureStatusApi.getAllPlugins"),
+                (Set<String>) eventPlugins.get(null));
+        Assert.assertEquals(response.replace("170099,\"enabled\":true", "170099,\"enabled\":false")
+            .replace("170146,\"enabled\":true", "170146,\"enabled\":false"), edited);
     }
 
     @Test
