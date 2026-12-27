@@ -149,6 +149,27 @@ public final class WishlistActivityTest {
     }
 
     @Test
+    public void aSyncGoesOnWhenTheScreenIsRecreated() throws JSONException {
+        // given
+        this.store.selectList(new Wishlist(1, "LIST000001", "Gifts", 0));
+        List<String> requests = new ArrayList<>();
+        WishlistBridge.connect(requests::add);
+        ActivityController<WishlistActivity> controller = Robolectric.buildActivity(WishlistActivity.class).setup();
+        click(controller.get(), "Sync now");
+
+        // when
+        controller.recreate();
+
+        // then
+        assertTrue(WishlistSync.isSyncing());
+        assertTrue(ViewTexts.texts(controller.get()).containsAll(List.of("Syncing", "Stop")));
+        assertEquals(1, requests.size());
+        WishlistBridge.answer(new JSONObject(requests.get(0)).getString("id"), "{\"refused\":\"busy\"}");
+        assertTrue(ViewTexts.texts(controller.get())
+            .containsAll(List.of("Sync now", "Keepa asks to wait. Try again later")));
+    }
+
+    @Test
     public void theScreenGoesBackToKeepaWhenAndroidRestoresItFirst() {
         WishlistBridge.connect(null);
 

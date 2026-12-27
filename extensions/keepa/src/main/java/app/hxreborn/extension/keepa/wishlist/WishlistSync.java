@@ -49,11 +49,11 @@ final class WishlistSync implements ReadListener {
 
     private final WishlistStore store;
 
-    private final SyncListener listener;
-
     private final Map<String, String> pending = new LinkedHashMap<>();
 
     private final List<AddedProduct> addedBySync = new ArrayList<>();
+
+    private SyncListener listener;
 
     private Wishlist list;
 
@@ -101,6 +101,10 @@ final class WishlistSync implements ReadListener {
 
     static boolean isSyncing() {
         return running && !stopping;
+    }
+
+    void setListener(SyncListener listener) {
+        this.listener = listener;
     }
 
     void setDropPercent(int percent) {

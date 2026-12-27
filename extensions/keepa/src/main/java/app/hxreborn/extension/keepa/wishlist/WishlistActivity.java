@@ -93,6 +93,16 @@ public final class WishlistActivity extends Activity implements SyncListener {
         View header = this.views.header(text("hx_keepa_menu_wishlist", "Amazon wishlist"), text("hx_menu_back", "Back"),
                 this::finish);
         setContentView(new KeepaScreen(this.views, header, this.scroll, this.syncButton).createContent());
+        this.sync = (WishlistSync) getLastNonConfigurationInstance();
+        if (this.sync != null) {
+            this.sync.setListener(this);
+            render();
+        }
+    }
+
+    @Override
+    public Object onRetainNonConfigurationInstance() {
+        return this.sync;
     }
 
     @Override
@@ -120,7 +130,7 @@ public final class WishlistActivity extends Activity implements SyncListener {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (this.sync != null) {
+        if (this.sync != null && !isChangingConfigurations()) {
             this.sync.stop();
         }
         if (this.linkDialog != null) {
@@ -149,7 +159,7 @@ public final class WishlistActivity extends Activity implements SyncListener {
     }
 
     private void suspendKeepaInBackground() {
-        if (this.inBackground && !isFinishing()) {
+        if (this.inBackground && !isFinishing() && !isChangingConfigurations()) {
             WishlistBridge.suspendKeepa(WishlistBridge::send);
         }
     }
@@ -167,8 +177,8 @@ public final class WishlistActivity extends Activity implements SyncListener {
             Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
         } else {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LOCKED);
-            this.sync = new WishlistSync(list, SyncOptions.read(this), new WishlistReader(this), WishlistBridge::send,
-                    this.store, this);
+            this.sync = new WishlistSync(list, SyncOptions.read(this), new WishlistReader(getApplicationContext()),
+                    WishlistBridge::send, this.store, this);
             render();
             this.sync.start();
         }
