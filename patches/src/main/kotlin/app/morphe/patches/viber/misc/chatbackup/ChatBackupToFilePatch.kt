@@ -13,6 +13,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resource.resourceId
+import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -74,6 +77,22 @@ val chatBackupToFilePatch: Patch = patch(
                 return-object t0
             """,
             ExternalLabel("host_copy", hostCopy.instructions.first()),
+        )
+
+        start.addInstruction(0, "invoke-static { }, $CHAT_BACKUP_CLASS->clearCopyFailure()V")
+
+        val showMessage = BackupCompleteMessageFingerprint.matchAll()
+            .map { it.instructionMatches.last().methodReference }
+            .distinct()
+            .single()
+        showMessage.getMutableMethod().addInstructions(
+            0,
+            """
+                const t0, ${resourceId(ResourceType.STRING, BACKUP_COMPLETE_MESSAGE)}
+                const t1, ${resourceId(ResourceType.STRING, BACKUP_ERROR_MESSAGE)}
+                invoke-static { p2, t0, t1 }, $CHAT_BACKUP_CLASS->shownMessageId(III)I
+                move-result p2
+            """,
         )
 
         StartBackupStubFingerprint.method.addInstructions(
