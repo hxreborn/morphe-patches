@@ -224,13 +224,18 @@ withTimers('start point sent by the server releases the series', () => {
   assert.deepStrictEqual(chart.received.filter(message => message.m === 'replay_point').length, 1, 'page still gets the point');
 });
 
+const hoursFromPoint = hours => hours.map(hour => POINT + 1 + hour * 3600);
+
+function receiveCandles(chart, times) {
+  chart.receive('timescale_update', 'cs_1', { s1: { s: times.map((time, i) => ({ i, v: [time, 1, 1, 1, 1] })), t: 't1' } },
+    { index: 0, zoffset: 0, changes: times, marks: [], index_diff: [] });
+}
+
 function openReplayWithDrawing() {
   const chart = openReplayBeforeStartPoint();
   chart.send('replay_reset', 'rs_1', 'reset', POINT);
   mock.timers.tick(10);
-  const times = [-3, -2, -1, 0].map(hours => POINT + 1 + hours * 3600);
-  chart.receive('timescale_update', 'cs_1', { s1: { s: times.map((time, i) => ({ i, v: [time, 1, 1, 1, 1] })), t: 't1' } },
-    { index: 0, zoffset: 0, changes: times, marks: [], index_diff: [] });
+  receiveCandles(chart, hoursFromPoint([-3, -2, -1, 0]));
   chart.receive('du', 'cs_1', { pointset_1: DRAWING });
   return chart;
 }
@@ -330,6 +335,73 @@ withTimers('series removed before the start point is never requested', () => {
   chart.send('replay_reset', 'rs_1', 'reset', POINT);
   mock.timers.tick(60000);
   assert.deepStrictEqual(chart.sent('create_series', 'modify_series', 'remove_series'), []);
+});
+
+const hoursAround = hoursFromPoint([-3, -2, -1, 0, 1, 2, 3]);
+
+function receiveSeries(chart, times) {
+  receiveCandles(chart, times);
+  chart.receive('series_completed', 'cs_1', 's1', 'streaming', 't1');
+  mock.timers.tick(10);
+}
+
+function playHourlyReplay() {
+  const chart = openReplayBeforeStartPoint();
+  chart.send('replay_reset', 'rs_1', 'reset', POINT);
+  receiveSeries(chart, hoursAround);
+  chart.send('replay_start', 'rs_1', 'play', 1000);
+  mock.timers.tick(1000);
+  chart.received.length = 0;
+  return chart;
+}
+
+const replayMessages = messages => messages.filter(message => message.m.startsWith('replay_')).map(({ m, p }) => [m, ...p.slice(1)]);
+
+withTimers('a playing replay continues on the server after a switch to a daily chart', () => {
+  const chart = playHourlyReplay();
+  chart.send('modify_series', 'cs_1', 's1', 't2', 'sym_1', '1D', '');
+  mock.timers.tick(1000);
+  assert.deepStrictEqual(replayMessages(chart.received), [], 'replay does not end between the charts');
+  chart.send('replay_stop', 'rs_1', 'stop');
+  chart.send('replay_add_series', 'rs_1', 'daily', LIVE_SYMBOL, '1D');
+  chart.send('replay_start', 'rs_1', 'resume', 1000);
+  mock.timers.tick(5000);
+  assert.deepStrictEqual(replayMessages(chart.received), [['replay_ok', 'stop'], ['replay_point', POINT + 3600]]);
+  assert.deepStrictEqual(replayMessages(chart.sent('replay_stop', 'replay_reset', 'replay_start')),
+    [['replay_reset', 'hx_sync', POINT + 3600], ['replay_start', 'resume', 1000]]);
+});
+
+withTimers('a playing replay waits for the candles of the new resolution', () => {
+  const chart = playHourlyReplay();
+  chart.send('modify_series', 'cs_1', 's1', 't2', 'sym_1', '15', '');
+  mock.timers.tick(3000);
+  assert.deepStrictEqual(replayMessages(chart.received), []);
+  receiveSeries(chart, [2, 3, 4, 5, 6].map(quarters => POINT + 1 + quarters * 900));
+  mock.timers.tick(1000);
+  assert.deepStrictEqual(replayMessages(chart.received), [['replay_point', POINT + 3600 + 900]]);
+});
+
+withTimers('a switch to an hourly chart stops the replay that plays on the server', () => {
+  const chart = openChart();
+  chart.send('resolve_symbol', 'cs_1', 'sym_1', REPLAY_SYMBOL);
+  chart.send('replay_add_series', 'rs_1', 'daily', LIVE_SYMBOL, '1D');
+  chart.send('create_series', 'cs_1', 's1', 't1', 'sym_1', '1D', 300, '');
+  chart.send('replay_reset', 'rs_1', 'reset', POINT);
+  chart.send('replay_start', 'rs_1', 'play', 1000);
+  chart.send('replay_add_series', 'rs_1', 'hourly', LIVE_SYMBOL, '60');
+  chart.send('modify_series', 'cs_1', 's1', 't2', 'sym_1', '60', '');
+  chart.send('replay_stop', 'rs_1', 'stop');
+  chart.send('replay_start', 'rs_1', 'resume', 1000);
+  assert.deepStrictEqual(replayMessages(chart.sent('replay_stop', 'replay_start')),
+    [['replay_start', 'play', 1000], ['replay_stop', 'hx_sync']]);
+  chart.received.length = 0;
+  chart.receive('replay_point', 'rs_1', POINT + 86400);
+  chart.receive('replay_ok', 'rs_1', 'hx_sync');
+  chart.receive('replay_error', 'rs_1', 'hx_sync', 'nothing_to_stop', []);
+  receiveSeries(chart, hoursAround);
+  mock.timers.tick(990);
+  assert.deepStrictEqual(replayMessages(chart.received).filter(([method]) => method !== 'replay_ok' && method !== 'replay_resolutions'),
+    [['replay_point', POINT], ['replay_point', POINT + 3600]]);
 });
 
 function requestDepth() {

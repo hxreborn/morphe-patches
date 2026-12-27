@@ -96,6 +96,7 @@
     var chartResolutions = {};
     var depthRequests = {};
     var seriesAwaitingPoint = {};
+    var playingOnServer = {};
     var refusedPoints = {};
     var heldUpdates = [];
     var releaseTimer = null;
@@ -130,6 +131,7 @@
     function deleteReplaySession(session) {
       stopAutoplay(session);
       delete autoplayTimers[session];
+      delete playingOnServer[session];
       for (var id in seriesAwaitingPoint) {
         if (seriesAwaitingPoint[id].replaySession !== session) continue;
         requestLiveSeries(id);
@@ -229,10 +231,11 @@
     function filterIncoming(message, body) {
       var params = message.p;
       if (message.m === 'replay_point') {
+        if (autoplayTimers[params[0]]) return null;
         replayPoints[params[0]] = params[1];
         requestAwaitingSeries(params[0]);
       }
-      if (message.m === 'replay_ok' && params[1] === 'hx_sync') return null;
+      if ((message.m === 'replay_ok' || message.m === 'replay_error') && params[1] === 'hx_sync') return null;
       if (params && String(params[0]).indexOf(DEPTH_SESSION_PREFIX) === 0) {
         answerLocalDepth(params[0], message);
         return null;
@@ -309,6 +312,7 @@
     function stepSession(session) {
       if (!(session in autoplayTimers)) return;
       var charts = sessionCharts(session);
+      if (!charts.length || charts.some(function (chart) { return chart.cutSeriesPending; })) return;
       var cuts = charts.map(cutIndex);
       var next = Infinity;
       for (var c = 0; c < charts.length; c++) {
@@ -506,7 +510,17 @@
         deleteReplaySession(session);
         return body;
       }
-      if (!isLocalSession || !sessionCharts(session).length || LOCAL_COMMANDS.indexOf(method) < 0) return body;
+      var stopsLocalReplay = method === 'replay_stop' && !!autoplayTimers[session];
+      var handledLocally = isLocalSession && LOCAL_COMMANDS.indexOf(method) >= 0
+        && (sessionCharts(session).length > 0 || stopsLocalReplay);
+      if (method === 'replay_stop' && playingOnServer[session]) {
+        delete playingOnServer[session];
+        if (handledLocally) sendToServer('replay_stop', [session, 'hx_sync']);
+      }
+      if (!handledLocally) {
+        if (method === 'replay_start') playingOnServer[session] = true;
+        return body;
+      }
       deliverLater('replay_ok', [session, params[1]]);
       if (method !== 'replay_step') stopAutoplay(session);
       if (method === 'replay_step') {
@@ -540,6 +554,7 @@
       chartResolutions = {};
       depthRequests = {};
       seriesAwaitingPoint = {};
+      playingOnServer = {};
       takeHeldUpdates();
     });
     Object.defineProperty(socket, 'onmessage', {
