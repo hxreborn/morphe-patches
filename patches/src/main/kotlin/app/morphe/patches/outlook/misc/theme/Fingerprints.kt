@@ -178,3 +178,17 @@ internal object PillSwitchDefaultColorsFingerprint : Fingerprint(
     returnType = PILL_SWITCH_COLORS,
     parameters = listOf("L", "I"),
 )
+
+internal object MaterialYouSupportedFingerprint : Fingerprint(
+    definingClass = "Lcom/microsoft/office/outlook/uikit/util/MaterialYouUtils;",
+    name = "isMaterialYouSupported",
+    isStatic = true,
+    returnType = "Z",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(name = "MATERIAL_YOU_THEME", opcode = Opcode.SGET_OBJECT),
+        methodCall(name = "isFeatureOn", returnType = "Z", location = InstructionLocation.MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT, InstructionLocation.MatchAfterImmediately()),
+        fieldAccess(definingClass = "Landroid/os/Build\$VERSION;", name = "SDK_INT", opcode = Opcode.SGET),
+    ),
+)
