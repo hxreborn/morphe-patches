@@ -93,5 +93,19 @@ val muteBusinessChatsPatch: Patch = patch(
                 ExternalLabel("show", method.getInstruction(notSnoozed + 8)),
             )
         }
+        ServerMuteListFingerprint.match().apply {
+            val (_, muteStatus, _, mutedResult) = instructionMatches
+            val conversation = method.getInstruction<FiveRegisterInstruction>(muteStatus.index).registerC
+            val muted = method.getInstruction<OneRegisterInstruction>(mutedResult.index).registerA
+            method.addInstructions(
+                mutedResult.index + 1,
+                """
+                    invoke-virtual { v$conversation }, $CONVERSATION_ENTITY->getNotificationExpirationTime()J
+                    move-result-wide t0
+                    invoke-static { v$muted, t0, t1 }, $EXTENSION_CLASS_DESCRIPTOR->unmuteMissingFromServer(ZJ)Z
+                    move-result v$muted
+                """,
+            )
+        }
     }
 }

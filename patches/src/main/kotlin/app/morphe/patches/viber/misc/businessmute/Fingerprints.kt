@@ -14,6 +14,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 internal object BusinessChatInfoSectionsFingerprint : Fingerprint(
@@ -25,6 +26,19 @@ internal object BusinessChatInfoSectionsFingerprint : Fingerprint(
         fieldAccess(opcode = Opcode.SGET_OBJECT, type = "Lkotlin/enums/EnumEntries;"),
         methodCall(definingClass = "Ljava/util/List;", name = "contains"),
         methodCall(definingClass = "Ljava/util/Map;", name = "put"),
+    ),
+)
+
+internal const val CONVERSATION_ENTITY = "Lcom/viber/voip/feature/model/main/conversation/ConversationEntity;"
+
+internal object ServerMuteListFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/util/ArrayList;", "Lkotlin/coroutines/jvm/internal/ContinuationImpl;"),
+    filters = listOf(
+        string("Collection contains no element matching the predicate."),
+        methodCall(definingClass = CONVERSATION_ENTITY, name = "getNotificationStatusUnit"),
+        methodCall(parameters = listOf(), returnType = "Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
     ),
 )
 

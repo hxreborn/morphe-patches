@@ -28,6 +28,8 @@ import app.hxreborn.extension.viber.PatchSettings;
 @SuppressWarnings("unused")
 public final class BusinessChatInfo {
 
+    private static final long MUTED_FOREVER = -1;
+
     private BusinessChatInfo() {
     }
 
@@ -48,5 +50,15 @@ public final class BusinessChatInfo {
             shown.put(section, Boolean.TRUE);
         }
         return shown;
+    }
+
+    public static boolean unmuteMissingFromServer(boolean muted, long muteEndTime) {
+        return unmuteMissingFromServer(muted, muteEndTime, System.currentTimeMillis(),
+                PatchSettings.muteBusinessChats());
+    }
+
+    static boolean unmuteMissingFromServer(boolean muted, long muteEndTime, long now, boolean enabled) {
+        boolean muteStillRuns = muteEndTime == MUTED_FOREVER || muteEndTime > now;
+        return muted && !(enabled && muteStillRuns);
     }
 }

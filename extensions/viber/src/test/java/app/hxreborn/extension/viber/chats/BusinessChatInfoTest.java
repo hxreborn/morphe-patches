@@ -35,6 +35,8 @@ public class BusinessChatInfoTest {
 
     private static final Map<Object, Boolean> NO_SECTIONS = Collections.emptyMap();
 
+    private static final long NOW = 1_000;
+
     @Test
     public void showEverySectionOfTheHiddenInfoPage() {
         Map<Object, Boolean> shown = BusinessChatInfo.sections(NO_SECTIONS, ALL_SECTIONS, true);
@@ -53,5 +55,22 @@ public class BusinessChatInfoTest {
         Map<Object, Boolean> host = new LinkedHashMap<>();
 
         Assert.assertSame(host, BusinessChatInfo.sections(host, null, true));
+    }
+
+    @Test
+    public void keepRunningMuteMissingFromServer() {
+        Assert.assertFalse(BusinessChatInfo.unmuteMissingFromServer(true, -1, NOW, true));
+        Assert.assertFalse(BusinessChatInfo.unmuteMissingFromServer(true, NOW + 1, NOW, true));
+    }
+
+    @Test
+    public void endExpiredMuteMissingFromServer() {
+        Assert.assertTrue(BusinessChatInfo.unmuteMissingFromServer(true, NOW, NOW, true));
+    }
+
+    @Test
+    public void followServerMuteListWhenDisabled() {
+        Assert.assertTrue(BusinessChatInfo.unmuteMissingFromServer(true, -1, NOW, false));
+        Assert.assertFalse(BusinessChatInfo.unmuteMissingFromServer(false, 0, NOW, false));
     }
 }
