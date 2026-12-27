@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from changelog_apps import COMPATIBILITIES, Apps, git
 from closed_issues import REFERENCING, issue_subjects
 from versions import targets, tracked_version
 
@@ -38,12 +39,27 @@ def tag_targets(tag):
     return targets(json.loads(subprocess.check_output(["git", "show", f"{tag}:patches-list.json"], text=True)))
 
 
+@functools.cache
+def tag_apps(tag):
+    return Apps(json.loads(git("show", f"{tag}:patches-list.json")), git("show", f"{tag}:{COMPATIBILITIES}"))
+
+
+def linked_feature(scope, issue_title, repo, tag):
+    apps = tag_apps(tag)
+    app, patch = apps.split(scope)
+    app = apps.full_name(app)
+    names = sorted(apps.with_patch(app, patch), key=lambda name: (name not in issue_title, name.casefold()))
+    if not names:
+        return f"{patch} for {app}" if app in apps.names else patch
+    anchor = re.sub(r"[^a-z0-9]+", "-", f"{names[0]} {patch}".lower()).strip("-")
+    return f"[{patch}](https://github.com/{repo}/blob/{tag}/PATCHES.md#{anchor}) for {', '.join(names)}"
+
+
 def release_link(repo, tag):
     return f"[{tag}](https://github.com/{repo}/releases/tag/{tag})"
 
 
 def release_comment(issue, subjects, repo, tag):
-    url = f"https://github.com/{repo}"
     link = release_link(repo, tag)
     labels = issue["labels"]
     if "-dev." in tag:
@@ -62,12 +78,9 @@ def release_comment(issue, subjects, repo, tag):
     if {"feature", "enhancement"}.intersection(labels):
         features = []
         for subject in subjects:
-            scope = re.match(r"\w+\((.+?) - (.+?)\)!?:", subject)
+            scope = re.match(r"\w+\((.+? - .+?)\)!?:", subject)
             if scope:
-                anchor = re.sub(r"[^a-z0-9]+", "-", f"{scope[1]} {scope[2]}".lower()).strip("-")
-                feature = f"[{scope[2]}]({url}/blob/{tag}/PATCHES.md#{anchor})"
-                if scope[1] in tag_targets(tag):
-                    feature += f" for {scope[1]}"
+                feature = linked_feature(scope[1], issue["title"], repo, tag)
                 if feature not in features:
                     features.append(feature)
         feature = " and ".join(features) or "The requested feature"

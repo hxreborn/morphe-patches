@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import release_issues
+from changelog_apps import COMPATIBILITIES
 
 ROOT = Path(__file__).resolve().parents[3]
 REPO = "example/patches"
@@ -23,9 +24,16 @@ class ReleaseIssues(unittest.TestCase):
         git = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.hooksPath=/dev/null",
                "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false"]
         subprocess.run([*git, "init", "-q"], check=True)
-        manifest = {"patches": [{"compatiblePackages": [{"name": "Player", "targets": [{"version": "2.0"}]}]}]}
+        manifest = {"patches": [
+            {"name": name, "compatiblePackages": [{"name": app, "targets": [{"version": "2.0"}]} for app in apps]}
+            for name, apps in (("Skip ads", ["Player"]), ("Unlock premium", ["Reader: Books and News"]),
+                               ("Glass bar", ["Proton Mail", "Proton VPN"]), ("Guest mode", ["Proton VPN"]))]}
         Path("patches-list.json").write_text(json.dumps(manifest))
-        subprocess.run([*git, "add", "patches-list.json"], check=True)
+        Path(COMPATIBILITIES).parent.mkdir(parents=True)
+        Path(COMPATIBILITIES).write_text("".join(
+            f'    val {name.upper()} = Compatibility(\n        name = "Proton {name}",\n        targets = null,\n    )\n'
+            for name in ("Mail", "VPN")) + "    val PROTON_APPS = arrayOf(MAIL, VPN)\n")
+        subprocess.run([*git, "add", "."], check=True)
         for tag, subject, body in (
             ("v1.0.0", "fix(Reader - Sync): restore sync", "Fixes #1\nCloses #6\nCloses #7"),
             ("v2.0.0", "feat(Player - Skip ads): skip ads", "Closes #2\nFixes #3\nResolves #1300\nFixes example/other#5\nRefs #6\nRefs #2"),
@@ -125,6 +133,22 @@ class ReleaseIssues(unittest.TestCase):
         self.stable()
         self.assertNotIn(("comment", 1), self.commands)
         self.assertIn(("close", 1), self.commands)
+
+    def test_link_a_feature_to_an_app_that_has_it(self):
+        url = "https://github.com/example/patches/blob/v2.0.0/PATCHES.md"
+        for title, scope, feature in (
+            ("Add glass bar", "Proton - Glass bar", f"[Glass bar]({url}#proton-mail-glass-bar) for Proton Mail, Proton VPN"),
+            ("Proton VPN: glass bar", "Proton - Glass bar", f"[Glass bar]({url}#proton-vpn-glass-bar) for Proton VPN, Proton Mail"),
+            ("Guest mode", "Proton - Guest mode", f"[Guest mode]({url}#proton-vpn-guest-mode) for Proton VPN"),
+            ("Premium", "Reader - Unlock premium",
+             f"[Unlock premium]({url}#reader-books-and-news-unlock-premium) for Reader: Books and News"),
+            ("Menu", "Proton - Patches menu", "Patches menu"),
+            ("Menu", "Player - Patches menu", "Patches menu for Player"),
+        ):
+            with self.subTest(title=title, scope=scope):
+                issue = {"title": title, "labels": ["feature"]}
+                body = release_issues.release_comment(issue, [f"feat({scope}): add it"], REPO, "v2.0.0")
+                self.assertTrue(body.startswith(f"{feature} is available in the stable release"), body)
 
     def test_name_only_a_shipped_app_update_in_its_notice(self):
         for title in ("update(Player): Support 2.0", "[App Update]: Player 2.0", "update(Player): Support 3.0"):
