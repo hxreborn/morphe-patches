@@ -23,7 +23,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 private val WIDGET_PROMO_MESSAGE_TYPES = listOf(
     "WIDGET_PROMO_STREAK_DAY_1_TO_3",
     "REQUIRED_WIDGET_PROMO",
-    "WIDGET_VALUE_PROMO",
     "WIDGET_PROMO_NOTIFICATION_DISABLED_USER",
 )
 
