@@ -8,9 +8,12 @@
 package app.morphe.patches.protonpass.misc.upselling
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -76,9 +79,14 @@ internal fun darkWebMonitoringSectionFingerprint(stateType: String) = Fingerprin
     parameters = listOf("L", "L", stateType, "L", "I"),
 )
 
-internal fun sentinelUpsellRowFingerprint(stateType: String, paidFeatureField: String) = Fingerprint(
+internal object SentinelUpsellRowFingerprint : Fingerprint(
     filters = listOf(
-        fieldAccess(definingClass = stateType, name = paidFeatureField, type = "Z", opcode = Opcode.IGET_BOOLEAN),
+        fieldAccess(type = "Z", opcode = Opcode.IGET_BOOLEAN),
+        resourceLiteral(
+            ResourceType.STRING,
+            "security_center_home_row_sentinel_subtitle",
+            location = MatchAfterImmediately(),
+        ),
         methodCall(opcode = Opcode.INVOKE_STATIC_RANGE, returnType = "V"),
     ),
 )

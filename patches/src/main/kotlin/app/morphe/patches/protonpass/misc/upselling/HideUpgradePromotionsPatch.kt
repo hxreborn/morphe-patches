@@ -10,11 +10,9 @@ package app.morphe.patches.protonpass.misc.upselling
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.protonpass.misc.settings.patchesSettingsPatch
@@ -30,8 +28,6 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
 private const val ORIGINAL_UPGRADE_AVAILABLE_FIELD = "originalUpgradeAvailable"
@@ -39,8 +35,6 @@ private const val ACCESS_UPSELL = "Upsell"
 private const val ACCESS_HIDDEN = "Hidden"
 private const val DARK_WEB_LOADING = "FreeLoading"
 private const val DARK_WEB_NO_BREACHES = "FreeNoDataBreaches"
-private const val SENTINEL_STATE_TEXT = "SecurityCenterHomeState(isSentinelEnabled="
-private const val SENTINEL_PAID_FEATURE_LABEL = "isSentinelPaidFeature="
 private const val UPSELL_ONBOARDING_ROUTE_TEXT = "UpsellV2AndOnboarding"
 private const val ONBOARDING_ROUTE_TEXT = "OnBoarding"
 
@@ -158,24 +152,17 @@ private fun hideDarkWebMonitoringUpsell() {
 }
 
 private fun hideSentinelUpsellRow() {
-    val state = toStringFingerprint(SENTINEL_STATE_TEXT).matchOrNull() ?: return
-    val paidFeature = state.method.instructions.toList()
-        .dropWhile { (it as? ReferenceInstruction)?.reference.let { reference -> reference !is StringReference || !reference.string.contains(SENTINEL_PAID_FEATURE_LABEL) } }
-        .firstNotNullOfOrNull { (it as? ReferenceInstruction)?.takeIf { instruction -> instruction.opcode == Opcode.IGET_BOOLEAN }?.getReference<FieldReference>() }
-        ?: return
-    sentinelUpsellRowFingerprint(state.classDef.type, paidFeature.name).matchOrNull()?.run {
-        val (_, counterRowCall) = instructionMatches
-        val rowIndex = counterRowCall.index
-        method.addInstructions(
-            rowIndex,
-            """
-                invoke-static { }, $UPSELLING_VISIBILITY_CLASS->isHidden()Z
-                move-result t0
-                if-nez t0, :skip_row
-            """,
-            ExternalLabel("skip_row", rowIndex + 1),
-        )
-    }
+    val row = SentinelUpsellRowFingerprint.match()
+    val rowIndex = row.instructionMatches.last().index
+    row.method.addInstructions(
+        rowIndex,
+        """
+            invoke-static { }, $UPSELLING_VISIBILITY_CLASS->isHidden()Z
+            move-result t0
+            if-nez t0, :skip_row
+        """,
+        ExternalLabel("skip_row", rowIndex + 1),
+    )
 }
 
 private fun hideOnboardingUpsell() {
