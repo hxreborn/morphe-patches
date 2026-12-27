@@ -22,7 +22,7 @@
         }
     ],
     [
-        "@semantic-release/release-notes-generator", {
+        "./.github/scripts/release_notes.mjs", {
         "preset": "conventionalcommits",
         "presetConfig": {
             "types": [

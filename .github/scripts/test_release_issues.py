@@ -136,18 +136,21 @@ class ReleaseIssues(unittest.TestCase):
 
     def test_release_notes_name_only_closing_issues(self):
         script = """import { readFileSync } from 'node:fs'
-import { generateNotes } from '@semantic-release/release-notes-generator'
+import { generateNotes } from './.github/scripts/release_notes.mjs'
 const plugins = JSON.parse(readFileSync('.releaserc', 'utf8')).plugins
-const [, config] = plugins.find(entry => entry[0] === '@semantic-release/release-notes-generator')
+const [, config] = plugins.find(entry => entry[0] === './.github/scripts/release_notes.mjs')
 const messages = ['feat(Player - Skip ads): skip ads\\n\\nCloses #1', 'fix(Player): resume playback\\n\\nRefs #2',
   'feat(Reader - Sync): restore sync\\n\\nFixes #3\\nReferences #4', 'fix(Reader): load feeds\\n\\nRefs other/repo#5']
 process.stdout.write(await generateNotes(config, {
   commits: messages.map((message, index) => ({ hash: String(index).repeat(40), message })),
-  cwd: process.cwd(), env: {}, logger: { log() {} }, options: { repositoryUrl: 'https://github.com/example/patches' },
+  cwd: process.cwd(), env: process.env, stderr: process.stderr, logger: { log() {} },
+  options: { repositoryUrl: 'https://github.com/example/patches' },
   lastRelease: { gitTag: 'v1.0.0' }, nextRelease: { gitTag: 'v1.1.0', version: '1.1.0' },
 }))"""
-        notes = subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT, capture_output=True,
-                               text=True, check=True).stdout
+        result = subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT, capture_output=True,
+                                text=True, check=True)
+        notes = result.stdout
+        self.assertNotIn("Release notes do not name their apps", result.stderr)
         issue = "[#{0}](https://github.com/example/patches/issues/{0})"
         commit = "([{0}](https://github.com/example/patches/commit/{1}))"
         self.assertIn(f"* **Player - Skip ads:** skip ads {commit.format('0' * 7, '0' * 40)}, closes {issue.format(1)}\n",
