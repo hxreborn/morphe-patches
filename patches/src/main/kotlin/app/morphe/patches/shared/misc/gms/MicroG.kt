@@ -32,8 +32,8 @@ internal enum class MicroG(
 
     val other get() = entries.single { it != this }
 
-    val missingNotice
-        get() = "Google features and notifications won't work until you install $label. " + when (this) {
+    val sideBySideNotice
+        get() = when (this) {
             MICROG_7 -> "It installs next to ${other.label}. To use only ${other.label}, patch this app again with " +
                 "${other.label} selected."
             MICROG_8 -> "It installs next to ${other.label} and copies your accounts, so keep ${other.label} until " +

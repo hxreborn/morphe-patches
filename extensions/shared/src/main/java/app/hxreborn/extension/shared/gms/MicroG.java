@@ -23,6 +23,7 @@ package app.hxreborn.extension.shared.gms;
 import android.accounts.AccountManager;
 import android.accounts.AuthenticatorDescription;
 import android.content.Context;
+import android.content.SharedPreferences;
 
 public final class MicroG {
 
@@ -49,16 +50,25 @@ public final class MicroG {
         return "<other-account-type>";
     }
 
-    static String missingNotice() {
-        return "<missing-notice>";
+    static String sideBySideNotice() {
+        return "<side-by-side-notice>";
     }
 
     static String downloadUrl() {
         return "<download-url>";
     }
 
+    static SharedPreferences preferences(Context context) {
+        return context.getSharedPreferences("hxreborn_microg", Context.MODE_PRIVATE);
+    }
+
     public static String signInRequirement() {
         return "Google sign-in needs " + label();
+    }
+
+    static String missingNotice(Context context) {
+        String notice = "Google features and notifications won't work until you install " + label() + ".";
+        return isOnlyOtherInstalled(context) ? notice + " " + sideBySideNotice() : notice;
     }
 
     public static boolean isInstalled(Context context) {

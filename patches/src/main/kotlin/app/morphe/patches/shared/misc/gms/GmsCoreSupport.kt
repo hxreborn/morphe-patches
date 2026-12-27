@@ -69,7 +69,7 @@ internal val microGExtensionPatch = patch {
             "packageName" to microG.packageName,
             "pushTokenStore" to microG.pushTokenStore,
             "otherAccountType" to microG.other.vendorGroupId,
-            "missingNotice" to microG.missingNotice,
+            "sideBySideNotice" to microG.sideBySideNotice,
             "downloadUrl" to microG.downloadUrl,
         ).forEach { (name, value) -> methods.single { it.name == name }.returnEarly(value) }
     }
