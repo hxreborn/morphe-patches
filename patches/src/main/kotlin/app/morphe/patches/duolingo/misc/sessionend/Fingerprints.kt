@@ -8,30 +8,30 @@
 package app.morphe.patches.duolingo.misc.sessionend
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.methodCall
-import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.opcode
+import com.android.tools.smali.dexlib2.Opcode
 
 internal const val SESSION_END_MESSAGE_TYPE = "Lcom/duolingo/core/sessionend/api/SessionEndMessageType;"
+private const val CANDIDATE_LOOP_HEAD_WINDOW = 7
 
-internal object SessionEndMessagesResponseToStringFingerprint : Fingerprint(
-    name = "toString",
-    strings = listOf("SessionEndMessagesResponse(messages="),
-)
-
-internal object SessionEndMessageGetTypeFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.ABSTRACT),
-    name = "getType",
-    returnType = SESSION_END_MESSAGE_TYPE,
-    parameters = listOf(),
-    custom = { _, classDef -> classDef.methods.count() == 1 },
-)
-
-internal fun sessionEndMessagesResponseConstructorFingerprint(responseType: String) = Fingerprint(
+internal object SessionEndCandidatesFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
     filters = listOf(
+        methodCall(definingClass = "Ljava/util/Iterator;", name = "hasNext"),
         methodCall(
-            definingClass = responseType,
-            name = "<init>",
-            parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;", "Ljava/util/List;"),
+            name = "getType",
+            parameters = listOf(),
+            returnType = SESSION_END_MESSAGE_TYPE,
+            location = MatchAfterWithin(CANDIDATE_LOOP_HEAD_WINDOW),
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+        methodCall(definingClass = "Ljava/util/Map;", name = "put", location = MatchAfterImmediately()),
+        methodCall(
+            definingClass = "Lcom/duolingo/core/networking/offline/NetworkStatusRepository;",
+            name = "isOnline",
         ),
     ),
 )

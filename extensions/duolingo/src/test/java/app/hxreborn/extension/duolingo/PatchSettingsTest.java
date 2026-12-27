@@ -92,6 +92,35 @@ public final class PatchSettingsTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
+    public void skipsAfterLessonPromptsByDefault() {
+        assertTrue(PatchSettings.areAfterLessonPromptsSkipped());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsAfterLessonPromptsWhenSwitchIsOff() {
+        storeEnabled(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, false);
+
+        assertFalse(PatchSettings.areAfterLessonPromptsSkipped());
+    }
+
+    @Test
+    public void keepsAfterLessonPromptsWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, true);
+
+        assertFalse(PatchSettings.areAfterLessonPromptsSkipped());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void skipsAfterLessonPromptsWithoutPreferences() {
+        Utils.setContext(null);
+
+        assertTrue(PatchSettings.areAfterLessonPromptsSkipped());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
     public void persistsSwitchState() {
         PatchSettings.setEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
 
@@ -121,6 +150,7 @@ public final class PatchSettingsTest {
     public void resetWritesEverySwitchBackToItsDefault() {
         // given
         storeEnabled(AppliedPatches.UNLOCK_PREMIUM, false);
+        storeEnabled(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, false);
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
 
         // when
@@ -128,7 +158,7 @@ public final class PatchSettingsTest {
 
         // then
         for (String key : new String[] { AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
-                AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));
         }
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));

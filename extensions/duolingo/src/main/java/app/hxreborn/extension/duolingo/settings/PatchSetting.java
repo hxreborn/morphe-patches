@@ -31,6 +31,9 @@ enum PatchSetting implements PatchSwitch {
     UNLOCK_PREMIUM(SettingSection.LEARNING, "unlockPremium", AppliedPatches.UNLOCK_PREMIUM, "hx_duolingo_ic_premium",
             RestartPolicy.REQUIRED),
 
+    SKIP_AFTER_LESSON_PROMPTS(SettingSection.LEARNING, "skipAfterLessonPrompts",
+            AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, "hx_duolingo_ic_after_lesson", RestartPolicy.LIVE),
+
     UNLIMITED_RAMPUP_TIME(SettingSection.LEARNING, "unlimitedRampUpTime", AppliedPatches.UNLIMITED_RAMPUP_TIME,
             "hx_duolingo_ic_rampup", RestartPolicy.LIVE),
 

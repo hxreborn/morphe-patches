@@ -25,7 +25,7 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 
 enum SettingSection implements SettingsSection {
 
-    LEARNING("Learning", "Premium and RampUp timer", "hx_duolingo_ic_premium"),
+    LEARNING("Learning", "Premium, lessons and RampUp timer", "hx_duolingo_ic_premium"),
 
     APP("App", "App icon and debug mode", "hx_duolingo_ic_debug");
 

@@ -38,6 +38,8 @@ public final class EveryPatchApplied {
         PATCHES.put("disableDynamicAppIcon",
                 new String[] { "Disable dynamic app icon", "Keeps the default launcher icon." });
         PATCHES.put("enableDebugMode", new String[] { "Enable debug mode", "Injected enableDebugMode description." });
+        PATCHES.put("skipAfterLessonPrompts",
+                new String[] { "Skip after-lesson prompts", "Injected skipAfterLessonPrompts description." });
         PATCHES.put("unlimitedRampUpTime",
                 new String[] { "Unlimited RampUp time", "Holds the RampUp timer at one hour." });
     }

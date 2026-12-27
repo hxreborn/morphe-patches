@@ -77,7 +77,7 @@ public final class PatchesMenuAboutTest {
 
     @Test
     public void appliedPatchNamesListEveryPatchSwitch() {
-        assertEquals(4, showDialog().appliedPatchNames().size());
+        assertEquals(5, showDialog().appliedPatchNames().size());
     }
 
     private static PatchesSettingsDialog showDialog() {

@@ -33,12 +33,14 @@ public final class AppliedPatches {
 
     public static final String ENABLE_DEBUG_MODE = "Enable debug mode";
 
+    public static final String SKIP_AFTER_LESSON_PROMPTS = "Skip after-lesson prompts";
+
     public static final String UNLIMITED_RAMPUP_TIME = "Unlimited RampUp time";
 
     private static final List<String> KEYS = Collections
         .unmodifiableList(Arrays.asList("amoledDarkTheme", "disableDynamicAppIcon", "disableTracking",
-                "enableDebugMode", "linearLessonProgress", "preventScreenshotDetection", "skipCollectedPuzzlePieces",
-                "skipLessonWidgetPromos", "unlimitedRampUpTime", "unlockPremium"));
+                "enableDebugMode", "linearLessonProgress", "preventScreenshotDetection", "skipAfterLessonPrompts",
+                "skipCollectedPuzzlePieces", "unlimitedRampUpTime", "unlockPremium"));
 
     private AppliedPatches() {
     }

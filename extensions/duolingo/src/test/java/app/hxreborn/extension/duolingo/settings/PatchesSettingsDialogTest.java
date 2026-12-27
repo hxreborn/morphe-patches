@@ -115,6 +115,7 @@ public final class PatchesSettingsDialogTest {
         List<String> texts = shownTexts();
 
         assertTrue(texts.contains(AppliedPatches.UNLOCK_PREMIUM));
+        assertTrue(texts.contains(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS));
         assertTrue(texts.contains(AppliedPatches.UNLIMITED_RAMPUP_TIME));
         assertTrue(texts.contains(AppliedPatches.DISABLE_DYNAMIC_APP_ICON));
         assertTrue(texts.contains(AppliedPatches.ENABLE_DEBUG_MODE));
@@ -127,12 +128,26 @@ public final class PatchesSettingsDialogTest {
 
         int previous = -1;
         for (String text : new String[] { "Learning", AppliedPatches.UNLOCK_PREMIUM,
-                AppliedPatches.UNLIMITED_RAMPUP_TIME, "App", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
-                AppliedPatches.ENABLE_DEBUG_MODE }) {
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.UNLIMITED_RAMPUP_TIME, "App",
+                AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.ENABLE_DEBUG_MODE }) {
             int index = shown.indexOf(text + "\n", previous + 1);
             assertTrue(text + " is missing or out of order", index > previous);
             previous = index;
         }
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesAfterLessonPromptsSwitchWithoutAskingToRestart() {
+        // given
+        showDialog();
+
+        // when
+        clickText(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS);
+
+        // then
+        assertFalse(PatchSettings.areAfterLessonPromptsSkipped());
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
     @Test
