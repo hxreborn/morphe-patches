@@ -42,6 +42,9 @@ public final class HostActivity {
     }
 
     public static void attach(Activity activity) {
+        if (activity.isFinishing()) {
+            return;
+        }
         hostActivity = new WeakReference<>(activity);
         ToolsHistory.forgetNavigators();
         LanNames.load(activity);

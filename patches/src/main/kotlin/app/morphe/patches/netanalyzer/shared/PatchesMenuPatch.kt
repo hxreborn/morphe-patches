@@ -143,8 +143,9 @@ internal val patchesMenuPatch = patch {
         )
         addFeatureActivity(PATCHES_MENU_ACTIVITY)
         addAboutRow(AppCompatibilities.NETWORK_ANALYZER)
+        val (_, finishingResult) = MainActivityOnCreateFingerprint.instructionMatches
         MainActivityOnCreateFingerprint.method.addInstructions(
-            0,
+            finishingResult.index + 1,
             "invoke-static { p0 }, $FEATURES_CLASS->attach(Landroid/app/Activity;)V",
         )
     }
