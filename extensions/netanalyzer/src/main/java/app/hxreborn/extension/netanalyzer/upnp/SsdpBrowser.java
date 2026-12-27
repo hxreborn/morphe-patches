@@ -31,8 +31,6 @@ import java.net.InetSocketAddress;
 import java.net.MulticastSocket;
 import java.net.NetworkInterface;
 import java.net.Socket;
-import java.net.URI;
-import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -88,10 +86,6 @@ final class SsdpBrowser {
     private static final String NTS_BYEBYE = "ssdp:byebye";
 
     private static final String USN_SEPARATOR = "::";
-
-    private static final String HTTP_SCHEME = "http";
-
-    private static final int DEFAULT_HTTP_PORT = 80;
 
     private static final String HTTP_OK = " 200";
 
@@ -308,8 +302,8 @@ final class SsdpBrowser {
     private void fetch(String uuid, String location, int current) {
         UpnpDevice device;
         try {
-            device = describe(location);
-        } catch (IOException | URISyntaxException ex) {
+            device = describe(DescriptionLocation.parse(location));
+        } catch (IOException ex) {
             device = null;
         }
         synchronized (this.lock) {
@@ -322,21 +316,18 @@ final class SsdpBrowser {
         this.listener.onChanged();
     }
 
-    private UpnpDevice describe(String location) throws IOException, URISyntaxException {
-        final URI uri = new URI(location);
-        if (!HTTP_SCHEME.equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null) {
+    private UpnpDevice describe(DescriptionLocation location) throws IOException {
+        if (location == null) {
             return null;
         }
-        final int port = (uri.getPort() >= 0) ? uri.getPort() : DEFAULT_HTTP_PORT;
-        final String path = (uri.getRawPath() == null || uri.getRawPath().isEmpty()) ? "/" : uri.getRawPath();
-        final String file = (uri.getRawQuery() != null) ? path + "?" + uri.getRawQuery() : path;
         try (Socket socket = new Socket()) {
             this.network.bindSocket(socket);
-            socket.connect(new InetSocketAddress(this.network.getByName(uri.getHost()), port), CONNECT_TIMEOUT_MS);
+            socket.connect(new InetSocketAddress(this.network.getByName(location.host), location.port),
+                    CONNECT_TIMEOUT_MS);
             socket.setSoTimeout(READ_TIMEOUT_MS);
             final OutputStream out = socket.getOutputStream();
-            out.write(("GET " + file + " HTTP/1.1\r\nHost: " + uri.getHost() + "\r\nAccept: */*\r\n" + "User-Agent: "
-                    + USER_AGENT + "\r\nAccept-Language: en-us\r\nConnection: close\r\n\r\n")
+            out.write(("GET " + location.file + " HTTP/1.1\r\nHost: " + location.host + "\r\nAccept: */*\r\n"
+                    + "User-Agent: " + USER_AGENT + "\r\nAccept-Language: en-us\r\nConnection: close\r\n\r\n")
                 .getBytes(StandardCharsets.UTF_8));
             out.flush();
             final String body = readResponse(socket.getInputStream());
