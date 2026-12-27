@@ -12,10 +12,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.botim.misc.signin.fixSignInPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.analytics.AdjustInitFingerprint
-import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
-import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.analytics.disableFirebaseCollectionPatch
 
 @Suppress("unused")
 val disableTrackingPatch = patch(
@@ -26,10 +23,7 @@ val disableTrackingPatch = patch(
 
     dependsOn(
         fixSignInPatch,
-        disableAnalyticsCollectionPatch,
-        disableCrashlyticsCollectionPatch,
-        deactivateFirebaseAnalyticsPatch,
-        disableFirebaseSessionsPatch,
+        disableFirebaseCollectionPatch,
     )
 
     execute {

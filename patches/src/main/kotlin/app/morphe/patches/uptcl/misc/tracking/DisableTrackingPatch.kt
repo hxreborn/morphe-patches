@@ -10,10 +10,7 @@ package app.morphe.patches.uptcl.misc.tracking
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
-import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.analytics.disableFirebaseCollectionPatch
 import app.morphe.patches.uptcl.misc.fix.signature.trustInstalledCertificatePatch
 import com.android.tools.smali.dexlib2.AccessFlags
 
@@ -26,10 +23,7 @@ val disableTrackingPatch = patch(
     compatibleWith(AppCompatibilities.UPTCL)
     dependsOn(
         trustInstalledCertificatePatch,
-        disableAnalyticsCollectionPatch,
-        deactivateFirebaseAnalyticsPatch,
-        disableCrashlyticsCollectionPatch,
-        disableFirebaseSessionsPatch,
+        disableFirebaseCollectionPatch,
     )
 
     execute {

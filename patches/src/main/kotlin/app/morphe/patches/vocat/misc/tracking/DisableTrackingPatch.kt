@@ -9,10 +9,7 @@ package app.morphe.patches.vocat.misc.tracking
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
-import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.analytics.disableFirebaseCollectionPatch
 
 @Suppress("unused")
 val disableTrackingPatch = patch(
@@ -21,10 +18,5 @@ val disableTrackingPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.VOCAT)
 
-    dependsOn(
-        disableAnalyticsCollectionPatch,
-        deactivateFirebaseAnalyticsPatch,
-        disableCrashlyticsCollectionPatch,
-        disableFirebaseSessionsPatch,
-    )
+    dependsOn(disableFirebaseCollectionPatch)
 }

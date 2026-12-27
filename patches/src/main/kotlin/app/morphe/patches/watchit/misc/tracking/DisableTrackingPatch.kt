@@ -10,10 +10,7 @@ package app.morphe.patches.watchit.misc.tracking
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
-import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.analytics.disableFirebaseCollectionPatch
 import app.morphe.patches.watchit.misc.piracy.disablePiracyCheckPatch
 
 @Suppress("unused")
@@ -26,10 +23,7 @@ val disableTrackingPatch = patch(
 
     dependsOn(
         disablePiracyCheckPatch,
-        disableAnalyticsCollectionPatch,
-        disableCrashlyticsCollectionPatch,
-        deactivateFirebaseAnalyticsPatch,
-        disableFirebaseSessionsPatch,
+        disableFirebaseCollectionPatch,
     )
 
     execute {

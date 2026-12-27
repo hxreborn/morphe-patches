@@ -11,10 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.glassify.misc.sync.markWidgetSyncAttestedPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.ads.removeMobileAdsInitProviderPatch
-import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
-import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.analytics.disableFirebaseCollectionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 
 @Suppress("unused")
@@ -27,10 +24,7 @@ val disableTrackingPatch = patch(
     dependsOn(
         removePairipProtectionPatch,
         markWidgetSyncAttestedPatch,
-        disableAnalyticsCollectionPatch,
-        deactivateFirebaseAnalyticsPatch,
-        disableCrashlyticsCollectionPatch,
-        disableFirebaseSessionsPatch,
+        disableFirebaseCollectionPatch,
         removeMobileAdsInitProviderPatch,
     )
 }

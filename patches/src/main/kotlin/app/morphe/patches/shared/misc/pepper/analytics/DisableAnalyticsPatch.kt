@@ -13,10 +13,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.encodedValue.MutableStringEnco
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.analytics.AdjustInitFingerprint
-import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
-import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.analytics.disableFirebaseCollectionPatch
 import app.morphe.patches.shared.misc.pepper.replaceStringConstants
 import app.morphe.patches.shared.misc.pepper.returnSuccessFromWorkers
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
@@ -44,10 +41,7 @@ val disableAnalyticsPatch: Patch = patch(
     compatibleWith(*AppCompatibilities.PEPPER_APPS)
     dependsOn(
         patchesSettingsPatch,
-        disableAnalyticsCollectionPatch,
-        deactivateFirebaseAnalyticsPatch,
-        disableCrashlyticsCollectionPatch,
-        disableFirebaseSessionsPatch,
+        disableFirebaseCollectionPatch,
     )
 
     execute {

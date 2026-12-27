@@ -11,10 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.analytics.BillingLoggerSendFingerprint
-import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
-import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.analytics.disableFirebaseCollectionPatch
 import app.morphe.patches.shared.misc.requireStandardInstall
 
 @Suppress("unused")
@@ -26,12 +23,7 @@ val disableTrackingPatch = patch(
     compatibleWith(AppCompatibilities.WEEKLY_CALENDAR)
     availability(requireStandardInstall)
 
-    dependsOn(
-        disableAnalyticsCollectionPatch,
-        deactivateFirebaseAnalyticsPatch,
-        disableCrashlyticsCollectionPatch,
-        disableFirebaseSessionsPatch,
-    )
+    dependsOn(disableFirebaseCollectionPatch)
 
     execute {
         BillingLoggerSendFingerprint.method.returnEarly()

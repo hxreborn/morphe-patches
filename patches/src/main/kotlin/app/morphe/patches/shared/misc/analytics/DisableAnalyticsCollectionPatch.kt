@@ -68,6 +68,15 @@ val disableFirebaseSessionsPatch = patch {
     }
 }
 
+val disableFirebaseCollectionPatch = patch {
+    dependsOn(
+        disableAnalyticsCollectionPatch,
+        deactivateFirebaseAnalyticsPatch,
+        disableCrashlyticsCollectionPatch,
+        disableFirebaseSessionsPatch,
+    )
+}
+
 val disableAdjustPatch = patch {
     execute {
         AdjustInitFingerprint.method.returnEarly()
