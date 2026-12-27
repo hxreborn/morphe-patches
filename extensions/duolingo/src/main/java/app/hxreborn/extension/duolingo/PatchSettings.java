@@ -51,7 +51,7 @@ public final class PatchSettings {
 
     private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.UNLOCK_PREMIUM,
             AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.DISABLE_FORCED_UPDATE,
-            AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.LINEAR_LESSON_PROGRESS,
+            AppliedPatches.DISABLE_TRACKING, AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.LINEAR_LESSON_PROGRESS,
             AppliedPatches.MUTE_CHARACTER_VOICES, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
             AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
             AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.UNLIMITED_RAMPUP_TIME, HIDE_QUESTS_KEY,
@@ -88,6 +88,10 @@ public final class PatchSettings {
     public static boolean isDynamicAppIconDisabled() {
         return isFeatureEnabled(AppliedPatches.isApplied("disableDynamicAppIcon"),
                 AppliedPatches.DISABLE_DYNAMIC_APP_ICON);
+    }
+
+    public static boolean isTrackingDisabled() {
+        return isFeatureEnabled(AppliedPatches.isApplied("disableTracking"), AppliedPatches.DISABLE_TRACKING);
     }
 
     public static boolean isDebugModeEnabled() {

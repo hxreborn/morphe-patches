@@ -304,6 +304,35 @@ public final class PatchSettingsTest {
         assertFalse(PatchSettings.isLessonProgressLinear());
     }
 
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void disablesTrackingByDefault() {
+        assertTrue(PatchSettings.isTrackingDisabled());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void allowsTrackingWhenSwitchIsOff() {
+        storeEnabled(AppliedPatches.DISABLE_TRACKING, false);
+
+        assertFalse(PatchSettings.isTrackingDisabled());
+    }
+
+    @Test
+    public void allowsTrackingWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.DISABLE_TRACKING, true);
+
+        assertFalse(PatchSettings.isTrackingDisabled());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void disablesTrackingWithoutPreferences() {
+        Utils.setContext(null);
+
+        assertTrue(PatchSettings.isTrackingDisabled());
+    }
+
     private static void playCharacterVoice() {
         PatchSettings.onCharacterVoice();
         PatchSettings.onVoiceStart();
@@ -413,6 +442,7 @@ public final class PatchSettingsTest {
         storeEnabled(AppliedPatches.LINEAR_LESSON_PROGRESS, false);
         storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, false);
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
+        storeEnabled(AppliedPatches.DISABLE_TRACKING, false);
         storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, false);
 
         // when
@@ -420,10 +450,11 @@ public final class PatchSettingsTest {
 
         // then
         for (String key : new String[] { AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
-                AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.LINEAR_LESSON_PROGRESS,
-                AppliedPatches.MUTE_CHARACTER_VOICES, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
-                AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
-                AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
+                AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.DISABLE_TRACKING,
+                AppliedPatches.LINEAR_LESSON_PROGRESS, AppliedPatches.MUTE_CHARACTER_VOICES,
+                AppliedPatches.PREVENT_SCREENSHOT_DETECTION, AppliedPatches.SHOW_KEYBOARD_BUTTON,
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES,
+                AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));
         }
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));

@@ -52,8 +52,6 @@ public final class PatchesMenuAboutTest {
 
     private static final String AMOLED_PATCH = "AMOLED dark theme";
 
-    private static final String TRACKING_PATCH = "Disable tracking";
-
     @After
     public void restoreDefaults() {
         PatchSettings.resetToDefaults();
@@ -85,11 +83,24 @@ public final class PatchesMenuAboutTest {
     }
 
     @Test
-    public void alwaysOnPatchesReportOn() {
+    public void trackingPatchReportsItsSwitchState() {
+        // given
+        PatchesSettingsDialog dialog = showDialog();
+        String trackingPatch = AppliedPatches.name("disableTracking");
+        assertEquals(SwitchState.ON, AboutAssertions.switchState(dialog, trackingPatch));
+
+        // when
+        PatchSettings.setEnabled(AppliedPatches.DISABLE_TRACKING, false);
+
+        // then
+        assertEquals(SwitchState.OFF, AboutAssertions.switchState(dialog, trackingPatch));
+    }
+
+    @Test
+    public void alwaysOnPatchReportsOn() {
         PatchesSettingsDialog dialog = showDialog();
 
         assertEquals(SwitchState.ON, AboutAssertions.switchState(dialog, AMOLED_PATCH));
-        assertEquals(SwitchState.ON, AboutAssertions.switchState(dialog, TRACKING_PATCH));
     }
 
     @Test
@@ -98,7 +109,6 @@ public final class PatchesMenuAboutTest {
         Set<String> expected = new HashSet<>();
         expected.add(NAVIGATION_BUTTONS_PATCH);
         expected.add(AMOLED_PATCH);
-        expected.add(TRACKING_PATCH);
         for (PatchSetting setting : PatchSetting.values()) {
             expected.add(setting.patchName());
         }

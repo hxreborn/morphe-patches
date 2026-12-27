@@ -96,7 +96,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             cards.addSwitch(SettingSection.NAVIGATION, navigationTab);
         }
         addAlwaysOnRow(cards.card(SettingSection.APP), "amoledDarkTheme", "hx_duolingo_ic_theme");
-        addAlwaysOnRow(cards.card(SettingSection.APP), "disableTracking", "hx_duolingo_ic_tracking");
         return createSectionedContent(cards.sections(), () -> confirmReset(PatchSettings::resetToDefaults));
     }
 

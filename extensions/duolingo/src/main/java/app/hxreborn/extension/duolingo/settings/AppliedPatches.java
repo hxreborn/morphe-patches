@@ -33,6 +33,8 @@ public final class AppliedPatches {
 
     public static final String DISABLE_FORCED_UPDATE = "Disable forced update";
 
+    public static final String DISABLE_TRACKING = "Disable tracking";
+
     public static final String ENABLE_DEBUG_MODE = "Enable debug mode";
 
     public static final String LINEAR_LESSON_PROGRESS = "Linear lesson progress";

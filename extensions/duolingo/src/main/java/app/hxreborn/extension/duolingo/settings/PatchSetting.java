@@ -59,7 +59,10 @@ enum PatchSetting implements PatchSwitch {
             "hx_duolingo_ic_update", RestartPolicy.REQUIRED),
 
     ENABLE_DEBUG_MODE(SettingSection.APP, "enableDebugMode", AppliedPatches.ENABLE_DEBUG_MODE, "hx_duolingo_ic_debug",
-            RestartPolicy.REQUIRED);
+            RestartPolicy.REQUIRED),
+
+    DISABLE_TRACKING(SettingSection.APP, "disableTracking", AppliedPatches.DISABLE_TRACKING, "hx_duolingo_ic_tracking",
+            RestartPolicy.REQUIRED, "Ad permissions and ad IDs come back only when you patch again without it");
 
     final SettingSection section;
 
@@ -71,12 +74,20 @@ enum PatchSetting implements PatchSwitch {
 
     private final RestartPolicy restartPolicy;
 
+    private final String repatchNote;
+
     PatchSetting(SettingSection section, String patch, String key, String iconName, RestartPolicy restartPolicy) {
+        this(section, patch, key, iconName, restartPolicy, null);
+    }
+
+    PatchSetting(SettingSection section, String patch, String key, String iconName, RestartPolicy restartPolicy,
+            String repatchNote) {
         this.section = section;
         this.patch = patch;
         this.key = key;
         this.iconName = iconName;
         this.restartPolicy = restartPolicy;
+        this.repatchNote = repatchNote;
     }
 
     @Override
@@ -91,7 +102,8 @@ enum PatchSetting implements PatchSwitch {
 
     @Override
     public String description(Context context) {
-        return AppliedPatches.description(this.patch);
+        String description = AppliedPatches.description(this.patch);
+        return (this.repatchNote != null) ? description + "\n" + this.repatchNote : description;
     }
 
     @Override
