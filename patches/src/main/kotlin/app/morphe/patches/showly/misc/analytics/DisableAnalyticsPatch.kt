@@ -21,6 +21,8 @@ import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
 import app.morphe.patches.shared.misc.extension.showlyAppliedPatchesExtensionPatch
 import app.morphe.patches.shared.misc.manifest.removeUsesPermissions
 import app.morphe.patches.showly.misc.settings.markPatchApplied
+import app.morphe.util.findElementByAttributeValueOrThrow
+import org.w3c.dom.Document
 
 private val removedPermissions = setOf(
     "com.google.android.gms.permission.AD_ID",
@@ -31,13 +33,15 @@ private val removedPermissions = setOf(
     "android.permission.CHANGE_NETWORK_STATE",
 )
 
+private fun Document.hideElementWithId(id: String) =
+    getElementsByTagName("*").findElementByAttributeValueOrThrow("android:id", "@id/$id")
+        .setAttribute("android:visibility", "gone")
+
 @Suppress("unused")
 val disableAnalyticsPatch: Patch = patch(
     name = "Disable analytics",
-    description = "Stops Firebase Analytics, Crashlytics and Sessions, Play Billing diagnostics, " +
-        "Qonversion crash reports and Facebook attribution, advertising ID and install referrer " +
-        "collection, and Play Store update checks. Drops the permission to change network state. " +
-        "Qonversion, Firebase Remote Config and push messaging still connect.",
+    description = "Stops analytics, crash reports and Play Store update checks. Purchases still connect to " +
+        "Qonversion. Removes the Privacy switches from Settings.",
 ) {
     compatibleWith(AppCompatibilities.SHOWLY)
     dependsOn(
@@ -58,6 +62,10 @@ val disableAnalyticsPatch: Patch = patch(
         InAppUpdateCreateFingerprint.method.returnEarly()
         InAppUpdateDestroyFingerprint.method.returnEarly()
         NetworkStatusStartFingerprint.match().apply { method.removeInstruction(instructionMatches.single().index) }
+
+        document("res/layout/fragment_settings_privacy.xml").use { it.hideElementWithId("settingsContent") }
+        document("res/layout/view_settings_filters.xml").use { it.hideElementWithId("privacyChip") }
+
         document("AndroidManifest.xml").use { it.removeUsesPermissions(removedPermissions) }
     }
 }
