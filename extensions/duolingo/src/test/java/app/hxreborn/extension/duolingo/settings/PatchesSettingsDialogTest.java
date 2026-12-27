@@ -132,8 +132,8 @@ public final class PatchesSettingsDialogTest {
     @Config(shadows = EveryPatchApplied.class)
     public void listsRowsInOrderInTheirSections() {
         assertInOrder(sectionTexts(SettingSection.LEARNING), AppliedPatches.UNLOCK_PREMIUM,
-                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.SHOW_KEYBOARD_BUTTON,
-                AppliedPatches.UNLIMITED_RAMPUP_TIME);
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
+                AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.UNLIMITED_RAMPUP_TIME);
         assertInOrder(sectionTexts(SettingSection.NAVIGATION), "Hide Quests", "Hide Leagues", "Hide Feed", "Hide Shop",
                 "Hide Super");
         assertInOrder(sectionTexts(SettingSection.APP), AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
@@ -151,6 +151,20 @@ public final class PatchesSettingsDialogTest {
 
         // then
         assertFalse(PatchSettings.areAfterLessonPromptsSkipped());
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesScreenshotSwitchWithoutAskingToRestart() {
+        // given
+        openSection(SettingSection.LEARNING);
+
+        // when
+        clickText(AppliedPatches.PREVENT_SCREENSHOT_DETECTION);
+
+        // then
+        assertFalse(PatchSettings.isScreenshotDetectionPrevented());
         assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
