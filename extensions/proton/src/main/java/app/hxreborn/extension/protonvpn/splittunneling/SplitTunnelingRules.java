@@ -79,6 +79,11 @@ public final class SplitTunnelingRules {
 
     }
 
+    public static boolean routingDiffers(boolean enabled, boolean otherEnabled, Object mode, Object otherMode) {
+        final boolean settingsDiffer = enabled != otherEnabled || (enabled && mode != otherMode);
+        return settingsDiffer && SplitTunnelingRuleSettings.isActive();
+    }
+
     public static List<String> withMatchingApps(List<String> selected) {
         if (!SplitTunnelingRuleSettings.isActive()) {
             return selected;

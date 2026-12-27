@@ -16,6 +16,8 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.protonvpn.misc.anchors.findPropertyField
 import app.morphe.patches.protonvpn.misc.anchors.propertyReadReferences
 import app.morphe.patches.protonvpn.misc.anchors.resourceFieldsPatch
 import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
@@ -27,6 +29,7 @@ import app.morphe.patches.shared.misc.proton.SettingsRowSummary
 import app.morphe.patches.shared.misc.proton.VPN_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.proton.addSettingsRowMethod
 import app.morphe.patches.shared.misc.proton.markPatchApplied
+import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.forwardStub
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
@@ -43,6 +46,8 @@ private const val SPLIT_TUNNELING_RECONNECT = "Lapp/hxreborn/extension/protonvpn
 private const val CAPTURE_RESULT_HANDLER = "$SPLIT_TUNNELING_RECONNECT->captureResultHandler(Ljava/lang/Object;)V"
 private const val WITH_MATCHING_APPS =
     "${SPLIT_TUNNELING_RULES}->withMatchingApps(Ljava/util/List;)Ljava/util/List;"
+private const val ROUTING_DIFFERS =
+    "$SPLIT_TUNNELING_RULES->routingDiffers(ZZLjava/lang/Object;Ljava/lang/Object;)Z"
 private const val RULES_ROW_TITLE = "Rules"
 private const val RULES_ROW_CLICK = "${SPLIT_TUNNELING_RULE_ROWS}->rulesRowOnClick(Ljava/lang/Class;)Ljava/lang/Object;"
 private const val RULES_ROW_SUMMARY = "${SPLIT_TUNNELING_RULE_ROWS}->rulesRowSummary()Ljava/lang/String;"
@@ -116,6 +121,29 @@ private fun captureSplitTunnelingResultHandler() {
     )
 }
 
+private fun compareRuleRouting() {
+    val (enabled, mode) = listOf("isEnabled", "mode").map { property ->
+        descriptor(findPropertyField(SplitTunnelingSettingsToStringFingerprint, property))
+    }
+    sameSplitTunnelingFingerprint().method.apply {
+        addInstructions(
+            0,
+            """
+                iget-boolean t0, p0, $enabled
+                iget-boolean t1, p1, $enabled
+                iget-object t2, p0, $mode
+                iget-object t3, p1, $mode
+                invoke-static { t0, t1, t2, t3 }, $ROUTING_DIFFERS
+                move-result t0
+                if-eqz t0, :compare_selection
+                const/4 t0, 0x0
+                return t0
+            """,
+            ExternalLabel("compare_selection", getInstruction(0)),
+        )
+    }
+}
+
 @Suppress("unused")
 val splitTunnelingRulesPatch: Patch = patch(
     name = "Split tunneling rules",
@@ -145,6 +173,8 @@ val splitTunnelingRulesPatch: Patch = patch(
         } catch (ex: PatchException) {
             logger.warning("Skipped the split tunneling result handler capture: ${ex.message}")
         }
+
+        compareRuleRouting()
 
         val appsSplitTunneling = appsSplitTunnelingFingerprint().match()
         val readReferences = listOf("includedApps", "excludedApps").flatMap { property ->

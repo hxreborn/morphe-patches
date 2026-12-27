@@ -68,6 +68,10 @@ public final class SplitTunnelingRulesTest {
 
     private static final String GAME_APP = "com.example.game";
 
+    private static final String INCLUDE = "INCLUDE_ONLY";
+
+    private static final String EXCLUDE = "EXCLUDE_ONLY";
+
     private static final long WAIT_SECONDS = 5;
 
     private static final long MILLIS_PER_SECOND = 1000;
@@ -173,6 +177,23 @@ public final class SplitTunnelingRulesTest {
         final List<String> selected = list(PICKED_APP);
 
         assertSame(selected, SplitTunnelingRules.withMatchingApps(selected));
+    }
+
+    @Test
+    public void rulesRouteDifferentlyWhenTheSwitchOrTheModeChanges() {
+        SplitTunnelingRuleSettings.saveKeywordText("bank");
+
+        assertTrue(SplitTunnelingRules.routingDiffers(true, false, INCLUDE, INCLUDE));
+        assertTrue(SplitTunnelingRules.routingDiffers(false, true, INCLUDE, INCLUDE));
+        assertTrue(SplitTunnelingRules.routingDiffers(true, true, INCLUDE, EXCLUDE));
+        assertFalse(SplitTunnelingRules.routingDiffers(true, true, INCLUDE, INCLUDE));
+        assertFalse(SplitTunnelingRules.routingDiffers(false, false, INCLUDE, EXCLUDE));
+    }
+
+    @Test
+    public void withoutRulesTheSwitchAndTheModeMakeNoDifference() {
+        assertFalse(SplitTunnelingRules.routingDiffers(true, false, INCLUDE, INCLUDE));
+        assertFalse(SplitTunnelingRules.routingDiffers(true, true, INCLUDE, EXCLUDE));
     }
 
     @Test
