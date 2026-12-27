@@ -2677,6 +2677,15 @@ internal object AppCompatibilities {
         ),
     )
 
+    val SHOWLY_OSS = Compatibility(
+        name = "Showly OSS",
+        packageName = "com.michaldrabik.showly_oss",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0xF44336,
+        signatures = setOf("291fea652771500dcc4874fbed98662bf50b958f37b7cbc2b521de459efc1133"),
+        targets = listOf(AppTarget(version = "3.28.0", versionCode = 625, minSdk = 23)),
+    )
+
     val SHREDDIT = Compatibility(
         name = "Shreddit",
         packageName = "com.palmtronix.shreddit.v1",

@@ -202,6 +202,7 @@ def versions_table(targets, package):
 
 PLAY_STORE_ICON_URL = "https://publicmetadata.co.uk"
 ICON_URLS = {
+    "com.michaldrabik.showly_oss": "https://raw.githubusercontent.com/1RandomDev/showly-oss/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
     "com.unbrokensoftware.launchbox": "https://www.launchbox-app.com/apple-touch-icon-120x120.png",
     "org.quantumbadger.redreaderalpha": "https://raw.githubusercontent.com/QuantumBadger/RedReader/master/src/main/res/mipmap-xxxhdpi/icon_inv.png",
 }
