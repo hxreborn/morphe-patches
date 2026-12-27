@@ -40,7 +40,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.LargeTitlePage;
-import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
@@ -356,7 +355,7 @@ public final class NavigationBarPage {
             })
             .setNegativeButton(MenuStrings.text(this.context, "hx_menu_cancel", CANCEL), null)
             .show();
-        MaterialDialogStyle.apply(dialog, this.style);
+        this.style.styleDialog(dialog);
     }
 
     private void chooseStyle(RestartSetting restart) {

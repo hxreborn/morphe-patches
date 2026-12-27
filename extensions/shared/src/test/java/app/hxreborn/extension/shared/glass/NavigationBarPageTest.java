@@ -368,6 +368,29 @@ public class NavigationBarPageTest {
     }
 
     @Test
+    public void choicesUseTheHostDialogStyle() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        List<AlertDialog> styled = new ArrayList<>();
+        SettingsStyle style = new TestStyle(activity) {
+            @Override
+            public void styleDialog(AlertDialog dialog) {
+                styled.add(dialog);
+            }
+        };
+        RecordingSettingsMenu menu = new RecordingSettingsMenu();
+        new NavigationBarPage.Builder(menu).style(style)
+            .rows(rows(activity, style))
+            .preview(preview(activity))
+            .glassSettings(List.of(new PreferenceSlider(preferences(activity), BLUR_KEY, BLUR_DEFAULT)))
+            .styleSource(preferences(activity), true)
+            .open();
+
+        clickableParent(viewWithText(menu.page, "Navigation bar style")).performClick();
+
+        Assertions.assertThat(styled).containsExactly(ShadowAlertDialog.getLatestAlertDialog());
+    }
+
+    @Test
     public void choosingMaterialSavesHidesTheGlassRowsAndWaitsForLeaving() {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
         SharedPreferences preferences = preferences(activity);
@@ -579,18 +602,7 @@ public class NavigationBarPageTest {
     }
 
     private static SettingsStyle style(Activity activity) {
-        return new SettingsStyle(activity, false, 0, android.R.color.black, android.R.color.black,
-                android.R.color.black, android.R.color.black) {
-            @Override
-            protected int backIconResource() {
-                return 0;
-            }
-
-            @Override
-            public Drawable hostIcon(int identifier, int tint) {
-                return new ColorDrawable(tint);
-            }
-        };
+        return new TestStyle(activity);
     }
 
     private static View viewWithText(View root, String text) {
@@ -744,6 +756,25 @@ public class NavigationBarPageTest {
         @Override
         public boolean isSupported() {
             return true;
+        }
+
+    }
+
+    private static class TestStyle extends SettingsStyle {
+
+        TestStyle(Activity activity) {
+            super(activity, false, 0, android.R.color.black, android.R.color.black, android.R.color.black,
+                    android.R.color.black);
+        }
+
+        @Override
+        protected int backIconResource() {
+            return 0;
+        }
+
+        @Override
+        public Drawable hostIcon(int identifier, int tint) {
+            return new ColorDrawable(tint);
         }
 
     }
