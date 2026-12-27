@@ -24,15 +24,10 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
-
-    private static final String ALWAYS_ON = "Always on";
-
-    private static final String REPATCH_NOTE = "To turn it off, patch again without it";
 
     private final SettingsStyle style;
 
@@ -75,14 +70,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         row.setContentDescription(null);
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
         return row;
-    }
-
-    void alwaysOnRow(LinearLayout card, String iconName, String patchName, String description) {
-        patchStates().report(patchName, true);
-        LinearLayout row = patchRow(card, iconName, patchName, description + "\n" + REPATCH_NOTE);
-        TextView value = addTrailingValue(row);
-        value.setText(ALWAYS_ON);
-        showAsDefault(value, true);
     }
 
     @Override

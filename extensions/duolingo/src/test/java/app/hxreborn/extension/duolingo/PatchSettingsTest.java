@@ -42,6 +42,8 @@ import app.hxreborn.extension.duolingo.settings.EveryPatchApplied;
 @RunWith(RobolectricTestRunner.class)
 public final class PatchSettingsTest {
 
+    private static final String OLD_AMOLED_KEY = "AMOLED dark theme";
+
     private static final int ENERGY = 3;
 
     private static final int MAX_ENERGY = 25;
@@ -333,6 +335,28 @@ public final class PatchSettingsTest {
         assertTrue(PatchSettings.isTrackingDisabled());
     }
 
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void enablesAmoledThemeByDefault() {
+        assertTrue(PatchSettings.isAmoledThemeEnabled());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void disablesAmoledThemeWhenSwitchIsOff() {
+        storeEnabled(PatchSettings.AMOLED_DARK_THEME_KEY, false);
+
+        assertFalse(PatchSettings.isAmoledThemeEnabled());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void ignoresAmoledChoiceStoredByOlderVersion() {
+        storeEnabled(OLD_AMOLED_KEY, false);
+
+        assertTrue(PatchSettings.isAmoledThemeEnabled());
+    }
+
     private static void playCharacterVoice() {
         PatchSettings.onCharacterVoice();
         PatchSettings.onVoiceStart();
@@ -444,6 +468,7 @@ public final class PatchSettingsTest {
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
         storeEnabled(AppliedPatches.DISABLE_TRACKING, false);
         storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, false);
+        storeEnabled(PatchSettings.AMOLED_DARK_THEME_KEY, false);
 
         // when
         PatchSettings.resetToDefaults();
@@ -454,7 +479,7 @@ public final class PatchSettingsTest {
                 AppliedPatches.LINEAR_LESSON_PROGRESS, AppliedPatches.MUTE_CHARACTER_VOICES,
                 AppliedPatches.PREVENT_SCREENSHOT_DETECTION, AppliedPatches.SHOW_KEYBOARD_BUTTON,
                 AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES,
-                AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
+                AppliedPatches.UNLIMITED_RAMPUP_TIME, PatchSettings.AMOLED_DARK_THEME_KEY }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));
         }
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));

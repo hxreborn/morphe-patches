@@ -39,6 +39,8 @@ public final class PatchSettings {
 
     public static final String PREFERENCES_NAME = "hx_duolingo_patches";
 
+    public static final String AMOLED_DARK_THEME_KEY = "amoled_dark_theme";
+
     public static final String HIDE_QUESTS_KEY = "hide_navigation_tab_quests";
 
     public static final String HIDE_LEAGUES_KEY = "hide_navigation_tab_leagues";
@@ -54,8 +56,8 @@ public final class PatchSettings {
             AppliedPatches.DISABLE_TRACKING, AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.LINEAR_LESSON_PROGRESS,
             AppliedPatches.MUTE_CHARACTER_VOICES, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
             AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
-            AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.UNLIMITED_RAMPUP_TIME, HIDE_QUESTS_KEY,
-            HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY);
+            AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.UNLIMITED_RAMPUP_TIME, AMOLED_DARK_THEME_KEY,
+            HIDE_QUESTS_KEY, HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY);
 
     private static final Set<String> OFF_BY_DEFAULT = new HashSet<>(Arrays.asList(AppliedPatches.ENABLE_DEBUG_MODE,
             HIDE_QUESTS_KEY, HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY));
@@ -88,6 +90,10 @@ public final class PatchSettings {
     public static boolean isDynamicAppIconDisabled() {
         return isFeatureEnabled(AppliedPatches.isApplied("disableDynamicAppIcon"),
                 AppliedPatches.DISABLE_DYNAMIC_APP_ICON);
+    }
+
+    public static boolean isAmoledThemeEnabled() {
+        return isFeatureEnabled(AppliedPatches.isApplied("amoledDarkTheme"), AMOLED_DARK_THEME_KEY);
     }
 
     public static boolean isTrackingDisabled() {

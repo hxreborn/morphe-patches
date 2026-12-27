@@ -20,12 +20,10 @@
  */
 package app.hxreborn.extension.duolingo.settings;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
-import java.util.Collections;
 import java.util.List;
 
 import android.app.Activity;
@@ -58,7 +56,8 @@ public final class PatchesSettingsDialogTest {
     private static final String TRACKING_SUMMARY = "Stops analytics, crash reports and ad attribution\n"
             + "Ad permissions and ad IDs come back only when you patch again without it";
 
-    private static final String REPATCH_NOTE = "\nTo turn it off, patch again without it";
+    private static final String AMOLED_SUMMARY = "Replaces the dark theme background with pure black\n"
+            + "The widget placeholder and parts of notifications only change when you patch again without it";
 
     private Activity activity;
 
@@ -272,6 +271,26 @@ public final class PatchesSettingsDialogTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
+    public void asksToRestartWhenAmoledSwitchChanges() {
+        // given
+        openSection(SettingSection.APP);
+
+        // when
+        clickText(AMOLED_PATCH);
+
+        // then
+        assertFalse(PatchSettings.isAmoledThemeEnabled());
+        assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void amoledRowNamesPartsThatNeedRepatching() {
+        assertTrue(sectionTexts(SettingSection.APP).contains(AMOLED_SUMMARY));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
     public void asksToRestartWhenPremiumSwitchChanges() {
         // given
         openSection(SettingSection.LEARNING);
@@ -305,25 +324,6 @@ public final class PatchesSettingsDialogTest {
 
         assertTrue(texts.contains(PREMIUM_SUMMARY));
         assertFalse(texts.contains("Subscription"));
-    }
-
-    @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void alwaysOnRowSaysHowToTurnItOff() {
-        List<String> texts = sectionTexts(SettingSection.APP);
-
-        assertEquals(1, Collections.frequency(texts, "Always on"));
-        assertTrue(texts.contains("Replaces the dark theme background with pure black" + REPATCH_NOTE));
-    }
-
-    @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void alwaysOnRowIsNotClickable() {
-        openSection(SettingSection.APP);
-        View content = ShadowDialog.getLatestDialog().getWindow().getDecorView();
-
-        View labels = (View) ViewTexts.find(content, AMOLED_PATCH).getParent();
-        assertFalse(((View) labels.getParent()).isClickable());
     }
 
     @Test

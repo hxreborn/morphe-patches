@@ -62,7 +62,11 @@ enum PatchSetting implements PatchSwitch {
             RestartPolicy.REQUIRED),
 
     DISABLE_TRACKING(SettingSection.APP, "disableTracking", AppliedPatches.DISABLE_TRACKING, "hx_duolingo_ic_tracking",
-            RestartPolicy.REQUIRED, "Ad permissions and ad IDs come back only when you patch again without it");
+            RestartPolicy.REQUIRED, "Ad permissions and ad IDs come back only when you patch again without it"),
+
+    AMOLED_DARK_THEME(SettingSection.APP, "amoledDarkTheme", PatchSettings.AMOLED_DARK_THEME_KEY,
+            "hx_duolingo_ic_theme", RestartPolicy.REQUIRED,
+            "The widget placeholder and parts of notifications only change when you patch again without it");
 
     final SettingSection section;
 
