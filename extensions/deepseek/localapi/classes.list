@@ -77,6 +77,7 @@ app/hxreborn/extension/deepseek/localapi/host/UpstreamFailure
 app/hxreborn/extension/deepseek/localapi/host/UpstreamFailure$1
 app/hxreborn/extension/deepseek/localapi/host/WorkLimit
 app/hxreborn/extension/deepseek/localapi/openai/AnswerEnd
+app/hxreborn/extension/deepseek/localapi/openai/AnswerText
 app/hxreborn/extension/deepseek/localapi/openai/ChatCompletions
 app/hxreborn/extension/deepseek/localapi/openai/CompletionAnswer
 app/hxreborn/extension/deepseek/localapi/openai/CompletionJson
@@ -84,6 +85,7 @@ app/hxreborn/extension/deepseek/localapi/openai/CompletionJson$1
 app/hxreborn/extension/deepseek/localapi/openai/CompletionRequest
 app/hxreborn/extension/deepseek/localapi/openai/CompletionRequestParser
 app/hxreborn/extension/deepseek/localapi/openai/ErrorShape
+app/hxreborn/extension/deepseek/localapi/openai/HeldText
 app/hxreborn/extension/deepseek/localapi/openai/JsonFields
 app/hxreborn/extension/deepseek/localapi/openai/LeadingJsonObject
 app/hxreborn/extension/deepseek/localapi/openai/ModelList
@@ -91,6 +93,9 @@ app/hxreborn/extension/deepseek/localapi/openai/OpenAiErrors
 app/hxreborn/extension/deepseek/localapi/openai/OpenAiErrors$1
 app/hxreborn/extension/deepseek/localapi/openai/OpenAiId
 app/hxreborn/extension/deepseek/localapi/openai/OpenAiRoutes
+app/hxreborn/extension/deepseek/localapi/openai/ReasoningParser
+app/hxreborn/extension/deepseek/localapi/openai/ResponseFormat
+app/hxreborn/extension/deepseek/localapi/openai/StopTextCutter
 app/hxreborn/extension/deepseek/localapi/openai/StreamedAnswer
 app/hxreborn/extension/deepseek/localapi/openai/StreamedAnswer$1
 app/hxreborn/extension/deepseek/localapi/openai/SurrogatePairJoiner

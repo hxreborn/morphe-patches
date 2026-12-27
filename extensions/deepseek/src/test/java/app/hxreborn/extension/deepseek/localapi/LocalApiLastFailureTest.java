@@ -126,6 +126,20 @@ public final class LocalApiLastFailureTest {
     }
 
     @Test
+    public void clearsFailureAfterAnswerEndedAtStopText() throws Exception {
+        failChat(FailureKind.NO_NETWORK);
+        String body = COMPLETION.replace("\"stream\":false", "\"stop\":\"END\"");
+
+        Future<ApiAnswer> pending = this.clients.submit(() -> this.client.post(COMPLETIONS, body));
+        ScriptedCall call = this.backend.awaitCall();
+        call.sink.text("Hello END");
+
+        Assert.assertEquals("Hello ", pending.get().message().getString("content"));
+        Assert.assertTrue("The backend was not cancelled", call.awaitCancel());
+        Assert.assertNull(this.api.lastFailure());
+    }
+
+    @Test
     public void keepsFailureAfterClientMistake() throws Exception {
         failChat(FailureKind.NO_NETWORK);
 

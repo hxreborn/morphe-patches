@@ -62,11 +62,11 @@ final class ObservedChat implements ChatService {
         return this.lastFailure;
     }
 
-    void recordOutcome(ChatEvent terminal) {
-        if (terminal.kind == ChatEventKind.FINISHED) {
-            this.lastFailure = null;
+    void recordOutcome(ChatEvent event) {
+        if (event.kind == ChatEventKind.FAILED) {
+            recordFailure(event.failure.kind);
         } else {
-            recordFailure(terminal.failure.kind);
+            this.lastFailure = null;
         }
     }
 

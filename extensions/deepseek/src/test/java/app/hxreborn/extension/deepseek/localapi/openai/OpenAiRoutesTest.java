@@ -122,12 +122,71 @@ public final class OpenAiRoutesTest {
     }
 
     @Test
+    public void acceptsPathsWithoutVersion() throws IOException {
+        this.chat.models = List.of(new ChatModel("deepseek-chat", false));
+
+        Assert.assertEquals(200, answer("GET", "/models").response.status);
+        Assert.assertEquals(200, answer("GET", "/models/deepseek-chat").response.status);
+        Assert.assertEquals(400, answer("POST", "/chat/completions").response.status);
+        Assert.assertEquals(405, answer("GET", "/chat/completions").response.status);
+    }
+
+    @Test
+    public void removesVersionOnlyOnce() throws IOException, JSONException {
+        for (String path : List.of("/v1/v1/models", "/v1", "/v1models", "/v2/models", "/")) {
+            Assert.assertEquals(path, "unknown_url", answer("GET", path).error().getString("code"));
+        }
+    }
+
+    @Test
+    public void answersOneModel() throws IOException, JSONException {
+        this.chat.models = List.of(new ChatModel("deepseek-chat", false), new ChatModel("deepseek-reasoner", true));
+
+        FakeHttpExchange answered = answer("GET", MODELS + "/deepseek-reasoner/");
+
+        Assert.assertEquals(200, answered.response.status);
+        JsonAssert.assertSame(
+                "{\"id\":\"deepseek-reasoner\",\"object\":\"model\",\"created\":0," + "\"owned_by\":\"deepseek\"}",
+                answered.responseJson());
+    }
+
+    @Test
+    public void answersUnknownModelWithoutRepeatingIt() throws IOException, JSONException {
+        FakeHttpExchange answered = answer("GET", MODELS + "/secret");
+
+        Assert.assertEquals(404, answered.response.status);
+        Assert.assertEquals("model_not_found", answered.error().getString("code"));
+        Assert.assertFalse(answered.error().toString().contains("secret"));
+    }
+
+    @Test
+    public void reportsFailureForOneModel() throws IOException {
+        this.chat.modelsFailure = new ChatFailure(FailureKind.SIGNED_OUT, "Sign in to DeepSeek");
+
+        Assert.assertEquals(503, answer("GET", MODELS + "/deepseek-chat").response.status);
+    }
+
+    @Test
+    public void answersDeleteOnOneModelWith405() throws IOException {
+        FakeHttpExchange answered = answer("DELETE", MODELS + "/deepseek-chat");
+
+        Assert.assertEquals(405, answered.response.status);
+        Assert.assertEquals("GET, HEAD", answered.response.headers.get("Allow"));
+    }
+
+    @Test
     public void refusesInvalidBodyBeforeOpeningChat() throws IOException, JSONException {
         RouteCalls.complete(this.chat, this.exchange, "[]");
 
         Assert.assertEquals(400, this.exchange.response.status);
         Assert.assertEquals("invalid_request", this.exchange.error().getString("code"));
         Assert.assertNull(this.chat.opened);
+    }
+
+    private FakeHttpExchange answer(String method, String path) throws IOException {
+        FakeHttpExchange answered = new FakeHttpExchange();
+        RouteCalls.call(this.chat, answered, method, path, "");
+        return answered;
     }
 
 }

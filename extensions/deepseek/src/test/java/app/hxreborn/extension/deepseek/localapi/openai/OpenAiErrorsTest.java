@@ -68,6 +68,16 @@ public final class OpenAiErrorsTest {
     }
 
     @Test
+    public void tellsClientsNotToRetryWhereRetryCannotHelp() {
+        List<FailureKind> hopeless = List.of(FailureKind.SIGNED_OUT, FailureKind.VERIFICATION_NEEDED,
+                FailureKind.TIMEOUT);
+        for (FailureKind kind : FailureKind.values()) {
+            Assert.assertEquals(kind.name(), hopeless.contains(kind) ? "false" : null,
+                    OpenAiErrors.failure(new ChatFailure(kind, "Failed")).headers.get("x-should-retry"));
+        }
+    }
+
+    @Test
     public void roundsRetryAfterUp() {
         Assert.assertEquals("2", retryAfter(FailureKind.RATE_LIMITED, 1001L));
         Assert.assertEquals("1", retryAfter(FailureKind.RATE_LIMITED, 1L));

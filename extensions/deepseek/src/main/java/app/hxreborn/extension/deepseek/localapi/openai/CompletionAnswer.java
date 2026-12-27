@@ -28,6 +28,8 @@ interface CompletionAnswer {
 
     void write(ChatEvent event) throws IOException;
 
+    boolean isComplete();
+
     void keepAlive() throws IOException;
 
 }

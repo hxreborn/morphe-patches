@@ -39,7 +39,7 @@ final class ObservedReply implements ChatReply {
     @Override
     public ChatEvent poll(long timeoutMs) throws InterruptedException {
         ChatEvent event = this.reply.poll(timeoutMs);
-        if (event != null && event.isTerminal()) {
+        if (event != null) {
             this.chat.recordOutcome(event);
         }
         return event;

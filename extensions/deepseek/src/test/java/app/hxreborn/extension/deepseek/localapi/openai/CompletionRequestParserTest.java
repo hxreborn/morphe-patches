@@ -217,13 +217,53 @@ public final class CompletionRequestParserTest {
     }
 
     @Test
-    public void refusesUnknownEffort() {
-        assertRefused(RouteCalls.with("\"reasoning_effort\":\"huge\""), "reasoning_effort");
+    public void turnsReasoningOnForUnknownEffort() throws ChatFailure {
+        Assert.assertEquals(ReasoningChoice.ON, reasoning("\"reasoning_effort\":\"huge\""));
+    }
+
+    @Test
+    public void readsEffortOfReasoningObject() throws ChatFailure {
+        Assert.assertEquals(ReasoningChoice.OFF, reasoning("\"reasoning\":{\"effort\":\"none\"}"));
+        Assert.assertEquals(ReasoningChoice.OFF, reasoning("\"reasoning\":{\"effort\":\"minimal\"}"));
+        Assert.assertEquals(ReasoningChoice.ON, reasoning("\"reasoning\":{\"effort\":\"low\"}"));
+    }
+
+    @Test
+    public void skipsReasoningObjectWithoutEffort() throws ChatFailure {
+        Assert.assertEquals(ReasoningChoice.OFF,
+                reasoning("\"reasoning\":{\"summary\":\"auto\"},\"reasoning_effort\":\"none\""));
+        Assert.assertEquals(ReasoningChoice.MODEL_DEFAULT, reasoning("\"reasoning\":{\"effort\":null}"));
+    }
+
+    @Test
+    public void readsThinkingFlags() throws ChatFailure {
+        for (String name : List.of("thinking", "enable_thinking", "thinking_enabled", "deep_think")) {
+            Assert.assertEquals(name, ReasoningChoice.ON, reasoning("\"" + name + "\":true"));
+            Assert.assertEquals(name, ReasoningChoice.OFF, reasoning("\"" + name + "\":false"));
+        }
+    }
+
+    @Test
+    public void refusesThinkingSwitchesOfWrongType() {
+        for (String field : List.of("\"thinking\":\"on\"", "\"thinking\":1", "\"thinking\":{}",
+                "\"enable_thinking\":\"true\"", "\"thinking_enabled\":1", "\"deep_think\":{}", "\"reasoning\":true",
+                "\"reasoning\":{\"effort\":3}", "\"reasoning_effort\":3")) {
+            assertRefused(RouteCalls.with(field), field.split("\"")[1]);
+        }
+    }
+
+    @Test
+    public void letsThinkingModelNameOverrideSwitch() throws ChatFailure {
+        String body = RouteCalls.with("\"enable_thinking\":false")
+            .replace("deepseek-chat", "deepseek-default-thinking");
+
+        Assert.assertEquals(ReasoningChoice.MODEL_DEFAULT, CompletionRequestParser.parse(body).chat.reasoning);
     }
 
     @Test
     public void readsThinkingSwitch() throws ChatFailure {
         Assert.assertEquals(ReasoningChoice.ON, reasoning("\"thinking\":{\"type\":\"enabled\"}"));
+        Assert.assertEquals(ReasoningChoice.ON, reasoning("\"thinking\":{\"type\":\"adaptive\"}"));
         Assert.assertEquals(ReasoningChoice.OFF, reasoning("\"thinking\":{\"type\":\"disabled\"}"));
     }
 
@@ -266,8 +306,8 @@ public final class CompletionRequestParserTest {
     @Test
     public void ignoresFieldsTheAppCannotHonour() throws ChatFailure {
         String fields = "\"temperature\":0.2,\"top_p\":1,\"max_tokens\":5,\"max_completion_tokens\":5,"
-                + "\"presence_penalty\":0,\"frequency_penalty\":0,\"seed\":1,\"stop\":[\"x\"],\"logprobs\":true,"
-                + "\"top_logprobs\":2,\"logit_bias\":{},\"response_format\":{\"type\":\"json_object\"},\"tools\":[],"
+                + "\"presence_penalty\":0,\"frequency_penalty\":0,\"seed\":1,\"logprobs\":true,"
+                + "\"top_logprobs\":2,\"logit_bias\":{},\"tools\":[],"
                 + "\"tool_choice\":\"auto\",\"parallel_tool_calls\":true,"
                 + "\"user\":\"u\",\"metadata\":{},\"store\":false,\"service_tier\":\"auto\",\"something_new\":[1]";
 
@@ -279,12 +319,65 @@ public final class CompletionRequestParserTest {
         String fields = "\"n\":null,\"stream\":null,\"stream_options\":null,\"thinking\":null,"
                 + "\"reasoning_effort\":null,\"web_search\":null,\"web_search_options\":null,"
                 + "\"tools\":null,\"tool_choice\":null,\"parallel_tool_calls\":null,\"functions\":null,"
-                + "\"function_call\":null";
+                + "\"function_call\":null,\"stop\":null,\"response_format\":null,\"reasoning\":null,"
+                + "\"enable_thinking\":null,\"thinking_enabled\":null,\"deep_think\":null";
 
         CompletionRequest request = CompletionRequestParser.parse(RouteCalls.with(fields));
 
         Assert.assertFalse(request.stream || request.includeUsage || request.chat.search || request.tools.mayCall());
+        Assert.assertFalse(request.format.isJson());
+        Assert.assertEquals(List.of(), request.stopTexts);
         Assert.assertEquals(ReasoningChoice.MODEL_DEFAULT, request.chat.reasoning);
+    }
+
+    @Test
+    public void readsStopTexts() throws ChatFailure {
+        Assert.assertEquals(List.of("x"), stopTexts("\"x\""));
+        Assert.assertEquals(List.of("a", "b", "c", "d"), stopTexts("[\"a\",\"b\",\"c\",\"d\"]"));
+        Assert.assertEquals(List.of(), stopTexts("[]"));
+    }
+
+    @Test
+    public void refusesUnusableStopTexts() {
+        for (String stop : List.of("\"\"", "7", "{}", "[\"\"]", "[7]", "[null]", "[\"a\",\"b\",\"c\",\"d\",\"e\"]")) {
+            assertRefused(RouteCalls.with("\"stop\":" + stop), "stop");
+        }
+    }
+
+    @Test
+    public void refusesTextAfterBody() {
+        for (String rest : List.of("x", "{}", "}", ",")) {
+            assertRefused(RouteCalls.WHOLE + rest, "nothing after it");
+        }
+    }
+
+    @Test
+    public void acceptsLineBreakAfterBody() throws ChatFailure {
+        Assert.assertEquals("deepseek-chat", CompletionRequestParser.parse(RouteCalls.WHOLE + "\r\n").chat.model);
+    }
+
+    @Test
+    public void readsAssistantRefusalAsText() throws ChatFailure {
+        ChatMessage message = messages(
+                "{\"role\":\"assistant\",\"content\":[{\"type\":\"refusal\",\"refusal\":\"I cannot\"}]}")
+            .get(0);
+
+        Assert.assertEquals("I cannot", message.text);
+    }
+
+    @Test
+    public void refusesUnusableRefusalPart() {
+        assertRefused(body("{\"role\":\"user\",\"content\":[{\"type\":\"refusal\",\"refusal\":\"No\"}]}"),
+                "refusal is not supported");
+        assertRefused(body("{\"role\":\"assistant\",\"content\":[{\"type\":\"refusal\"}]}"), "refusal string");
+    }
+
+    @Test
+    public void saysThatImagesAreNotPassedOn() {
+        for (String type : List.of("image_url", "input_image", "image")) {
+            assertRefused(body("{\"role\":\"user\",\"content\":[{\"type\":\"" + type + "\"}]}"),
+                    type + " is not supported. This server cannot pass images on");
+        }
     }
 
     private static String body(String messages) {
@@ -297,6 +390,10 @@ public final class CompletionRequestParserTest {
 
     private static ReasoningChoice reasoning(String fields) throws ChatFailure {
         return CompletionRequestParser.parse(RouteCalls.with(fields)).chat.reasoning;
+    }
+
+    private static List<String> stopTexts(String stop) throws ChatFailure {
+        return CompletionRequestParser.parse(RouteCalls.with("\"stop\":" + stop)).stopTexts;
     }
 
     private static boolean search(String fields) throws ChatFailure {

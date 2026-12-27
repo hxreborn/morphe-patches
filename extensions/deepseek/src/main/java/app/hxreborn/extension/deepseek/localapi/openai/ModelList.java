@@ -21,13 +21,14 @@
 package app.hxreborn.extension.deepseek.localapi.openai;
 
 import java.io.IOException;
-import java.util.List;
 
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 import app.hxreborn.extension.deepseek.localapi.chat.ChatFailure;
 import app.hxreborn.extension.deepseek.localapi.chat.ChatModel;
 import app.hxreborn.extension.deepseek.localapi.chat.ChatService;
+import app.hxreborn.extension.deepseek.localapi.chat.FailureKind;
 import app.hxreborn.extension.deepseek.localapi.server.HttpExchange;
 import app.hxreborn.extension.deepseek.localapi.server.HttpHandler;
 import app.hxreborn.extension.deepseek.localapi.server.HttpRequest;
@@ -44,26 +45,45 @@ final class ModelList implements HttpHandler {
 
     @Override
     public void handle(HttpRequest request, HttpExchange exchange) throws IOException {
-        List<ChatModel> models;
         try {
-            models = this.chat.models();
+            JSONArray data = new JSONArray();
+            for (ChatModel model : this.chat.models()) {
+                data.put(json(model));
+            }
+            send(new JsonFields().with("object", "list").with("data", data).json(), exchange);
         } catch (ChatFailure ex) {
             exchange.send(OpenAiErrors.failure(ex));
-            return;
         }
-        exchange.send(HttpResponse.json(HttpStatus.OK, json(models)));
     }
 
-    private static String json(List<ChatModel> models) {
-        JSONArray data = new JSONArray();
-        for (ChatModel model : models) {
-            data.put(new JsonFields().with("id", model.id)
-                .with("object", "model")
-                .with("created", 0)
-                .with("owned_by", "deepseek")
-                .json());
+    void sendModel(String id, HttpExchange exchange) throws IOException {
+        try {
+            send(json(model(id)), exchange);
+        } catch (ChatFailure ex) {
+            exchange.send(OpenAiErrors.failure(ex));
         }
-        return new JsonFields().with("object", "list").with("data", data).json().toString();
+    }
+
+    private ChatModel model(String id) throws ChatFailure {
+        for (ChatModel model : this.chat.models()) {
+            if (model.id.equals(id)) {
+                return model;
+            }
+        }
+        throw new ChatFailure(FailureKind.UNKNOWN_MODEL,
+                "This model does not exist. GET /v1/models lists the available models.");
+    }
+
+    private static JSONObject json(ChatModel model) {
+        return new JsonFields().with("id", model.id)
+            .with("object", "model")
+            .with("created", 0)
+            .with("owned_by", "deepseek")
+            .json();
+    }
+
+    private static void send(JSONObject json, HttpExchange exchange) throws IOException {
+        exchange.send(HttpResponse.json(HttpStatus.OK, json.toString()));
     }
 
 }

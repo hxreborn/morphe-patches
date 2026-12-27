@@ -30,7 +30,7 @@ public final class MockedApp {
     private final FakeHost host = new FakeHost();
 
     public MockedApp(StreamScript script) {
-        this.host.answer(DeepSeekApi.COMPLETION_PATH, () -> response(script.answerFor(lastPrompt())));
+        this.host.answer(DeepSeekApi.COMPLETION_PATH, () -> response(script, lastRequest()));
     }
 
     public ChatBackend backend() {
@@ -38,13 +38,15 @@ public final class MockedApp {
         return new DeepSeekBackend(this.host, sessions, RequestTimer.withDefaultLimits(), new RecordingLog());
     }
 
-    private static FakeResponse response(String answer) {
+    private static FakeResponse response(StreamScript script, JSONObject request)
+            throws JSONException, InterruptedException {
+        String answer = script.answerFor(request.getString("prompt"), request.getBoolean("thinking_enabled"));
         return answer.startsWith("{") ? FakeResponse.json(answer) : FakeResponse.stream(answer);
     }
 
-    private String lastPrompt() throws JSONException {
+    private JSONObject lastRequest() throws JSONException {
         String call = this.host.calls.get(this.host.calls.size() - 1);
-        return new JSONObject(call.substring(call.indexOf(' ') + 1)).getString("prompt");
+        return new JSONObject(call.substring(call.indexOf(' ') + 1));
     }
 
 }

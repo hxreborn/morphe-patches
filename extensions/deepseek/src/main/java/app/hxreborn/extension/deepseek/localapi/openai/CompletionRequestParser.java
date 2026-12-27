@@ -21,11 +21,11 @@
 package app.hxreborn.extension.deepseek.localapi.openai;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import app.hxreborn.extension.deepseek.localapi.chat.ChatFailure;
@@ -33,9 +33,10 @@ import app.hxreborn.extension.deepseek.localapi.chat.ChatMessage;
 import app.hxreborn.extension.deepseek.localapi.chat.ChatRequest;
 import app.hxreborn.extension.deepseek.localapi.chat.ChatRole;
 import app.hxreborn.extension.deepseek.localapi.chat.FailureKind;
-import app.hxreborn.extension.deepseek.localapi.chat.ReasoningChoice;
 
 final class CompletionRequestParser {
+
+    private static final int MAX_STOP_TEXTS = 4;
 
     private static final Pattern PART_TYPE_NAME = Pattern.compile("[a-z0-9_]{1,40}");
 
@@ -46,16 +47,19 @@ final class CompletionRequestParser {
         JSONObject json = parseObject(body);
         refuseSeveralChoices(json);
         ToolOptions tools = ToolOptionsParser.parse(json);
-        ChatRequest chat = new ChatRequest(model(json), messages(json, tools), reasoning(json), search(json));
-        return new CompletionRequest(chat, flag(json, "stream"), includeUsage(json), tools);
+        ResponseFormat format = ResponseFormat.parse(json);
+        String model = model(json);
+        ChatRequest chat = new ChatRequest(model, messages(json, tools, format), ReasoningParser.parse(json, model),
+                search(json));
+        return new CompletionRequest(chat, flag(json, "stream"), includeUsage(json), tools, stopTexts(json), format);
     }
 
     private static JSONObject parseObject(String body) throws ChatFailure {
-        try {
-            return new JSONObject(body);
-        } catch (JSONException | StackOverflowError ex) {
-            throw invalid("The request body must be a JSON object.");
+        LeadingJsonObject object = LeadingJsonObject.of(body);
+        if (object == null || !object.rest.isEmpty()) {
+            throw invalid("The request body must be one JSON object with nothing after it.");
         }
+        return object.json;
     }
 
     private static void refuseSeveralChoices(JSONObject json) throws ChatFailure {
@@ -76,12 +80,13 @@ final class CompletionRequestParser {
         return (String) model;
     }
 
-    private static List<ChatMessage> messages(JSONObject json, ToolOptions tools) throws ChatFailure {
+    private static List<ChatMessage> messages(JSONObject json, ToolOptions tools, ResponseFormat format)
+            throws ChatFailure {
         JSONArray items = json.optJSONArray("messages");
         if (items == null || items.length() == 0) {
             throw invalid("messages is required and must be a non-empty array.");
         }
-        List<ChatMessage> messages = new ArrayList<>(items.length() + 1);
+        List<ChatMessage> messages = new ArrayList<>(items.length() + 2);
         ToolHistory history = new ToolHistory();
         for (int index = 0; index < items.length(); index++) {
             JSONObject item = items.optJSONObject(index);
@@ -92,6 +97,9 @@ final class CompletionRequestParser {
             String content = content(item, role);
             String text = tools.mayCall() ? ToolCallBlock.withoutMarkers(content) : content;
             messages.add(new ChatMessage(role, withToolHistory(item, role, text, history)));
+        }
+        if (format.isJson()) {
+            messages.add(new ChatMessage(ChatRole.SYSTEM, format.instructions(tools)));
         }
         if (tools.mayCall()) {
             messages.add(new ChatMessage(ChatRole.SYSTEM, ToolPrompt.instructions(tools)));
@@ -137,77 +145,53 @@ final class CompletionRequestParser {
             return (String) content;
         }
         if (content instanceof JSONArray) {
-            return joinTextParts((JSONArray) content);
+            return joinTextParts((JSONArray) content, role);
         }
         throw invalid("The content of a message must be a string or an array of text parts.");
     }
 
-    private static String joinTextParts(JSONArray parts) throws ChatFailure {
+    private static String joinTextParts(JSONArray parts, ChatRole role) throws ChatFailure {
         StringBuilder joined = new StringBuilder();
         for (int index = 0; index < parts.length(); index++) {
             if (index > 0) {
                 joined.append('\n');
             }
-            joined.append(partText(parts.optJSONObject(index)));
+            joined.append(partText(parts.optJSONObject(index), role));
         }
         return joined.toString();
     }
 
-    private static String partText(JSONObject part) throws ChatFailure {
+    private static String partText(JSONObject part, ChatRole role) throws ChatFailure {
         Object type = (part != null) ? part.opt("type") : null;
         if (!(type instanceof String)) {
             throw invalid("Every content part must be an object with a type.");
         }
-        if (!"text".equals(type)) {
-            String name = (PART_TYPE_NAME.matcher((String) type).matches()) ? (String) type : "unknown";
-            throw invalid("Content part type " + name + " is not supported. Send text parts only.");
+        switch ((String) type) {
+            case "text":
+                return partText(part, "text");
+            case "refusal":
+                if (role == ChatRole.ASSISTANT) {
+                    return partText(part, "refusal");
+                }
+                break;
+            case "image_url":
+            case "input_image":
+            case "image":
+                throw invalid("Content part type " + type
+                        + " is not supported. This server cannot pass images on to DeepSeek. Send text only.");
+            default:
+                break;
         }
-        Object text = part.opt("text");
+        String name = (PART_TYPE_NAME.matcher((String) type).matches()) ? (String) type : "unknown";
+        throw invalid("Content part type " + name + " is not supported. Send text parts only.");
+    }
+
+    private static String partText(JSONObject part, String field) throws ChatFailure {
+        Object text = part.opt(field);
         if (!(text instanceof String)) {
-            throw invalid("A text content part needs a text string.");
+            throw invalid("A content part of the type " + field + " needs a " + field + " string.");
         }
         return (String) text;
-    }
-
-    private static ReasoningChoice reasoning(JSONObject json) throws ChatFailure {
-        if (!json.isNull("thinking")) {
-            return thinking(json.optJSONObject("thinking"));
-        }
-        if (!json.isNull("reasoning_effort")) {
-            return reasoningEffort(json.opt("reasoning_effort"));
-        }
-        return ReasoningChoice.MODEL_DEFAULT;
-    }
-
-    private static ReasoningChoice thinking(JSONObject thinking) throws ChatFailure {
-        Object type = (thinking != null) ? thinking.opt("type") : null;
-        if ("enabled".equals(type)) {
-            return ReasoningChoice.ON;
-        }
-        if ("disabled".equals(type)) {
-            return ReasoningChoice.OFF;
-        }
-        throw invalid("thinking must be an object whose type is enabled or disabled.");
-    }
-
-    private static ReasoningChoice reasoningEffort(Object effort) throws ChatFailure {
-        if (effort instanceof String) {
-            switch ((String) effort) {
-                case "none":
-                case "minimal":
-                    return ReasoningChoice.OFF;
-                case "low":
-                case "medium":
-                case "high":
-                case "xhigh":
-                case "max":
-                case "ultra":
-                    return ReasoningChoice.ON;
-                default:
-                    break;
-            }
-        }
-        throw invalid("reasoning_effort must be none, minimal, low, medium, high, xhigh, max or ultra.");
     }
 
     private static boolean search(JSONObject json) throws ChatFailure {
@@ -220,6 +204,26 @@ final class CompletionRequestParser {
     private static boolean includeUsage(JSONObject json) throws ChatFailure {
         JSONObject options = json.optJSONObject("stream_options");
         return options != null && flag(options, "include_usage");
+    }
+
+    private static List<String> stopTexts(JSONObject json) throws ChatFailure {
+        if (json.isNull("stop")) {
+            return Collections.emptyList();
+        }
+        JSONArray items = json.optJSONArray("stop");
+        if (items == null) {
+            items = new JSONArray().put(json.opt("stop"));
+        }
+        List<String> stopTexts = new ArrayList<>(MAX_STOP_TEXTS);
+        for (int index = 0; index < items.length(); index++) {
+            Object text = items.opt(index);
+            if (index == MAX_STOP_TEXTS || !(text instanceof String) || ((String) text).isEmpty()) {
+                throw invalid("stop must be a non-empty string or an array of up to " + MAX_STOP_TEXTS
+                        + " non-empty strings.");
+            }
+            stopTexts.add((String) text);
+        }
+        return stopTexts;
     }
 
     static boolean flag(JSONObject json, String name) throws ChatFailure {

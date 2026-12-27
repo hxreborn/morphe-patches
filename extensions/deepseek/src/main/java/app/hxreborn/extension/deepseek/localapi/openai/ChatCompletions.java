@@ -90,7 +90,7 @@ final class ChatCompletions implements HttpHandler {
         if (completion.stream) {
             return new StreamedAnswer(exchange, json, completion, this.elapsedClock, this.keepAliveIntervalMs);
         }
-        return new WholeAnswer(exchange, json, completion.tools);
+        return new WholeAnswer(exchange, json, completion);
     }
 
     private void forward(ChatReply reply, CompletionAnswer answer, HttpExchange exchange) throws IOException {
@@ -109,7 +109,7 @@ final class ChatCompletions implements HttpHandler {
                     throw new IOException("The chat was cancelled");
                 }
                 answer.write(event);
-                if (event.isTerminal()) {
+                if (event.isTerminal() || answer.isComplete()) {
                     return;
                 }
             }

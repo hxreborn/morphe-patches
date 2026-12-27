@@ -31,7 +31,7 @@ final class ToolCallReader {
 
     private final ToolOptions options;
 
-    private final StringBuilder held = new StringBuilder();
+    private final HeldText held = new HeldText();
 
     private boolean plainText;
 
@@ -46,10 +46,10 @@ final class ToolCallReader {
         }
         this.held.append(delta);
         int start = this.held.indexOf(ToolCallBlock.START);
-        String visible = release((start >= 0) ? start : possibleStart());
+        String visible = this.held.release((start >= 0) ? start : this.held.possibleStartOf(ToolCallBlock.START));
         if (this.held.length() > MAX_BLOCK_CHARS) {
             this.plainText = true;
-            return visible + release(this.held.length());
+            return visible + this.held.release(this.held.length());
         }
         return visible;
     }
@@ -59,23 +59,7 @@ final class ToolCallReader {
         if (this.held.indexOf(ToolCallBlock.START) == 0) {
             calls = ToolCallBlock.parse(this.held.toString(), this.options, reason == FinishReason.STOP);
         }
-        return new AnswerEnd(calls.isEmpty() ? release(this.held.length()) : "", calls);
-    }
-
-    private int possibleStart() {
-        int length = this.held.length();
-        for (int index = Math.max(0, length - ToolCallBlock.START.length() + 1); index < length; index++) {
-            if (ToolCallBlock.START.startsWith(this.held.substring(index))) {
-                return index;
-            }
-        }
-        return length;
-    }
-
-    private String release(int end) {
-        String released = this.held.substring(0, end);
-        this.held.delete(0, end);
-        return released;
+        return new AnswerEnd(calls.isEmpty() ? this.held.release(this.held.length()) : "", calls, reason);
     }
 
 }

@@ -23,7 +23,8 @@ package app.hxreborn.extension.deepseek.localapi.openai;
 import java.io.IOException;
 
 import app.hxreborn.extension.deepseek.localapi.chat.ChatEvent;
-import app.hxreborn.extension.deepseek.localapi.chat.ChatFinish;
+import app.hxreborn.extension.deepseek.localapi.chat.ChatUsage;
+import app.hxreborn.extension.deepseek.localapi.chat.FinishReason;
 import app.hxreborn.extension.deepseek.localapi.server.HttpExchange;
 import app.hxreborn.extension.deepseek.localapi.server.HttpResponse;
 import app.hxreborn.extension.deepseek.localapi.server.HttpStatus;
@@ -34,16 +35,19 @@ final class WholeAnswer implements CompletionAnswer {
 
     private final CompletionJson json;
 
-    private final ToolCallReader toolCalls;
+    private final AnswerText text;
+
+    private final ResponseFormat format;
 
     private final StringBuilder reasoning = new StringBuilder();
 
     private final StringBuilder content = new StringBuilder();
 
-    WholeAnswer(HttpExchange exchange, CompletionJson json, ToolOptions tools) {
+    WholeAnswer(HttpExchange exchange, CompletionJson json, CompletionRequest request) {
         this.exchange = exchange;
         this.json = json;
-        this.toolCalls = new ToolCallReader(tools);
+        this.text = new AnswerText(request);
+        this.format = request.format;
     }
 
     @Override
@@ -53,10 +57,13 @@ final class WholeAnswer implements CompletionAnswer {
                 this.reasoning.append(event.text);
                 break;
             case TEXT:
-                this.content.append(this.toolCalls.append(event.text));
+                this.content.append(this.text.append(event.text));
+                if (this.text.isStopped()) {
+                    finish(FinishReason.STOP, null);
+                }
                 break;
             case FINISHED:
-                finish(event.finish);
+                finish(event.finish.reason, event.finish.usage);
                 break;
             case FAILED:
             default:
@@ -66,14 +73,19 @@ final class WholeAnswer implements CompletionAnswer {
     }
 
     @Override
+    public boolean isComplete() {
+        return this.text.isStopped();
+    }
+
+    @Override
     public void keepAlive() {
     }
 
-    private void finish(ChatFinish finish) throws IOException {
-        AnswerEnd end = this.toolCalls.finish(finish.reason);
-        this.content.append(end.text);
-        this.exchange.send(HttpResponse.json(HttpStatus.OK,
-                this.json.completion(this.reasoning.toString(), this.content.toString(), end.calls, finish)));
+    private void finish(FinishReason reason, ChatUsage usage) throws IOException {
+        AnswerEnd end = this.text.finish(reason);
+        String answer = this.format.withoutCodeFence(this.content.append(end.text).toString());
+        this.exchange.send(
+                HttpResponse.json(HttpStatus.OK, this.json.completion(this.reasoning.toString(), answer, end, usage)));
     }
 
 }

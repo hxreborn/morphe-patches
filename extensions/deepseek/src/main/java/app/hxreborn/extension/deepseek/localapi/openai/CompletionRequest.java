@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.deepseek.localapi.openai;
 
+import java.util.List;
+
 import app.hxreborn.extension.deepseek.localapi.chat.ChatRequest;
 
 final class CompletionRequest {
@@ -32,11 +34,18 @@ final class CompletionRequest {
 
     final ToolOptions tools;
 
-    CompletionRequest(ChatRequest chat, boolean stream, boolean includeUsage, ToolOptions tools) {
+    final List<String> stopTexts;
+
+    final ResponseFormat format;
+
+    CompletionRequest(ChatRequest chat, boolean stream, boolean includeUsage, ToolOptions tools, List<String> stopTexts,
+            ResponseFormat format) {
         this.chat = chat;
         this.stream = stream;
         this.includeUsage = includeUsage;
         this.tools = tools;
+        this.stopTexts = stopTexts;
+        this.format = format;
     }
 
 }

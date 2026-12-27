@@ -91,6 +91,9 @@ public final class OpenAiErrors {
 
     static HttpResponse failure(ChatFailure failure) {
         HttpResponse response = response(shapeOf(failure.kind), messageOf(failure));
+        if (!canRetryHelp(failure.kind)) {
+            response = response.withHeader("x-should-retry", "false");
+        }
         long retryAfterMs = retryAfterMs(failure, response.status);
         if (retryAfterMs <= 0L) {
             return response;
@@ -102,6 +105,10 @@ public final class OpenAiErrors {
 
     static String failureJson(ChatFailure failure) {
         return json(shapeOf(failure.kind), messageOf(failure));
+    }
+
+    private static boolean canRetryHelp(FailureKind kind) {
+        return kind != FailureKind.SIGNED_OUT && kind != FailureKind.VERIFICATION_NEEDED && kind != FailureKind.TIMEOUT;
     }
 
     private static long retryAfterMs(ChatFailure failure, int status) {

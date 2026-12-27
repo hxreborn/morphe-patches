@@ -35,7 +35,13 @@ public final class OpenAiRoutes implements HttpHandler {
 
     private static final long MILLISECOND_NS = 1_000_000L;
 
-    private final HttpHandler models;
+    private static final String VERSION = "/v1";
+
+    private static final String MODEL_PREFIX = "/models/";
+
+    private static final List<String> READ_METHODS = List.of("GET", "HEAD");
+
+    private final ModelList models;
 
     private final HttpHandler completions;
 
@@ -50,11 +56,17 @@ public final class OpenAiRoutes implements HttpHandler {
 
     @Override
     public void handle(HttpRequest request, HttpExchange exchange) throws IOException {
-        switch (withoutTrailingSlash(request.path)) {
-            case "/v1/models":
-                handleMethods(List.of("GET", "HEAD"), this.models, request, exchange);
+        String path = withoutVersion(withoutTrailingSlash(request.path));
+        if (path.startsWith(MODEL_PREFIX)) {
+            String id = path.substring(MODEL_PREFIX.length());
+            handleMethods(READ_METHODS, (ignored, answered) -> this.models.sendModel(id, answered), request, exchange);
+            return;
+        }
+        switch (path) {
+            case "/models":
+                handleMethods(READ_METHODS, this.models, request, exchange);
                 break;
-            case "/v1/chat/completions":
+            case "/chat/completions":
                 handleMethods(List.of("POST"), this.completions, request, exchange);
                 break;
             default:
@@ -65,6 +77,10 @@ public final class OpenAiRoutes implements HttpHandler {
 
     private static String withoutTrailingSlash(String path) {
         return path.endsWith("/") ? path.substring(0, path.length() - 1) : path;
+    }
+
+    private static String withoutVersion(String path) {
+        return path.startsWith(VERSION + "/") ? path.substring(VERSION.length()) : path;
     }
 
     private static void handleMethods(List<String> allowed, HttpHandler handler, HttpRequest request,

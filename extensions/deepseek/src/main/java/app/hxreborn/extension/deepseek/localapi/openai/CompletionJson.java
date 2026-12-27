@@ -20,14 +20,10 @@
  */
 package app.hxreborn.extension.deepseek.localapi.openai;
 
-import java.util.List;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import app.hxreborn.extension.deepseek.localapi.chat.ChatFinish;
 import app.hxreborn.extension.deepseek.localapi.chat.ChatUsage;
-import app.hxreborn.extension.deepseek.localapi.chat.FinishReason;
 
 final class CompletionJson {
 
@@ -55,11 +51,11 @@ final class CompletionJson {
             .json();
     }
 
-    static String finishReason(FinishReason reason, List<ToolCall> calls) {
-        if (!calls.isEmpty()) {
+    static String finishReason(AnswerEnd end) {
+        if (!end.calls.isEmpty()) {
             return "tool_calls";
         }
-        switch (reason) {
+        switch (end.reason) {
             case LENGTH:
                 return "length";
             case CONTENT_FILTER:
@@ -75,24 +71,24 @@ final class CompletionJson {
         return new JsonFields().with("id", call.id).with("type", "function").with("function", function);
     }
 
-    String completion(String reasoning, String content, List<ToolCall> calls, ChatFinish finish) {
-        boolean onlyCalls = !calls.isEmpty() && content.trim().isEmpty();
+    String completion(String reasoning, String content, AnswerEnd end, ChatUsage usage) {
+        boolean onlyCalls = !end.calls.isEmpty() && content.trim().isEmpty();
         JsonFields message = new JsonFields().with("role", "assistant")
             .with("content", onlyCalls ? JSONObject.NULL : content);
         if (!reasoning.isEmpty()) {
             message.with("reasoning_content", reasoning);
         }
-        if (!calls.isEmpty()) {
+        if (!end.calls.isEmpty()) {
             JSONArray items = new JSONArray();
-            for (ToolCall call : calls) {
+            for (ToolCall call : end.calls) {
                 items.put(toolCall(call).json());
             }
             message.with("tool_calls", items);
         }
-        JSONArray choices = new JSONArray().put(choice("message", message.json(), finishReason(finish.reason, calls)));
+        JSONArray choices = new JSONArray().put(choice("message", message.json(), finishReason(end)));
         JsonFields completion = envelope("chat.completion", choices);
-        if (isKnown(finish.usage)) {
-            completion.with("usage", usage(finish.usage));
+        if (isKnown(usage)) {
+            completion.with("usage", usage(usage));
         }
         return completion.json().toString();
     }

@@ -97,8 +97,16 @@ public final class OutlookClientRequestsTest {
     }
 
     @Test
-    public void reportsAddressWithoutVersionAsNotFound() throws Exception {
+    public void acceptsAddressWithoutVersion() throws Exception {
         RawAnswer answer = exchange(this.outlook.modelList("/models"));
+
+        Assert.assertEquals(200, answer.status);
+        Assert.assertEquals(exchange(this.outlook.modelList("/v1/models")).body, answer.body);
+    }
+
+    @Test
+    public void reportsWrongAddressAsNotFound() throws Exception {
+        RawAnswer answer = exchange(this.outlook.modelList("/api/models"));
 
         Assert.assertEquals(404, answer.status);
         assertReadableError(answer);

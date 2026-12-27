@@ -22,15 +22,20 @@ package app.hxreborn.extension.deepseek.localapi.openai;
 
 import java.util.List;
 
+import app.hxreborn.extension.deepseek.localapi.chat.FinishReason;
+
 final class AnswerEnd {
 
     final String text;
 
     final List<ToolCall> calls;
 
-    AnswerEnd(String text, List<ToolCall> calls) {
+    final FinishReason reason;
+
+    AnswerEnd(String text, List<ToolCall> calls, FinishReason reason) {
         this.text = text;
         this.calls = calls;
+        this.reason = reason;
     }
 
 }

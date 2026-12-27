@@ -28,7 +28,8 @@ import org.json.JSONObject;
 import app.hxreborn.extension.deepseek.localapi.chat.ChatClock;
 import app.hxreborn.extension.deepseek.localapi.chat.ChatEvent;
 import app.hxreborn.extension.deepseek.localapi.chat.ChatFailure;
-import app.hxreborn.extension.deepseek.localapi.chat.ChatFinish;
+import app.hxreborn.extension.deepseek.localapi.chat.ChatUsage;
+import app.hxreborn.extension.deepseek.localapi.chat.FinishReason;
 import app.hxreborn.extension.deepseek.localapi.server.EventStream;
 import app.hxreborn.extension.deepseek.localapi.server.HttpExchange;
 
@@ -44,7 +45,7 @@ final class StreamedAnswer implements CompletionAnswer {
 
     private final long keepAliveIntervalMs;
 
-    private final ToolCallReader toolCalls;
+    private final AnswerText text;
 
     private final SurrogatePairJoiner reasoning = new SurrogatePairJoiner();
 
@@ -61,7 +62,7 @@ final class StreamedAnswer implements CompletionAnswer {
         this.exchange = exchange;
         this.json = json;
         this.includeUsage = request.includeUsage;
-        this.toolCalls = new ToolCallReader(request.tools);
+        this.text = new AnswerText(request);
         this.elapsedClock = elapsedClock;
         this.keepAliveIntervalMs = keepAliveIntervalMs;
         this.lastWriteMs = elapsedClock.nowMs();
@@ -76,17 +77,25 @@ final class StreamedAnswer implements CompletionAnswer {
                 break;
             case TEXT:
                 beginAnswer();
-                sendDelta("content", this.content.append(this.toolCalls.append(event.text)));
+                sendDelta("content", this.content.append(this.text.append(event.text)));
+                if (this.text.isStopped()) {
+                    finish(FinishReason.STOP, null);
+                }
                 break;
             case FINISHED:
                 beginAnswer();
-                finish(event.finish);
+                finish(event.finish.reason, event.finish.usage);
                 break;
             case FAILED:
             default:
                 fail(event.failure);
                 break;
         }
+    }
+
+    @Override
+    public boolean isComplete() {
+        return this.text.isStopped();
     }
 
     @Override
@@ -138,15 +147,15 @@ final class StreamedAnswer implements CompletionAnswer {
         this.lastWriteMs = this.elapsedClock.nowMs();
     }
 
-    private void finish(ChatFinish finish) throws IOException {
-        AnswerEnd end = this.toolCalls.finish(finish.reason);
+    private void finish(FinishReason reason, ChatUsage usage) throws IOException {
+        AnswerEnd end = this.text.finish(reason);
         sendDelta("content", this.content.append(end.text));
         for (int index = 0; index < end.calls.size(); index++) {
             sendToolCall(index, end.calls.get(index));
         }
-        sendChunk(new JSONObject(), CompletionJson.finishReason(finish.reason, end.calls));
-        if (this.includeUsage && CompletionJson.isKnown(finish.usage)) {
-            send(this.json.usageChunk(finish.usage).json().toString());
+        sendChunk(new JSONObject(), CompletionJson.finishReason(end));
+        if (this.includeUsage && CompletionJson.isKnown(usage)) {
+            send(this.json.usageChunk(usage).json().toString());
         }
         send("[DONE]");
     }

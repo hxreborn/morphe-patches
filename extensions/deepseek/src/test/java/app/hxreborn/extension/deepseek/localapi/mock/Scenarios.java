@@ -47,6 +47,8 @@ final class Scenarios {
 
     private static final String FAILED = "{\"code\":50000,\"msg\":\"\",\"data\":null}";
 
+    private static final String SIGNED_OUT = "{\"code\":40003,\"msg\":\"\",\"data\":null}";
+
     private Scenarios() {
     }
 
@@ -86,6 +88,12 @@ final class Scenarios {
                 return AnswerStream.finished(block(UNKNOWN), TOKEN_CHARS);
             case "tool_after_result":
                 return AnswerStream.finished("It is 19 degrees in Lisbon.", TOKEN_CHARS);
+            case "counting":
+                return AnswerStream.finished("one two three four", TOKEN_CHARS);
+            case "json_fenced":
+                return AnswerStream.finished("```json\n{\"city\": \"Lisbon\"}\n```", TOKEN_CHARS);
+            case "signed_out":
+                return SIGNED_OUT;
             case "failure":
             case "slow_failure":
                 return FAILED;

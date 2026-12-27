@@ -66,7 +66,8 @@ public final class RestPracticeTest {
     public void hidesRoutesFromCallerWithoutKey() throws IOException {
         String known = keyless("GET", MODELS).body;
         for (RawAnswer answer : List.of(keyless("GET", "/v1/unknown"), keyless("DELETE", MODELS),
-                keyless("GET", COMPLETIONS), keyless("PUT", "/"))) {
+                keyless("GET", COMPLETIONS), keyless("PUT", "/"), keyless("GET", "/models"),
+                keyless("GET", MODELS + "/fake-chat"), keyless("POST", "/chat/completions"))) {
             Assert.assertEquals(401, answer.status);
             Assert.assertEquals(known, answer.body);
             Assert.assertNull(answer.header("Allow"));
@@ -107,6 +108,15 @@ public final class RestPracticeTest {
 
         Assert.assertEquals(models, keyed("GET", MODELS + "?limit=2", "", "").body);
         Assert.assertEquals(models, keyed("GET", MODELS + "/?limit=2", "", "").body);
+    }
+
+    @Test
+    public void refusesForeignHostOnEveryRoute() throws IOException {
+        for (String path : List.of(MODELS, "/models", "/models/fake-chat", "/chat/completions")) {
+            RawAnswer answer = exchange(
+                    "GET " + path + " HTTP/1.1\r\nHost: evil.example\r\nAuthorization: Bearer " + KEY + "\r\n\r\n");
+            Assert.assertEquals(path, 403, answer.status);
+        }
     }
 
     @Test
