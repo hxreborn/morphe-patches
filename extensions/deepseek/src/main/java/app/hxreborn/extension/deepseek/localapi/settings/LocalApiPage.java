@@ -60,8 +60,6 @@ final class LocalApiPage {
 
     private static final String ADDRESS_SUFFIX = "/v1";
 
-    private static final int CARD_GAP_DP = 16;
-
     private static final int COPY_ICON_MARGIN_DP = 16;
 
     private final PatchesMenuScreen menu;
@@ -125,6 +123,7 @@ final class LocalApiPage {
         View status = SettingsRows.lastRow(card);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         this.statusLabels = RowLabels.of(status);
+        this.column.addView(rows.sectionHeader(text("server", "Server")));
         this.column.addView(card);
     }
 
@@ -147,10 +146,8 @@ final class LocalApiPage {
                     applySettings();
                 }));
         showPort();
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
-        params.topMargin = this.menu.style().dp(CARD_GAP_DP);
-        this.column.addView(card, params);
+        this.column.addView(rows.sectionHeader(text("connection", "Connection")));
+        this.column.addView(card);
     }
 
     private RowLabels addCopyRow(LinearLayout card, String icon, String title, Runnable copy) {

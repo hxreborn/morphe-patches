@@ -173,6 +173,17 @@ public final class LocalApiPageTest {
     }
 
     @Test
+    public void showsAHeaderAboveEachCard() {
+        openPage();
+
+        List<String> texts = texts();
+        Assert.assertTrue(texts.indexOf("Server") < texts.indexOf("Status"));
+        Assert.assertTrue(texts.indexOf("Status") < texts.indexOf("Connection"));
+        Assert.assertTrue(texts.indexOf("Connection") < texts.indexOf("Address"));
+        Assert.assertTrue(texts.contains("Server"));
+    }
+
+    @Test
     public void neverShowsTheWholeKey() {
         openPage();
 

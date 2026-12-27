@@ -264,6 +264,8 @@
   <string name="hx_patch_name_local_api">本機 API</string>
   <string name="hx_patch_description_local_api">讓這台裝置上的其他 App 使用你的 DeepSeek 帳號</string>
   <string name="hx_deepseek_local_api_title">本機 API</string>
+  <string name="hx_deepseek_local_api_server">伺服器</string>
+  <string name="hx_deepseek_local_api_connection">連線</string>
   <string name="hx_deepseek_local_api_status">狀態</string>
   <string name="hx_deepseek_local_api_status_off">已關閉</string>
   <string name="hx_deepseek_local_api_status_starting">正在啟動</string>
