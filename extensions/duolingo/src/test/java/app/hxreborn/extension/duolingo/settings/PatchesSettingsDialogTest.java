@@ -118,6 +118,7 @@ public final class PatchesSettingsDialogTest {
         assertTrue(texts.contains(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS));
         assertTrue(texts.contains(AppliedPatches.UNLIMITED_RAMPUP_TIME));
         assertTrue(texts.contains(AppliedPatches.DISABLE_DYNAMIC_APP_ICON));
+        assertTrue(texts.contains(AppliedPatches.DISABLE_FORCED_UPDATE));
         assertTrue(texts.contains(AppliedPatches.ENABLE_DEBUG_MODE));
     }
 
@@ -129,7 +130,8 @@ public final class PatchesSettingsDialogTest {
         int previous = -1;
         for (String text : new String[] { "Learning", AppliedPatches.UNLOCK_PREMIUM,
                 AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.UNLIMITED_RAMPUP_TIME, "App",
-                AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.ENABLE_DEBUG_MODE }) {
+                AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.DISABLE_FORCED_UPDATE,
+                AppliedPatches.ENABLE_DEBUG_MODE }) {
             int index = shown.indexOf(text + "\n", previous + 1);
             assertTrue(text + " is missing or out of order", index > previous);
             previous = index;
@@ -148,6 +150,20 @@ public final class PatchesSettingsDialogTest {
         // then
         assertFalse(PatchSettings.areAfterLessonPromptsSkipped());
         assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void asksToRestartWhenForcedUpdateSwitchChanges() {
+        // given
+        showDialog();
+
+        // when
+        clickText(AppliedPatches.DISABLE_FORCED_UPDATE);
+
+        // then
+        assertFalse(PatchSettings.isForcedUpdateDisabled());
+        assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
     @Test

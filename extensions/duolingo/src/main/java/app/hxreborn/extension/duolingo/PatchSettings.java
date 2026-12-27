@@ -40,12 +40,15 @@ public final class PatchSettings {
     public static final String PREFERENCES_NAME = "hx_duolingo_patches";
 
     private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.UNLOCK_PREMIUM,
-            AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.ENABLE_DEBUG_MODE,
-            AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.UNLIMITED_RAMPUP_TIME);
+            AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.DISABLE_FORCED_UPDATE,
+            AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
+            AppliedPatches.UNLIMITED_RAMPUP_TIME);
 
     private static final Set<String> OFF_BY_DEFAULT = Collections.singleton(AppliedPatches.ENABLE_DEBUG_MODE);
 
     private static final int UNLIMITED_RAMPUP_SECONDS = 3600;
+
+    private static volatile boolean updateRequired;
 
     private PatchSettings() {
     }
@@ -75,6 +78,24 @@ public final class PatchSettings {
     public static int rampUpSecondsOrUnlimited(int seconds) {
         return isFeatureEnabled(AppliedPatches.isApplied("unlimitedRampUpTime"), AppliedPatches.UNLIMITED_RAMPUP_TIME)
                 ? UNLIMITED_RAMPUP_SECONDS : seconds;
+    }
+
+    public static boolean isForcedUpdateDisabled() {
+        return isFeatureEnabled(AppliedPatches.isApplied("disableForcedUpdate"), AppliedPatches.DISABLE_FORCED_UPDATE);
+    }
+
+    public static Integer minimumVersionOrNull(Integer minimumVersion) {
+        return isForcedUpdateDisabled() ? null : minimumVersion;
+    }
+
+    public static int requiredVersion(Integer minimumVersion, int installedVersion) {
+        boolean required = isForcedUpdateDisabled() && minimumVersion != null && minimumVersion > installedVersion;
+        updateRequired = required;
+        return required ? minimumVersion : 0;
+    }
+
+    public static int updateReminderMessage(int message, int unsupportedMessage) {
+        return updateRequired ? unsupportedMessage : message;
     }
 
     static boolean isFeatureEnabled(boolean patched, String key) {

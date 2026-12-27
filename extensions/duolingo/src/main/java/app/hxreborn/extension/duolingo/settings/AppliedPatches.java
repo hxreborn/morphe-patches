@@ -31,6 +31,8 @@ public final class AppliedPatches {
 
     public static final String DISABLE_DYNAMIC_APP_ICON = "Disable dynamic app icon";
 
+    public static final String DISABLE_FORCED_UPDATE = "Disable forced update";
+
     public static final String ENABLE_DEBUG_MODE = "Enable debug mode";
 
     public static final String SKIP_AFTER_LESSON_PROMPTS = "Skip after-lesson prompts";
@@ -38,9 +40,9 @@ public final class AppliedPatches {
     public static final String UNLIMITED_RAMPUP_TIME = "Unlimited RampUp time";
 
     private static final List<String> KEYS = Collections
-        .unmodifiableList(Arrays.asList("amoledDarkTheme", "disableDynamicAppIcon", "disableTracking",
-                "enableDebugMode", "linearLessonProgress", "preventScreenshotDetection", "skipAfterLessonPrompts",
-                "skipCollectedPuzzlePieces", "unlimitedRampUpTime", "unlockPremium"));
+        .unmodifiableList(Arrays.asList("amoledDarkTheme", "disableDynamicAppIcon", "disableForcedUpdate",
+                "disableTracking", "enableDebugMode", "linearLessonProgress", "preventScreenshotDetection",
+                "skipAfterLessonPrompts", "skipCollectedPuzzlePieces", "unlimitedRampUpTime", "unlockPremium"));
 
     private AppliedPatches() {
     }

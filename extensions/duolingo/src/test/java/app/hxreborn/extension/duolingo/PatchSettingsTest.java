@@ -22,6 +22,7 @@ package app.hxreborn.extension.duolingo;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
@@ -47,6 +48,18 @@ public final class PatchSettingsTest {
     private static final int UNLIMITED_RAMPUP_SECONDS = 3600;
 
     private static final int RAMPUP_SECONDS = 90;
+
+    private static final int INSTALLED_VERSION = 2520;
+
+    private static final Integer NEWER_VERSION = 2600;
+
+    private static final Integer OLDER_VERSION = 2400;
+
+    private static final int NO_REQUIRED_VERSION = 0;
+
+    private static final int REMINDER_TEXT = 1;
+
+    private static final int UNSUPPORTED_TEXT = 2;
 
     @Before
     public void useApplicationContext() {
@@ -88,6 +101,76 @@ public final class PatchSettingsTest {
         assertEquals(ENERGY, PatchSettings.energyOrMax(ENERGY, MAX_ENERGY));
         assertEquals(RAMPUP_SECONDS, PatchSettings.rampUpSecondsOrUnlimited(RAMPUP_SECONDS));
         assertTrue(PatchSettings.isDynamicAppIconDisabled());
+    }
+
+    private static void assertReminderReplacesWall() {
+        assertNull(PatchSettings.minimumVersionOrNull(NEWER_VERSION));
+        assertEquals(NEWER_VERSION.intValue(), PatchSettings.requiredVersion(NEWER_VERSION, INSTALLED_VERSION));
+        assertEquals(UNSUPPORTED_TEXT, PatchSettings.updateReminderMessage(REMINDER_TEXT, UNSUPPORTED_TEXT));
+    }
+
+    private static void assertWallStays() {
+        assertEquals(NEWER_VERSION, PatchSettings.minimumVersionOrNull(NEWER_VERSION));
+        assertOwnReminderStays(NEWER_VERSION);
+    }
+
+    private static void assertOwnReminderStays(Integer minimumVersion) {
+        assertEquals(NO_REQUIRED_VERSION, PatchSettings.requiredVersion(minimumVersion, INSTALLED_VERSION));
+        assertEquals(REMINDER_TEXT, PatchSettings.updateReminderMessage(REMINDER_TEXT, UNSUPPORTED_TEXT));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void replacesUpdateWallWithReminderByDefault() {
+        assertReminderReplacesWall();
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void replacesUpdateWallWithReminderWithoutPreferences() {
+        Utils.setContext(null);
+
+        assertReminderReplacesWall();
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsUpdateWallWhenSwitchIsOff() {
+        storeEnabled(AppliedPatches.DISABLE_FORCED_UPDATE, false);
+
+        assertWallStays();
+    }
+
+    @Test
+    public void keepsUpdateWallWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.DISABLE_FORCED_UPDATE, true);
+
+        assertWallStays();
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsOwnReminderWithoutMinimumVersion() {
+        assertOwnReminderStays(null);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsOwnReminderWhenInstalledVersionIsTheMinimum() {
+        assertOwnReminderStays(INSTALLED_VERSION);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void restoresOwnReminderTextOnceVersionIsSupportedAgain() {
+        // given
+        PatchSettings.requiredVersion(NEWER_VERSION, INSTALLED_VERSION);
+
+        // when
+        PatchSettings.requiredVersion(OLDER_VERSION, INSTALLED_VERSION);
+
+        // then
+        assertEquals(REMINDER_TEXT, PatchSettings.updateReminderMessage(REMINDER_TEXT, UNSUPPORTED_TEXT));
     }
 
     @Test
@@ -158,7 +241,8 @@ public final class PatchSettingsTest {
 
         // then
         for (String key : new String[] { AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
-                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
+                AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
+                AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));
         }
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));

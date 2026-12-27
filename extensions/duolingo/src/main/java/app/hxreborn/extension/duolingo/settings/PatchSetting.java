@@ -40,6 +40,9 @@ enum PatchSetting implements PatchSwitch {
     DISABLE_DYNAMIC_APP_ICON(SettingSection.APP, "disableDynamicAppIcon", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
             "hx_duolingo_ic_dynamic_icon", RestartPolicy.LIVE),
 
+    DISABLE_FORCED_UPDATE(SettingSection.APP, "disableForcedUpdate", AppliedPatches.DISABLE_FORCED_UPDATE,
+            "hx_duolingo_ic_update", RestartPolicy.REQUIRED),
+
     ENABLE_DEBUG_MODE(SettingSection.APP, "enableDebugMode", AppliedPatches.ENABLE_DEBUG_MODE, "hx_duolingo_ic_debug",
             RestartPolicy.REQUIRED);
 

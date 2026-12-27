@@ -37,6 +37,10 @@ public final class EveryPatchApplied {
                 "Unlocks Super, removes ads and keeps energy full. Video calls do not work." });
         PATCHES.put("disableDynamicAppIcon",
                 new String[] { "Disable dynamic app icon", "Keeps the default launcher icon." });
+        PATCHES.put("disableForcedUpdate",
+                new String[] { "Disable forced update",
+                        "Replaces the screen that blocks an outdated app with a daily reminder. "
+                                + "Features Duolingo drops for old versions can still fail." });
         PATCHES.put("enableDebugMode", new String[] { "Enable debug mode", "Injected enableDebugMode description." });
         PATCHES.put("skipAfterLessonPrompts",
                 new String[] { "Skip after-lesson prompts", "Injected skipAfterLessonPrompts description." });
