@@ -51,6 +51,8 @@ public final class EveryPatchApplied {
                         + "They open with the keyboard or the word bank, whichever you picked last." });
         PATCHES.put("skipAfterLessonPrompts",
                 new String[] { "Skip after-lesson prompts", "Injected skipAfterLessonPrompts description." });
+        PATCHES.put("skipCollectedPuzzlePieces",
+                new String[] { "Skip collected puzzle pieces", "Injected skipCollectedPuzzlePieces description." });
         PATCHES.put("unlimitedRampUpTime",
                 new String[] { "Unlimited RampUp time", "Holds the RampUp timer at one hour." });
     }

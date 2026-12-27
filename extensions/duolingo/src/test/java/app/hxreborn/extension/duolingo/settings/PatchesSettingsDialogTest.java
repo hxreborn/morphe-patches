@@ -132,8 +132,9 @@ public final class PatchesSettingsDialogTest {
     @Config(shadows = EveryPatchApplied.class)
     public void listsRowsInOrderInTheirSections() {
         assertInOrder(sectionTexts(SettingSection.LEARNING), AppliedPatches.UNLOCK_PREMIUM,
-                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
-                AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.UNLIMITED_RAMPUP_TIME);
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES,
+                AppliedPatches.PREVENT_SCREENSHOT_DETECTION, AppliedPatches.SHOW_KEYBOARD_BUTTON,
+                AppliedPatches.UNLIMITED_RAMPUP_TIME);
         assertInOrder(sectionTexts(SettingSection.NAVIGATION), "Hide Quests", "Hide Leagues", "Hide Feed", "Hide Shop",
                 "Hide Super");
         assertInOrder(sectionTexts(SettingSection.APP), AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
@@ -165,6 +166,20 @@ public final class PatchesSettingsDialogTest {
 
         // then
         assertFalse(PatchSettings.isScreenshotDetectionPrevented());
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesPuzzlePiecesSwitchWithoutAskingToRestart() {
+        // given
+        openSection(SettingSection.LEARNING);
+
+        // when
+        clickText(AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES);
+
+        // then
+        assertFalse(PatchSettings.areCollectedPuzzlePiecesSkipped());
         assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 

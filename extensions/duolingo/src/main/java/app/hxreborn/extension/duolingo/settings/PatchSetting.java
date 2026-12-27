@@ -34,6 +34,9 @@ enum PatchSetting implements PatchSwitch {
     SKIP_AFTER_LESSON_PROMPTS(SettingSection.LEARNING, "skipAfterLessonPrompts",
             AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, "hx_duolingo_ic_after_lesson", RestartPolicy.LIVE),
 
+    SKIP_COLLECTED_PUZZLE_PIECES(SettingSection.LEARNING, "skipCollectedPuzzlePieces",
+            AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, "hx_duolingo_ic_puzzle", RestartPolicy.LIVE),
+
     PREVENT_SCREENSHOT_DETECTION(SettingSection.LEARNING, "preventScreenshotDetection",
             AppliedPatches.PREVENT_SCREENSHOT_DETECTION, "hx_duolingo_ic_screenshot", RestartPolicy.LIVE),
 

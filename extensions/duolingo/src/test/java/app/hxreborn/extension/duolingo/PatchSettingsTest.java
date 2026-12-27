@@ -254,6 +254,27 @@ public final class PatchSettingsTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
+    public void skipsCollectedPuzzlePiecesByDefault() {
+        assertTrue(PatchSettings.areCollectedPuzzlePiecesSkipped());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsCollectedPuzzlePiecesWhenSwitchIsOff() {
+        storeEnabled(AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, false);
+
+        assertFalse(PatchSettings.areCollectedPuzzlePiecesSkipped());
+    }
+
+    @Test
+    public void keepsCollectedPuzzlePiecesWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, true);
+
+        assertFalse(PatchSettings.areCollectedPuzzlePiecesSkipped());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
     public void persistsSwitchState() {
         PatchSettings.setEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
 
@@ -285,6 +306,7 @@ public final class PatchSettingsTest {
         storeEnabled(AppliedPatches.UNLOCK_PREMIUM, false);
         storeEnabled(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, false);
         storeEnabled(AppliedPatches.PREVENT_SCREENSHOT_DETECTION, false);
+        storeEnabled(AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, false);
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
         storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, false);
 
@@ -295,7 +317,7 @@ public final class PatchSettingsTest {
         for (String key : new String[] { AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
                 AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
                 AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
-                AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
+                AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));
         }
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));

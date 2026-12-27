@@ -41,6 +41,8 @@ public final class AppliedPatches {
 
     public static final String SKIP_AFTER_LESSON_PROMPTS = "Skip after-lesson prompts";
 
+    public static final String SKIP_COLLECTED_PUZZLE_PIECES = "Skip collected puzzle pieces";
+
     public static final String UNLIMITED_RAMPUP_TIME = "Unlimited RampUp time";
 
     private static final List<String> KEYS = Collections
