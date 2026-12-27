@@ -404,6 +404,28 @@ process.stdout.write(JSON.stringify(notes))"""
                 lines = [re.sub(r" \(\[[0-9a-f]{7}\].*", "", line[2:]) for line in notes.splitlines() if line.startswith("* ")]
                 self.assertEqual(sorted(lines), sorted(expected))
 
+    def test_push_with_an_unclear_commit_is_refused_until_it_is_published(self):
+        git, commit = self.checkout.git, self.checkout.commit
+        remote = self.checkout.folder.with_name("remote")
+        subprocess.run(["git", "init", "--quiet", "--bare", remote], check=True)
+        git("remote", "add", "origin", remote)
+        git("push", "--quiet", "origin", "dev", "dev:main", check=True)
+        git("config", "core.hooksPath", ROOT / ".githooks")
+        commit("fix(Proton Mail - Custom accent color): tint")
+        accepted = git("push", "origin", "dev")
+        commit("fix(Proton - Custom accent color): tint")
+        commit("fix(imo - Hide ad): skip")
+        refused = git("push", "origin", "dev")
+        other_branch = git("push", "origin", "dev:refs/heads/topic")
+        published = git("push", "--no-verify", "origin", "dev")
+        git("checkout", "--quiet", "-b", "main", "origin/main")
+        git("merge", "--quiet", "--no-ff", "-m", "Merge dev", "dev")
+        merged = git("push", "origin", "main")
+        for push in (accepted, other_branch, published, merged):
+            self.assertEqual(push.returncode, 0, push.stderr)
+        self.assertEqual(refused.returncode, 1)
+        self.assertRegex(refused.stderr, r"(?s)UNNAMED \w{7} fix\(imo - Hide ad\).+SEVERAL \w{7} fix\(Proton - .+refused")
+
     def test_every_app_group_is_read_from_the_repository(self):
         source = (ROOT / changelog_apps.COMPATIBILITIES).read_text(encoding="utf-8")
         apps = changelog_apps.Apps(json.loads((ROOT / "patches-list.json").read_text(encoding="utf-8")), source)
