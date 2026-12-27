@@ -44,6 +44,9 @@ public final class EveryPatchApplied {
         PATCHES.put("enableDebugMode", new String[] { "Enable debug mode", "Injected enableDebugMode description." });
         PATCHES.put("hideNavigationButtons",
                 new String[] { "Hide navigation buttons", "Injected hideNavigationButtons description." });
+        PATCHES.put("showKeyboardButton",
+                new String[] { "Show keyboard button", "Adds the keyboard button to word bank translations. "
+                        + "They open with the keyboard or the word bank, whichever you picked last." });
         PATCHES.put("skipAfterLessonPrompts",
                 new String[] { "Skip after-lesson prompts", "Injected skipAfterLessonPrompts description." });
         PATCHES.put("unlimitedRampUpTime",

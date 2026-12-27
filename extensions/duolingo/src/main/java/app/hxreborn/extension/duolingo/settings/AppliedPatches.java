@@ -35,6 +35,8 @@ public final class AppliedPatches {
 
     public static final String ENABLE_DEBUG_MODE = "Enable debug mode";
 
+    public static final String SHOW_KEYBOARD_BUTTON = "Show keyboard button";
+
     public static final String SKIP_AFTER_LESSON_PROMPTS = "Skip after-lesson prompts";
 
     public static final String UNLIMITED_RAMPUP_TIME = "Unlimited RampUp time";
@@ -42,8 +44,8 @@ public final class AppliedPatches {
     private static final List<String> KEYS = Collections
         .unmodifiableList(Arrays.asList("amoledDarkTheme", "disableDynamicAppIcon", "disableForcedUpdate",
                 "disableTracking", "enableDebugMode", "hideNavigationButtons", "linearLessonProgress",
-                "preventScreenshotDetection", "skipAfterLessonPrompts", "skipCollectedPuzzlePieces",
-                "unlimitedRampUpTime", "unlockPremium"));
+                "preventScreenshotDetection", "showKeyboardButton", "skipAfterLessonPrompts",
+                "skipCollectedPuzzlePieces", "unlimitedRampUpTime", "unlockPremium"));
 
     private AppliedPatches() {
     }

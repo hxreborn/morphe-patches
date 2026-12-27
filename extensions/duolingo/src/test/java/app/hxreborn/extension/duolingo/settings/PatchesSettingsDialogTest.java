@@ -24,13 +24,11 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import android.app.Activity;
+import android.os.Looper;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
 import app.morphe.extension.shared.Utils;
 import hx.testing.ViewTexts;
 
@@ -39,6 +37,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowDialog;
 
@@ -69,36 +68,33 @@ public final class PatchesSettingsDialogTest {
         new PatchesSettingsDialog(this.activity).show();
     }
 
+    private void openSection(SettingSection section) {
+        showDialog();
+        clickText(section.info().title(this.activity));
+    }
+
+    private List<String> sectionTexts(SettingSection section) {
+        openSection(section);
+        return ViewTexts.latestDialogTexts();
+    }
+
     private static void clickText(String text) {
-        View view = null;
-        for (TextView candidate : latestDialogTextViews()) {
-            if (text.equals(candidate.getText().toString())) {
-                view = candidate;
-                break;
-            }
-        }
+        View view = ViewTexts.find(ShadowDialog.getLatestDialog().getWindow().getDecorView(), text);
         assertNotNull("No view shows " + text, view);
         while (!view.isClickable() && view.getParent() instanceof View) {
             view = (View) view.getParent();
         }
         assertTrue("No clickable view holds " + text, view.isClickable());
         view.performClick();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
     }
 
-    private static List<TextView> latestDialogTextViews() {
-        List<TextView> views = new ArrayList<>();
-        collectTextViews(ShadowDialog.getLatestDialog().getWindow().getDecorView(), views);
-        return views;
-    }
-
-    private static void collectTextViews(View view, List<TextView> views) {
-        if (view instanceof TextView) {
-            views.add((TextView) view);
-        }
-        if (view instanceof ViewGroup group) {
-            for (int index = 0; index < group.getChildCount(); index++) {
-                collectTextViews(group.getChildAt(index), views);
-            }
+    private static void assertInOrder(List<String> texts, String... expected) {
+        int previous = -1;
+        for (String text : expected) {
+            int index = texts.indexOf(text);
+            assertTrue(text + " is missing or out of order in " + texts, index > previous);
+            previous = index;
         }
     }
 
@@ -113,42 +109,42 @@ public final class PatchesSettingsDialogTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
-    public void showsSwitchRowForEveryAppliedPatch() {
+    public void firstScreenListsSectionsInsteadOfRows() {
         List<String> texts = shownTexts();
 
-        assertTrue(texts.contains(AppliedPatches.UNLOCK_PREMIUM));
-        assertTrue(texts.contains(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS));
-        assertTrue(texts.contains(AppliedPatches.UNLIMITED_RAMPUP_TIME));
-        assertTrue(texts.contains(AppliedPatches.DISABLE_DYNAMIC_APP_ICON));
-        assertTrue(texts.contains(AppliedPatches.DISABLE_FORCED_UPDATE));
-        assertTrue(texts.contains(AppliedPatches.ENABLE_DEBUG_MODE));
+        assertInOrder(texts, "Search settings", "Learning", "Navigation", "App", "Reset to defaults");
+        assertFalse(texts.contains(AppliedPatches.UNLOCK_PREMIUM));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showsSwitchRowForEveryAppliedPatch() {
+        for (PatchSetting setting : PatchSetting.values()) {
+            assertTrue(setting.name(), sectionTexts(setting.section).contains(setting.patchName()));
+        }
+        List<String> navigationTexts = sectionTexts(SettingSection.NAVIGATION);
         for (NavigationTab tab : NavigationTab.values()) {
-            assertTrue(tab.name(), texts.contains(tab.patchName()));
+            assertTrue(tab.name(), navigationTexts.contains(tab.patchName()));
         }
     }
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
-    public void listsRowsInOrderUnderTheirSections() {
-        String shown = String.join("\n", shownTexts());
-
-        int previous = -1;
-        for (String text : new String[] { "Learning", AppliedPatches.UNLOCK_PREMIUM,
-                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.UNLIMITED_RAMPUP_TIME, "Navigation",
-                "Hide Quests", "Hide Leagues", "Hide Feed", "Hide Shop", "Hide Super", "App",
-                AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.DISABLE_FORCED_UPDATE,
-                AppliedPatches.ENABLE_DEBUG_MODE }) {
-            int index = shown.indexOf(text + "\n", previous + 1);
-            assertTrue(text + " is missing or out of order", index > previous);
-            previous = index;
-        }
+    public void listsRowsInOrderInTheirSections() {
+        assertInOrder(sectionTexts(SettingSection.LEARNING), AppliedPatches.UNLOCK_PREMIUM,
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.SHOW_KEYBOARD_BUTTON,
+                AppliedPatches.UNLIMITED_RAMPUP_TIME);
+        assertInOrder(sectionTexts(SettingSection.NAVIGATION), "Hide Quests", "Hide Leagues", "Hide Feed", "Hide Shop",
+                "Hide Super");
+        assertInOrder(sectionTexts(SettingSection.APP), AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
+                AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.ENABLE_DEBUG_MODE);
     }
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void savesAfterLessonPromptsSwitchWithoutAskingToRestart() {
         // given
-        showDialog();
+        openSection(SettingSection.LEARNING);
 
         // when
         clickText(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS);
@@ -160,9 +156,23 @@ public final class PatchesSettingsDialogTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
+    public void hidesKeyboardButtonWithoutRestartWhenSwitchChanges() {
+        // given
+        openSection(SettingSection.LEARNING);
+
+        // when
+        clickText(AppliedPatches.SHOW_KEYBOARD_BUTTON);
+
+        // then
+        assertFalse(PatchSettings.isKeyboardButtonShown());
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
     public void asksToRestartWhenForcedUpdateSwitchChanges() {
         // given
-        showDialog();
+        openSection(SettingSection.APP);
 
         // when
         clickText(AppliedPatches.DISABLE_FORCED_UPDATE);
@@ -176,7 +186,7 @@ public final class PatchesSettingsDialogTest {
     @Config(shadows = EveryPatchApplied.class)
     public void asksToRestartWhenPremiumSwitchChanges() {
         // given
-        showDialog();
+        openSection(SettingSection.LEARNING);
 
         // when
         clickText(AppliedPatches.UNLOCK_PREMIUM);
@@ -190,7 +200,7 @@ public final class PatchesSettingsDialogTest {
     @Config(shadows = EveryPatchApplied.class)
     public void savesNavigationSwitchWithoutAskingToRestart() {
         // given
-        showDialog();
+        openSection(SettingSection.NAVIGATION);
 
         // when
         clickText("Hide Leagues");
@@ -203,7 +213,7 @@ public final class PatchesSettingsDialogTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void showsPremiumDescriptionWithoutSubscriptionChoice() {
-        List<String> texts = shownTexts();
+        List<String> texts = sectionTexts(SettingSection.LEARNING);
 
         assertTrue(texts.contains(PREMIUM_SUMMARY));
         assertFalse(texts.contains("Subscription"));

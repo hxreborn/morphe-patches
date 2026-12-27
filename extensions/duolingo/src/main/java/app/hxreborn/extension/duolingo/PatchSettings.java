@@ -51,9 +51,9 @@ public final class PatchSettings {
 
     private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.UNLOCK_PREMIUM,
             AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.DISABLE_FORCED_UPDATE,
-            AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
-            AppliedPatches.UNLIMITED_RAMPUP_TIME, HIDE_QUESTS_KEY, HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY,
-            HIDE_SUPER_KEY);
+            AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.SHOW_KEYBOARD_BUTTON,
+            AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.UNLIMITED_RAMPUP_TIME, HIDE_QUESTS_KEY,
+            HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY);
 
     private static final Set<String> OFF_BY_DEFAULT = new HashSet<>(Arrays.asList(AppliedPatches.ENABLE_DEBUG_MODE,
             HIDE_QUESTS_KEY, HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY));
@@ -85,6 +85,10 @@ public final class PatchSettings {
     public static boolean areAfterLessonPromptsSkipped() {
         return isFeatureEnabled(AppliedPatches.isApplied("skipAfterLessonPrompts"),
                 AppliedPatches.SKIP_AFTER_LESSON_PROMPTS);
+    }
+
+    public static boolean isKeyboardButtonShown() {
+        return isFeatureEnabled(AppliedPatches.isApplied("showKeyboardButton"), AppliedPatches.SHOW_KEYBOARD_BUTTON);
     }
 
     public static int rampUpSecondsOrUnlimited(int seconds) {

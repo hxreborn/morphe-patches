@@ -103,6 +103,35 @@ public final class PatchSettingsTest {
         assertTrue(PatchSettings.isDynamicAppIconDisabled());
     }
 
+    @Test
+    public void hidesKeyboardButtonWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, true);
+
+        assertFalse(PatchSettings.isKeyboardButtonShown());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showsKeyboardButtonByDefault() {
+        assertTrue(PatchSettings.isKeyboardButtonShown());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void hidesKeyboardButtonWhenSwitchIsOff() {
+        storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, false);
+
+        assertFalse(PatchSettings.isKeyboardButtonShown());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showsKeyboardButtonWithoutPreferences() {
+        Utils.setContext(null);
+
+        assertTrue(PatchSettings.isKeyboardButtonShown());
+    }
+
     private static void assertReminderReplacesWall() {
         assertNull(PatchSettings.minimumVersionOrNull(NEWER_VERSION));
         assertEquals(NEWER_VERSION.intValue(), PatchSettings.requiredVersion(NEWER_VERSION, INSTALLED_VERSION));
@@ -235,14 +264,15 @@ public final class PatchSettingsTest {
         storeEnabled(AppliedPatches.UNLOCK_PREMIUM, false);
         storeEnabled(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, false);
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
+        storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, false);
 
         // when
         PatchSettings.resetToDefaults();
 
         // then
         for (String key : new String[] { AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
-                AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
-                AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
+                AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.SHOW_KEYBOARD_BUTTON,
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));
         }
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));

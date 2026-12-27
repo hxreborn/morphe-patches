@@ -34,6 +34,9 @@ enum PatchSetting implements PatchSwitch {
     SKIP_AFTER_LESSON_PROMPTS(SettingSection.LEARNING, "skipAfterLessonPrompts",
             AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, "hx_duolingo_ic_after_lesson", RestartPolicy.LIVE),
 
+    SHOW_KEYBOARD_BUTTON(SettingSection.LEARNING, "showKeyboardButton", AppliedPatches.SHOW_KEYBOARD_BUTTON,
+            "hx_duolingo_ic_keyboard", RestartPolicy.LIVE),
+
     UNLIMITED_RAMPUP_TIME(SettingSection.LEARNING, "unlimitedRampUpTime", AppliedPatches.UNLIMITED_RAMPUP_TIME,
             "hx_duolingo_ic_rampup", RestartPolicy.LIVE),
 
