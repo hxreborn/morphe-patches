@@ -171,6 +171,24 @@ public class PatchSettingsTest {
     }
 
     @Test
+    public void keepBusinessChatInfoWithoutAppliedPatch() {
+        Assert.assertFalse(PatchSettings.muteBusinessChats());
+    }
+
+    @Test
+    @Config(shadows = AppliedMuteBusinessChats.class)
+    public void showBusinessChatMuteWithAppliedPatch() {
+        Assert.assertTrue(PatchSettings.muteBusinessChats());
+    }
+
+    @Test
+    @Config(shadows = AppliedMuteBusinessChats.class)
+    public void keepBusinessChatInfoWithDisabledPatch() {
+        PatchSettings.setEnabled(PatchSetting.MUTE_BUSINESS_CHATS.id, false);
+        Assert.assertFalse(PatchSettings.muteBusinessChats());
+    }
+
+    @Test
     public void playReactionSoundWithoutAppliedPatch() {
         Assert.assertFalse(PatchSettings.muteReactionSound());
     }
@@ -206,6 +224,17 @@ public class PatchSettingsTest {
         @Implementation
         protected static String metadata(String key, boolean description) {
             return "snoozeChatsForever".equals(key) ? "snoozeChatsForever" : null;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static class AppliedMuteBusinessChats {
+
+        @Implementation
+        protected static String metadata(String key, boolean description) {
+            return "muteBusinessChats".equals(key) ? "muteBusinessChats" : null;
         }
 
     }

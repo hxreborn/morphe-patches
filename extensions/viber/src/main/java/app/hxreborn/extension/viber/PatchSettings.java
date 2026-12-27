@@ -194,6 +194,10 @@ public final class PatchSettings {
         return isActive(PatchSetting.MUTE_REACTION_SOUND);
     }
 
+    public static boolean muteBusinessChats() {
+        return isActive(PatchSetting.MUTE_BUSINESS_CHATS);
+    }
+
     public static boolean disappearingMediaPrivacy() {
         return isActive(PatchSetting.DISAPPEARING_MEDIA_PRIVACY);
     }
