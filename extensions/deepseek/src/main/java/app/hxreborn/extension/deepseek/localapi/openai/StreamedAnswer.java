@@ -22,6 +22,7 @@ package app.hxreborn.extension.deepseek.localapi.openai;
 
 import java.io.IOException;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import app.hxreborn.extension.deepseek.localapi.chat.ChatClock;
@@ -43,6 +44,8 @@ final class StreamedAnswer implements CompletionAnswer {
 
     private final ChatClock elapsedClock;
 
+    private final ToolCallReader toolCalls;
+
     private final SurrogatePairJoiner reasoning = new SurrogatePairJoiner();
 
     private final SurrogatePairJoiner content = new SurrogatePairJoiner();
@@ -51,10 +54,11 @@ final class StreamedAnswer implements CompletionAnswer {
 
     private long lastWriteMs;
 
-    StreamedAnswer(HttpExchange exchange, CompletionJson json, boolean includeUsage, ChatClock elapsedClock) {
+    StreamedAnswer(HttpExchange exchange, CompletionJson json, CompletionRequest request, ChatClock elapsedClock) {
         this.exchange = exchange;
         this.json = json;
-        this.includeUsage = includeUsage;
+        this.includeUsage = request.includeUsage;
+        this.toolCalls = new ToolCallReader(request.tools);
         this.elapsedClock = elapsedClock;
     }
 
@@ -67,7 +71,7 @@ final class StreamedAnswer implements CompletionAnswer {
                 break;
             case TEXT:
                 open();
-                sendDelta("content", this.content.append(event.text));
+                sendDelta("content", this.content.append(this.toolCalls.append(event.text)));
                 break;
             case FINISHED:
                 open();
@@ -78,7 +82,7 @@ final class StreamedAnswer implements CompletionAnswer {
                 fail(event.failure);
                 break;
         }
-        this.lastWriteMs = this.elapsedClock.nowMs();
+        keepAlive();
     }
 
     @Override
@@ -109,22 +113,37 @@ final class StreamedAnswer implements CompletionAnswer {
         if (this.includeUsage) {
             chunk.with("usage", JSONObject.NULL);
         }
-        this.stream.data(chunk.json().toString());
+        send(chunk.json().toString());
+    }
+
+    private void sendToolCall(int index, ToolCall call) throws IOException {
+        JSONObject item = CompletionJson.toolCall(call).with("index", index).json();
+        sendChunk(new JsonFields().with("tool_calls", new JSONArray().put(item)).json(), JSONObject.NULL);
+    }
+
+    private void send(String payload) throws IOException {
+        this.stream.data(payload);
+        this.lastWriteMs = this.elapsedClock.nowMs();
     }
 
     private void finish(ChatFinish finish) throws IOException {
-        sendChunk(new JSONObject(), CompletionJson.finishReason(finish.reason));
-        if (this.includeUsage && CompletionJson.isKnown(finish.usage)) {
-            this.stream.data(this.json.usageChunk(finish.usage).json().toString());
+        AnswerEnd end = this.toolCalls.finish(finish.reason);
+        sendDelta("content", this.content.append(end.text));
+        for (int index = 0; index < end.calls.size(); index++) {
+            sendToolCall(index, end.calls.get(index));
         }
-        this.stream.data("[DONE]");
+        sendChunk(new JSONObject(), CompletionJson.finishReason(finish.reason, end.calls));
+        if (this.includeUsage && CompletionJson.isKnown(finish.usage)) {
+            send(this.json.usageChunk(finish.usage).json().toString());
+        }
+        send("[DONE]");
     }
 
     private void fail(ChatFailure failure) throws IOException {
         if (this.stream == null) {
             this.exchange.send(OpenAiErrors.failure(failure));
         } else {
-            this.stream.data(OpenAiErrors.failureJson(failure));
+            send(OpenAiErrors.failureJson(failure));
         }
     }
 

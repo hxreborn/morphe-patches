@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.deepseek.localapi.openai;
 
+import java.util.List;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -53,7 +55,10 @@ final class CompletionJson {
             .json();
     }
 
-    static String finishReason(FinishReason reason) {
+    static String finishReason(FinishReason reason, List<ToolCall> calls) {
+        if (!calls.isEmpty()) {
+            return "tool_calls";
+        }
         switch (reason) {
             case LENGTH:
                 return "length";
@@ -65,12 +70,26 @@ final class CompletionJson {
         }
     }
 
-    String completion(String reasoning, String content, ChatFinish finish) {
-        JsonFields message = new JsonFields().with("role", "assistant").with("content", content);
+    static JsonFields toolCall(ToolCall call) {
+        JSONObject function = new JsonFields().with("name", call.name).with("arguments", call.argumentsJson).json();
+        return new JsonFields().with("id", call.id).with("type", "function").with("function", function);
+    }
+
+    String completion(String reasoning, String content, List<ToolCall> calls, ChatFinish finish) {
+        boolean onlyCalls = !calls.isEmpty() && content.trim().isEmpty();
+        JsonFields message = new JsonFields().with("role", "assistant")
+            .with("content", onlyCalls ? JSONObject.NULL : content);
         if (!reasoning.isEmpty()) {
             message.with("reasoning_content", reasoning);
         }
-        JSONArray choices = new JSONArray().put(choice("message", message.json(), finishReason(finish.reason)));
+        if (!calls.isEmpty()) {
+            JSONArray items = new JSONArray();
+            for (ToolCall call : calls) {
+                items.put(toolCall(call).json());
+            }
+            message.with("tool_calls", items);
+        }
+        JSONArray choices = new JSONArray().put(choice("message", message.json(), finishReason(finish.reason, calls)));
         JsonFields completion = envelope("chat.completion", choices);
         if (isKnown(finish.usage)) {
             completion.with("usage", usage(finish.usage));

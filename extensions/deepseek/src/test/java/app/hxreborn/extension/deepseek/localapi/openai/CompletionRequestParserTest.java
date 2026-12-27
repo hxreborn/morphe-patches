@@ -45,14 +45,13 @@ public final class CompletionRequestParserTest {
     public void mapsEveryRoleInOrder() throws ChatFailure {
         List<ChatMessage> messages = messages("{\"role\":\"system\",\"content\":\"a\"},"
                 + "{\"role\":\"developer\",\"content\":\"b\"},{\"role\":\"user\",\"content\":\"c\"},"
-                + "{\"role\":\"assistant\",\"content\":\"d\"},{\"role\":\"tool\",\"content\":\"e\"},"
-                + "{\"role\":\"function\",\"content\":\"f\"}");
+                + "{\"role\":\"assistant\",\"content\":\"d\"},{\"role\":\"function\",\"content\":\"e\"}");
 
         StringBuilder mapped = new StringBuilder();
         for (ChatMessage message : messages) {
             mapped.append(message.role).append(message.text).append(' ');
         }
-        Assert.assertEquals("SYSTEMa SYSTEMb USERc ASSISTANTd TOOLe TOOLf ", mapped.toString());
+        Assert.assertEquals("SYSTEMa SYSTEMb USERc ASSISTANTd TOOLe ", mapped.toString());
     }
 
     @Test
@@ -269,7 +268,7 @@ public final class CompletionRequestParserTest {
         String fields = "\"temperature\":0.2,\"top_p\":1,\"max_tokens\":5,\"max_completion_tokens\":5,"
                 + "\"presence_penalty\":0,\"frequency_penalty\":0,\"seed\":1,\"stop\":[\"x\"],\"logprobs\":true,"
                 + "\"top_logprobs\":2,\"logit_bias\":{},\"response_format\":{\"type\":\"json_object\"},\"tools\":[],"
-                + "\"tool_choice\":\"auto\",\"parallel_tool_calls\":true,\"functions\":[],\"function_call\":\"none\","
+                + "\"tool_choice\":\"auto\",\"parallel_tool_calls\":true,"
                 + "\"user\":\"u\",\"metadata\":{},\"store\":false,\"service_tier\":\"auto\",\"something_new\":[1]";
 
         Assert.assertEquals("Hi", CompletionRequestParser.parse(RouteCalls.with(fields)).chat.messages.get(0).text);
@@ -278,11 +277,13 @@ public final class CompletionRequestParserTest {
     @Test
     public void readsNullOptionsAsAbsent() throws ChatFailure {
         String fields = "\"n\":null,\"stream\":null,\"stream_options\":null,\"thinking\":null,"
-                + "\"reasoning_effort\":null,\"web_search\":null,\"web_search_options\":null";
+                + "\"reasoning_effort\":null,\"web_search\":null,\"web_search_options\":null,"
+                + "\"tools\":null,\"tool_choice\":null,\"parallel_tool_calls\":null,\"functions\":null,"
+                + "\"function_call\":null";
 
         CompletionRequest request = CompletionRequestParser.parse(RouteCalls.with(fields));
 
-        Assert.assertFalse(request.stream || request.includeUsage || request.chat.search);
+        Assert.assertFalse(request.stream || request.includeUsage || request.chat.search || request.tools.mayCall());
         Assert.assertEquals(ReasoningChoice.MODEL_DEFAULT, request.chat.reasoning);
     }
 

@@ -22,7 +22,6 @@ package app.hxreborn.extension.deepseek.localapi.openai;
 
 import java.io.IOException;
 import java.io.InterruptedIOException;
-import java.util.UUID;
 import java.util.regex.Pattern;
 
 import app.hxreborn.extension.deepseek.localapi.chat.ChatClock;
@@ -43,8 +42,6 @@ final class ChatCompletions implements HttpHandler {
     private static final long CLIENT_CHECK_INTERVAL_MS = 1000L;
 
     private static final long SECOND_MS = 1000L;
-
-    private static final int ID_HEX_LENGTH = 24;
 
     private static final Pattern JSON_TYPE = Pattern.compile("application/([^\\s/;,]+\\+)?json\\s*(;.*)?",
             Pattern.CASE_INSENSITIVE);
@@ -85,15 +82,12 @@ final class ChatCompletions implements HttpHandler {
     }
 
     private CompletionAnswer answer(CompletionRequest completion, HttpExchange exchange) {
-        CompletionJson json = new CompletionJson(newId(), this.wallClock.nowMs() / SECOND_MS, completion.chat.model);
+        CompletionJson json = new CompletionJson(OpenAiId.create("chatcmpl-"), this.wallClock.nowMs() / SECOND_MS,
+                completion.chat.model);
         if (completion.stream) {
-            return new StreamedAnswer(exchange, json, completion.includeUsage, this.elapsedClock);
+            return new StreamedAnswer(exchange, json, completion, this.elapsedClock);
         }
-        return new WholeAnswer(exchange, json);
-    }
-
-    private static String newId() {
-        return "chatcmpl-" + UUID.randomUUID().toString().replace("-", "").substring(0, ID_HEX_LENGTH);
+        return new WholeAnswer(exchange, json, completion.tools);
     }
 
     private void forward(ChatReply reply, CompletionAnswer answer, HttpExchange exchange) throws IOException {

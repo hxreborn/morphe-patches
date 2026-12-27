@@ -30,10 +30,13 @@ final class CompletionRequest {
 
     final boolean includeUsage;
 
-    CompletionRequest(ChatRequest chat, boolean stream, boolean includeUsage) {
+    final ToolOptions tools;
+
+    CompletionRequest(ChatRequest chat, boolean stream, boolean includeUsage, ToolOptions tools) {
         this.chat = chat;
         this.stream = stream;
         this.includeUsage = includeUsage;
+        this.tools = tools;
     }
 
 }

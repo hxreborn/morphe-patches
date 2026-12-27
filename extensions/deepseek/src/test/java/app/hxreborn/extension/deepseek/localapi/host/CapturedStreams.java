@@ -20,9 +20,9 @@
  */
 package app.hxreborn.extension.deepseek.localapi.host;
 
-final class CapturedStreams {
+public final class CapturedStreams {
 
-    static final String PLAIN = "event: ready\ndata: {\"request_message_id" + "\":1,\"response_message_id\":"
+    public static final String PLAIN = "event: ready\ndata: {\"request_message_id" + "\":1,\"response_message_id\":"
             + "2,\"model_type\":\"default\"}\nevent: update_session\ndata: {\"updated_at\":1798391050.1" + "970088}\n\n"
             + "data: {\"v\":{\"response\":{\"message_id\":2,\"parent_id\":1,\"model\":\"\",\"role\":\"A"
             + "SSISTANT\",\"thinking_enabled\":false,\"ban_edit\":false,\"ban_regenerate\":false,\"stat"
@@ -47,7 +47,7 @@ final class CapturedStreams {
             + "n\ndata: {\"updated_at\":1798391050.3830478}\nevent: title\ndata: {\"content\":\"Pong Re"
             + "ply\"}\nevent: close\ndata: {\"click_behavior\":\"none\",\"auto_resume\":false}\n";
 
-    static final String THINKING = "event: ready\ndata: {\"request_message_id\":1,\"response_me"
+    public static final String THINKING = "event: ready\ndata: {\"request_message_id\":1,\"response_me"
             + "ssage_id\":2,\"model_type\":" + "\"default\"}\n\n"
             + "event: update_session\ndata: {\"updated_at\":1798391259.4930098}\n\n"
             + "data: {\"v\":{\"response\":{\"message_id\":2,\"parent_id\":1,\"model\":\"\",\"role\":\"A"

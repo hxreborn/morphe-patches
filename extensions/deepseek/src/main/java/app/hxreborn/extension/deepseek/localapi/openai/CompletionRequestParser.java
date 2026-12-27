@@ -45,8 +45,9 @@ final class CompletionRequestParser {
     static CompletionRequest parse(String body) throws ChatFailure {
         JSONObject json = parseObject(body);
         refuseSeveralChoices(json);
-        ChatRequest chat = new ChatRequest(model(json), messages(json), reasoning(json), search(json));
-        return new CompletionRequest(chat, flag(json, "stream"), includeUsage(json));
+        ToolOptions tools = ToolOptionsParser.parse(json);
+        ChatRequest chat = new ChatRequest(model(json), messages(json, tools), reasoning(json), search(json));
+        return new CompletionRequest(chat, flag(json, "stream"), includeUsage(json), tools);
     }
 
     private static JSONObject parseObject(String body) throws ChatFailure {
@@ -75,21 +76,35 @@ final class CompletionRequestParser {
         return (String) model;
     }
 
-    private static List<ChatMessage> messages(JSONObject json) throws ChatFailure {
+    private static List<ChatMessage> messages(JSONObject json, ToolOptions tools) throws ChatFailure {
         JSONArray items = json.optJSONArray("messages");
         if (items == null || items.length() == 0) {
             throw invalid("messages is required and must be a non-empty array.");
         }
-        List<ChatMessage> messages = new ArrayList<>(items.length());
+        List<ChatMessage> messages = new ArrayList<>(items.length() + 1);
+        ToolHistory history = new ToolHistory();
         for (int index = 0; index < items.length(); index++) {
             JSONObject item = items.optJSONObject(index);
             if (item == null) {
                 throw invalid("Every entry of messages must be an object.");
             }
             ChatRole role = role(item);
-            messages.add(new ChatMessage(role, content(item, role)));
+            String content = content(item, role);
+            String text = tools.mayCall() ? ToolCallBlock.withoutMarkers(content) : content;
+            messages.add(new ChatMessage(role, withToolHistory(item, role, text, history)));
+        }
+        if (tools.mayCall()) {
+            messages.add(new ChatMessage(ChatRole.SYSTEM, ToolPrompt.instructions(tools)));
         }
         return messages;
+    }
+
+    private static String withToolHistory(JSONObject message, ChatRole role, String text, ToolHistory history)
+            throws ChatFailure {
+        if (role == ChatRole.ASSISTANT) {
+            return history.assistantText(message, text);
+        }
+        return "tool".equals(message.opt("role")) ? history.resultText(message, text) : text;
     }
 
     private static ChatRole role(JSONObject message) throws ChatFailure {
@@ -207,7 +222,7 @@ final class CompletionRequestParser {
         return options != null && flag(options, "include_usage");
     }
 
-    private static boolean flag(JSONObject json, String name) throws ChatFailure {
+    static boolean flag(JSONObject json, String name) throws ChatFailure {
         if (json.isNull(name)) {
             return false;
         }
@@ -218,7 +233,7 @@ final class CompletionRequestParser {
         return (Boolean) value;
     }
 
-    private static ChatFailure invalid(String message) {
+    static ChatFailure invalid(String message) {
         return new ChatFailure(FailureKind.INVALID_REQUEST, message);
     }
 
