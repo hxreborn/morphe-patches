@@ -27,7 +27,7 @@ private const val DEVICE_CALLBACK_ARGUMENTS = 3
 val lanDeviceDetailsPatch: Patch = patch(
     name = "LAN device details",
     description = "Adds a details page for each device in the LAN scan with its names, Wake on LAN, " +
-        "Bonjour and UPnP services and web interface, plus text and CSV export of the scan.",
+        "Bonjour and UPnP services and web interface.",
 ) {
     compatibleWith(AppCompatibilities.NETWORK_ANALYZER)
     availability(requireArm64)
