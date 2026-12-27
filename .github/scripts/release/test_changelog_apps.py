@@ -35,6 +35,8 @@ PATCHES = [
     ("Unlock premium", ["Spike Stats - Valorant Tracker"]),
     ("Unlock premium", ["ExifTool for photos"]),
     ("Unlock premium", ["Castle for TV"]),
+    ("Material 3 switches", ["Proton Mail"]),
+    ("Material 3 switches", ["Proton Lumo"]),
 ]
 GROUPS = {"DEEPSEEK": ["DeepSeek", "DSeek"], "IIEC": ["Cxxdroid", "Pydroid 3"], "PEPPER": PEPPER,
           "PROTON": ["Proton Mail", *PASS, *VPN]}
@@ -76,6 +78,12 @@ class ChangelogAppsTest(unittest.TestCase):
         self.assert_named("**Proton - Floating navigation bar:** use pure black",
                           "**Proton Pass, Proton Pass (F-Droid), Proton VPN, Proton VPN (F-Droid):** "
                           "Floating navigation bar: use pure black")
+
+    def test_group_names_an_app_of_its_name_only_for_a_patch_it_has(self):
+        self.assert_named("**Proton - Material 3 switches:** dim", "**Proton Lumo, Proton Mail:** Material 3 switches: dim")
+        self.assert_named("**Proton - Patches menu:** scroll",
+                          "**Proton Mail, Proton Pass, Proton Pass (F-Droid), Proton VPN, Proton VPN (F-Droid):** "
+                          "Patches menu: scroll")
 
     def test_app_with_several_builds_names_each_build(self):
         self.assert_named("**imo - Hide ads:** skip", "**imo, imo HD:** Hide ads: skip")

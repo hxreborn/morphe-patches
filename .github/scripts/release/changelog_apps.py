@@ -60,8 +60,10 @@ class Apps:
         return {name for name in sharing if name in group or f"{name} ".startswith(f"{app} ")}
 
     def with_patch(self, app, patch):
-        return self.builds(app) & set().union(*(apps for name, apps in self.patches if name == patch
-                                                and (app in apps or app not in self.names)))
+        family = {name for name in self.names if app.upper() in self.groups and name.startswith(f"{app} ")}
+        having_patch = set().union(*(apps for name, apps in self.patches if name == patch
+                                     and (app in apps or app not in self.names)))
+        return (self.builds(app) | family) & having_patch
 
     def changed_apps(self, app, patch, text, commit):
         added = ADDED_PATCH.fullmatch(text)
