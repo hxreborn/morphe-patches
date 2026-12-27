@@ -100,9 +100,11 @@ final class LocalApiPage {
         }
         addServerCard();
         addConnectionCard();
-        this.menu.rows()
-            .footerNote(this.column, text("note",
-                    "Requests count toward your account's limits. DeepSeek may restrict accounts for automated use"));
+        SettingsRows rows = this.menu.rows();
+        rows.footerNote(this.column, text("setup", "In the other app, choose an OpenAI-compatible provider and enter "
+                + "this address and key. The model is deepseek-default"));
+        rows.footerNote(this.column, text("note", "Requests count toward your account's limits. A few dozen requests "
+                + "in a day can trigger a captcha, and DeepSeek may restrict accounts for automated use"));
         View page = LargeTitlePage.create(this.menu, text("title", "Local API"), this.column);
         PageRoutes.page(page, LocalApiRow.ROUTE);
         page.addOnAttachStateChangeListener(new StatusPolling(this.activity, this::showStatus));

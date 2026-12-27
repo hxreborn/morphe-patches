@@ -272,7 +272,7 @@
   <string name="hx_deepseek_local_api_status_may_stop">Android 已在背景將其停止。開啟 DeepSeek 即可重新啟動</string>
   <string name="hx_deepseek_local_api_status_failed">無法啟動</string>
   <string name="hx_deepseek_local_api_status_signed_out">請登入 DeepSeek 以回應請求</string>
-  <string name="hx_deepseek_local_api_status_verification">已暫停：DeepSeek 要求完成人機驗證。請開啟一個對話，傳送訊息並完成驗證，然後將本機 API 關閉再開啟</string>
+  <string name="hx_deepseek_local_api_status_verification">已暫停：DeepSeek 要求完成人機驗證。請在對話中傳送一則訊息，完成驗證，然後將本機 API 關閉再開啟</string>
   <string name="hx_deepseek_local_api_status_no_network">沒有網路連線</string>
   <string name="hx_deepseek_local_api_status_rate_limited">DeepSeek 正在限制這個帳號。請稍後再試</string>
   <string name="hx_deepseek_local_api_status_busy">DeepSeek 伺服器忙碌中</string>
@@ -285,7 +285,8 @@
   <string name="hx_deepseek_local_api_replace_confirm">更換</string>
   <string name="hx_deepseek_local_api_port">連接埠</string>
   <string name="hx_deepseek_local_api_port_invalid">請使用 %1$d 到 %2$d 之間的連接埠</string>
-  <string name="hx_deepseek_local_api_note">請求會計入你帳號的使用額度。DeepSeek 可能會限制用於自動化的帳號</string>
+  <string name="hx_deepseek_local_api_setup">在其他 App 中選擇相容 OpenAI 的服務商，並填入此位址和金鑰。模型為 deepseek-default</string>
+  <string name="hx_deepseek_local_api_note">請求會占用你帳號的使用額度。一天內送出幾十次請求就可能觸發人機驗證，DeepSeek 也可能因自動化使用而限制帳號</string>
   <string name="hx_deepseek_local_api_notification_title">本機 API 已開啟</string>
   <string name="hx_deepseek_local_api_notification_text">這台裝置上的 App 可透過 %1$s 使用</string>
   <string name="hx_deepseek_local_api_notification_starting">本機 API 正在啟動</string>

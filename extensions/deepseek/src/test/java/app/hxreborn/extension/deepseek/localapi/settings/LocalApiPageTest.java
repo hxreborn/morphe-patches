@@ -166,7 +166,9 @@ public final class LocalApiPageTest {
         Assert.assertTrue(texts().containsAll(List.of("Local API", AppliedLocalApi.DESCRIPTION, "Status", "Off",
                 "Address", "http://127.0.0.1:8765/v1", "Key", MaskedKey.of(this.settings.currentKey()), "Replace key",
                 "Port", "8765",
-                "Requests count toward your account's limits. A few dozen requests in a day can bring a captcha, "
+                "In the other app, choose an OpenAI-compatible provider and enter this address and key. "
+                        + "The model is deepseek-default",
+                "Requests count toward your account's limits. A few dozen requests in a day can trigger a captcha, "
                         + "and DeepSeek may restrict accounts for automated use")));
     }
 
