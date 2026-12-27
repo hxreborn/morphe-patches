@@ -32,12 +32,12 @@ public final class ScopeMatcherTest {
     private static final String SHA = "abc1234";
 
     private static CheckScope checkScope() {
-        return new CheckScope("1.1.0", Collections.singletonList("Mail"), Collections.singletonList("Shared"),
+        return new CheckScope("1.1.0", "Mail", Collections.singletonList("Mail"), Collections.singletonList("Shared"),
                 new HashSet<>(Arrays.asList("Known patch")), true);
     }
 
     private static CheckScope protonScope(String app, String patch) {
-        return new CheckScope("1.1.0", Collections.singletonList(app), Arrays.asList("Shared", "Proton"),
+        return new CheckScope("1.1.0", app, Collections.singletonList(app), Arrays.asList("Shared", "Proton"),
                 Collections.singleton(patch), true);
     }
 
@@ -77,7 +77,7 @@ public final class ScopeMatcherTest {
 
     @Test
     public void bareFamilyEntryReachesEveryAppOfTheFamily() {
-        CheckScope checkScope = new CheckScope("1.1.0", Collections.singletonList("mydealz"),
+        CheckScope checkScope = new CheckScope("1.1.0", "mydealz", Collections.singletonList("mydealz"),
                 Arrays.asList("Shared", "Pepper"), new HashSet<String>(), true);
 
         ChangeEntry entry = ScopeMatcher.match("**Pepper:** fix the deal list crash", ChangeType.FIX, SHA, checkScope);
@@ -114,7 +114,7 @@ public final class ScopeMatcherTest {
 
     @Test
     public void supportLineKeepsEveryVersionItNames() {
-        CheckScope checkScope = new CheckScope("1.1.0", Collections.singletonList("Proton Mail"),
+        CheckScope checkScope = new CheckScope("1.1.0", "Proton Mail", Collections.singletonList("Proton Mail"),
                 Collections.<String>emptyList(), new HashSet<String>(), true);
 
         ChangeEntry entry = ScopeMatcher.match("**Proton Mail:** add support for `7.12.4` and `7.12.11`",
@@ -125,13 +125,26 @@ public final class ScopeMatcherTest {
 
     @Test
     public void supportLineWithABareCommaListKeepsEveryVersion() {
-        CheckScope checkScope = new CheckScope("1.1.0", Collections.singletonList("DWG FastView"),
+        CheckScope checkScope = new CheckScope("1.1.0", "DWG FastView", Collections.singletonList("DWG FastView"),
                 Collections.<String>emptyList(), new HashSet<String>(), true);
 
         ChangeEntry entry = ScopeMatcher.match("**DWG FastView:** add support for 5.19.4, 5.20.0 and 5.21.0",
                 ChangeType.BUMP, SHA, checkScope);
 
         Assert.assertEquals("DWG FastView 5.19.4, 5.20.0 and 5.21.0", entry.text);
+    }
+
+    @Test
+    public void supportLineShortensOnlyAroundAVersion() {
+        Assert.assertEquals("Add support for the F-Droid build of 1.43.0",
+                supportText("add support for the F-Droid build of `1.43.0`"));
+        Assert.assertEquals("Mail Android V1.79.5", supportText("add support for `Android V1.79.5`"));
+        Assert.assertEquals("Mail v7.11.1-Build-1-gms-release",
+                supportText("add support for `v7.11.1-Build-1-gms-release`"));
+    }
+
+    private static String supportText(String text) {
+        return ScopeMatcher.match("**Mail:** " + text, ChangeType.BUMP, SHA, checkScope()).text;
     }
 
 }

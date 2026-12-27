@@ -26,7 +26,11 @@ import java.util.Set;
 
 public final class CheckScope {
 
+    private static final BundleVersion LAST_RELEASE_WITH_SHORT_NAMES = BundleVersion.parse("1.113.0");
+
     public final String installedVersion;
+
+    public final String appName;
 
     public final List<String> appScopes;
 
@@ -36,13 +40,22 @@ public final class CheckScope {
 
     public final boolean enabled;
 
-    public CheckScope(String installedVersion, List<String> appScopes, List<String> familyScopes,
+    public CheckScope(String installedVersion, String appName, List<String> appScopes, List<String> familyScopes,
             Set<String> patchNames, boolean enabled) {
         this.installedVersion = installedVersion;
+        this.appName = appName;
         this.appScopes = Collections.unmodifiableList(appScopes);
         this.familyScopes = Collections.unmodifiableList(familyScopes);
         this.patchNames = Collections.unmodifiableSet(patchNames);
         this.enabled = enabled;
+    }
+
+    CheckScope forRelease(BundleVersion release) {
+        if (release.compareTo(LAST_RELEASE_WITH_SHORT_NAMES) <= 0) {
+            return this;
+        }
+        return new CheckScope(this.installedVersion, this.appName, Collections.singletonList(this.appName),
+                Collections.singletonList(ScopeMatcher.SHARED_SCOPE), this.patchNames, this.enabled);
     }
 
 }

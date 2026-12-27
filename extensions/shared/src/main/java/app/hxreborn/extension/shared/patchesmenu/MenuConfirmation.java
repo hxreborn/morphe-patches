@@ -52,14 +52,18 @@ public final class MenuConfirmation {
                 MenuStrings.text(context, "hx_menu_later", "Later"), null, prompt);
     }
 
-    public static MenuConfirmation reset(Context context, Runnable action) {
-        return reset(context, MenuStrings.text(context, "hx_menu_reset_description", PatchesMenuText.RESET_DESCRIPTION),
-                action);
+    public static MenuConfirmation reset(PatchesMenuScreen menu, Runnable action) {
+        return reset(menu, resetDescription(menu.activity()), action);
     }
 
-    public static MenuConfirmation reset(Context context, String message, Runnable action) {
+    static MenuConfirmation reset(PatchesMenuScreen menu, String message, Runnable action) {
+        Context context = menu.activity();
+        MenuLanguage.restartSetting(context, menu);
         return reset(context, MenuStrings.text(context, "hx_menu_reset_question", "Reset to defaults?"), message,
-                action);
+                () -> {
+                    MenuLanguage.resetToDefault(context);
+                    action.run();
+                });
     }
 
     public static MenuConfirmation reset(Context context, String title, String message, Runnable action) {
@@ -70,6 +74,10 @@ public final class MenuConfirmation {
             Runnable action) {
         return new MenuConfirmation(title, message, confirmLabel, MenuStrings.text(context, "hx_menu_cancel", "Cancel"),
                 action, null);
+    }
+
+    static String resetDescription(Context context) {
+        return MenuStrings.text(context, "hx_menu_reset_description", PatchesMenuText.RESET_DESCRIPTION);
     }
 
     static String withDeletions(String description, String deletions) {

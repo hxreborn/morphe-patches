@@ -70,10 +70,6 @@ final class BundleVersion implements Comparable<BundleVersion> {
         return this.preRelease != null;
     }
 
-    boolean isSameRelease(BundleVersion other) {
-        return this.major == other.major && this.minor == other.minor && this.patch == other.patch;
-    }
-
     String channel() {
         return (this.preRelease != null) ? DEV_CHANNEL : MAIN_CHANNEL;
     }

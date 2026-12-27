@@ -64,8 +64,8 @@ final class AboutContent {
         this.support = SupportState.parse(facts.supportState);
         this.targetVersion = orEmpty(facts.targetVersion);
         this.catalog = PatchCatalog.parse(facts.catalog, host.appliedPatchNames());
-        this.checkScope = new CheckScope(this.bundleVersion, lines(facts.changelogScopes), lines(facts.familyScopes),
-                new HashSet<>(lines(facts.familyPatchNames)), facts.updateCheckEnabled);
+        this.checkScope = new CheckScope(this.bundleVersion, this.appName, lines(facts.changelogScopes),
+                lines(facts.familyScopes), new HashSet<>(lines(facts.familyPatchNames)), facts.updateCheckEnabled);
         this.check = UpdateCheck.of(host.activity(), this.checkScope);
     }
 

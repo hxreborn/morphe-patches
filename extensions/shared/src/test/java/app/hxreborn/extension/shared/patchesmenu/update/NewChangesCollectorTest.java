@@ -79,7 +79,7 @@ public class NewChangesCollectorTest {
 
     @Test
     public void realExcerptMatchesFamilyScopesOnlyForKnownPatchNames() throws IOException {
-        CheckScope checkScope = new CheckScope("1.95.0-dev.16", Collections.singletonList("Proton Mail"),
+        CheckScope checkScope = new CheckScope("1.95.0-dev.16", "Proton Mail", Collections.singletonList("Proton Mail"),
                 Arrays.asList("Shared", "Proton"), Collections.singleton("Floating navigation bar"), true);
 
         List<ChangeEntry> changes = readExcerpt("1.95.0-dev.16", "1.95.0-dev.18", checkScope);
@@ -143,7 +143,7 @@ public class NewChangesCollectorTest {
         String text = changelog("## [1.2.0](x) (d)", "", "### Bug Fixes", "",
                 entry("Shared - Known patch", "kept", "abc1234"), entry("Shared - Other patch", "dropped", "abc1235"),
                 entry("Shared", "bare family", "abc1236"));
-        CheckScope checkScope = new CheckScope("1.1.0", Collections.singletonList("Mail"),
+        CheckScope checkScope = new CheckScope("1.1.0", "Mail", Collections.singletonList("Mail"),
                 Collections.singletonList("Shared"), Collections.singleton("Known patch"), true);
 
         List<ChangeEntry> changes = read(text, "1.1.0", "1.2.0", checkScope);
@@ -156,9 +156,8 @@ public class NewChangesCollectorTest {
     @Test
     public void appsLineUnderASharedEntryAddsNoChange() throws IOException {
         String text = changelog("## [1.2.0](x) (d)", "", "### New Features", "",
-                entry("Shared - Patches menu", "slide between pages", "abc1234"),
-                "  * Mail and Pepper");
-        CheckScope checkScope = new CheckScope("1.1.0", Collections.singletonList("Mail"),
+                entry("Shared - Patches menu", "slide between pages", "abc1234"), "  * Mail and Pepper");
+        CheckScope checkScope = new CheckScope("1.1.0", "Mail", Collections.singletonList("Mail"),
                 Collections.singletonList("Shared"), Collections.singleton("Patches menu"), true);
 
         List<ChangeEntry> changes = read(text, "1.1.0", "1.2.0", checkScope);
@@ -344,6 +343,20 @@ public class NewChangesCollectorTest {
     }
 
     @Test
+    public void preReleasesUnderAnEarlierVersionNumberAreInstalledToo() throws IOException {
+        String text = changelog("## [1.2.0](x) (d)", "", "### Updated App Support", "",
+                entry("Mail", "add support for `2.0`", "abc1234"), entry("Mail - Menu", "align", "def5678"), "",
+                "## [1.2.0-dev.1](x) (d)", "", "### Bug Fixes", "", entry("Mail - Menu", "scroll", "abc1235"), "",
+                "## [1.1.1-dev.1](x) (d)", "", "### Updated App Support", "",
+                entry("Mail", "add support for `2.0`", "abc1234"), "", "## [1.1.0](x) (d)", "");
+
+        List<ChangeEntry> changes = read(text, "1.2.0-dev.1", "1.2.0", checkScope("Mail"));
+
+        Assert.assertEquals(1, changes.size());
+        Assert.assertEquals("Align", changes.get(0).text);
+    }
+
+    @Test
     public void commitOnlyInTheStableSectionIsKept() throws IOException {
         String text = changelog("## [1.2.0](x) (d)", "", "### Bug Fixes", "", entry("Mail - Menu", "align", "abc1234"),
                 entry("Mail - Menu", "hotfix on main", "def5678"), "", "## [1.2.0-dev.2](x) (d)", "", "### Bug Fixes",
@@ -451,8 +464,20 @@ public class NewChangesCollectorTest {
         return ChangelogParser.parse(stream, collector) ? collector.result() : null;
     }
 
+    @Test
+    public void supportLineOfTheBaseAppIsNoNewChangeForItsVariant() throws IOException {
+        String text = "## [1.114.0-dev.1](x)\n\n### Updated App Support\n\n* **Proton VPN:** add support for `2.0`\n\n"
+                + "## [1.113.0](x)\n";
+        CheckScope variantScope = new CheckScope("1.113.0", "Proton VPN (F-Droid)",
+                Arrays.asList("Proton VPN", "Proton VPN (F-Droid)"), Arrays.asList("Shared", "Proton"),
+                new HashSet<String>(), true);
+
+        Assert.assertEquals(0, read(text, "1.113.0", "1.114.0-dev.1", variantScope).size());
+        Assert.assertEquals(1, read(text, "1.113.0", "1.114.0-dev.1", checkScope("Proton VPN")).size());
+    }
+
     private static CheckScope checkScope(String appScope) {
-        return new CheckScope("0.0.0", Collections.singletonList(appScope), Collections.<String>emptyList(),
+        return new CheckScope("0.0.0", appScope, Collections.singletonList(appScope), Collections.<String>emptyList(),
                 new HashSet<String>(), true);
     }
 
@@ -487,12 +512,13 @@ public class NewChangesCollectorTest {
     }
 
     private static CheckScope mailScope() {
-        return new CheckScope("0.0.0", Collections.singletonList("Proton Mail"), Arrays.asList("Shared", "Proton"),
-                new HashSet<>(Arrays.asList("AMOLED dark theme", "Patches menu")), true);
+        return new CheckScope("0.0.0", "Proton Mail", Collections.singletonList("Proton Mail"),
+                Arrays.asList("Shared", "Proton"), new HashSet<>(Arrays.asList("AMOLED dark theme", "Patches menu")),
+                true);
     }
 
     private static CheckScope familyScope(String appScope, String... patchNames) {
-        return new CheckScope("0.0.0", Collections.singletonList(appScope), Arrays.asList("Shared", appScope),
+        return new CheckScope("0.0.0", appScope, Collections.singletonList(appScope), Arrays.asList("Shared", appScope),
                 new HashSet<>(Arrays.asList(patchNames)), true);
     }
 

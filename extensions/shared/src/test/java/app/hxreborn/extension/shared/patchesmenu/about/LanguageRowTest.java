@@ -48,6 +48,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
@@ -55,7 +56,9 @@ import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.util.ReflectionHelpers;
 
+import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuLanguage;
+import app.hxreborn.extension.shared.patchesmenu.TestPatchesSettingsActivity;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 36 })
@@ -163,6 +166,37 @@ public final class LanguageRowTest {
         addTranslations("zh-rCN", "zh-rTW");
 
         Assertions.assertThat(labels(openList())).containsExactly("System default", "English", "简体中文", "繁體中文");
+    }
+
+    @Test
+    public void menuResetReturnsToTheSystemLanguage() throws IOException {
+        // given
+        Locale system = menuLocale();
+        addTranslations("ru");
+        pick("Русский");
+        List<Locale> duringReset = new ArrayList<>();
+
+        // when
+        TestPatchesSettingsActivity menu = Robolectric.buildActivity(TestPatchesSettingsActivity.class).setup().get();
+        MenuConfirmation.reset(menu, () -> duringReset.add(menuLocale())).confirm();
+
+        // then
+        Assertions.assertThat(duringReset).containsExactly(system);
+        Assertions.assertThat(MenuLanguage.selected()).isEqualTo(Locale.ROOT);
+    }
+
+    @Test
+    public void pageResetKeepsThePickedLanguage() throws IOException {
+        // given
+        addTranslations("ru");
+        pick("Русский");
+
+        // when
+        MenuConfirmation.reset(this.activity, "Reset the bar?", "Restores the bar", () -> {
+        }).confirm();
+
+        // then
+        Assertions.assertThat(MenuLanguage.selected()).isEqualTo(Locale.forLanguageTag("ru"));
     }
 
     @Test

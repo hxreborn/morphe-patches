@@ -143,10 +143,20 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         }
     }
 
+    private void confirmUndoableReset() {
+        final SettingsSnapshot current = SettingsSnapshot.capture();
+        confirmReset(() -> resetToDefaults(current));
+    }
+
     @Override
     protected boolean resetToDefaults() {
+        resetToDefaults(SettingsSnapshot.capture());
+        return true;
+    }
+
+    private void resetToDefaults(SettingsSnapshot previous) {
         if (this.undoSnapshot == null) {
-            this.undoSnapshot = SettingsSnapshot.capture();
+            this.undoSnapshot = previous;
         }
         SettingsSnapshot.resetToDefaults();
         refreshContent();
@@ -154,7 +164,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         this.undoDeadline = SystemClock.elapsedRealtime() + UNDO_WINDOW_MS;
         this.handler.removeCallbacks(this.undoTimeout);
         this.handler.postDelayed(this.undoTimeout, UNDO_WINDOW_MS);
-        return true;
     }
 
     @Override
@@ -206,7 +215,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         this.status = statusLine();
         refreshStatus();
         content.addView(this.status);
-        content.addView(createSectionedContent(cards.sections(), () -> confirmReset(this::resetToDefaults)));
+        content.addView(createSectionedContent(cards.sections(), this::confirmUndoableReset));
         final FrameLayout centered = new FrameLayout(this);
         centered.addView(content, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL));
@@ -464,7 +473,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         this.handler.removeCallbacks(this.undoTimeout);
         this.undoBar.setVisibility(View.GONE);
         if (this.undoSnapshot != null) {
-            this.undoSnapshot.restore(getContentResolver());
+            this.undoSnapshot.restore(this);
             this.undoSnapshot = null;
             refreshContent();
         }

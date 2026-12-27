@@ -48,6 +48,22 @@ public final class ViewTexts {
         return texts(ShadowDialog.getLatestDialog().getWindow().getDecorView());
     }
 
+    public static TextView find(View root, String text) {
+        if (root instanceof TextView && text.contentEquals(((TextView) root).getText())) {
+            return (TextView) root;
+        }
+        if (root instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) root;
+            for (int index = 0; index < group.getChildCount(); index++) {
+                TextView found = find(group.getChildAt(index), text);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
+    }
+
     private static void collectTexts(View view, List<String> texts) {
         if (view instanceof TextView) {
             texts.add(((TextView) view).getText().toString());

@@ -468,7 +468,7 @@ public class ChangelogRequestTest {
     }
 
     private static CheckScope checkScope(String installed, boolean enabled) {
-        return new CheckScope(installed, Collections.singletonList("Proton"), Collections.<String>emptyList(),
+        return new CheckScope(installed, "Proton", Collections.singletonList("Proton"), Collections.<String>emptyList(),
                 new HashSet<String>(), enabled);
     }
 

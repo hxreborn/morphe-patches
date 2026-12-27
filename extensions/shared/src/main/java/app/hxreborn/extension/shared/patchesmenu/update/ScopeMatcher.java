@@ -25,16 +25,18 @@ import java.util.regex.Pattern;
 
 final class ScopeMatcher {
 
+    static final String SHARED_SCOPE = "Shared";
+
     private static final Pattern SCOPED_ENTRY = Pattern.compile("^\\*\\*(.+?):\\*\\* (.*)$");
 
+    private static final String VERSION = "(?:`[^`]+`|\\d[^`\\s,]*)";
+
     private static final Pattern SUPPORT_TEXT = Pattern
-        .compile("^add support for (`?[^`\\s,]+`?(?:(?:, and|,| and) `?[^`\\s,]+`?)*)");
+        .compile("^add support for (" + VERSION + "(?:(?:, and|,| and) " + VERSION + ")*)");
 
     private static final String SCOPE_SEPARATOR = ", ";
 
     private static final String PATCH_SEPARATOR = " - ";
-
-    private static final String SHARED_SCOPE = "Shared";
 
     private ScopeMatcher() {
     }

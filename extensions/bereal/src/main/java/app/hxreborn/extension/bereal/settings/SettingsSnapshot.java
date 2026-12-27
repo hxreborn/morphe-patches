@@ -20,13 +20,17 @@
  */
 package app.hxreborn.extension.bereal.settings;
 
+import java.util.Locale;
+
 import android.content.ContentResolver;
+import android.content.Context;
 import android.os.Bundle;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.StringSetting;
 
 import app.hxreborn.extension.bereal.PatchSettings;
 import app.hxreborn.extension.bereal.download.DownloadFolder;
+import app.hxreborn.extension.shared.patchesmenu.MenuLanguage;
 
 final class SettingsSnapshot {
 
@@ -45,9 +49,13 @@ final class SettingsSnapshot {
 
     private static final String TEXTS_KEY = "undo_texts";
 
+    private static final String LANGUAGE_KEY = "undo_language";
+
     private final boolean[] flags = new boolean[FLAGS.length];
 
     private final String[] texts = new String[TEXTS.length];
+
+    private String languageTag;
 
     static SettingsSnapshot capture() {
         final SettingsSnapshot snapshot = new SettingsSnapshot();
@@ -57,6 +65,7 @@ final class SettingsSnapshot {
         for (int i = 0; i < TEXTS.length; i++) {
             snapshot.texts[i] = TEXTS[i].get();
         }
+        snapshot.languageTag = MenuLanguage.selected().toLanguageTag();
         return snapshot;
     }
 
@@ -72,18 +81,22 @@ final class SettingsSnapshot {
     static SettingsSnapshot readFrom(Bundle state) {
         final boolean[] flags = state.getBooleanArray(FLAGS_KEY);
         final String[] texts = state.getStringArray(TEXTS_KEY);
-        if (flags == null || texts == null || flags.length != FLAGS.length || texts.length != TEXTS.length) {
+        final String languageTag = state.getString(LANGUAGE_KEY);
+        if (flags == null || texts == null || languageTag == null || flags.length != FLAGS.length
+                || texts.length != TEXTS.length) {
             return null;
         }
         final SettingsSnapshot snapshot = new SettingsSnapshot();
         System.arraycopy(flags, 0, snapshot.flags, 0, flags.length);
         System.arraycopy(texts, 0, snapshot.texts, 0, texts.length);
+        snapshot.languageTag = languageTag;
         return snapshot;
     }
 
     void writeTo(Bundle state) {
         state.putBooleanArray(FLAGS_KEY, this.flags.clone());
         state.putStringArray(TEXTS_KEY, this.texts.clone());
+        state.putString(LANGUAGE_KEY, this.languageTag);
     }
 
     boolean holdsFolder(String folder) {
@@ -94,7 +107,7 @@ final class SettingsSnapshot {
         DownloadFolder.releaseGrantIfUnused(resolver, capturedFolder());
     }
 
-    void restore(ContentResolver resolver) {
+    void restore(Context context) {
         final String replacedFolder = PatchSettings.DOWNLOAD_FOLDER.get();
         for (int i = 0; i < FLAGS.length; i++) {
             FLAGS[i].save(this.flags[i]);
@@ -102,7 +115,9 @@ final class SettingsSnapshot {
         for (int i = 0; i < TEXTS.length; i++) {
             TEXTS[i].save(this.texts[i]);
         }
-        DownloadFolder.releaseGrantIfUnused(resolver, replacedFolder);
+        MenuLanguage.select(Locale.forLanguageTag(this.languageTag));
+        MenuLanguage.apply(context);
+        DownloadFolder.releaseGrantIfUnused(context.getContentResolver(), replacedFolder);
     }
 
     private String capturedFolder() {

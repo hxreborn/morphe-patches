@@ -67,13 +67,13 @@ internal class PatchCatalogTest {
     }
 
     @Test
-    fun `changelog scope drops the variant suffix of the app name`() {
+    fun `variant build reads the lines of its base app and its own`() {
         // when
         val fdroidScopes = changelogScopes(AppCompatibilities.PROTON_PASS_FDROID)
 
         // then
-        assertEquals(listOf("Proton Pass"), fdroidScopes)
-        assertEquals(changelogScopes(AppCompatibilities.PROTON_PASS), fdroidScopes)
+        assertEquals(listOf("Proton Pass", "Proton Pass (F-Droid)"), fdroidScopes)
+        assertEquals(listOf("Proton Pass"), changelogScopes(AppCompatibilities.PROTON_PASS))
         assertEquals(listOf("Film(ish)"), changelogScopes(AppCompatibilities.FILMISH))
     }
 

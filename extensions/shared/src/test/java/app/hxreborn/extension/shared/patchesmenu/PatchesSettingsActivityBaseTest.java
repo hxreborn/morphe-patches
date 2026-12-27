@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import java.util.Locale;
+
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Insets;
@@ -149,6 +151,20 @@ public class PatchesSettingsActivityBaseTest {
     }
 
     @Test
+    public void askToRestartWhenResetChangesOnlyTheLanguage() {
+        TestPatchesSettingsActivity activity = Robolectric.buildActivity(TestPatchesSettingsActivity.class)
+            .setup()
+            .get();
+        MenuLanguage.apply(activity);
+        MenuLanguage.select(Locale.forLanguageTag("ru"));
+
+        AlertDialog reset = confirmReset(activity);
+
+        Assertions.assertThat(MenuLanguage.selected()).isEqualTo(Locale.ROOT);
+        Assertions.assertThat(ShadowAlertDialog.getLatestAlertDialog()).isNotSameAs(reset);
+    }
+
+    @Test
     public void retainScreenWhenResetRefreshIsDisabledAndDispatchRestartOverride() {
         org.robolectric.android.controller.ActivityController<TestPatchesSettingsActivity> controller = Robolectric
             .buildActivity(TestPatchesSettingsActivity.class);
@@ -214,6 +230,28 @@ public class PatchesSettingsActivityBaseTest {
 
         View content = controller.get().findViewById(android.R.id.content);
         Assertions.assertThat(findText(content, "Page body")).isNotNull();
+    }
+
+    @Test
+    public void refreshKeepsTheOpenSectionInPlace() {
+        TestPatchesSettingsActivity activity = Robolectric.buildActivity(TestPatchesSettingsActivity.class)
+            .setup()
+            .get();
+        activity.sectioned = true;
+        activity.largeTopAppBar = true;
+        activity.refreshContent();
+        ViewGroup content = activity.findViewById(android.R.id.content);
+        ((View) findText(content, "Chats").getParent().getParent()).performClick();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        activity.refreshContent();
+
+        Assertions.assertThat(content.getChildCount()).isEqualTo(1);
+        Assertions.assertThat(content.getChildAt(0).getTranslationX()).isZero();
+        Assertions.assertThat(findText(content, "Chat option 0")).isNotNull();
+        activity.onBackPressed();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        Assertions.assertThat(findText(content, "Search settings")).isNotNull();
     }
 
     @Test

@@ -274,6 +274,7 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
         this.pages.clear();
         setContentView(createScreen());
         this.content.restore(position, this.screenScroll);
+        this.pages.finishTransition();
     }
 
     protected boolean styleSystemBarsOnCreate() {
@@ -323,7 +324,7 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
     }
 
     protected String resetDescription() {
-        return MenuStrings.text(this, "hx_menu_reset_description", PatchesMenuText.RESET_DESCRIPTION);
+        return MenuConfirmation.resetDescription(this);
     }
 
     protected String resetAlsoDeletes() {

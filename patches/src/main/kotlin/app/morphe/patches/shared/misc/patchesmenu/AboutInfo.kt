@@ -98,8 +98,10 @@ private val CHANGELOG_SCOPE_ALIASES = mapOf(
 private fun appScope(compatibility: Compatibility) =
     compatibility.name?.replace(VARIANT_SUFFIX, "")?.takeIf { it.isNotBlank() }
 
-internal fun changelogScopes(compatibility: Compatibility): List<String> =
-    appScope(compatibility)?.let { listOf(it) + CHANGELOG_SCOPE_ALIASES[it].orEmpty() }.orEmpty()
+internal fun changelogScopes(compatibility: Compatibility): List<String> {
+    val scope = appScope(compatibility) ?: return emptyList()
+    return listOfNotNull(scope, compatibility.name).distinct() + CHANGELOG_SCOPE_ALIASES[scope].orEmpty()
+}
 
 private val CHANGELOG_FAMILIES: Map<String, List<Compatibility>> = mapOf(
     PEPPER_SCOPE to AppCompatibilities.PEPPER_APPS.toList(),

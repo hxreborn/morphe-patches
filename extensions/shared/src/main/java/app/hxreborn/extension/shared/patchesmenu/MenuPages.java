@@ -157,10 +157,14 @@ final class MenuPages {
                 || (!this.covered.isEmpty() && page.isAttachedToWindow() && page != this.leaving));
     }
 
-    void clear() {
+    void finishTransition() {
         if (this.arriving != null) {
             settleTransition(this.container, null, 0);
         }
+    }
+
+    void clear() {
+        finishTransition();
         this.covered.clear();
         this.depthListener.run();
     }

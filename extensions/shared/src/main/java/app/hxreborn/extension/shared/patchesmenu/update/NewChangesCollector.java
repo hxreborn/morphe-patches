@@ -39,6 +39,8 @@ final class NewChangesCollector implements ChangelogCollector {
 
     private final Set<String> installedShas = new HashSet<>();
 
+    private CheckScope releaseScope;
+
     private boolean active;
 
     private boolean installedSection;
@@ -59,13 +61,14 @@ final class NewChangesCollector implements ChangelogCollector {
             return true;
         }
         if (version.compareTo(this.installed) <= 0) {
-            if (!isInstalledCycle(version)) {
+            if (!isInstalledPreRelease(version)) {
                 return false;
             }
             this.installedSection = true;
             return true;
         }
         this.active = version.compareTo(this.live) <= 0;
+        this.releaseScope = this.checkScope.forRelease(version);
         return true;
     }
 
@@ -77,7 +80,8 @@ final class NewChangesCollector implements ChangelogCollector {
             }
         } else if (this.active) {
             this.shas.add(entry.sha);
-            this.entries.add((type != null) ? ScopeMatcher.match(entry.text, type, entry.sha, this.checkScope) : null);
+            this.entries
+                .add((type != null) ? ScopeMatcher.match(entry.text, type, entry.sha, this.releaseScope) : null);
         }
     }
 
@@ -107,8 +111,8 @@ final class NewChangesCollector implements ChangelogCollector {
         return new NewChanges(appChanges, anyChange);
     }
 
-    private boolean isInstalledCycle(BundleVersion version) {
-        return this.installed.isPreRelease() && version.isPreRelease() && version.isSameRelease(this.installed);
+    private boolean isInstalledPreRelease(BundleVersion version) {
+        return this.installed.isPreRelease() && version.isPreRelease();
     }
 
 }
