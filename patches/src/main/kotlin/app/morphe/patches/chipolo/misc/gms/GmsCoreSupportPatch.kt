@@ -18,5 +18,5 @@ val gmsCoreSupportPatch = gmsCoreSupportPatchFor(
     playServicesCredentialProviderPatch,
     default = true,
     description = "Opens Chipolo with its map and Google sign-in on phones without Google Play Services. " +
-        MICROG_REQUIREMENT,
+        "$MICROG_REQUIREMENT The position dot also needs MicroG to have precise location access all the time.",
 )

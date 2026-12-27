@@ -36,6 +36,7 @@ public final class MicroGStartupProvider extends ContentProvider {
         if (context == null) {
             return false;
         }
+        MapPosition.useApplication(context);
         new StalePushTokens(context).clearUnlessIssuedByCurrentInstall();
         Context application = context.getApplicationContext();
         if (application instanceof Application && MicroG.isOnlyOtherInstalled(context)) {

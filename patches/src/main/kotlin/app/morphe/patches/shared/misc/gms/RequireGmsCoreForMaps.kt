@@ -9,13 +9,18 @@ package app.morphe.patches.shared.misc.gms
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.smali.ExternalLabel
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val MAPS_SDK_CLASS = "Lcom/google/android/gms/maps/GoogleMapOptions;"
+private const val CAN_SHOW_MAP_POSITION = "Lapp/hxreborn/extension/shared/gms/MapPosition;->canShow(Z)Z"
 private const val SERVICE_MISSING = 1
 private const val WIDER_THAN_ANY_SCREEN_PX = 0x7fff
 private const val GRAVITY_CENTER_HORIZONTAL = 1
@@ -58,5 +63,28 @@ internal fun requireGmsCoreForMaps() {
                 const-string v${setTextCall.registerD}, "Install ${microG.label} to see this map"
             """,
         )
+    }
+
+    hidePositionWithoutLocationAccess()
+}
+
+private fun hidePositionWithoutLocationAccess() {
+    val delegateTypes = MapDelegateFingerprint.matchAllOrNull().orEmpty().flatMap { match ->
+        val createdTypes = match.method.instructions
+            .filter { it.opcode == Opcode.NEW_INSTANCE }
+            .mapNotNull { it.getReference<TypeReference>()?.type }
+        createdTypes + match.classDef.type
+    }.distinct()
+
+    delegateTypes.mapNotNull { classDefByOrNull(it) }.forEach { delegate ->
+        ShowMapPositionFingerprint.matchAllOrNull(delegate)?.forEach { match ->
+            match.method.addInstructions(
+                0,
+                """
+                    invoke-static { p1 }, $CAN_SHOW_MAP_POSITION
+                    move-result p1
+                """,
+            )
+        }
     }
 }
