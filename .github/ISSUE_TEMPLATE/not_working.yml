@@ -211,8 +211,8 @@ body:
         - "Dokuen Japanese Reader (another version, type it below)"
         - "DSeek 2.11.1"
         - "DSeek (another version, type it below)"
-        - "Duolingo 6.108.3"
         - "Duolingo 6.109.5"
+        - "Duolingo 6.110.2"
         - "Duolingo (another version, type it below)"
         - "DWG FastView 5.20.0"
         - "DWG FastView 5.21.0"
@@ -597,6 +597,8 @@ body:
         - "Showly 3.72.0"
         - "Showly 3.73.0"
         - "Showly (another version, type it below)"
+        - "Showly OSS 3.28.0"
+        - "Showly OSS (another version, type it below)"
         - "Shreddit 5.56.261125"
         - "Shreddit (another version, type it below)"
         - "SHTTPS Marketless 3.4.7"
@@ -735,12 +737,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
-        - "1.113.0"
+        - "1.114.0-dev.1"
         - "1.113.0-dev.7"
         - "1.113.0-dev.6"
         - "1.113.0-dev.5"
         - "1.113.0-dev.4"
-        - "1.113.0-dev.3"
+        - "1.113.0"
         - "Older than these"
         # /generated
     validations:
@@ -1898,6 +1900,7 @@ body:
         - "Shotsy - GLP-1 Tracker \u00b7 Disable tracking"
         - "Shotsy - GLP-1 Tracker \u00b7 GmsCore support"
         - "Shotsy - GLP-1 Tracker \u00b7 Unlock premium"
+        - "Showly OSS \u00b7 Backup and restore"
         - "Showly \u00b7 AMOLED dark theme"
         - "Showly \u00b7 Disable analytics"
         - "Showly \u00b7 Floating navigation bar"
