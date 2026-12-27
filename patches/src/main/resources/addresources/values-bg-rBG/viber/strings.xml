@@ -99,7 +99,7 @@
   <string name="hx_patch_description_save_disappearing_media">Показва \"Запис в галерията\" за изчезващи снимки и видеа.</string>
   <string name="hx_patch_description_show_who_called_in_groups">Показва името на обаждащия се под пропуснатите и приетите обаждания в групови чатове.</string>
   <string name="hx_patch_description_mute_business_chats">Добавя вградената опция на Viber \"Изкл. звука на чат\" в менюто на бизнес чатовете при продължително натискане и показва пълната страница с информация с превключвателя \"Изкл. звука на чат\". Вместо превключвателя за получаване на съобщения там е блокирането на компанията.</string>
-  <string name="hx_patch_description_snooze_chats_forever">Държи отложените чатове без звук в долната част на списъка, докато не премахнете отлагането.</string>
+  <string name="hx_patch_description_snooze_chats_forever">Държи отложените групи, общности и канали без звук в долната част на списъка, докато не премахнете отлагането.</string>
   <string name="hx_patch_description_mute_reaction_sound">Изключва звука, когато реагираш на съобщение. Другите звуци работят както преди.</string>
   <string name="hx_patch_description_spoof_signature">Позволява на приложението да изпраща и получава съобщения и да получава своя push токен.</string>
   <string name="hx_patch_description_start_folder">Отваря Чатове в избраната папка.</string>
@@ -162,7 +162,7 @@
   <string name="hx_patch_summary_compact_chatgpt_replies">Показва отговорите на един ред, който може да разгънете</string>
   <string name="hx_patch_summary_filter_business_chats">Филтрира избраните чатове, след като ги прочетете</string>
   <string name="hx_patch_summary_mute_business_chats">Добавя изключване на звука за бизнес чатове</string>
-  <string name="hx_patch_summary_snooze_chats_forever">Държи чатовете заглушени, докато не ги включите</string>
+  <string name="hx_patch_summary_snooze_chats_forever">Държи отложените групи и общности без звук</string>
   <string name="hx_patch_summary_hide_viber_out_and_channel_promotions">Скрива банерите на Viber Out и предложенията за канали</string>
   <string name="hx_patch_summary_floating_navigation_bar">Показва долните раздели в плаваща лента над страницата</string>
   <string name="hx_patch_summary_disable_analytics">Спира Viber и тракерите му да изпращат данни за употреба</string>

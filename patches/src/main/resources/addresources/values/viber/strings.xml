@@ -99,7 +99,7 @@
   <string name="hx_patch_description_save_disappearing_media">Shows Save to gallery for disappearing photos and videos.</string>
   <string name="hx_patch_description_show_who_called_in_groups">Shows the caller\'s name under missed and answered calls in group chats.</string>
   <string name="hx_patch_description_mute_business_chats">Adds Viber\'s own Mute item to the chat list menus of business chats and shows its full chat info page with the Mute chat switch. Blocking the business replaces the Receive messages switch there.</string>
-  <string name="hx_patch_description_snooze_chats_forever">Keeps snoozed chats muted at the bottom of the chat list until you unsnooze them.</string>
+  <string name="hx_patch_description_snooze_chats_forever">Keeps snoozed groups, communities and channels muted at the bottom of the chat list until you unsnooze them.</string>
   <string name="hx_patch_description_mute_reaction_sound">Turns off the sound when you react to a message. Other sounds keep playing.</string>
   <string name="hx_patch_description_spoof_signature">Lets the app send and receive messages and get its push token.</string>
   <string name="hx_patch_description_start_folder">Opens Chats in the selected folder.</string>
@@ -162,7 +162,7 @@
   <string name="hx_patch_summary_compact_chatgpt_replies">Shows replies as one line you can expand</string>
   <string name="hx_patch_summary_filter_business_chats">Filters the chats you choose after you read them</string>
   <string name="hx_patch_summary_mute_business_chats">Adds Mute to business chats</string>
-  <string name="hx_patch_summary_snooze_chats_forever">Keeps chats muted until you unsnooze them</string>
+  <string name="hx_patch_summary_snooze_chats_forever">Keeps snoozed groups and communities muted</string>
   <string name="hx_patch_summary_hide_viber_out_and_channel_promotions">Hides Viber Out banners and channel suggestions</string>
   <string name="hx_patch_summary_floating_navigation_bar">Shows the bottom tabs in a floating bar over the page</string>
   <string name="hx_patch_summary_disable_analytics">Stops Viber and its trackers from sending usage data</string>

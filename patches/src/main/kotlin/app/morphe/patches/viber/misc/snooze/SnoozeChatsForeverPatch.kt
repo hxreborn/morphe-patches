@@ -19,7 +19,8 @@ import app.morphe.patches.viber.shared.markPatchApplied
 @Suppress("unused")
 val snoozeChatsForeverPatch: Patch = patch(
     name = "Snooze chats forever",
-    description = "Keeps snoozed chats muted at the bottom of the chat list until you unsnooze them.",
+    description = "Keeps snoozed groups, communities and channels muted at the bottom of the chat list " +
+        "until you unsnooze them.",
 ) {
     compatibleWith(AppCompatibilities.VIBER)
     dependsOn(spoofSignaturePatch, patchesSettingsPatch)
