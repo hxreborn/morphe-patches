@@ -7,13 +7,11 @@
  */
 package app.morphe.patches.readera.misc.speechrate
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.readera.shared.disableSignatureChecksPatch
 import app.morphe.patches.readera.shared.patchesSettingsPatch
@@ -22,7 +20,6 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.util.indexOfFirstInstructionReversed
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -41,7 +38,7 @@ val speechRateSliderPatch = patch(
 
     availability(requireArm64)
 
-    dependsOn(patchesSettingsPatch, disableSignatureChecksPatch)
+    dependsOn(patchesSettingsPatch, disableSignatureChecksPatch, hideSpeechRateUpsellPatch)
 
     execute {
         registerReadEraPatch("Speech rate slider", "Sets Read aloud speed from 0.1x to 4x with a slider")
@@ -84,18 +81,8 @@ val speechRateSliderPatch = patch(
         }
 
         SpeechRateViewFingerprint.let {
-            val (sliderGone, _, _, _, upsellVisibilityCall) = it.instructionMatches
-            val sliderVisibilityIndex = sliderGone.index
-            val upsellVisibilityIndex = upsellVisibilityCall.index
+            val sliderVisibilityIndex = it.instructionMatches.first().index
             it.method.apply {
-                val upsellRegister = getInstruction<FiveRegisterInstruction>(upsellVisibilityIndex).registerC
-                val goneRegister = getFreeRegisterProvider(upsellVisibilityIndex, 1, upsellRegister).getFreeRegister4Bit()
-                replaceInstruction(
-                    upsellVisibilityIndex,
-                    "invoke-virtual { v$upsellRegister, v$goneRegister }, Landroid/view/View;->setVisibility(I)V",
-                )
-                addInstruction(upsellVisibilityIndex, "const/16 v$goneRegister, 0x8")
-
                 val sliderRegister = getInstruction<OneRegisterInstruction>(sliderVisibilityIndex).registerA
                 replaceInstruction(sliderVisibilityIndex, "const/4 v$sliderRegister, 0x0")
             }
