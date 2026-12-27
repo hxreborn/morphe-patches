@@ -51,6 +51,8 @@ public final class EveryPatchApplied {
                 new String[] { "Hide navigation buttons", "Injected hideNavigationButtons description." });
         PATCHES.put("linearLessonProgress",
                 new String[] { "Linear lesson progress", "Injected linearLessonProgress description." });
+        PATCHES.put("muteCharacterVoices",
+                new String[] { "Mute character voices", "Injected muteCharacterVoices description." });
         PATCHES.put("preventScreenshotDetection",
                 new String[] { "Prevent screenshot detection", "Injected preventScreenshotDetection description." });
         PATCHES.put("showKeyboardButton",

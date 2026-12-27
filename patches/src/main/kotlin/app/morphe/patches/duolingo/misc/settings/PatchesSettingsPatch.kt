@@ -60,7 +60,7 @@ private const val ROW_POSITION_SLOT = 1
 private const val FUNCTION_TYPE = "Lkotlin/jvm/functions/Function0;"
 
 internal val ICON_RESOURCES = listOf(
-    "premium", "after_lesson", "progress", "puzzle", "screenshot", "keyboard", "rampup",
+    "premium", "after_lesson", "progress", "puzzle", "screenshot", "keyboard", "voice", "rampup",
     "dynamic_icon", "update", "debug", "theme", "tracking",
     "navigation", "quests", "leagues", "feed", "shop", "super",
 ).map { "hx_duolingo_ic_$it" }

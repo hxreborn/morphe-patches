@@ -34,6 +34,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.util.ReflectionHelpers;
 
 import app.hxreborn.extension.duolingo.settings.AppliedPatches;
 import app.hxreborn.extension.duolingo.settings.EveryPatchApplied;
@@ -61,9 +62,18 @@ public final class PatchSettingsTest {
 
     private static final int UNSUPPORTED_TEXT = 2;
 
+    private static final float SILENT = 0f;
+
+    private static final float FULL_VOLUME = 1f;
+
     @Before
     public void useApplicationContext() {
         Utils.setContext(RuntimeEnvironment.getApplication());
+    }
+
+    @Before
+    public void forgetMutedVoices() {
+        ReflectionHelpers.setStaticField(PatchSettings.class, "voiceVolumeChanged", false);
     }
 
     private static void storeEnabled(String key, boolean enabled) {
@@ -294,6 +304,78 @@ public final class PatchSettingsTest {
         assertFalse(PatchSettings.isLessonProgressLinear());
     }
 
+    private static void playCharacterVoice() {
+        PatchSettings.onCharacterVoice();
+        PatchSettings.onVoiceStart();
+    }
+
+    private static void assertVoiceVolume(float expected) {
+        assertTrue(PatchSettings.isVoiceVolumeChanged());
+        assertEquals(expected, PatchSettings.voiceVolume(), 0f);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void mutesCharacterVoiceByDefault() {
+        playCharacterVoice();
+
+        assertVoiceVolume(SILENT);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void restoresVolumeForLanguageVoiceAfterMutedOne() {
+        // given
+        playCharacterVoice();
+
+        // when
+        PatchSettings.onVoiceStart();
+
+        // then
+        assertVoiceVolume(FULL_VOLUME);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void restoresVolumeForCharacterVoiceOnceSwitchIsOff() {
+        // given
+        playCharacterVoice();
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, false);
+
+        // when
+        playCharacterVoice();
+
+        // then
+        assertVoiceVolume(FULL_VOLUME);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void leavesVolumeAloneBeforeFirstMutedVoice() {
+        PatchSettings.onVoiceStart();
+
+        assertFalse(PatchSettings.isVoiceVolumeChanged());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void leavesVolumeAloneWhenVoiceSwitchIsOff() {
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, false);
+
+        playCharacterVoice();
+
+        assertFalse(PatchSettings.isVoiceVolumeChanged());
+    }
+
+    @Test
+    public void leavesVolumeAloneWhenVoicePatchIsNotApplied() {
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
+
+        playCharacterVoice();
+
+        assertFalse(PatchSettings.isVoiceVolumeChanged());
+    }
+
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void persistsSwitchState() {
@@ -329,6 +411,7 @@ public final class PatchSettingsTest {
         storeEnabled(AppliedPatches.PREVENT_SCREENSHOT_DETECTION, false);
         storeEnabled(AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, false);
         storeEnabled(AppliedPatches.LINEAR_LESSON_PROGRESS, false);
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, false);
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
         storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, false);
 
@@ -338,9 +421,9 @@ public final class PatchSettingsTest {
         // then
         for (String key : new String[] { AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
                 AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.LINEAR_LESSON_PROGRESS,
-                AppliedPatches.PREVENT_SCREENSHOT_DETECTION, AppliedPatches.SHOW_KEYBOARD_BUTTON,
-                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES,
-                AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
+                AppliedPatches.MUTE_CHARACTER_VOICES, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
+                AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
+                AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));
         }
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));

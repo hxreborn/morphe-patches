@@ -142,7 +142,8 @@ public final class PatchesSettingsDialogTest {
         assertInOrder(sectionTexts(SettingSection.LEARNING), AppliedPatches.UNLOCK_PREMIUM,
                 AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.LINEAR_LESSON_PROGRESS,
                 AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
-                AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.UNLIMITED_RAMPUP_TIME);
+                AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.MUTE_CHARACTER_VOICES,
+                AppliedPatches.UNLIMITED_RAMPUP_TIME);
         assertInOrder(sectionTexts(SettingSection.NAVIGATION), "Hide Quests", "Hide Leagues", "Hide Feed", "Hide Shop",
                 "Hide Super");
         assertInOrder(sectionTexts(SettingSection.APP), AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
@@ -216,6 +217,20 @@ public final class PatchesSettingsDialogTest {
 
         // then
         assertFalse(PatchSettings.isKeyboardButtonShown());
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesCharacterVoicesSwitchWithoutAskingToRestart() {
+        // given
+        openSection(SettingSection.LEARNING);
+
+        // when
+        clickText(AppliedPatches.MUTE_CHARACTER_VOICES);
+
+        // then
+        assertFalse(PatchSettings.areCharacterVoicesMuted());
         assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 

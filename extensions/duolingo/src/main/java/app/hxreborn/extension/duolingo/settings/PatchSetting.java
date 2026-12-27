@@ -46,6 +46,9 @@ enum PatchSetting implements PatchSwitch {
     SHOW_KEYBOARD_BUTTON(SettingSection.LEARNING, "showKeyboardButton", AppliedPatches.SHOW_KEYBOARD_BUTTON,
             "hx_duolingo_ic_keyboard", RestartPolicy.LIVE),
 
+    MUTE_CHARACTER_VOICES(SettingSection.LEARNING, "muteCharacterVoices", AppliedPatches.MUTE_CHARACTER_VOICES,
+            "hx_duolingo_ic_voice", RestartPolicy.LIVE),
+
     UNLIMITED_RAMPUP_TIME(SettingSection.LEARNING, "unlimitedRampUpTime", AppliedPatches.UNLIMITED_RAMPUP_TIME,
             "hx_duolingo_ic_rampup", RestartPolicy.LIVE),
 

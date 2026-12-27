@@ -52,17 +52,27 @@ public final class PatchSettings {
     private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.UNLOCK_PREMIUM,
             AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.DISABLE_FORCED_UPDATE,
             AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.LINEAR_LESSON_PROGRESS,
-            AppliedPatches.PREVENT_SCREENSHOT_DETECTION, AppliedPatches.SHOW_KEYBOARD_BUTTON,
-            AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES,
-            AppliedPatches.UNLIMITED_RAMPUP_TIME, HIDE_QUESTS_KEY, HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY,
-            HIDE_SUPER_KEY);
+            AppliedPatches.MUTE_CHARACTER_VOICES, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
+            AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
+            AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.UNLIMITED_RAMPUP_TIME, HIDE_QUESTS_KEY,
+            HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY);
 
     private static final Set<String> OFF_BY_DEFAULT = new HashSet<>(Arrays.asList(AppliedPatches.ENABLE_DEBUG_MODE,
             HIDE_QUESTS_KEY, HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY));
 
     private static final int UNLIMITED_RAMPUP_SECONDS = 3600;
 
+    private static final float SILENT = 0f;
+
+    private static final float FULL_VOLUME = 1f;
+
     private static volatile boolean updateRequired;
+
+    private static volatile boolean nextVoiceMuted;
+
+    private static volatile boolean voiceMuted;
+
+    private static volatile boolean voiceVolumeChanged;
 
     private PatchSettings() {
     }
@@ -106,6 +116,30 @@ public final class PatchSettings {
 
     public static boolean isKeyboardButtonShown() {
         return isFeatureEnabled(AppliedPatches.isApplied("showKeyboardButton"), AppliedPatches.SHOW_KEYBOARD_BUTTON);
+    }
+
+    public static boolean areCharacterVoicesMuted() {
+        return isFeatureEnabled(AppliedPatches.isApplied("muteCharacterVoices"), AppliedPatches.MUTE_CHARACTER_VOICES);
+    }
+
+    public static void onCharacterVoice() {
+        nextVoiceMuted = areCharacterVoicesMuted();
+    }
+
+    public static void onVoiceStart() {
+        voiceMuted = nextVoiceMuted;
+        nextVoiceMuted = false;
+        if (voiceMuted) {
+            voiceVolumeChanged = true;
+        }
+    }
+
+    public static boolean isVoiceVolumeChanged() {
+        return voiceVolumeChanged;
+    }
+
+    public static float voiceVolume() {
+        return voiceMuted ? SILENT : FULL_VOLUME;
     }
 
     public static int rampUpSecondsOrUnlimited(int seconds) {

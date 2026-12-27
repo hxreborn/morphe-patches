@@ -37,6 +37,8 @@ public final class AppliedPatches {
 
     public static final String LINEAR_LESSON_PROGRESS = "Linear lesson progress";
 
+    public static final String MUTE_CHARACTER_VOICES = "Mute character voices";
+
     public static final String PREVENT_SCREENSHOT_DETECTION = "Prevent screenshot detection";
 
     public static final String SHOW_KEYBOARD_BUTTON = "Show keyboard button";
@@ -50,7 +52,7 @@ public final class AppliedPatches {
     private static final List<String> KEYS = Collections
         .unmodifiableList(Arrays.asList("amoledDarkTheme", "disableDynamicAppIcon", "disableForcedUpdate",
                 "disableTracking", "enableDebugMode", "hideNavigationButtons", "linearLessonProgress",
-                "preventScreenshotDetection", "showKeyboardButton", "skipAfterLessonPrompts",
+                "muteCharacterVoices", "preventScreenshotDetection", "showKeyboardButton", "skipAfterLessonPrompts",
                 "skipCollectedPuzzlePieces", "unlimitedRampUpTime", "unlockPremium"));
 
     private AppliedPatches() {
