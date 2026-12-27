@@ -20,23 +20,10 @@
  */
 package app.hxreborn.extension.pepper.alerts;
 
-final class AlertMatch {
+import java.util.List;
 
-    private final LocalAlert alert;
+interface AlertAnnouncer {
 
-    private final Deal deal;
-
-    AlertMatch(LocalAlert alert, Deal deal) {
-        this.alert = alert;
-        this.deal = deal;
-    }
-
-    LocalAlert getAlert() {
-        return this.alert;
-    }
-
-    Deal getDeal() {
-        return this.deal;
-    }
+    boolean announce(LocalAlert alert, List<Deal> individualDeals, List<Deal> groupedDeals);
 
 }

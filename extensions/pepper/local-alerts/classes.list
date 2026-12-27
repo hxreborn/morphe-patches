@@ -2,7 +2,7 @@ app/hxreborn/extension/pepper/alerts/LocalAlert
 app/hxreborn/extension/pepper/auth/SigningCredentials
 app/hxreborn/extension/pepper/alerts/Deal
 app/hxreborn/extension/pepper/alerts/DealSource
-app/hxreborn/extension/pepper/alerts/AlertMatch
+app/hxreborn/extension/pepper/alerts/AlertAnnouncer
 app/hxreborn/extension/pepper/auth/OAuthSigner
 app/hxreborn/extension/pepper/auth/AtolHeader
 app/hxreborn/extension/pepper/alerts/DealResponse

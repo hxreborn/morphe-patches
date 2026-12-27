@@ -44,6 +44,8 @@ public final class AlertPollerTest {
 
     private static final Set<String> NO_ACCOUNT_ALERTS = Collections.emptySet();
 
+    private final RecordingAnnouncer announcer = new RecordingAnnouncer();
+
     private LocalAlertStore store;
 
     private LocalAlert alert;
@@ -60,37 +62,48 @@ public final class AlertPollerTest {
     }
 
     @Test
-    public void firstRunRecordsDealsWithoutMatching() {
-        StubSource source = new StubSource(deal("1"), deal("2"));
+    public void firstRunRecordsDealsWithoutAnnouncing() {
+        poll(deal("1"), deal("2"));
 
-        List<AlertMatch> matches = AlertPoller.poll(this.store, source, NO_ACCOUNT_ALERTS);
-
-        assertTrue(matches.isEmpty());
+        assertTrue(this.announcer.individualDealIds.isEmpty());
         assertEquals(2, this.store.seenDealIds("alert-1").size());
     }
 
     @Test
-    public void laterRunMatchesOnlyUnseenDeals() {
-        AlertPoller.poll(this.store, new StubSource(deal("1"), deal("2")), NO_ACCOUNT_ALERTS);
+    public void laterRunAnnouncesOnlyUnseenDeals() {
+        poll(deal("1"), deal("2"));
 
-        List<AlertMatch> matches = AlertPoller.poll(this.store, new StubSource(deal("3"), deal("1")),
-                NO_ACCOUNT_ALERTS);
+        poll(deal("3"), deal("1"));
+        poll(deal("3"), deal("1"));
 
-        assertEquals(1, matches.size());
-        assertEquals("3", matches.get(0).getDeal().getId());
-        assertEquals("alert-1", matches.get(0).getAlert().getId());
-        assertTrue(AlertPoller.poll(this.store, new StubSource(deal("3"), deal("1")), NO_ACCOUNT_ALERTS).isEmpty());
+        assertEquals(Collections.singletonList("alert-1"), this.announcer.alertIds);
+        assertEquals(Collections.singletonList("3"), this.announcer.individualDealIds);
+        assertTrue(this.announcer.groupedDealIds.isEmpty());
     }
 
     @Test
-    public void matchesPerAlertAreCapped() {
-        AlertPoller.poll(this.store, new StubSource(deal("1")), NO_ACCOUNT_ALERTS);
+    public void dealsBeyondTheIndividualLimitAreAnnouncedTogether() {
+        poll(deal("1"));
 
-        List<AlertMatch> matches = AlertPoller.poll(this.store,
-                new StubSource(deal("2"), deal("3"), deal("4"), deal("5"), deal("1")), NO_ACCOUNT_ALERTS);
+        poll(deal("2"), deal("3"), deal("4"), deal("5"), deal("6"), deal("1"));
 
-        assertEquals(AlertPoller.MAX_MATCHES_PER_ALERT, matches.size());
-        assertTrue(this.store.seenDealIds("alert-1").contains("5"));
+        assertEquals(Arrays.asList("2", "3", "4"), this.announcer.individualDealIds);
+        assertEquals(Arrays.asList("5", "6"), this.announcer.groupedDealIds);
+        assertTrue(this.store.seenDealIds("alert-1").containsAll(Arrays.asList("2", "3", "4", "5", "6")));
+    }
+
+    @Test
+    public void dealsFoundWhileNotificationsAreOffAreAnnouncedOnTheNextRun() {
+        poll(deal("1"));
+        this.announcer.notificationsEnabled = false;
+        poll(deal("2"), deal("1"));
+        assertEquals(Collections.singleton("1"), this.store.seenDealIds("alert-1"));
+
+        this.announcer.notificationsEnabled = true;
+        poll(deal("2"), deal("1"));
+
+        assertEquals(Collections.singletonList("2"), this.announcer.individualDealIds);
+        assertTrue(this.store.seenDealIds("alert-1").contains("2"));
     }
 
     @Test
@@ -102,9 +115,9 @@ public final class AlertPollerTest {
             }
         };
 
-        List<AlertMatch> matches = AlertPoller.poll(this.store, failing, NO_ACCOUNT_ALERTS);
+        AlertPoller.poll(this.store, failing, NO_ACCOUNT_ALERTS, this.announcer);
 
-        assertTrue(matches.isEmpty());
+        assertTrue(this.announcer.alertIds.isEmpty());
         assertNull(this.store.seenDealIds("alert-1"));
         assertNotNull(this.alert);
     }
@@ -123,19 +136,19 @@ public final class AlertPollerTest {
             }
         };
 
-        AlertPoller.poll(this.store, failing, NO_ACCOUNT_ALERTS);
+        AlertPoller.poll(this.store, failing, NO_ACCOUNT_ALERTS, this.announcer);
 
         assertEquals(AlertPoller.MAX_CONSECUTIVE_FAILURES, calls[0]);
     }
 
     @Test
     public void alertAlsoInTheAccountIsSkipped() {
-        AlertPoller.poll(this.store, new StubSource(deal("1")), NO_ACCOUNT_ALERTS);
+        poll(deal("1"));
 
-        List<AlertMatch> matches = AlertPoller.poll(this.store, new StubSource(deal("2"), deal("1")),
-                Collections.singleton("ps5"));
+        AlertPoller.poll(this.store, new StubSource(deal("2"), deal("1")), Collections.singleton("ps5"),
+                this.announcer);
 
-        assertTrue(matches.isEmpty());
+        assertTrue(this.announcer.alertIds.isEmpty());
         assertEquals(1, this.store.seenDealIds("alert-1").size());
     }
 
@@ -151,9 +164,13 @@ public final class AlertPollerTest {
             }
         };
 
-        AlertPoller.poll(this.store, recording, Collections.singleton("switch 2"));
+        AlertPoller.poll(this.store, recording, Collections.singleton("switch 2"), this.announcer);
 
         assertEquals(Collections.singletonList("alert-1"), searched);
+    }
+
+    private void poll(Deal... deals) {
+        AlertPoller.poll(this.store, new StubSource(deals), NO_ACCOUNT_ALERTS, this.announcer);
     }
 
     private static Deal deal(String id) {
@@ -171,6 +188,33 @@ public final class AlertPollerTest {
         @Override
         public List<Deal> search(LocalAlert alert) {
             return this.deals;
+        }
+
+    }
+
+    private static final class RecordingAnnouncer implements AlertAnnouncer {
+
+        private final List<String> alertIds = new ArrayList<>();
+
+        private final List<String> individualDealIds = new ArrayList<>();
+
+        private final List<String> groupedDealIds = new ArrayList<>();
+
+        private boolean notificationsEnabled = true;
+
+        @Override
+        public boolean announce(LocalAlert alert, List<Deal> individualDeals, List<Deal> groupedDeals) {
+            if (!this.notificationsEnabled) {
+                return false;
+            }
+            this.alertIds.add(alert.getId());
+            for (Deal deal : individualDeals) {
+                this.individualDealIds.add(deal.getId());
+            }
+            for (Deal deal : groupedDeals) {
+                this.groupedDealIds.add(deal.getId());
+            }
+            return true;
         }
 
     }
