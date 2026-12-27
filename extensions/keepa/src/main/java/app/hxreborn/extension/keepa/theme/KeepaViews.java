@@ -39,9 +39,10 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import app.hxreborn.extension.keepa.settings.SettingsStyle;
 import app.hxreborn.extension.shared.nightmode.NightMode;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
-import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 @SuppressLint("SetTextI18n")
 public final class KeepaViews {
@@ -167,15 +168,13 @@ public final class KeepaViews {
     public LinearLayout card() {
         final LinearLayout card = MenuLayout.createColumn(this.activity);
         card.setBackground(roundedFill(this.surface, CARD_RADIUS_DP));
-        card.setLayoutParams(cardParams());
         return card;
     }
 
-    private LinearLayout.LayoutParams cardParams() {
-        final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.bottomMargin = dp(CARD_GAP_DP);
-        return params;
+    public View sectionHeader(String title) {
+        final TextView header = new SettingsRows(this.activity, new SettingsStyle(this.activity)).sectionHeader(title);
+        header.setPaddingRelative(dp(CARD_PAD_DP), header.getPaddingTop(), 0, header.getPaddingBottom());
+        return header;
     }
 
     public TextView text(CharSequence content, int color, int sizeSp) {

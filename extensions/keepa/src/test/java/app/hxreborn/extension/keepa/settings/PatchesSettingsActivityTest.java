@@ -76,9 +76,11 @@ public final class PatchesSettingsActivityTest {
     public void showsEveryRowWhenEveryPatchIsApplied() {
         List<String> texts = ViewTexts.texts(activity());
 
-        assertTrue(texts.containsAll(List.of("Accounts", "Amazon wishlist", "Appearance", "AMOLED dark theme",
-                "Products", "Show offer counts", "Unlock price increase tracking", "Reset to defaults")));
+        assertTrue(
+                texts.containsAll(List.of("Tracking", "Accounts", "Amazon wishlist", "Appearance", "AMOLED dark theme",
+                        "Products", "Show offer counts", "Unlock price increase tracking", "Reset to defaults")));
         assertFalse(texts.contains("Disable tracking"));
+        assertTrue(texts.indexOf("Tracking") < texts.indexOf("Accounts"));
         assertTrue(texts.indexOf("Accounts") < texts.indexOf("Appearance"));
         assertTrue(texts.indexOf("Appearance") < texts.indexOf("Products"));
     }
@@ -93,6 +95,7 @@ public final class PatchesSettingsActivityTest {
 
         // then
         assertTrue(texts.containsAll(List.of("Products", "Show offer counts")));
+        assertFalse(texts.contains("Tracking"));
         assertFalse(texts.contains("Accounts"));
         assertFalse(texts.contains("Amazon wishlist"));
         assertFalse(texts.contains("Appearance"));

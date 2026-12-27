@@ -88,6 +88,14 @@ public final class WishlistActivityTest {
     }
 
     @Test
+    public void eachCardHasASectionHeader() {
+        List<String> texts = ViewTexts.texts(activity());
+
+        assertEquals(texts.indexOf("No list chosen") - 1, texts.indexOf("List"));
+        assertEquals(texts.indexOf("Alert at price drop") - 1, texts.indexOf("Products"));
+    }
+
+    @Test
     public void choosingAListOpensTheAmazonListsInBrowse() throws JSONException {
         List<JSONObject> sent = new ArrayList<>();
         WishlistBridge.connect((json) -> {

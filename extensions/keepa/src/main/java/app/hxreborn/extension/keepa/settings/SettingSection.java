@@ -25,7 +25,8 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 
 enum SettingSection implements SettingsSection {
 
-    SCREENS("", "", ""), APPEARANCE("Appearance", "Pure black dark theme", "hx_keepa_ic_amoled"),
+    TRACKING("Tracking", "Accounts and Amazon wishlist", "hx_keepa_ic_accounts"),
+    APPEARANCE("Appearance", "Pure black dark theme", "hx_keepa_ic_amoled"),
     PRODUCTS("Products", "Offer counts and price alerts", "hx_keepa_ic_offer_counts");
 
     private final SectionInfo info;

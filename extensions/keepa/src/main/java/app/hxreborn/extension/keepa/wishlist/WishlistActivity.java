@@ -187,9 +187,11 @@ public final class WishlistActivity extends Activity implements SyncListener {
     private void render() {
         Wishlist list = this.store.list();
         LinearLayout column = MenuLayout.createColumn(this);
-        column.setPadding(this.views.dp(KeepaViews.GUTTER_DP), this.views.dp(KeepaViews.CARD_GAP_DP),
-                this.views.dp(KeepaViews.GUTTER_DP), 0);
+        column.setPadding(this.views.dp(KeepaViews.GUTTER_DP), 0, this.views.dp(KeepaViews.GUTTER_DP),
+                this.views.dp(KeepaViews.CARD_GAP_DP));
+        column.addView(this.views.sectionHeader(text("hx_keepa_wishlist_list", "List")));
         column.addView(listCard(list));
+        column.addView(this.views.sectionHeader(text("hx_keepa_menu_products", "Products")));
         column.addView(optionsCard());
         this.scroll.removeAllViews();
         this.scroll.addView(column,

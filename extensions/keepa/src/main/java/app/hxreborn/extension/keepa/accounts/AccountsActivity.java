@@ -93,8 +93,7 @@ public final class AccountsActivity extends Activity {
 
     private void render() {
         final LinearLayout column = MenuLayout.createColumn(this);
-        column.setPadding(this.views.dp(KeepaViews.GUTTER_DP), this.views.dp(KeepaViews.CARD_GAP_DP),
-                this.views.dp(KeepaViews.GUTTER_DP), 0);
+        column.setPadding(this.views.dp(KeepaViews.GUTTER_DP), 0, this.views.dp(KeepaViews.GUTTER_DP), 0);
 
         final Accounts accounts;
         try {
@@ -114,9 +113,12 @@ public final class AccountsActivity extends Activity {
             column.addView(
                     paragraph("No accounts. Each account tracks up to " + Account.FREE_TRACKING_LIMIT + " products."));
         } else {
+            column.addView(this.views.sectionHeader(MenuStrings.text(this, "hx_keepa_menu_tracking", "Tracking")));
             column.addView(summaryCard(accounts));
+            column
+                .addView(this.views.sectionHeader(MenuStrings.text(this, "hx_keepa_accounts_saved", "Saved accounts")));
             for (Account account : primaryFirst(accounts)) {
-                column.addView(accountCard(account, account.id.equals(accounts.primaryId())));
+                column.addView(accountCard(account, account.id.equals(accounts.primaryId())), accountCardParams());
             }
         }
         this.scroll.removeAllViews();
@@ -140,8 +142,8 @@ public final class AccountsActivity extends Activity {
         final TextView message = this.views.text(content, this.views.muted, KeepaViews.BODY_SP);
         final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.setMargins(this.views.dp(KeepaViews.CARD_PAD_DP), 0, this.views.dp(KeepaViews.CARD_PAD_DP),
-                this.views.dp(KeepaViews.CARD_GAP_DP));
+        params.setMargins(this.views.dp(KeepaViews.CARD_PAD_DP), this.views.dp(KeepaViews.CARD_GAP_DP),
+                this.views.dp(KeepaViews.CARD_PAD_DP), this.views.dp(KeepaViews.CARD_GAP_DP));
         message.setLayoutParams(params);
         return message;
     }
@@ -259,6 +261,13 @@ public final class AccountsActivity extends Activity {
         card.setContentDescription(account.username + ((primary) ? ", primary" : "") + ". " + state);
         card.setOnClickListener((ignored) -> showActions(account, primary));
         return card;
+    }
+
+    private LinearLayout.LayoutParams accountCardParams() {
+        final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = this.views.dp(KeepaViews.CARD_GAP_DP);
+        return params;
     }
 
     private View primaryBadge() {

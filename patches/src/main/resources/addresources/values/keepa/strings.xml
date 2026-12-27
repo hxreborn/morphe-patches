@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="hx_keepa_menu_tracking">Tracking</string>
+  <string name="hx_keepa_menu_summary_tracking">Accounts and Amazon wishlist</string>
   <string name="hx_keepa_menu_accounts">Accounts</string>
   <string name="hx_keepa_menu_accounts_description">Manages Keepa accounts</string>
+  <string name="hx_keepa_accounts_saved">Saved accounts</string>
   <string name="hx_keepa_menu_appearance">Appearance</string>
   <string name="hx_keepa_menu_summary_appearance">Pure black dark theme</string>
   <string name="hx_keepa_menu_products">Products</string>
@@ -12,6 +15,7 @@
   <string name="hx_keepa_menu_restart_message">%1$s must restart to apply the change</string>
   <string name="hx_keepa_menu_wishlist">Amazon wishlist</string>
   <string name="hx_keepa_menu_wishlist_description">Tracks the products on a wishlist</string>
+  <string name="hx_keepa_wishlist_list">List</string>
   <string name="hx_keepa_wishlist_no_list">No list chosen</string>
   <string name="hx_keepa_wishlist_how_to_choose">Open your list in Browse and tap the sync icon. Sign in to Amazon there if the list is private</string>
   <string name="hx_keepa_wishlist_choose_list">Choose list</string>

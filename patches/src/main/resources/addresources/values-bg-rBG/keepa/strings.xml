@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="hx_keepa_menu_tracking">Следене</string>
+  <string name="hx_keepa_menu_summary_tracking">Акаунти и списък с желания в Amazon</string>
   <string name="hx_keepa_menu_accounts">Акаунти</string>
   <string name="hx_keepa_menu_accounts_description">Управлява акаунтите в Keepa</string>
+  <string name="hx_keepa_accounts_saved">Запазени акаунти</string>
   <string name="hx_keepa_menu_appearance">Изглед</string>
   <string name="hx_keepa_menu_summary_appearance">Чисто черна тъмна тема</string>
   <string name="hx_keepa_menu_products">Продукти</string>
@@ -12,6 +15,7 @@
   <string name="hx_keepa_menu_restart_message">%1$s трябва да се рестартира, за да приложи промяната</string>
   <string name="hx_keepa_menu_wishlist">Списък с желания в Amazon</string>
   <string name="hx_keepa_menu_wishlist_description">Следи продуктите от списък</string>
+  <string name="hx_keepa_wishlist_list">Списък</string>
   <string name="hx_keepa_wishlist_no_list">Няма избран списък</string>
   <string name="hx_keepa_wishlist_how_to_choose">Отворете списъка в раздела с Amazon и докоснете иконата за синхронизиране. Ако е личен, влезте там в Amazon</string>
   <string name="hx_keepa_wishlist_choose_list">Избор на списък</string>
