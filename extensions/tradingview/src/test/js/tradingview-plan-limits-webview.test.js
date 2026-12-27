@@ -44,7 +44,10 @@ function loadScript() {
       this.sent = [];
       window.onSocket?.(this);
     }
-    close() { setTimeout(() => this.dispatchEvent(new Event('close')), 0); }
+    close() {
+      this.closed = true;
+      setTimeout(() => this.dispatchEvent(new Event('close')), 0);
+    }
     get onmessage() { return this.handler; }
     set onmessage(handler) { this.handler = handler; }
     send(data) { this.sent.push(...decode(data)); }
@@ -365,8 +368,13 @@ function openPage(reachable = {}) {
   const network = { live: true, replay: true, page: true, connectMs: 300, ...reachable };
   const hosts = { [LIVE]: 'live', [REPLAY]: 'replay', [PAGE]: 'page' };
   page.onSocket = socket => {
-    const reachable = network[hosts[new URL(socket.url).host]];
-    if (reachable !== 'silent') setTimeout(() => socket.dispatchEvent(new Event(reachable ? 'open' : 'close')), network.connectMs);
+    const { host } = new URL(socket.url);
+    const reachable = network[hosts[host]];
+    const connectMs = (host === LIVE && network.liveConnectMs) || network.connectMs;
+    if (reachable === 'silent') return;
+    setTimeout(() => {
+      if (!socket.closed) socket.dispatchEvent(new Event(reachable ? 'open' : 'close'));
+    }, connectMs);
   };
   page.WEBSOCKET_HOST = PAGE;
   const reached = [];
@@ -488,7 +496,7 @@ withTimers('Replay closed right after opening keeps the live server', () => {
   assert.ok(page.connection.connected);
 });
 
-for (const [name, live, milliseconds] of [['refused', false, 1000], ['silent', 'silent', 7000]]) {
+for (const [name, live, milliseconds] of [['refused', false, 1000], ['silent', 'silent', 2500]]) {
   withTimers(`${name} live server hands the chart to the page server`, () => {
     const page = openPage({ live });
     page.wait(milliseconds);
@@ -516,6 +524,30 @@ withTimers('short interruption keeps the live server', () => {
   page.cut();
   page.wait(10000);
   assert.strictEqual(page.connection.getHost(), LIVE);
+  assert.ok(page.connection.connected);
+});
+
+withTimers('live server that answers late gets the chart back once', () => {
+  const page = openPage({ liveConnectMs: 5000 });
+  page.cut();
+  page.wait(2500);
+  assert.strictEqual(page.connection.getHost(), PAGE);
+  let interruptions = 0;
+  const { disconnect } = page.connection;
+  page.connection.disconnect = function () {
+    if (this.connected) interruptions++;
+    disconnect.call(this);
+  };
+  page.wait(600000);
+  assert.strictEqual(page.connection.getHost(), LIVE);
+  assert.ok(page.connection.connected);
+  assert.strictEqual(interruptions, 1);
+});
+
+withTimers('silent live server still hands over on a slow network', () => {
+  const page = openPage({ live: 'silent', connectMs: 8000 });
+  page.wait(18000);
+  assert.strictEqual(page.connection.getHost(), PAGE);
   assert.ok(page.connection.connected);
 });
 
