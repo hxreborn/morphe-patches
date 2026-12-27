@@ -7,6 +7,9 @@
  */
 package app.morphe.patches.showly.misc.analytics
 
+import app.morphe.patcher.Match
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
@@ -22,11 +25,16 @@ import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
 import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.analytics.putApplicationMetaData
 import app.morphe.patches.shared.misc.extension.showlyAppliedPatchesExtensionPatch
+import app.morphe.patches.shared.misc.extension.showlyNotificationsExtensionPatch
 import app.morphe.patches.shared.misc.manifest.removeUsesPermissions
 import app.morphe.patches.showly.misc.settings.markPatchApplied
+import app.morphe.util.asSequence
 import app.morphe.util.findElementByAttributeValueOrThrow
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import org.w3c.dom.Document
+import org.w3c.dom.Element
 
 private val removedPermissions = setOf(
     "com.google.android.gms.permission.AD_ID",
@@ -37,6 +45,13 @@ private val removedPermissions = setOf(
     "android.permission.CHANGE_NETWORK_STATE",
 )
 
+private val pinnedRemoteConfigDefaults = mapOf(
+    "trakt_vip_login_enabled" to "true",
+    "in_app_review_type" to "count",
+)
+
+private const val NEWS_SUBSCRIPTION = "Lapp/hxreborn/extension/showly/notifications/NewsSubscription;"
+
 private const val QONVERSION_ERROR = "${QONVERSION_PACKAGE}dto/QonversionError;"
 private const val QONVERSION_ERROR_CODE = "${QONVERSION_PACKAGE}dto/QonversionErrorCode;"
 private const val QONVERSION_LAUNCH_CALLBACK = "${QONVERSION_PACKAGE}listeners/QonversionLaunchCallback;"
@@ -45,6 +60,13 @@ private const val QONVERSION_REQUEST_TRIGGER = "${QONVERSION_INTERNAL_PACKAGE}ap
 private fun Document.hideElementWithId(id: String) =
     getElementsByTagName("*").findElementByAttributeValueOrThrow("android:id", "@id/$id")
         .setAttribute("android:visibility", "gone")
+
+private fun Document.setRemoteConfigDefault(key: String, value: String) {
+    val entry = getElementsByTagName("entry").asSequence().filterIsInstance<Element>().single {
+        it.getElementsByTagName("key").item(0).textContent == key
+    }
+    entry.getElementsByTagName("value").item(0).textContent = value
+}
 
 private fun MutableMethod.failStartRequestWithoutPurchases() = addInstructionsWithLabels(
     0,
@@ -101,15 +123,43 @@ private fun MutableMethod.launchBeforeFirstEntitlementCheck() = addInstructionsW
     ExternalLabel("answer", getInstruction(0)),
 )
 
+private fun Match.replaceTopicOperations() {
+    val (operationRead, topicRead, _, _, unsubscribeRequest) = instructionMatches
+    val operation = method.getInstruction<TwoRegisterInstruction>(operationRead.index).registerA
+    val topic = method.getInstruction<TwoRegisterInstruction>(topicRead.index).registerA
+    val contextField = classDef.fields.single { it.type == "Landroid/content/Context;" }
+
+    method.addInstruction(
+        unsubscribeRequest.index + 1,
+        "invoke-static { v$topic }, $NEWS_SUBSCRIPTION->saveUnsubscribed(Ljava/lang/String;)V",
+    )
+    method.addInstructions(
+        topicRead.index + 1,
+        """
+            invoke-static { v$topic }, $NEWS_SUBSCRIPTION->operationFor(Ljava/lang/String;)Ljava/lang/String;
+            move-result-object v$operation
+        """,
+    )
+    method.addInstructions(
+        0,
+        """
+            iget-object t0, p0, $contextField
+            invoke-static { t0 }, $NEWS_SUBSCRIPTION->setContext(Landroid/content/Context;)V
+        """,
+    )
+}
+
 @Suppress("unused")
 val disableAnalyticsPatch: Patch = patch(
     name = "Disable analytics",
-    description = "Stops analytics, crash reports and Play Store update checks. Purchases still connect to " +
-        "Qonversion, without the device ID. Removes the Privacy switches from Settings.",
+    description = "Stops analytics, crash reports, Firebase Remote Config, Play Store update checks and the " +
+        "developer's news notifications. Purchases still connect to Qonversion, without the device ID. " +
+        "Removes the Privacy switches from Settings.",
 ) {
     compatibleWith(AppCompatibilities.SHOWLY)
     dependsOn(
         showlyAppliedPatchesExtensionPatch,
+        showlyNotificationsExtensionPatch,
         disableAnalyticsCollectionPatch,
         deactivateFirebaseAnalyticsPatch,
         disableCrashlyticsCollectionPatch,
@@ -132,9 +182,22 @@ val disableAnalyticsPatch: Patch = patch(
         QonversionStartRequestFingerprint.method.failStartRequestWithoutPurchases()
         QonversionEntitlementCheckFingerprint.method.launchBeforeFirstEntitlementCheck()
 
+        RemoteConfigFetchFingerprint.match().apply {
+            val (_, _, cacheAgeBranch) = instructionMatches
+            method.removeInstruction(cacheAgeBranch.index)
+        }
+        document("res/xml/remote_config_defaults.xml").use { defaults ->
+            pinnedRemoteConfigDefaults.forEach { (key, value) -> defaults.setRemoteConfigDefault(key, value) }
+        }
+
+        MessagingTopicOperationFingerprint.match().replaceTopicOperations()
+
         document("res/layout/fragment_settings_privacy.xml").use { it.hideElementWithId("settingsContent") }
         document("res/layout/view_settings_filters.xml").use { it.hideElementWithId("privacyChip") }
 
-        document("AndroidManifest.xml").use { it.removeUsesPermissions(removedPermissions) }
+        document("AndroidManifest.xml").use {
+            it.removeUsesPermissions(removedPermissions)
+            it.putApplicationMetaData("firebase_messaging_auto_init_enabled", "false")
+        }
     }
 }

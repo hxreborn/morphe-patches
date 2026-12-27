@@ -8,13 +8,22 @@
 package app.morphe.patches.showly.misc.analytics
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
+import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.Opcode
 
 internal const val QONVERSION_PACKAGE = "Lcom/qonversion/android/sdk/"
 internal const val QONVERSION_INTERNAL_PACKAGE = "${QONVERSION_PACKAGE}internal/"
 internal const val QONVERSION_PRODUCT_CENTER = "${QONVERSION_INTERNAL_PACKAGE}QProductCenterManager;"
 internal const val QONVERSION_INIT_REQUEST = "${QONVERSION_INTERNAL_PACKAGE}dto/request/data/InitRequestData;"
 private const val QONVERSION_ENVIRONMENT = "${QONVERSION_INTERNAL_PACKAGE}EnvironmentProvider;"
+private const val FETCH_INTERVAL_TO_COMPARISON_WINDOW = 3
+private const val CACHE_AGE_BRANCH_WINDOW = 1
+private const val TOPIC_REQUEST_PARAMETER_COUNT = 4
 
 internal object CrashlyticsCollectionLogFingerprint : Fingerprint(
     returnType = "V",
@@ -96,4 +105,34 @@ internal object QonversionCarrierFingerprint : Fingerprint(
     name = "getCarrier",
     returnType = "Ljava/lang/String;",
     parameters = listOf(),
+)
+
+internal object RemoteConfigFetchFingerprint : Fingerprint(
+    strings = listOf("Fetch is throttled. Please wait before calling fetch again: "),
+    filters = listOf(
+        methodCall(definingClass = "Ljava/util/concurrent/TimeUnit;", name = "toMillis"),
+        methodCall(
+            definingClass = "Ljava/util/Date;",
+            name = "before",
+            location = MatchAfterWithin(FETCH_INTERVAL_TO_COMPARISON_WINDOW),
+        ),
+        opcode(Opcode.IF_EQZ, location = MatchAfterWithin(CACHE_AGE_BRANCH_WINDOW)),
+    ),
+)
+
+internal object MessagingTopicOperationFingerprint : Fingerprint(
+    returnType = "Z",
+    isStatic = false,
+    strings = listOf("Subscribe to topic: ", "Unsubscribe from topic: "),
+    filters = listOf(
+        fieldAccess(type = "Ljava/lang/String;", opcode = Opcode.IGET_OBJECT),
+        fieldAccess(type = "Ljava/lang/String;", opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
+        methodCall(definingClass = "Ljava/lang/String;", name = "hashCode", location = MatchAfterImmediately()),
+        string("unsubscribe"),
+        methodCall(
+            parameters = List(TOPIC_REQUEST_PARAMETER_COUNT) { "Ljava/lang/String;" },
+            returnType = "V",
+            location = MatchAfterImmediately(),
+        ),
+    ),
 )
