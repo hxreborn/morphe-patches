@@ -161,6 +161,7 @@
   <string name="hx_patch_summary_disable_ai_features">Removes AI, Dailies and inline Translate</string>
   <string name="hx_patch_summary_compact_chatgpt_replies">Shows replies as one line you can expand</string>
   <string name="hx_patch_summary_filter_business_chats">Filters the chats you choose after you read them</string>
+  <string name="hx_patch_summary_mute_business_chats">Adds Mute to business chats</string>
   <string name="hx_patch_summary_snooze_chats_forever">Keeps chats muted until you unsnooze them</string>
   <string name="hx_patch_summary_hide_viber_out_and_channel_promotions">Hides Viber Out banners and channel suggestions</string>
   <string name="hx_patch_summary_floating_navigation_bar">Shows the bottom tabs in a floating bar over the page</string>

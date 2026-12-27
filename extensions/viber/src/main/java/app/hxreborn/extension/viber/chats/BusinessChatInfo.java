@@ -33,10 +33,6 @@ public final class BusinessChatInfo {
     private BusinessChatInfo() {
     }
 
-    /**
-     * Viber hides the info page with the Mute chat switch while its experiment is off and reports no sections. Every
-     * section is then turned on, which is the page Viber ships for that experiment.
-     */
     public static Map<Object, Boolean> sections(Map<Object, Boolean> sections, Iterable<?> allSections) {
         return sections(sections, allSections, PatchSettings.muteBusinessChats());
     }

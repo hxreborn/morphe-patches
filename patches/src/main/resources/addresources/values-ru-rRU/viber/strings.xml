@@ -98,7 +98,7 @@
   <string name="hx_patch_description_remove_typing_privacy_banner">Убирает рекламу скрытия набора сообщения.</string>
   <string name="hx_patch_description_save_disappearing_media">Показывает «Сохранить в галерею» для исчезающих фото и видео.</string>
   <string name="hx_patch_description_show_who_called_in_groups">Показывает имя звонившего под пропущенными и принятыми звонками в групповых чатах.</string>
-  <string name="hx_patch_description_mute_business_chats">Добавляет штатный пункт Viber «Без звука» в меню бизнес-чатов по долгому нажатию и показывает полную страницу информации с переключателем «Без звука». Вместо переключателя «Получать сообщения» на ней блокировка компании.</string>
+  <string name="hx_patch_description_mute_business_chats">Добавляет штатный пункт Viber «Без звука» в меню бизнес-чатов по долгому нажатию и показывает полную страницу информации с переключателем «Без звука». Вместо переключателя «Включить диалог» на ней блокировка компании.</string>
   <string name="hx_patch_description_snooze_chats_forever">Оставляет отключённые чаты внизу списка без оповещений, пока вы их не включите.</string>
   <string name="hx_patch_description_mute_reaction_sound">Отключает звук, когда вы ставите реакцию на сообщение. Остальные звуки работают как раньше.</string>
   <string name="hx_patch_description_spoof_signature">Позволяет приложению отправлять и получать сообщения и получать push-токен.</string>
@@ -161,6 +161,7 @@
   <string name="hx_patch_summary_disable_ai_features">Убирает ИИ, «Актуальное» и встроенный перевод</string>
   <string name="hx_patch_summary_compact_chatgpt_replies">Показывает ответы одной строкой, которую можно развернуть</string>
   <string name="hx_patch_summary_filter_business_chats">Скрывает выбранные чаты после прочтения</string>
+  <string name="hx_patch_summary_mute_business_chats">Добавляет «Без звука» в бизнес-чаты</string>
   <string name="hx_patch_summary_snooze_chats_forever">Держит чаты без звука, пока вы их не включите</string>
   <string name="hx_patch_summary_hide_viber_out_and_channel_promotions">Скрывает баннеры Viber Out и предложения каналов</string>
   <string name="hx_patch_summary_floating_navigation_bar">Показывает нижние вкладки на плавающей панели поверх страницы</string>
