@@ -16,6 +16,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import readme_graphics
 from versions import APK_DOWNLOAD_WARNING, APK_VERSION_URLS
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "release"))
+from changelog_apps import Apps
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "actions" / "triage"))
 from fields import field, normalize, parse_fields
 
@@ -115,6 +118,7 @@ def build_source_index():
 
 
 SOURCES = build_source_index()
+CHANGELOG_APPS = Apps(data, COMPAT_FILE.read_text(encoding="utf-8") if COMPAT_FILE.is_file() else "")
 
 
 def patch_cell(patch, pkg, pid):
@@ -242,14 +246,17 @@ def packages_by_name_key():
     return keys
 
 
-def packages_for_scope(app, keys):
+def packages_for_scope(app, patch, keys):
     key = normalize(app)
     if not key:
         return []
     if key in keys:
         return keys[key]
     prefixed = [name for name in keys if name.startswith(key)]
-    return keys[prefixed[0]] if len(prefixed) == 1 else []
+    if len(prefixed) == 1:
+        return keys[prefixed[0]]
+    names = sorted(CHANGELOG_APPS.apps_for(app, patch), key=str.casefold)
+    return [pkg for name in names for pkg in keys.get(normalize(name), [])]
 
 
 def changelog_entries(since, keys):
@@ -267,7 +274,7 @@ def changelog_entries(since, keys):
         app, _, patch = scope.partition(" - ")
         if kind == "feat" and not patch and VERSION_SUPPORT_SUBJECT.match(text):
             kind = "bump"
-        for pkg in packages_for_scope(app, keys):
+        for pkg in packages_for_scope(app, patch, keys):
             entry = entries.setdefault(pkg, {"feature_patches": [], "fixed": 0, "versions": 0})
             if kind == "feat":
                 entry["feature_patches"].append(patch or None)
@@ -588,16 +595,17 @@ def tape_items():
             continue
         kind, scope, text = match.groups()
         app, _, patch = scope.partition(" - ")
-        pkgs = packages_for_scope(app, keys)
+        pkgs = packages_for_scope(app, patch, keys)
         if not pkgs:
             continue
         pkg = pkgs[0]
+        name = by_pkg[pkg]["name"] if len(pkgs) == 1 else app
         if not patch and (kind == "bump" or (kind == "feat" and VERSION_SUPPORT_SUBJECT.match(text))):
             version = TAPE_VERSION.match(text)
             tokens = [quoted or bare for quoted, bare in TAPE_VERSION_TOKEN.findall(version.group(1))] if version else []
             if not tokens:
                 continue
-            item = ("Version", by_pkg[pkg]["name"], " and ".join(tokens))
+            item = ("Version", name, " and ".join(tokens))
         elif patch:
             if kind == "feat" and patch not in names_before.get(pkg, set()):
                 label = "New"
@@ -605,7 +613,7 @@ def tape_items():
                 label = "Fixed"
             else:
                 label = "Improved"
-            item = (label, by_pkg[pkg]["name"], patch)
+            item = (label, name, patch)
         else:
             continue
         if item in items:

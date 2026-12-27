@@ -245,6 +245,14 @@ with tempfile.TemporaryDirectory() as temp:
     reports = issue_reports(since - timedelta(days=1), generator["packages_by_name_key"]())
     assert reports == {weather: 1}, reports
 
+    pass_and_vpn = {"Proton Pass": "proton.android.pass", "Proton Pass (F-Droid)": "proton.android.pass.fdroid",
+                    "Proton VPN": "ch.protonvpn.android", "Proton VPN (F-Droid)": "ch.protonvpn.android.reproducible"}
+    generator["CHANGELOG_APPS"].groups["PROTON"] = {"Proton Mail", *pass_and_vpn}
+    generator["git_lines"] = fake_git(log=["fix(Proton - Floating navigation bar): pass taps to the page"], baseline=baseline)
+    entries = generator["changelog_entries"](since, generator["packages_by_name_key"]())
+    assert {pkg: entry["fixed"] for pkg, entry in entries.items()} == dict.fromkeys(pass_and_vpn.values(), 1), entries
+    assert generator["tape_items"]() == [("Fixed", "Proton", "Floating navigation bar")]
+
     readera = "org.readera"
     generator["SOURCES"] = {("Read footnotes aloud", readera): "A.kt", ("Omit words and symbols", readera): "C.kt", ("Unrelated new", readera): "B.kt"}
     split_rename = {"one": [

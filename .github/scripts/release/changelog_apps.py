@@ -65,12 +65,12 @@ class Apps:
                                      and (app in apps or app not in self.names)))
         return (self.builds(app) | family) & having_patch
 
+    def apps_for(self, app, patch):
+        return self.with_patch(app, patch) if patch and patch != MENU else self.builds(app)
+
     def changed_apps(self, app, patch, text, commit):
-        added = ADDED_PATCH.fullmatch(text)
-        if patch and patch != MENU:
-            apps = self.with_patch(app, patch)
-        else:
-            apps = added and self.with_patch(app, added[1]) or self.builds(app)
+        added = None if patch else ADDED_PATCH.fullmatch(text)
+        apps = added and self.with_patch(app, added[1]) or self.apps_for(app, patch)
         if len(apps) < 2:
             return apps
         return apps & retargeted_apps(commit) or apps
