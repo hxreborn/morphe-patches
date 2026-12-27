@@ -18,7 +18,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to
  * this code.
  */
-package app.hxreborn.extension.bereal.location;
+package app.hxreborn.extension.shared.osmtiles;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -37,7 +37,7 @@ import android.graphics.BitmapFactory;
 import android.util.Log;
 import android.util.LruCache;
 
-final class OsmTiles {
+public final class OsmTiles {
 
     private static final String TAG = "OsmTiles";
 
@@ -71,20 +71,20 @@ final class OsmTiles {
 
     private volatile int[] window = new int[] { 0, 0, 0, 0, 0 };
 
-    OsmTiles(OsmTileLoadListener listener) {
+    public OsmTiles(OsmTileLoadListener listener) {
         this.listener = listener;
     }
 
-    void setWindow(int zoom, int firstX, int lastX, int firstY, int lastY) {
+    public void setWindow(int zoom, int firstX, int lastX, int firstY, int lastY) {
         this.window = new int[] { zoom, firstX, lastX, firstY, lastY };
     }
 
-    Bitmap get(int zoom, int x, int y) {
+    public Bitmap get(int zoom, int x, int y) {
         return this.cache.get(key(zoom, x, y));
     }
 
     @SuppressWarnings("resource")
-    void request(int zoom, int x, int y) {
+    public void request(int zoom, int x, int y) {
         final String key = key(zoom, x, y);
         synchronized (this.failed) {
             final Long failedAt = this.failed.get(key);
@@ -98,7 +98,7 @@ final class OsmTiles {
         executor().execute(() -> load(key, zoom, x, y));
     }
 
-    void shutdown() {
+    public void shutdown() {
         if (this.executor != null) {
             this.executor.shutdownNow();
             this.executor = null;
@@ -164,7 +164,7 @@ final class OsmTiles {
         }
     }
 
-    static int wrap(int value, int count) {
+    public static int wrap(int value, int count) {
         final int remainder = value % count;
         return (remainder < 0) ? remainder + count : remainder;
     }

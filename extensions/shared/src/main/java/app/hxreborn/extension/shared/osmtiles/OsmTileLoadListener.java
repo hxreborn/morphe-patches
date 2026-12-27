@@ -18,9 +18,9 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to
  * this code.
  */
-package app.hxreborn.extension.exiftool.map;
+package app.hxreborn.extension.shared.osmtiles;
 
-interface OsmTileLoadListener {
+public interface OsmTileLoadListener {
 
     void onTileLoaded();
 

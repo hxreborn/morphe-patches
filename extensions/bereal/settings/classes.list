@@ -30,9 +30,6 @@ app/hxreborn/extension/bereal/location/MapPickerView
 app/hxreborn/extension/bereal/location/MapPickerView$1
 app/hxreborn/extension/bereal/location/MapPickerView$2
 app/hxreborn/extension/bereal/camera/OnTimeToggle
-app/hxreborn/extension/bereal/location/OsmTileLoadListener
-app/hxreborn/extension/bereal/location/OsmTiles
-app/hxreborn/extension/bereal/location/OsmTiles$1
 app/hxreborn/extension/bereal/settings/PageHost
 app/hxreborn/extension/bereal/settings/PatchContext
 app/hxreborn/extension/bereal/settings/PatchContext$1

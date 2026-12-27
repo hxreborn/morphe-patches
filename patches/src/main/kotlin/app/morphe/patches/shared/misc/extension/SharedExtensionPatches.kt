@@ -92,6 +92,10 @@ internal val sharedStreamsExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/shared-streams.mpe")
 }
 
+internal val sharedOsmTilesExtensionPatch = patch {
+    extendWithLicensed("extensions/hxreborn/shared-osm-tiles.mpe")
+}
+
 internal val sharedRemoveScreenshotRestrictionExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/shared-remove-screenshot-restriction.mpe")
 }
