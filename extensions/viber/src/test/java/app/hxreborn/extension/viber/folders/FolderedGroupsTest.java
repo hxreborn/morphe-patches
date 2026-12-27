@@ -57,6 +57,8 @@ public class FolderedGroupsTest {
 
     private static final String WHERE = "deleted = 0 ORDER BY _id";
 
+    private static final Object MAIN_LIST_QUERY = new Object();
+
     private SQLiteDatabase database;
 
     @Before
@@ -144,40 +146,45 @@ public class FolderedGroupsTest {
     @Test
     public void keepUnreadTabUnfiltered() {
         FolderedGroups.selectFolder(UNREAD_TAB);
-        Assert.assertSame(WHERE, FolderedGroups.filterSelection(WHERE));
+        Assert.assertSame(WHERE, FolderedGroups.filterSelection(MAIN_LIST_QUERY, WHERE));
     }
 
     @Test
     public void keepCustomFolderTabUnfiltered() {
         FolderedGroups.selectFolder(CUSTOM_TAB);
-        Assert.assertSame(WHERE, FolderedGroups.filterSelection(WHERE));
+        Assert.assertSame(WHERE, FolderedGroups.filterSelection(MAIN_LIST_QUERY, WHERE));
     }
 
     @Test
     public void filterAgainAfterReturningToAllTab() {
         FolderedGroups.selectFolder(CUSTOM_TAB);
         FolderedGroups.selectFolder(ALL_TAB);
-        Assert.assertNotEquals(WHERE, FolderedGroups.filterSelection(WHERE));
+        Assert.assertNotEquals(WHERE, FolderedGroups.filterSelection(MAIN_LIST_QUERY, WHERE));
     }
 
     @Test
     public void keepSelectedTabWhenFolderIsMissing() {
         FolderedGroups.selectFolder(CUSTOM_TAB);
         FolderedGroups.selectFolder(null);
-        Assert.assertSame(WHERE, FolderedGroups.filterSelection(WHERE));
+        Assert.assertSame(WHERE, FolderedGroups.filterSelection(MAIN_LIST_QUERY, WHERE));
     }
 
     @Test
     public void keepFolderMembershipQueryUnfiltered() {
         String folderQuery = "[conversations].[_id] in (select conversation_id from folders_to_chats"
                 + " where folder_id = 'work')";
-        Assert.assertSame(folderQuery, FolderedGroups.filterSelection(folderQuery));
+        Assert.assertSame(folderQuery, FolderedGroups.filterSelection(MAIN_LIST_QUERY, folderQuery));
+    }
+
+    @Test
+    public void keepFolderedGroupsInOtherChatLists() {
+        Assert.assertSame(WHERE, FolderedGroups.filterSelection(new Object(), WHERE));
     }
 
     @Test
     public void leaveQueryUnchangedWhenSwitchIsOff() {
         PatchSettings.setEnabled(PatchSetting.HIDE_FOLDERED_GROUPS.id, false);
-        Assert.assertSame(WHERE, FolderedGroups.filterSelection(WHERE));
+        Assert.assertSame(WHERE, FolderedGroups.filterSelection(MAIN_LIST_QUERY, WHERE));
         Assert.assertEquals(Arrays.asList(1L, 2L, 3L, 4L, 5L, 7L, 8L), readChats(WHERE));
     }
 
@@ -185,16 +192,17 @@ public class FolderedGroupsTest {
     public void startWithSwitchOff() {
         PatchSettings.resetToDefaults();
         Assert.assertFalse(PatchSettings.hideFolderedGroups());
-        Assert.assertSame(WHERE, FolderedGroups.filterSelection(WHERE));
+        Assert.assertSame(WHERE, FolderedGroups.filterSelection(MAIN_LIST_QUERY, WHERE));
     }
 
     @Test
     public void keepNullSelection() {
-        Assert.assertNull(FolderedGroups.filterSelection(null));
+        Assert.assertNull(FolderedGroups.filterSelection(MAIN_LIST_QUERY, null));
     }
 
     private List<Long> readChats(String selection) {
-        String query = "SELECT _id FROM conversations WHERE " + FolderedGroups.filterSelection(selection);
+        String query = "SELECT _id FROM conversations WHERE "
+                + FolderedGroups.filterSelection(MAIN_LIST_QUERY, selection);
         List<Long> ids = new ArrayList<>();
         try (Cursor chats = this.database.rawQuery(query, null)) {
             while (chats.moveToNext()) {
@@ -211,6 +219,11 @@ public class FolderedGroupsTest {
         @Implementation
         public static int folderType(Object folder) {
             return (Integer) folder;
+        }
+
+        @Implementation
+        public static boolean hasMainListQueryType(Object query) {
+            return query == MAIN_LIST_QUERY;
         }
 
     }

@@ -49,15 +49,19 @@ public final class FolderedGroups {
         return -1;
     }
 
+    static boolean hasMainListQueryType(Object query) {
+        return false;
+    }
+
     public static void selectFolder(Object folder) {
         if (folder != null) {
             allSelected = folderType(folder) == ALL_FOLDER_TYPE;
         }
     }
 
-    public static String filterSelection(String original) {
+    public static String filterSelection(Object query, String original) {
         if (original == null || !allSelected || original.contains(FOLDER_QUERY_MARKER)
-                || !PatchSettings.hideFolderedGroups()) {
+                || !PatchSettings.hideFolderedGroups() || !hasMainListQueryType(query)) {
             return original;
         }
         int suffix = original.lastIndexOf(" GROUP BY ");

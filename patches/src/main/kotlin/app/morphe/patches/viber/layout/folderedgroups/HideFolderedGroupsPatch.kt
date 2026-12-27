@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.viberHideFolderedGroupsExtensionPatch
 import app.morphe.patches.shared.misc.smali.addFieldReader
@@ -28,6 +29,7 @@ import app.morphe.patches.viber.shared.markPatchApplied
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/folders/FolderedGroups;"
 private const val FOLDER_TYPE_PARAMETER_INDEX = 2
@@ -47,10 +49,17 @@ val hideFolderedGroupsPatch: Patch = patch(
         val constructor = folderConstructorFingerprint(folder.type).method
         val readType = mutableClassDefBy(folder)
             .addFieldReader(constructor.fieldWrittenFromParameter(FOLDER_TYPE_PARAMETER_INDEX, "I"))
-        mutableClassDefBy(EXTENSION_CLASS_DESCRIPTOR).replaceStub("folderType", 1, """
+        val extension = mutableClassDefBy(EXTENSION_CLASS_DESCRIPTOR)
+        extension.replaceStub("folderType", 1, """
             check-cast p0, ${folder.type}
             invoke-virtual {p0}, $readType
             move-result p0
+            return p0
+        """)
+        val (_, newQuery, _) = MainListQueryFingerprint.match().instructionMatches
+        val queryType = newQuery.instruction.getReference<TypeReference>()!!.type
+        extension.replaceStub("hasMainListQueryType", 1, """
+            instance-of p0, p0, $queryType
             return p0
         """)
         FolderSelectionFingerprint.method.addInstruction(
@@ -60,7 +69,7 @@ val hideFolderedGroupsPatch: Patch = patch(
         dispatcher.findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
             val returned = dispatcher.getInstruction<OneRegisterInstruction>(index).registerA
             dispatcher.addInstructionsAtControlFlowLabel(index, """
-                invoke-static {v$returned}, $EXTENSION_CLASS_DESCRIPTOR->filterSelection(Ljava/lang/String;)Ljava/lang/String;
+                invoke-static {p0, v$returned}, $EXTENSION_CLASS_DESCRIPTOR->filterSelection(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
                 move-result-object v$returned
             """)
         }
