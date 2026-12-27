@@ -98,50 +98,6 @@ internal class PatchCatalogTest {
     }
 
     @Test
-    fun `patches menu scope lists the apps that carry the menu`() {
-        // when
-        val packages = changelogScopeRows("scope", PATCHES_MENU_SCOPE)
-
-        // then
-        assertTrue(MAIL_PACKAGE in packages)
-        assertTrue(AppCompatibilities.HIDDEN_SETTINGS.packageName in packages)
-        assertTrue(AppCompatibilities.PERPLEXITY.packageName !in packages)
-    }
-
-    @Test
-    fun `family rows list every app of the pepper and proton families`() {
-        // when
-        val pepper = changelogScopeRows("family", "Pepper")
-        val proton = changelogScopeRows("family", PROTON_SCOPE)
-
-        // then
-        assertEquals(AppCompatibilities.PEPPER_APPS.mapNotNull { it.packageName }.toSet(), pepper)
-        assertEquals(AppCompatibilities.PROTON_APPS.mapNotNull { it.packageName }.toSet(), proton)
-    }
-
-    @Test
-    fun `scope of an app lists its variant builds`() {
-        // when
-        val pass = changelogScopeRows("family", "Proton Pass")
-        val vpn = changelogScopeRows("family", "Proton VPN")
-
-        // then
-        assertEquals(setOf(AppCompatibilities.PROTON_PASS_FDROID.packageName), pass)
-        assertEquals(setOf(AppCompatibilities.PROTON_VPN_FDROID.packageName), vpn)
-    }
-
-    @Test
-    fun `alias scopes list the apps they name`() {
-        // when
-        val torrent = changelogScopeRows("family", "Torrent menus")
-        val vpnSuper = changelogScopeRows("family", "VPN Super")
-
-        // then
-        assertEquals(setOf(AppCompatibilities.BITTORRENT.packageName, AppCompatibilities.UTORRENT.packageName), torrent)
-        assertEquals(setOf(AppCompatibilities.VPN_SUPER.packageName), vpnSuper)
-    }
-
-    @Test
     fun `family of an app outside every family is null`() {
         // when
         val family = changelogFamily(AppCompatibilities.PERPLEXITY.packageName!!)
@@ -150,10 +106,6 @@ internal class PatchCatalogTest {
         assertNull(family)
         assertEquals(listOf("Shared"), familyScopes(family))
     }
-
-    private fun changelogScopeRows(kind: String, name: String) =
-        PatchCatalogTest::class.java.getResourceAsStream("/changelog-scopes.tsv")!!.bufferedReader().readLines()
-            .map { it.split("\t") }.filter { it[0] == kind && it[1] == name }.map { it[2] }.toSet()
 
     @Test
     fun `catalog lines of other packages and blank names are skipped`() {

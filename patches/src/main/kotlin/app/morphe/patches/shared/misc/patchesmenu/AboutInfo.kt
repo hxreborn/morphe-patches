@@ -33,9 +33,9 @@ private const val EXPERIMENTAL = "EXPERIMENTAL"
 private const val NOT_SUPPORTED = "NOT_SUPPORTED"
 private const val LINE_SEPARATOR = "\n"
 private const val FIELD_SEPARATOR = "\t"
-internal const val PATCHES_MENU_SCOPE = "Patches menu"
+private const val PATCHES_MENU_SCOPE = "Patches menu"
 private const val PEPPER_SCOPE = "Pepper"
-internal const val PROTON_SCOPE = "Proton"
+private const val PROTON_SCOPE = "Proton"
 private const val REDREADER_SCOPE = "RedReader"
 
 internal fun supportStateOf(versionName: String, targets: List<AppTarget>): String {
@@ -101,10 +101,7 @@ private fun appScope(compatibility: Compatibility) =
 internal fun changelogScopes(compatibility: Compatibility): List<String> =
     appScope(compatibility)?.let { listOf(it) + CHANGELOG_SCOPE_ALIASES[it].orEmpty() }.orEmpty()
 
-internal fun changelogAliases(compatibility: Compatibility): List<String> =
-    changelogScopes(compatibility).filterNot { it == compatibility.name }
-
-internal val CHANGELOG_FAMILIES: Map<String, List<Compatibility>> = mapOf(
+private val CHANGELOG_FAMILIES: Map<String, List<Compatibility>> = mapOf(
     PEPPER_SCOPE to AppCompatibilities.PEPPER_APPS.toList(),
     PROTON_SCOPE to AppCompatibilities.PROTON_APPS.toList(),
     REDREADER_SCOPE to AppCompatibilities.REDREADER_APPS.toList(),
