@@ -43,7 +43,8 @@ private fun Match.filterBackupPermissions() {
 @Suppress("unused")
 val linkAsSecondaryDevicePatch: Patch = patch(
     name = "Link as secondary device",
-    description = "Links to your main Viber phone.",
+    description = "Starts a new install as a device linked to your main Viber phone. " +
+        "Viber hides Add contact and Hide chat on linked devices.",
 ) {
     compatibleWith(AppCompatibilities.VIBER)
     dependsOn(spoofSignaturePatch, patchesSettingsPatch)

@@ -36,6 +36,11 @@ public final class ScopeMatcherTest {
                 new HashSet<>(Arrays.asList("Known patch")), true);
     }
 
+    private static CheckScope protonScope(String app, String patch) {
+        return new CheckScope("1.1.0", Collections.singletonList(app), Arrays.asList("Shared", "Proton"),
+                Collections.singleton(patch), true);
+    }
+
     @Test
     public void appPatchScopePutsThePatchNameInScopeAndCapitalizesTheText() {
         ChangeEntry entry = ScopeMatcher.match("**Mail - Patches menu:** skip restart prompt", ChangeType.FIX, SHA,
@@ -79,6 +84,25 @@ public final class ScopeMatcherTest {
 
         Assert.assertNull(entry.scope);
         Assert.assertEquals("Fix the deal list crash", entry.text);
+    }
+
+    @Test
+    public void appsInAFamilyScopeKeepThePatchNameForAppsWithThePatch() {
+        String entry = "**Proton Pass / Proton VPN, Proton - Known patch:** keep it";
+
+        ChangeEntry change = ScopeMatcher.match(entry, ChangeType.NEW, SHA, protonScope("Proton VPN", "Known patch"));
+
+        Assert.assertEquals("Known patch", change.scope);
+        Assert.assertEquals("Keep it", change.text);
+        Assert.assertNull(ScopeMatcher.match(entry, ChangeType.NEW, SHA, protonScope("Proton Mail", "Other patch")));
+    }
+
+    @Test
+    public void appsInAFamilyScopeDoNotReachAnotherAppWithThePatch() {
+        ChangeEntry entry = ScopeMatcher.match("**Proton Pass / Proton VPN, Proton - Known patch:** keep it",
+                ChangeType.NEW, SHA, checkScope());
+
+        Assert.assertNull(entry);
     }
 
     @Test

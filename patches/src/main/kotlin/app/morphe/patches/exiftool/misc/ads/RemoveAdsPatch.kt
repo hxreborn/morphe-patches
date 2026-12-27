@@ -14,6 +14,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.revenuecat.grantRevenueCatEntitlements
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 @Suppress("unused")
 val removeAdsPatch = patch(
@@ -21,7 +22,7 @@ val removeAdsPatch = patch(
     description = "Removes ads.",
 ) {
     compatibleWith(AppCompatibilities.EXIFTOOL)
-    dependsOn(sharedRevenuecatExtensionPatch, removePairipProtectionPatch)
+    dependsOn(sharedRevenuecatExtensionPatch, removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         grantRevenueCatEntitlements("noads" to "noads")

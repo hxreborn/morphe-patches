@@ -91,7 +91,7 @@ final class LanguageRow {
     }
 
     private LinearLayout row() {
-        LinearLayout row = IconRow.create(this.content.host, AboutIcons.language(this.style.secondaryText),
+        LinearLayout row = IconRow.create(this.content.host, AboutIcons.language(this.style.primaryText),
                 this.content.text("hx_menu_language", TITLE), label(MenuLanguage.selected()));
         this.detail = IconRow.detail(row);
         row.setOnClickListener((view) -> choose());
@@ -127,7 +127,8 @@ final class LanguageRow {
         int start = sentence.indexOf(link);
         if (start >= 0) {
             int end = start + link.length();
-            styled.setSpan(new ForegroundColorSpan(this.style.accent), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            styled.setSpan(new ForegroundColorSpan(this.style.accentText), start, end,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             styled.setSpan(new UnderlineSpan(), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         TextView line = this.style.text(sentence, SettingsStyle.BODY_SP, this.style.secondaryText, null);

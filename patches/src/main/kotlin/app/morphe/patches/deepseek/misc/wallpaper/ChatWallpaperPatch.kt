@@ -125,7 +125,7 @@ val chatWallpaperPatch: Patch = patch(
         }
 
         val appEntry = AppEntryBackgroundFingerprint.match()
-        val (_, groupedRead, appRead, appCall) = appEntry.instructionMatches
+        val (_, groupedRead, _, appRead, appCall) = appEntry.instructionMatches
         if (groupedRead.pageColor("AppEntry grouped branch") == pageField) {
             throw PatchException("AppEntry grouped branch reads the same field as ChatPage")
         }
@@ -137,7 +137,7 @@ val chatWallpaperPatch: Patch = patch(
         }
 
         val scaffold = ChatScaffoldContainerFingerprint.match()
-        val (_, scaffoldRead) = scaffold.instructionMatches
+        val (_, _, scaffoldRead) = scaffold.instructionMatches
         if (scaffoldRead.pageColor("ChatScaffold") != pageField) {
             throw PatchException("ChatScaffold container does not read ${descriptor(pageField)}")
         }
@@ -147,13 +147,13 @@ val chatWallpaperPatch: Patch = patch(
         BottomImeSpacerFingerprint.method.hookColorParameter("BottomImeInsetsSpacerWithDisclaimerLabel")
         BottomInsetsSpacerFingerprint.method.hookColorParameter("BottomInsetsSpacerWithoutIme")
         val topBar = ChatPageTopBarFingerprint.match()
-        val topBarRead = topBar.instructionMatches[1]
+        val (_, _, topBarRead) = topBar.instructionMatches
         if (topBarRead.pageColor("ChatPageTopBar") != pageField) {
             throw PatchException("ChatPageTopBar does not read ${descriptor(pageField)}")
         }
         topBar.method.hookColor(topBarRead, TRANSPARENT_BACKGROUND_HOOK)
         val input = ChatInputBackgroundFingerprint.match()
-        val inputCall = input.instructionMatches[1]
+        val (_, inputCall) = input.instructionMatches
         val inputRegister = inputCall.fiveRegisterCall("ChatInput").registerC
         input.method.addInstructions(
             inputCall.index,

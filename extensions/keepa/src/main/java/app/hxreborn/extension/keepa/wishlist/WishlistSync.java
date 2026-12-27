@@ -41,6 +41,8 @@ final class WishlistSync implements ReadListener {
 
     private static boolean running;
 
+    private static boolean stopping;
+
     private final ListReader reader;
 
     private final KeepaRequests keepa;
@@ -93,6 +95,14 @@ final class WishlistSync implements ReadListener {
         return running;
     }
 
+    static boolean isStopping() {
+        return stopping;
+    }
+
+    static boolean isSyncing() {
+        return running && !stopping;
+    }
+
     void setDropPercent(int percent) {
         this.dropPercent = percent;
     }
@@ -103,6 +113,7 @@ final class WishlistSync implements ReadListener {
 
     void stop() {
         this.stopped = true;
+        stopping = !this.finished;
         this.reader.stop();
         if (!this.awaitingKeepa) {
             finish(SyncStatus.STOPPED);
@@ -139,6 +150,10 @@ final class WishlistSync implements ReadListener {
     }
 
     private void changeTrackings(List<WishlistItem> items, JSONObject overview) throws JSONException {
+        if (anotherListSelected()) {
+            finish(SyncStatus.STOPPED);
+            return;
+        }
         this.store.selectList(this.list);
         this.addedBySync.addAll(this.store.added());
         applyOverview(overview);
@@ -158,6 +173,11 @@ final class WishlistSync implements ReadListener {
             this.removedCount = deleted.size();
             continueUnlessStopped(this::addRemaining);
         });
+    }
+
+    private boolean anotherListSelected() {
+        Wishlist selected = this.store.list();
+        return selected != null && !selected.id.equals(this.list.id);
     }
 
     private void applyOverview(JSONObject overview) throws JSONException {
@@ -296,11 +316,11 @@ final class WishlistSync implements ReadListener {
         }
         this.finished = true;
         running = false;
+        stopping = false;
         SyncResult result = new SyncResult(status, System.currentTimeMillis(), this.addedCount, this.removedCount,
                 this.pending.size(), this.unknownCount);
         try {
-            Wishlist selected = this.store.list();
-            if (selected == null || selected.id.equals(this.list.id)) {
+            if (!anotherListSelected()) {
                 this.store.saveLastSync(result);
             }
         } catch (JSONException ex) {

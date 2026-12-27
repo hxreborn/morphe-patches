@@ -42,14 +42,15 @@ public final class GreetingRow {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.customGreetingName();
+        String name = AppliedPatches.name(AppliedPatches.CUSTOM_GREETING);
         String saved = CustomGreeting.saved();
         menu.rows().patchStates().report(name, !saved.isEmpty());
         RestartSetting setting = menu.setting(PatchSettings.CUSTOM_GREETING, RestartPolicy.LIVE, CustomGreeting::saved);
         String title = MenuStrings.patchName(activity, name);
         TextView value = menu.rows()
             .valueActionRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.customGreetingDescription()),
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.description(AppliedPatches.CUSTOM_GREETING)),
                     () -> new GreetingDialog(activity, menu.style()).show(title, () -> {
                         refresh.run();
                         setting.changed();
@@ -57,6 +58,7 @@ public final class GreetingRow {
         value.setText(saved.isEmpty() ? MenuStrings.text(activity, "hx_deepseek_greeting_unset", "Not set") : saved);
         value.setSingleLine(true);
         value.setEllipsize(TextUtils.TruncateAt.END);
+        menu.rows().showAsDefault(value, saved.isEmpty());
     }
 
 }

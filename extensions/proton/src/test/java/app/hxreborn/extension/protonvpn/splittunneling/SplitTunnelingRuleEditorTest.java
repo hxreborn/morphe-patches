@@ -73,6 +73,8 @@ public final class SplitTunnelingRuleEditorTest {
 
     private static final int SAVED_MATCH_COUNT = 4;
 
+    private static final int CHIP_AREA_WIDTH_PX = 1000;
+
     private static final String BANK_APP = "com.example.bank";
 
     public static final class UnreadableAppsActivity extends Activity {
@@ -350,7 +352,7 @@ public final class SplitTunnelingRuleEditorTest {
         });
         final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
         findEditText(decor).setText("bank");
-        final View bankTag = awaitDescribed(decor, "bank");
+        final View bankTag = awaitDescribed(decor, "Add bank");
         assertNotNull(bankTag);
         bankTag.performClick();
 
@@ -370,7 +372,7 @@ public final class SplitTunnelingRuleEditorTest {
 
         findEditText(decor).setText("bank");
         assertNotNull(findText(decor, "bank" + SplitTunnelingRuleEditor.SUMMARY_SEPARATOR + "1"));
-        findDescribed(decor, "bank").performClick();
+        findDescribed(decor, "Add bank").performClick();
         findText(decor, "Save").performClick();
 
         assertEquals(Collections.singletonList("bank"), SplitTunnelingRuleSettings.keywords());
@@ -466,7 +468,7 @@ public final class SplitTunnelingRuleEditorTest {
         final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
         if (!SplitTunnelingRuleSettings.keywords().contains(keyword)) {
             findEditText(decor).setText(keyword);
-            final View tag = awaitDescribed(decor, keyword);
+            final View tag = awaitDescribed(decor, "Add " + keyword);
             assertNotNull(tag);
             tag.performClick();
         }
@@ -481,6 +483,25 @@ public final class SplitTunnelingRuleEditorTest {
             }
         }
         return false;
+    }
+
+    @Test
+    public void mirrorsTheWordChipsInRightToLeftLayouts() {
+        this.activity.getApplicationInfo().flags |= ApplicationInfo.FLAG_SUPPORTS_RTL;
+        SplitTunnelingRuleSettings.saveKeywordText("alpha, beta");
+        SplitTunnelingRuleEditor.show(this.activity, () -> {
+        });
+        ShadowLooper.idleMainLooper();
+        final View decor = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+        final View chip = (View) findDescribed(decor, "Remove alpha").getParent();
+        final View chips = (View) chip.getParent();
+
+        chips.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        chips.measure(View.MeasureSpec.makeMeasureSpec(CHIP_AREA_WIDTH_PX, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        chips.layout(0, 0, CHIP_AREA_WIDTH_PX, chips.getMeasuredHeight());
+
+        assertEquals(CHIP_AREA_WIDTH_PX, chip.getRight());
     }
 
     @Test

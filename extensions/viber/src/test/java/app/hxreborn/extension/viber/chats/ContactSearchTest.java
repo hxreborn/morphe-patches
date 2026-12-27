@@ -94,7 +94,7 @@ public class ContactSearchTest {
 
     @Test
     public void keepStockQueryWithDisabledSwitch() {
-        PatchSettings.setEnabled(PatchSetting.IGNORE_ACCENTS_IN_CONTACT_SEARCH.key, false);
+        PatchSettings.setEnabled(PatchSetting.IGNORE_ACCENTS_IN_CONTACT_SEARCH.id, false);
         Assert.assertEquals(COLUMN, ContactSearch.searchedColumn(COLUMN));
         Assert.assertEquals("Γιώργος", ContactSearch.searchedText("Γιώργος"));
     }
@@ -111,8 +111,8 @@ public class ContactSearchTest {
     public static class AppliedContactSearch {
 
         @Implementation
-        protected static boolean ignoreAccentsInContactSearch() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "ignoreAccentsInContactSearch".equals(key) ? "ignoreAccentsInContactSearch" : null;
         }
 
     }

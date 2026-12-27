@@ -12,8 +12,8 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patches.deepseek.chat.menu.ChatSessionFingerprint
 import app.morphe.patches.deepseek.chat.menu.MessageTextFingerprint
-import app.morphe.patches.deepseek.chat.menu.userSessionType
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -29,7 +29,7 @@ private fun messageGetter(returnType: String) = methodCall(
 )
 
 internal object SessionMessagesFingerprint : Fingerprint(
-    definingClass = { userSessionType() },
+    definingClass = { ChatSessionFingerprint.originalClassDef.type },
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     parameters = emptyList(),
     filters = listOf(

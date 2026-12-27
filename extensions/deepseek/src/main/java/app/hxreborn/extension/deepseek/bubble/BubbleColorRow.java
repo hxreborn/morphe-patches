@@ -42,7 +42,7 @@ public final class BubbleColorRow {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.customUserMessageColorName();
+        String name = AppliedPatches.name(AppliedPatches.CUSTOM_USER_MESSAGE_COLOR);
         String light = UserBubbleColor.savedLight();
         String dark = UserBubbleColor.savedDark();
         menu.rows().patchStates().report(name, !light.isEmpty() || !dark.isEmpty());
@@ -51,7 +51,8 @@ public final class BubbleColorRow {
         String title = MenuStrings.patchName(activity, name);
         TextView value = menu.rows()
             .valueActionRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.customUserMessageColorDescription()),
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.description(AppliedPatches.CUSTOM_USER_MESSAGE_COLOR)),
                     () -> new BubbleColorDialog(activity, menu.style()).show(title, () -> {
                         refresh.run();
                         setting.changed();
@@ -63,6 +64,7 @@ public final class BubbleColorRow {
         value.setText(summary.isEmpty() ? unset : summary);
         value.setSingleLine(true);
         value.setEllipsize(TextUtils.TruncateAt.END);
+        menu.rows().showAsDefault(value, summary.isEmpty());
     }
 
 }

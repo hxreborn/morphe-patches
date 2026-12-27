@@ -20,6 +20,9 @@
  */
 package app.hxreborn.extension.terabox.settings;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 
@@ -27,174 +30,34 @@ import org.robolectric.annotation.Implements;
 @SuppressWarnings("unused")
 public final class EveryPatchApplied {
 
-    @Implementation
-    public static String cloneAppName() {
-        return "Clone app";
+    private static final Map<String, String[]> PATCHES = new HashMap<>();
+
+    static {
+        PATCHES.put("cloneApp", new String[] { "Clone app", null });
+        PATCHES.put("downloadAiFiles", new String[] { "Download generated files", null });
+        PATCHES.put("fixGoogleLogin", new String[] { "Fix Google login", null });
+        PATCHES.put("fixTransfersOverVpn", new String[] { "Fix transfers over VPN", null });
+        PATCHES.put("hideAds", new String[] { "Hide ads", "Removes ads." });
+        PATCHES.put("hideConsentForm", new String[] { "Hide consent form", null });
+        PATCHES.put("hideHomeShortcuts", new String[] { "Hide home shortcuts", "Removes shortcuts." });
+        PATCHES.put("hideNavigationButtons", new String[] { "Hide navigation buttons", null });
+        PATCHES.put("hidePendingBackupCard", new String[] { "Hide pending backup card", null });
+        PATCHES.put("hidePromotions", new String[] { "Hide promotions", "Removes offers." });
+        PATCHES.put("hideVideoRecommendations",
+                new String[] { "Hide video recommendations", "Removes recommendations." });
+        PATCHES.put("multiLineFileNames", new String[] { "Multi-line file names", null });
+        PATCHES.put("removeRecentPanel", new String[] { "Remove recent panel", "Removes the panel." });
+        PATCHES.put("showBackupCount", new String[] { "Show backup count", null });
+        PATCHES.put("sortByOriginalDate", new String[] { "Sort by original date",
+                "Sorts and displays files by their original modification dates." });
+        PATCHES.put("startPage", new String[] { "Start page", null });
+        PATCHES.put("unlockPremium", new String[] { "Unlock Premium Plus", "Unlocks Premium." });
     }
 
     @Implementation
-    public static String downloadAiFilesName() {
-        return "Download generated files";
-    }
-
-    @Implementation
-    public static String fixGoogleLoginName() {
-        return "Fix Google login";
-    }
-
-    @Implementation
-    public static String fixTransfersOverVpnName() {
-        return "Fix transfers over VPN";
-    }
-
-    @Implementation
-    public static boolean hideAds() {
-        return true;
-    }
-
-    @Implementation
-    public static String hideAdsName() {
-        return "Hide ads";
-    }
-
-    @Implementation
-    public static String hideAdsDescription() {
-        return "Removes ads.";
-    }
-
-    @Implementation
-    public static String hideConsentFormName() {
-        return "Hide consent form";
-    }
-
-    @Implementation
-    public static boolean hideHomeShortcuts() {
-        return true;
-    }
-
-    @Implementation
-    public static String hideHomeShortcutsName() {
-        return "Hide home shortcuts";
-    }
-
-    @Implementation
-    public static String hideHomeShortcutsDescription() {
-        return "Removes shortcuts.";
-    }
-
-    @Implementation
-    public static boolean hideNavigationButtons() {
-        return true;
-    }
-
-    @Implementation
-    public static String hideNavigationButtonsName() {
-        return "Hide navigation buttons";
-    }
-
-    @Implementation
-    public static String hidePendingBackupCardName() {
-        return "Hide pending backup card";
-    }
-
-    @Implementation
-    public static boolean hidePromotions() {
-        return true;
-    }
-
-    @Implementation
-    public static String hidePromotionsName() {
-        return "Hide promotions";
-    }
-
-    @Implementation
-    public static String hidePromotionsDescription() {
-        return "Removes offers.";
-    }
-
-    @Implementation
-    public static boolean hideVideoRecommendations() {
-        return true;
-    }
-
-    @Implementation
-    public static String hideVideoRecommendationsName() {
-        return "Hide video recommendations";
-    }
-
-    @Implementation
-    public static String hideVideoRecommendationsDescription() {
-        return "Removes recommendations.";
-    }
-
-    @Implementation
-    public static String multiLineFileNamesName() {
-        return "Multi-line file names";
-    }
-
-    @Implementation
-    public static boolean removeRecentPanel() {
-        return true;
-    }
-
-    @Implementation
-    public static String removeRecentPanelName() {
-        return "Remove recent panel";
-    }
-
-    @Implementation
-    public static String removeRecentPanelDescription() {
-        return "Removes the panel.";
-    }
-
-    @Implementation
-    public static boolean showBackupCount() {
-        return true;
-    }
-
-    @Implementation
-    public static String showBackupCountName() {
-        return "Show backup count";
-    }
-
-    @Implementation
-    public static boolean sortByOriginalDate() {
-        return true;
-    }
-
-    @Implementation
-    public static String sortByOriginalDateName() {
-        return "Sort by original date";
-    }
-
-    @Implementation
-    public static String sortByOriginalDateDescription() {
-        return "Sorts and displays files by their original modification dates.";
-    }
-
-    @Implementation
-    public static boolean startPage() {
-        return true;
-    }
-
-    @Implementation
-    public static String startPageName() {
-        return "Start page";
-    }
-
-    @Implementation
-    public static boolean unlockPremium() {
-        return true;
-    }
-
-    @Implementation
-    public static String unlockPremiumName() {
-        return "Unlock Premium Plus";
-    }
-
-    @Implementation
-    public static String unlockPremiumDescription() {
-        return "Unlocks Premium.";
+    public static String metadata(String key, boolean description) {
+        String[] patch = PATCHES.get(key);
+        return (patch != null) ? patch[description ? 1 : 0] : null;
     }
 
 }

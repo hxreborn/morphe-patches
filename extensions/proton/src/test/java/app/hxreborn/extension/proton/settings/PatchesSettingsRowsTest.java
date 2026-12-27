@@ -43,9 +43,11 @@ import app.hxreborn.extension.proton.accent.AccentColorRows;
 import app.hxreborn.extension.proton.floatingbar.NavigationBarRows;
 import app.hxreborn.extension.proton.loading.LoadingIndicatorRows;
 import app.hxreborn.extension.proton.upselling.UpgradePromotionRows;
+import app.hxreborn.extension.protonmail.layout.SidebarEntries;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 @RunWith(RobolectricTestRunner.class)
 @SuppressWarnings("deprecation")
@@ -86,6 +88,55 @@ public final class PatchesSettingsRowsTest {
                 "Appearance", "Custom accent color", "M3E loading indicator"), shown);
     }
 
+    @Test
+    @Config(shadows = { PatchedBuild.Applied.class, PatchedBuild.Amoled.class, PatchedBuild.Switches.class,
+            PatchedBuild.MailBinding.class, PatchedBuild.Mail.class, FilledRowStubs.class, SidebarPatched.class })
+    public void twelveOrMoreRowsShowOnePageRowPerSection() {
+        final List<String> texts = texts(settings());
+
+        assertEquals(SECTION_TITLES, texts.stream().filter(SECTION_TITLES::contains).toList());
+        assertTrue(texts.contains("Accounts, deletion, lists and upgrades"));
+        assertTrue(texts.contains("Subscription and problem report entries"));
+        assertTrue(texts.contains("Colors, theme, switches and loading"));
+        assertFalse(texts.contains("Hide upgrade promotions"));
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Applied.class, PatchedBuild.Amoled.class })
+    public void dimRaisedSurfacesShowsOnlyWhileAmoledIsOn() {
+        PatchedBuild.setAmoledEnabled(false);
+        final Activity activity = settings();
+        final View dimRow = rowWithText(activity, "Dim raised surfaces");
+        assertEquals(View.GONE, dimRow.getVisibility());
+
+        rowWithText(activity, "AMOLED dark theme").performClick();
+
+        assertEquals(View.VISIBLE, dimRow.getVisibility());
+    }
+
+    private static View rowWithText(Activity activity, String text) {
+        View row = viewShowing(activity.findViewById(android.R.id.content), text);
+        while (!row.hasOnClickListeners()) {
+            row = (View) row.getParent();
+        }
+        return row;
+    }
+
+    private static View viewShowing(View view, String text) {
+        if (view instanceof TextView label && text.contentEquals(label.getText())) {
+            return view;
+        }
+        if (view instanceof ViewGroup group) {
+            for (int index = 0; index < group.getChildCount(); index++) {
+                final View found = viewShowing(group.getChildAt(index), text);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
+    }
+
     @SuppressWarnings("resource")
     private static Activity settings() {
         return Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
@@ -107,6 +158,17 @@ public final class PatchesSettingsRowsTest {
                 collectTexts(group.getChildAt(index), texts);
             }
         }
+    }
+
+    @Implements(SidebarEntries.class)
+    @SuppressWarnings("unused")
+    public static final class SidebarPatched {
+
+        @Implementation
+        public static boolean isPatched() {
+            return true;
+        }
+
     }
 
     @Implements(PatchesSettingsActivity.class)

@@ -75,7 +75,12 @@ public final class PatchSettings {
 
     @SuppressLint("ApplySharedPref")
     public static boolean resetToDefaults(Context context) {
-        return preferences(context).edit().clear().commit();
+        SharedPreferences preferences = preferences(context);
+        SharedPreferences.Editor editor = preferences.edit();
+        for (String key : preferences.getAll().keySet()) {
+            editor.remove(key);
+        }
+        return editor.commit();
     }
 
 }

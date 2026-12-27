@@ -30,13 +30,13 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
-import android.widget.LinearLayout;
 
 import app.hxreborn.extension.netanalyzer.ui.HostPalette;
 import app.hxreborn.extension.netanalyzer.ui.HostScreenActivity;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
@@ -59,39 +59,27 @@ public final class PatchesMenuActivity extends PatchesSettingsActivityBase {
 
     private static final int FIELDS = 3;
 
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
-
     private int nightMode;
 
     @Override
     protected View createContent() {
-        LinearLayout column = MenuLayout.createColumn(this);
-        column.setPaddingRelative(style().dp(SettingsStyle.SCREEN_INSET_DP), 0,
-                style().dp(SettingsStyle.SCREEN_INSET_DP), style().dp(CONTENT_BOTTOM_PADDING_DP));
         final String entries = getIntent().getStringExtra(EXTRA_ENTRIES);
         if (entries == null || entries.isEmpty()) {
             finish();
-            return column;
+            return MenuLayout.createColumn(this);
         }
-        String currentSection = null;
-        LinearLayout card = null;
+        SectionCards<NetanalyzerSection> cards = new SectionCards<>(this, NetanalyzerSection.class);
         for (String entry : entries.split(ENTRY_SEPARATOR)) {
             final String[] fields = entry.split(FIELD_SEPARATOR, FIELDS);
             if (fields.length != FIELDS) {
                 continue;
             }
-            if (!fields[SECTION].equals(currentSection)) {
-                currentSection = fields[SECTION];
-                column.addView(rows().sectionHeader(currentSection));
-                card = rows().card();
-                column.addView(card);
-            }
+            final NetanalyzerSection section = NetanalyzerSection.titled(this, fields[SECTION]);
             final String activity = fields[ACTIVITY];
-            rows().pageRow(card, fields[TITLE], fields[TITLE], "",
+            rows().pageRow(cards.card(section), fields[TITLE], fields[TITLE], "",
                     () -> startActivity(new Intent().setClassName(this, activity)));
         }
-        rows().addAboutSection(column, aboutRows());
-        return column;
+        return createSectionedContent(cards.sections(), null);
     }
 
     @Override

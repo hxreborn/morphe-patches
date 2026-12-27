@@ -20,10 +20,12 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
@@ -31,12 +33,15 @@ import android.graphics.drawable.RippleDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityEvent;
+import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
-public abstract class SettingsRows {
+public class SettingsRows {
 
     public static final String LOG_TAG = "hxPatchesMenu";
 
@@ -56,12 +61,6 @@ public abstract class SettingsRows {
 
     private static final int ROW_PADDING_DP = 16;
 
-    private static final int ROW_GAP_DP = 2;
-
-    private static final int GROUP_OUTER_RADIUS_DP = 20;
-
-    private static final int GROUP_INNER_RADIUS_DP = 4;
-
     private static final int ICON_END_MARGIN_DP = 16;
 
     private static final int TRAILING_START_MARGIN_DP = 16;
@@ -80,9 +79,18 @@ public abstract class SettingsRows {
 
     private static final int ICON_BUTTON_DP = 48;
 
+    private static final String RESET_FILL = "M 11.28 20.95 Q 8.2 20.7 6.1 18.43 Q 4 16.15 4 13.03 Q 4 "
+            + "11.1 4.89 9.4 Q 5.78 7.7 "
+            + "7.38 6.62 L 8.45 7.7 Q 7.05 8.53 6.28 9.96 Q 5.5 11.4 5.5 13.03 Q 5.5 15.53 7.15 "
+            + "17.35 Q 8.8 19.18 11.28 19.45 L 11.28 20.95 Z M 12.78 20.95 L 12.78 19.45 Q 15.28 "
+            + "19.15 16.9 17.34 Q 18.52 15.53 18.52 13.03 Q 18.52 10.3 16.64 8.41 Q 14.75 6.53 "
+            + "12.03 6.53 L 11.53 6.53 L 13.03 8.03 L 11.95 9.1 L 8.62 5.78 L 11.95 2.45 L 13.03 "
+            + "3.52 L 11.53 5.03 L 12.03 5.03 Q 15.38 5.03 17.7 7.36 Q 20.02 9.7 20.02 13.03 Q "
+            + "20.02 16.15 17.94 18.43 Q 15.85 20.7 12.78 20.95 Z";
+
     private static final int ICON_BUTTON_PADDING_DP = 12;
 
-    private static final int NOTE_RADIUS_DP = 16;
+    private static final int NOTE_RADIUS_DP = 20;
 
     private static final int NOTE_HORIZONTAL_PADDING_DP = 16;
 
@@ -122,6 +130,14 @@ public abstract class SettingsRows {
 
     private static final String RESET_FORMAT = "Reset %1$s";
 
+    private static final String REQUIRES_FORMAT = "Requires %1$s";
+
+    private static final String REPLACED_FORMAT = "Replaced by %1$s";
+
+    private static final float STACKED_VALUE_FONT_SCALE = 1.3f;
+
+    private static final int STACKED_VALUE_TOP_MARGIN_DP = 4;
+
     private final Context context;
 
     private final SettingsStyle style;
@@ -130,14 +146,18 @@ public abstract class SettingsRows {
 
     private final PatchStates patchStates = new PatchStates();
 
-    protected SettingsRows(Context context, SettingsStyle style) {
+    private Runnable restrictionListener;
+
+    private boolean revertingSwitch;
+
+    public SettingsRows(Context context, SettingsStyle style) {
         this.context = context;
         this.style = style;
         this.pressed = (style.primaryText & 0x00FFFFFF) | (SettingsStyle.PRESSED_ALPHA << 24);
     }
 
     public TextView sectionHeader(String title) {
-        TextView header = this.style.text(title, SettingsStyle.SECTION_SP, this.style.accent, this.style.medium);
+        TextView header = this.style.text(title, SettingsStyle.SECTION_SP, this.style.accentText, this.style.medium);
         header.setPadding(this.style.dp(SECTION_HEADER_START_PADDING_DP), this.style.dp(SECTION_HEADER_TOP_PADDING_DP),
                 0, this.style.dp(SECTION_HEADER_BOTTOM_PADDING_DP));
         SettingsStyle.markHeading(header);
@@ -151,22 +171,74 @@ public abstract class SettingsRows {
     }
 
     public void addRow(LinearLayout group, View row) {
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        if (group.getChildCount() > 0) {
-            params.topMargin = this.style.dp(ROW_GAP_DP);
+        group.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+        shapeRows(group);
+    }
+
+    protected void shapeRows(LinearLayout group) {
+        List<View> shown = new ArrayList<>();
+        for (int index = 0; index < group.getChildCount(); index++) {
+            View row = group.getChildAt(index);
+            if (row.getVisibility() != View.GONE) {
+                shown.add(row);
+            }
         }
-        group.addView(row, params);
-        int last = group.getChildCount() - 1;
+        int last = shown.size() - 1;
         for (int index = 0; index <= last; index++) {
             GradientDrawable surface = new GradientDrawable();
             surface.setColor(this.style.cardSurface);
-            float top = this.style.dp((index == 0) ? GROUP_OUTER_RADIUS_DP : GROUP_INNER_RADIUS_DP);
-            float bottom = this.style.dp((index == last) ? GROUP_OUTER_RADIUS_DP : GROUP_INNER_RADIUS_DP);
+            float top = this.style
+                .dp((index == 0) ? SettingsStyle.GROUP_OUTER_RADIUS_DP : SettingsStyle.GROUP_INNER_RADIUS_DP);
+            float bottom = this.style
+                .dp((index == last) ? SettingsStyle.GROUP_OUTER_RADIUS_DP : SettingsStyle.GROUP_INNER_RADIUS_DP);
             surface.setCornerRadii(new float[] { top, top, top, top, bottom, bottom, bottom, bottom });
-            group.getChildAt(index)
-                .setBackground(new RippleDrawable(ColorStateList.valueOf(this.pressed), surface, null));
+            View row = shown.get(index);
+            row.setBackground(new RippleDrawable(ColorStateList.valueOf(this.pressed), surface, null));
+            LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) row.getLayoutParams();
+            params.topMargin = (index == 0) ? 0 : this.style.dp(SettingsStyle.ROW_GAP_DP);
+            row.setLayoutParams(params);
         }
+    }
+
+    public static View lastRow(LinearLayout card) {
+        return card.getChildAt(card.getChildCount() - 1);
+    }
+
+    public void requires(View row, View switchRow) {
+        RowLabels labels = RowLabels.of(switchRow);
+        Runnable update = () -> requires(row, labels.title(),
+                Boolean.TRUE.equals(SwitchRowAccessibility.checkedIn(switchRow)));
+        labels.addSwitchListener(update);
+        update.run();
+    }
+
+    public void requires(View row, String requiredTitle, boolean met) {
+        restrict(row, requiredTitle,
+                met ? null : MenuStrings.text(this.context, "hx_navbar_requires", REQUIRES_FORMAT, requiredTitle));
+    }
+
+    public void replacedBy(View row, String replacementTitle, boolean replaced) {
+        restrict(row, replacementTitle, replaced
+                ? MenuStrings.text(this.context, "hx_menu_replaced_by", REPLACED_FORMAT, replacementTitle) : null);
+    }
+
+    private void restrict(View row, String requiredTitle, String requirement) {
+        RowLabels.of(row).require(requiredTitle, requirement);
+        if (this.restrictionListener != null) {
+            this.restrictionListener.run();
+        } else {
+            showUnlessRestricted(row);
+        }
+    }
+
+    void showUnlessRestricted(View row) {
+        row.setVisibility((RowLabels.of(row).requirement() != null) ? View.GONE : View.VISIBLE);
+        shapeRows((LinearLayout) row.getParent());
+    }
+
+    void setRestrictionListener(Runnable listener) {
+        this.restrictionListener = listener;
     }
 
     public LinearLayout switchRow(LinearLayout card, int iconId, String title, String description, boolean checked,
@@ -188,12 +260,36 @@ public abstract class SettingsRows {
     public LinearLayout savedPatchSwitchRow(LinearLayout card, String iconName, String patchName, String description,
             boolean checked, RestartSetting setting, SwitchSaveListener listener) {
         this.patchStates.trackSwitch(patchName, setting);
-        return createSwitchRow(card, iconName, MenuStrings.patchName(this.context, patchName), description, checked,
-                (enabled) -> {
-                    if (listener.onSave(enabled)) {
-                        setting.changed();
-                    }
-                });
+        LinearLayout[] created = new LinearLayout[1];
+        created[0] = createSwitchRow(card, iconName, MenuStrings.patchName(this.context, patchName), description,
+                checked, (enabled) -> save(created[0], enabled, setting, listener));
+        return summarized(created[0], patchName, description);
+    }
+
+    private void save(View row, boolean enabled, RestartSetting setting, SwitchSaveListener listener) {
+        if (this.revertingSwitch) {
+            return;
+        }
+        if (listener.onSave(enabled)) {
+            setting.changed();
+            return;
+        }
+        Toast
+            .makeText(this.context,
+                    MenuStrings.text(this.context, "hx_menu_save_failed", "Couldn't save settings. Try again"),
+                    Toast.LENGTH_SHORT)
+            .show();
+        this.revertingSwitch = true;
+        row.post(() -> {
+            row.performClick();
+            this.revertingSwitch = false;
+        });
+    }
+
+    private LinearLayout summarized(LinearLayout row, String patchName, String description) {
+        RowLabels.of(row)
+            .describe(description, MenuStrings.patchSummary(this.context, patchName, RowSummary.of(description)));
+        return row;
     }
 
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String description,
@@ -205,14 +301,15 @@ public abstract class SettingsRows {
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String title,
             String description, boolean checked, RestartSetting setting, SwitchChangeListener listener) {
         this.patchStates.trackSwitch(patchName, setting);
-        return switchRow(card, iconId, title, description, checked, setting, listener);
+        return summarized(switchRow(card, iconId, title, description, checked, setting, listener), patchName,
+                description);
     }
 
     public LinearLayout patchSwitchRow(LinearLayout card, String iconName, String patchName, String description,
             boolean checked, RestartSetting setting, SwitchChangeListener listener) {
         this.patchStates.trackSwitch(patchName, setting);
-        return switchRow(card, iconName, MenuStrings.patchName(this.context, patchName), description, checked, setting,
-                listener);
+        return summarized(switchRow(card, iconName, MenuStrings.patchName(this.context, patchName), description,
+                checked, setting, listener), patchName, description);
     }
 
     public PatchStates patchStates() {
@@ -229,14 +326,16 @@ public abstract class SettingsRows {
         actionRow(card, iconName, title, description, () -> action.show(setting));
     }
 
-    public void choiceRow(LinearLayout card, int iconId, String title, String description, String value,
+    public TextView choiceRow(LinearLayout card, int iconId, String title, String description, String value,
             RestartSetting setting, ChoiceAction action) {
-        valueActionRow(card, iconId, title, description, () -> action.show(setting)).setText(value);
+        TextView valueView = valueActionRow(card, iconId, title, description, () -> action.show(setting));
+        valueView.setText(value);
+        return valueView;
     }
 
-    public void choiceRow(LinearLayout card, String iconName, String title, String description, String value,
+    public TextView choiceRow(LinearLayout card, String iconName, String title, String description, String value,
             RestartSetting setting, ChoiceAction action) {
-        choiceRow(card, this.style.iconResource(iconName), title, description, value, setting, action);
+        return choiceRow(card, this.style.iconResource(iconName), title, description, value, setting, action);
     }
 
     public static SeekBar.OnSeekBarChangeListener sliderListener(RestartSetting setting,
@@ -278,21 +377,28 @@ public abstract class SettingsRows {
         addTitleAndDescription(row, title, description);
         LinearLayout.LayoutParams params = switchLayoutParams();
         params.setMarginStart(this.style.dp(TRAILING_START_MARGIN_DP));
-        attachSwitch(row, checked, this.style.accent, listener, params);
+        row.setAccessibilityDelegate(new SwitchRowAccessibility());
+        attachSwitch(row, checked, this.style.accent, (enabled) -> {
+            listener.onChanged(enabled);
+            RowLabels.of(row).notifySwitched();
+            row.sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);
+        }, params);
         row.setContentDescription(hasText(description) ? title + ". " + description : title);
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
         return row;
     }
 
     @SuppressWarnings("SameParameterValue")
-    public void actionRow(LinearLayout card, int iconId, String title, String description, Runnable action) {
+    public LinearLayout actionRow(LinearLayout card, int iconId, String title, String description, Runnable action) {
         LinearLayout row = baseRow(card, iconId);
         addTitleAndDescription(row, title, description);
         row.setOnClickListener((view) -> action.run());
+        return row;
     }
 
-    public void actionRow(LinearLayout card, String iconName, String title, String description, Runnable action) {
-        actionRow(card, this.style.iconResource(iconName), title, description, action);
+    public LinearLayout actionRow(LinearLayout card, String iconName, String title, String description,
+            Runnable action) {
+        return actionRow(card, this.style.iconResource(iconName), title, description, action);
     }
 
     public TextView valueActionRow(LinearLayout card, String iconName, String title, String description,
@@ -317,17 +423,33 @@ public abstract class SettingsRows {
         if (leadingValueView != null) {
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(leadingValueView.getLayoutParams());
             params.setMarginStart(this.style.dp(LEADING_VALUE_START_MARGIN_DP));
-            row.addView(leadingValueView, row.indexOfChild(value), params);
+            row.addView(leadingValueView, stacksValues() ? row.getChildCount() : row.indexOfChild(value), params);
         }
         row.setOnClickListener((view) -> action.run());
         return value;
     }
 
-    public void pageRow(LinearLayout card, String iconName, String title, String description, Runnable open) {
-        LinearLayout row = baseRow(card, this.style.iconResource(iconName));
+    public LinearLayout pageRow(LinearLayout card, String iconName, String title, String description, Runnable open) {
+        return valuePageRow(card, iconName, title, description, null, open);
+    }
+
+    LinearLayout valuePageRow(LinearLayout card, String iconName, String title, String description, String value,
+            Runnable open) {
+        LinearLayout row = baseRow(card, (iconName != null) ? this.style.iconResource(iconName) : 0);
         addTitleAndDescription(row, title, description);
+        if (hasText(value)) {
+            addTrailingValue(row).setText(value);
+        }
         addTrailingIcon(row, new ChevronDrawable(this.style.secondaryText, this.style.dp(CHEVRON_STROKE_DP)));
         row.setOnClickListener((view) -> open.run());
+        return row;
+    }
+
+    public LinearLayout searchablePageRow(LinearLayout card, String iconName, String title, String description,
+            Runnable open) {
+        LinearLayout row = pageRow(card, iconName, title, description, open);
+        RowLabels.of(row).opensPage(open, iconName);
+        return row;
     }
 
     public void valueRow(LinearLayout card, int iconId, String label, String value) {
@@ -352,19 +474,22 @@ public abstract class SettingsRows {
         column.addView(about, params);
     }
 
-    public void patchRow(LinearLayout card, String title, String description) {
-        patchRow(card, 0, title, description);
+    public LinearLayout patchRow(LinearLayout card, String title, String description) {
+        return patchRow(card, 0, title, description);
     }
 
-    public void patchRow(LinearLayout card, String iconName, String title, String description) {
-        patchRow(card, this.style.iconResource(iconName), title, description);
+    public LinearLayout patchRow(LinearLayout card, String iconName, String title, String description) {
+        return patchRow(card, this.style.iconResource(iconName), title, description);
     }
 
-    public void patchRow(LinearLayout card, int iconId, String title, String description) {
-        addTitleAndDescription(baseRow(card, iconId), title, description);
+    public LinearLayout patchRow(LinearLayout card, int iconId, String title, String description) {
+        LinearLayout row = baseRow(card, iconId);
+        addTitleAndText(row, title, description, rowDescriptionSizeSp()).describe(description,
+                RowSummary.of(description));
+        return row;
     }
 
-    public void sliderRow(LinearLayout card, SliderSetting slider, RestartSetting setting, Runnable onChange) {
+    public LinearLayout sliderRow(LinearLayout card, SliderSetting slider, RestartSetting setting, Runnable onChange) {
         LinearLayout row = new LinearLayout(this.context);
         row.setOrientation(LinearLayout.VERTICAL);
         row.setPadding(this.style.dp(ROW_PADDING_DP), this.style.dp(ROW_PADDING_DP), this.style.dp(ROW_PADDING_DP),
@@ -381,12 +506,11 @@ public abstract class SettingsRows {
         controls.setGravity(Gravity.CENTER_VERTICAL);
         SeekBar bar = seekBar(slider);
         controls.addView(bar, new LinearLayout.LayoutParams(0, this.style.dp(SLIDER_HEIGHT_DP), 1f));
-        ImageView reset = icon(this.style.hostIcon(resetIconResource(), this.style.secondaryText));
+        ImageView reset = icon(resetIcon(this.style.secondaryText));
         int padding = this.style.dp(ICON_BUTTON_PADDING_DP);
         reset.setPadding(padding, padding, padding, padding);
         reset.setBackground(this.style.ripple(ICON_BUTTON_DP / 2));
-        reset.setContentDescription(
-                MenuStrings.text(this.context, "hx_menu_reset_setting", RESET_FORMAT, title));
+        reset.setContentDescription(MenuStrings.text(this.context, "hx_menu_reset_setting", RESET_FORMAT, title));
         reset.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
         controls.addView(reset,
                 new LinearLayout.LayoutParams(this.style.dp(ICON_BUTTON_DP), this.style.dp(ICON_BUTTON_DP)));
@@ -429,6 +553,7 @@ public abstract class SettingsRows {
             showUnsupported(row, bar);
         }
         addRow(card, row);
+        return row;
     }
 
     protected void showUnsupported(View row, View control) {
@@ -451,13 +576,13 @@ public abstract class SettingsRows {
     public View note(String text) {
         LinearLayout note = new LinearLayout(this.context);
         note.setGravity(Gravity.CENTER_VERTICAL);
-        note.setBackground(this.style.rounded(this.style.secondaryContainer, NOTE_RADIUS_DP));
+        note.setBackground(this.style.rounded(this.style.tonalContainer, NOTE_RADIUS_DP));
         note.setPadding(this.style.dp(NOTE_HORIZONTAL_PADDING_DP), this.style.dp(NOTE_VERTICAL_PADDING_DP),
                 this.style.dp(NOTE_HORIZONTAL_PADDING_DP), this.style.dp(NOTE_VERTICAL_PADDING_DP));
         LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(this.style.dp(NOTE_ICON_DP),
                 this.style.dp(NOTE_ICON_DP));
         iconParams.setMarginEnd(this.style.dp(NOTE_ICON_GAP_DP));
-        note.addView(icon(this.style.hostIcon(resetIconResource(), this.style.primaryText)), iconParams);
+        note.addView(icon(resetIcon(this.style.primaryText)), iconParams);
         note.addView(this.style.text(text, SUPPORTING_SP, this.style.primaryText, null),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         return note;
@@ -470,11 +595,11 @@ public abstract class SettingsRows {
         button.setPadding(this.style.dp(BUTTON_HORIZONTAL_PADDING_DP), this.style.dp(BUTTON_VERTICAL_PADDING_DP),
                 this.style.dp(BUTTON_HORIZONTAL_PADDING_DP), this.style.dp(BUTTON_VERTICAL_PADDING_DP));
         button.setBackground(new RippleDrawable(ColorStateList.valueOf(this.pressed),
-                this.style.rounded(this.style.secondaryContainer, BUTTON_RADIUS_DP), null));
+                this.style.rounded(this.style.tonalContainer, BUTTON_RADIUS_DP), null));
         LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(this.style.dp(BUTTON_ICON_DP),
                 this.style.dp(BUTTON_ICON_DP));
         iconParams.setMarginEnd(this.style.dp(BUTTON_ICON_GAP_DP));
-        button.addView(icon(this.style.hostIcon(resetIconResource(), this.style.primaryText)), iconParams);
+        button.addView(icon(resetIcon(this.style.primaryText)), iconParams);
         button.addView(this.style.text(label, LABEL_SP, this.style.primaryText, this.style.medium));
         button.setOnClickListener((view) -> action.run());
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -488,8 +613,8 @@ public abstract class SettingsRows {
         return resetButton(MenuStrings.text(this.context, "hx_menu_reset_title", PatchesMenuText.RESET_TITLE), action);
     }
 
-    protected int resetIconResource() {
-        return 0;
+    private static PathIcon resetIcon(int color) {
+        return new PathIcon(color, null, RESET_FILL, false);
     }
 
     protected float rowDescriptionSizeSp() {
@@ -514,6 +639,15 @@ public abstract class SettingsRows {
         MaterialSwitch toggle = new MaterialSwitch(this.context, this.style);
         toggle.setChecked(checked);
         toggle.setListener(listener);
+        toggle.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        row.addView(toggle, params);
+        row.setOnClickListener((view) -> toggle.toggle());
+    }
+
+    protected static void attachHostSwitch(LinearLayout row, CompoundButton toggle, boolean checked,
+            SwitchChangeListener listener, LinearLayout.LayoutParams params) {
+        toggle.setChecked(checked);
+        toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
         toggle.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         row.addView(toggle, params);
         row.setOnClickListener((view) -> toggle.toggle());
@@ -548,7 +682,7 @@ public abstract class SettingsRows {
     }
 
     private void addLeadingIcon(LinearLayout row, int iconId) {
-        Drawable drawable = this.style.hostIcon(iconId, this.style.secondaryText);
+        Drawable drawable = this.style.hostIcon(iconId, this.style.primaryText);
         if (drawable == null && !showMissingIcons()) {
             return;
         }
@@ -559,21 +693,36 @@ public abstract class SettingsRows {
     }
 
     private void addTitleAndDescription(LinearLayout row, String title, String description) {
-        addTitleAndText(row, title, description, rowDescriptionSizeSp());
+        addTitleAndText(row, title, description, rowDescriptionSizeSp()).describe(description,
+                (description != null) ? RowSummary.withoutPeriod(description) : null);
     }
 
-    private void addTitleAndText(LinearLayout row, String title, String text, float textSizeSp) {
-        LinearLayout labels = new LinearLayout(this.context);
-        labels.setOrientation(LinearLayout.VERTICAL);
+    private RowLabels addTitleAndText(LinearLayout row, String title, String text, float textSizeSp) {
+        RowLabels labels = new RowLabels(this.context, this.style, title, TITLE_SP, text, textSizeSp);
         row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        labels.addView(this.style.text(title, TITLE_SP, this.style.primaryText, null));
-        if (hasText(text)) {
-            labels.addView(this.style.text(text, textSizeSp, this.style.secondaryText, null));
-        }
+        return labels;
+    }
+
+    public void showAsDefault(TextView value, boolean unchanged) {
+        value.setTextColor(unchanged ? this.style.secondaryText : this.style.accentText);
+        value.setTypeface(unchanged ? Typeface.DEFAULT : this.style.medium);
+    }
+
+    protected final boolean stacksValues() {
+        return this.context.getResources().getConfiguration().fontScale >= STACKED_VALUE_FONT_SCALE;
     }
 
     protected TextView addTrailingValue(LinearLayout row) {
-        TextView value = this.style.text("", LABEL_SP, this.style.accent, this.style.medium);
+        TextView value = this.style.text("", LABEL_SP, this.style.accentText, this.style.medium);
+        RowLabels labels = RowLabels.of(row);
+        labels.setValue(value);
+        if (stacksValues()) {
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            params.topMargin = this.style.dp(STACKED_VALUE_TOP_MARGIN_DP);
+            labels.addView(value, params);
+            return value;
+        }
         value.setGravity(Gravity.END);
         value.setMaxWidth(
                 Math.round(this.context.getResources().getDisplayMetrics().widthPixels * VALUE_MAX_WIDTH_FRACTION));
@@ -604,7 +753,7 @@ public abstract class SettingsRows {
     private SeekBar seekBar(SliderSetting slider) {
         SeekBar bar = new SeekBar(this.context);
         LayerDrawable track = new LayerDrawable(
-                new Drawable[] { new SliderTrack(this.context, this.style.accent, this.style.primaryContainer) });
+                new Drawable[] { new SliderTrack(this.context, this.style.accent, this.style.tonalContainer) });
         track.setId(0, android.R.id.progress);
         bar.setProgressDrawable(track);
         GradientDrawable handle = new GradientDrawable();
@@ -625,6 +774,7 @@ public abstract class SettingsRows {
         value.setText(slider.label(this.context, progress));
         bar.setContentDescription(title + ". " + value.getText());
         boolean changed = slider.isSupported() && progress != slider.defaultValue();
+        showAsDefault(value, !changed);
         reset.setEnabled(changed);
         reset.setImageAlpha(changed ? ENABLED_ICON_ALPHA : DISABLED_ICON_ALPHA);
     }

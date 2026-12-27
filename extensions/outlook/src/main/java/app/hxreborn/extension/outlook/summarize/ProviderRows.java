@@ -62,6 +62,7 @@ import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.RowLabels;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
@@ -151,7 +152,7 @@ public final class ProviderRows {
         }
     };
 
-    private TextView pageRowSummary;
+    private RowLabels pageRowLabels;
 
     private TextView presetSummary;
 
@@ -200,9 +201,8 @@ public final class ProviderRows {
         SettingsRows rows = this.screen.rows();
         rows.patchStates()
             .trackSwitch(AppliedPatches.name(AppliedPatches.SUMMARIZE_MESSAGES_WITH_AI), this.enabledSetting);
-        String summary = pageSummary();
-        rows.pageRow(card, SUMMARIZE_ICON, this.strings.pageTitle(), summary, this::openPage);
-        this.pageRowSummary = summaryOf(card.getChildAt(card.getChildCount() - 1), summary);
+        this.pageRowLabels = RowLabels
+            .of(rows.pageRow(card, SUMMARIZE_ICON, this.strings.pageTitle(), pageSummary(), this::openPage));
     }
 
     void openPage() {
@@ -549,8 +549,9 @@ public final class ProviderRows {
     }
 
     private void showPageSummary() {
-        if (this.pageRowSummary != null) {
-            this.pageRowSummary.setText(pageSummary());
+        if (this.pageRowLabels != null) {
+            String summary = pageSummary();
+            this.pageRowLabels.describe(summary, summary);
         }
     }
 
@@ -572,7 +573,7 @@ public final class ProviderRows {
         SettingsStyle style = this.screen.style();
         String text = this.strings.privacyNote();
         TextView note = style.text(text, SettingsStyle.BODY_SP, style.primaryText, null);
-        note.setBackground(style.rounded(style.secondaryContainer, NOTE_RADIUS_DP));
+        note.setBackground(style.rounded(style.tonalContainer, NOTE_RADIUS_DP));
         note.setPadding(style.dp(NOTE_HORIZONTAL_PADDING_DP), style.dp(NOTE_VERTICAL_PADDING_DP),
                 style.dp(NOTE_HORIZONTAL_PADDING_DP), style.dp(NOTE_VERTICAL_PADDING_DP));
         note.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);

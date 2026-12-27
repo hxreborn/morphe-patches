@@ -23,7 +23,9 @@
   <string name="hx_localsend_send_clipboard_off">Send clipboard is off in hxreborn patches</string>
   <string name="hx_localsend_menu_shortcut">hxreborn patches</string>
   <string name="hx_localsend_menu_receiving">Receiving</string>
+  <string name="hx_localsend_menu_summary_receiving">Background receiving, notifications, open prompt</string>
   <string name="hx_localsend_menu_sending">Sending</string>
+  <string name="hx_localsend_menu_summary_sending">Text selection menu, clipboard shortcut</string>
   <string name="hx_localsend_menu_receive_time">Receive time</string>
   <string name="hx_localsend_menu_receive_time_summary">How long one tap on the tile keeps receiving</string>
   <string name="hx_localsend_menu_minutes">%1$d min</string>
@@ -35,6 +37,7 @@
   <string name="hx_patch_description_notify_on_received_files">Shows a notification when a file arrives while LocalSend is closed. Tap it to open the file or press Share.</string>
   <string name="hx_patch_description_keep_received_file_prompt_open">Keeps the Open file prompt on screen after a Quick Save until you close it.</string>
   <string name="hx_localsend_menu_connecting">Connecting</string>
+  <string name="hx_localsend_menu_summary_connecting">Hotspot sharing and network addresses</string>
   <string name="hx_localsend_menu_hotspot">Share over hotspot</string>
   <string name="hx_localsend_menu_hotspot_description">Starts a hotspot and shows a code the other device scans to join</string>
   <string name="hx_localsend_hotspot_title">Share over hotspot</string>

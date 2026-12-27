@@ -10,6 +10,7 @@ package app.morphe.patches.raindrop.misc.upselling
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.hermes.hermesVariantsPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val GO_PRO_ITEM_4_8_1 =
     "34 03 00 41 02 01 00 00 00 89 06 01 3B 0B 03 00 3B 05 03 01 5E 04 05 04 93 01 6E 04 0B 01 04 " +
@@ -30,6 +31,7 @@ val hideUpgradePromotionsPatch = patch(
     description = "Hides the Go Pro entry in Settings.",
 ) {
     compatibleWith(AppCompatibilities.RAINDROP)
+    dependsOn(spoofCertificateHeaderPatch)
 
     dependsOn(
         hermesVariantsPatch(

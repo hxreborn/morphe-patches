@@ -23,6 +23,7 @@ package app.hxreborn.extension.deepseek.voice;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.deepseek.settings.AppliedPatches;
@@ -56,16 +57,17 @@ public final class VoiceRows {
             anyChosen |= setting.isOverridden();
             addRow(card, setting);
         }
-        this.menu.rows().patchStates().report(AppliedPatches.voiceRecordingTimingName(), anyChosen);
+        this.menu.rows().patchStates().report(AppliedPatches.name(AppliedPatches.VOICE_RECORDING_TIMING), anyChosen);
     }
 
     private void addRow(LinearLayout card, VoiceSetting setting) {
         RestartSetting restart = this.menu.setting(setting.preferenceKey, setting.policy, setting::saved);
         String title = MenuStrings.text(this.activity, setting.title.resource, setting.title.english);
-        this.menu.rows()
+        TextView value = this.menu.rows()
             .choiceRow(card, setting.iconName, title,
                     MenuStrings.text(this.activity, setting.description.resource, setting.description.english),
                     label(setting, setting.saved()), restart, (change) -> show(setting, title, change));
+        this.menu.rows().showAsDefault(value, !setting.isOverridden());
     }
 
     private void show(VoiceSetting setting, String title, RestartSetting change) {

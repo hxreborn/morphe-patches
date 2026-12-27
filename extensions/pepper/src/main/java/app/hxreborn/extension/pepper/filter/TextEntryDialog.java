@@ -77,7 +77,6 @@ final class TextEntryDialog {
     private EditText editor(String text, int inputType) {
         EditText editor = new EditText(this.activity);
         editor.setInputType(inputType);
-        editor.setContentDescription(this.title);
         editor.setText(text);
         editor.setSelection(editor.length());
         return editor;

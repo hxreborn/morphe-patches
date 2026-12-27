@@ -198,8 +198,8 @@ public final class PatchesMenuTest {
         Dialog menu = ShadowDialog.getLatestDialog();
 
         Assert.assertTrue(menu.isShowing());
-        Assert.assertNotNull(description(menu.getWindow().getDecorView(), AppliedPatches.UNLOCK_PREMIUM));
-        Assert.assertNotNull(description(menu.getWindow().getDecorView(), AppliedPatches.UNLOCK_CUSTOMIZATIONS));
+        Assert.assertNotNull(rowSwitch(menu.getWindow().getDecorView(), AppliedPatches.UNLOCK_PREMIUM));
+        Assert.assertNotNull(rowSwitch(menu.getWindow().getDecorView(), AppliedPatches.UNLOCK_CUSTOMIZATIONS));
         Assert.assertNotNull(text(menu.getWindow().getDecorView(), "Reset to defaults"));
     }
 
@@ -208,15 +208,14 @@ public final class PatchesMenuTest {
         attachEntry();
         clickEntry();
         Dialog menu = ShadowDialog.getLatestDialog();
-        Switch toggle = (Switch) description(menu.getWindow().getDecorView(), AppliedPatches.UNLOCK_CUSTOMIZATIONS);
+        Switch toggle = rowSwitch(menu.getWindow().getDecorView(), AppliedPatches.UNLOCK_CUSTOMIZATIONS);
 
         toggle.performClick();
         Dialog confirmation = ShadowDialog.getLatestDialog();
 
         Assert.assertFalse(PatchSettings.areCustomizationsUnlocked());
         Assert.assertNotNull(text(confirmation.getWindow().getDecorView(), "Restart required"));
-        Assert
-            .assertNotNull(text(confirmation.getWindow().getDecorView(), "Liftoff must restart to apply the change"));
+        Assert.assertNotNull(text(confirmation.getWindow().getDecorView(), "Liftoff must restart to apply the change"));
         Assert.assertNotNull(text(confirmation.getWindow().getDecorView(), "Later"));
         Assert.assertNotNull(text(confirmation.getWindow().getDecorView(), "Restart"));
     }
@@ -227,7 +226,7 @@ public final class PatchesMenuTest {
         attachEntry();
         clickEntry();
         Dialog menu = ShadowDialog.getLatestDialog();
-        Switch toggle = (Switch) description(menu.getWindow().getDecorView(), AppliedPatches.UNLOCK_PREMIUM);
+        Switch toggle = rowSwitch(menu.getWindow().getDecorView(), AppliedPatches.UNLOCK_PREMIUM);
 
         Assert.assertEquals(HOST_TEXT_COLOR,
                 toggle.getThumbTintList().getColorForState(new int[] { android.R.attr.state_checked }, 0));
@@ -299,7 +298,7 @@ public final class PatchesMenuTest {
         resetRow.performClick();
         Dialog reset = ShadowDialog.getLatestDialog();
         Assert.assertNotNull(text(reset.getWindow().getDecorView(), "Reset to defaults?"));
-        Assert.assertNotNull(text(reset.getWindow().getDecorView(), "Restores every switch to its default"));
+        Assert.assertNotNull(text(reset.getWindow().getDecorView(), "Restores every setting to its default"));
         Assert.assertNotNull(text(reset.getWindow().getDecorView(), "Cancel"));
 
         text(reset.getWindow().getDecorView(), "Reset").performClick();
@@ -380,17 +379,13 @@ public final class PatchesMenuTest {
         return null;
     }
 
-    private static View description(View view, String value) {
-        if (view.getContentDescription() != null && value.contentEquals(view.getContentDescription())) {
-            return view;
-        }
-        if (view instanceof ViewGroup group) {
-            for (int index = 0; index < group.getChildCount(); index++) {
-                View found = description(group.getChildAt(index), value);
-                if (found != null) {
-                    return found;
-                }
+    private static Switch rowSwitch(View menu, String title) {
+        View row = text(menu, title);
+        while (row != null) {
+            if (row instanceof ViewGroup group && group.getChildAt(group.getChildCount() - 1) instanceof Switch) {
+                return (Switch) group.getChildAt(group.getChildCount() - 1);
             }
+            row = (View) row.getParent();
         }
         return null;
     }

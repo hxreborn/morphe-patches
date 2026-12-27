@@ -14,6 +14,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 
 private const val TRACKING_PARAMETER_REGEX = "utm_.*|extras|share_action_id|share_platform"
@@ -24,6 +25,7 @@ val sanitizeSharingLinksPatch = patch(
     description = "Removes utm parameters, your account ID and the share ID from post and alert links.",
 ) {
     compatibleWith(AppCompatibilities.NEXTDOOR)
+    dependsOn(spoofCertificateHeaderPatch)
 
     execute {
         ShareLinkFingerprint.apply {

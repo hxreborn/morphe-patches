@@ -42,7 +42,7 @@ public final class InstructionsRow {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.customInstructionsName();
+        String name = AppliedPatches.name(AppliedPatches.CUSTOM_INSTRUCTIONS);
         String saved = CustomInstructions.saved();
         menu.rows().patchStates().report(name, !saved.isEmpty());
         RestartSetting setting = menu.setting(PatchSettings.CUSTOM_INSTRUCTIONS, RestartPolicy.LIVE,
@@ -50,7 +50,8 @@ public final class InstructionsRow {
         String title = MenuStrings.patchName(activity, name);
         TextView value = menu.rows()
             .valueActionRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.customInstructionsDescription()),
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.description(AppliedPatches.CUSTOM_INSTRUCTIONS)),
                     () -> new InstructionsDialog(activity, menu.style()).show(title, () -> {
                         refresh.run();
                         setting.changed();
@@ -59,6 +60,7 @@ public final class InstructionsRow {
                 : CustomInstructions.summary(saved));
         value.setSingleLine(true);
         value.setEllipsize(TextUtils.TruncateAt.END);
+        menu.rows().showAsDefault(value, saved.isEmpty());
     }
 
 }

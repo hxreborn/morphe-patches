@@ -39,35 +39,36 @@ public final class PatchSettings {
     }
 
     public static boolean isAdsHidden() {
-        return isFeatureEnabled(AppliedPatches.hideAds(), AppliedPatches.HIDE_ADS);
+        return isFeatureEnabled(AppliedPatches.isApplied("hideAds"), AppliedPatches.HIDE_ADS);
     }
 
     public static boolean isPromotionsHidden() {
-        return isFeatureEnabled(AppliedPatches.hidePromotions(), AppliedPatches.HIDE_PROMOTIONS);
+        return isFeatureEnabled(AppliedPatches.isApplied("hidePromotions"), AppliedPatches.HIDE_PROMOTIONS);
     }
 
     public static boolean isHomeShortcutsHidden() {
-        return isFeatureEnabled(AppliedPatches.hideHomeShortcuts(), AppliedPatches.HIDE_HOME_SHORTCUTS);
+        return isFeatureEnabled(AppliedPatches.isApplied("hideHomeShortcuts"), AppliedPatches.HIDE_HOME_SHORTCUTS);
     }
 
     public static boolean isVideoRecommendationsHidden() {
-        return isFeatureEnabled(AppliedPatches.hideVideoRecommendations(), AppliedPatches.HIDE_VIDEO_RECOMMENDATIONS);
+        return isFeatureEnabled(AppliedPatches.isApplied("hideVideoRecommendations"),
+                AppliedPatches.HIDE_VIDEO_RECOMMENDATIONS);
     }
 
     public static boolean isPremiumUnlocked() {
-        return isFeatureEnabled(AppliedPatches.unlockPremium(), AppliedPatches.UNLOCK_PREMIUM);
+        return isFeatureEnabled(AppliedPatches.isApplied("unlockPremium"), AppliedPatches.UNLOCK_PREMIUM);
     }
 
     public static boolean isRecentPanelRemoved() {
-        return isFeatureEnabled(AppliedPatches.removeRecentPanel(), AppliedPatches.REMOVE_RECENT_PANEL);
+        return isFeatureEnabled(AppliedPatches.isApplied("removeRecentPanel"), AppliedPatches.REMOVE_RECENT_PANEL);
     }
 
     public static boolean isBackupCountShown() {
-        return isFeatureEnabled(AppliedPatches.showBackupCount(), AppliedPatches.SHOW_BACKUP_COUNT);
+        return isFeatureEnabled(AppliedPatches.isApplied("showBackupCount"), AppliedPatches.SHOW_BACKUP_COUNT);
     }
 
     public static boolean isOriginalDateSorted() {
-        return isFeatureEnabled(AppliedPatches.sortByOriginalDate(), AppliedPatches.SORT_BY_ORIGINAL_DATE);
+        return isFeatureEnabled(AppliedPatches.isApplied("sortByOriginalDate"), AppliedPatches.SORT_BY_ORIGINAL_DATE);
     }
 
     public static long promotionAutoShow(long configured) {
@@ -108,11 +109,9 @@ public final class PatchSettings {
     }
 
     @SuppressLint("ApplySharedPref")
-    public static void setEnabled(String key, boolean enabled) {
+    public static boolean setEnabled(String key, boolean enabled) {
         SharedPreferences preferences = preferences();
-        if (preferences != null) {
-            preferences.edit().putBoolean(key, enabled).commit();
-        }
+        return preferences != null && preferences.edit().putBoolean(key, enabled).commit();
     }
 
     @SuppressLint("ApplySharedPref")

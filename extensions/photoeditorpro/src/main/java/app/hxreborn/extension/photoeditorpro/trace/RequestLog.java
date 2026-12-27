@@ -40,8 +40,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import app.hxreborn.extension.photoeditorpro.settings.PatchPanel;
-import app.hxreborn.extension.photoeditorpro.settings.PatchesSettingsRows;
 import app.hxreborn.extension.photoeditorpro.settings.PatchesSettingsStyle;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 public final class RequestLog {
 
@@ -123,7 +123,7 @@ public final class RequestLog {
     }
 
     private static View emptyState(Activity activity) {
-        PatchesSettingsRows rows = new PatchesSettingsRows(activity, new PatchesSettingsStyle(activity));
+        SettingsRows rows = new SettingsRows(activity, new PatchesSettingsStyle(activity));
         LinearLayout card = rows.card();
         rows.patchRow(card, PatchPanel.ICON_AI_REQUESTS, summary(), null);
         return card;

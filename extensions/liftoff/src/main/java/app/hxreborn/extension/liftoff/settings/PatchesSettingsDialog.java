@@ -39,7 +39,7 @@ import app.hxreborn.extension.liftoff.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
-import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 
 @SuppressWarnings({ "deprecation", "NullableProblems" })
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements View.OnAttachStateChangeListener {
@@ -98,33 +98,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
 
     @Override
     protected View createContent() {
-        LinearLayout column = new LinearLayout(this.activity);
-        column.setOrientation(LinearLayout.VERTICAL);
-        int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
-        column.setPadding(inset, 0, inset, inset);
-
-        LinearLayout features = this.rows.card();
-        if (AppliedPatches.unlockPremium()) {
-            this.rows.patchSwitchRow(features, AppliedPatches.UNLOCK_PREMIUM_ICON, AppliedPatches.unlockPremiumName(),
-                    AppliedPatches.unlockPremiumDescription(), PatchSettings.isEnabled(AppliedPatches.UNLOCK_PREMIUM),
-                    setting(AppliedPatches.UNLOCK_PREMIUM, RestartPolicy.REQUIRED,
-                            () -> PatchSettings.isEnabled(AppliedPatches.UNLOCK_PREMIUM)),
-                    (enabled) -> PatchSettings.setEnabled(AppliedPatches.UNLOCK_PREMIUM, enabled));
+        SectionCards<LiftoffSection> cards = new SectionCards<>(this, LiftoffSection.class);
+        for (LiftoffSwitch patchSwitch : LiftoffSwitch.values()) {
+            cards.addSwitch(LiftoffSection.FEATURES, patchSwitch);
         }
-        if (AppliedPatches.unlockCustomizations()) {
-            this.rows.patchSwitchRow(features, AppliedPatches.UNLOCK_CUSTOMIZATIONS_ICON,
-                    AppliedPatches.unlockCustomizationsName(), AppliedPatches.unlockCustomizationsDescription(),
-                    PatchSettings.isEnabled(AppliedPatches.UNLOCK_CUSTOMIZATIONS),
-                    setting(AppliedPatches.UNLOCK_CUSTOMIZATIONS, RestartPolicy.REQUIRED,
-                            () -> PatchSettings.isEnabled(AppliedPatches.UNLOCK_CUSTOMIZATIONS)),
-                    (enabled) -> PatchSettings.setEnabled(AppliedPatches.UNLOCK_CUSTOMIZATIONS, enabled));
-        }
-        addSection(column, "Features", features);
-
-        column.addView(this.rows.resetButton(() -> confirmReset(PatchSettings::resetToDefaults,
-                () -> refreshContent(this.scroll), this::requestRestartIfPending)));
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+        return createSectionedContent(cards.sections(), () -> confirmReset(PatchSettings::resetToDefaults));
     }
 
     @Override
@@ -135,14 +113,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     @Override
     public SettingsRows rows() {
         return this.rows;
-    }
-
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(this.rows.sectionHeader(title));
-        column.addView(card);
     }
 
     @Override

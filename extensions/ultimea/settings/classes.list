@@ -16,7 +16,6 @@ app/hxreborn/extension/ultimea/PatchSettings
 app/hxreborn/extension/ultimea/settings/PatchesMenu
 app/hxreborn/extension/ultimea/settings/PatchesMenu$1
 app/hxreborn/extension/ultimea/settings/PatchesSettingsActivity
-app/hxreborn/extension/ultimea/settings/SettingsRows
 app/hxreborn/extension/ultimea/settings/SettingsStyle
 app/hxreborn/extension/ultimea/settings/UltimeaApplication
 app/hxreborn/extension/ultimea/controls/ReadbackCallbacks
@@ -77,3 +76,5 @@ app/hxreborn/extension/ultimea/equalizer/ui/RemoteAdjustment
 app/hxreborn/extension/ultimea/equalizer/ui/RemoteControls
 app/hxreborn/extension/ultimea/equalizer/SoundCallback
 app/hxreborn/extension/ultimea/equalizer/SoundState
+app/hxreborn/extension/ultimea/settings/SettingSection
+app/hxreborn/extension/ultimea/settings/PatchToggle

@@ -109,7 +109,7 @@ internal val patchesSettingsPatch = patch {
                 "remove_deleted_message_notices" to "speaker_notes_off",
                 "keep_deleted_messages" to "restore_from_trash",
                 "keep_edit_history" to "history",
-                "chat_backup_to_file" to "archive", "auto_backup_last" to "event_available",
+                "chat_backup_to_file" to "archive", "auto_backup_interval" to "event_available",
                 "export" to "upload", "import" to "download", "clear" to "delete",
                 "hide_image_remix" to "wand_stars",
                 "remove_list_gaps" to "vertical_align_center",
@@ -134,7 +134,7 @@ internal val patchesSettingsPatch = patch {
                 "start_folder" to "drive_file_move",
                 "save_disappearing_media" to "timer_off",
                 "disappearing_media_privacy" to "hourglass_disabled",
-                "reset" to "restart_alt", "patches" to "patches",
+                "patches" to "patches",
                 "back" to "arrow_back",
             ) + (FLOATING_BAR_ICONS + listOf("tune", "blur", "opacity", "labels", "style")).associateWith { it }
             icons.forEach { (target, source) ->

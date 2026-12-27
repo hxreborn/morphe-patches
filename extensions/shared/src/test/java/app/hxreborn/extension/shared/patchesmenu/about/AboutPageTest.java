@@ -50,12 +50,12 @@ public final class AboutPageTest {
     }
 
     @Test
-    public void showsPatchStatusLinksAndKofi() {
+    public void showsPatchRowsAndLinks() {
         List<String> texts = AboutFixtures.visibleTexts(page());
 
         Assertions.assertThat(texts)
-            .contains("About", "hxreborn patches", "Patch status", "2 of 4 applied", "Links", "GitHub", "Changelog",
-                    "Report a bug", "Support on Ko-fi");
+            .contains("About", "hxreborn patches", "Patch status", "2 of 4 applied", "Changelog", "Report a bug",
+                    "Links", "GitHub", "Support development", "Made by hxreborn");
     }
 
     @Test
@@ -79,7 +79,27 @@ public final class AboutPageTest {
     }
 
     @Test
-    public void reportABugTileOpensTheDialog() {
+    public void changelogRowOpensTheChangelogPage() {
+        Shadows.shadowOf(this.activity.getApplication()).grantPermissions(Manifest.permission.INTERNET);
+        View page = page();
+
+        AboutFixtures.clickableWithText(page, "Changelog").performClick();
+
+        Assertions.assertThat(this.host.menu.pages).hasSize(1);
+        Assertions.assertThat(AboutFixtures.visibleTexts(this.host.menu.pages.get(0))).contains("Changelog");
+    }
+
+    @Test
+    public void licenseRowOpensTheLicensePage() {
+        View page = page();
+
+        AboutFixtures.clickableWithText(page, "License").performClick();
+
+        Assertions.assertThat(this.host.menu.pages).hasSize(1);
+    }
+
+    @Test
+    public void reportABugRowOpensTheDialog() {
         View page = page();
 
         AboutFixtures.clickableWithText(page, "Report a bug").performClick();
@@ -88,12 +108,13 @@ public final class AboutPageTest {
     }
 
     @Test
-    public void linkTilesOpenTheirAddresses() {
+    public void linksOpenTheirAddressesWithoutInternetAccess() {
         View page = page();
 
-        Assertions.assertThat(openedBy(page, "GitHub")).isEqualTo(AboutLinks.GITHUB_URL);
         Assertions.assertThat(openedBy(page, "Changelog")).isEqualTo(AboutLinks.CHANGELOG_URL);
-        Assertions.assertThat(openedBy(page, "Support on Ko-fi")).isEqualTo(AboutLinks.KOFI_URL);
+        Assertions.assertThat(openedBy(page, "GitHub")).isEqualTo(AboutLinks.GITHUB_URL);
+        Assertions.assertThat(openedBy(page, "Support development")).isEqualTo(AboutLinks.KOFI_URL);
+        Assertions.assertThat(openedBy(page, "Made by hxreborn")).isEqualTo(AboutLinks.AUTHOR_URL);
     }
 
     @Test

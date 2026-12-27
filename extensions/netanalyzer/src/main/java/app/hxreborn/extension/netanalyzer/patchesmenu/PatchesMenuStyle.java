@@ -43,6 +43,8 @@ final class PatchesMenuStyle extends SettingsStyle {
 
     private static final float TITLE_SIZE_SP = 16f;
 
+    private static final float HEADLINE_MIN_SIZE_SP = 22f;
+
     private static final List<Map.Entry<String, String>> MENU_ICONS = Collections
         .unmodifiableList(Arrays.asList(icon("Bonjour Browser", MaterialIcons.LAN),
                 icon("Channel Usage", MaterialIcons.WIFI_CHANNEL), icon("LAN Scan History", MaterialIcons.HISTORY),
@@ -65,6 +67,9 @@ final class PatchesMenuStyle extends SettingsStyle {
 
     @Override
     public TextView text(String value, float sizeSp, int color, Typeface typeface) {
+        if (sizeSp >= HEADLINE_MIN_SIZE_SP) {
+            return super.text(value, sizeSp, color, typeface);
+        }
         HostScreenActivity.TextStyle textStyle = (sizeSp >= TITLE_SIZE_SP) ? HostScreenActivity.BODY_LARGE
                 : (typeface != null) ? HostScreenActivity.TITLE_SMALL : HostScreenActivity.BODY_MEDIUM;
         return hostText(this.context, value, textStyle, color);

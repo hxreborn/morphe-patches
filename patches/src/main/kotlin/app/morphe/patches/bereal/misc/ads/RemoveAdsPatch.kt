@@ -10,6 +10,7 @@ package app.morphe.patches.bereal.misc.ads
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
@@ -88,10 +89,12 @@ val removeAdsPatch: Patch = patch(
 
         replaceSponsoredStub(feedPostEntries.map { it.classDef })
 
-        val adsConfigType = AdsInFeedConfigToStringFingerprint.match().classDef.type
-        serverFeedAdsRequestFingerprint(adsConfigType).method.apply {
-            val adsConfig = parameterRegister(parameterTypes.indexOfFirst { it.toString() == adsConfigType })
-            addInstructions(0, "const/4 $adsConfig, 0x0")
+        if (packageMetadata.versionName == "3.101.1") {
+            val adsConfigType = AdsInFeedConfigToStringFingerprint.match().classDef.type
+            serverFeedAdsRequestFingerprint(adsConfigType).method.apply {
+                val adsConfig = parameterRegister(parameterTypes.indexOfFirst { it.toString() == adsConfigType })
+                addInstructions(0, "const/4 $adsConfig, 0x0")
+            }
         }
     }
 }

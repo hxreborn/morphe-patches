@@ -5,11 +5,13 @@ app/hxreborn/extension/shared/glass/FloatingNavigationView
 app/hxreborn/extension/shared/glass/GlassBackdrop
 app/hxreborn/extension/shared/glass/GlassBackground
 app/hxreborn/extension/shared/glass/GlassLens
+app/hxreborn/extension/shared/glass/GlassPreset
 app/hxreborn/extension/shared/glass/GlassPreview
 app/hxreborn/extension/shared/glass/GlassRim
 app/hxreborn/extension/shared/glass/GlassSetting
 app/hxreborn/extension/shared/glass/GlassShaders
 app/hxreborn/extension/shared/glass/GlassSurface
+app/hxreborn/extension/shared/glass/IntChoice
 app/hxreborn/extension/shared/glass/LabelsMode
 app/hxreborn/extension/shared/glass/LabelsSetting
 app/hxreborn/extension/shared/glass/LensLayer
@@ -24,3 +26,5 @@ app/hxreborn/extension/shared/glass/TabBadges
 app/hxreborn/extension/shared/glass/TabIndicator
 app/hxreborn/extension/shared/glass/TabLens
 app/hxreborn/extension/shared/glass/TabRowFactory
+app/hxreborn/extension/shared/glass/TintColor
+app/hxreborn/extension/shared/glass/TintSetting

@@ -33,11 +33,11 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.redreader.PatchSettings;
-import app.hxreborn.extension.redreader.filter.FilterField;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
@@ -46,25 +46,13 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private static final int EDITOR_MAX_LINES = 12;
 
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
-
-    private static final String TITLE_ICON = "hx_redreader_ic_title";
-
-    private static final String SUBREDDIT_ICON = "hx_redreader_ic_forum";
-
-    private static final String FLAIR_ICON = "hx_redreader_ic_label";
-
-    private static final String AUTHOR_ICON = "hx_redreader_ic_person";
-
-    private static final String DOMAIN_ICON = "hx_redreader_ic_link";
+    private static final String RESET_ALSO_DELETES = "Also deletes your filter rules";
 
     private SettingsStyle style;
 
-    private SettingsRows rows;
-
-    private void editRules(String title, FilterField field, String note, RestartSetting change) {
+    private void editRules(FilterRow row, RestartSetting change) {
         EditText input = new EditText(this);
-        input.setText(PatchSettings.value(field));
+        input.setText(PatchSettings.value(row.field));
         input.setTextColor(this.style.primaryText);
         input.setMinLines(EDITOR_MIN_LINES);
         input.setMaxLines(EDITOR_MAX_LINES);
@@ -76,11 +64,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         content.setOrientation(LinearLayout.VERTICAL);
         int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
         content.setPadding(inset, 0, inset, 0);
-        content.addView(
-                this.style.text(note + " Refresh the feed after saving",
-                        SettingsStyle.BODY_SP, this.style.secondaryText, null));
+        content.addView(this.style.text(row.note + " Refresh the feed after saving", SettingsStyle.BODY_SP,
+                this.style.secondaryText, null));
         content.addView(input);
-        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(title)
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(row.title)
             .setView(content)
             .setNegativeButton("Cancel", null)
             .setPositiveButton("Save", null)
@@ -90,7 +77,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener((view) -> {
                 String value = input.getText().toString();
                 try {
-                    PatchSettings.save(field, value);
+                    PatchSettings.save(row.field, value);
                     dialog.dismiss();
                     change.changed();
                 } catch (IllegalArgumentException ex) {
@@ -118,16 +105,14 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     @Override
-    protected app.hxreborn.extension.shared.patchesmenu.SettingsRows createRows(
-            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
-        this.rows = new SettingsRows(this, this.style);
-        return this.rows;
-    }
-
-    @Override
     protected boolean resetToDefaults() {
         PatchSettings.resetToDefaults();
         return true;
+    }
+
+    @Override
+    protected String resetAlsoDeletes() {
+        return RESET_ALSO_DELETES;
     }
 
     @Override
@@ -142,26 +127,11 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected View createContent() {
-        LinearLayout column = new LinearLayout(this);
-        column.setOrientation(LinearLayout.VERTICAL);
-        int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
-        column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
-        LinearLayout filters = this.rows.card();
-        addFilterRow(filters, TITLE_ICON, "Title keywords", "Filters posts with matching title words",
-                FilterField.TITLE, "Matches ignore case.");
-        addFilterRow(filters, SUBREDDIT_ICON, "Subreddit filters", "Filters posts from matching subreddits",
-                FilterField.SUBREDDIT, "Matches ignore case. Subreddit names match exactly.");
-        addFilterRow(filters, FLAIR_ICON, "Post flair filters", "Filters posts with matching flair text",
-                FilterField.FLAIR, "Matches ignore case.");
-        addFilterRow(filters, AUTHOR_ICON, "Author filters", "Filters posts from matching usernames",
-                FilterField.AUTHOR, "Matches ignore case. Usernames match exactly, with or without u/.");
-        addFilterRow(filters, DOMAIN_ICON, "Link domain filters", "Filters posts linking to matching domains",
-                FilterField.DOMAIN, "Matches ignore case. A domain also matches its subdomains.");
-        column.addView(this.rows.sectionHeader("Feed"));
-        column.addView(filters);
-        column.addView(this.rows.resetButton(this::confirmReset));
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+        SectionCards<RedreaderSection> cards = new SectionCards<>(this, RedreaderSection.class);
+        for (FilterRow row : FilterRow.values()) {
+            addFilterRow(cards.card(RedreaderSection.FEED), row);
+        }
+        return createSectionedContent(cards.sections(), this::confirmReset);
     }
 
     @Override
@@ -177,10 +147,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         return null;
     }
 
-    private void addFilterRow(LinearLayout card, String iconName, String title, String description,
-            FilterField field, String note) {
-        RestartSetting setting = setting(field.key(), RestartPolicy.LIVE, () -> PatchSettings.value(field));
-        this.rows.pageRow(card, iconName, title, description, () -> editRules(title, field, note, setting));
+    private void addFilterRow(LinearLayout card, FilterRow row) {
+        RestartSetting setting = setting(row.field.key(), RestartPolicy.LIVE, () -> PatchSettings.value(row.field));
+        rows().pageRow(card, row.iconName, row.title, row.description, () -> editRules(row, setting));
     }
 
     @Override

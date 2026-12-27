@@ -47,6 +47,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
+import android.view.accessibility.AccessibilityEvent;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -58,6 +59,7 @@ import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
+import app.hxreborn.extension.shared.patchesmenu.SwitchRowAccessibility;
 
 @TargetApi(Build.VERSION_CODES.Q)
 @SuppressLint("UseRequiresApi")
@@ -158,10 +160,11 @@ public abstract class HostScreenActivity extends Activity {
         }
         root.setOnApplyWindowInsetsListener((view, insets) -> {
             Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
-            view.setPadding(bars.left, bars.top, bars.right, 0);
+            final int keyboard = insets.getInsets(WindowInsets.Type.ime()).bottom;
+            view.setPadding(bars.left, bars.top, bars.right, keyboard);
             View content = root.getChildAt(root.getChildCount() - 1);
             content.setPadding(content.getPaddingLeft(), content.getPaddingTop(), content.getPaddingRight(),
-                    bars.bottom);
+                    (keyboard > 0) ? 0 : bars.bottom);
             return WindowInsets.CONSUMED;
         });
     }
@@ -347,7 +350,12 @@ public abstract class HostScreenActivity extends Activity {
         row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         final MaterialSwitch toggle = new MaterialSwitch(this, this.palette);
         toggle.setChecked(checked);
-        toggle.setListener(listener);
+        toggle.setListener((enabled) -> {
+            listener.onChanged(enabled);
+            row.sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);
+        });
+        toggle.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        row.setAccessibilityDelegate(new SwitchRowAccessibility());
         final LinearLayout.LayoutParams toggleParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         toggleParams.setMarginStart(dp(SWITCH_GAP_DP));
@@ -404,6 +412,7 @@ public abstract class HostScreenActivity extends Activity {
             final boolean active = i == selected;
             ((GradientDrawable) segment.getBackground()).setColor(active ? this.palette.accent : Color.TRANSPARENT);
             segment.setTextColor(active ? this.palette.onAccent : this.palette.accent);
+            segment.setSelected(active);
         }
     }
 

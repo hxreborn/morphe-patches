@@ -35,14 +35,14 @@ import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.showly.PatchSettings;
 import app.hxreborn.extension.showly.navigation.NavigationBarPreview;
 import app.hxreborn.extension.showly.navigation.NavigationBarSetting;
 
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
-
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
 
     private static final String FLOATING_NAVIGATION_BAR_PATCH = "floatingNavigationBar";
 
@@ -59,8 +59,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static volatile int hostNightMode = Configuration.UI_MODE_NIGHT_UNDEFINED;
 
     private SettingsStyle style;
-
-    private SettingsRows rows;
 
     static void open(Context host) {
         hostNightMode = host.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
@@ -95,19 +93,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected View createContent() {
-        LinearLayout column = new LinearLayout(this);
-        column.setOrientation(LinearLayout.VERTICAL);
-        column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
-                this.style.dp(CONTENT_BOTTOM_PADDING_DP));
-
-        LinearLayout navigation = this.rows.card();
-        addFloatingNavigationBarRows(navigation);
-        addSection(column, "Interface", navigation);
-
-        column.addView(this.rows.resetButton(this::confirmReset));
-
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+        SectionCards<ShowlySection> cards = new SectionCards<>(this, ShowlySection.class);
+        addFloatingNavigationBarRows(cards.card(ShowlySection.INTERFACE));
+        return createSectionedContent(cards.sections(), this::confirmReset);
     }
 
     @Override
@@ -120,20 +108,16 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (name == null) {
             return;
         }
-        boolean enabled = PatchSettings.isFloatingNavigationBarEnabled(this);
-        this.rows.patchSwitchRow(card, FLOATING_NAVIGATION_BAR_ICON, name,
-                AppliedPatches.description(FLOATING_NAVIGATION_BAR_PATCH), enabled,
+        rows().patchSwitchRow(card, FLOATING_NAVIGATION_BAR_ICON, name,
+                AppliedPatches.description(FLOATING_NAVIGATION_BAR_PATCH),
+                PatchSettings.isFloatingNavigationBarEnabled(this),
                 setting(PatchSettings.FLOATING_NAVIGATION_BAR, RestartPolicy.ON_LEAVE,
                         () -> PatchSettings.isFloatingNavigationBarEnabled(this)),
-                (checked) -> {
-                    PatchSettings.setFloatingNavigationBarEnabled(this, checked);
-                    refreshContent();
-                });
-        if (enabled) {
-            this.rows.pageRow(card, NAVIGATION_BAR_ICON, NavigationBarPage.TITLE, NavigationBarPage.SUMMARY,
-                    this::openNavigationBar);
-        }
-        this.rows.switchRow(card, GLASS_SEARCH_BAR_ICON, GLASS_SEARCH_BAR_TITLE, GLASS_SEARCH_BAR_DESCRIPTION,
+                (checked) -> PatchSettings.setFloatingNavigationBarEnabled(this, checked));
+        View floatingBarSwitch = SettingsRows.lastRow(card);
+        NavigationBarPage.addRow(this, card, floatingBarSwitch, NAVIGATION_BAR_ICON,
+                List.of(NavigationBarSetting.values()), this::openNavigationBar);
+        rows().switchRow(card, GLASS_SEARCH_BAR_ICON, GLASS_SEARCH_BAR_TITLE, GLASS_SEARCH_BAR_DESCRIPTION,
                 PatchSettings.isGlassSearchBarEnabled(this),
                 setting(PatchSettings.GLASS_SEARCH_BAR, RestartPolicy.ON_LEAVE,
                         () -> PatchSettings.isGlassSearchBarEnabled(this)),
@@ -142,18 +126,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private void openNavigationBar() {
         new NavigationBarPage.Builder(this).style(this.style)
-            .rows(this.rows)
+            .rows(rows())
             .preview(NavigationBarPreview.create(this))
             .glassSettings(List.of(NavigationBarSetting.values()))
             .open();
-    }
-
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(this.rows.sectionHeader(title));
-        column.addView(card);
     }
 
     @Override
@@ -164,13 +140,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     protected app.hxreborn.extension.shared.patchesmenu.SettingsStyle createStyle() {
         this.style = new SettingsStyle(this);
         return this.style;
-    }
-
-    @Override
-    protected app.hxreborn.extension.shared.patchesmenu.SettingsRows createRows(
-            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
-        this.rows = new SettingsRows(this, this.style);
-        return this.rows;
     }
 
     @Override

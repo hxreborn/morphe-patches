@@ -11,3 +11,5 @@ app/hxreborn/extension/duolingo/settings/SettingsRows$1
 app/hxreborn/extension/duolingo/settings/SettingsStyle
 app/hxreborn/extension/duolingo/settings/SettingsStyle$Toggle
 app/hxreborn/extension/duolingo/settings/SettingsStyle$Toggle$1
+app/hxreborn/extension/duolingo/settings/PatchSetting
+app/hxreborn/extension/duolingo/settings/SettingSection

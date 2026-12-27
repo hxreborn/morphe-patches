@@ -32,6 +32,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import app.hxreborn.extension.shared.loading.LoadingIndicatorView;
+import app.hxreborn.extension.shared.patchesmenu.PageRoutes;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
@@ -46,6 +47,8 @@ import app.hxreborn.extension.shared.patchesmenu.update.UpdateCheck;
 final class ChangelogPage extends LinearLayout implements CheckListener<ChangelogResult> {
 
     static final String TITLE = "Changelog";
+
+    static final String ROUTE = "changelog";
 
     static final String LOADING_DESCRIPTION = "Loading the changelog";
 
@@ -114,7 +117,9 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
             AboutLinks.openUrl(content.host.activity(), AboutLinks.CHANGELOG_URL);
             return;
         }
-        content.host.menu().openPage(create(content, content.check));
+        View page = create(content, content.check);
+        PageRoutes.page(page, ROUTE);
+        content.host.menu().openPage(page);
     }
 
     static View create(AboutContent content, UpdateCheck check) {
@@ -216,7 +221,7 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
     }
 
     private View changeRow(ChangeEntry change) {
-        LinearLayout row = ChangeChip.item(getContext(), this.style, change);
+        LinearLayout row = ChangeChip.row(getContext(), this.style, this.style.tonalContainer, change);
         row.setMinimumHeight(this.style.dp(ROW_MIN_HEIGHT_DP));
         row.setPadding(this.style.dp(ROW_HORIZONTAL_PADDING_DP), this.style.dp(ROW_VERTICAL_PADDING_DP),
                 this.style.dp(ROW_HORIZONTAL_PADDING_DP), this.style.dp(ROW_VERTICAL_PADDING_DP));

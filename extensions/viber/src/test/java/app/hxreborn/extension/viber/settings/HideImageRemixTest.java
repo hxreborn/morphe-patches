@@ -56,13 +56,13 @@ public final class HideImageRemixTest {
 
     @Test
     public void showImageRemixWhenSwitchedOff() {
-        PatchSettings.setEnabled(PatchSetting.HIDE_IMAGE_REMIX.key, false);
+        PatchSettings.setEnabled(PatchSetting.HIDE_IMAGE_REMIX.id, false);
         Assert.assertFalse(PatchSettings.hideImageRemix());
     }
 
     @Test
     public void restoreDefaultsHidesImageRemixAgain() {
-        PatchSettings.setEnabled(PatchSetting.HIDE_IMAGE_REMIX.key, false);
+        PatchSettings.setEnabled(PatchSetting.HIDE_IMAGE_REMIX.id, false);
         PatchSettings.resetToDefaults();
         Assert.assertTrue(PatchSettings.hideImageRemix());
     }
@@ -72,8 +72,8 @@ public final class HideImageRemixTest {
     public static final class AppliedImageRemix {
 
         @Implementation
-        public static boolean hideImageRemix() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "hideImageRemix".equals(key) ? "hideImageRemix" : null;
         }
 
     }

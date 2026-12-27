@@ -20,13 +20,28 @@
  */
 package app.hxreborn.extension.ultimea.settings;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 @SuppressWarnings("unused")
 public final class AppliedPatches {
 
-    private static final List<String> KEYS = List.of("disableTracking", "removeDistractions", "removePopups",
-            "stopFirmwareReminders", "xupmix", "fineEqualizer", "localEqualizerPresets", "accentColor", "darkTheme");
+    public static final String REMOVE_DISTRACTIONS = "removeDistractions";
+
+    public static final String REMOVE_POPUPS = "removePopups";
+
+    public static final String STOP_FIRMWARE_REMINDERS = "stopFirmwareReminders";
+
+    public static final String FINE_EQUALIZER = "fineEqualizer";
+
+    public static final String LOCAL_EQUALIZER_PRESETS = "localEqualizerPresets";
+
+    public static final String ACCENT_COLOR = "accentColor";
+
+    private static final List<String> KEYS = Collections
+        .unmodifiableList(Arrays.asList("disableTracking", REMOVE_DISTRACTIONS, REMOVE_POPUPS, STOP_FIRMWARE_REMINDERS,
+                "xupmix", FINE_EQUALIZER, LOCAL_EQUALIZER_PRESETS, ACCENT_COLOR, "darkTheme"));
 
     private AppliedPatches() {
     }
@@ -35,56 +50,20 @@ public final class AppliedPatches {
         return null;
     }
 
-    static List<String> keys() {
+    public static List<String> keys() {
         return KEYS;
     }
 
-    static String name(String key) {
+    public static boolean isApplied(String key) {
+        return name(key) != null;
+    }
+
+    public static String name(String key) {
         return metadata(key, false);
     }
 
     public static boolean disableTracking() {
-        return metadata("disableTracking", false) != null;
-    }
-
-    public static boolean removeDistractions() {
-        return metadata("removeDistractions", false) != null;
-    }
-
-    public static String removeDistractionsName() {
-        return metadata("removeDistractions", false);
-    }
-
-    public static boolean removePopups() {
-        return metadata("removePopups", false) != null;
-    }
-
-    public static String removePopupsName() {
-        return metadata("removePopups", false);
-    }
-
-    public static boolean stopFirmwareReminders() {
-        return metadata("stopFirmwareReminders", false) != null;
-    }
-
-    public static String stopFirmwareRemindersName() {
-        return metadata("stopFirmwareReminders", false);
-    }
-
-    public static boolean xupmix() {
-        return metadata("xupmix", false) != null;
-    }
-
-    public static boolean fineEqualizer() {
-        return metadata("fineEqualizer", false) != null;
-    }
-
-    public static boolean localEqualizerPresets() {
-        return metadata("localEqualizerPresets", false) != null;
-    }
-
-    public static boolean accentColor() {
-        return metadata("accentColor", false) != null;
+        return isApplied("disableTracking");
     }
 
 }

@@ -64,7 +64,7 @@ public final class RemoveDeletedMessageNoticesTest {
 
     @Test
     public void keepNoticesWhenSwitchedOff() {
-        PatchSettings.setEnabled(PatchSetting.REMOVE_DELETED_MESSAGE_NOTICES.key, false);
+        PatchSettings.setEnabled(PatchSetting.REMOVE_DELETED_MESSAGE_NOTICES.id, false);
         Assert.assertFalse(PatchSettings.removeDeletedMessageNotices());
         Assert.assertEquals(NOTICE_MIME, PatchSettings.deletedMessageMime(NOTICE_MIME));
         Assert.assertEquals("Message deleted", PatchSettings.deletedMessageBody("Message deleted"));
@@ -74,15 +74,15 @@ public final class RemoveDeletedMessageNoticesTest {
 
     @Test
     public void removeNoticesAgainWhenSwitchedBackOn() {
-        PatchSettings.setEnabled(PatchSetting.REMOVE_DELETED_MESSAGE_NOTICES.key, false);
-        PatchSettings.setEnabled(PatchSetting.REMOVE_DELETED_MESSAGE_NOTICES.key, true);
+        PatchSettings.setEnabled(PatchSetting.REMOVE_DELETED_MESSAGE_NOTICES.id, false);
+        PatchSettings.setEnabled(PatchSetting.REMOVE_DELETED_MESSAGE_NOTICES.id, true);
         Assert.assertEquals(SILENT_MIME, PatchSettings.deletedMessageMime(NOTICE_MIME));
         Assert.assertEquals("", PatchSettings.deletedMessageBody("Message deleted"));
     }
 
     @Test
     public void restoreDefaultsRemovesNotices() {
-        PatchSettings.setEnabled(PatchSetting.REMOVE_DELETED_MESSAGE_NOTICES.key, false);
+        PatchSettings.setEnabled(PatchSetting.REMOVE_DELETED_MESSAGE_NOTICES.id, false);
         PatchSettings.resetToDefaults();
         Assert.assertTrue(PatchSettings.removeDeletedMessageNotices());
     }
@@ -92,8 +92,8 @@ public final class RemoveDeletedMessageNoticesTest {
     public static final class AppliedDeletedMessages {
 
         @Implementation
-        public static boolean removeDeletedMessageNotices() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "removeDeletedMessageNotices".equals(key) ? "removeDeletedMessageNotices" : null;
         }
 
     }

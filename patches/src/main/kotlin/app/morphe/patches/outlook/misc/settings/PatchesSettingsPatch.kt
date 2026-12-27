@@ -53,7 +53,6 @@ private val ICON_RESOURCES = arrayOf(
     "hx_outlook_ic_copilot.xml",
     "hx_outlook_ic_navigation.xml",
     "hx_outlook_ic_progress_activity.xml",
-    "hx_outlook_ic_reset.xml",
     "hx_outlook_ic_search.xml",
     "hx_outlook_ic_shortcut.xml",
     "hx_outlook_ic_templates.xml",

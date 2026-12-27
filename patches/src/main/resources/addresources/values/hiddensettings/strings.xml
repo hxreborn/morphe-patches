@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="hx_hiddensettings_menu_appearance">Appearance</string>
+  <string name="hx_hiddensettings_menu_summary_appearance">AMOLED theme and surface colors</string>
   <string name="hx_hiddensettings_menu_amoled_description">Makes dark mode pure black</string>
   <string name="hx_hiddensettings_menu_surfaces">Surfaces</string>
   <string name="hx_hiddensettings_menu_surfaces_description">Cards, drawer and bottom sheets</string>

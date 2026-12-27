@@ -42,7 +42,8 @@ import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.deepseek.settings.AppliedPatches;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(manifest = Config.NONE, sdk = Build.VERSION_CODES.S, shadows = PastedTextAttachmentTest.AppliedAttachLongPastedText.class)
+@Config(manifest = Config.NONE, sdk = Build.VERSION_CODES.S,
+        shadows = PastedTextAttachmentTest.AppliedAttachLongPastedText.class)
 public final class PastedTextAttachmentTest {
 
     private static final int LONG_LENGTH = 12000;
@@ -110,8 +111,9 @@ public final class PastedTextAttachmentTest {
         Uri uri = converted.getClip().getItemAt(0).getUri();
         Assert.assertEquals("tmp_images", uri.getPathSegments().get(0));
         Assert.assertTrue(PastedTextFiles.isOwn(uri.getLastPathSegment()));
-        Assert.assertTrue(new File(PastedTextFiles.directory(RuntimeEnvironment.getApplication()),
-                uri.getLastPathSegment()).isFile());
+        Assert.assertTrue(
+                new File(PastedTextFiles.directory(RuntimeEnvironment.getApplication()), uri.getLastPathSegment())
+                    .isFile());
     }
 
     @Test
@@ -141,8 +143,8 @@ public final class PastedTextAttachmentTest {
     public static final class AppliedAttachLongPastedText {
 
         @Implementation
-        protected static boolean attachLongPastedText() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.ATTACH_LONG_PASTED_TEXT.equals(key)) ? key : null;
         }
 
     }

@@ -27,7 +27,7 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 final class OutlineTag {
 
-    private static final float LABEL_SP = 11f;
+    private static final float LABEL_SP = 12f;
 
     private static final int RADIUS_DP = 8;
 
@@ -43,10 +43,10 @@ final class OutlineTag {
     }
 
     static TextView create(SettingsStyle style, String label) {
-        TextView tag = style.text(label, LABEL_SP, style.secondaryText, style.medium);
+        TextView tag = style.text(label, LABEL_SP, style.secondaryOnTonal, style.medium);
         GradientDrawable outline = new GradientDrawable();
         outline.setCornerRadius(style.dp(RADIUS_DP));
-        outline.setStroke(style.dp(STROKE_DP), SettingsStyle.colorWithAlpha(style.secondaryText, OUTLINE_ALPHA));
+        outline.setStroke(style.dp(STROKE_DP), SettingsStyle.colorWithAlpha(style.secondaryOnTonal, OUTLINE_ALPHA));
         tag.setBackground(outline);
         tag.setPadding(style.dp(HORIZONTAL_PADDING_DP), style.dp(VERTICAL_PADDING_DP), style.dp(HORIZONTAL_PADDING_DP),
                 style.dp(VERTICAL_PADDING_DP));

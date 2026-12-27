@@ -151,8 +151,8 @@ public final class VoiceRecordingTimingTest {
     public static final class AppliedVoiceRecordingTiming {
 
         @Implementation
-        protected static boolean voiceRecordingTiming() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.VOICE_RECORDING_TIMING.equals(key)) ? key : null;
         }
 
     }

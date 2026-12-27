@@ -28,8 +28,8 @@ internal val STORED_PREMIUM_READ = DartCheck(
             "20b040b800801c8b03b040f87f0c7ff2a1000054"
         ).hexToByteArray(),
     mask = (
-        "ff03c0ff000000fcffffffffffffffffffffffffff0fe0ffff0fe0ffff0fe0ffffffffff" +
-            "ff0fe0ffffffffffff0fe0ffffffffff1f0000ff"
+        "ff03c0ff000000fcffffffffffffffffffffffffe00fe0ff1f0ce0ff1f0ce0ffffffffff" +
+            "ff0fe0ffffffffffe00fe0ff1ffcffff1f0000ff"
         ).hexToByteArray(),
     replacements = mapOf(12 to instruction(NOP), 16 to LOAD_TRUE_INTO_X0),
 )

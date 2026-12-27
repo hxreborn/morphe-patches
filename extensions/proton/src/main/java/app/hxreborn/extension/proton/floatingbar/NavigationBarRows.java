@@ -39,24 +39,23 @@ public final class NavigationBarRows {
     }
 
     public static void add(PatchesSettingsActivity activity, List<View> rows) {
-        final boolean enabled = FloatingNavigationBar.isEnabledInSettings(activity);
-        rows.add(activity.patchSwitchRow(PatchesIcons.BOTTOM_NAVIGATION, AppliedPatches.floatingNavigationBarName(),
-                FloatingBarSetting.STYLED_SWITCH_DESCRIPTION, enabled,
+        final View switchRow = activity.patchSwitchRow(PatchesIcons.BOTTOM_NAVIGATION,
+                AppliedPatches.name(AppliedPatches.FLOATING_NAVIGATION_BAR),
+                FloatingBarSetting.STYLED_SWITCH_DESCRIPTION, FloatingNavigationBar.isEnabledInSettings(activity),
                 activity.setting(FloatingNavigationBar.ENABLED_KEY, RestartPolicy.REQUIRED,
                         () -> FloatingNavigationBar.isEnabledInSettings(activity)),
-                (checked) -> {
-                    FloatingNavigationBar.setEnabledInSettings(activity, checked);
-                    activity.recreateContent();
-                }));
-        if (enabled) {
-            rows.add(
-                    activity.pageRow(PatchesIcons.BLUR_ON, NavigationBarPage.TITLE, NavigationBarPage.summary(activity),
-                            () -> new NavigationBarPage.Builder(activity).style(activity.style())
-                                .rows(activity.rows())
-                                .preview(NavigationOverlay.preview(activity))
-                                .glassSettings(List.of(GlassSetting.values()))
-                                .open()));
-        }
+                (checked) -> FloatingNavigationBar.setEnabledInSettings(activity, checked));
+        NavigationBarPage.register(activity, activity, List.of(GlassSetting.values()));
+        final View pageRow = activity.pageRow(PatchesIcons.BLUR_ON, NavigationBarPage.TITLE,
+                NavigationBarPage.summary(activity),
+                () -> new NavigationBarPage.Builder(activity).style(activity.style())
+                    .rows(activity.rows())
+                    .preview(NavigationOverlay.preview(activity))
+                    .glassSettings(List.of(GlassSetting.values()))
+                    .open());
+        rows.add(switchRow);
+        rows.add(pageRow);
+        activity.requireSwitch(pageRow, switchRow);
     }
 
 }

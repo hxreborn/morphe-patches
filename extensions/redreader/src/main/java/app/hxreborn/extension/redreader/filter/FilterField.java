@@ -26,6 +26,8 @@ public enum FilterField {
 
     TITLE("titles"), SUBREDDIT("subreddits"), FLAIR("flairs"), AUTHOR("authors"), DOMAIN("domains");
 
+    private static final String SUBREDDIT_PREFIX = "^/?r/";
+
     private static final String USER_PREFIX = "^/?u/";
 
     private final String key;
@@ -41,7 +43,7 @@ public enum FilterField {
     String literalExpression(String literal) {
         switch (this) {
             case SUBREDDIT:
-                return "^" + Pattern.quote(literal) + "$";
+                return "^" + Pattern.quote(literal.replaceFirst("(?i)" + SUBREDDIT_PREFIX, "")) + "$";
             case AUTHOR:
                 return "^" + Pattern.quote(literal.replaceFirst("(?i)" + USER_PREFIX, "")) + "$";
             case DOMAIN:

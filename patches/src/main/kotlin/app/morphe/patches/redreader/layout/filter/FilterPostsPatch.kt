@@ -43,7 +43,6 @@ private val ICON_RESOURCES = arrayOf(
     "hx_redreader_ic_label.xml",
     "hx_redreader_ic_link.xml",
     "hx_redreader_ic_person.xml",
-    "hx_redreader_ic_reset.xml",
     "hx_redreader_ic_title.xml",
 )
 private val settingsHostActivity = ComponentHost(

@@ -21,8 +21,11 @@
 package app.hxreborn.extension.outlook.theme;
 
 import android.content.Context;
+import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 
 abstract class ColorPickerControl extends View {
 
@@ -31,9 +34,16 @@ abstract class ColorPickerControl extends View {
     ColorPickerControl(Context context, Runnable onChange) {
         super(context);
         this.onChange = onChange;
+        setFocusable(true);
     }
 
     abstract void pickAt(float x, float y);
+
+    abstract boolean step(int direction);
+
+    abstract boolean stepWithKey(int keyCode);
+
+    abstract String valueDescription();
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
@@ -52,6 +62,41 @@ abstract class ColorPickerControl extends View {
     @Override
     public boolean performClick() {
         return super.performClick();
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (stepWithKey(keyCode)) {
+            publishStep();
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    @Override
+    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info) {
+        super.onInitializeAccessibilityNodeInfo(info);
+        info.addAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD);
+        info.addAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD);
+    }
+
+    @Override
+    public boolean performAccessibilityAction(int action, Bundle arguments) {
+        if (action != AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+                && action != AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD) {
+            return super.performAccessibilityAction(action, arguments);
+        }
+        if (!step((action == AccessibilityNodeInfo.ACTION_SCROLL_FORWARD) ? 1 : -1)) {
+            return false;
+        }
+        publishStep();
+        return true;
+    }
+
+    private void publishStep() {
+        invalidate();
+        this.onChange.run();
+        announceForAccessibility(valueDescription());
     }
 
 }

@@ -8,6 +8,13 @@
 package app.morphe.patches.shared.misc.patchesmenu
 
 import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
+import app.morphe.patches.shared.misc.smali.assembleDex
+import com.android.tools.smali.dexlib2.Opcodes
+import com.android.tools.smali.dexlib2.dexbacked.DexBackedDexFile
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import java.nio.ByteBuffer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -106,5 +113,27 @@ internal class AboutInfoTest {
 
         // then
         assertEquals("Shared\nBad Scope", joined)
+    }
+
+    @Test
+    fun `every about stub calls the host method of the same name`() {
+        // given
+        val stubs = listOf("add", "addPatchStatusRow", "addNotApplied")
+        val source = stubs.joinToString("\n", ".class public Lexample/Rows;\n.super Ljava/lang/Object;\n") {
+            ".method static $it(Ljava/lang/Object;Ljava/util/List;)V\n.registers 2\nreturn-void\n.end method"
+        }
+        val rows = MutableClass(
+            DexBackedDexFile(Opcodes.getDefault(), ByteBuffer.wrap(assembleDex(listOf(source)))).classes.single(),
+        )
+
+        // when
+        rows.forwardAboutRows()
+
+        // then
+        val targets = rows.methods.associate { method ->
+            val call = method.implementation!!.instructions.first() as ReferenceInstruction
+            method.name to (call.reference as MethodReference).name
+        }
+        assertEquals(stubs.associateWith { it }, targets)
     }
 }

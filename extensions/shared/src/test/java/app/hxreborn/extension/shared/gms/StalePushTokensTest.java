@@ -37,6 +37,8 @@ import org.robolectric.annotation.Config;
 @Config(sdk = { 23, 36 })
 public final class StalePushTokensTest {
 
+    private static final String TOKEN_KEY = "|T|1234567890|*";
+
     private final Context context = RuntimeEnvironment.getApplication();
 
     private void installMicroG(long firstInstallTime) {
@@ -51,49 +53,88 @@ public final class StalePushTokensTest {
     }
 
     private void cacheToken() {
-        tokens().edit().putString("token", "cached").commit();
+        tokens().edit().putString(TOKEN_KEY, "cached").commit();
+    }
+
+    private void startApp() {
+        new StalePushTokens(this.context).clearUnlessIssuedByCurrentInstall();
     }
 
     @Test
-    public void keepsTheTokenWhenTheInstallIsFirstSeen() {
+    public void dropsTheTokenCachedBeforeTheFirstCheck() {
         cacheToken();
         installMicroG(10);
 
-        new StalePushTokens(this.context).clearAfterReinstall();
+        startApp();
 
-        assertEquals("cached", tokens().getString("token", null));
+        assertFalse(tokens().contains(TOKEN_KEY));
+    }
+
+    @Test
+    public void dropsTheTokenThatAnEarlierReleaseRecordedAsCurrent() {
+        cacheToken();
+        installMicroG(10);
+        this.context.getSharedPreferences("hxreborn_microg", Context.MODE_PRIVATE)
+            .edit()
+            .putLong("<microg-package>", 10)
+            .commit();
+
+        startApp();
+
+        assertFalse(tokens().contains(TOKEN_KEY));
+    }
+
+    @Test
+    public void keepsPendingTopicSubscriptions() {
+        tokens().edit().putString("topic_operation_queue", "S!news").commit();
+        installMicroG(10);
+
+        startApp();
+
+        assertEquals("S!news", tokens().getString("topic_operation_queue", null));
     }
 
     @Test
     public void keepsTheTokenOfTheSameInstall() {
         installMicroG(10);
-        new StalePushTokens(this.context).clearAfterReinstall();
+        startApp();
         cacheToken();
 
-        new StalePushTokens(this.context).clearAfterReinstall();
+        startApp();
 
-        assertEquals("cached", tokens().getString("token", null));
+        assertEquals("cached", tokens().getString(TOKEN_KEY, null));
     }
 
     @Test
     public void dropsTheTokenAfterMicroGWasInstalledAgain() {
         installMicroG(10);
-        new StalePushTokens(this.context).clearAfterReinstall();
+        startApp();
         cacheToken();
         installMicroG(20);
 
-        new StalePushTokens(this.context).clearAfterReinstall();
+        startApp();
 
-        assertFalse(tokens().contains("token"));
+        assertFalse(tokens().contains(TOKEN_KEY));
     }
 
     @Test
     public void keepsTheTokenWhileMicroGIsMissing() {
         cacheToken();
 
-        new StalePushTokens(this.context).clearAfterReinstall();
+        startApp();
 
-        assertEquals("cached", tokens().getString("token", null));
+        assertEquals("cached", tokens().getString(TOKEN_KEY, null));
+    }
+
+    @Test
+    public void dropsTheTokenOnceMissingMicroGIsInstalled() {
+        cacheToken();
+        startApp();
+        installMicroG(10);
+
+        startApp();
+
+        assertFalse(tokens().contains(TOKEN_KEY));
     }
 
 }

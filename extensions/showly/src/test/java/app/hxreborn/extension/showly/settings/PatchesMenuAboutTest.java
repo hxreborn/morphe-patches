@@ -23,6 +23,10 @@ package app.hxreborn.extension.showly.settings;
 import java.util.Map;
 import java.util.Set;
 
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
 import hx.testing.AboutAssertions;
 import hx.testing.AboutInfoShadow;
 import hx.testing.AboutRowsShadow;
@@ -37,6 +41,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 
+import app.hxreborn.extension.shared.glass.NavigationBarPage;
 import app.hxreborn.extension.shared.patchesmenu.about.SwitchState;
 import app.hxreborn.extension.showly.PatchSettings;
 
@@ -81,6 +86,37 @@ public final class PatchesMenuAboutTest {
     @Test
     public void appliedPatchNamesFollowTheAppliedPatchMetadata() {
         assertEquals(Set.of(AMOLED_PATCH, FLOATING_NAVIGATION_BAR_PATCH), activity().appliedPatchNames());
+    }
+
+    @Test
+    public void navigationBarPageRowFollowsTheFloatingNavigationBarSwitch() {
+        // given
+        PatchSettings.setFloatingNavigationBarEnabled(RuntimeEnvironment.getApplication(), false);
+        PatchesSettingsActivity activity = activity();
+        TextView title = find(activity.findViewById(android.R.id.content), FLOATING_NAVIGATION_BAR_PATCH);
+        TextView page = find(activity.findViewById(android.R.id.content), NavigationBarPage.TITLE);
+        assertEquals(View.GONE, ((View) page.getParent().getParent()).getVisibility());
+
+        // when
+        ((View) title.getParent().getParent()).performClick();
+
+        // then
+        assertEquals(View.VISIBLE, ((View) page.getParent().getParent()).getVisibility());
+    }
+
+    private static TextView find(View view, String text) {
+        if (view instanceof TextView label && text.contentEquals(label.getText())) {
+            return label;
+        }
+        if (view instanceof ViewGroup group) {
+            for (int index = 0; index < group.getChildCount(); index++) {
+                TextView found = find(group.getChildAt(index), text);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
     }
 
     @SuppressWarnings("resource")

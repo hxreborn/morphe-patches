@@ -9,6 +9,7 @@ package app.morphe.patches.flipaclip.misc.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.flipaclip.shared.disableNativeSignatureCheckPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipVirtualizationPatch
@@ -20,7 +21,7 @@ val removeAdsPatch = patch(
     description = "Removes fullscreen ads when opening projects.",
 ) {
     compatibleWith(AppCompatibilities.FLIPACLIP)
-    dependsOn(removePairipVirtualizationPatch, removePairipProtectionPatch)
+    dependsOn(removePairipVirtualizationPatch, removePairipProtectionPatch, disableNativeSignatureCheckPatch)
     availability(requireArm64)
 
     execute {

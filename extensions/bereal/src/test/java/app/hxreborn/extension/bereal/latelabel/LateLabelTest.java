@@ -53,11 +53,6 @@ public final class LateLabelTest {
     }
 
     @Test
-    public void zeroesTheLatenessByDefault() {
-        assertEquals(0L, LateLabel.lateBy(8228L));
-    }
-
-    @Test
     public void dropsTheLateSecondsByDefault() {
         assertNull(LateLabel.lateSeconds(8228));
     }
@@ -67,7 +62,6 @@ public final class LateLabelTest {
         PatchSettings.REMOVE_LATE_LABEL.save(false);
 
         assertTrue(LateLabel.isLate(true));
-        assertEquals(8228L, LateLabel.lateBy(8228L));
         assertEquals(Integer.valueOf(8228), LateLabel.lateSeconds(8228));
     }
 

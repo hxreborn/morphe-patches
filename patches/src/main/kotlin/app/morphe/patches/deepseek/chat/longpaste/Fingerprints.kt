@@ -27,38 +27,3 @@ internal object ReceiveContentListenerBodyFingerprint : Fingerprint(
         ),
     ),
 )
-
-internal object ModelConfigDecoderFingerprint : Fingerprint(
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("L"),
-    filters = listOf(
-        methodCall(
-            opcode = Opcode.INVOKE_DIRECT_RANGE,
-            name = "<init>",
-            returnType = "V",
-            parameters = listOf(
-                "I",
-                "Ljava/lang/String;",
-                "Ljava/lang/String;",
-                "Ljava/lang/String;",
-                "Ljava/lang/String;",
-                "Z",
-                "Z",
-                "Z",
-                "Z",
-                "Ljava/lang/Integer;",
-                "L",
-                "L",
-                "L",
-                "L",
-                "L",
-                "Ljava/lang/String;",
-                "Ljava/util/List;",
-                "Ljava/util/List;",
-                "L",
-                "Ljava/lang/Integer;",
-                "Ljava/lang/Integer;",
-            ),
-        ),
-    ),
-)

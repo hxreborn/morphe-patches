@@ -23,25 +23,20 @@ package app.hxreborn.extension.shared.glass;
 import android.content.Context;
 import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.RowLabels;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 final class NavigationBarRows extends SettingsRows {
 
-    private static final String RESET_ICON_SUFFIX = "reset";
-
     private static final float AVAILABLE_ROW_ALPHA = 1f;
-
-    private final SettingsStyle style;
 
     private final SettingsRows hostRows;
 
     NavigationBarRows(Context context, SettingsStyle style, SettingsRows hostRows) {
         super(context, style);
-        this.style = style;
         this.hostRows = hostRows;
     }
 
@@ -52,8 +47,7 @@ final class NavigationBarRows extends SettingsRows {
 
     void showAvailability(LinearLayout row, String title, String description, boolean available) {
         View control = row.getChildAt(row.getChildCount() - 1);
-        LinearLayout labels = (LinearLayout) row.getChildAt(row.getChildCount() - 2);
-        ((TextView) labels.getChildAt(labels.getChildCount() - 1)).setText(description);
+        RowLabels.of(row).describe(description, description);
         row.setContentDescription(title + ". " + description);
         if (!available) {
             showUnsupported(row, control);
@@ -75,11 +69,6 @@ final class NavigationBarRows extends SettingsRows {
             LinearLayout.LayoutParams params) {
         this.hostRows.addSwitch(row, checked, accent, listener, params);
         row.getChildAt(row.getChildCount() - 1).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    }
-
-    @Override
-    protected int resetIconResource() {
-        return this.style.iconResource(FloatingBarSetting.iconPrefix() + RESET_ICON_SUFFIX);
     }
 
 }

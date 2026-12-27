@@ -23,7 +23,6 @@ package app.hxreborn.extension.tradingview.settings;
 import android.content.Context;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 
@@ -33,8 +32,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
 
     private static final int CONTROL_TOUCH_TARGET_DP = 48;
 
-    private static final String RESET_ICON = "hx_tradingview_ic_reset";
-
     private final Context context;
 
     private final SettingsStyle style;
@@ -43,16 +40,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         super(context, style);
         this.context = context;
         this.style = style;
-    }
-
-    @Override
-    protected int resetIconResource() {
-        return this.style.iconResource(RESET_ICON);
-    }
-
-    @Override
-    protected LinearLayout.LayoutParams switchLayoutParams() {
-        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
     @Override

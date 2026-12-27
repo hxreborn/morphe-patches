@@ -52,14 +52,37 @@ internal fun feedFriendMenuItemsFingerprint(feedMenuClass: String) = Fingerprint
     ),
 )
 
-internal object ReactionsPostMenuFingerprint : Fingerprint(
+internal object FeedPostMenuWithSubtitlesFingerprint : Fingerprint(
+    returnType = "L",
+    parameters = listOf("L", "Z"),
+    filters = listOf(
+        resourceLiteral(ResourceType.STRING, "sharing_service_addToPhotos"),
+        fieldAccess(opcode = Opcode.SGET_OBJECT, location = MatchAfterWithin(8)),
+        resourceLiteral(ResourceType.STRING, "reactions_screen_menu_view_profile", location = MatchAfterAnywhere()),
+        opcode(Opcode.INVOKE_STATIC_RANGE),
+        methodCall(
+            opcodes = listOf(Opcode.INVOKE_STATIC_RANGE),
+            parameters = listOf(
+                "Ljava/lang/String;",
+                "Ljava/lang/String;",
+                "Ljava/lang/String;",
+                "I",
+                "Z",
+                "L",
+            ),
+            returnType = "L",
+        ),
+        opcode(Opcode.FILLED_NEW_ARRAY, location = MatchAfterWithin(2)),
+    ),
+)
+
+internal fun reactionsPostMenuFingerprint(downloadText: String) = Fingerprint(
     returnType = "Ljava/lang/Object;",
     parameters = listOf("L", "Ljava/lang/Object;"),
-    strings = listOf("Copy post id"),
     filters = listOf(
         opcode(Opcode.IF_EQZ),
         opcode(Opcode.IF_NEZ, location = MatchAfterImmediately()),
-        resourceLiteral(ResourceType.STRING, "sharing_service_download", location = MatchAfterImmediately()),
+        resourceLiteral(ResourceType.STRING, downloadText, location = MatchAfterImmediately()),
     ),
 )
 

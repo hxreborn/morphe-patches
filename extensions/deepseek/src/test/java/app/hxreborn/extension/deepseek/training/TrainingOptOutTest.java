@@ -77,6 +77,11 @@ public final class TrainingOptOutTest {
     }
 
     @Test
+    public void leaveARequestThatDoesNotSetTheOptionUnchanged() {
+        Assert.assertNull(TrainingOptOut.requestValue(null));
+    }
+
+    @Test
     public void sendTheStockValueWhileTheSwitchIsOff() {
         PatchSettings.setEnabled(PatchSettings.KEEP_CHATS_OUT_OF_TRAINING, false);
 
@@ -125,8 +130,8 @@ public final class TrainingOptOutTest {
     public static final class AppliedKeepChatsOutOfTraining {
 
         @Implementation
-        protected static boolean keepChatsOutOfTraining() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.KEEP_CHATS_OUT_OF_TRAINING.equals(key)) ? key : null;
         }
 
     }

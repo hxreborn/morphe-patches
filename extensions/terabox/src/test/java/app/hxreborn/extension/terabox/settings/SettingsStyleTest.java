@@ -42,7 +42,7 @@ public final class SettingsStyleTest {
         Assert.assertEquals(context.getColor(FakeHostResources.CARD_BACKGROUND), style.cardSurface);
         Assert.assertEquals(context.getColor(FakeHostResources.DIVIDER), style.divider);
         Assert.assertEquals(context.getColor(FakeHostResources.PRIMARY_TEXT), style.primaryText);
-        Assert.assertEquals(context.getColor(FakeHostResources.SECONDARY_TEXT), style.secondaryText);
+        Assert.assertEquals(context.getColor(FakeHostResources.PRIMARY_TEXT), style.secondaryText);
     }
 
 }

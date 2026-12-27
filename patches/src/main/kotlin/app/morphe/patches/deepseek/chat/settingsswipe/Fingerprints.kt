@@ -10,11 +10,11 @@ package app.morphe.patches.deepseek.chat.settingsswipe
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.deepseek.shared.composableKey
 import com.android.tools.smali.dexlib2.Opcode
 
 internal object ChatDrawerHostFingerprint : Fingerprint(
@@ -22,10 +22,7 @@ internal object ChatDrawerHostFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L", "L", "L", "L", "Z", "L", "L", "L", "I"),
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.drawer.ChatDrawerHost (ChatDrawerHost.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        composableKey(0x682d90b),
     ),
 )
 

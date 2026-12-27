@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
+import app.morphe.patcher.util.numberOfParameterRegisters
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
@@ -47,6 +48,9 @@ internal fun Method.parameterPosition(index: Int): Int {
 }
 
 internal fun Method.parameterRegister(index: Int): String = "p${parameterPosition(index)}"
+
+internal fun Method.parameterRegisterNumber(index: Int): Int =
+    implementation!!.registerCount - numberOfParameterRegisters + parameterPosition(index)
 
 private fun MutableClass.compileMethod(
     name: String,

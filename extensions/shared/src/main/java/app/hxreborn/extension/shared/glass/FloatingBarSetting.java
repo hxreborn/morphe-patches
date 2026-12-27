@@ -24,7 +24,9 @@ import java.util.List;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Build;
 
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.SliderSetting;
 
 public enum FloatingBarSetting implements SliderSetting {
@@ -38,7 +40,15 @@ public enum FloatingBarSetting implements SliderSetting {
 
     BOTTOM_MARGIN("margin", "Bottom margin", "Lifts the bar above the bottom edge", 0, 0, 48, 0),
 
-    EDGE("edge", "Border", "Sets how visible the thin edge around the bar is", 100, 0, 100, 0);
+    EDGE("edge", "Border", "Sets how visible the thin edge around the bar is", 100, 0, 100, 0),
+
+    REFRACTION("refraction", "Refraction", "Sets how far the edge bends the page behind it", 50, 0, 100, 0),
+
+    SHINE("shine", "Shine", "Sets how bright the light on the edge is", 75, 0, 100, 0),
+
+    SHADOW("shadow", "Shadow", "Sets how dark the shadow around the bar is", 50, 0, 100, 0),
+
+    CORNER("corner", "Roundness", "Sets the corners, from square to a full pill", 100, 0, 100, 0);
 
     public static final String STYLED_SWITCH_DESCRIPTION = "Shows the bottom tabs in a floating bar over the page, "
             + "as Liquid glass or Material 3. Glass blur requires Android 12 or later, "
@@ -47,6 +57,10 @@ public enum FloatingBarSetting implements SliderSetting {
     private static final int FULL_PERCENT = 100;
 
     private static final String AUTO_LABEL = "Auto";
+
+    private static final String OFF_LABEL = "Off";
+
+    private static final String SHADOW_ICON_SUFFIX = "opacity";
 
     private final String suffix;
 
@@ -102,8 +116,18 @@ public enum FloatingBarSetting implements SliderSetting {
         return ((isEnabled()) ? read(context) : defaultValue()) + this.min + this.offset;
     }
 
+    float relativeToDefault(Context context) {
+        return value(context) / (float) this.defaultValue;
+    }
+
     @Override
     public String iconName() {
+        if (this == REFRACTION) {
+            return EDGE.iconName();
+        }
+        if (this == SHADOW) {
+            return iconPrefix() + SHADOW_ICON_SUFFIX;
+        }
         return iconPrefix() + this.suffix;
     }
 
@@ -131,6 +155,9 @@ public enum FloatingBarSetting implements SliderSetting {
     public String label(Context context, int value) {
         if (this == BUTTON_SPACING && value + this.min + this.offset == 0) {
             return NavigationBarText.text(context, "auto", AUTO_LABEL);
+        }
+        if (turnsOffAtZero() && value == 0) {
+            return MenuStrings.text(context, "hx_menu_off", OFF_LABEL);
         }
         return label(value);
     }
@@ -165,7 +192,14 @@ public enum FloatingBarSetting implements SliderSetting {
     @Override
     public String label(int value) {
         final int shown = value + this.min + this.offset;
+        if (turnsOffAtZero() && shown == 0) {
+            return OFF_LABEL;
+        }
         switch (this) {
+            case REFRACTION:
+            case SHINE:
+            case SHADOW:
+            case CORNER:
             case HEIGHT:
             case EDGE:
                 return shown + "%";
@@ -182,11 +216,18 @@ public enum FloatingBarSetting implements SliderSetting {
 
     @Override
     public boolean isSupported() {
-        return true;
+        if (this == REFRACTION) {
+            return GlassShaders.isSupported();
+        }
+        return this != SHADOW || Build.VERSION.SDK_INT >= Build.VERSION_CODES.P;
+    }
+
+    private boolean turnsOffAtZero() {
+        return this == REFRACTION || this == SHINE || this == SHADOW;
     }
 
     public static List<FloatingBarSetting> sizeSettings() {
-        return List.of(HEIGHT, WIDTH, BUTTON_SPACING, BOTTOM_MARGIN);
+        return List.of(CORNER, HEIGHT, WIDTH, BUTTON_SPACING, BOTTOM_MARGIN);
     }
 
     float fractionOfRange(int value) {

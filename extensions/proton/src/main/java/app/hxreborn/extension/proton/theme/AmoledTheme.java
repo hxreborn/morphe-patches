@@ -76,6 +76,10 @@ public final class AmoledTheme {
         return (isEnabled() && isDark(original)) ? PACKED_BLACK : original;
     }
 
+    public static int transformArgbBackground(int original) {
+        return (int) (transformPackedBackground((long) original << 32) >>> 32);
+    }
+
     public static long transformPackedSurface(long original) {
         if (!isEnabled() || !isDark(original)) {
             return original;

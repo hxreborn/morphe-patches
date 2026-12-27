@@ -32,6 +32,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.assertj.core.api.Assertions;
+import org.junit.After;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -180,6 +181,60 @@ public class PatchesSettingsActivityBaseTest {
         AlertDialog reset = (AlertDialog) ShadowAlertDialog.getLatestAlertDialog();
         Assertions.assertThat(findText(reset.getWindow().getDecorView(), activity.resetMessage)).isNotNull();
         Assertions.assertThat(activity.themeRequests).isEqualTo(1);
+    }
+
+    @Test
+    public void resetDialogNamesWhatElseIsDeleted() {
+        org.robolectric.android.controller.ActivityController<TestPatchesSettingsActivity> controller = Robolectric
+            .buildActivity(TestPatchesSettingsActivity.class);
+        TestPatchesSettingsActivity activity = controller.get();
+        activity.resetDeletions = "Also deletes your rules";
+        controller.setup();
+
+        AlertDialog reset = confirmReset(activity);
+
+        Assertions
+            .assertThat(findText(reset.getWindow().getDecorView(),
+                    PatchesMenuText.RESET_DESCRIPTION + "\nAlso deletes your rules"))
+            .isNotNull();
+    }
+
+    @Test
+    public void openPageReturnsAfterTheActivityIsRecreated() {
+        org.robolectric.android.controller.ActivityController<TestPatchesSettingsActivity> controller = Robolectric
+            .buildActivity(TestPatchesSettingsActivity.class)
+            .setup();
+        View openTitle = findText(installedScreen(controller.get()), "Open page");
+        ((View) openTitle.getParent().getParent()).performClick();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        controller.recreate();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        View content = controller.get().findViewById(android.R.id.content);
+        Assertions.assertThat(findText(content, "Page body")).isNotNull();
+    }
+
+    @Test
+    public void openPageReturnsWhenTheScreenIsBuiltOnResume() {
+        TestPatchesSettingsActivity.screenShownOnResume = true;
+        org.robolectric.android.controller.ActivityController<TestPatchesSettingsActivity> controller = Robolectric
+            .buildActivity(TestPatchesSettingsActivity.class)
+            .setup();
+        View openTitle = findText(installedScreen(controller.get()), "Open page");
+        ((View) openTitle.getParent().getParent()).performClick();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        controller.recreate();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        View content = controller.get().findViewById(android.R.id.content);
+        Assertions.assertThat(findText(content, "Page body")).isNotNull();
+    }
+
+    @After
+    public void showScreenOnCreateAgain() {
+        TestPatchesSettingsActivity.screenShownOnResume = false;
     }
 
     @Test

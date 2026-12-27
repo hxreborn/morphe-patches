@@ -15,6 +15,7 @@ import app.morphe.patches.shared.misc.dart.DART_AOT_LIBRARY
 import app.morphe.patches.shared.misc.dart.dartAotLibrary
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.requireArm64
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.readInt
 import app.morphe.patches.shared.replaceMasked
 import app.morphe.patches.shared.writeInt
@@ -121,7 +122,7 @@ val removeBulkImportLimitPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.ALBO)
     availability(requireArm64)
-    dependsOn(removePairipProtectionPatch)
+    dependsOn(removePairipProtectionPatch, spoofCertificateHeaderPatch)
 
     execute {
         val library = dartAotLibrary()

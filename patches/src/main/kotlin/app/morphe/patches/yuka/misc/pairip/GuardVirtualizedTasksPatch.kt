@@ -13,11 +13,12 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipVirtualizationPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 val guardVirtualizedTasksPatch = patch {
     compatibleWith(AppCompatibilities.YUKA)
 
-    dependsOn(removePairipVirtualizationPatch)
+    dependsOn(removePairipVirtualizationPatch, spoofCertificateHeaderPatch)
 
     execute {
         val offlineStorageResult = OfflineStorageResultFingerprint.method

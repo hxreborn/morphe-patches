@@ -48,6 +48,7 @@ import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
@@ -72,6 +73,7 @@ import android.widget.TextView;
 import app.hxreborn.extension.readera.PatchSettings;
 import app.hxreborn.extension.shared.dimensions.Dimensions;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
+import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 @SuppressWarnings("unused")
 public final class NotesActivity extends Activity {
@@ -85,6 +87,10 @@ public final class NotesActivity extends Activity {
     private static final String STARTUP_MODE_EXTRA = "READERA_STARTUP_MODE";
 
     private static final int SHARE_TARGET_DP = 48;
+
+    private static final int CHIP_TARGET_DP = 48;
+
+    private static final int CHIP_HEIGHT_DP = 36;
 
     private static final int SHARE_ICON_PADDING_DP = 12;
 
@@ -252,7 +258,7 @@ public final class NotesActivity extends Activity {
         HorizontalScrollView scroll = new HorizontalScrollView(this);
         scroll.setHorizontalScrollBarEnabled(false);
         LinearLayout tabs = new LinearLayout(this);
-        tabs.setPadding(dp(16), dp(8), dp(16), 0);
+        tabs.setPadding(dp(16), dp(2), dp(16), 0);
         for (int index = 0; index < GROUPINGS.length; index++) {
             TextView tab = chip(string(GROUPINGS[index].labelResource));
             int selectedGrouping = index;
@@ -270,14 +276,14 @@ public final class NotesActivity extends Activity {
         scroll.setHorizontalScrollBarEnabled(false);
         LinearLayout filters = new LinearLayout(this);
         filters.setGravity(Gravity.CENTER_VERTICAL);
-        filters.setPadding(dp(16), dp(8), dp(16), dp(8));
+        filters.setPadding(dp(16), 0, dp(16), dp(2));
         addTypeChip(filters, string("hx_notes_quotes"), TYPE_QUOTE);
         addTypeChip(filters, string("hx_notes_bookmarks"), TYPE_BOOKMARK);
         addTypeChip(filters, string("hx_notes_reviews"), TYPE_REVIEW);
         for (int color = 0; color < PALETTE.length; color++) {
             TextView chip = chip("");
             chip.setContentDescription(COLOR_NAMES[color]);
-            chip.setMinWidth(dp(40));
+            chip.setMinWidth(dp(CHIP_TARGET_DP));
             int selectedColor = color;
             chip.setOnClickListener((view) -> {
                 this.colorFilter[selectedColor] = !this.colorFilter[selectedColor];
@@ -339,11 +345,12 @@ public final class NotesActivity extends Activity {
         } else {
             sql.append(" ORDER BY n.note_modified_time DESC");
         }
+        boolean narrowed = filter != null || !this.query.isEmpty();
         int generation = ++this.queryGeneration;
         String[] argumentArray = arguments.toArray(new String[0]);
         this.queryExecutor.execute(() -> {
             List<Row> result = queryRows(grouping, sql.toString(), argumentArray);
-            runOnUiThread(() -> showRows(generation, grouping, result));
+            runOnUiThread(() -> showRows(generation, grouping, narrowed, result));
         });
     }
 
@@ -376,14 +383,15 @@ public final class NotesActivity extends Activity {
         return result;
     }
 
-    private void showRows(int generation, Grouping grouping, List<Row> result) {
+    private void showRows(int generation, Grouping grouping, boolean narrowed, List<Row> result) {
         if (generation != this.queryGeneration || isFinishing()) {
             return;
         }
         this.rows.clear();
         this.rows.addAll(result);
         this.adapter.notifyDataSetChanged();
-        this.emptyView.setText(string(grouping.emptyMessageResource));
+        int nothingFound = narrowed ? stringId("hx_notes_nothing_found") : 0;
+        this.emptyView.setText((nothingFound != 0) ? getString(nothingFound) : string(grouping.emptyMessageResource));
         this.emptyView.setVisibility(this.rows.isEmpty() ? View.VISIBLE : View.GONE);
         this.shareAllButton.setVisibility(hasShareableNote() ? View.VISIBLE : View.GONE);
     }
@@ -591,9 +599,9 @@ public final class NotesActivity extends Activity {
     private TextView chip(String label) {
         TextView chip = text(label, 14, this.textColor);
         chip.setGravity(Gravity.CENTER);
-        chip.setMinHeight(dp(36));
-        chip.setPadding(dp(14), 0, dp(14), 0);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(36));
+        chip.setMinHeight(dp(CHIP_TARGET_DP));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                dp(CHIP_TARGET_DP));
         params.rightMargin = dp(8);
         chip.setLayoutParams(params);
         return chip;
@@ -604,9 +612,11 @@ public final class NotesActivity extends Activity {
         background.setCornerRadius(dp(18));
         background.setStroke(dp(1), color);
         background.setColor(selected ? color : Color.TRANSPARENT);
-        chip.setBackground(background);
+        int inset = dp(CHIP_TARGET_DP - CHIP_HEIGHT_DP) / 2;
+        chip.setBackground(new InsetDrawable(background, 0, inset, 0, inset));
+        chip.setPadding(dp(14), 0, dp(14), 0);
         chip.setSelected(selected);
-        chip.setTextColor(selected ? Color.WHITE : this.textColor);
+        chip.setTextColor(selected ? SettingsStyle.contentColorOn(color) : this.textColor);
     }
 
     private int dp(float value) {

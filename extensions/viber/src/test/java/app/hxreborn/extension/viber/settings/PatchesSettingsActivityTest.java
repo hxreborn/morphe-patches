@@ -23,11 +23,13 @@ package app.hxreborn.extension.viber.settings;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.database.sqlite.SQLiteDatabase;
+import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.io.File;
@@ -48,15 +50,18 @@ import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
+import org.robolectric.shadows.ShadowActivity;
 import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLooper;
 
 import app.hxreborn.extension.shared.glass.NavigationBarPage;
+import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.viber.PatchSettings;
 import app.hxreborn.extension.viber.chatbackup.BackupInterval;
 import app.hxreborn.extension.viber.chatbackup.BackupKeep;
 import app.hxreborn.extension.viber.folders.StartFolder;
 import app.hxreborn.extension.viber.folders.StartFolderTest;
+import app.hxreborn.extension.viber.navigation.NavigationBarMenu;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 28, shadows = PatchesSettingsActivityTest.HostIcons.class)
@@ -65,11 +70,11 @@ public final class PatchesSettingsActivityTest {
 
     private static final String ADS_TITLE = "Hide ads";
 
-    private static final String ADS_DESCRIPTION = "Removes ads from the feed.";
+    private static final String ADS_DESCRIPTION = "Removes ads from the feed";
 
     private static final String PLUS_TITLE = "Alternative icons";
 
-    private static final String PLUS_DESCRIPTION = "Uses selected icons.";
+    private static final String PLUS_DESCRIPTION = "Uses selected icons";
 
     private static final String PICKER_TITLE = "Filter read business chats";
 
@@ -87,9 +92,16 @@ public final class PatchesSettingsActivityTest {
     }
 
     @Test
+    @Config(sdk = 23)
+    public void keepNavigationButtonsVisibleBeforeAndroidOreo() {
+        PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
+        Assert.assertEquals(Color.BLACK, activity.getWindow().getNavigationBarColor());
+    }
+
+    @Test
     public void answerNotAppliedForEverySettingBeforePatchesAreApplied() {
         for (PatchSetting setting : PatchSetting.values()) {
-            Assert.assertFalse(setting.name(), setting.applied());
+            Assert.assertFalse(setting.name(), setting.isApplied());
         }
     }
 
@@ -98,8 +110,8 @@ public final class PatchesSettingsActivityTest {
     public void answerAppliedAndInjectedTitleForEverySetting() {
         List<String> titles = new ArrayList<>();
         for (PatchSetting setting : PatchSetting.values()) {
-            Assert.assertTrue(setting.name(), setting.applied());
-            titles.add(setting.title());
+            Assert.assertTrue(setting.name(), setting.isApplied());
+            titles.add(setting.patchName());
         }
 
         Assert.assertEquals(Arrays.asList("Remove chat payment actions", "Remove deleted message notices",
@@ -108,16 +120,15 @@ public final class PatchesSettingsActivityTest {
                 "Injected disappearing media title", "Injected business name", "Ignore accents in contact search",
                 "Snooze chats forever", "Mute reaction sound", "Injected folder title",
                 "Injected foldered groups title", "Injected start folder title", "Injected folder limit title",
-                "Hide ads", "Injected promotions title", "Hide navigation buttons",
-                "Floating navigation bar", "Hide More screen items", "Injected online status title",
-                "Injected media privacy title", "Disable analytics", "Injected secondary device title",
-                PLUS_TITLE), titles);
+                "Hide ads", "Injected promotions title", "Hide navigation buttons", "Floating navigation bar",
+                "Hide More screen items", "Injected online status title", "Injected media privacy title",
+                "Disable analytics", "Injected secondary device title", PLUS_TITLE), titles);
     }
 
     @Test
-    @Config(shadows = EveryPatchApplied.class)
+    @Config(shadows = { EveryPatchApplied.class, NavigationBarRow.class })
     public void showNavigationBarPageWhileFloatingBarIsOn() {
-        List<String> texts = shownTexts();
+        List<String> texts = textsOf(openSection("Navigation"));
 
         Assert.assertTrue(texts.contains(NavigationBarPage.TITLE));
     }
@@ -125,7 +136,7 @@ public final class PatchesSettingsActivityTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void showOneChatBackupsRowInsteadOfBackupRows() {
-        List<String> texts = shownTexts();
+        List<String> texts = textsOf(openSection("Chats"));
 
         Assert.assertTrue(texts.contains("Chat backups"));
         Assert.assertFalse(texts.contains("Back up chats"));
@@ -284,26 +295,58 @@ public final class PatchesSettingsActivityTest {
     }
 
     @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void dropNavigationBarPageWhenFloatingBarTurnsOff() {
-        PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
-        View root = activity.getWindow().getDecorView();
+    @Config(shadows = { EveryPatchApplied.class, NavigationBarRow.class })
+    public void navigationBarPageFollowsTheFloatingBarSwitch() {
+        View root = openSection("Navigation").getWindow().getDecorView();
+        View floatingBar = clickableParent(findText(root, "Floating navigation bar"));
+        View navigationBarPage = clickableParent(findText(root, NavigationBarPage.TITLE));
 
-        clickableParent(findText(root, "Floating navigation bar")).performClick();
+        floatingBar.performClick();
+        Assert.assertEquals(View.GONE, navigationBarPage.getVisibility());
 
-        Assert.assertNull(findText(activity.getWindow().getDecorView(), NavigationBarPage.TITLE));
+        floatingBar.performClick();
+        Assert.assertEquals(View.VISIBLE, navigationBarPage.getVisibility());
     }
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
-    public void keepOtherSectionsWhenFloatingBarTurnsOff() {
+    public void backArrowEndsTheSearchBeforeItClosesTheMenu() {
+        // given
         PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
         View root = activity.getWindow().getDecorView();
-        View adsRow = findText(root, ADS_TITLE);
+        clickableParent(findText(root, "Search settings")).performClick();
+        ShadowLooper.idleMainLooper();
+        ArrayList<View> arrows = new ArrayList<>();
+        root.findViewsWithText(arrows, "Back", View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
 
-        clickableParent(findText(root, "Floating navigation bar")).performClick();
+        // when
+        arrows.get(0).performClick();
 
-        Assert.assertSame(adsRow, findText(activity.getWindow().getDecorView(), ADS_TITLE));
+        // then
+        Assert.assertFalse(activity.isFinishing());
+        arrows.get(0).performClick();
+        Assert.assertTrue(activity.isFinishing());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void firstScreenListsEverySection() {
+        List<String> texts = shownTexts();
+
+        Assert.assertTrue(texts
+            .containsAll(Arrays.asList("Search settings", "Chats", "Folders", "Ads", "Navigation", "Privacy", "App")));
+        Assert.assertFalse(texts.contains(ADS_TITLE));
+    }
+
+    @Test
+    @Config(shadows = { EveryPatchApplied.class, StartFolderTest.HostFolderAccess.class },
+            instrumentedPackages = "app.hxreborn.extension.viber")
+    public void startFolderRowShowsTheSavedFolder() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setStartFolder("Unread");
+        StartFolder.initialIndex(Arrays.asList("All", "Unread"), -1, new Object());
+
+        Assert.assertTrue(textsOf(openSection("Folders")).contains("Unread"));
     }
 
     @Test
@@ -420,7 +463,7 @@ public final class PatchesSettingsActivityTest {
         Assert.assertTrue(texts.contains("Business chats"));
         Assert.assertFalse(texts.contains("Ads"));
         int titleIndex = texts.indexOf("Injected business name");
-        Assert.assertEquals("Injected business description.", texts.get(titleIndex + 1));
+        Assert.assertEquals("Injected business description", texts.get(titleIndex + 1));
         Assert.assertEquals(1, Collections.frequency(texts, "Injected business name"));
     }
 
@@ -450,19 +493,19 @@ public final class PatchesSettingsActivityTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void showStartFolderDescriptionInSettingsRow() {
-        List<String> texts = shownTexts();
+        List<String> texts = textsOf(openSection("Folders"));
 
         int titleIndex = texts.indexOf("Injected start folder title");
-        Assert.assertEquals("Opens Chats in the selected folder.", texts.get(titleIndex + 1));
+        Assert.assertEquals("Opens Chats in the selected folder", texts.get(titleIndex + 1));
     }
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void showFirstSentenceOfMediaPrivacyDescriptionInSettingsRow() {
-        List<String> texts = shownTexts();
+        List<String> texts = textsOf(openSection("Privacy"));
 
         int titleIndex = texts.indexOf("Injected media privacy title");
-        Assert.assertEquals("Injected media privacy description.", texts.get(titleIndex + 1));
+        Assert.assertEquals("Injected media privacy description", texts.get(titleIndex + 1));
     }
 
     @Test
@@ -490,18 +533,28 @@ public final class PatchesSettingsActivityTest {
     }
 
     @SuppressWarnings("resource")
+    private static PatchesSettingsActivity openSection(String title) {
+        Settings.Global.putFloat(RuntimeEnvironment.getApplication().getContentResolver(),
+                Settings.Global.ANIMATOR_DURATION_SCALE, 0f);
+        PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
+        clickableParent(findText(activity.getWindow().getDecorView(), title)).performClick();
+        ShadowLooper.idleMainLooper();
+        return activity;
+    }
+
+    @SuppressWarnings("resource")
     private static AlertDialog openStartFolderPicker() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
         PatchSettings.setStartFolder("All");
         StartFolder.initialIndex(Arrays.asList("All", "Unread"), -1, new Object());
-        PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
+        PatchesSettingsActivity activity = openSection("Folders");
         clickableParent(findText(activity.getWindow().getDecorView(), "Injected start folder title")).performClick();
         return (AlertDialog) ShadowDialog.getLatestDialog();
     }
 
     @SuppressWarnings("resource")
     private static AlertDialog openHiddenTabPicker() {
-        PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
+        PatchesSettingsActivity activity = openSection("Navigation");
         clickableParent(findText(activity.getWindow().getDecorView(), "Hide navigation buttons")).performClick();
         return (AlertDialog) ShadowDialog.getLatestDialog();
     }
@@ -569,9 +622,7 @@ public final class PatchesSettingsActivityTest {
 
     @SuppressWarnings("resource")
     private static PatchesSettingsActivity openChatBackupsScreen() {
-        Settings.Global.putFloat(RuntimeEnvironment.getApplication().getContentResolver(),
-                Settings.Global.ANIMATOR_DURATION_SCALE, 0f);
-        PatchesSettingsActivity activity = Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
+        PatchesSettingsActivity activity = openSection("Chats");
         clickableParent(findText(activity.getWindow().getDecorView(), "Chat backups")).performClick();
         ShadowLooper.idleMainLooper();
         return activity;
@@ -617,18 +668,8 @@ public final class PatchesSettingsActivityTest {
     public static final class OnlyAdsApplied {
 
         @Implementation
-        protected static boolean hideAds() {
-            return true;
-        }
-
-        @Implementation
-        protected static String hideAdsName() {
-            return ADS_TITLE;
-        }
-
-        @Implementation
-        protected static String hideAdsDescription() {
-            return ADS_DESCRIPTION;
+        protected static String metadata(String key, boolean description) {
+            return "hideAds".equals(key) ? (description ? ADS_DESCRIPTION : ADS_TITLE) : null;
         }
 
     }
@@ -638,18 +679,8 @@ public final class PatchesSettingsActivityTest {
     public static final class OnlyPlusApplied {
 
         @Implementation
-        protected static boolean unlockViberPlus() {
-            return true;
-        }
-
-        @Implementation
-        protected static String unlockViberPlusName() {
-            return PLUS_TITLE;
-        }
-
-        @Implementation
-        protected static String unlockViberPlusDescription() {
-            return PLUS_DESCRIPTION;
+        protected static String metadata(String key, boolean description) {
+            return "unlockViberPlus".equals(key) ? (description ? PLUS_DESCRIPTION : PLUS_TITLE) : null;
         }
 
     }
@@ -659,18 +690,20 @@ public final class PatchesSettingsActivityTest {
     public static final class OnlyBusinessChatsApplied {
 
         @Implementation
-        protected static boolean filterBusinessChats() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "filterBusinessChats".equals(key)
+                    ? (description ? "Injected business description." : "Injected business name") : null;
         }
 
-        @Implementation
-        protected static String filterBusinessChatsName() {
-            return "Injected business name";
-        }
+    }
+
+    @Implements(value = PatchesSettingsActivity.class, isInAndroidSdk = false)
+    @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
+    public static final class NavigationBarRow extends ShadowActivity {
 
         @Implementation
-        protected static String filterBusinessChatsDescription() {
-            return "Injected business description.";
+        protected static void addNavigationBarRow(PatchesMenuScreen menu, LinearLayout card, View floatingBarSwitch) {
+            NavigationBarMenu.addRow(menu, card, floatingBarSwitch);
         }
 
     }
@@ -680,438 +713,75 @@ public final class PatchesSettingsActivityTest {
     public static final class EveryPatchApplied {
 
         @Implementation
-        protected static boolean removeListGaps() {
-            return true;
-        }
-
-        @Implementation
-        protected static String removeListGapsName() {
-            return "Remove list gaps";
-        }
-
-        @Implementation
-        protected static String removeListGapsDescription() {
-            return "Removes list gaps and extra scrolling.";
-        }
-
-        @Implementation
-        protected static boolean removeTypingPrivacyBanner() {
-            return true;
-        }
-
-        @Implementation
-        protected static String removeTypingPrivacyBannerName() {
-            return "Remove typing privacy banner";
-        }
-
-        @Implementation
-        protected static String removeTypingPrivacyBannerDescription() {
-            return "Removes typing privacy promotions.";
-        }
-
-        @Implementation
-        protected static boolean startFolder() {
-            return true;
-        }
-
-        @Implementation
-        protected static String startFolderName() {
-            return "Injected start folder title";
-        }
-
-        @Implementation
-        protected static String startFolderDescription() {
-            return "Opens Chats in the selected folder.";
-        }
-
-        @Implementation
-        protected static boolean hideFolderedGroups() {
-            return true;
-        }
-
-        @Implementation
-        protected static String hideFolderedGroupsName() {
-            return "Injected foldered groups title";
-        }
-
-        @Implementation
-        protected static String hideFolderedGroupsDescription() {
-            return "Injected hideFolderedGroups description.";
-        }
-
-        @Implementation
-        protected static boolean unfiledChats() {
-            return true;
-        }
-
-        @Implementation
-        protected static String unfiledChatsName() {
-            return "Injected folder title";
-        }
-
-        @Implementation
-        protected static String unfiledChatsDescription() {
-            return "Injected unfiledChats description.";
-        }
-
-        @Implementation
-        protected static boolean disableAiFeatures() {
-            return true;
-        }
-
-        @Implementation
-        protected static String disableAiFeaturesName() {
-            return "Disable AI features";
-        }
-
-        @Implementation
-        protected static String disableAiFeaturesDescription() {
-            return "Injected disableAiFeatures description.";
-        }
-
-        @Implementation
-        protected static boolean compactChatGptReplies() {
-            return true;
-        }
-
-        @Implementation
-        protected static String compactChatGptRepliesName() {
-            return "Compact ChatGPT replies";
-        }
-
-        @Implementation
-        protected static String compactChatGptRepliesDescription() {
-            return "Injected compactChatGptReplies description.";
-        }
-
-        @Implementation
-        protected static boolean removeChatPayments() {
-            return true;
-        }
-
-        @Implementation
-        protected static String removeChatPaymentsName() {
-            return "Remove chat payment actions";
-        }
-
-        @Implementation
-        protected static String removeChatPaymentsDescription() {
-            return "Removes payment actions from chat menus.";
-        }
-
-        @Implementation
-        protected static boolean removeDeletedMessageNotices() {
-            return true;
-        }
-
-        @Implementation
-        protected static String removeDeletedMessageNoticesName() {
-            return "Remove deleted message notices";
-        }
-
-        @Implementation
-        protected static String removeDeletedMessageNoticesDescription() {
-            return "Removes deleted message notices from chats.";
-        }
-
-        @Implementation
-        protected static boolean keepDeletedMessages() {
-            return true;
-        }
-
-        @Implementation
-        protected static String keepDeletedMessagesName() {
-            return "Keep deleted messages";
-        }
-
-        @Implementation
-        protected static String keepDeletedMessagesDescription() {
-            return "Keeps messages the sender deleted.";
-        }
-
-        @Implementation
-        protected static boolean keepEditHistory() {
-            return true;
-        }
-
-        @Implementation
-        protected static String keepEditHistoryName() {
-            return "Keep edit history";
-        }
-
-        @Implementation
-        protected static String keepEditHistoryDescription() {
-            return "Keeps earlier versions of edited messages.";
-        }
-
-        @Implementation
-        protected static boolean chatBackupToFile() {
-            return true;
-        }
-
-        @Implementation
-        protected static String chatBackupToFileName() {
-            return "Chat backup to file";
-        }
-
-        @Implementation
-        protected static String chatBackupToFileDescription() {
-            return "Saves messages to a file you choose.";
-        }
-
-        @Implementation
-        protected static boolean hideImageRemix() {
-            return true;
-        }
-
-        @Implementation
-        protected static String hideImageRemixName() {
-            return "Hide image remix";
-        }
-
-        @Implementation
-        protected static String hideImageRemixDescription() {
-            return "Hides Remix actions on images.";
-        }
-
-        @Implementation
-        protected static boolean hideAds() {
-            return true;
-        }
-
-        @Implementation
-        protected static String hideAdsName() {
-            return "Hide ads";
-        }
-
-        @Implementation
-        protected static String hideAdsDescription() {
-            return "Injected hideAds description.";
-        }
-
-        @Implementation
-        protected static boolean hideMoreItems() {
-            return true;
-        }
-
-        @Implementation
-        protected static String hideMoreItemsName() {
-            return "Hide More screen items";
-        }
-
-        @Implementation
-        protected static String hideMoreItemsDescription() {
-            return "Injected hideMoreItems description.";
-        }
-
-        @Implementation
-        protected static boolean hideNavigationButtons() {
-            return true;
-        }
-
-        @Implementation
-        protected static String hideNavigationButtonsName() {
-            return "Hide navigation buttons";
-        }
-
-        @Implementation
-        protected static String hideNavigationButtonsDescription() {
-            return "Injected hideNavigationButtons description.";
-        }
-
-        @Implementation
-        protected static boolean floatingNavigationBar() {
-            return true;
-        }
-
-        @Implementation
-        protected static String floatingNavigationBarName() {
-            return "Floating navigation bar";
-        }
-
-        @Implementation
-        protected static String floatingNavigationBarDescription() {
-            return "Injected floatingNavigationBar description.";
-        }
-
-        @Implementation
-        protected static boolean filterBusinessChats() {
-            return true;
-        }
-
-        @Implementation
-        protected static String filterBusinessChatsName() {
-            return "Injected business name";
-        }
-
-        @Implementation
-        protected static String filterBusinessChatsDescription() {
-            return "Injected filterBusinessChats description.";
-        }
-
-        @Implementation
-        protected static boolean ignoreAccentsInContactSearch() {
-            return true;
-        }
-
-        @Implementation
-        protected static String ignoreAccentsInContactSearchName() {
-            return "Ignore accents in contact search";
-        }
-
-        @Implementation
-        protected static String ignoreAccentsInContactSearchDescription() {
-            return "Injected ignoreAccentsInContactSearch description.";
-        }
-
-        @Implementation
-        protected static boolean snoozeChatsForever() {
-            return true;
-        }
-
-        @Implementation
-        protected static String snoozeChatsForeverName() {
-            return "Snooze chats forever";
-        }
-
-        @Implementation
-        protected static String snoozeChatsForeverDescription() {
-            return "Injected snoozeChatsForever description.";
-        }
-
-        @Implementation
-        protected static boolean muteReactionSound() {
-            return true;
-        }
-
-        @Implementation
-        protected static String muteReactionSoundName() {
-            return "Mute reaction sound";
-        }
-
-        @Implementation
-        protected static String muteReactionSoundDescription() {
-            return "Injected muteReactionSound description.";
-        }
-
-        @Implementation
-        protected static boolean removeOnlineStatusLimit() {
-            return true;
-        }
-
-        @Implementation
-        protected static String removeOnlineStatusLimitName() {
-            return "Injected online status title";
-        }
-
-        @Implementation
-        protected static String removeOnlineStatusLimitDescription() {
-            return "Injected removeOnlineStatusLimit description.";
-        }
-
-        @Implementation
-        protected static boolean hidePromotions() {
-            return true;
-        }
-
-        @Implementation
-        protected static String hidePromotionsName() {
-            return "Injected promotions title";
-        }
-
-        @Implementation
-        protected static String hidePromotionsDescription() {
-            return "Injected hidePromotions description.";
-        }
-
-        @Implementation
-        protected static boolean disableAnalytics() {
-            return true;
-        }
-
-        @Implementation
-        protected static String disableAnalyticsName() {
-            return "Disable analytics";
-        }
-
-        @Implementation
-        protected static String disableAnalyticsDescription() {
-            return "Injected disableAnalytics description.";
-        }
-
-        @Implementation
-        protected static boolean raiseFolderLimit() {
-            return true;
-        }
-
-        @Implementation
-        protected static String raiseFolderLimitName() {
-            return "Injected folder limit title";
-        }
-
-        @Implementation
-        protected static String raiseFolderLimitDescription() {
-            return "Allows up to 10 chat folders.";
-        }
-
-        @Implementation
-        protected static boolean disappearingMediaPrivacy() {
-            return true;
-        }
-
-        @Implementation
-        protected static String disappearingMediaPrivacyName() {
-            return "Injected media privacy title";
-        }
-
-        @Implementation
-        protected static String disappearingMediaPrivacyDescription() {
-            return "Injected media privacy description. Reports resume after a newer message is read.";
-        }
-
-        @Implementation
-        protected static boolean saveDisappearingMedia() {
-            return true;
-        }
-
-        @Implementation
-        protected static String saveDisappearingMediaName() {
-            return "Injected disappearing media title";
-        }
-
-        @Implementation
-        protected static String saveDisappearingMediaDescription() {
-            return "Injected saveDisappearingMedia description.";
-        }
-
-        @Implementation
-        protected static boolean linkAsSecondaryDevice() {
-            return true;
-        }
-
-        @Implementation
-        protected static String linkAsSecondaryDeviceName() {
-            return "Injected secondary device title";
-        }
-
-        @Implementation
-        protected static String linkAsSecondaryDeviceDescription() {
-            return "Injected secondary device description.";
-        }
-
-        @Implementation
-        protected static boolean unlockViberPlus() {
-            return true;
-        }
-
-        @Implementation
-        protected static String unlockViberPlusName() {
-            return PLUS_TITLE;
-        }
-
-        @Implementation
-        protected static String unlockViberPlusDescription() {
-            return "Injected unlockViberPlus description.";
+        protected static String metadata(String key, boolean description) {
+            switch (key) {
+                case "removeListGaps":
+                    return description ? "Removes list gaps and extra scrolling." : "Remove list gaps";
+                case "removeTypingPrivacyBanner":
+                    return description ? "Removes typing privacy promotions." : "Remove typing privacy banner";
+                case "startFolder":
+                    return description ? "Opens Chats in the selected folder." : "Injected start folder title";
+                case "hideFolderedGroups":
+                    return description ? "Injected hideFolderedGroups description." : "Injected foldered groups title";
+                case "unfiledChats":
+                    return description ? "Injected unfiledChats description." : "Injected folder title";
+                case "disableAiFeatures":
+                    return description ? "Injected disableAiFeatures description." : "Disable AI features";
+                case "compactChatGptReplies":
+                    return description ? "Injected compactChatGptReplies description." : "Compact ChatGPT replies";
+                case "removeChatPayments":
+                    return description ? "Removes payment actions from chat menus." : "Remove chat payment actions";
+                case "removeDeletedMessageNotices":
+                    return description ? "Removes deleted message notices from chats."
+                            : "Remove deleted message notices";
+                case "keepDeletedMessages":
+                    return description ? "Keeps messages the sender deleted." : "Keep deleted messages";
+                case "keepEditHistory":
+                    return description ? "Keeps earlier versions of edited messages." : "Keep edit history";
+                case "chatBackupToFile":
+                    return description ? "Saves messages to a file you choose." : "Chat backup to file";
+                case "hideImageRemix":
+                    return description ? "Hides Remix actions on images." : "Hide image remix";
+                case "hideAds":
+                    return description ? "Injected hideAds description." : "Hide ads";
+                case "hideMoreItems":
+                    return description ? "Injected hideMoreItems description." : "Hide More screen items";
+                case "hideNavigationButtons":
+                    return description ? "Injected hideNavigationButtons description." : "Hide navigation buttons";
+                case "floatingNavigationBar":
+                    return description ? "Injected floatingNavigationBar description." : "Floating navigation bar";
+                case "filterBusinessChats":
+                    return description ? "Injected filterBusinessChats description." : "Injected business name";
+                case "ignoreAccentsInContactSearch":
+                    return description ? "Injected ignoreAccentsInContactSearch description."
+                            : "Ignore accents in contact search";
+                case "snoozeChatsForever":
+                    return description ? "Injected snoozeChatsForever description." : "Snooze chats forever";
+                case "muteReactionSound":
+                    return description ? "Injected muteReactionSound description." : "Mute reaction sound";
+                case "removeOnlineStatusLimit":
+                    return description ? "Injected removeOnlineStatusLimit description."
+                            : "Injected online status title";
+                case "hidePromotions":
+                    return description ? "Injected hidePromotions description." : "Injected promotions title";
+                case "disableAnalytics":
+                    return description ? "Injected disableAnalytics description." : "Disable analytics";
+                case "raiseFolderLimit":
+                    return description ? "Allows up to 10 chat folders." : "Injected folder limit title";
+                case "disappearingMediaPrivacy":
+                    return description
+                            ? "Injected media privacy description. Reports resume after a newer message is read."
+                            : "Injected media privacy title";
+                case "saveDisappearingMedia":
+                    return description ? "Injected saveDisappearingMedia description."
+                            : "Injected disappearing media title";
+                case "linkAsSecondaryDevice":
+                    return description ? "Injected secondary device description." : "Injected secondary device title";
+                case "unlockViberPlus":
+                    return description ? "Injected unlockViberPlus description." : PLUS_TITLE;
+                default:
+                    return null;
+            }
         }
 
     }

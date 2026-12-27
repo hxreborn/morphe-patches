@@ -43,6 +43,7 @@ import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.shared.loading.LoadingIndicatorView;
+import app.hxreborn.extension.shared.patchesmenu.PathIcon;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeType;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckResult;

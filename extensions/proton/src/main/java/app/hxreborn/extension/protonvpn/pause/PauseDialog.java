@@ -33,6 +33,7 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import app.hxreborn.extension.proton.accent.AccentColor;
@@ -125,7 +126,12 @@ final class PauseDialog {
         if (!this.choosingDefault) {
             options.addView(makeDefaultRow());
         }
-        surface.addView(options, topMargin(SECTION_GAP_DP));
+        final ScrollView scroll = new ScrollView(this.activity);
+        scroll.addView(options);
+        final LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        scrollParams.topMargin = PatchesTheme.dpToPx(this.activity, SECTION_GAP_DP);
+        surface.addView(scroll, scrollParams);
 
         this.dialog = PatchesDialog.createDialog(this.activity, surface);
         final LinearLayout actions = PatchesDialog.createButtonRow(this.activity);

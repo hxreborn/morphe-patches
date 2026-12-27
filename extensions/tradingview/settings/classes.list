@@ -1,5 +1,7 @@
 app/hxreborn/extension/tradingview/PatchSettings
 app/hxreborn/extension/tradingview/settings/PatchSwitch
+app/hxreborn/extension/tradingview/chart/ChartRefresh
+app/hxreborn/extension/tradingview/chart/ChartRefreshRate
 app/hxreborn/extension/tradingview/community/CommunityTab
 app/hxreborn/extension/tradingview/navigation/BottomSpace
 app/hxreborn/extension/tradingview/navigation/FloatingNavigationBar
@@ -12,3 +14,5 @@ app/hxreborn/extension/tradingview/settings/SettingsStyle
 app/hxreborn/extension/tradingview/symbol/SymbolTabs
 app/hxreborn/extension/tradingview/theme/ColorStyle
 app/hxreborn/extension/tradingview/theme/SystemShades
+app/hxreborn/extension/tradingview/settings/TradingViewSection
+app/hxreborn/extension/tradingview/settings/TradingViewSwitch

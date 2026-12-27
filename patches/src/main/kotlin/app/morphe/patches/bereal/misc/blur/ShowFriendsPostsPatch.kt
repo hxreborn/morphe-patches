@@ -30,9 +30,8 @@ val showFriendsPostsPatch: Patch = patch(
     execute {
         markFeaturePatched(EXTENSION_CLASS, showFriendsPostsPatch)
 
-        val placementType = FeedPlacementEnumFingerprint.match().classDef.type
-        val flowType = postVisibilityFlowConstructorFingerprint(placementType).match().classDef.type
-        val flow = postVisibilityFlowFingerprint(flowType).match()
+        val placement = FeedPlacementEnumFingerprint.matchOrNull() ?: UppercaseFeedPlacementEnumFingerprint.match()
+        val flow = postVisibilityFlowFingerprint(placement.classDef.type).match()
 
         val (_, booleanResult) = flow.instructionMatches
         val resultIndex = booleanResult.index

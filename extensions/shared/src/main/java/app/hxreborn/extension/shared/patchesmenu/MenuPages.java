@@ -21,19 +21,19 @@
 package app.hxreborn.extension.shared.patchesmenu;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
+import java.util.Iterator;
+import java.util.List;
 
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
-import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
 
 final class MenuPages {
 
     private static final float SLIDE_DISTANCE_DP = 30f;
-
-    private static final float DEFAULT_DURATION_SCALE = 1f;
 
     private static final float OPAQUE_ALPHA = 1f;
 
@@ -61,10 +61,25 @@ final class MenuPages {
 
     private AnimatorSet fades;
 
+    private boolean capturing;
+
+    private View captured;
+
     private Runnable depthListener = () -> {
     };
 
+    View capture(Runnable open) {
+        this.capturing = true;
+        open.run();
+        this.capturing = false;
+        return this.captured;
+    }
+
     void open(ViewGroup container, View page) {
+        if (this.capturing) {
+            this.captured = page;
+            return;
+        }
         long durationMs = transitionDurationMs(container);
         View shown = settleTransition(container, page, durationMs);
         if (shown == null) {
@@ -108,6 +123,48 @@ final class MenuPages {
         return true;
     }
 
+    void replace(View page, View replacement) {
+        if (this.covered.contains(page)) {
+            List<View> pages = new ArrayList<>(this.covered);
+            pages.set(pages.indexOf(page), replacement);
+            this.covered.clear();
+            this.covered.addAll(pages);
+            return;
+        }
+        settleTransition(this.container, null, 0);
+        this.container.removeView(page);
+        this.container.addView(replacement, fullSize());
+        this.container.requestApplyInsets();
+    }
+
+    List<View> openPages() {
+        List<View> open = new ArrayList<>();
+        if (this.covered.isEmpty()) {
+            return open;
+        }
+        Iterator<View> bottomUp = this.covered.descendingIterator();
+        bottomUp.next();
+        while (bottomUp.hasNext()) {
+            open.add(bottomUp.next());
+        }
+        open.add((this.arriving != null) ? this.arriving
+                : this.container.getChildAt(this.container.getChildCount() - 1));
+        return open;
+    }
+
+    boolean shows(View page) {
+        return page != null && (this.covered.contains(page)
+                || (!this.covered.isEmpty() && page.isAttachedToWindow() && page != this.leaving));
+    }
+
+    void clear() {
+        if (this.arriving != null) {
+            settleTransition(this.container, null, 0);
+        }
+        this.covered.clear();
+        this.depthListener.run();
+    }
+
     void setDepthListener(Runnable listener) {
         this.depthListener = listener;
     }
@@ -148,12 +205,7 @@ final class MenuPages {
     }
 
     private static long transitionDurationMs(ViewGroup container) {
-        if (!container.isAttachedToWindow()) {
-            return 0;
-        }
-        float scale = Settings.Global.getFloat(container.getContext().getContentResolver(),
-                Settings.Global.ANIMATOR_DURATION_SCALE, DEFAULT_DURATION_SCALE);
-        if (scale <= 0) {
+        if (!container.isAttachedToWindow() || !MenuMotion.isEnabled(container.getContext())) {
             return 0;
         }
         return MenuMotion.DEFAULT_SPATIAL_SPRING.durationMs();

@@ -19,9 +19,9 @@ import app.morphe.patches.shared.misc.torrent.removeProtectionPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.bittorrentFixScreenInsetsExtensionPatch
 import app.morphe.patches.shared.misc.extension.bittorrentSettingsExtensionPatch
+import app.morphe.patches.shared.misc.extension.TORRENT_SETTINGS_ACTIVITY_CLASS
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/bittorrent/insets/ScreenInsets;"
-private const val SETTINGS_ACTIVITY_CLASS = "Lapp/hxreborn/extension/bittorrent/settings/PatchesSettingsActivity;"
 
 @Suppress("unused")
 val fixScreenInsetsPatch: Patch = patch(
@@ -60,6 +60,6 @@ val fixScreenInsetsPatch: Patch = patch(
     }
 
     finalize {
-        fillPatchNameIfPresent(SETTINGS_ACTIVITY_CLASS, "fixScreenInsetsName", fixScreenInsetsPatch)
+        fillPatchNameIfPresent(TORRENT_SETTINGS_ACTIVITY_CLASS, "fixScreenInsetsName", fixScreenInsetsPatch)
     }
 }

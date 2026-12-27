@@ -32,33 +32,12 @@ public final class EveryPatchApplied {
     private static final String CUSTOMIZATIONS_DESCRIPTION = "Unlocks every theme, border and banner.";
 
     @Implementation
-    protected static boolean unlockPremium() {
-        return true;
-    }
-
-    @Implementation
-    protected static boolean unlockCustomizations() {
-        return true;
-    }
-
-    @Implementation
-    protected static String unlockPremiumName() {
-        return "Unlock premium";
-    }
-
-    @Implementation
-    protected static String unlockPremiumDescription() {
-        return PREMIUM_DESCRIPTION;
-    }
-
-    @Implementation
-    protected static String unlockCustomizationsName() {
-        return "Unlock customizations";
-    }
-
-    @Implementation
-    protected static String unlockCustomizationsDescription() {
-        return CUSTOMIZATIONS_DESCRIPTION;
+    protected static String metadata(String key, boolean description) {
+        boolean premium = AppliedPatches.UNLOCK_PREMIUM_PATCH.equals(key);
+        if (description) {
+            return premium ? PREMIUM_DESCRIPTION : CUSTOMIZATIONS_DESCRIPTION;
+        }
+        return premium ? AppliedPatches.UNLOCK_PREMIUM : AppliedPatches.UNLOCK_CUSTOMIZATIONS;
     }
 
 }

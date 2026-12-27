@@ -41,10 +41,8 @@ private val NAVIGATION_VIEW_TAG = NAVIGATION_VIEW_CLASS.toJavaClassName()
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/viber/navigation/FloatingNavigationBar;"
 private const val PREVIEW_CLASS = "Lapp/hxreborn/extension/viber/navigation/NavigationBarPreview;"
 private const val MENU_CLASS = "Lapp/hxreborn/extension/viber/navigation/NavigationBarMenu;"
+private const val MENU_SCREEN = "Lapp/hxreborn/extension/shared/patchesmenu/PatchesMenuScreen;"
 private const val SETTINGS_ACTIVITY_CLASS = "Lapp/hxreborn/extension/viber/settings/PatchesSettingsActivity;"
-private const val MENU_BASE = "Lapp/hxreborn/extension/shared/patchesmenu/PatchesSettingsActivityBase;"
-private const val MENU_STYLE = "Lapp/hxreborn/extension/shared/patchesmenu/SettingsStyle;"
-private const val MENU_ROWS = "Lapp/hxreborn/extension/shared/patchesmenu/SettingsRows;"
 private const val HOME_LAYOUT = "activity_home"
 private const val GLASS_HOME_LAYOUT = "hx_viber_activity_home_glass"
 private const val ITEM_LAYOUT = "view_bottom_navigation_item"
@@ -85,10 +83,10 @@ val floatingNavigationBarPatch: Patch = patch(
         )
 
         mutableClassDefBy(SETTINGS_ACTIVITY_CLASS).replaceStub(
-            "openNavigationBar",
+            "addNavigationBarRow",
             3,
             """
-                invoke-static { p0, p1, p2 }, $MENU_CLASS->open($MENU_BASE$MENU_STYLE$MENU_ROWS)V
+                invoke-static { p0, p1, p2 }, $MENU_CLASS->addRow(${MENU_SCREEN}Landroid/widget/LinearLayout;Landroid/view/View;)V
                 return-void
             """,
         )

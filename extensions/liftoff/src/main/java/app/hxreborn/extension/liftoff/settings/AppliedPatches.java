@@ -27,9 +27,9 @@ public final class AppliedPatches {
 
     public static final String UNLOCK_PREMIUM = "Unlock premium";
 
-    public static final String UNLOCK_CUSTOMIZATIONS_ICON = "hx_liftoff_ic_customizations";
+    public static final String UNLOCK_CUSTOMIZATIONS_PATCH = "unlockCustomizations";
 
-    public static final String UNLOCK_PREMIUM_ICON = "hx_liftoff_ic_premium";
+    public static final String UNLOCK_PREMIUM_PATCH = "unlockPremium";
 
     private AppliedPatches() {
     }
@@ -38,8 +38,16 @@ public final class AppliedPatches {
         return null;
     }
 
-    static boolean isApplied(String key) {
+    public static boolean isApplied(String key) {
         return name(key) != null;
+    }
+
+    public static boolean unlockPremium() {
+        return isApplied(UNLOCK_PREMIUM_PATCH);
+    }
+
+    public static boolean unlockCustomizations() {
+        return isApplied(UNLOCK_CUSTOMIZATIONS_PATCH);
     }
 
     static String name(String key) {
@@ -48,30 +56,6 @@ public final class AppliedPatches {
 
     static String description(String key) {
         return metadata(key, true);
-    }
-
-    public static boolean unlockPremium() {
-        return isApplied("unlockPremium");
-    }
-
-    public static String unlockPremiumName() {
-        return name("unlockPremium");
-    }
-
-    public static String unlockPremiumDescription() {
-        return description("unlockPremium");
-    }
-
-    public static boolean unlockCustomizations() {
-        return isApplied("unlockCustomizations");
-    }
-
-    public static String unlockCustomizationsName() {
-        return name("unlockCustomizations");
-    }
-
-    public static String unlockCustomizationsDescription() {
-        return description("unlockCustomizations");
     }
 
 }

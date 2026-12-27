@@ -20,6 +20,9 @@
  */
 package app.hxreborn.extension.duolingo.settings;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 
@@ -27,64 +30,22 @@ import org.robolectric.annotation.Implements;
 @Implements(AppliedPatches.class)
 public final class EveryPatchApplied {
 
-    @Implementation
-    public static boolean unlockPremium() {
-        return true;
+    private static final Map<String, String[]> PATCHES = new HashMap<>();
+
+    static {
+        PATCHES.put("unlockPremium", new String[] { "Unlock premium",
+                "Unlocks Super or Max and keeps energy full. Max Video Call does not work." });
+        PATCHES.put("disableDynamicAppIcon",
+                new String[] { "Disable dynamic app icon", "Keeps the default launcher icon." });
+        PATCHES.put("enableDebugMode", new String[] { "Enable debug mode", "Injected enableDebugMode description." });
+        PATCHES.put("unlimitedRampUpTime",
+                new String[] { "Unlimited RampUp time", "Holds the RampUp timer at one hour." });
     }
 
     @Implementation
-    public static boolean disableDynamicAppIcon() {
-        return true;
-    }
-
-    @Implementation
-    public static boolean enableDebugMode() {
-        return true;
-    }
-
-    @Implementation
-    public static boolean unlimitedRampUpTime() {
-        return true;
-    }
-
-    @Implementation
-    public static String unlockPremiumDescription() {
-        return "Unlocks Super or Max and keeps energy full. Max Video Call does not work.";
-    }
-
-    @Implementation
-    public static String unlockPremiumName() {
-        return "Unlock premium";
-    }
-
-    @Implementation
-    public static String disableDynamicAppIconName() {
-        return "Disable dynamic app icon";
-    }
-
-    @Implementation
-    public static String disableDynamicAppIconDescription() {
-        return "Keeps the default launcher icon.";
-    }
-
-    @Implementation
-    public static String enableDebugModeName() {
-        return "Enable debug mode";
-    }
-
-    @Implementation
-    public static String enableDebugModeDescription() {
-        return "Injected enableDebugMode description.";
-    }
-
-    @Implementation
-    public static String unlimitedRampUpTimeName() {
-        return "Unlimited RampUp time";
-    }
-
-    @Implementation
-    public static String unlimitedRampUpTimeDescription() {
-        return "Holds the RampUp timer at one hour.";
+    public static String metadata(String key, boolean description) {
+        String[] patch = PATCHES.get(key);
+        return (patch != null) ? patch[description ? 1 : 0] : null;
     }
 
 }

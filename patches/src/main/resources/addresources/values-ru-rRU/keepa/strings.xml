@@ -3,7 +3,9 @@
   <string name="hx_keepa_menu_accounts">Аккаунты</string>
   <string name="hx_keepa_menu_accounts_description">Управление аккаунтами Keepa</string>
   <string name="hx_keepa_menu_appearance">Оформление</string>
+  <string name="hx_keepa_menu_summary_appearance">Чисто чёрная тёмная тема</string>
   <string name="hx_keepa_menu_products">Товары</string>
+  <string name="hx_keepa_menu_summary_products">Число предложений и уведомления о ценах</string>
   <string name="hx_keepa_menu_amoled_description">Чисто чёрный фон в тёмной теме</string>
   <string name="hx_keepa_menu_offer_counts_description">Показывает число новых и б/у предложений</string>
   <string name="hx_keepa_menu_price_increase_description">Добавляет отслеживание роста цены</string>
@@ -27,10 +29,13 @@
   <string name="hx_keepa_wishlist_link_unreadable">Этот список не удалось прочитать. Если он закрытый, войдите в Amazon на вкладке с Amazon и выберите его там</string>
   <string name="hx_keepa_wishlist_products">товаров: %1$d</string>
   <string name="hx_keepa_wishlist_last_sync">Последняя синхронизация</string>
+  <string name="hx_keepa_wishlist_weekly">Синхронизировать каждую неделю</string>
+  <string name="hx_keepa_wishlist_weekly_description">При открытии Keepa, если прошлой синхронизации больше недели</string>
   <string name="hx_keepa_wishlist_today">Сегодня %1$s</string>
   <string name="hx_keepa_wishlist_sync_now">Синхронизировать</string>
   <string name="hx_keepa_wishlist_syncing">Синхронизация</string>
   <string name="hx_keepa_wishlist_still_stopping">Прошлая синхронизация ещё останавливается</string>
+  <string name="hx_keepa_wishlist_running">Идёт синхронизация</string>
   <string name="hx_keepa_wishlist_stop">Остановить</string>
   <string name="hx_keepa_wishlist_reading">Чтение списка, товаров: %1$d</string>
   <string name="hx_keepa_wishlist_adding">Добавление в Keepa, %1$d из %2$d</string>

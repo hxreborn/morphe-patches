@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.ultimea.equalizer.ui;
 
+import java.util.concurrent.atomic.AtomicBoolean;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -205,10 +207,12 @@ public final class HostViews {
 
     @SuppressLint("ClickableViewAccessibility")
     public void repeat(Button button, Runnable change) {
+        AtomicBoolean repeated = new AtomicBoolean();
         Runnable repeat = new Runnable() {
             @Override
             public void run() {
                 if (button.isPressed() && button.isEnabled() && button.isAttachedToWindow()) {
+                    repeated.set(true);
                     change.run();
                     button.postDelayed(this, REPEAT_MS);
                 }
@@ -218,11 +222,14 @@ public final class HostViews {
         button.setOnTouchListener((view, event) -> {
             int action = event.getActionMasked();
             if (action == android.view.MotionEvent.ACTION_DOWN) {
+                repeated.set(false);
                 button.setPressed(true);
-                button.performClick();
                 button.postDelayed(repeat, HOLD_DELAY_MS);
             } else if (action == android.view.MotionEvent.ACTION_UP
                     || action == android.view.MotionEvent.ACTION_CANCEL) {
+                if (action == android.view.MotionEvent.ACTION_UP && button.isPressed() && !repeated.get()) {
+                    button.performClick();
+                }
                 button.setPressed(false);
                 button.removeCallbacks(repeat);
             } else if (action == android.view.MotionEvent.ACTION_MOVE && (event.getX() < 0 || event.getY() < 0

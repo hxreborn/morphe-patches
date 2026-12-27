@@ -153,6 +153,11 @@
   const accountOperations = { overview, importProducts, removeProducts };
   const screenOperations = { openBrowse, suspend };
 
+  function autoSync() {
+    if (network.storageService.getSettings().accountType !== SIGNED_IN_ACCOUNT_TYPE) return;
+    callBridge("autoSync", [android.content.Context.class], com.tns.NativeScriptApplication.getInstance());
+  }
+
   async function replyTo({ operation, ...args }) {
     try {
       if (operation in screenOperations) return await screenOperations[operation](args);
@@ -190,9 +195,18 @@
     async attach(service, require) {
       try {
         await null;
-        if (!service.hxSecondary) connect(service, require);
+        if (service.hxSecondary) return;
+        connect(service, require);
+        autoSync();
       } catch (err) {
         logFailure("attach", err);
+      }
+    },
+    resumed(service) {
+      try {
+        if (service === network) autoSync();
+      } catch (err) {
+        logFailure("resumed", err);
       }
     },
     watchTrackedList(component) {

@@ -126,7 +126,7 @@ public final class ProviderTextDialog {
         editor.setHint(hint);
         FrameLayout field = field(title, editor);
         TextView preview = this.panel.helperText(this.style, addressHelp(text), false);
-        TextView suggestion = this.style.text("", SettingsStyle.BODY_SP, this.style.accent, null);
+        TextView suggestion = this.style.text("", SettingsStyle.BODY_SP, this.style.accentText, null);
         suggestion.setPaddingRelative(this.style.dp(PanelStyle.FIELD_TEXT_INSET_DP), 0, 0, 0);
         suggestion.setMinHeight(this.style.dp(PanelStyle.TOUCH_TARGET_DP));
         suggestion.setGravity(Gravity.CENTER_VERTICAL);

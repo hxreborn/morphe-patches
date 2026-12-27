@@ -21,7 +21,6 @@
 package app.hxreborn.extension.readera.settings;
 
 import android.content.Context;
-import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 
@@ -29,8 +28,6 @@ import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
-
-    private static final String RESET_ICON = "restart_alt";
 
     private final Context context;
 
@@ -57,20 +54,11 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     @Override
-    protected int resetIconResource() {
-        return this.style.iconResource(RESET_ICON);
-    }
-
-    @Override
     protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
             LinearLayout.LayoutParams params) {
         Switch toggle = new Switch(this.context);
-        toggle.setChecked(checked);
         this.style.styleSwitch(toggle);
-        toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
-        toggle.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        row.addView(toggle, params);
-        row.setOnClickListener((view) -> toggle.performClick());
+        attachHostSwitch(row, toggle, checked, listener, params);
     }
 
 }

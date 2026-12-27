@@ -33,6 +33,8 @@ final class SyncOptions {
 
     private static final String REMOVE_DELETED = "wishlist_remove_deleted";
 
+    private static final String SYNC_WEEKLY = "wishlist_sync_weekly";
+
     final int dropPercent;
 
     final boolean removeDeleted;
@@ -46,6 +48,14 @@ final class SyncOptions {
         SharedPreferences preferences = PatchSettings.preferences(context);
         return new SyncOptions(preferences.getInt(DROP_PERCENT, DEFAULT_DROP_PERCENT),
                 preferences.getBoolean(REMOVE_DELETED, false));
+    }
+
+    static boolean syncsWeekly(Context context) {
+        return PatchSettings.preferences(context).getBoolean(SYNC_WEEKLY, false);
+    }
+
+    static void saveSyncWeekly(Context context, boolean enabled) {
+        PatchSettings.setEnabled(context, SYNC_WEEKLY, enabled);
     }
 
     static void saveDropPercent(Context context, int percent) {

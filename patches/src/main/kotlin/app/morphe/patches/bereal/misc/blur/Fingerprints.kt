@@ -18,14 +18,12 @@ internal object FeedPlacementEnumFingerprint : Fingerprint(
     strings = listOf("FriendFeed", "FoF"),
 )
 
-internal fun postVisibilityFlowConstructorFingerprint(placementType: String) = Fingerprint(
-    name = "<init>",
-    returnType = "V",
-    parameters = listOf("L", "L", "Ljava/lang/String;", "L", "Z", "L", "L", "L", "L", placementType, "L"),
+internal object UppercaseFeedPlacementEnumFingerprint : Fingerprint(
+    name = "<clinit>",
+    strings = listOf("FRIEND_FEED", "FOF"),
 )
 
-internal fun postVisibilityFlowFingerprint(flowType: String) = Fingerprint(
-    definingClass = flowType,
+internal fun postVisibilityFlowFingerprint(placementType: String) = Fingerprint(
     name = "invokeSuspend",
     returnType = "Ljava/lang/Object;",
     parameters = listOf("Ljava/lang/Object;"),
@@ -33,4 +31,7 @@ internal fun postVisibilityFlowFingerprint(flowType: String) = Fingerprint(
         methodCall(definingClass = "Ljava/lang/Boolean;", name = "booleanValue"),
         opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
     ),
+    custom = { _, classDef ->
+        classDef.methods.any { it.name == "<init>" && placementType in it.parameterTypes }
+    },
 )

@@ -144,7 +144,7 @@ public class UnfiledChatsTest {
 
     @Test
     public void preserveAllChatsWhenSwitchIsDisabled() {
-        PatchSettings.setEnabled(PatchSetting.UNFILED_CHATS.key, false);
+        PatchSettings.setEnabled(PatchSetting.UNFILED_CHATS.id, false);
         Assert.assertEquals(Arrays.asList(1L, 2L, 3L, 5L), readChats(UNFILED));
         List<Object> tabs = new ArrayList<>();
         Assert.assertTrue(UnfiledChats.addTabAndIsEmpty(tabs));
@@ -172,7 +172,7 @@ public class UnfiledChatsTest {
 
     @Test
     public void preserveExistingTabsWhenDisabled() {
-        PatchSettings.setEnabled(PatchSetting.UNFILED_CHATS.key, false);
+        PatchSettings.setEnabled(PatchSetting.UNFILED_CHATS.id, false);
         List<Object> tabs = new ArrayList<>(Collections.singletonList("Work"));
         Assert.assertFalse(UnfiledChats.addTabAndIsEmpty(tabs));
         Assert.assertEquals(Collections.singletonList("Work"), tabs);
@@ -329,8 +329,8 @@ public class UnfiledChatsTest {
     public static final class AppliedUnfiledChats {
 
         @Implementation
-        public static boolean unfiledChats() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "unfiledChats".equals(key) ? "unfiledChats" : null;
         }
 
     }

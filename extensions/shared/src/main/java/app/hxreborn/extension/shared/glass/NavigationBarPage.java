@@ -29,16 +29,22 @@ import java.util.Objects;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.DynamicDrawableSpan;
+import android.text.style.ImageSpan;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowInsets;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
+import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.LargeTitlePage;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
+import app.hxreborn.extension.shared.patchesmenu.PatchesMenuScreen;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingValue;
@@ -66,6 +72,20 @@ public final class NavigationBarPage {
 
     private static final String GLASS_GROUP = "Glass";
 
+    private static final String PRESET_TITLE = "Preset";
+
+    private static final String PRESET_DESCRIPTION = "Sets the glass and border at once";
+
+    private static final String PRESET_CUSTOM = "Custom";
+
+    private static final String PRESET_ICON_SUFFIX = "preset";
+
+    private static final String TINT_TITLE = "Tint color";
+
+    private static final String TINT_DESCRIPTION = "Colors the bar. Auto follows the app";
+
+    private static final String SWATCH_PLACEHOLDER = "   ";
+
     private static final String LABELS_GROUP = "Labels";
 
     private static final String LABELS_TITLE = "Show labels";
@@ -82,9 +102,11 @@ public final class NavigationBarPage {
 
     private static final int NOTE_TOP_MARGIN_DP = 8;
 
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
-
     private static final int PREVIEW_BOTTOM_GAP_DP = 8;
+
+    private static final int SWATCH_DP = 14;
+
+    private static final int SWATCH_OUTLINE_DP = 1;
 
     private final Context context;
 
@@ -102,9 +124,13 @@ public final class NavigationBarPage {
 
     private final List<SliderSetting> glassSettings = new ArrayList<>();
 
+    private final List<SliderSetting> presetSettings;
+
     private final List<FloatingBarSetting> sizeSettings = FloatingBarSetting.sizeSettings();
 
     private final LinearLayout settingsColumn;
+
+    private TextView presetValue;
 
     private final Map<SelectionSetting, LinearLayout> dependentRows = new EnumMap<>(SelectionSetting.class);
 
@@ -123,6 +149,10 @@ public final class NavigationBarPage {
         }
         this.preview.setSurfaceColor(builder.style.surfaceContainer);
         this.glassSettings.addAll(builder.glassSettings);
+        this.presetSettings = new ArrayList<>(this.glassSettings);
+        this.presetSettings.add(FloatingBarSetting.REFRACTION);
+        this.presetSettings.add(FloatingBarSetting.SHINE);
+        this.presetSettings.add(FloatingBarSetting.EDGE);
         this.glassSettings.add(FloatingBarSetting.EDGE);
         this.settingsColumn = MenuLayout.createColumn(this.context);
     }
@@ -134,6 +164,36 @@ public final class NavigationBarPage {
         return NavigationBarText.text(context, "summary", SUMMARY);
     }
 
+    public static void addRow(PatchesMenuScreen menu, LinearLayout card, View floatingBarSwitch, String iconName,
+            List<? extends SliderSetting> glassSettings, Runnable open) {
+        Context context = menu.activity();
+        register(menu, context, glassSettings);
+        View row = menu.rows()
+            .searchablePageRow(card, iconName, NavigationBarText.text(context, "title", TITLE), summary(context), open);
+        menu.rows().requires(row, floatingBarSwitch);
+    }
+
+    public static void register(SettingsMenu menu, Context context, List<? extends SliderSetting> glassSettings) {
+        List<SliderSetting> sliders = new ArrayList<>(glassSettings);
+        sliders.add(FloatingBarSetting.EDGE);
+        sliders.add(FloatingBarSetting.REFRACTION);
+        sliders.add(FloatingBarSetting.SHINE);
+        sliders.add(FloatingBarSetting.SHADOW);
+        sliders.addAll(FloatingBarSetting.sizeSettings());
+        for (SliderSetting slider : sliders) {
+            menu.setting(slider.key(), RestartPolicy.ON_LEAVE, () -> slider.read(context));
+        }
+        if (FloatingBarSetting.offersStyle()) {
+            menu.setting(BarStyleSetting.key(), RestartPolicy.ON_LEAVE, () -> BarStyleSetting.style(context).key());
+        }
+        menu.setting(TintSetting.key(), RestartPolicy.ON_LEAVE,
+                () -> TintSetting.color(FloatingBarSetting.preferences(context)).key());
+        menu.setting(LabelsSetting.key(), RestartPolicy.ON_LEAVE, () -> LabelsSetting.isShown(context));
+        for (SelectionSetting selection : SelectionSetting.values()) {
+            menu.setting(selection.key(), RestartPolicy.ON_LEAVE, () -> selection.isEnabled(context));
+        }
+    }
+
     private String text(String name, String english) {
         return NavigationBarText.text(this.context, name, english);
     }
@@ -143,40 +203,31 @@ public final class NavigationBarPage {
     }
 
     View create() {
-        LinearLayout page = MenuLayout.createColumn(this.context);
-        page.setBackgroundColor(this.style.screenBackground);
-        page.setOnApplyWindowInsetsListener(NavigationBarPage::applySystemBarInsets);
-        page.addView(this.style.appBar(text("title", TITLE), this.menu::closePage));
-        int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
-        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        previewParams.setMargins(inset, 0, inset, this.style.dp(PREVIEW_BOTTOM_GAP_DP));
-        page.addView(this.preview, previewParams);
-        this.settingsColumn.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
+        LinearLayout pinnedPreview = MenuLayout.createColumn(this.context);
+        pinnedPreview.setPadding(0, 0, 0, this.style.dp(PREVIEW_BOTTOM_GAP_DP));
+        pinnedPreview.addView(this.preview, fullWidth());
+        LinearLayout content = MenuLayout.createColumn(this.context);
+        content.addView(pinnedPreview, fullWidth());
+        content.addView(this.settingsColumn, fullWidth());
         showSettings();
-        ScrollView scroll = new ScrollView(this.context);
-        this.style.fadeScrollEdges(scroll);
-        scroll.addView(this.settingsColumn,
-                new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        MenuLayout.addWeightedContent(page, scroll);
-        return page;
+        return LargeTitlePage.create(this.context, this.style, text("title", TITLE), this.menu::closePage, content,
+                pinnedPreview);
+    }
+
+    private static LinearLayout.LayoutParams fullWidth() {
+        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
     private void showSettings() {
         this.settingsColumn.removeAllViews();
         this.settingsColumn.addView(this.rows.note(text("note", NOTE)), spaced(NOTE_TOP_MARGIN_DP));
         BarStyle barStyle = currentStyle();
-        if (this.styleOffered) {
-            addStyleRow(barStyle);
-        }
-        if (barStyle == BarStyle.LIQUID_GLASS) {
-            addSliders(text("group_glass", GLASS_GROUP), this.glassSettings);
-        }
+        addStyleGroup(barStyle);
+        addGlassGroup(barStyle);
         RestartSetting labels = setting(LabelsSetting.key(), () -> LabelsSetting.isShown(this.context));
         LinearLayout labelsGroup = this.rows.card();
         this.rows.switchRow(labelsGroup, LabelsSetting.iconName(), text("labels_title", LABELS_TITLE),
-                text("labels_description", LABELS_DESCRIPTION),
-                LabelsSetting.isShown(this.context),
+                text("labels_description", LABELS_DESCRIPTION), LabelsSetting.isShown(this.context),
                 savingThenNotifying((shown) -> LabelsSetting.setShown(this.context, shown), labels));
         this.settingsColumn.addView(this.rows.sectionHeader(text("group_labels", LABELS_GROUP)));
         this.settingsColumn.addView(labelsGroup);
@@ -185,13 +236,127 @@ public final class NavigationBarPage {
         this.settingsColumn.addView(this.rows.resetButton(text("reset_title", RESET_TITLE), this::confirmReset));
     }
 
-    private void addStyleRow(BarStyle barStyle) {
+    private void addStyleGroup(BarStyle barStyle) {
         LinearLayout group = this.rows.card();
+        this.presetValue = null;
+        if (barStyle == BarStyle.LIQUID_GLASS && this.presetSettings.size() == GlassPreset.SETTING_COUNT) {
+            addPresetRow(group);
+        }
+        if (this.styleOffered) {
+            addStyleRow(group, barStyle);
+        }
+        if (group.getChildCount() > 0) {
+            this.settingsColumn.addView(this.rows.sectionHeader(text("group_style", STYLE_GROUP)));
+            this.settingsColumn.addView(group);
+        }
+    }
+
+    private void addPresetRow(LinearLayout group) {
+        this.presetValue = this.rows.valueActionRow(group, FloatingBarSetting.iconPrefix() + PRESET_ICON_SUFFIX,
+                text("preset", PRESET_TITLE), text("preset_description", PRESET_DESCRIPTION), this::choosePreset);
+        showPreset();
+    }
+
+    private void showPreset() {
+        if (this.presetValue == null) {
+            return;
+        }
+        GlassPreset preset = GlassPreset.matching(this.context, this.presetSettings);
+        this.presetValue.setText((preset != null) ? preset.label(this.context) : text("preset_custom", PRESET_CUSTOM));
+        this.rows.showAsDefault(this.presetValue, preset == GlassPreset.DEFAULT);
+    }
+
+    private void choosePreset() {
+        GlassPreset[] presets = GlassPreset.values();
+        String[] labels = new String[presets.length];
+        for (int index = 0; index < presets.length; index++) {
+            labels[index] = presets[index].label(this.context);
+        }
+        GlassPreset current = GlassPreset.matching(this.context, this.presetSettings);
+        choose(text("preset", PRESET_TITLE), labels, (current != null) ? current.ordinal() : -1, (which) -> {
+            presets[which].apply(this.context, this.presetSettings);
+            showSettings();
+            this.preview.update();
+        });
+    }
+
+    private void addStyleRow(LinearLayout group, BarStyle barStyle) {
         RestartSetting restart = setting(BarStyleSetting.key(), () -> currentStyle().key());
-        this.rows.choiceRow(group, BarStyleSetting.iconName(), text("style", STYLE_TITLE), null,
+        TextView value = this.rows.choiceRow(group, BarStyleSetting.iconName(), text("style", STYLE_TITLE), null,
                 barStyle.label(this.context), restart, this::chooseStyle);
-        this.settingsColumn.addView(this.rows.sectionHeader(text("group_style", STYLE_GROUP)));
+        this.rows.showAsDefault(value, barStyle == BarStyle.LIQUID_GLASS);
+    }
+
+    private void addGlassGroup(BarStyle barStyle) {
+        LinearLayout group = this.rows.card();
+        boolean glass = barStyle == BarStyle.LIQUID_GLASS;
+        if (glass) {
+            for (SliderSetting slider : this.glassSettings) {
+                if (slider != FloatingBarSetting.EDGE) {
+                    addSlider(group, slider);
+                }
+            }
+        }
+        addTintRow(group);
+        if (glass) {
+            addSlider(group, FloatingBarSetting.REFRACTION);
+            addSlider(group, FloatingBarSetting.SHINE);
+            addSlider(group, FloatingBarSetting.EDGE);
+        }
+        addSlider(group, FloatingBarSetting.SHADOW);
+        this.settingsColumn.addView(this.rows.sectionHeader(text("group_glass", GLASS_GROUP)));
         this.settingsColumn.addView(group);
+    }
+
+    private TintColor currentTint() {
+        return TintSetting.color(this.stylePreferences);
+    }
+
+    private void addTintRow(LinearLayout group) {
+        RestartSetting restart = setting(TintSetting.key(), () -> currentTint().key());
+        TintColor tint = currentTint();
+        TextView value = this.rows.choiceRow(group, TintSetting.iconName(), text("tint", TINT_TITLE),
+                text("tint_description", TINT_DESCRIPTION), "", restart, this::chooseTint);
+        value.setText(swatched(tint));
+        this.rows.showAsDefault(value, tint == TintColor.AUTO);
+    }
+
+    private CharSequence swatched(TintColor tint) {
+        int size = this.style.dp(SWATCH_DP);
+        GradientDrawable swatch = new GradientDrawable();
+        swatch.setShape(GradientDrawable.OVAL);
+        swatch.setColor(tint.swatch(this.style.accent));
+        swatch.setStroke(this.style.dp(SWATCH_OUTLINE_DP), this.style.secondaryText);
+        swatch.setBounds(0, 0, size, size);
+        SpannableString label = new SpannableString(SWATCH_PLACEHOLDER + tint.label(this.context));
+        label.setSpan(new ImageSpan(swatch, DynamicDrawableSpan.ALIGN_BASELINE), 0, 1,
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return label;
+    }
+
+    private void chooseTint(RestartSetting restart) {
+        TintColor[] tints = TintColor.values();
+        CharSequence[] labels = new CharSequence[tints.length];
+        for (int index = 0; index < tints.length; index++) {
+            labels[index] = swatched(tints[index]);
+        }
+        choose(text("tint", TINT_TITLE), labels, currentTint().ordinal(), (which) -> {
+            TintSetting.setColor(this.stylePreferences, tints[which]);
+            this.preview.update();
+            restart.changed();
+            showSettings();
+        });
+    }
+
+    private void choose(String title, CharSequence[] labels, int checked, IntChoice choice) {
+        AlertDialog dialog = new AlertDialog.Builder(this.context, this.style.dialogTheme()).setTitle(title)
+            .setSingleChoiceItems(labels, checked, (shown, which) -> {
+                shown.dismiss();
+                choice.choose(which);
+            })
+            .setNegativeButton(MenuStrings.text(this.context, "hx_menu_cancel", CANCEL), null)
+            .show();
+        MaterialDialogStyle.apply(dialog, this.style);
     }
 
     private void chooseStyle(RestartSetting restart) {
@@ -200,15 +365,8 @@ public final class NavigationBarPage {
         for (int index = 0; index < styles.length; index++) {
             labels[index] = styles[index].label(this.context);
         }
-        AlertDialog dialog = new AlertDialog.Builder(this.context, this.style.dialogTheme())
-            .setTitle(text("style", STYLE_TITLE))
-            .setSingleChoiceItems(labels, currentStyle().ordinal(), (shown, which) -> {
-                shown.dismiss();
-                selectStyle(styles[which], restart);
-            })
-            .setNegativeButton(MenuStrings.text(this.context, "hx_menu_cancel", CANCEL), null)
-            .show();
-        MaterialDialogStyle.apply(dialog, this.style);
+        choose(text("style", STYLE_TITLE), labels, currentStyle().ordinal(),
+                (which) -> selectStyle(styles[which], restart));
     }
 
     private void selectStyle(BarStyle selected, RestartSetting restart) {
@@ -271,11 +429,23 @@ public final class NavigationBarPage {
     private void addSliders(String title, List<? extends SliderSetting> sliders) {
         LinearLayout group = this.rows.card();
         for (SliderSetting slider : sliders) {
-            this.rows.sliderRow(group, slider, setting(slider.key(), () -> slider.read(this.context)),
-                    this.preview::update);
+            addSlider(group, slider);
         }
         this.settingsColumn.addView(this.rows.sectionHeader(title));
         this.settingsColumn.addView(group);
+    }
+
+    private void addSlider(LinearLayout group, SliderSetting slider) {
+        if (slider instanceof FloatingBarSetting && !slider.isSupported()) {
+            return;
+        }
+        this.rows.sliderRow(group, slider, setting(slider.key(), () -> slider.read(this.context)),
+                this::showSliderChange);
+    }
+
+    private void showSliderChange() {
+        this.preview.update();
+        showPreset();
     }
 
     private LinearLayout.LayoutParams spaced(int topMarginDp) {
@@ -290,8 +460,8 @@ public final class NavigationBarPage {
     }
 
     private void confirmReset() {
-        this.menu.confirm(
-                MenuConfirmation.reset(this.context, text("reset_question", RESET_QUESTION), null, this::reset));
+        this.menu
+            .confirm(MenuConfirmation.reset(this.context, text("reset_question", RESET_QUESTION), null, this::reset));
     }
 
     private void reset() {
@@ -301,6 +471,11 @@ public final class NavigationBarPage {
         for (SliderSetting slider : this.sizeSettings) {
             slider.write(this.context, slider.defaultValue());
         }
+        for (SliderSetting slider : List.of(FloatingBarSetting.REFRACTION, FloatingBarSetting.SHINE,
+                FloatingBarSetting.SHADOW)) {
+            slider.write(this.context, slider.defaultValue());
+        }
+        TintSetting.setColor(this.stylePreferences, TintColor.AUTO);
         LabelsSetting.reset(this.context);
         if (this.styleOffered) {
             BarStyleSetting.reset(this.stylePreferences);
@@ -310,13 +485,6 @@ public final class NavigationBarPage {
         }
         showSettings();
         this.preview.update();
-    }
-
-    @SuppressWarnings("deprecation")
-    private static WindowInsets applySystemBarInsets(View view, WindowInsets insets) {
-        view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
-                insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
-        return insets.consumeSystemWindowInsets();
     }
 
     public static final class Builder {

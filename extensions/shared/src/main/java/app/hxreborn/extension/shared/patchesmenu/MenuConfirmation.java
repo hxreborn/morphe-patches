@@ -72,6 +72,10 @@ public final class MenuConfirmation {
                 action, null);
     }
 
+    static String withDeletions(String description, String deletions) {
+        return (deletions != null) ? description + "\n" + deletions : description;
+    }
+
     public void confirm() {
         if (this.prompt != null) {
             this.prompt.restart();

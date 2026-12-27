@@ -67,6 +67,9 @@ import app.hxreborn.extension.shared.patchesmenu.LargeTopAppBar;
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.RowLabels;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 @SuppressWarnings("unused")
 public final class PatchPanel extends PatchesSettingsDialogBase {
@@ -105,6 +108,8 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
 
     private static final int SIDE_PAD_DP = 25;
 
+    private static final int ENTRY_VERTICAL_PAD_DP = 8;
+
     private static final float CHEVRON_SP = 20f;
 
     private static final int CHEVRON_MARGIN_DP = 8;
@@ -123,14 +128,6 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
 
     private static final String ICON_PREFIX = "hx_photoeditorpro_ic_";
 
-    private static final String ICON_HIDE_ADS = ICON_PREFIX + "ad_off";
-
-    private static final String ICON_UNLOCK_PREMIUM = ICON_PREFIX + "premium";
-
-    private static final String ICON_HIDE_SHARE = ICON_PREFIX + "share";
-
-    private static final String ICON_SHOW_AI_PROGRESS = ICON_PREFIX + "progress";
-
     private static final String ICON_INSPECT_AI_REQUESTS = ICON_PREFIX + "bug";
 
     private static final String ICON_OVERLAY_POSITION = ICON_PREFIX + "overlay";
@@ -138,16 +135,6 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
     private static final String ICON_OVERLAY_LINGER = ICON_PREFIX + "timer";
 
     public static final String ICON_AI_REQUESTS = ICON_PREFIX + "requests";
-
-    private static final int CONTENT_INSET_DP = 16;
-
-    private static final int CONTENT_BOTTOM_PAD_DP = 24;
-
-    private static final String GENERAL = "General";
-
-    private static final String AI_TOOLS = "AI tools";
-
-    private static final String DIAGNOSTICS = "Diagnostics";
 
     private static final String TRACE_ROW_TITLE = "AI requests";
 
@@ -177,26 +164,11 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
 
     private static final float EQUAL_CONTRAST_LUMINANCE = (float) (Math.sqrt(1.05 * 0.05) - 0.05);
 
-    private static final List<Entry> ENTRIES = List.of(
-            new Entry(PatchSettings.HIDE_ADS, GENERAL, ICON_HIDE_ADS, hideAdsName(), hideAdsDescription()),
-            new Entry(PatchSettings.UNLOCK_PREMIUM, GENERAL, ICON_UNLOCK_PREMIUM, unlockPremiumName(),
-                    unlockPremiumDescription()),
-            new Entry(PatchSettings.HIDE_SHARE, GENERAL, ICON_HIDE_SHARE, hideShareOptionsName(),
-                    hideShareOptionsDescription()),
-            new Entry(PatchSettings.SHOW_AI_PROGRESS, AI_TOOLS, ICON_SHOW_AI_PROGRESS, showAiProgressName(),
-                    showAiProgressDescription()),
-            new Entry(PatchSettings.LOG_ENDPOINTS, DIAGNOSTICS, ICON_INSPECT_AI_REQUESTS, traceAiRequestsName(),
-                    traceAiRequestsDescription()),
-            new Entry(PatchSettings.OVERLAY_POSITION, DIAGNOSTICS, ICON_OVERLAY_POSITION, "Live overlay position",
-                    "Sets where the live network request list sits on the screen", PatchSettings.LOG_ENDPOINTS),
-            new Entry(PatchSettings.OVERLAY_LINGER, DIAGNOSTICS, ICON_OVERLAY_LINGER, "Live overlay hold time",
-                    "Sets the delay before the overlay disappears", PatchSettings.LOG_ENDPOINTS));
-
     private final Activity activity;
 
     private final PatchesSettingsStyle style;
 
-    private final PatchesSettingsRows rows;
+    private final SettingsRows rows;
 
     private final ScrollView scroll;
 
@@ -204,7 +176,7 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
         this.style = new PatchesSettingsStyle(activity);
-        this.rows = new PatchesSettingsRows(activity, this.style);
+        this.rows = new SettingsRows(activity, this.style);
         this.scroll = new ScrollView(activity);
     }
 
@@ -348,6 +320,8 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         row.addView(labels(activity, TITLE, "Applied with Morphe"));
         row.addView(versionBadge(activity));
         row.addView(chevron(activity));
+        row.setPadding(dp(activity, SIDE_PAD_DP), dp(activity, ENTRY_VERTICAL_PAD_DP), dp(activity, SIDE_PAD_DP),
+                dp(activity, ENTRY_VERTICAL_PAD_DP));
         row.setContentDescription(TITLE + ", bundle " + BUNDLE_VERSION);
         row.setOnClickListener((v) -> show(activity));
         return row;
@@ -409,13 +383,18 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
 
     @Override
     protected View createContent() {
-        LinearLayout content = new LinearLayout(this.activity);
-        content.setOrientation(LinearLayout.VERTICAL);
-        int inset = dp(this.activity, CONTENT_INSET_DP);
-        content.setPaddingRelative(inset, 0, inset, dp(this.activity, CONTENT_BOTTOM_PAD_DP));
-        addSettings(content);
-        this.rows.addAboutSection(content, aboutRows());
-        return content;
+        SectionCards<PhotoEditorSection> cards = new SectionCards<>(this, PhotoEditorSection.class);
+        for (PhotoEditorSwitch patchSwitch : PhotoEditorSwitch.values()) {
+            cards.addSwitch(patchSwitch.section, patchSwitch);
+        }
+        List<Runnable> dependants = new ArrayList<>();
+        addDiagnosticRows(cards.card(PhotoEditorSection.DIAGNOSTICS), dependants);
+        if (installed(PatchSettings.SHOW_AI_PROGRESS) || installed(PatchSettings.LOG_ENDPOINTS)) {
+            addRequestsRow(cards.card(installed(PatchSettings.LOG_ENDPOINTS) ? PhotoEditorSection.DIAGNOSTICS
+                    : PhotoEditorSection.AI_TOOLS), dependants);
+        }
+        runAll(dependants);
+        return createSectionedContent(cards.sections(), null);
     }
 
     @Override
@@ -424,7 +403,7 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
     }
 
     @Override
-    public PatchesSettingsRows rows() {
+    public SettingsRows rows() {
         return this.rows;
     }
 
@@ -444,47 +423,46 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         MaterialDialogStyle.apply(confirmation, this.style);
     }
 
-    private void addSettings(LinearLayout content) {
-        List<Runnable> dependants = new ArrayList<>();
-        Runnable syncDependants = () -> {
-            for (Runnable dependant : dependants) {
-                dependant.run();
-            }
-        };
-
-        String previous = null;
-        LinearLayout card = null;
-        for (Entry entry : ENTRIES) {
-            if (!installed(entry.setting)) {
-                continue;
-            }
-            if (!entry.category.equals(previous)) {
-                card = this.rows.card();
-                content.addView(this.rows.sectionHeader(entry.category));
-                content.addView(card);
-                previous = entry.category;
-            }
-            int index = card.getChildCount();
-            if (entry.setting instanceof BooleanSetting setting) {
-                addBooleanRow(card, entry, setting, syncDependants);
-            } else {
-                addChoiceRow(card, entry);
-            }
-            View row = card.getChildAt(index);
-            if (entry.parent != null) {
-                dependants.add(() -> setRowEnabled(row, entry.parent.get()));
-            }
+    private void addDiagnosticRows(LinearLayout card, List<Runnable> dependants) {
+        if (installed(PatchSettings.LOG_ENDPOINTS)) {
+            addTraceSwitch(card, dependants);
         }
-        syncDependants.run();
-
-        if (installed(PatchSettings.SHOW_AI_PROGRESS) || installed(PatchSettings.LOG_ENDPOINTS)) {
-            this.rows.pageRow(card, ICON_AI_REQUESTS, TRACE_ROW_TITLE, RequestLog.summary(),
-                    () -> RequestLog.show(this.activity));
-            LinearLayout traceRow = (LinearLayout) card.getChildAt(card.getChildCount() - 1);
-            LinearLayout traceLabels = (LinearLayout) traceRow.getChildAt(traceRow.getChildCount() - 2);
-            TextView traceSummary = (TextView) traceLabels.getChildAt(1);
-            dependants.add(() -> traceSummary.setText(RequestLog.summary()));
+        if (installed(PatchSettings.OVERLAY_POSITION)) {
+            addChoiceRow(card, PatchSettings.OVERLAY_POSITION, ICON_OVERLAY_POSITION, "Live overlay position",
+                    "Sets where the live network request list sits on the screen");
+            dependants.add(dimUnlessTracing(SettingsRows.lastRow(card)));
         }
+        if (installed(PatchSettings.OVERLAY_LINGER)) {
+            addChoiceRow(card, PatchSettings.OVERLAY_LINGER, ICON_OVERLAY_LINGER, "Live overlay hold time",
+                    "Sets the delay before the overlay disappears");
+            dependants.add(dimUnlessTracing(SettingsRows.lastRow(card)));
+        }
+    }
+
+    private void addTraceSwitch(LinearLayout card, List<Runnable> dependants) {
+        BooleanSetting trace = PatchSettings.LOG_ENDPOINTS;
+        this.rows.patchSwitchRow(card, ICON_INSPECT_AI_REQUESTS, traceAiRequestsName(), traceAiRequestsDescription(),
+                trace.get(), setting(trace.key, RestartPolicy.LIVE, trace::get), (checked) -> {
+                    trace.save(checked);
+                    runAll(dependants);
+                });
+    }
+
+    private void addRequestsRow(LinearLayout card, List<Runnable> dependants) {
+        this.rows.pageRow(card, ICON_AI_REQUESTS, TRACE_ROW_TITLE, RequestLog.summary(),
+                () -> RequestLog.show(this.activity));
+        RowLabels labels = RowLabels.of(SettingsRows.lastRow(card));
+        dependants.add(() -> labels.describe(RequestLog.summary(), RequestLog.summary()));
+    }
+
+    private static void runAll(List<Runnable> dependants) {
+        for (Runnable dependant : dependants) {
+            dependant.run();
+        }
+    }
+
+    private static Runnable dimUnlessTracing(View row) {
+        return () -> setRowEnabled(row, PatchSettings.LOG_ENDPOINTS.get());
     }
 
     private static void stackAbove(Activity activity, ListView list, View row) {
@@ -501,8 +479,8 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         holder.setTag(TITLE);
         holder.addView(sectionHeader(activity, "Patches"));
         holder.addView(divider(activity));
-        holder.addView(row,
-                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, ROW_HEIGHT_DP)));
+        holder.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
         holder.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         parent.addView(holder, index, original);
@@ -568,26 +546,17 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         return block;
     }
 
-    private void addBooleanRow(LinearLayout card, Entry entry, BooleanSetting setting, Runnable onChange) {
-        this.rows.patchSwitchRow(card, entry.icon, entry.title, entry.summary, setting.get(),
-                setting(setting.key, RestartPolicy.LIVE, setting::get), (checked) -> {
-                    setting.save(checked);
-                    onChange.run();
-                });
-    }
-
-    @SuppressWarnings({ "unchecked", "DataFlowIssue" })
-    private void addChoiceRow(LinearLayout card, Entry entry) {
-        EnumSetting<Enum<?>> setting = (EnumSetting<Enum<?>>) entry.setting;
-        Enum<?>[] choices = setting.get().getDeclaringClass().getEnumConstants();
+    private <E extends Enum<E>> void addChoiceRow(LinearLayout card, EnumSetting<E> setting, String icon, String title,
+            String summary) {
+        E[] choices = setting.get().getDeclaringClass().getEnumConstants();
         String[] items = new String[choices.length];
         for (int i = 0; i < choices.length; i++) {
             items[i] = choices[i].toString();
         }
         int index = card.getChildCount();
-        this.rows.choiceRow(card, entry.icon, entry.title, entry.summary, setting.get().toString(),
+        this.rows.choiceRow(card, icon, title, summary, setting.get().toString(),
                 setting(setting.key, RestartPolicy.LIVE, setting::get),
-                (restart) -> showChoices(entry.title, items, setting.get().ordinal(), (dialog, which) -> {
+                (restart) -> showChoices(title, items, setting.get().ordinal(), (dialog, which) -> {
                     setting.save(choices[which]);
                     LinearLayout row = (LinearLayout) card.getChildAt(index);
                     ((TextView) row.getChildAt(row.getChildCount() - 1)).setText(items[which]);
@@ -716,35 +685,6 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
         context.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, value, true);
         Drawable drawable = (value.resourceId != 0) ? context.getDrawable(value.resourceId) : null;
         return (drawable != null) ? drawable : new ColorDrawable(Color.TRANSPARENT);
-    }
-
-    private static final class Entry {
-
-        final Setting<?> setting;
-
-        final String category;
-
-        final String icon;
-
-        final String title;
-
-        final String summary;
-
-        final BooleanSetting parent;
-
-        Entry(Setting<?> setting, String category, String icon, String title, String summary) {
-            this(setting, category, icon, title, summary, null);
-        }
-
-        Entry(Setting<?> setting, String category, String icon, String title, String summary, BooleanSetting parent) {
-            this.setting = setting;
-            this.category = category;
-            this.icon = icon;
-            this.title = title;
-            this.summary = summary;
-            this.parent = parent;
-        }
-
     }
 
 }

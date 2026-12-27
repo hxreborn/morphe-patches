@@ -294,7 +294,8 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
             this.rect.set(0, (height - trackHeight) / 2, width, (height + trackHeight) / 2);
             canvas.drawRoundRect(this.rect, trackHeight / 2, trackHeight / 2, this.paint);
 
-            float thumbLeft = this.checked ? width - thumbWidth : 0;
+            boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
+            float thumbLeft = (this.checked != rtl) ? width - thumbWidth : 0;
             this.rect.set(thumbLeft, 0, thumbLeft + thumbWidth, height);
             canvas.drawRoundRect(this.rect, radius, radius, this.paint);
             this.paint.setColor(this.style.snow);

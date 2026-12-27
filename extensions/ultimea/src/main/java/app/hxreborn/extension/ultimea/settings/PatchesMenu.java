@@ -55,7 +55,7 @@ public final class PatchesMenu {
     }
 
     public static boolean open(Context context, String method) {
-        if ("/device-eq".equals(method) && AppliedPatches.fineEqualizer()) {
+        if ("/device-eq".equals(method) && AppliedPatches.isApplied(AppliedPatches.FINE_EQUALIZER)) {
             Activity activity = resumedActivity.get();
             if (activity != null) {
                 app.hxreborn.extension.ultimea.equalizer.FineEqualizer.open(activity);

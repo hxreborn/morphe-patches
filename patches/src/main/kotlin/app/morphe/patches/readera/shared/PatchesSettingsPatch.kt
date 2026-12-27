@@ -46,7 +46,7 @@ private val appliedExplanations = sortedMapOf<String, String>()
 private val drawables = listOf(
     "back", "check", "share", "switch_thumb", "switch_thumb_on", "switch_thumb_off", "switch_track",
     "ic_contrast", "ic_palette", "ic_lock", "ic_notes", "ic_view_agenda", "ic_format_strikethrough", "ic_fullscreen",
-    "ic_restart_alt", "ic_headphones", "ic_format_quote", "ic_content_copy",
+    "ic_headphones", "ic_format_quote", "ic_content_copy",
     "ic_font_download", "ic_dictionary", "ic_format_color_text", "ic_description", "ic_view_module", "ic_toggle_on",
     "ic_bedtime", "ic_pin", "ic_photo_library", "ic_sticky_note_2", "ic_record_voice_over", "ic_notifications",
     "ic_hearing", "ic_do_not_disturb_on", "ic_search", "ic_graphic_eq", "ic_speed", "ic_fullscreen_exit",

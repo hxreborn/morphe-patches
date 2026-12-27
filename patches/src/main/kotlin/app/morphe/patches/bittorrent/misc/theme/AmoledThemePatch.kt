@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
@@ -33,12 +34,15 @@ import app.morphe.patches.shared.misc.extension.bittorrentSettingsMenuAndAmoledT
 import app.morphe.patches.shared.misc.extension.bittorrentSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
+import app.morphe.patches.shared.misc.fillPatchNameIfPresent
+import app.morphe.patches.shared.misc.extension.TORRENT_HOST_SWITCH_CLASS
+import app.morphe.patches.shared.misc.extension.TORRENT_SETTINGS_ACTIVITY_CLASS
+import app.morphe.patches.shared.misc.extension.TORRENT_SETTINGS_STYLE_CLASS
 
 private const val EXTENSION_PACKAGE = "Lapp/hxreborn/extension/bittorrent/"
 private const val THEME_CLASS = "${EXTENSION_PACKAGE}theme/AmoledTheme;"
 private const val SETTINGS_CLASS = "${EXTENSION_PACKAGE}PatchSettings;"
 private const val MENU_CLASS = "${EXTENSION_PACKAGE}settings/PatchesMenu;"
-private const val SWITCH_CLASS = "${EXTENSION_PACKAGE}settings/HostSwitch;"
 private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.bittorrent.settings.PatchesSettingsActivity"
 private const val HOST_SWITCH_CLASS = "Lcom/bittorrent/base/view/CustomSwitch;"
 private val DARK_DRAWABLES = mapOf(
@@ -59,7 +63,7 @@ private val amoledResourcesPatch = patch {
     dependsOn(bittorrentSettingsExtensionPatch, sharedPatchesAboutExtensionPatch, hostedComponents.patch)
     execute {
         amoledResourceIds = addAmoledResources(DARK_DRAWABLES.keys, SETTINGS_ACTIVITY)
-        mutableClassDefBy("${EXTENSION_PACKAGE}settings/PatchesSettingsActivity;")
+        mutableClassDefBy(TORRENT_SETTINGS_ACTIVITY_CLASS)
             .replaceThemeStub("menuTheme", addStyle(SETTINGS_STYLE, SETTINGS_THEME))
         hostedComponents.host(SETTINGS_ACTIVITY, licenseCheckActivityHost)
         addAboutRow(AppCompatibilities.BITTORRENT)
@@ -67,7 +71,7 @@ private val amoledResourcesPatch = patch {
 }
 
 @Suppress("unused")
-val amoledThemePatch = patch(
+val amoledThemePatch: Patch = patch(
     name = "AMOLED dark theme",
     description = "Adds a setting that makes dialogs, snackbars, buttons and cards pure black in dark mode.",
 ) {
@@ -77,6 +81,7 @@ val amoledThemePatch = patch(
     dependsOn(removeProtectionPatch, amoledResourcesPatch)
 
     execute {
+        fillPatchNameIfPresent(TORRENT_SETTINGS_ACTIVITY_CLASS, "amoledPatchName", amoledThemePatch)
         val (drawableIds, switchLayoutId) = amoledResourceIds
         val darkMode = DarkModeFingerprint.method
         darkMode.addInstructions(0, "invoke-static { p0 }, $SETTINGS_CLASS->initialize(Landroid/content/Context;)V")
@@ -132,7 +137,7 @@ val amoledThemePatch = patch(
             "invoke-static { p0 }, $MENU_CLASS->attach(Landroid/app/Activity;)V",
         )
         mutableClassDefBy(MENU_CLASS).replaceResourceIdStubs(ResourceType.ID, mapOf("incomingPortTitleId" to ANCHOR_ROW_ID))
-        mutableClassDefBy("${EXTENSION_PACKAGE}settings/SettingsStyle;").apply {
+        mutableClassDefBy(TORRENT_SETTINGS_STYLE_CLASS).apply {
             replaceResourceIdStubs(ResourceType.COLOR, mapOf(
                 "darkBackgroundId" to "color_000000",
                 "darkDividerId" to "color_dialog_line_dark", "lightDividerId" to "color_dialog_line",
@@ -141,20 +146,20 @@ val amoledThemePatch = patch(
                 "darkAccentId" to "primaryColor_dark", "lightAccentId" to "primaryColor",
             ))
             replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf(
-                "themeIconId" to "icon_theme", "resetIconId" to "ic_round_replay_24",
+                "themeIconId" to "icon_theme",
                 "backIconId" to "icon_back_white"
             ))
         }
 
         val setter = classDefBy(HOST_SWITCH_CLASS).methods.single { it.name == "setCheckedChangeListener" }
         val listenerType = setter.parameterTypes.single().toString()
-        mutableClassDefBy(SWITCH_CLASS).apply {
+        mutableClassDefBy(TORRENT_HOST_SWITCH_CLASS).apply {
             addPatchInterface(listenerType, "invoke",
                 """
                     check-cast p1, Ljava/lang/Boolean;
                     invoke-virtual { p1 }, Ljava/lang/Boolean;->booleanValue()Z
                     move-result p1
-                    invoke-virtual { p0, p1 }, $SWITCH_CLASS->change(Z)V
+                    invoke-virtual { p0, p1 }, $TORRENT_HOST_SWITCH_CLASS->change(Z)V
                     const/4 v0, 0x0
                     return-object v0
                 """)

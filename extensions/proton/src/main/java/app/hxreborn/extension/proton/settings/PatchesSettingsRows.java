@@ -31,23 +31,16 @@ import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 public final class PatchesSettingsRows extends SettingsRows {
 
-    private final SettingsStyle style;
-
     public PatchesSettingsRows(Context context, SettingsStyle style) {
         super(context, style);
-        this.style = style;
     }
 
     @Override
     protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
             LinearLayout.LayoutParams params) {
         final Switch toggle = new Switch(row.getContext());
-        toggle.setChecked(checked);
         SwitchStyle.apply(toggle, accent);
-        toggle.setOnCheckedChangeListener((button, isChecked) -> listener.onChanged(isChecked));
-        toggle.setImportantForAccessibility(LinearLayout.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        row.addView(toggle, params);
-        row.setOnClickListener((view) -> toggle.performClick());
+        attachHostSwitch(row, toggle, checked, listener, params);
     }
 
     @Override
@@ -56,11 +49,6 @@ public final class PatchesSettingsRows extends SettingsRows {
         final LinearLayout row = super.createSwitchRow(card, iconId, title, description, checked, listener);
         row.getChildAt(row.getChildCount() - 1).setContentDescription(row.getContentDescription());
         return row;
-    }
-
-    @Override
-    protected int resetIconResource() {
-        return this.style.iconResource(PatchesIcons.RESTART_ALT);
     }
 
 }

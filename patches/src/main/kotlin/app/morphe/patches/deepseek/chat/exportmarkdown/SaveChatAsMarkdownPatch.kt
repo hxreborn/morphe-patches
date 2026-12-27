@@ -13,9 +13,9 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.deepseek.chat.menu.ChatSessionFingerprint
 import app.morphe.patches.deepseek.chat.menu.MessageTextFingerprint
 import app.morphe.patches.deepseek.chat.menu.messageMenuHookPatch
-import app.morphe.patches.deepseek.chat.menu.userSessionType
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
 import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -50,7 +50,7 @@ val saveChatAsMarkdownFilePatch: Patch = patch(
 
 private fun fillMessagesStub() {
     val getter = SessionMessagesFingerprint.method
-    val sessionType = userSessionType()
+    val sessionType = ChatSessionFingerprint.originalClassDef.type
     val listType = classDefBy(getter.returnType)
     if (getter.definingClass != sessionType || "Ljava/util/List;" !in listType.interfaces ||
         "Ljava/util/RandomAccess;" !in listType.interfaces

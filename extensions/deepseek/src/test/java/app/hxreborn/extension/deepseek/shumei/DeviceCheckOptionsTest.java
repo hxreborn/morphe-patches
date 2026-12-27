@@ -123,8 +123,8 @@ public final class DeviceCheckOptionsTest {
     public static final class AppliedDisableRootChecks {
 
         @Implementation
-        protected static boolean disableRootChecks() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.DISABLE_ROOT_CHECKS.equals(key)) ? key : null;
         }
 
     }

@@ -82,7 +82,7 @@ public final class PatchSettings {
         if (DarkTheme.followsDarkMode()) {
             initializeNightMode();
         }
-        if (AppliedPatches.disableAnalytics()) {
+        if (AppliedPatches.isApplied("disableAnalytics")) {
             initializeAnalytics(applicationContext, !disableAnalytics());
         }
     }
@@ -94,15 +94,16 @@ public final class PatchSettings {
     }
 
     public static boolean collectDailyCoins() {
-        return isFeatureEnabled(AppliedPatches.collectDailyCoins(), AppliedPatches.COLLECT_DAILY_COINS);
+        return isFeatureEnabled(AppliedPatches.isApplied("collectDailyCoins"), AppliedPatches.COLLECT_DAILY_COINS);
     }
 
     public static boolean claimGoGoMatchCheckIn() {
-        return isFeatureEnabled(AppliedPatches.claimGoGoMatchCheckIn(), AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN);
+        return isFeatureEnabled(AppliedPatches.isApplied("claimGoGoMatchCheckIn"),
+                AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN);
     }
 
     public static boolean useDailySpin() {
-        return isFeatureEnabled(AppliedPatches.useDailySpin(), AppliedPatches.USE_DAILY_SPIN);
+        return isFeatureEnabled(AppliedPatches.isApplied("useDailySpin"), AppliedPatches.USE_DAILY_SPIN);
     }
 
     public static void saveLastResult(String key, String result, boolean confirmed) {
@@ -139,41 +140,46 @@ public final class PatchSettings {
     }
 
     public static boolean floatingNavigationBar() {
-        return isFeatureEnabled(AppliedPatches.floatingNavigationBar(), AppliedPatches.FLOATING_NAVIGATION_BAR);
+        return isFeatureEnabled(AppliedPatches.isApplied("floatingNavigationBar"),
+                AppliedPatches.FLOATING_NAVIGATION_BAR);
     }
 
     public static boolean removeSponsoredItems() {
-        return isFeatureEnabled(AppliedPatches.removeSponsoredItems(), AppliedPatches.REMOVE_SPONSORED_ITEMS);
+        return isFeatureEnabled(AppliedPatches.isApplied("removeSponsoredItems"),
+                AppliedPatches.REMOVE_SPONSORED_ITEMS);
     }
 
     public static boolean removeBundleDeals() {
-        return isFeatureEnabled(AppliedPatches.removeBundleDeals(), AppliedPatches.REMOVE_BUNDLE_DEALS);
+        return isFeatureEnabled(AppliedPatches.isApplied("removeBundleDeals"), AppliedPatches.REMOVE_BUNDLE_DEALS);
     }
 
     public static boolean hideSuperDeals() {
-        return isFeatureEnabled(AppliedPatches.removeBundleDeals(), AppliedPatches.HIDE_SUPER_DEALS);
+        return isFeatureEnabled(AppliedPatches.isApplied("removeBundleDeals"), AppliedPatches.HIDE_SUPER_DEALS);
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public static boolean disableAnalytics() {
-        return isFeatureEnabled(AppliedPatches.disableAnalytics(), AppliedPatches.DISABLE_ANALYTICS);
+        return isFeatureEnabled(AppliedPatches.isApplied("disableAnalytics"), AppliedPatches.DISABLE_ANALYTICS);
     }
 
     public static boolean disableUpdatePrompts() {
-        return isFeatureEnabled(AppliedPatches.disableUpdatePrompts(), AppliedPatches.DISABLE_UPDATE_PROMPTS);
+        return isFeatureEnabled(AppliedPatches.isApplied("disableUpdatePrompts"),
+                AppliedPatches.DISABLE_UPDATE_PROMPTS);
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public static boolean enableImageSaving() {
-        return isFeatureEnabled(AppliedPatches.enableImageSaving(), AppliedPatches.ENABLE_IMAGE_SAVING);
+        return isFeatureEnabled(AppliedPatches.isApplied("enableImageSaving"), AppliedPatches.ENABLE_IMAGE_SAVING);
     }
 
     public static boolean removePromotionalPopups() {
-        return isFeatureEnabled(AppliedPatches.removePromotionalPopups(), AppliedPatches.REMOVE_PROMOTIONAL_POPUPS);
+        return isFeatureEnabled(AppliedPatches.isApplied("removePromotionalPopups"),
+                AppliedPatches.REMOVE_PROMOTIONAL_POPUPS);
     }
 
     public static boolean skipSplashPromotions() {
-        return isFeatureEnabled(AppliedPatches.skipSplashPromotions(), AppliedPatches.SKIP_SPLASH_PROMOTIONS);
+        return isFeatureEnabled(AppliedPatches.isApplied("skipSplashPromotions"),
+                AppliedPatches.SKIP_SPLASH_PROMOTIONS);
     }
 
     public static boolean skipSplashRequested(boolean requested) {
@@ -181,7 +187,7 @@ public final class PatchSettings {
     }
 
     public static boolean darkTheme() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && AppliedPatches.darkTheme();
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && AppliedPatches.isApplied("darkTheme");
     }
 
     public static boolean saveButtonHidden(boolean hidden) {
@@ -267,12 +273,11 @@ public final class PatchSettings {
         return (stored != null) ? stored.getBoolean(key, fallback) : fallback;
     }
 
-    public static void setEnabled(String key, boolean enabled) {
+    public static boolean setEnabled(String key, boolean enabled) {
         SharedPreferences stored = preferences;
-        if (stored != null) {
-            stored.edit().putBoolean(key, enabled).apply();
-        }
+        boolean saved = stored != null && stored.edit().putBoolean(key, enabled).commit();
         applyLive(key);
+        return saved;
     }
 
     public static void resetToDefaults() {
@@ -295,7 +300,8 @@ public final class PatchSettings {
 
     private static void applyLive(String key) {
         Context context = applicationContext;
-        if (AppliedPatches.DISABLE_ANALYTICS.equals(key) && context != null && AppliedPatches.disableAnalytics()) {
+        if (AppliedPatches.DISABLE_ANALYTICS.equals(key) && context != null
+                && AppliedPatches.isApplied("disableAnalytics")) {
             initializeAnalytics(context, !disableAnalytics());
         }
     }

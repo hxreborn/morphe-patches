@@ -293,12 +293,12 @@ public final class PanelStyle {
 
     private void styleFilled(Button button, SettingsStyle style) {
         configureAction(button, FILLED_HORIZONTAL_PADDING_DP);
-        int content = SettingsStyle.contentColorOn(style.primaryContainer);
+        int content = SettingsStyle.contentColorOn(style.tonalContainer);
         button.setTextColor(enabledColors(content, SettingsStyle.colorWithAlpha(style.primaryText, disabledAlpha())));
         StateListDrawable container = new StateListDrawable();
         container.addState(new int[] { -android.R.attr.state_enabled },
                 rounded(SettingsStyle.colorWithAlpha(style.primaryText, DISABLED_CONTAINER_ALPHA), PILL_RADIUS_DP));
-        container.addState(new int[0], rounded(style.primaryContainer, PILL_RADIUS_DP));
+        container.addState(new int[0], rounded(style.tonalContainer, PILL_RADIUS_DP));
         button.setBackground(actionRipple(container, content));
         button.setLetterSpacing(ACTION_LETTER_SPACING);
     }
@@ -341,7 +341,7 @@ public final class PanelStyle {
         Button negative = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
         Button neutral = dialog.getButton(AlertDialog.BUTTON_NEUTRAL);
         styleFilled(positive, style);
-        styleText(negative, style.accent);
+        styleText(negative, style.accentText);
         styleText(neutral, this.danger);
         ViewGroup bar = null;
         LinearLayout row = new LinearLayout(this.context);

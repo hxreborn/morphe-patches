@@ -161,9 +161,9 @@ public final class BusinessChatsTest {
             .edit()
             .putStringSet("selected_business_chats", SELECTED)
             .commit();
-        PatchSettings.setEnabled(PatchSetting.FILTER_BUSINESS_CHATS.key, false);
+        PatchSettings.setEnabled(PatchSetting.FILTER_BUSINESS_CHATS.id, false);
         PatchSettings.resetToDefaults();
-        Assert.assertTrue(PatchSettings.isEnabled(PatchSetting.FILTER_BUSINESS_CHATS.key));
+        Assert.assertTrue(PatchSettings.isEnabled(PatchSetting.FILTER_BUSINESS_CHATS.id));
         Assert.assertTrue(context.getSharedPreferences("hx_viber_patches", Context.MODE_PRIVATE).getAll().isEmpty());
     }
 
@@ -174,7 +174,7 @@ public final class BusinessChatsTest {
         PatchSettings.setSelectedBusinessChats(SELECTED);
         Assert.assertNotEquals(SELECTION_PREFIX, BusinessChats.filterSelection(SELECTION_PREFIX));
         Assert.assertFalse(BusinessChats.showPrompt(true));
-        PatchSettings.setEnabled(PatchSetting.FILTER_BUSINESS_CHATS.key, false);
+        PatchSettings.setEnabled(PatchSetting.FILTER_BUSINESS_CHATS.id, false);
         Assert.assertSame(SELECTION_PREFIX, BusinessChats.filterSelection(SELECTION_PREFIX));
         Assert.assertEquals(PROMPT_KEY, BusinessChats.preferenceKey(PROMPT_KEY));
         Assert.assertTrue(BusinessChats.showPrompt(true));
@@ -205,8 +205,8 @@ public final class BusinessChatsTest {
     public static final class AppliedBusinessControls {
 
         @Implementation
-        public static boolean filterBusinessChats() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "filterBusinessChats".equals(key) ? "filterBusinessChats" : null;
         }
 
     }

@@ -23,6 +23,7 @@ package app.hxreborn.extension.ultimea.settings;
 import java.util.Collection;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Build;
@@ -33,9 +34,9 @@ import android.view.WindowInsetsController;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
-import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 import app.hxreborn.extension.ultimea.PatchSettings;
 import app.hxreborn.extension.ultimea.theme.AccentColorDialog;
 import app.hxreborn.extension.ultimea.theme.AccentPalette;
@@ -44,15 +45,24 @@ import app.hxreborn.extension.ultimea.theme.AccentPalette;
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
+    private static final String RESTART_PROMPT_KEY = "hx_ultimea_restart_prompt";
 
     private SettingsStyle style;
 
-    private SettingsRows rows;
+    private boolean restartPromptAfterRecreate;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (state != null && state.getBoolean(RESTART_PROMPT_KEY)) {
+            confirmRestartIfPending();
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putBoolean(RESTART_PROMPT_KEY, this.restartPromptAfterRecreate);
     }
 
     @Override
@@ -93,42 +103,33 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected View createContent() {
-        LinearLayout column = MenuLayout.createColumn(this);
-        column.setPadding(this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0, this.style.dp(SettingsStyle.SCREEN_INSET_DP),
-                this.style.dp(CONTENT_BOTTOM_PADDING_DP));
-
-        LinearLayout app = this.rows.card();
-        if (AppliedPatches.accentColor()) {
-            this.rows.choiceRow(app, "hx_ultimea_ic_accent", "Accent color", null, AccentPalette.label(this),
+        SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
+        addThemeRow(this, cards.card(SettingSection.APP));
+        if (AppliedPatches.isApplied(AppliedPatches.ACCENT_COLOR)) {
+            rows().choiceRow(cards.card(SettingSection.APP), "hx_ultimea_ic_accent", "Accent color", null,
+                    AccentPalette.label(this),
                     setting(AccentPalette.PREFERENCE_KEY, RestartPolicy.LIVE, () -> AccentPalette.getPreset(this)),
                     (change) -> AccentColorDialog.show(this, change));
         }
-        if (AppliedPatches.removeDistractions()) {
-            this.rows.patchSwitchRow(app, "hx_ultimea_ic_distractions", AppliedPatches.removeDistractionsName(),
-                    "Removes social and support entries", PatchSettings.removeDistractions(),
-                    setting(PatchSettings.REMOVE_DISTRACTIONS, RestartPolicy.REQUIRED,
-                            PatchSettings::removeDistractions),
-                    (enabled) -> PatchSettings.setEnabled(PatchSettings.REMOVE_DISTRACTIONS, enabled));
+        for (PatchToggle toggle : PatchToggle.values()) {
+            cards.addSwitch(SettingSection.APP, toggle);
         }
-        if (AppliedPatches.removePopups()) {
-            this.rows.patchSwitchRow(app, "hx_ultimea_ic_popups", AppliedPatches.removePopupsName(),
-                    "Removes promotions and ratings", PatchSettings.removePopups(),
-                    setting(PatchSettings.REMOVE_POPUPS, RestartPolicy.REQUIRED, PatchSettings::removePopups),
-                    (enabled) -> PatchSettings.setEnabled(PatchSettings.REMOVE_POPUPS, enabled));
-        }
-        if (AppliedPatches.stopFirmwareReminders()) {
-            this.rows.patchSwitchRow(app, "hx_ultimea_ic_firmware", AppliedPatches.stopFirmwareRemindersName(),
-                    "Stops automatic update reminders", PatchSettings.stopFirmwareReminders(),
-                    setting(PatchSettings.STOP_FIRMWARE_REMINDERS, RestartPolicy.REQUIRED,
-                            PatchSettings::stopFirmwareReminders),
-                    (enabled) -> PatchSettings.setEnabled(PatchSettings.STOP_FIRMWARE_REMINDERS, enabled));
-        }
-        addSection(column, "App", app);
+        return createSectionedContent(cards.sections(), () -> confirmReset(this::resetAndRefresh));
+    }
 
-        column.addView(this.rows.resetButton(this::confirmReset));
+    private static void addThemeRow(Activity activity, LinearLayout card) {
+    }
 
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
+    private void resetAndRefresh() {
+        String accent = AccentPalette.getPreset(this);
+        resetToDefaults();
+        if (accent.equals(AccentPalette.getPreset(this))) {
+            refreshContent();
+            confirmRestartIfPending();
+            return;
+        }
+        this.restartPromptAfterRecreate = true;
+        recreate();
     }
 
     @Override
@@ -138,14 +139,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     public void refreshSettings() {
         refreshContent();
-    }
-
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(this.rows.sectionHeader(title));
-        column.addView(card);
     }
 
     @Override
@@ -167,13 +160,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     protected app.hxreborn.extension.shared.patchesmenu.SettingsStyle createStyle() {
         this.style = new SettingsStyle(this);
         return this.style;
-    }
-
-    @Override
-    protected app.hxreborn.extension.shared.patchesmenu.SettingsRows createRows(
-            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
-        this.rows = new SettingsRows(this, this.style);
-        return this.rows;
     }
 
     @Override

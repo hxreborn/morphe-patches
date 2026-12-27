@@ -20,17 +20,17 @@
  */
 package app.hxreborn.extension.keepa.theme;
 
-import android.annotation.SuppressLint;
+import android.os.Build;
+import android.view.DisplayCutout;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
-import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsPanelBase;
+import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 
-public final class KeepaScreen extends PatchesSettingsPanelBase {
-
-    private static final int STATUS_BAR_FALLBACK_DP = 24;
+public final class KeepaScreen {
 
     private final KeepaViews views;
 
@@ -41,14 +41,12 @@ public final class KeepaScreen extends PatchesSettingsPanelBase {
     private final View bottomButton;
 
     public KeepaScreen(KeepaViews views, View header, ScrollView scroll, View bottomButton) {
-        super(views.activity);
         this.views = views;
         this.header = header;
         this.scroll = scroll;
         this.bottomButton = bottomButton;
     }
 
-    @Override
     public View createContent() {
         this.scroll.setFillViewport(true);
         final LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(
@@ -57,20 +55,32 @@ public final class KeepaScreen extends PatchesSettingsPanelBase {
         buttonParams.setMargins(gutter, gutter, gutter, gutter);
         this.bottomButton.setLayoutParams(buttonParams);
 
-        final LinearLayout screen = createColumn();
+        final LinearLayout screen = MenuLayout.createColumn(this.views.activity);
         screen.addView(this.header);
-        addWeightedContent(screen, this.scroll);
+        MenuLayout.addWeightedContent(screen, this.scroll);
         screen.addView(this.bottomButton);
-        screen.setBackgroundColor(ScreenBackground.color(activity()));
-        screen.setPadding(0, systemBarHeight("status_bar_height", STATUS_BAR_FALLBACK_DP), 0,
-                systemBarHeight("navigation_bar_height", 0));
+        screen.setBackgroundColor(ScreenBackground.color(this.views.activity));
+        screen.setOnApplyWindowInsetsListener(KeepaScreen::applySystemBarInsets);
         return screen;
     }
 
-    @SuppressLint("DiscouragedApi")
-    private int systemBarHeight(String name, int fallbackDp) {
-        final int id = activity().getResources().getIdentifier(name, "dimen", "android");
-        return (id > 0) ? activity().getResources().getDimensionPixelSize(id) : this.views.dp(fallbackDp);
+    @SuppressWarnings("deprecation")
+    private static WindowInsets applySystemBarInsets(View view, WindowInsets insets) {
+        int left = insets.getSystemWindowInsetLeft();
+        int top = insets.getSystemWindowInsetTop();
+        int right = insets.getSystemWindowInsetRight();
+        int bottom = insets.getSystemWindowInsetBottom();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            DisplayCutout cutout = insets.getDisplayCutout();
+            if (cutout != null) {
+                left = Math.max(left, cutout.getSafeInsetLeft());
+                top = Math.max(top, cutout.getSafeInsetTop());
+                right = Math.max(right, cutout.getSafeInsetRight());
+                bottom = Math.max(bottom, cutout.getSafeInsetBottom());
+            }
+        }
+        view.setPadding(left, top, right, bottom);
+        return insets.consumeSystemWindowInsets();
     }
 
 }

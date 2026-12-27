@@ -31,27 +31,20 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowManager;
-import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
-import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
-import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 import app.hxreborn.extension.vpnsuper.PatchSettings;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
-    private static final String DISCONNECT_DESCRIPTION = "Skips opening the app on Disconnect";
-
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
-
     private static final int CONFIRMATION_MAX_WIDTH_DP = 360;
 
     private static final int CONFIRMATION_SIDE_MARGIN_DP = 24;
-
-    private static final int RESET_CARD_TOP_MARGIN_DP = 24;
 
     private final Activity activity;
 
@@ -101,36 +94,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     @Override
     protected View createContent() {
-        LinearLayout column = new LinearLayout(this.activity);
-        column.setOrientation(LinearLayout.VERTICAL);
-        int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
-        column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
-        LinearLayout notification = this.rows.card();
-        if (AppliedPatches.disconnectFromNotification()) {
-            this.rows.patchSwitchRow(notification, "hx_vpnsuper_ic_notifications",
-                    AppliedPatches.disconnectFromNotificationName(), DISCONNECT_DESCRIPTION,
-                    PatchSettings.isEnabled(this.activity, PatchSettings.DISCONNECT_FROM_NOTIFICATION),
-                    setting(PatchSettings.DISCONNECT_FROM_NOTIFICATION, RestartPolicy.LIVE,
-                            () -> PatchSettings.isEnabled(this.activity, PatchSettings.DISCONNECT_FROM_NOTIFICATION)),
-                    (enabled) -> PatchSettings.setEnabled(this.activity, PatchSettings.DISCONNECT_FROM_NOTIFICATION,
-                            enabled));
+        SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
+        for (PatchToggle toggle : PatchToggle.values()) {
+            cards.addSwitch(SettingSection.NOTIFICATION, toggle);
         }
-        addSection(column, "Notification", notification);
-        addResetCard(column);
-        this.rows.addAboutSection(column, aboutRows());
-        return column;
-    }
-
-    private void addResetCard(LinearLayout column) {
-        LinearLayout reset = this.rows.card();
-        this.rows.actionRow(reset, "hx_vpnsuper_ic_reset", PatchesMenuText.RESET_TITLE,
-                PatchesMenuText.RESET_DESCRIPTION,
-                () -> confirmReset(() -> PatchSettings.resetToDefaults(this.activity),
-                        () -> refreshContent(this.scroll), this::requestRestart));
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.topMargin = this.style.dp(RESET_CARD_TOP_MARGIN_DP);
-        column.addView(reset, params);
+        return createSectionedContent(cards.sections(),
+                () -> confirmReset(() -> PatchSettings.resetToDefaults(this.activity)));
     }
 
     @Override
@@ -145,15 +114,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     @Override
     protected Collection<String> extraAppliedPatchNames() {
-        return AppliedPatches.appliedNames();
-    }
-
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(this.rows.sectionHeader(title));
-        column.addView(card);
+        return AppliedPatchNames.of(AppliedPatches.keys(), AppliedPatches::name);
     }
 
     @Override
@@ -187,12 +148,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 android.content.Context.MODE_PRIVATE), PatchSettings.LOG_TAG);
     }
 
-    @SuppressWarnings("deprecation")
     private void styleWindow(Window window) {
         window.setBackgroundDrawable(new ColorDrawable(this.style.screenBackground));
-        window.setStatusBarColor(this.style.screenBackground);
-        window.setNavigationBarColor(this.style.screenBackground);
-        window.getDecorView().setSystemUiVisibility(this.activity.getWindow().getDecorView().getSystemUiVisibility());
+        this.style.styleSystemBars(window);
     }
 
     @SuppressWarnings("deprecation")

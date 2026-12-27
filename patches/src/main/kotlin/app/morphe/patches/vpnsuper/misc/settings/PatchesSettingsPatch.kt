@@ -37,7 +37,7 @@ private const val TEMPLATE_ROW_ID = "@id/settings_always_on_vpn_container"
 private const val TEMPLATE_DIVIDER_ID = "@id/settings_divider_1"
 private const val ENTRY_ICON_NAME = "hx_vpnsuper_patches_icon"
 private const val ENTRY_ICON_TINT = "@color/connect_active_color"
-private val ICON_RESOURCES = listOf("notifications", "reset", "patches").map { "hx_vpnsuper_ic_$it" }
+private val ICON_RESOURCES = listOf("notifications", "patches").map { "hx_vpnsuper_ic_$it" }
 
 private val logger = Logger.getLogger("app.morphe.patches.vpnsuper.misc.settings")
 

@@ -45,13 +45,12 @@ public final class ActionButtonGlass extends View implements ViewTreeObserver.On
         this(context, source, tint, blurStrengthDp, tintAlpha, BarStyleSetting.style(context));
     }
 
-    ActionButtonGlass(Context context, View source, Drawable tint, int blurStrengthDp, int tintAlpha,
-            BarStyle style) {
+    ActionButtonGlass(Context context, View source, Drawable tint, int blurStrengthDp, int tintAlpha, BarStyle style) {
         super(context);
         final boolean material = style == BarStyle.MATERIAL_3;
         this.source = source;
         this.surface = new GlassSurface(context, material ? 0 : blurStrengthDp);
-        this.surface.setEdgeStrength(FloatingBarSetting.fraction(FloatingBarSetting.EDGE.value(context)));
+        this.surface.applyLook(context);
         this.surface.setTintAlpha(material ? GlassSurface.FULL_ALPHA : tintAlpha);
         this.surface.setMaterial(material);
         if (tint != null) {

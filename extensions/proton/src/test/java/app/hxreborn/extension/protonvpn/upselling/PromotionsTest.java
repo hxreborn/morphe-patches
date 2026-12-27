@@ -65,7 +65,7 @@ public final class PromotionsTest {
 
     enum UpgradeSource {
 
-        ONBOARDING, COUNTRIES
+        ONBOARDING, STREAMING_ACTIVITY, COUNTRIES
 
     }
 
@@ -158,7 +158,7 @@ public final class PromotionsTest {
             PatchedBuild.Applied.class })
     public void everyPromoNotificationTypeIsRemoved() {
         // given
-        final List<Notification> promos = notificationsOf(1, 2, 3, 5, 6, 7, 1_000_000);
+        final List<Notification> promos = notificationsOf(1, 2, 3, 4, 5, 6, 7, 1_000_000);
 
         // when
         final List<?> kept = Promotions.withoutPromoNotifications(promos);
@@ -178,7 +178,7 @@ public final class PromotionsTest {
         final List<?> kept = Promotions.withoutPromoNotifications(notifications);
 
         // then
-        assertEquals(Arrays.asList(8, 4, 0, 999_999, 1_000_001, -1, 4), typesOf(kept));
+        assertEquals(Arrays.asList(8, 0, 999_999, 1_000_001, -1), typesOf(kept));
         assertEquals(10, notifications.size());
     }
 
@@ -286,21 +286,28 @@ public final class PromotionsTest {
 
     @Test
     public void onboardingUpgradeDialogStaysWhenUpsellsAreNotHidden() {
-        assertFalse(Promotions.hidesOnboardingUpgrade(upgradeDialogFrom(UpgradeSource.ONBOARDING)));
+        assertFalse(Promotions.hidesAutomaticUpgrade(upgradeDialogFrom(UpgradeSource.ONBOARDING)));
     }
 
     @Test
     @Config(shadows = { PatchedBuild.Amoled.class, PatchedBuild.Accent.class, PatchedBuild.Upselling.class,
             PatchedBuild.Applied.class })
     public void hidesTheOnboardingUpgradeDialog() {
-        assertTrue(Promotions.hidesOnboardingUpgrade(upgradeDialogFrom(UpgradeSource.ONBOARDING)));
+        assertTrue(Promotions.hidesAutomaticUpgrade(upgradeDialogFrom(UpgradeSource.ONBOARDING)));
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Amoled.class, PatchedBuild.Accent.class, PatchedBuild.Upselling.class,
+            PatchedBuild.Applied.class })
+    public void hidesTheStreamingRestrictionUpgradeDialog() {
+        assertTrue(Promotions.hidesAutomaticUpgrade(upgradeDialogFrom(UpgradeSource.STREAMING_ACTIVITY)));
     }
 
     @Test
     @Config(shadows = { PatchedBuild.Amoled.class, PatchedBuild.Accent.class, PatchedBuild.Upselling.class,
             PatchedBuild.Applied.class })
     public void keepsAnUpgradeDialogFromAnotherSource() {
-        assertFalse(Promotions.hidesOnboardingUpgrade(upgradeDialogFrom(UpgradeSource.COUNTRIES)));
+        assertFalse(Promotions.hidesAutomaticUpgrade(upgradeDialogFrom(UpgradeSource.COUNTRIES)));
     }
 
     @Test
@@ -308,7 +315,7 @@ public final class PromotionsTest {
             PatchedBuild.Applied.class })
     @SuppressWarnings("resource")
     public void keepsAnActivityWithoutAnUpgradeSource() {
-        assertFalse(Promotions.hidesOnboardingUpgrade(Robolectric.buildActivity(Activity.class).get()));
+        assertFalse(Promotions.hidesAutomaticUpgrade(Robolectric.buildActivity(Activity.class).get()));
     }
 
     @Test
@@ -319,7 +326,7 @@ public final class PromotionsTest {
         PatchedBuild.setUpgradePromotionsHidden(false);
 
         // when
-        final boolean hidden = Promotions.hidesOnboardingUpgrade(upgradeDialogFrom(UpgradeSource.ONBOARDING));
+        final boolean hidden = Promotions.hidesAutomaticUpgrade(upgradeDialogFrom(UpgradeSource.ONBOARDING));
 
         // then
         assertFalse(hidden);

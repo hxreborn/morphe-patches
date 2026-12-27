@@ -38,8 +38,8 @@ import app.hxreborn.extension.viber.settings.AppliedPatches;
 import app.hxreborn.extension.viber.settings.PatchSetting;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(manifest = Config.NONE, sdk = 28, shadows = { KeptDeletedMessagesTest.AppliedKeepDeleted.class,
-        KeptDeletedMessagesTest.DeletedLabel.class })
+@Config(manifest = Config.NONE, sdk = 28,
+        shadows = { KeptDeletedMessagesTest.AppliedKeepDeleted.class, KeptDeletedMessagesTest.DeletedLabel.class })
 public final class KeptDeletedMessagesTest {
 
     private static final long KEPT_TOKEN = 41L;
@@ -59,8 +59,11 @@ public final class KeptDeletedMessagesTest {
     @After
     public void reset() {
         PatchSettings.resetToDefaults();
-        RuntimeEnvironment.getApplication().getSharedPreferences("hx_viber_kept_deleted_messages", 0).edit().clear()
-                .commit();
+        RuntimeEnvironment.getApplication()
+            .getSharedPreferences("hx_viber_kept_deleted_messages", 0)
+            .edit()
+            .clear()
+            .commit();
     }
 
     @Test
@@ -77,7 +80,7 @@ public final class KeptDeletedMessagesTest {
 
     @Test
     public void ignoresMessageWhenSwitchedOff() {
-        PatchSettings.setEnabled(PatchSetting.KEEP_DELETED_MESSAGES.key, false);
+        PatchSettings.setEnabled(PatchSetting.KEEP_DELETED_MESSAGES.id, false);
         Assert.assertFalse(KeptDeletedMessages.keep(true, KEPT_TOKEN));
         Assert.assertFalse(KeptDeletedMessages.updateLabel(label(), false, KEPT_TOKEN));
     }
@@ -117,8 +120,8 @@ public final class KeptDeletedMessagesTest {
     public static final class AppliedKeepDeleted {
 
         @Implementation
-        public static boolean keepDeletedMessages() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "keepDeletedMessages".equals(key) ? "keepDeletedMessages" : null;
         }
 
     }

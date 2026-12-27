@@ -36,11 +36,11 @@ public final class UpgradePromotionRows {
     }
 
     public static void add(PatchesSettingsActivity activity, List<View> rows) {
-        rows.add(
-                activity.patchSwitchRow(PatchesIcons.REMOVE_SHOPPING_CART, AppliedPatches.hideUpgradePromotionsName(),
-                        AppliedPatches.hideUpgradePromotionsDescription(), UpsellingVisibility.isHidden(), activity
-                            .setting(UpsellingVisibility.KEY, RestartPolicy.REQUIRED, UpsellingVisibility::isHidden),
-                        (hidden) -> UpsellingVisibility.setHidden(hidden)));
+        rows.add(activity.patchSwitchRow(PatchesIcons.REMOVE_SHOPPING_CART,
+                AppliedPatches.name(AppliedPatches.HIDE_UPGRADE_PROMOTIONS),
+                AppliedPatches.description(AppliedPatches.HIDE_UPGRADE_PROMOTIONS), UpsellingVisibility.isHidden(),
+                activity.setting(UpsellingVisibility.KEY, RestartPolicy.REQUIRED, UpsellingVisibility::isHidden),
+                (hidden) -> UpsellingVisibility.setHidden(hidden)));
     }
 
 }

@@ -71,9 +71,8 @@ public class EqualizerStyleTest {
     public static class AppliedFlagsShadow {
 
         @Implementation
-        @SuppressWarnings("unused")
-        protected static boolean accentColor() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "accentColor".equals(key) ? key : null;
         }
 
     }

@@ -23,6 +23,7 @@ package app.hxreborn.extension.deepseek.avatar;
 import android.app.Activity;
 import android.content.Context;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
@@ -46,7 +47,7 @@ public final class AvatarRow {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.customAssistantAvatarName();
+        String name = AppliedPatches.name(AppliedPatches.CUSTOM_ASSISTANT_AVATAR);
         AvatarMode mode = AssistantAvatar.mode();
         menu.rows().patchStates().report(name, mode.showsAvatar());
         RestartSetting setting = menu.setting(PatchSettings.ASSISTANT_AVATAR_MODE, RestartPolicy.REQUIRED,
@@ -56,11 +57,13 @@ public final class AvatarRow {
             setting.changed();
         };
         String title = MenuStrings.patchName(activity, name);
-        menu.rows()
+        TextView value = menu.rows()
             .valueActionRow(card, AVATAR_ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.customAssistantAvatarDescription()),
-                    () -> new AvatarDialog(activity, menu.style()).show(title, changed))
-            .setText(AvatarDialog.label(activity, mode));
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.description(AppliedPatches.CUSTOM_ASSISTANT_AVATAR)),
+                    () -> new AvatarDialog(activity, menu.style()).show(title, changed));
+        value.setText(AvatarDialog.label(activity, mode));
+        menu.rows().showAsDefault(value, !mode.showsAvatar());
         menu.rows()
             .actionRow(card, CHOOSE_ICON,
                     MenuStrings.text(activity, "hx_deepseek_avatar_choose_title", "Choose avatar picture"),

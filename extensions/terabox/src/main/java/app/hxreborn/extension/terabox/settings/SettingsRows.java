@@ -22,7 +22,6 @@ package app.hxreborn.extension.terabox.settings;
 
 import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
 
@@ -32,8 +31,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
 
     private static final int CONTROL_TOUCH_TARGET_DP = 48;
 
-    private static final String RESET_ICON = "hx_terabox_ic_reset";
-
     private final Context context;
 
     private final SettingsStyle style;
@@ -42,11 +39,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         super(context, style);
         this.context = context;
         this.style = style;
-    }
-
-    @Override
-    protected LinearLayout.LayoutParams switchLayoutParams() {
-        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
     @Override
@@ -70,11 +62,6 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         row.getChildAt(row.getChildCount() - 1).setContentDescription(title + ". " + description);
         return row;
-    }
-
-    @Override
-    protected int resetIconResource() {
-        return this.style.iconResource(RESET_ICON);
     }
 
     private void describeRow(LinearLayout row, String title, String description) {

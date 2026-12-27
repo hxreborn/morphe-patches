@@ -30,6 +30,7 @@ import android.graphics.PorterDuff;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.os.Handler;
@@ -55,7 +56,9 @@ public final class OnTimeToggle {
 
     private static final long HOST_STATE_CHECK_MS = 500;
 
-    private static final int HEIGHT_DP = 36;
+    private static final int HEIGHT_DP = 48;
+
+    private static final int PILL_HEIGHT_DP = 36;
 
     private static final int TITLE_ROW_CENTER_DP = 32;
 
@@ -107,7 +110,6 @@ public final class OnTimeToggle {
         this.pill.setTag(VIEW_TAG);
         this.pill.setOrientation(LinearLayout.HORIZONTAL);
         this.pill.setGravity(Gravity.CENTER_VERTICAL);
-        this.pill.setPadding(dp(PADDING_DP), 0, dp(PADDING_DP), 0);
         this.pill.setClickable(true);
         this.pill.setVisibility(View.GONE);
         this.pill.setOnClickListener((view) -> flip());
@@ -243,19 +245,21 @@ public final class OnTimeToggle {
         this.label.setTextColor(text);
         this.icon.setColorFilter(text, PorterDuff.Mode.SRC_IN);
         this.pill.setBackground(background(onTime ? Color.WHITE : OFF_FILL));
+        this.pill.setPadding(dp(PADDING_DP), 0, dp(PADDING_DP), 0);
         this.pill.setContentDescription(onTime ? "Sends this BeReal as on time. Tap to send it as late."
                 : "Sends this BeReal as late. Tap to send it as on time.");
     }
 
     private Drawable background(int fill) {
-        final float radius = Dimensions.dpExact(this.activity, HEIGHT_DP / 2f);
+        final float radius = Dimensions.dpExact(this.activity, PILL_HEIGHT_DP / 2f);
         final GradientDrawable shape = new GradientDrawable();
         shape.setColor(fill);
         shape.setCornerRadius(radius);
         final GradientDrawable mask = new GradientDrawable();
         mask.setColor(Color.WHITE);
         mask.setCornerRadius(radius);
-        return new RippleDrawable(ColorStateList.valueOf(RIPPLE), shape, mask);
+        final int inset = dp(HEIGHT_DP - PILL_HEIGHT_DP) / 2;
+        return new InsetDrawable(new RippleDrawable(ColorStateList.valueOf(RIPPLE), shape, mask), 0, inset, 0, inset);
     }
 
     private void topMargin(int statusBarInset) {

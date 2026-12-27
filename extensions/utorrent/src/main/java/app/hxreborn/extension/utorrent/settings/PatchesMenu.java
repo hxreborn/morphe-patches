@@ -31,6 +31,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
+import app.hxreborn.extension.shared.torrent.TorrentSettingsStyle;
 import app.hxreborn.extension.utorrent.PatchSettings;
 
 @SuppressWarnings("unused")
@@ -53,12 +54,11 @@ public final class PatchesMenu {
 
     public static void attach(Activity activity) {
         PatchSettings.initialize(activity);
-        SettingsStyle style = new SettingsStyle(activity);
+        TorrentSettingsStyle style = new TorrentSettingsStyle(activity, PatchSettings.isDark(activity), 0);
         View existing = activity.getWindow().getDecorView().findViewWithTag(ROW_TAG);
         if (existing instanceof LinearLayout row) {
             ((TextView) row.getChildAt(0)).setTextColor(style.secondaryText);
-            ((ImageView) row.getChildAt(1))
-                .setImageDrawable(style.hostIcon(SettingsStyle.chevronIconId(), style.secondaryText));
+            ((ImageView) row.getChildAt(1)).setImageDrawable(style.hostIcon(chevronIconId(), style.secondaryText));
             return;
         }
         View anchor = activity.findViewById(downloadFolderRowId());
@@ -76,13 +76,17 @@ public final class PatchesMenu {
         TextView label = style.text(SETTINGS_ROW_TITLE, ENTRY_TEXT_SP, style.secondaryText, nativeLabel.getTypeface());
         row.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         ImageView chevron = new ImageView(activity);
-        chevron.setImageDrawable(style.hostIcon(SettingsStyle.chevronIconId(), style.secondaryText));
+        chevron.setImageDrawable(style.hostIcon(chevronIconId(), style.secondaryText));
         chevron.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         row.addView(chevron, new LinearLayout.LayoutParams(style.dp(CHEVRON_SIZE_DP), style.dp(CHEVRON_SIZE_DP)));
         row.setOnClickListener((view) -> HostedComponents.startActivity(activity,
                 new Intent(activity, PatchesSettingsActivity.class)));
         parent.addView(row, parent.indexOfChild(anchor), new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    private static int chevronIconId() {
+        return 0;
     }
 
     private static int downloadFolderRowId() {

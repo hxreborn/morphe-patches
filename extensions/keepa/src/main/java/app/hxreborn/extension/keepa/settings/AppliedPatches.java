@@ -20,8 +20,25 @@
  */
 package app.hxreborn.extension.keepa.settings;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 @SuppressWarnings("unused")
 public final class AppliedPatches {
+
+    public static final String AMOLED_THEME = "amoledTheme";
+
+    public static final String OFFER_COUNTS = "offerCounts";
+
+    public static final String PRICE_INCREASE = "priceIncrease";
+
+    public static final String MULTIPLE_ACCOUNTS = "multipleAccounts";
+
+    public static final String WISHLIST_SYNC = "wishlistSync";
+
+    private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList(AMOLED_THEME, OFFER_COUNTS,
+            PRICE_INCREASE, "disableTracking", MULTIPLE_ACCOUNTS, WISHLIST_SYNC));
 
     private AppliedPatches() {
     }
@@ -30,48 +47,16 @@ public final class AppliedPatches {
         return null;
     }
 
-    public static boolean amoledTheme() {
-        return metadata("amoledTheme", false) != null;
+    public static List<String> keys() {
+        return KEYS;
     }
 
-    public static String amoledThemeName() {
-        return metadata("amoledTheme", false);
+    public static boolean isApplied(String key) {
+        return name(key) != null;
     }
 
-    public static boolean offerCounts() {
-        return metadata("offerCounts", false) != null;
-    }
-
-    public static String offerCountsName() {
-        return metadata("offerCounts", false);
-    }
-
-    public static boolean priceIncrease() {
-        return metadata("priceIncrease", false) != null;
-    }
-
-    public static String priceIncreaseName() {
-        return metadata("priceIncrease", false);
-    }
-
-    public static String disableTrackingName() {
-        return metadata("disableTracking", false);
-    }
-
-    public static boolean multipleAccounts() {
-        return metadata("multipleAccounts", false) != null;
-    }
-
-    public static boolean wishlistSync() {
-        return metadata("wishlistSync", false) != null;
-    }
-
-    public static String wishlistSyncName() {
-        return metadata("wishlistSync", false);
-    }
-
-    public static String multipleAccountsName() {
-        return metadata("multipleAccounts", false);
+    public static String name(String key) {
+        return metadata(key, false);
     }
 
 }

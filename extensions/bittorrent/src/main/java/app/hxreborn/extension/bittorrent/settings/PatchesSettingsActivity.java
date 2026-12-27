@@ -20,64 +20,36 @@
  */
 package app.hxreborn.extension.bittorrent.settings;
 
-import java.util.Arrays;
-import java.util.Collection;
-
 import android.content.SharedPreferences;
-import android.view.View;
-import android.widget.LinearLayout;
 
 import app.hxreborn.extension.bittorrent.PatchSettings;
-import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
-import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
-import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
+import app.hxreborn.extension.shared.torrent.TorrentSettingsActivity;
+import app.hxreborn.extension.shared.torrent.TorrentSettingsStyle;
 
 @SuppressWarnings("unused")
-public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
+public final class PatchesSettingsActivity extends TorrentSettingsActivity {
 
-    private static final int CONTENT_BOTTOM_PADDING_DP = 24;
+    private static final String SETTING_DESCRIPTION = "Makes dialogs and cards pure black";
 
     @Override
-    protected View createContent() {
-        LinearLayout column = new LinearLayout(this);
-        column.setOrientation(LinearLayout.VERTICAL);
-        column.setPadding(style().dp(app.hxreborn.extension.shared.patchesmenu.SettingsStyle.SCREEN_INSET_DP), 0,
-                style().dp(app.hxreborn.extension.shared.patchesmenu.SettingsStyle.SCREEN_INSET_DP),
-                style().dp(CONTENT_BOTTOM_PADDING_DP));
-
-        LinearLayout appearance = rows().card();
-        RestartSetting amoled = setting(PatchSettings.AMOLED_KEY, RestartPolicy.REQUIRED, this::isEnabled);
-        rows().switchRow(appearance, themeIconId(), settingTitle(), settingDescription(), isEnabled(), amoled,
-                this::setEnabled);
-        rows().patchStates().trackSwitch(primaryPatchTitle(), amoled);
-        addSection(column, "Appearance", appearance);
-
-        column.addView(rows().resetButton(this::confirmReset));
-
-        rows().addAboutSection(column, aboutRows());
-        return column;
+    protected String amoledKey() {
+        return PatchSettings.AMOLED_KEY;
     }
 
     @Override
-    protected Collection<String> extraAppliedPatchNames() {
-        return Arrays.asList(premiumPatchName(), fixScreenInsetsName(), disableTrackingName());
-    }
-
-    private void addSection(LinearLayout column, String title, LinearLayout card) {
-        if (card.getChildCount() == 0) {
-            return;
-        }
-        column.addView(rows().sectionHeader(title));
-        column.addView(card);
+    protected String amoledDescription() {
+        return SETTING_DESCRIPTION;
     }
 
     @Override
-    protected int settingsTheme() {
-        return menuTheme();
+    protected boolean isAmoledEnabled() {
+        return PatchSettings.isEnabled();
     }
 
-    static int menuTheme() {
-        return 0;
+    @Override
+    protected boolean setAmoledEnabled(boolean enabled) {
+        return PatchSettings.setEnabled(enabled);
     }
 
     @Override
@@ -86,14 +58,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     @Override
-    protected app.hxreborn.extension.shared.patchesmenu.SettingsStyle createStyle() {
-        return new SettingsStyle(this);
-    }
-
-    @Override
-    protected app.hxreborn.extension.shared.patchesmenu.SettingsRows createRows(
-            app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
-        return new SettingsRows(this, (SettingsStyle) style);
+    protected SettingsStyle createStyle() {
+        return new TorrentSettingsStyle(this, PatchSettings.isDark(this), TorrentSettingsStyle.darkBackgroundId());
     }
 
     @Override
@@ -101,21 +67,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         return getSharedPreferences(PatchSettings.PREFERENCES_NAME, MODE_PRIVATE);
     }
 
-    private boolean isEnabled() {
-        return PatchSettings.isEnabled();
-    }
-
-    private void setEnabled(boolean enabled) {
-        PatchSettings.setEnabled(enabled);
-    }
-
     @Override
     protected boolean resetToDefaults() {
         return PatchSettings.resetToDefaults();
-    }
-
-    private int themeIconId() {
-        return SettingsStyle.themeIconId();
     }
 
     @Override
@@ -123,33 +77,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         return PatchSettings.LOG_TAG;
     }
 
-    private String settingTitle() {
-        return "Prefer AMOLED in dark mode";
-    }
-
-    private String primaryPatchTitle() {
-        return "AMOLED dark theme";
-    }
-
-    private String settingDescription() {
-        return "Makes dialogs and cards pure black";
-    }
-
     @Override
     protected String restartMessage() {
         return "BitTorrent must restart to apply the change";
-    }
-
-    private static String premiumPatchName() {
-        return null;
-    }
-
-    private static String fixScreenInsetsName() {
-        return null;
-    }
-
-    private static String disableTrackingName() {
-        return null;
     }
 
 }

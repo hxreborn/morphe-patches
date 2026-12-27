@@ -112,6 +112,20 @@ public final class GlassSurface extends ViewOutlineProvider {
 
     private float edgeStrength = 1f;
 
+    private float shine = 1f;
+
+    private float refraction = 1f;
+
+    private float roundness = 1f;
+
+    private TintColor tintColor = TintColor.AUTO;
+
+    private int themeAccent;
+
+    private int barAccent;
+
+    private final Paint tintPaint = new Paint();
+
     private final Path capsule = new Path();
 
     private final Path edge = new Path();
@@ -160,15 +174,16 @@ public final class GlassSurface extends ViewOutlineProvider {
 
     private float shapedEdgeStrength = Float.NaN;
 
+    private float shapedShine = Float.NaN;
+
+    private float shapedRoundness = Float.NaN;
+
     private boolean material;
 
     public GlassSurface(Context context, int blurStrengthDp) {
         this.context = context;
         this.dark = NightMode.isActive(context);
-        final float shadowRadius = Dimensions.dpExact(context, SHADOW_RADIUS_DP);
-        final int shadowColor = this.dark ? DARK_SHADOW_COLOR : LIGHT_SHADOW_COLOR;
-        this.shadowPaint.setColor(shadowColor);
-        this.shadowPaint.setShadowLayer(shadowRadius, 0, 0, shadowColor);
+        setShadowStrength(1f);
         this.edgePaint.setStyle(Paint.Style.STROKE);
         this.edgePaint.setStrokeWidth(Dimensions.dpExact(context, EDGE_WIDTH_DP));
         this.outlinePaint.setStyle(Paint.Style.STROKE);
@@ -189,6 +204,50 @@ public final class GlassSurface extends ViewOutlineProvider {
         this.edgeStrength = edgeStrength;
     }
 
+    void applyLook(Context context) {
+        setEdgeStrength(FloatingBarSetting.fraction(FloatingBarSetting.EDGE.value(context)));
+        setShine(FloatingBarSetting.SHINE.relativeToDefault(context));
+        setShadowStrength(FloatingBarSetting.SHADOW.relativeToDefault(context));
+        setRefraction(FloatingBarSetting.REFRACTION.relativeToDefault(context));
+        setRoundness(FloatingBarSetting.fraction(FloatingBarSetting.CORNER.value(context)));
+        setTintColor(TintSetting.color(FloatingBarSetting.preferences(context)));
+    }
+
+    void setShine(float shine) {
+        this.shine = shine;
+        if (this.rim != null) {
+            this.rim.setGlint(scaleAlpha(this.dark ? DARK_RIM_GLINT : LIGHT_RIM_GLINT, shine));
+        }
+    }
+
+    void setShadowStrength(float strength) {
+        final int shadowColor = scaleAlpha(this.dark ? DARK_SHADOW_COLOR : LIGHT_SHADOW_COLOR, strength);
+        this.shadowPaint.setColor(shadowColor);
+        this.shadowPaint.setShadowLayer(Dimensions.dpExact(this.context, SHADOW_RADIUS_DP), 0, 0, shadowColor);
+    }
+
+    void setRefraction(float refraction) {
+        this.refraction = refraction;
+        if (this.backdrop != null) {
+            this.backdrop.setEdgeRefraction(this.edgeRefraction * refraction);
+        }
+    }
+
+    void setRoundness(float roundness) {
+        this.roundness = roundness;
+    }
+
+    void setTintColor(TintColor tintColor) {
+        this.tintColor = tintColor;
+        if (tintColor == TintColor.APP_ACCENT && this.themeAccent == 0) {
+            this.themeAccent = themeColor(android.R.attr.colorAccent, Color.GRAY);
+        }
+    }
+
+    void setAccent(int accent) {
+        this.barAccent = accent;
+    }
+
     void setMaterial(boolean material) {
         this.material = material;
     }
@@ -205,7 +264,7 @@ public final class GlassSurface extends ViewOutlineProvider {
         }
         final float blurRadius = Dimensions.dpExact(this.context, blurStrengthDp);
         if (this.backdrop == null) {
-            this.backdrop = new GlassBackdrop(blurRadius, this.edgeRefraction);
+            this.backdrop = new GlassBackdrop(blurRadius, this.edgeRefraction * this.refraction);
             this.backdrop.setShape(this.width, this.height, radius(this.height));
         } else if (blurRadius != this.blurRadius) {
             this.backdrop.setRadius(blurRadius);
@@ -232,10 +291,13 @@ public final class GlassSurface extends ViewOutlineProvider {
     }
 
     public void setSize(int width, int height) {
-        if (width != this.width || height != this.height || this.edgeStrength != this.shapedEdgeStrength) {
+        if (width != this.width || height != this.height || this.edgeStrength != this.shapedEdgeStrength
+                || this.shine != this.shapedShine || this.roundness != this.shapedRoundness) {
             this.width = width;
             this.height = height;
             this.shapedEdgeStrength = this.edgeStrength;
+            this.shapedShine = this.shine;
+            this.shapedRoundness = this.roundness;
             buildShapes(width, height);
         }
         if (this.tint != null) {
@@ -254,11 +316,11 @@ public final class GlassSurface extends ViewOutlineProvider {
         this.capsule.addRoundRect(0, 0, width, height, radius, radius, Path.Direction.CW);
         final float inset = this.edgePaint.getStrokeWidth() / 2f;
         this.edge.reset();
-        this.edge.addRoundRect(inset, inset, width - inset, height - inset, radius - inset, radius - inset,
-                Path.Direction.CW);
-        this.edgePaint.setShader(
-                new LinearGradient(0, inset, 0, height - inset, scaleAlpha(this.dark ? DARK_EDGE_TOP : LIGHT_EDGE_TOP),
-                        scaleAlpha(this.dark ? DARK_EDGE_BOTTOM : LIGHT_EDGE_BOTTOM), Shader.TileMode.CLAMP));
+        final float edgeRadius = Math.max(0f, radius - inset);
+        this.edge.addRoundRect(inset, inset, width - inset, height - inset, edgeRadius, edgeRadius, Path.Direction.CW);
+        final int top = scaleAlpha(this.dark ? DARK_EDGE_TOP : LIGHT_EDGE_TOP, this.edgeStrength * this.shine);
+        final int bottom = scaleAlpha(this.dark ? DARK_EDGE_BOTTOM : LIGHT_EDGE_BOTTOM, this.edgeStrength);
+        this.edgePaint.setShader(new LinearGradient(0, inset, 0, height - inset, top, bottom, Shader.TileMode.CLAMP));
         final float glowRadius = Math.min(width, height) * GLOW_RADIUS_FRACTION;
         this.glow = (glowRadius > 0f)
                 ? new RadialGradient(0f, 0f, glowRadius, GLOW_COLORS, GLOW_STOPS, Shader.TileMode.CLAMP) : null;
@@ -315,6 +377,13 @@ public final class GlassSurface extends ViewOutlineProvider {
     }
 
     private void drawTint(Canvas canvas, Rect area, int alpha) {
+        if (this.tintColor != TintColor.AUTO) {
+            final int accent = (this.barAccent != 0) ? this.barAccent : this.themeAccent;
+            this.tintPaint.setColor(this.tintColor.fill(accent, this.backdropColor));
+            this.tintPaint.setAlpha(alpha);
+            canvas.drawRect(area, this.tintPaint);
+            return;
+        }
         if (this.tint == null) {
             if (this.material) {
                 canvas.drawColor(this.backdropColor);
@@ -382,9 +451,9 @@ public final class GlassSurface extends ViewOutlineProvider {
         return translucent ? this.tintAlpha : Math.max(this.tintAlpha, FALLBACK_TINT_ALPHA);
     }
 
-    private int scaleAlpha(int color) {
-        return Color.argb(Math.round(Color.alpha(color) * this.edgeStrength), Color.red(color), Color.green(color),
-                Color.blue(color));
+    private static int scaleAlpha(int color, float factor) {
+        return Color.argb(Math.min(FULL_ALPHA, Math.round(Color.alpha(color) * factor)), Color.red(color),
+                Color.green(color), Color.blue(color));
     }
 
     private int windowColor(View view) {
@@ -392,9 +461,13 @@ public final class GlassSurface extends ViewOutlineProvider {
         if (windowBackground instanceof ColorDrawable color) {
             return color.getColor();
         }
-        final TypedArray attributes = this.context.obtainStyledAttributes(new int[] { android.R.attr.colorBackground });
+        return themeColor(android.R.attr.colorBackground, this.dark ? Color.BLACK : Color.WHITE);
+    }
+
+    private int themeColor(int attribute, int fallback) {
+        final TypedArray attributes = this.context.obtainStyledAttributes(new int[] { attribute });
         try {
-            return attributes.getColor(0, this.dark ? Color.BLACK : Color.WHITE);
+            return attributes.getColor(0, fallback);
         } finally {
             attributes.recycle();
         }
@@ -405,7 +478,7 @@ public final class GlassSurface extends ViewOutlineProvider {
     }
 
     private float radius(int height) {
-        return Math.min(this.maxRadius, height / 2f);
+        return Math.min(this.maxRadius, height / 2f) * this.roundness;
     }
 
 }

@@ -45,6 +45,8 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
 
     private final MenuPages pages = new MenuPages();
 
+    private final MenuContent content = new MenuContent(this, this.pages);
+
     private String restartMessage;
 
     private String restartLogTag;
@@ -53,12 +55,14 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
 
     private LargeTopAppBar largeTopAppBar;
 
+    private ScrollView screenScroll;
+
     protected PatchesSettingsDialogBase(Activity activity, Dialog dialog) {
         this.activity = activity;
         this.dialog = dialog;
         this.restartReminder.trackRunningValues(RunningValues.of(activity));
         if (dialog instanceof PatchesMenuDialog) {
-            ((PatchesMenuDialog) dialog).attach(this.restartReminder, this.pages);
+            ((PatchesMenuDialog) dialog).attach(this.restartReminder, this::navigateBack);
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             PredictiveBack.attach(this.pages, dialog.getOnBackInvokedDispatcher());
@@ -113,6 +117,16 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
     @Override
     public final void closePage() {
         this.pages.close();
+    }
+
+    private boolean navigateBack() {
+        return this.pages.close() || this.content.closeSearch();
+    }
+
+    private void closeSearchOrMenu() {
+        if (!navigateBack()) {
+            this.dialog.dismiss();
+        }
     }
 
     @Override
@@ -173,6 +187,10 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
 
     protected abstract View createContent();
 
+    protected final void confirmReset(Runnable reset) {
+        confirmReset(reset, () -> refreshContent(this.screenScroll), this::requestRestartIfPending);
+    }
+
     protected final void confirmReset(Runnable reset, Runnable refresh, Runnable afterReset) {
         showConfirmation(MenuConfirmation.reset(this.activity, () -> {
             reset.run();
@@ -211,15 +229,23 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
     }
 
     protected final View createLargeTitleScreen(String title, ScrollView scroll) {
-        this.largeTopAppBar = style().largeTopAppBar(title, this.dialog::dismiss, null);
+        this.largeTopAppBar = style().largeTopAppBar(title, this::closeSearchOrMenu, null);
         this.largeTopAppBar.collapseOnScroll(scroll);
+        this.screenScroll = scroll;
         return createScreen(this.largeTopAppBar.pinnedRow(), scroll);
     }
 
     protected final void refreshContent(ViewGroup container) {
-        container.removeAllViews();
-        View content = createContent();
-        container.addView((this.largeTopAppBar != null) ? this.largeTopAppBar.wrapWithLargeTitle(content) : content);
+        this.content.rebuild(() -> {
+            container.removeAllViews();
+            View created = createContent();
+            container
+                .addView((this.largeTopAppBar != null) ? this.largeTopAppBar.wrapWithLargeTitle(created) : created);
+        });
+    }
+
+    protected final View createSectionedContent(List<MenuSection> sections, Runnable reset) {
+        return this.content.create(sections, reset, this.largeTopAppBar, this.screenScroll);
     }
 
 }

@@ -30,7 +30,9 @@ import android.app.Dialog;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -71,7 +73,9 @@ final class DownloadsSheet implements ExportProgress {
 
     private static final int DETAIL_GAP_DP = 2;
 
-    private static final int ACTION_HEIGHT_DP = 24;
+    private static final int ACTION_HEIGHT_DP = 48;
+
+    private static final int ACTION_PILL_HEIGHT_DP = 24;
 
     private static final int ACTION_PADDING_DP = 8;
 
@@ -220,7 +224,6 @@ final class DownloadsSheet implements ExportProgress {
         TextView action = new TextView(this.activity);
         action.setTextSize(TypedValue.COMPLEX_UNIT_SP, ACTION_SP);
         action.setGravity(Gravity.CENTER);
-        action.setPaddingRelative(dp(ACTION_PADDING_DP), 0, dp(ACTION_PADDING_DP), 0);
         LinearLayout.LayoutParams actionParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 dp(ACTION_HEIGHT_DP));
         actionParams.setMarginStart(dp(ACTION_GAP_DP));
@@ -257,6 +260,7 @@ final class DownloadsSheet implements ExportProgress {
         action.setEnabled(enabled);
         action.setTextColor(enabled ? ACTION_COLOR : SECONDARY_TEXT_COLOR);
         action.setBackground(enabled ? actionBackground() : null);
+        action.setPaddingRelative(dp(ACTION_PADDING_DP), 0, dp(ACTION_PADDING_DP), 0);
     }
 
     private TextView centeredText(String text) {
@@ -294,11 +298,12 @@ final class DownloadsSheet implements ExportProgress {
         return background;
     }
 
-    private GradientDrawable actionBackground() {
+    private Drawable actionBackground() {
         GradientDrawable background = new GradientDrawable();
         background.setColor(ACTION_BACKGROUND_COLOR);
         background.setCornerRadius(dpf(ACTION_CORNER_DP));
-        return background;
+        int inset = dp((ACTION_HEIGHT_DP - ACTION_PILL_HEIGHT_DP) / 2);
+        return new InsetDrawable(background, 0, inset, 0, inset);
     }
 
     @SuppressWarnings("deprecation")

@@ -97,6 +97,16 @@ public final class PassSettings implements AppSettings {
     }
 
     @Override
+    public String generalSummary() {
+        return "Autofill and upgrade promotions";
+    }
+
+    @Override
+    public String layoutSummary() {
+        return "Navigation bar and hidden links";
+    }
+
+    @Override
     public boolean hasLayoutComponents() {
         return LayoutComponents.isPatched();
     }

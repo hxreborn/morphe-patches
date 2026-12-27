@@ -28,8 +28,11 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBase {
+
+    static boolean screenShownOnResume;
 
     boolean enabled = true;
 
@@ -45,6 +48,8 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
 
     public boolean largeTopAppBar;
 
+    String resetDeletions;
+
     int confirmationTheme;
 
     int themeRequests;
@@ -52,6 +57,19 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
     int restarts;
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
+
+    @Override
+    protected boolean showScreenOnCreate() {
+        return !screenShownOnResume;
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (screenShownOnResume) {
+            setContentView(createScreen());
+        }
+    }
 
     @Override
     protected View createContent() {
@@ -79,7 +97,22 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
             rows().patchRow(applied, optionalPatchTitle(), optionalPatchDescription());
         }
         addSection(column, "Applied patches", applied);
+
+        LinearLayout pages = rows().card();
+        rows().actionRow(pages, infoIconId(), "Open page", "", this::openTestPage);
+        PageRoutes.opener(pages.getChildAt(0), "test");
+        addSection(column, "Pages", pages);
         return column;
+    }
+
+    private void openTestPage() {
+        LinearLayout content = new LinearLayout(this);
+        TextView body = new TextView(this);
+        body.setText("Page body");
+        content.addView(body);
+        View page = LargeTitlePage.create(this, "Page", content);
+        PageRoutes.page(page, "test");
+        openPage(page);
     }
 
     private void addSection(LinearLayout column, String title, LinearLayout card) {
@@ -144,6 +177,11 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
     @Override
     protected String resetDescription() {
         return this.resetMessage;
+    }
+
+    @Override
+    protected String resetAlsoDeletes() {
+        return this.resetDeletions;
     }
 
     @Override

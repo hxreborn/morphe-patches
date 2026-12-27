@@ -119,6 +119,7 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
     public void styleDialog(AlertDialog dialog) {
         TextView headline = dialog.findViewById(systemId("alertTitle"));
         if (headline != null) {
+            headline.setSingleLine(false);
             headline.setTextAppearance(dialogTitleAppearance());
         }
         TextView body = dialog.findViewById(android.R.id.message);

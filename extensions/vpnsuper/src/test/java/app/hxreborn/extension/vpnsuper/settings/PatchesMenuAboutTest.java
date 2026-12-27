@@ -21,10 +21,16 @@
 package app.hxreborn.extension.vpnsuper.settings;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
+import android.os.Looper;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import hx.testing.AboutAssertions;
 import hx.testing.AboutInfoShadow;
 import hx.testing.AboutRowsShadow;
@@ -35,15 +41,19 @@ import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
+import org.robolectric.shadows.ShadowAlertDialog;
+import org.robolectric.shadows.ShadowDialog;
 
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.about.SwitchState;
 import app.hxreborn.extension.vpnsuper.PatchSettings;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 @RunWith(RobolectricTestRunner.class)
@@ -83,6 +93,20 @@ public final class PatchesMenuAboutTest {
     }
 
     @Test
+    public void listsTheNotificationSectionAboveTheResetButton() {
+        // given
+        showDialog();
+
+        // when
+        List<String> texts = ViewTexts.latestDialogTexts();
+
+        // then
+        int section = texts.indexOf("Notification");
+        int row = texts.indexOf(DISCONNECT_PATCH);
+        assertTrue(section >= 0 && section < row && row < texts.indexOf(PatchesMenuText.RESET_TITLE));
+    }
+
+    @Test
     public void switchStateFollowsAPatchSwitchByItsPatchName() {
         // given
         Activity activity = activity();
@@ -99,6 +123,40 @@ public final class PatchesMenuAboutTest {
     public void appliedPatchNamesIncludeAPatchWithoutASwitch() {
         assertEquals(Set.of(DISCONNECT_PATCH, GMS_CORE_PATCH, HIDE_SETUP_BANNER_PATCH, UNLOCK_PREMIUM_PATCH),
                 showDialog().appliedPatchNames());
+    }
+
+    @Test
+    public void resetSkipsTheRestartPromptForALiveSwitch() {
+        // given
+        Activity activity = activity();
+        PatchSettings.setEnabled(activity, PatchSettings.DISCONNECT_FROM_NOTIFICATION, false);
+        showDialog(activity);
+        View menu = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+        ((View) findText(menu, PatchesMenuText.RESET_TITLE).getParent()).performClick();
+        AlertDialog confirmation = ShadowAlertDialog.getLatestAlertDialog();
+
+        // when
+        confirmation.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        // then
+        assertTrue(PatchSettings.isEnabled(activity, PatchSettings.DISCONNECT_FROM_NOTIFICATION));
+        assertSame(confirmation, ShadowAlertDialog.getLatestAlertDialog());
+    }
+
+    private static TextView findText(View view, String text) {
+        if (view instanceof TextView && text.contentEquals(((TextView) view).getText())) {
+            return (TextView) view;
+        }
+        if (view instanceof ViewGroup group) {
+            for (int index = 0; index < group.getChildCount(); index++) {
+                TextView found = findText(group.getChildAt(index), text);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
     }
 
     private static Activity activity() {
@@ -160,44 +218,13 @@ public final class PatchesMenuAboutTest {
     @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
     public static final class EveryPatchApplied {
 
-        @Implementation
-        protected static boolean disconnectFromNotification() {
-            return true;
-        }
+        private static final Map<String, String> PATCH_NAMES = Map.of("disconnectFromNotification", DISCONNECT_PATCH,
+                "gmsCoreSupport", GMS_CORE_PATCH, "hideSetupBanner", HIDE_SETUP_BANNER_PATCH, "unlockPremium",
+                UNLOCK_PREMIUM_PATCH);
 
         @Implementation
-        protected static String disconnectFromNotificationName() {
-            return DISCONNECT_PATCH;
-        }
-
-        @Implementation
-        protected static boolean gmsCoreSupport() {
-            return true;
-        }
-
-        @Implementation
-        protected static String gmsCoreSupportName() {
-            return GMS_CORE_PATCH;
-        }
-
-        @Implementation
-        protected static boolean hideSetupBanner() {
-            return true;
-        }
-
-        @Implementation
-        protected static String hideSetupBannerName() {
-            return HIDE_SETUP_BANNER_PATCH;
-        }
-
-        @Implementation
-        protected static boolean unlockPremium() {
-            return true;
-        }
-
-        @Implementation
-        protected static String unlockPremiumName() {
-            return UNLOCK_PREMIUM_PATCH;
+        protected static String metadata(String key, boolean description) {
+            return PATCH_NAMES.get(key);
         }
 
     }

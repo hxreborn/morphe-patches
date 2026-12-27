@@ -100,6 +100,10 @@ final class GlassRim {
         return new GlassRim(shader);
     }
 
+    void setGlint(int glint) {
+        this.shader.setColorUniform("glint", glint);
+    }
+
     void setInnerShadow(float opacity, float radius) {
         this.shader.setFloatUniform("shade", opacity);
         this.shader.setFloatUniform("shadeRadius", Math.max(1f, radius));

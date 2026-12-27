@@ -19,6 +19,7 @@ import app.morphe.patches.shared.misc.torrent.ProStatusFingerprint
 import app.morphe.patches.shared.misc.torrent.removeAdsPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patches.shared.misc.extension.bittorrentSettingsExtensionPatch
+import app.morphe.patches.shared.misc.extension.TORRENT_SETTINGS_ACTIVITY_CLASS
 
 @Suppress("unused")
 val unlockPremiumPatch: Patch = patch(
@@ -31,7 +32,7 @@ val unlockPremiumPatch: Patch = patch(
     dependsOn(removeAdsPatch)
 
     execute {
-        fillPatchNameIfPresent("Lapp/hxreborn/extension/bittorrent/settings/PatchesSettingsActivity;", "premiumPatchName", unlockPremiumPatch)
+        fillPatchNameIfPresent(TORRENT_SETTINGS_ACTIVITY_CLASS, "premiumPatchName", unlockPremiumPatch)
         val (_, paidStatusAssignment) = ProStatusFingerprint.match().instructionMatches
         val paidStatus = paidStatusAssignment.fieldReference
         val (_, restoredStatusAssignment) = RestoreProStatusFingerprint.match().instructionMatches

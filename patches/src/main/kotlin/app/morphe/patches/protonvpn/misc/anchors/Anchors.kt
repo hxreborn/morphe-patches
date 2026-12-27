@@ -17,6 +17,7 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.string
 import app.morphe.patcher.util.returnEarly
@@ -52,6 +53,11 @@ internal val unitInstanceField
     get() = unitClass.let { unit ->
         "${unit.type}->${unit.staticFields.single { it.type == unit.type }.name}:${unit.type}"
     }
+
+private const val PLAY_BILLING_ACTIVITY = "Lcom/android/billingclient/api/ProxyBillingActivity;"
+
+internal val isPlayBuild
+    get() = classDefByOrNull(PLAY_BILLING_ACTIVITY) != null
 
 internal object ServerGroupsMainScreenStateToStringFingerprint :
     ToStringFingerprint("ServerGroupsMainScreenState(selectedFilter=")

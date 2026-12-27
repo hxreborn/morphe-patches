@@ -34,6 +34,7 @@ import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 
 import org.robolectric.shadows.ShadowActivity;
+import java.util.List;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 30, shadows = AboutInfoShadow.class)
@@ -67,6 +68,18 @@ public final class PatchesMenuAboutTest {
     @Test
     public void unfilledNameStubsLeaveNoAppliedNames() {
         Assert.assertTrue(activity().appliedPatchNames().isEmpty());
+    }
+
+    @Test
+    public void filterRowsAreListedInOrderUnderFeed() {
+        List<String> texts = ViewTexts.texts(activity());
+
+        int previous = texts.indexOf("Feed");
+        Assert.assertTrue(previous >= 0);
+        for (FilterRow row : FilterRow.values()) {
+            Assert.assertTrue(texts.indexOf(row.title) > previous);
+            previous = texts.indexOf(row.title);
+        }
     }
 
     @SuppressWarnings("resource")

@@ -58,12 +58,15 @@ public final class PatchSettings {
         return preferences != null && preferences.getBoolean(key, fallback);
     }
 
-    public static void setNativeEnabled(String key, boolean enabled) {
+    @SuppressLint("ApplySharedPref")
+    public static boolean setNativeEnabled(String key, boolean enabled) {
         SharedPreferences preferences = nativePreferences();
-        if (preferences != null) {
-            preferences.edit().putBoolean(key, enabled).apply();
-            reloadNativeSettings();
+        if (preferences == null) {
+            return false;
         }
+        boolean saved = preferences.edit().putBoolean(key, enabled).commit();
+        reloadNativeSettings();
+        return saved;
     }
 
     public static String appliedPatches() {

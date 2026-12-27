@@ -59,6 +59,7 @@ private val ENGLISH_TEXT_BY_NOTES_STRING = mapOf(
     "hx_notes_empty_books" to "Quotes, notes, bookmarks and reviews, grouped by books, will be here",
     "hx_notes_empty_collections" to "Quotes, notes, bookmarks and reviews, grouped by collections, will be here",
     "hx_notes_empty_authors" to "Quotes, notes, bookmarks and reviews, grouped by authors, will be here",
+    "hx_notes_nothing_found" to "Nothing found",
     "hx_notes_quotes" to "Quotes",
     "hx_notes_bookmarks" to "Bookmarks",
     "hx_notes_reviews" to "Reviews",

@@ -54,6 +54,16 @@ public final class AuthenticatorSettings implements AppSettings {
     }
 
     @Override
+    public String generalSummary() {
+        return "Upgrade promotions and prompts";
+    }
+
+    @Override
+    public String layoutSummary() {
+        return "Hidden promotions and app cards";
+    }
+
+    @Override
     public boolean hasLayoutComponents() {
         return SettingsSections.isPatched();
     }

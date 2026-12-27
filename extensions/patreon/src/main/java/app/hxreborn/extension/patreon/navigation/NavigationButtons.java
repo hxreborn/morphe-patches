@@ -43,13 +43,15 @@ public final class NavigationButtons {
 
     public static final String[] TAB_LABELS = { "Feed", "Library", "Quip", "Community", "Notifications" };
 
-    public static final String[] TAB_DESCRIPTIONS = { feedDescription(), libraryDescription(), quipDescription(),
-            communityDescription(), notificationsDescription() };
+    public static final String[] TAB_DESCRIPTIONS = { withFeedException(feedDescription()), libraryDescription(),
+            quipDescription(), communityDescription(), notificationsDescription() };
 
     public static final String[] TAB_ICONS = { "hx_patreon_ic_feed", "hx_patreon_ic_library", "hx_patreon_ic_quip",
             "hx_patreon_ic_community", "hx_patreon_ic_notifications" };
 
     public static final String HIDE_TAB_KEY_PREFIX = "hide_navigation_tab_";
+
+    private static final String FEED_EXCEPTION = " unless Library and Community are hidden";
 
     private NavigationButtons() {
     }
@@ -98,6 +100,14 @@ public final class NavigationButtons {
 
     public static boolean startsOnCommunity() {
         return isHidden(FEED) && isHiddenByUser(LIBRARY) && !isHiddenByUser(COMMUNITY);
+    }
+
+    static String withFeedException(String description) {
+        if (description == null) {
+            return null;
+        }
+        int end = description.endsWith(".") ? description.length() - 1 : description.length();
+        return description.substring(0, end) + FEED_EXCEPTION;
     }
 
     static boolean isHidden(String tab) {

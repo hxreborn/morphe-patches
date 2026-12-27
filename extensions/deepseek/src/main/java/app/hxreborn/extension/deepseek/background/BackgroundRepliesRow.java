@@ -39,11 +39,12 @@ public final class BackgroundRepliesRow {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.backgroundRepliesName();
+        String name = AppliedPatches.name(AppliedPatches.BACKGROUND_REPLIES);
         String key = PatchSettings.BACKGROUND_REPLIES;
         menu.rows()
             .savedPatchSwitchRow(card, ICON, name,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.backgroundRepliesDescription()),
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.description(AppliedPatches.BACKGROUND_REPLIES)),
                     PatchSettings.isEnabled(key),
                     menu.setting(key, RestartPolicy.LIVE, () -> PatchSettings.isEnabled(key)), (enabled) -> {
                         boolean saved = PatchSettings.setEnabled(key, enabled);

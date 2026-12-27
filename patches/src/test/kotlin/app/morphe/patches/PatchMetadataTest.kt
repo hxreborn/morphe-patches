@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.aliexpress.misc.settings.markPatchApplied
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.fillAppliedPatch
+import app.morphe.patches.shared.misc.proton.VPN_SETTINGS_CLASS
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.dexbacked.DexBackedDexFile
@@ -31,6 +32,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
 private const val MISSPELLED_KEY = "disableAnayltics"
+private const val LEGACY_METHOD = "hideUpdateAndFeedbackPrompts"
 
 internal class PatchMetadataTest {
     @Test
@@ -122,18 +124,18 @@ internal class PatchMetadataTest {
         selectedPatch = patch(name = "Selected feature", description = "Unused description.") {
             execute {
                 fillAppliedPatch(
-                    "Lapp/hxreborn/extension/aliexpress/settings/AppliedPatches;",
-                    "disableAnalytics",
+                    VPN_SETTINGS_CLASS,
+                    LEGACY_METHOD,
                     selectedPatch,
                     withDescription = false,
                 )
             }
         }
 
-        val methods = appliedPatchesMethods(selectedPatch)
-        assertEquals(1, (methods.getValue("disableAnalytics").first() as NarrowLiteralInstruction).narrowLiteral)
-        assertEquals(selectedPatch.name, methods.getValue("disableAnalyticsName").strings().first())
-        assertEquals(listOf("disableAnalytics"), methods.getValue("disableAnalyticsDescription").strings())
+        val methods = extensionMethods(selectedPatch, VPN_SETTINGS_CLASS, "proton-vpn-settings")
+        assertEquals(1, (methods.getValue(LEGACY_METHOD).first() as NarrowLiteralInstruction).narrowLiteral)
+        assertEquals(selectedPatch.name, methods.getValue("${LEGACY_METHOD}Name").strings().first())
+        assertEquals(emptyList(), methods.getValue("${LEGACY_METHOD}Description").strings())
     }
 
     private fun List<Instruction>.strings() =
@@ -141,12 +143,18 @@ internal class PatchMetadataTest {
 
     private fun metadataInstructions(patch: Patch) = appliedPatchesMethods(patch).getValue("metadata")
 
-    private fun appliedPatchesMethods(patch: Patch): Map<String, List<Instruction>> =
-        withFixturePatcher(patch) { patcher ->
+    private fun appliedPatchesMethods(patch: Patch) = extensionMethods(
+        patch,
+        "Lapp/hxreborn/extension/aliexpress/settings/AppliedPatches;",
+        "aliexpress-settings",
+    )
+
+    private fun extensionMethods(patch: Patch, type: String, extension: String): Map<String, List<Instruction>> =
+        withFixturePatcher(patch, extension) { patcher ->
             runBlocking { patcher().collect { assertNull(it.exception) } }
             patcher.get().dexFiles.flatMap { dex ->
                 dex.stream.use { DexBackedDexFile.fromInputStream(Opcodes.getDefault(), it.buffered()).classes }
-            }.single { it.type == "Lapp/hxreborn/extension/aliexpress/settings/AppliedPatches;" }.methods
+            }.single { it.type == type }.methods
                 .associate { it.name to it.implementation!!.instructions.toList() }
         }
 
@@ -156,14 +164,18 @@ internal class PatchMetadataTest {
         failure
     }
 
-    private fun <T> withFixturePatcher(patch: Patch, block: (Patcher) -> T): T {
+    private fun <T> withFixturePatcher(
+        patch: Patch,
+        extension: String = "aliexpress-settings",
+        block: (Patcher) -> T,
+    ): T {
         val directory = Files.createTempDirectory("patch-metadata").toFile()
         try {
             val apk = directory.resolve("fixture.apk")
             ZipOutputStream(apk.outputStream()).use { zip ->
                 for ((entry, resource) in listOf(
                     "AndroidManifest.xml" to "/metadata/AndroidManifest.axml",
-                    "classes.dex" to "/extensions/hxreborn/aliexpress-settings.mpe",
+                    "classes.dex" to "/extensions/hxreborn/$extension.mpe",
                 )) {
                     zip.putNextEntry(ZipEntry(entry))
                     checkNotNull(javaClass.getResourceAsStream(resource)).use { it.copyTo(zip) }

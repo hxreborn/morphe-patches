@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.ultimea.settings;
 
+import java.util.List;
+
 import hx.testing.AboutAssertions;
 import hx.testing.AboutInfoShadow;
 import hx.testing.AboutRowsShadow;
@@ -53,6 +55,14 @@ public final class PatchesMenuAboutTest {
     }
 
     @Test
+    public void listsOnlyTheAppliedSwitchUnderItsSection() {
+        List<String> texts = ViewTexts.texts(activity());
+
+        Assert.assertTrue(texts.indexOf("App") >= 0 && texts.indexOf("App") < texts.indexOf(POPUPS_TITLE));
+        Assert.assertFalse(texts.contains(TRACKING_TITLE));
+    }
+
+    @Test
     public void appliedNamesIncludePatchesWithoutASwitch() {
         PatchesSettingsActivity activity = activity();
 
@@ -82,17 +92,10 @@ public final class PatchesMenuAboutTest {
     public static final class PopupsAndTrackingApplied {
 
         @Implementation
-        protected static boolean removePopups() {
-            return true;
-        }
-
-        @Implementation
-        protected static String removePopupsName() {
-            return POPUPS_TITLE;
-        }
-
-        @Implementation
         protected static String metadata(String key, boolean description) {
+            if (AppliedPatches.REMOVE_POPUPS.equals(key)) {
+                return POPUPS_TITLE;
+            }
             return TRACKING_KEY.equals(key) ? TRACKING_TITLE : null;
         }
 

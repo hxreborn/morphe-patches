@@ -1,0 +1,101 @@
+/*
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
+ */
+package app.hxreborn.extension.duolingo.settings;
+
+import android.content.Context;
+
+import app.hxreborn.extension.duolingo.PatchSettings;
+import app.hxreborn.extension.shared.patchesmenu.PatchSwitch;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
+
+enum PatchSetting implements PatchSwitch {
+
+    UNLOCK_PREMIUM(SettingSection.LEARNING, "unlockPremium", AppliedPatches.UNLOCK_PREMIUM, "hx_duolingo_ic_premium",
+            RestartPolicy.REQUIRED),
+
+    UNLIMITED_RAMPUP_TIME(SettingSection.LEARNING, "unlimitedRampUpTime", AppliedPatches.UNLIMITED_RAMPUP_TIME,
+            "hx_duolingo_ic_rampup", RestartPolicy.LIVE),
+
+    DISABLE_DYNAMIC_APP_ICON(SettingSection.APP, "disableDynamicAppIcon", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
+            "hx_duolingo_ic_dynamic_icon", RestartPolicy.LIVE),
+
+    ENABLE_DEBUG_MODE(SettingSection.APP, "enableDebugMode", AppliedPatches.ENABLE_DEBUG_MODE, "hx_duolingo_ic_debug",
+            RestartPolicy.REQUIRED);
+
+    final SettingSection section;
+
+    private final String patch;
+
+    private final String key;
+
+    private final String iconName;
+
+    private final RestartPolicy restartPolicy;
+
+    PatchSetting(SettingSection section, String patch, String key, String iconName, RestartPolicy restartPolicy) {
+        this.section = section;
+        this.patch = patch;
+        this.key = key;
+        this.iconName = iconName;
+        this.restartPolicy = restartPolicy;
+    }
+
+    @Override
+    public boolean isApplied() {
+        return AppliedPatches.isApplied(this.patch);
+    }
+
+    @Override
+    public String patchName() {
+        return AppliedPatches.name(this.patch);
+    }
+
+    @Override
+    public String description(Context context) {
+        return AppliedPatches.description(this.patch);
+    }
+
+    @Override
+    public String iconName() {
+        return this.iconName;
+    }
+
+    @Override
+    public String key() {
+        return this.key;
+    }
+
+    @Override
+    public RestartPolicy restartPolicy() {
+        return this.restartPolicy;
+    }
+
+    @Override
+    public boolean isEnabled(Context context) {
+        return PatchSettings.isEnabled(this.key, PatchSettings.defaultEnabled(this.key));
+    }
+
+    @Override
+    public boolean save(Context context, boolean enabled) {
+        return PatchSettings.setEnabled(this.key, enabled);
+    }
+
+}

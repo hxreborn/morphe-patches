@@ -42,15 +42,7 @@ public final class SettingsStyleTest {
 
     private static final int TRADINGVIEW_LIGHT_TEXT = 0xFF4C525E;
 
-    private static final int TRADINGVIEW_DARK_TEXT = 0xFFC9C9C9;
-
     private static final int MAIL_PURPLE = 0xFF6D4AFF;
-
-    private static final int PATREON_LIGHT_CARD = 0xFFF3F3F3;
-
-    private static final int PATREON_LIGHT_TEXT = 0xFF121212;
-
-    private static final int PATREON_GREY_CARD = 0xFFBDBDBD;
 
     private final Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
 
@@ -65,37 +57,55 @@ public final class SettingsStyleTest {
     }
 
     @Test
-    public void neutralLightAccentKeepsThePrimaryContainerLight() {
-        SettingsStyle style = style(false, Color.WHITE, LIGHT_CARD, TRADINGVIEW_LIGHT_TEXT);
-
-        Assertions.assertThat(style.primaryContainer).isEqualTo(style.secondaryContainer);
-        Assertions.assertThat(SettingsStyle.contrastRatio(style.primaryContainer, Color.WHITE)).isLessThan(1.25);
-    }
-
-    @Test
-    public void blackLightAccentKeepsThePrimaryContainerLight() {
-        SettingsStyle style = style(false, Color.WHITE, PATREON_LIGHT_CARD, PATREON_LIGHT_TEXT);
-
-        Assertions.assertThat(style.primaryContainer)
-            .isEqualTo(style.secondaryContainer)
-            .isNotEqualTo(PATREON_GREY_CARD);
-        Assertions.assertThat(SettingsStyle.contrastRatio(style.primaryContainer, Color.WHITE))
-            .isLessThan(SettingsStyle.contrastRatio(PATREON_GREY_CARD, Color.WHITE));
-    }
-
-    @Test
-    public void colouredLightAccentTintsThePrimaryContainer() {
+    public void lightTonalContainerTintsTheScreen() {
         SettingsStyle style = style(false, Color.WHITE, LIGHT_CARD, MAIL_PURPLE);
 
-        Assertions.assertThat(style.primaryContainer).isEqualTo(SettingsStyle.blend(LIGHT_CARD, MAIL_PURPLE, 0.24f));
+        Assertions.assertThat(style.tonalContainer).isEqualTo(SettingsStyle.blend(Color.WHITE, MAIL_PURPLE, 0.14f));
     }
 
     @Test
-    public void neutralDarkAccentKeepsTheTonedPrimaryContainer() {
-        SettingsStyle style = style(true, DARK_SCREEN, DARK_CARD, TRADINGVIEW_DARK_TEXT);
+    public void neutralLightAccentKeepsTheTonalContainerLight() {
+        SettingsStyle style = style(false, Color.WHITE, LIGHT_CARD, TRADINGVIEW_LIGHT_TEXT);
 
-        Assertions.assertThat(style.primaryContainer)
-            .isEqualTo(SettingsStyle.blend(DARK_CARD, TRADINGVIEW_DARK_TEXT, 0.24f));
+        Assertions.assertThat(SettingsStyle.contrastRatio(style.tonalContainer, Color.WHITE)).isLessThan(1.25);
+    }
+
+    @Test
+    public void darkTonalContainerTintsTheCard() {
+        SettingsStyle style = style(true, DARK_SCREEN, DARK_CARD, MAIL_PURPLE);
+
+        Assertions.assertThat(style.tonalContainer).isEqualTo(SettingsStyle.blend(DARK_CARD, MAIL_PURPLE, 0.24f));
+    }
+
+    @Test
+    public void smallTextReachesReadableContrast() {
+        SettingsStyle style = style(false, Color.WHITE, LIGHT_CARD, MAIL_PURPLE);
+
+        Assertions.assertThat(SettingsStyle.contrastRatio(style.secondaryText, LIGHT_CARD)).isGreaterThanOrEqualTo(4.5);
+        Assertions.assertThat(SettingsStyle.contrastRatio(style.accentText, LIGHT_CARD)).isGreaterThanOrEqualTo(4.5);
+        Assertions.assertThat(SettingsStyle.contrastRatio(style.secondaryOnTonal, style.tonalContainer))
+            .isGreaterThanOrEqualTo(4.5);
+    }
+
+    @Test
+    public void whiteTextWinsWhereItIsReadable() {
+        Assertions.assertThat(SettingsStyle.contentColorOn(0xFF7360F2)).isEqualTo(Color.WHITE);
+        Assertions.assertThat(SettingsStyle.contentColorOn(0xFFFFC107)).isEqualTo(Color.BLACK);
+    }
+
+    @Test
+    public void darkBackButtonStandsOutWhenCardsAreDarkerThanTheScreen() {
+        Assertions.assertThat(SettingsStyle.actionCircleColor(true, DARK_CARD, DARK_SCREEN, Color.WHITE))
+            .isEqualTo(SettingsStyle.blend(DARK_CARD, Color.WHITE, 0.06f));
+        Assertions.assertThat(SettingsStyle.actionCircleColor(true, DARK_SCREEN, DARK_CARD, Color.WHITE))
+            .isEqualTo(SettingsStyle.blend(DARK_CARD, Color.WHITE, 0.06f));
+    }
+
+    @Test
+    public void backgroundColorDecidesWhetherTheMenuIsDark() {
+        Assertions.assertThat(SettingsStyle.isDarkColor(DARK_SCREEN)).isTrue();
+        Assertions.assertThat(SettingsStyle.isDarkColor(DARK_CARD)).isTrue();
+        Assertions.assertThat(SettingsStyle.isDarkColor(LIGHT_CARD)).isFalse();
     }
 
 }

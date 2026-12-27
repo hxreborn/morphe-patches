@@ -394,7 +394,7 @@ public final class ProviderRowsTest {
         EditText editor = openEditor(BASE_URL_ROW);
         SettingsStyle style = this.screen.style();
         Button save = ShadowAlertDialog.getLatestAlertDialog().getButton(DialogInterface.BUTTON_POSITIVE);
-        int filledLabel = SettingsStyle.contentColorOn(style.primaryContainer);
+        int filledLabel = SettingsStyle.contentColorOn(style.tonalContainer);
         int disabledLabel = SettingsStyle.colorWithAlpha(style.primaryText, 0x61);
 
         // when
@@ -1747,7 +1747,7 @@ public final class ProviderRowsTest {
         // then
         AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
         SettingsStyle style = this.screen.style();
-        assertEquals(SettingsStyle.contentColorOn(style.primaryContainer),
+        assertEquals(SettingsStyle.contentColorOn(style.tonalContainer),
                 dialog.getButton(DialogInterface.BUTTON_POSITIVE).getCurrentTextColor());
         assertEquals(style.accent, dialog.getButton(DialogInterface.BUTTON_NEGATIVE).getCurrentTextColor());
     }

@@ -46,7 +46,8 @@ private val APP_LABELS = setOf("Viber", "@string/app_name")
 @Suppress("unused")
 val cloneAppPatch: Patch = patch(
     name = "Clone app",
-    description = "Installs Viber as a separate app with its own data. Also applies Spoof signature.",
+    description = "Installs Viber as a separate app with its own data. " +
+        "The copy starts as a linked device when Link as secondary device is included. Also applies Spoof signature.",
     default = false,
 ) {
     compatibleWith(AppCompatibilities.VIBER)

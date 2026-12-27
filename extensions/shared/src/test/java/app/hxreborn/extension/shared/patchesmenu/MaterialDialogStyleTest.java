@@ -56,7 +56,8 @@ public final class MaterialDialogStyleTest {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
         AlertDialog dialog = new AlertDialog.Builder(activity).setSingleChoiceItems(CHOICES, 1, null).show();
 
-        MaterialDialogStyle.apply(dialog, style(activity));
+        SettingsStyle style = style(activity);
+        MaterialDialogStyle.apply(dialog, style);
         ListView list = dialog.getListView();
         list.measure(0, 0);
         list.layout(0, 0, 1000, 1000);
@@ -66,7 +67,7 @@ public final class MaterialDialogStyleTest {
         for (int index = 0; index < list.getChildCount(); index++) {
             CheckedTextView choice = (CheckedTextView) list.getChildAt(index);
             Assert.assertEquals(ACCENT, choice.getCompoundDrawableTintList().getColorForState(CHECKED_STATE, 0));
-            Assert.assertEquals(SECONDARY_TEXT,
+            Assert.assertEquals(style.secondaryText,
                     choice.getCompoundDrawableTintList().getColorForState(UNCHECKED_STATE, 0));
         }
     }
@@ -76,11 +77,12 @@ public final class MaterialDialogStyleTest {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
         AlertDialog dialog = new AlertDialog.Builder(activity).setNeutralButton("Clear log", null).show();
 
-        MaterialDialogStyle.apply(dialog, style(activity));
+        SettingsStyle style = style(activity);
+        MaterialDialogStyle.apply(dialog, style);
         Button neutral = dialog.getButton(AlertDialog.BUTTON_NEUTRAL);
 
         Assert.assertNull(neutral.getTransformationMethod());
-        Assert.assertEquals(ACCENT, neutral.getCurrentTextColor());
+        Assert.assertEquals(style.accentText, neutral.getCurrentTextColor());
     }
 
     private static SettingsStyle style(Activity activity) {

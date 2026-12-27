@@ -210,8 +210,8 @@ public final class ChatWallpaperTest {
     public static final class AppliedChatWallpaper {
 
         @Implementation
-        protected static boolean chatWallpaper() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.CHAT_WALLPAPER.equals(key)) ? key : null;
         }
 
     }

@@ -5,6 +5,7 @@ app/hxreborn/extension/deepseek/settings/ChoiceOption
 app/hxreborn/extension/deepseek/settings/ChoicePreview
 app/hxreborn/extension/deepseek/settings/ConfirmationTouchGuard
 app/hxreborn/extension/deepseek/settings/ConfirmationTouchGuard$1
+app/hxreborn/extension/deepseek/settings/DeferredRefresh
 app/hxreborn/extension/deepseek/settings/ExifOrientation
 app/hxreborn/extension/deepseek/settings/HostTheme
 app/hxreborn/extension/deepseek/settings/LoginEntry
@@ -15,13 +16,14 @@ app/hxreborn/extension/deepseek/settings/PatchesRowClick
 app/hxreborn/extension/deepseek/settings/PatchesRowIcon
 app/hxreborn/extension/deepseek/settings/PatchesRowTitle
 app/hxreborn/extension/deepseek/settings/PatchesSettingsActivity
-app/hxreborn/extension/deepseek/settings/PatchesSettingsActivity$1
 app/hxreborn/extension/deepseek/settings/SettingsRows
 app/hxreborn/extension/deepseek/settings/SettingsStyle
 app/hxreborn/extension/deepseek/settings/SpeedChoiceDialog
 app/hxreborn/extension/deepseek/settings/SpeedSaver
 app/hxreborn/extension/deepseek/settings/StandardGreetingOverride
 app/hxreborn/extension/deepseek/settings/StatusStrip
+app/hxreborn/extension/deepseek/settings/SettingSection
+app/hxreborn/extension/deepseek/settings/SwitchSetting
 app/hxreborn/extension/deepseek/host/ForegroundActivity
 app/hxreborn/extension/deepseek/host/ForegroundCallbacks
 app/hxreborn/extension/deepseek/host/AccountLabel

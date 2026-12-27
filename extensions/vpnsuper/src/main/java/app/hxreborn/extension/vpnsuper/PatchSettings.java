@@ -38,7 +38,8 @@ public final class PatchSettings {
     }
 
     public static boolean isDisconnectFromNotificationEnabled(Context context) {
-        return AppliedPatches.disconnectFromNotification() && isEnabled(context, DISCONNECT_FROM_NOTIFICATION);
+        return AppliedPatches.isApplied(AppliedPatches.DISCONNECT_FROM_NOTIFICATION)
+                && isEnabled(context, DISCONNECT_FROM_NOTIFICATION);
     }
 
     @SuppressWarnings("SameParameterValue")
@@ -47,8 +48,8 @@ public final class PatchSettings {
     }
 
     @SuppressLint("ApplySharedPref")
-    public static void setEnabled(Context context, String key, boolean enabled) {
-        preferences(context).edit().putBoolean(key, enabled).commit();
+    public static boolean setEnabled(Context context, String key, boolean enabled) {
+        return preferences(context).edit().putBoolean(key, enabled).commit();
     }
 
     @SuppressLint("ApplySharedPref")

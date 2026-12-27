@@ -21,7 +21,10 @@
   <string name="hx_moviebox_every_row_hidden">To remove the whole category, use Hide Home categories</string>
   <string name="hx_moviebox_banner_row">Banner</string>
   <string name="hx_moviebox_untitled_row">Untitled row</string>
-  <string name="hx_moviebox_content_section">Content</string>
+  <string name="hx_moviebox_section_content">Content</string>
+  <string name="hx_moviebox_section_summary_patches">Tabs, Home items and downloads</string>
+  <string name="hx_moviebox_section_summary_content">Country for titles and dubs</string>
+  <string name="hx_moviebox_section_summary_support">Debug info to share</string>
   <string name="hx_moviebox_region">Region</string>
   <string name="hx_moviebox_region_description">Country for titles and dubs</string>
   <string name="hx_moviebox_region_automatic">Automatic</string>

@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -22,6 +23,7 @@ val unlockPremiumPatch: Patch = patch(
     description = "Unlocks Plus features. Region-limited songs are still restricted.",
 ) {
     compatibleWith(AppCompatibilities.AUDIOMACK)
+    dependsOn(spoofCertificateHeaderPatch)
 
     execute {
         val status = PremiumStatusFingerprint.matchOrNull(PremiumRepositoryFingerprint.match().classDef)

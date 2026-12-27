@@ -36,7 +36,7 @@ public final class AccentColorRows {
     }
 
     public static void add(PatchesSettingsActivity activity, List<View> rows) {
-        rows.add(activity.choiceRow(PatchesIcons.PALETTE, AppliedPatches.accentColorName(),
+        rows.add(activity.choiceRow(PatchesIcons.PALETTE, AppliedPatches.name(AppliedPatches.ACCENT_COLOR),
                 AccentColorDialog.getPresetLabel(AccentColor.getPreset()),
                 AccentColor.getAccentColor(activity.isDarkTheme()),
                 activity.setting(AccentColor.PREFERENCE_KEY, RestartPolicy.REQUIRED, AccentColor::getPreset),

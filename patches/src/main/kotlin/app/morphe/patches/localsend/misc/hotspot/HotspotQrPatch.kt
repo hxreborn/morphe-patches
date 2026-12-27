@@ -27,6 +27,7 @@ import org.w3c.dom.Document
 
 private const val HOTSPOT_ACTIVITY = "app.hxreborn.extension.localsend.hotspot.HotspotActivity"
 private const val CHANGE_WIFI_STATE_PERMISSION = "android.permission.CHANGE_WIFI_STATE"
+private const val COARSE_LOCATION_PERMISSION = "android.permission.ACCESS_COARSE_LOCATION"
 private const val FINE_LOCATION_PERMISSION = "android.permission.ACCESS_FINE_LOCATION"
 private const val NEARBY_WIFI_PERMISSION = "android.permission.NEARBY_WIFI_DEVICES"
 private const val LAST_LOCATION_PERMISSION_SDK = "32"
@@ -37,9 +38,11 @@ private fun Document.declareHotspotComponents() {
     if (CHANGE_WIFI_STATE_PERMISSION !in declared) {
         documentElement.adoptChild("uses-permission") { setAttribute("android:name", CHANGE_WIFI_STATE_PERMISSION) }
     }
-    documentElement.adoptChild("uses-permission") {
-        setAttribute("android:name", FINE_LOCATION_PERMISSION)
-        setAttribute("android:maxSdkVersion", LAST_LOCATION_PERMISSION_SDK)
+    listOf(COARSE_LOCATION_PERMISSION, FINE_LOCATION_PERMISSION).filterNot(declared::contains).forEach { permission ->
+        documentElement.adoptChild("uses-permission") {
+            setAttribute("android:name", permission)
+            setAttribute("android:maxSdkVersion", LAST_LOCATION_PERMISSION_SDK)
+        }
     }
     documentElement.adoptChild("uses-permission") {
         setAttribute("android:name", NEARBY_WIFI_PERMISSION)

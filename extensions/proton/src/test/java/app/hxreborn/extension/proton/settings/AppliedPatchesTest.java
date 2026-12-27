@@ -85,8 +85,8 @@ public final class AppliedPatchesTest {
     @Config(shadows = { PatchedBuild.Amoled.class, PatchedBuild.Accent.class, PatchedBuild.Upselling.class,
             PatchedBuild.Applied.class })
     public void themeAccessorsFollowTheirOwnPatchFlag() {
-        assertTrue(AppliedPatches.accentColor());
-        assertTrue(AppliedPatches.amoledDarkTheme());
+        assertTrue(AppliedPatches.iconsByName().containsKey("Custom accent color"));
+        assertTrue(AppliedPatches.iconsByName().containsKey("AMOLED dark theme"));
         assertTrue(AppliedPatches.hideUpgradePromotions());
         assertFalse(AppliedPatches.iconsByName().isEmpty());
     }

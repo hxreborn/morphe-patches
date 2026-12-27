@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.tradingview;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -31,6 +32,8 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+
+import app.hxreborn.extension.tradingview.chart.ChartRefreshRate;
 
 @RunWith(RobolectricTestRunner.class)
 public class PatchSettingsTest {
@@ -81,6 +84,24 @@ public class PatchSettingsTest {
 
         assertFalse(PatchSettings.isEnabled(this.context, PatchSettings.HIDE_COMMUNITY_TAB));
         assertTrue(PatchSettings.isEnabled(this.context, PatchSettings.HIDE_BROKER_UI));
+    }
+
+    @Test
+    public void chartRefreshRateIsKeptUntilReset() {
+        assertEquals(ChartRefreshRate.EVERY_SECOND, PatchSettings.chartRefreshRate(this.context));
+
+        PatchSettings.setChartRefreshRate(this.context, ChartRefreshRate.EVERY_5_SECONDS);
+        assertEquals(ChartRefreshRate.EVERY_5_SECONDS, PatchSettings.chartRefreshRate(this.context));
+
+        PatchSettings.resetToDefaults(this.context);
+        assertEquals(ChartRefreshRate.EVERY_SECOND, PatchSettings.chartRefreshRate(this.context));
+    }
+
+    @Test
+    public void unknownChartRefreshRateFallsBackToDefault() {
+        PatchSettings.preferences(this.context).edit().putString(PatchSettings.CHART_REFRESH_RATE, "REMOVED").commit();
+
+        assertEquals(ChartRefreshRate.EVERY_SECOND, PatchSettings.chartRefreshRate(this.context));
     }
 
 }

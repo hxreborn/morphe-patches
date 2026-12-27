@@ -34,7 +34,6 @@ import android.content.SharedPreferences;
 import android.view.MenuItem;
 
 import app.hxreborn.extension.viber.chatbackup.BackupKeep;
-import app.hxreborn.extension.viber.settings.AppliedPatches;
 import app.hxreborn.extension.viber.settings.HomeTab;
 import app.hxreborn.extension.viber.settings.PatchSetting;
 
@@ -87,16 +86,14 @@ public final class PatchSettings {
     }
 
     public static boolean isEnabled(String key) {
-        boolean defaultValue = !PatchSetting.DISAPPEARING_MEDIA_PRIVACY.key.equals(key)
-                && !PatchSetting.HIDE_FOLDERED_GROUPS.key.equals(key);
+        boolean defaultValue = !PatchSetting.DISAPPEARING_MEDIA_PRIVACY.id.equals(key)
+                && !PatchSetting.HIDE_FOLDERED_GROUPS.id.equals(key);
         return (preferences != null) ? preferences.getBoolean(key, defaultValue) : defaultValue;
     }
 
     @SuppressLint("ApplySharedPref")
-    public static void setEnabled(String key, boolean enabled) {
-        if (preferences != null) {
-            preferences.edit().putBoolean(key, enabled).commit();
-        }
+    public static boolean setEnabled(String key, boolean enabled) {
+        return (preferences != null) && preferences.edit().putBoolean(key, enabled).commit();
     }
 
     @SuppressLint("ApplySharedPref")
@@ -106,12 +103,11 @@ public final class PatchSettings {
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public static boolean removeChatPayments() {
-        return AppliedPatches.removeChatPayments() && isEnabled(PatchSetting.REMOVE_CHAT_PAYMENTS.key);
+        return isActive(PatchSetting.REMOVE_CHAT_PAYMENTS);
     }
 
     public static boolean removeDeletedMessageNotices() {
-        return AppliedPatches.removeDeletedMessageNotices()
-                && isEnabled(PatchSetting.REMOVE_DELETED_MESSAGE_NOTICES.key);
+        return isActive(PatchSetting.REMOVE_DELETED_MESSAGE_NOTICES);
     }
 
     public static boolean hasStatusUnlessRemovingNotices(boolean hasStatus) {
@@ -131,35 +127,35 @@ public final class PatchSettings {
     }
 
     public static boolean keepDeletedMessages() {
-        return AppliedPatches.keepDeletedMessages() && isEnabled(PatchSetting.KEEP_DELETED_MESSAGES.key);
+        return isActive(PatchSetting.KEEP_DELETED_MESSAGES);
     }
 
     public static boolean hideImageRemix() {
-        return AppliedPatches.hideImageRemix() && isEnabled(PatchSetting.HIDE_IMAGE_REMIX.key);
+        return isActive(PatchSetting.HIDE_IMAGE_REMIX);
     }
 
     public static boolean disableAiFeatures() {
-        return AppliedPatches.disableAiFeatures() && isEnabled(PatchSetting.DISABLE_AI_FEATURES.key);
+        return isActive(PatchSetting.DISABLE_AI_FEATURES);
     }
 
     public static boolean compactChatGptReplies() {
-        return AppliedPatches.compactChatGptReplies() && isEnabled(PatchSetting.COMPACT_CHATGPT_REPLIES.key);
+        return isActive(PatchSetting.COMPACT_CHATGPT_REPLIES);
     }
 
     public static boolean removeListGaps() {
-        return AppliedPatches.removeListGaps() && isEnabled(PatchSetting.REMOVE_LIST_GAPS.key);
+        return isActive(PatchSetting.REMOVE_LIST_GAPS);
     }
 
     public static boolean removeTypingPrivacyBanner() {
-        return AppliedPatches.removeTypingPrivacyBanner() && isEnabled(PatchSetting.REMOVE_TYPING_PRIVACY_BANNER.key);
+        return isActive(PatchSetting.REMOVE_TYPING_PRIVACY_BANNER);
     }
 
     public static boolean hideAds() {
-        return AppliedPatches.hideAds() && isEnabled(PatchSetting.HIDE_ADS.key);
+        return isActive(PatchSetting.HIDE_ADS);
     }
 
     public static boolean hidePromotions() {
-        return AppliedPatches.hidePromotions() && isEnabled(PatchSetting.HIDE_PROMOTIONS.key);
+        return isActive(PatchSetting.HIDE_PROMOTIONS);
     }
 
     public static boolean showPromotion(boolean shown) {
@@ -167,7 +163,7 @@ public final class PatchSettings {
     }
 
     public static boolean unlockViberPlus() {
-        return AppliedPatches.unlockViberPlus() && isEnabled(PatchSetting.UNLOCK_VIBER_PLUS.key);
+        return isActive(PatchSetting.UNLOCK_VIBER_PLUS);
     }
 
     public static boolean unlockTypingPrivacy(boolean original) {
@@ -175,12 +171,11 @@ public final class PatchSettings {
     }
 
     public static boolean ignoreAccentsInContactSearch() {
-        return AppliedPatches.ignoreAccentsInContactSearch()
-                && isEnabled(PatchSetting.IGNORE_ACCENTS_IN_CONTACT_SEARCH.key);
+        return isActive(PatchSetting.IGNORE_ACCENTS_IN_CONTACT_SEARCH);
     }
 
     public static boolean removeOnlineStatusLimit() {
-        return AppliedPatches.removeOnlineStatusLimit() && isEnabled(PatchSetting.REMOVE_ONLINE_STATUS_LIMIT.key);
+        return isActive(PatchSetting.REMOVE_ONLINE_STATUS_LIMIT);
     }
 
     public static long lastOnlineChangeTime(long lastChanged) {
@@ -188,7 +183,7 @@ public final class PatchSettings {
     }
 
     public static boolean snoozeChatsForever() {
-        return AppliedPatches.snoozeChatsForever() && isEnabled(PatchSetting.SNOOZE_CHATS_FOREVER.key);
+        return isActive(PatchSetting.SNOOZE_CHATS_FOREVER);
     }
 
     public static long snoozeEndTime(long endTime) {
@@ -196,15 +191,15 @@ public final class PatchSettings {
     }
 
     public static boolean muteReactionSound() {
-        return AppliedPatches.muteReactionSound() && isEnabled(PatchSetting.MUTE_REACTION_SOUND.key);
+        return isActive(PatchSetting.MUTE_REACTION_SOUND);
     }
 
     public static boolean disappearingMediaPrivacy() {
-        return AppliedPatches.disappearingMediaPrivacy() && isEnabled(PatchSetting.DISAPPEARING_MEDIA_PRIVACY.key);
+        return isActive(PatchSetting.DISAPPEARING_MEDIA_PRIVACY);
     }
 
     public static boolean saveDisappearingMedia() {
-        return AppliedPatches.saveDisappearingMedia() && isEnabled(PatchSetting.SAVE_DISAPPEARING_MEDIA.key);
+        return isActive(PatchSetting.SAVE_DISAPPEARING_MEDIA);
     }
 
     public static boolean blocksMediaSave(boolean disappearing) {
@@ -212,7 +207,7 @@ public final class PatchSettings {
     }
 
     public static boolean linkAsSecondaryDevice() {
-        return AppliedPatches.linkAsSecondaryDevice() && isEnabled(PatchSetting.LINK_AS_SECONDARY_DEVICE.key);
+        return isActive(PatchSetting.LINK_AS_SECONDARY_DEVICE);
     }
 
     public static boolean activateAsSecondary(boolean tablet) {
@@ -239,12 +234,12 @@ public final class PatchSettings {
     }
 
     public static boolean floatingNavigationBar() {
-        return AppliedPatches.floatingNavigationBar() && isEnabled(PatchSetting.FLOATING_NAVIGATION_BAR.key);
+        return isActive(PatchSetting.FLOATING_NAVIGATION_BAR);
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public static boolean hideMoreItems() {
-        return AppliedPatches.hideMoreItems() && isEnabled(PatchSetting.HIDE_MORE_ITEMS.key);
+        return isActive(PatchSetting.HIDE_MORE_ITEMS);
     }
 
     public static boolean showTab(int tabId, boolean offered) {
@@ -257,7 +252,7 @@ public final class PatchSettings {
             return false;
         }
         OFFERED_TABS.add(tab);
-        return !(AppliedPatches.hideNavigationButtons() && isHidden(tab));
+        return !(PatchSetting.HIDE_NAVIGATION_BUTTONS.isApplied() && isHidden(tab));
     }
 
     public static List<HomeTab> offeredTabs() {
@@ -293,20 +288,24 @@ public final class PatchSettings {
         editor.commit();
     }
 
+    private static boolean isActive(PatchSetting setting) {
+        return setting.isApplied() && isEnabled(setting.id);
+    }
+
     private static HomeTab homeTab(int tabId) {
         return null;
     }
 
     public static boolean unfiledChats() {
-        return AppliedPatches.unfiledChats() && isEnabled(PatchSetting.UNFILED_CHATS.key);
+        return isActive(PatchSetting.UNFILED_CHATS);
     }
 
     public static boolean hideFolderedGroups() {
-        return AppliedPatches.hideFolderedGroups() && isEnabled(PatchSetting.HIDE_FOLDERED_GROUPS.key);
+        return isActive(PatchSetting.HIDE_FOLDERED_GROUPS);
     }
 
     public static boolean raiseFolderLimit() {
-        return AppliedPatches.raiseFolderLimit() && isEnabled(PatchSetting.RAISE_FOLDER_LIMIT.key);
+        return isActive(PatchSetting.RAISE_FOLDER_LIMIT);
     }
 
     public static int folderLimit(int limit) {
@@ -390,11 +389,11 @@ public final class PatchSettings {
     }
 
     public static boolean filterBusinessChats() {
-        return AppliedPatches.filterBusinessChats() && isEnabled(PatchSetting.FILTER_BUSINESS_CHATS.key);
+        return isActive(PatchSetting.FILTER_BUSINESS_CHATS);
     }
 
     public static boolean disableAnalytics() {
-        return AppliedPatches.disableAnalytics() && isEnabled(PatchSetting.DISABLE_ANALYTICS.key);
+        return isActive(PatchSetting.DISABLE_ANALYTICS);
     }
 
     public static List<?> filterMoreItems(List<?> original) {

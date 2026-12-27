@@ -33,11 +33,11 @@ import app.hxreborn.extension.netanalyzer.ui.VectorIcon;
 
 public final class HistoryRows {
 
-    private static final int STAR_BUTTON_DP = 34;
+    private static final int STAR_BUTTON_DP = 48;
 
-    private static final int STAR_GAP_DP = 8;
+    private static final int STAR_GAP_DP = 1;
 
-    private static final int ROW_START_DP = 16;
+    private static final int ROW_START_DP = 9;
 
     private static final int ROW_VERTICAL_DP = 4;
 

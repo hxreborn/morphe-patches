@@ -303,7 +303,7 @@ public final class ScheduledDeletionEditor {
             this.amountInput.setSelectAllOnFocus(true);
             this.amountInput.setImeOptions(EditorInfo.IME_ACTION_DONE);
             this.amountInput.setText(String.valueOf(displayedSeconds / UNIT_SECONDS[unitIndex]));
-            this.amountInput.setContentDescription(folder + " deletion interval");
+            this.amountInput.setHint(folder + " deletion interval");
             this.amountInput.setMinimumHeight(dp(activity, TOUCH_TARGET_DP));
 
             this.unitSpinner = new Spinner(activity);

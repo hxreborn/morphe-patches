@@ -21,16 +21,12 @@
 package app.hxreborn.extension.liftoff.settings;
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
 final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
-
-    private static final String RESET_ICON = "hx_liftoff_ic_reset";
 
     private final Context context;
 
@@ -43,34 +39,11 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     @Override
-    protected LinearLayout.LayoutParams switchLayoutParams() {
-        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-    }
-
-    @Override
     protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
             LinearLayout.LayoutParams params) {
         Switch toggle = new Switch(this.context);
         this.style.styleSwitch(toggle);
-        toggle.setChecked(checked);
-        toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
-        row.addView(toggle, params);
-        row.setOnClickListener((view) -> toggle.toggle());
-    }
-
-    @Override
-    protected LinearLayout createSwitchRow(LinearLayout card, String icon, String title, String description,
-            boolean checked, SwitchChangeListener listener) {
-        LinearLayout row = super.createSwitchRow(card, icon, title, description, checked, listener);
-        row.setContentDescription(null);
-        row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
-        row.getChildAt(row.getChildCount() - 1).setContentDescription(title);
-        return row;
-    }
-
-    @Override
-    protected int resetIconResource() {
-        return this.style.iconResource(RESET_ICON);
+        attachHostSwitch(row, toggle, checked, listener, params);
     }
 
 }

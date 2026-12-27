@@ -33,6 +33,7 @@ import android.location.Address;
 import android.location.Geocoder;
 import android.os.Build;
 import android.text.InputType;
+import android.text.TextUtils;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -48,9 +49,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.bereal.PatchSettings;
-import app.hxreborn.extension.bereal.settings.SettingsRows;
 import app.hxreborn.extension.bereal.settings.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+import app.hxreborn.extension.shared.patchesmenu.RowLabels;
 
 @SuppressLint("SetTextI18n")
 public final class LocationRows {
@@ -67,11 +68,13 @@ public final class LocationRows {
 
     private final SettingsStyle style;
 
-    private final SettingsRows rows;
-
     private final RestartSetting change;
 
-    private SettingsRows.Row row;
+    private LinearLayout row;
+
+    private CharSequence rowDescription;
+
+    private TextView value;
 
     private LinearLayout dependents;
 
@@ -85,15 +88,16 @@ public final class LocationRows {
 
     private TextView hint;
 
-    public LocationRows(Activity activity, SettingsStyle style, SettingsRows rows, RestartSetting change) {
+    public LocationRows(Activity activity, SettingsStyle style, RestartSetting change) {
         this.activity = activity;
         this.style = style;
-        this.rows = rows;
         this.change = change;
     }
 
-    public View build(SettingsRows.Row switchRow) {
+    public View build(LinearLayout switchRow) {
         this.row = switchRow;
+        this.rowDescription = switchRow.getContentDescription();
+        addValueLine();
         this.dependents = new LinearLayout(this.activity);
         this.dependents.setOrientation(LinearLayout.VERTICAL);
         this.body = new LinearLayout(this.activity);
@@ -118,7 +122,7 @@ public final class LocationRows {
                 PatchSettings.LOCATION_LONGITUDE.get());
         final LocationSummary summary = LocationSummary.of(PatchSettings.LOCATION_LABEL.get(), coordinates);
         final String value = summary.label.isEmpty() ? summary.coordinates : summary.label;
-        this.row.setValue(enabled ? value : "");
+        showValue(enabled ? value : "");
         if (coordinates == null) {
             this.hint.setText("Tap or pan the map to place the pin");
             this.hint.setVisibility(View.VISIBLE);
@@ -126,6 +130,20 @@ public final class LocationRows {
             this.hint.setText(summary.coordinates);
             this.hint.setVisibility(summary.label.isEmpty() ? View.GONE : View.VISIBLE);
         }
+    }
+
+    private void addValueLine() {
+        this.value = this.style.text("", SettingsStyle.BODY_SP, SettingsStyle.PRIMARY_TEXT, this.style.fonts.regular);
+        this.value.setPadding(0, this.style.dp(2), 0, 0);
+        this.value.setSingleLine(true);
+        this.value.setEllipsize(TextUtils.TruncateAt.END);
+        RowLabels.of(this.row).addView(this.value, 1);
+    }
+
+    private void showValue(String text) {
+        this.value.setText(text);
+        this.value.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
+        this.row.setContentDescription(text.isEmpty() ? this.rowDescription : this.rowDescription + ", " + text);
     }
 
     private void placeSearch() {

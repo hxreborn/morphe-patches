@@ -42,22 +42,24 @@ public final class KeywordRainRow {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.keywordRainName();
+        String name = AppliedPatches.name(AppliedPatches.KEYWORD_RAIN);
         RainRules rules = RainRules.parse(KeywordRain.saved());
         menu.rows().patchStates().report(name, !rules.isEmpty());
         RestartSetting setting = menu.setting(PatchSettings.KEYWORD_RAIN, RestartPolicy.LIVE, KeywordRain::saved);
         String title = MenuStrings.patchName(activity, name);
         TextView value = menu.rows()
             .valueActionRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.keywordRainDescription()),
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.description(AppliedPatches.KEYWORD_RAIN)),
                     () -> new KeywordRainDialog(activity, menu.style()).show(title, () -> {
                         refresh.run();
                         setting.changed();
                     }));
-        value.setText(rules.isEmpty() ? MenuStrings.text(activity, "hx_deepseek_rain_unset", "Not set")
-                : rules.summary());
+        value.setText(
+                rules.isEmpty() ? MenuStrings.text(activity, "hx_deepseek_rain_unset", "Not set") : rules.summary());
         value.setSingleLine(true);
         value.setEllipsize(TextUtils.TruncateAt.END);
+        menu.rows().showAsDefault(value, rules.isEmpty());
     }
 
 }

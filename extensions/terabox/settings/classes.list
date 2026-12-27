@@ -6,3 +6,5 @@ app/hxreborn/extension/terabox/settings/SettingsRows
 app/hxreborn/extension/terabox/settings/SettingsStyle
 app/hxreborn/extension/terabox/navigation/StartPage
 app/hxreborn/extension/terabox/navigation/NavigationTab
+app/hxreborn/extension/terabox/settings/PatchSetting
+app/hxreborn/extension/terabox/settings/SettingSection

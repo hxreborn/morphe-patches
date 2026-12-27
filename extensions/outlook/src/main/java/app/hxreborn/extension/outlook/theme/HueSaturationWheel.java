@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.outlook.theme;
 
+import java.util.Locale;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
@@ -30,6 +32,8 @@ import android.graphics.PorterDuff;
 import android.graphics.RadialGradient;
 import android.graphics.Shader;
 import android.graphics.SweepGradient;
+import android.view.KeyEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 
 @SuppressLint("ViewConstructor")
 final class HueSaturationWheel extends ColorPickerControl {
@@ -38,6 +42,14 @@ final class HueSaturationWheel extends ColorPickerControl {
             Color.YELLOW, Color.RED };
 
     private static final float MIN_RADIUS = 1f;
+
+    private static final float HUE_STEP_DEGREES = 15f;
+
+    private static final float SATURATION_STEP = 0.1f;
+
+    private static final int PERCENT = 100;
+
+    private static final String DESCRIPTION_FORMAT = "Color wheel, hue %1$d degrees, saturation %2$d percent";
 
     private final HsvColor color;
 
@@ -55,6 +67,12 @@ final class HueSaturationWheel extends ColorPickerControl {
         super(context, onChange);
         this.color = color;
         this.thumb = thumb;
+    }
+
+    @Override
+    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info) {
+        super.onInitializeAccessibilityNodeInfo(info);
+        info.setContentDescription(valueDescription());
     }
 
     @Override
@@ -83,6 +101,46 @@ final class HueSaturationWheel extends ColorPickerControl {
         float dy = this.centerY - y;
         this.color.setHueAndSaturation((float) Math.toDegrees(Math.atan2(dy, dx)),
                 (float) Math.hypot(dx, dy) / this.radius);
+    }
+
+    @Override
+    boolean step(int direction) {
+        turnHue(direction);
+        return true;
+    }
+
+    @Override
+    boolean stepWithKey(int keyCode) {
+        switch (keyCode) {
+            case KeyEvent.KEYCODE_DPAD_LEFT:
+                turnHue(-1);
+                return true;
+            case KeyEvent.KEYCODE_DPAD_RIGHT:
+                turnHue(1);
+                return true;
+            case KeyEvent.KEYCODE_DPAD_UP:
+                return saturate(SATURATION_STEP);
+            case KeyEvent.KEYCODE_DPAD_DOWN:
+                return saturate(-SATURATION_STEP);
+            default:
+                return false;
+        }
+    }
+
+    @Override
+    String valueDescription() {
+        return String.format(Locale.ROOT, DESCRIPTION_FORMAT, Math.round(this.color.hue()),
+                Math.round(this.color.saturation() * PERCENT));
+    }
+
+    private void turnHue(int direction) {
+        this.color.setHueAndSaturation(this.color.hue() + direction * HUE_STEP_DEGREES, this.color.saturation());
+    }
+
+    private boolean saturate(float change) {
+        float before = this.color.saturation();
+        this.color.setHueAndSaturation(this.color.hue(), before + change);
+        return this.color.saturation() != before;
     }
 
 }

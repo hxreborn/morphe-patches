@@ -8,3 +8,5 @@ app/hxreborn/extension/outlook/settings/PatchesMenu$RowIconHandler
 app/hxreborn/extension/outlook/settings/PatchesSettingsDialog
 app/hxreborn/extension/outlook/settings/SettingsRows
 app/hxreborn/extension/outlook/settings/SettingsStyle
+app/hxreborn/extension/outlook/settings/OutlookSection
+app/hxreborn/extension/outlook/settings/OutlookSwitch

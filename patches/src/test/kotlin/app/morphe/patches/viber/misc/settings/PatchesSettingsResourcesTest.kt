@@ -19,7 +19,7 @@ internal class PatchesSettingsResourcesTest {
     @Test
     fun `copy a vector for every settings switch`() {
         val settings = File("../extensions/viber/src/main/java/app/hxreborn/extension/viber/settings/PatchSetting.java")
-            .readText().substringAfter("enum PatchSetting {").substringBefore(';')
+            .readText().substringAfter("enum PatchSetting implements PatchSwitch {").substringBefore(';')
         val icons = Regex("""\b([A-Z][A-Z_]+)\(""")
             .findAll(settings).map { it.groupValues[1].lowercase(Locale.ROOT) }.toList()
         assertTrue(icons.isNotEmpty())

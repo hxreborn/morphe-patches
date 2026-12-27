@@ -36,7 +36,7 @@ public final class MicroGStartupProvider extends ContentProvider {
         if (context == null) {
             return false;
         }
-        new StalePushTokens(context).clearAfterReinstall();
+        new StalePushTokens(context).clearUnlessIssuedByCurrentInstall();
         Context application = context.getApplicationContext();
         if (application instanceof Application && MicroG.isOnlyOtherInstalled(context)) {
             ((Application) application).registerActivityLifecycleCallbacks(new MissingMicroGNotice());

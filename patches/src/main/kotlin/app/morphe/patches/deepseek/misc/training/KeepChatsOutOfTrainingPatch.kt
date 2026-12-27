@@ -23,13 +23,12 @@ import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.deepseekTrainingExtensionPatch
 import app.morphe.patches.shared.misc.smali.descriptor
+import app.morphe.patches.shared.misc.smali.parameterRegister
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val TRAINING_OPT_OUT_CLASS = "Lapp/hxreborn/extension/deepseek/training/TrainingOptOut;"
 
@@ -44,12 +43,11 @@ private fun registerName(method: MutableMethod, register: Int): String {
     return if (register >= firstParameter) "p${register - firstParameter}" else "v$register"
 }
 
-private fun MutableMethod.requireStateCall(index: Int): MethodReference {
+private fun MutableMethod.requireStateCall(index: Int) {
     val reference = getInstruction(index).getReference<MethodReference>()
     if (reference == null || reference.returnType != "V" || reference.parameterTypes.size != 1) {
         throw PatchException("Training switch click handler: expected a one-argument void call at index $index in ${descriptor(this)}")
     }
-    return reference
 }
 
 private fun callbackMethodReference(callbackType: String): String {
@@ -76,22 +74,6 @@ private fun unitSingleton(click: MutableMethod, fromIndex: Int): FieldReference 
         ?: throw PatchException("Training switch click handler returns ${distinct.size} singletons after index $fromIndex, expected 1")
 }
 
-private fun requestCoroutineClass(stateCall: MethodReference): String {
-    val viewModel = classDefBy(stateCall.definingClass)
-    val update = viewModel.methods.singleOrNull {
-        it.name == stateCall.name && it.returnType == stateCall.returnType &&
-            it.parameterTypes.map(CharSequence::toString) == stateCall.parameterTypes.map(CharSequence::toString)
-    } ?: throw PatchException("${descriptor(stateCall)} is not declared once in ${stateCall.definingClass}")
-    val coroutineClasses = (update.implementation?.instructions ?: emptyList()).mapNotNull { instruction ->
-        instruction.takeIf { it.opcode == Opcode.INVOKE_DIRECT }?.getReference<MethodReference>()
-    }.filter { constructor ->
-        constructor.name == "<init>" && constructor.parameterTypes.size > 1 &&
-            constructor.parameterTypes[0].toString() == "Z" && constructor.parameterTypes[1].toString() == viewModel.type
-    }.map { it.definingClass }.distinct().toList()
-    return coroutineClasses.singleOrNull()
-        ?: throw PatchException("${descriptor(stateCall)} starts ${coroutineClasses.size} coroutines taking a boolean and the view model, expected 1")
-}
-
 @Suppress("unused")
 val keepChatsOutOfTrainingPatch: Patch = patch(
     name = "Keep chats out of model training",
@@ -112,28 +94,18 @@ val keepChatsOutOfTrainingPatch: Patch = patch(
         val clickMethod = click.method
         val (_, unboxedValue, stateReceiver, stateCallMatch) = click.instructionMatches
         val stateCallIndex = stateCallMatch.index
-        val stateCall = clickMethod.requireStateCall(stateCallIndex)
+        clickMethod.requireStateCall(stateCallIndex)
         val requestedRegister = (unboxedValue.instruction as OneRegisterInstruction).registerA
         val unit = unitSingleton(clickMethod, stateCallIndex)
 
-        val boxing = requestBoxingFingerprint(requestCoroutineClass(stateCall)).match()
-        val request = boxing.method
-        val (created, boxingCall, _, constructorCall) = boxing.instructionMatches
-        if (created.instruction.getReference<TypeReference>()?.type !=
-            constructorCall.instruction.getReference<MethodReference>()?.definingClass
-        ) {
-            throw PatchException("Settings request boxing in ${descriptor(request)} constructs a different type than it boxes into")
-        }
-        val boxingIndex = boxingCall.index
-        val boxedRegister = (boxingCall.instruction as? FiveRegisterInstruction
-            ?: throw PatchException("Settings request boxing in ${descriptor(request)} is not a five-register invoke")).registerC
-        val boxedName = registerName(request, boxedRegister)
-
-        request.addInstructions(
-            boxingIndex,
+        val constructor = PreferencesUpdateSerializerFingerprint.serializedTypeConstructor()
+        val trainingAllowed =
+            constructor.parameterRegister(PreferencesUpdateDescriptorFingerprint.elementIndex("training_allowed"))
+        constructor.addInstructions(
+            0,
             """
-                invoke-static { $boxedName }, $TRAINING_OPT_OUT_CLASS->requestValue(Z)Z
-                move-result $boxedName
+                invoke-static { $trainingAllowed }, $TRAINING_OPT_OUT_CLASS->requestValue(Ljava/lang/Boolean;)Ljava/lang/Boolean;
+                move-result-object $trainingAllowed
             """,
         )
 

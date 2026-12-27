@@ -23,7 +23,6 @@ package app.hxreborn.extension.pepper.navigation;
 import java.util.List;
 
 import android.app.Activity;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
@@ -36,8 +35,6 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 @SuppressWarnings("unused")
 public final class NavigationBarSection {
-
-    private static final String SECTION_TITLE = "Interface";
 
     private static final String SWITCH_ICON = "hx_pepper_ic_bottom_navigation";
 
@@ -53,43 +50,27 @@ public final class NavigationBarSection {
 
     private final SettingsRows rows;
 
-    private NavigationBarSection(Activity activity, PatchesSettingsDialogBase menu) {
-        this.activity = activity;
+    private NavigationBarSection(PatchesSettingsDialogBase menu) {
+        this.activity = menu.activity();
         this.menu = menu;
         this.style = menu.style();
         this.rows = menu.rows();
     }
 
-    public static void addTo(ViewGroup column, PatchesSettingsDialogBase menu) {
-        if (column.getContext() instanceof Activity activity) {
-            column.addView(new NavigationBarSection(activity, menu).create());
+    public static void addTo(ViewGroup card, PatchesSettingsDialogBase menu) {
+        if (card instanceof LinearLayout section) {
+            new NavigationBarSection(menu).addRows(section);
         }
-    }
-
-    View create() {
-        LinearLayout section = new LinearLayout(this.activity);
-        section.setOrientation(LinearLayout.VERTICAL);
-        section.addView(this.rows.sectionHeader(SECTION_TITLE));
-        LinearLayout card = this.rows.card();
-        addRows(card);
-        section.addView(card);
-        return section;
     }
 
     private void addRows(LinearLayout card) {
-        boolean enabled = FloatingNavigationBar.isEnabledInSettings(this.activity);
-        this.rows.patchSwitchRow(card, SWITCH_ICON, SWITCH_TITLE, FloatingBarSetting.STYLED_SWITCH_DESCRIPTION, enabled,
+        LinearLayout floatingBar = this.rows.patchSwitchRow(card, SWITCH_ICON, SWITCH_TITLE,
+                FloatingBarSetting.STYLED_SWITCH_DESCRIPTION, FloatingNavigationBar.isEnabledInSettings(this.activity),
                 this.menu.setting(FloatingNavigationBar.ENABLED_KEY, RestartPolicy.ON_LEAVE,
                         () -> FloatingNavigationBar.isEnabledInSettings(this.activity)),
-                (checked) -> {
-                    FloatingNavigationBar.setEnabledInSettings(this.activity, checked);
-                    card.removeAllViews();
-                    addRows(card);
-                });
-        if (enabled) {
-            this.rows.pageRow(card, PAGE_ICON, NavigationBarPage.TITLE, NavigationBarPage.summary(this.activity),
-                    this::openNavigationBar);
-        }
+                (checked) -> FloatingNavigationBar.setEnabledInSettings(this.activity, checked));
+        NavigationBarPage.addRow(this.menu, card, floatingBar, PAGE_ICON, List.of(NavigationBarSetting.values()),
+                this::openNavigationBar);
     }
 
     private void openNavigationBar() {

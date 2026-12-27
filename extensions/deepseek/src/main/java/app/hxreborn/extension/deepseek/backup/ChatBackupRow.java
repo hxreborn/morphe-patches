@@ -54,11 +54,12 @@ public final class ChatBackupRow {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.exportChatBackupName();
+        String name = AppliedPatches.name(AppliedPatches.EXPORT_CHAT_BACKUP);
         menu.rows().patchStates().report(name, true);
         menu.rows()
             .actionRow(card, ICON, MenuStrings.patchName(activity, name),
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.exportChatBackupDescription()),
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.description(AppliedPatches.EXPORT_CHAT_BACKUP)),
                     () -> pickDestination(activity));
     }
 

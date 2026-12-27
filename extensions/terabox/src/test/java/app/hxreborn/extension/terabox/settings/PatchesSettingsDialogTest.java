@@ -70,6 +70,16 @@ public final class PatchesSettingsDialogTest {
         new PatchesSettingsDialog(this.activity).show();
     }
 
+    private void showSection(String title) {
+        showDialog();
+        clickText(title);
+    }
+
+    private List<String> sectionTexts(String title) {
+        showSection(title);
+        return ViewTexts.latestDialogTexts();
+    }
+
     private static void clickText(String text) {
         View view = null;
         for (TextView candidate : latestDialogTextViews()) {
@@ -129,10 +139,11 @@ public final class PatchesSettingsDialogTest {
     public void groupsSwitchesUnderSectionsNamedAfterWhereTheyShow() {
         List<String> texts = shownTexts();
         Assert.assertFalse(texts.contains("Patches"));
-        assertInOrder(texts, "Home", AppliedPatches.HIDE_HOME_SHORTCUTS, AppliedPatches.REMOVE_RECENT_PANEL, "Backup",
-                AppliedPatches.SHOW_BACKUP_COUNT, "Files", AppliedPatches.SORT_BY_ORIGINAL_DATE, "Videos",
-                AppliedPatches.HIDE_VIDEO_RECOMMENDATIONS, AppliedPatches.UNLOCK_PREMIUM, "Ads",
-                AppliedPatches.HIDE_ADS, AppliedPatches.HIDE_PROMOTIONS);
+        assertInOrder(texts, "Navigation", "Home", AppliedPatches.SHOW_BACKUP_COUNT,
+                AppliedPatches.SORT_BY_ORIGINAL_DATE, "Videos", "Ads");
+        assertInOrder(sectionTexts("Home"), AppliedPatches.HIDE_HOME_SHORTCUTS, AppliedPatches.REMOVE_RECENT_PANEL);
+        assertInOrder(sectionTexts("Videos"), AppliedPatches.HIDE_VIDEO_RECOMMENDATIONS, AppliedPatches.UNLOCK_PREMIUM);
+        assertInOrder(sectionTexts("Ads"), AppliedPatches.HIDE_ADS, AppliedPatches.HIDE_PROMOTIONS);
     }
 
     private static void assertInOrder(List<String> texts, String... expected) {
@@ -147,22 +158,14 @@ public final class PatchesSettingsDialogTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
-    public void showsAllAppliedSwitches() {
-        List<String> texts = shownTexts();
-        Assert.assertTrue(texts.contains(AppliedPatches.HIDE_ADS));
-        Assert.assertTrue(texts.contains(AppliedPatches.HIDE_PROMOTIONS));
-        Assert.assertTrue(texts.contains(AppliedPatches.HIDE_HOME_SHORTCUTS));
-        Assert.assertTrue(texts.contains(AppliedPatches.HIDE_VIDEO_RECOMMENDATIONS));
-        Assert.assertTrue(texts.contains(AppliedPatches.UNLOCK_PREMIUM));
-        Assert.assertTrue(texts.contains(AppliedPatches.REMOVE_RECENT_PANEL));
-        Assert.assertTrue(texts.contains(AppliedPatches.SHOW_BACKUP_COUNT));
-        Assert.assertTrue(texts.contains(AppliedPatches.SORT_BY_ORIGINAL_DATE));
+    public void searchesOnceEveryPatchIsApplied() {
+        Assert.assertTrue(shownTexts().contains("Search settings"));
     }
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void persistsRestartSwitchAndRequestsRestart() {
-        showDialog();
+        showSection("Home");
         clickText(AppliedPatches.HIDE_HOME_SHORTCUTS);
         Assert.assertFalse(PatchSettings.isHomeShortcutsHidden());
         Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
@@ -174,14 +177,15 @@ public final class PatchesSettingsDialogTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void listsNavigationSettingsFirst() {
-        assertInOrder(shownTexts(), "Navigation", "Start page", StartPage.HOME.label, NavigationTab.HOME.title(),
-                NavigationTab.TERA_AI.title(), NavigationTab.DISCOVER.title(), AppliedPatches.HIDE_HOME_SHORTCUTS);
+        assertInOrder(shownTexts(), "Navigation", "Home");
+        assertInOrder(sectionTexts("Navigation"), "Start page", StartPage.HOME.label, NavigationTab.HOME.title(),
+                NavigationTab.TERA_AI.title(), NavigationTab.DISCOVER.title());
     }
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void savesChosenStartPageAndRequestsRestart() {
-        showDialog();
+        showSection("Navigation");
         clickText("Start page");
         Shadows.shadowOf(ShadowAlertDialog.getLatestAlertDialog()).clickOnItem(StartPage.FILES.ordinal());
         Shadows.shadowOf(Looper.getMainLooper()).idle();
@@ -192,10 +196,34 @@ public final class PatchesSettingsDialogTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void hidesHomeTabAndRequestsRestart() {
-        showDialog();
+        showSection("Navigation");
         clickText(NavigationTab.HOME.title());
         Assert.assertTrue(NavigationTab.HOME.isHidden());
         Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showsFilesAsStartPageOnceHomeIsHidden() {
+        showSection("Navigation");
+        TextView value = startPageValue();
+        Assert.assertEquals(StartPage.HOME.label, value.getText().toString());
+        clickText(NavigationTab.HOME.title());
+        Assert.assertEquals(StartPage.FILES.label, value.getText().toString());
+        showSection("Navigation");
+        Assert.assertEquals(StartPage.FILES.label, startPageValue().getText().toString());
+        clickText("Start page");
+        Assert.assertEquals(1, ShadowAlertDialog.getLatestAlertDialog().getListView().getCount());
+    }
+
+    private static TextView startPageValue() {
+        for (TextView candidate : latestDialogTextViews()) {
+            if ("Start page".contentEquals(candidate.getText())) {
+                ViewGroup row = (ViewGroup) candidate.getParent().getParent();
+                return (TextView) row.getChildAt(row.getChildCount() - 1);
+            }
+        }
+        throw new AssertionError("No Start page row");
     }
 
     @Test
@@ -210,7 +238,7 @@ public final class PatchesSettingsDialogTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void persistsLiveSwitchWithoutRestartDialog() {
-        showDialog();
+        showSection("Home");
         clickText(AppliedPatches.REMOVE_RECENT_PANEL);
         Assert.assertFalse(PatchSettings.isRecentPanelRemoved());
         Assert.assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
@@ -223,7 +251,7 @@ public final class PatchesSettingsDialogTest {
         showDialog();
         clickText("Reset to defaults");
         Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Reset to defaults?"));
-        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restores every switch to its default"));
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restores every setting to its default"));
         clickText("Reset");
         Assert.assertTrue(PatchSettings.isHomeShortcutsHidden());
         Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));

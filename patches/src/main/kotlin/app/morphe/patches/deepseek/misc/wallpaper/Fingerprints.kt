@@ -8,16 +8,28 @@
 package app.morphe.patches.deepseek.misc.wallpaper
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.StringComparisonType
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.deepseek.shared.composableKey
+import app.morphe.patches.deepseek.shared.paletteColorRead
+import app.morphe.patches.deepseek.shared.paletteGroupRead
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val PAGE_COLOR_TYPE = "J"
 
+private const val BACKGROUND_CALL_WINDOW = 4
+
+private const val PAGE_CONTENT_WINDOW = 8
+
+private const val CHAT_PAGE_CONTENT_KEY = 0x7ac069b3
+
 private const val DRAWER_DIM_ALPHA = 0.2f
+
+private const val LABEL_START_BIAS = -1f
 
 internal const val SHADOW_COLOR = -0x100000000000000L
 
@@ -25,23 +37,23 @@ private val backgroundModifierCall = methodCall(
     opcode = Opcode.INVOKE_STATIC,
     parameters = listOf("L", "J", "L"),
     returnType = "L",
+    location = MatchAfterWithin(BACKGROUND_CALL_WINDOW),
 )
 
 internal object ChatPageBackgroundFingerprint : Fingerprint(
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.ChatPage.<anonymous>.<anonymous> (ChatPage.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
-        fieldAccess(opcode = Opcode.IGET_WIDE, type = PAGE_COLOR_TYPE),
+        paletteGroupRead,
+        paletteColorRead,
         backgroundModifierCall,
+        composableKey(CHAT_PAGE_CONTENT_KEY, location = MatchAfterWithin(PAGE_CONTENT_WINDOW)),
     ),
 )
 
 internal object AppEntryBackgroundFingerprint : Fingerprint(
     filters = listOf(
-        string("com.deepseek.chat.ui.pages.AppEntry.<anonymous> (AppEntry.kt:", StringComparisonType.STARTS_WITH),
+        composableKey(-0x635a134b),
         fieldAccess(opcode = Opcode.IGET_WIDE, type = PAGE_COLOR_TYPE),
+        composableKey(-0x635a0a52),
         fieldAccess(opcode = Opcode.IGET_WIDE, type = PAGE_COLOR_TYPE),
         backgroundModifierCall,
     ),
@@ -49,51 +61,39 @@ internal object AppEntryBackgroundFingerprint : Fingerprint(
 
 internal object ChatScaffoldContainerFingerprint : Fingerprint(
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.views.ChatScaffold (ChatScaffold.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
-        fieldAccess(opcode = Opcode.IGET_WIDE, type = PAGE_COLOR_TYPE),
+        composableKey(-0x7485eb50),
+        paletteGroupRead,
+        paletteColorRead,
     ),
 )
 
 internal object ChatPageTopBarFingerprint : Fingerprint(
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.views.topbar.ChatPageTopBar (ChatPageTopBar.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
-        fieldAccess(opcode = Opcode.IGET_WIDE, type = PAGE_COLOR_TYPE),
+        composableKey(0x6c60f248),
+        paletteGroupRead,
+        paletteColorRead,
     ),
 )
 
 internal object LandscapeDrawerBackgroundFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.components.drawer.LandscapeNavigationDrawer (LandscapeNavigationDrawer.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        composableKey(-0x7bfad996),
     ),
 )
 
 internal object BottomImeSpacerFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.session.input.BottomImeInsetsSpacerWithDisclaimerLabel (ChatSessionBottomBar.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        literal(LABEL_START_BIAS),
+        composableKey(0x676f63e2),
     ),
 )
 
 internal object BottomInsetsSpacerFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.session.input.BottomInsetsSpacerWithoutIme (ChatSessionBottomBar.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        composableKey(-0x7c648073),
     ),
 )
 
@@ -114,10 +114,7 @@ internal object DrawerContentDimFingerprint : Fingerprint(
 internal object ChatInputBackgroundFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.session.input.ChatInput (ChatSessionBottomBar.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        string("action_bar"),
         methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("J", "L"), returnType = "L"),
     ),
 )
@@ -125,10 +122,7 @@ internal object ChatInputBackgroundFingerprint : Fingerprint(
 internal object ContentShadowFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.components.drawer.ContentScrim (ModalNavigationDrawer.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        composableKey(-0x1e318b36),
         literal(SHADOW_COLOR, listOf(Opcode.CONST_WIDE_HIGH16)),
     ),
 )
@@ -136,10 +130,7 @@ internal object ContentShadowFingerprint : Fingerprint(
 internal object ChatDrawerContentFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.views.ChatNavigationDrawerContent (ChatNavigationDrawerContent.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        composableKey(0x8930e7d),
     ),
 )
 

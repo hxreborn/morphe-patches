@@ -44,7 +44,7 @@ private const val IS_HIDDEN = "$UPSELLING_VISIBILITY_CLASS->isHidden()Z"
 @Suppress("unused")
 val hideUpgradePromotionsPatch: Patch = patch(
     name = "Hide upgrade promotions",
-    description = "Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel and special offers.",
+    description = "Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel, special offers and surveys.",
 ) {
     dependsOn(protonUpgradePromotionRowsExtensionPatch)
     dependsOn(protonHideUpgradePromotionsExtensionPatch, protonMembersExtensionPatch)
@@ -113,16 +113,18 @@ val hideUpgradePromotionsPatch: Patch = patch(
             )
         }
 
-        upgradeCarouselFingerprint().match().run {
-            val (_, freeUserResult) = instructionMatches
-            val register = freeUserResult.getInstruction<OneRegisterInstruction>().registerA
-            method.addInstructions(
-                freeUserResult.index + 1,
-                """
-                    invoke-static { v$register }, $PROMOTIONS_CLASS->showsUpsell(Z)Z
-                    move-result v$register
-                """,
-            )
+        listOf(upgradeCarouselFingerprint(), StreamingUpsellNotificationFingerprint).forEach { fingerprint ->
+            fingerprint.match().run {
+                val (_, condition) = instructionMatches
+                val register = condition.getInstruction<OneRegisterInstruction>().registerA
+                method.addInstructions(
+                    condition.index + 1,
+                    """
+                        invoke-static { v$register }, $PROMOTIONS_CLASS->showsUpsell(Z)Z
+                        move-result v$register
+                    """,
+                )
+            }
         }
 
         filterConstructorProperty(
@@ -138,7 +140,7 @@ val hideUpgradePromotionsPatch: Patch = patch(
             method.addInstructions(
                 superOnCreate.index + 1,
                 """
-                    invoke-static { p0 }, $PROMOTIONS_CLASS->hidesOnboardingUpgrade(Landroid/app/Activity;)Z
+                    invoke-static { p0 }, $PROMOTIONS_CLASS->hidesAutomaticUpgrade(Landroid/app/Activity;)Z
                     move-result t0
                     if-eqz t0, :shown
                     invoke-virtual { p0 }, Landroid/app/Activity;->finish()V

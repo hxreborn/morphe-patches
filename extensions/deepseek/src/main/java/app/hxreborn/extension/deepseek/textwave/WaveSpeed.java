@@ -29,6 +29,8 @@ enum WaveSpeed {
 
     SLOW("slow", 4000L, "Slow"), NORMAL("normal", 2500L, "Normal"), FAST("fast", 1600L, "Fast");
 
+    static final WaveSpeed DEFAULT = NORMAL;
+
     private static final String LABEL_PREFIX = "hx_deepseek_wave_speed_";
 
     private final String key;
@@ -49,7 +51,7 @@ enum WaveSpeed {
                 return speed;
             }
         }
-        return NORMAL;
+        return DEFAULT;
     }
 
     static WaveSpeed saved() {

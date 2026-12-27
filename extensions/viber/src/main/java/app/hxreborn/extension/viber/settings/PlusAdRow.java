@@ -64,7 +64,7 @@ public final class PlusAdRow {
     }
 
     public static void bind(CompoundButton toggle) {
-        if (!AppliedPatches.hideAds()) {
+        if (!PatchSetting.HIDE_ADS.isApplied()) {
             return;
         }
         Context context = toggle.getContext();
@@ -81,7 +81,7 @@ public final class PlusAdRow {
         titleText.setSpan(new PatchChip(new SettingsStyle(context)), labelStart, titleText.length(),
                 Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         title.setText(titleText);
-        toggle.setChecked(true);
+        toggle.setChecked(PatchSettings.hideAds());
         toggle.setEnabled(false);
         toggle.setClickable(false);
         toggle.setFocusable(false);

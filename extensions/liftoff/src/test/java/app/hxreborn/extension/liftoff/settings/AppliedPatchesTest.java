@@ -34,15 +34,15 @@ public final class AppliedPatchesTest {
 
     @Test
     public void reportNothingBeforePatchesAreApplied() {
-        Assert.assertFalse(AppliedPatches.unlockPremium());
-        Assert.assertFalse(AppliedPatches.unlockCustomizations());
+        Assert.assertFalse(AppliedPatches.isApplied(AppliedPatches.UNLOCK_PREMIUM_PATCH));
+        Assert.assertFalse(AppliedPatches.isApplied(AppliedPatches.UNLOCK_CUSTOMIZATIONS_PATCH));
     }
 
     @Test
     @Config(shadows = OnlyCustomizationsApplied.class)
     public void reportOnlySelectedPatch() {
-        Assert.assertTrue(AppliedPatches.unlockCustomizations());
-        Assert.assertFalse(AppliedPatches.unlockPremium());
+        Assert.assertTrue(AppliedPatches.isApplied(AppliedPatches.UNLOCK_CUSTOMIZATIONS_PATCH));
+        Assert.assertFalse(AppliedPatches.isApplied(AppliedPatches.UNLOCK_PREMIUM_PATCH));
     }
 
     @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
@@ -50,8 +50,8 @@ public final class AppliedPatchesTest {
     public static final class OnlyCustomizationsApplied {
 
         @Implementation
-        protected static boolean unlockCustomizations() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return AppliedPatches.UNLOCK_CUSTOMIZATIONS_PATCH.equals(key) ? AppliedPatches.UNLOCK_CUSTOMIZATIONS : null;
         }
 
     }

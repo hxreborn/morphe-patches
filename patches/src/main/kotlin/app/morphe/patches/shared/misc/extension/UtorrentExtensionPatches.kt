@@ -11,7 +11,7 @@ import app.morphe.patcher.patch.patch
 
 
 internal val utorrentSettingsExtensionPatch = patch {
-    dependsOn(sharedPatchesMenuExtensionPatch)
+    dependsOn(sharedTorrentSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/utorrent-settings.mpe")
 }
 

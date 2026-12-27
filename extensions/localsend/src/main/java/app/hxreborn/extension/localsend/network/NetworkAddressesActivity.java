@@ -82,6 +82,7 @@ public final class NetworkAddressesActivity extends Activity {
         this.strings = new NetworkStrings(this);
         setTitle(this.strings.title());
         setContentView(createPage());
+        this.style.styleSystemBars(getWindow());
     }
 
     @Override

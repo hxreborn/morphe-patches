@@ -42,42 +42,40 @@ public final class PromotionsTest {
 
     @After
     public void restoreDefaults() {
-        PatchSettings.REMOVE_PROMOTIONS.save(true);
+        PatchSettings.REMOVE_PROMOTIONS.save(false);
     }
 
     @Test
-    public void removesPromotionsByDefault() {
-        assertTrue(Promotions.removed());
+    public void keepsPromotionsByDefault() {
+        assertFalse(Promotions.removed());
     }
 
     @Test
     public void hidesAShownPromotionWhenRemoved() {
+        PatchSettings.REMOVE_PROMOTIONS.save(true);
+
         assertFalse(Promotions.shown(true));
     }
 
     @Test
     public void keepsAnAbsentPromotionAbsentWhenShown() {
-        PatchSettings.REMOVE_PROMOTIONS.save(false);
-
         assertFalse(Promotions.shown(false));
     }
 
     @Test
     public void keepsAShownPromotionWhenNotRemoved() {
-        PatchSettings.REMOVE_PROMOTIONS.save(false);
-
         assertTrue(Promotions.shown(true));
     }
 
     @Test
     public void dismissesAPromotionWhenRemoved() {
+        PatchSettings.REMOVE_PROMOTIONS.save(true);
+
         assertTrue(Promotions.dismissed(false));
     }
 
     @Test
     public void keepsADismissedPromotionDismissedWhenNotRemoved() {
-        PatchSettings.REMOVE_PROMOTIONS.save(false);
-
         assertTrue(Promotions.dismissed(true));
         assertFalse(Promotions.dismissed(false));
     }

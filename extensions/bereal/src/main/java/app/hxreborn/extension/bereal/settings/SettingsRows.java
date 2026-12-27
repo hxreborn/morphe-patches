@@ -21,47 +21,52 @@
 package app.hxreborn.extension.bereal.settings;
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.Switch;
-import android.widget.TextView;
-import app.morphe.extension.shared.settings.BooleanSetting;
 
-import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SwitchChangeListener;
 
-@SuppressWarnings("UnusedReturnValue")
-public final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
+final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.SettingsRows {
 
-    private static final String RESET_ICON = "ic_arrow_counterclockwise";
+    private static final int TOGGLE_START_MARGIN_DP = 16;
 
     private final Context context;
 
     private final SettingsStyle style;
 
-    SettingsRows(Context context, SettingsStyle style) {
+    private final Runnable onSwitched;
+
+    SettingsRows(Context context, SettingsStyle style, Runnable onSwitched) {
         super(context, style);
         this.context = context;
         this.style = style;
+        this.onSwitched = onSwitched;
+    }
+
+    @Override
+    public LinearLayout card() {
+        final LinearLayout card = new ColumnLayout(this.context,
+                this.style.dp(SettingsStyle.CONTENT_MAX_DP - 2 * SettingsStyle.SCREEN_INSET_DP));
+        final LinearLayout.LayoutParams params = fullWidth();
+        params.gravity = Gravity.CENTER_HORIZONTAL;
+        card.setLayoutParams(params);
+        return card;
     }
 
     @Override
     protected void attachSwitch(LinearLayout row, boolean checked, int accent, SwitchChangeListener listener,
             LinearLayout.LayoutParams params) {
-        HostToggle toggle = displayToggle(checked);
-        toggle.setOnCheckedChangeListener((button, enabled) -> listener.onChanged(enabled));
+        final HostToggle toggle = displayToggle(checked);
+        toggle.setOnCheckedChangeListener((button, enabled) -> {
+            listener.onChanged(enabled);
+            this.onSwitched.run();
+        });
         row.addView(toggle, params);
-        pressable(row, toggle::toggle);
-    }
-
-    @Override
-    protected int resetIconResource() {
-        return this.style.iconResource(RESET_ICON);
+        row.setOnClickListener((view) -> toggle.toggle());
     }
 
     @Override
@@ -69,37 +74,17 @@ public final class SettingsRows extends app.hxreborn.extension.shared.patchesmen
         return false;
     }
 
-    Row patchSwitchRow(LinearLayout card, int iconId, String title, String description, BooleanSetting setting,
-            RestartSetting change, Runnable onChanged) {
-        patchStates().trackSwitch(title, change);
-        final HostToggle toggle = displayToggle(setting.get());
-        final Row row = baseRow(card, iconId, title, description, null, toggle);
-        toggle.setOnCheckedChangeListener((button, checked) -> {
-            setting.save(checked);
-            onChanged.run();
-            change.changed();
-            row.view.sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);
-        });
-        row.view.setAccessibilityDelegate(new View.AccessibilityDelegate() {
-            @Override
-            @SuppressWarnings({ "NullableProblems", "deprecation" })
-            public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
-                super.onInitializeAccessibilityNodeInfo(host, info);
-                info.setClassName(Switch.class.getName());
-                info.setCheckable(true);
-                info.setChecked(toggle.isChecked());
-            }
-        });
-        pressable(row.view, toggle::toggle);
-        return row;
-    }
-
-    Row alwaysOnRow(LinearLayout card, String iconName, String title, String description) {
+    void alwaysOnRow(LinearLayout card, String iconName, String title, String description) {
         patchStates().report(title, true);
+        final LinearLayout row = patchRow(card, iconName, title, description);
         final HostToggle toggle = displayToggle(true);
         toggle.setEnabled(false);
-        final Row row = baseRow(card, iconName, title, description, "always on", toggle);
-        row.view.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+        final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.setMarginStart(this.style.dp(TOGGLE_START_MARGIN_DP));
+        row.addView(toggle, params);
+        row.setContentDescription(title + ", always on, " + description);
+        row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override
             @SuppressWarnings({ "NullableProblems", "deprecation" })
             public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
@@ -110,121 +95,30 @@ public final class SettingsRows extends app.hxreborn.extension.shared.patchesmen
                 info.setEnabled(false);
             }
         });
-        return row;
     }
 
-    Row action(LinearLayout card, String iconName, String title, String description, Runnable action) {
-        final Row row = baseRow(card, iconName, title, description, null, null);
-        row.view.setAccessibilityDelegate(buttonDelegate());
-        pressable(row.view, action);
-        return row;
+    LinearLayout addPanel(LinearLayout card, View row, View panel) {
+        card.removeView(row);
+        row.setBackground(this.style.ripple(SettingsStyle.CARD_RADIUS_DP));
+        final LinearLayout group = new LinearLayout(this.context);
+        group.setOrientation(LinearLayout.VERTICAL);
+        group.addView(row, fullWidth());
+        group.addView(panel, fullWidth());
+        addRow(card, group);
+        return group;
     }
 
-    Row textRow(LinearLayout card, String iconName, String title, String description) {
-        return baseRow(card, iconName, title, description, null, null);
-    }
-
-    private Row baseRow(LinearLayout card, String iconName, String title, String description, String spokenState,
-            View trailing) {
-        return baseRow(card, this.style.iconResource(iconName), title, description, spokenState, trailing);
-    }
-
-    private Row baseRow(LinearLayout card, int iconId, String title, String description, String spokenState,
-            View trailing) {
-        final LinearLayout row = createRowContainer(iconId);
-
-        final LinearLayout labels = new LinearLayout(this.context);
-        labels.setOrientation(LinearLayout.VERTICAL);
-        labels.addView(this.style.text(title, SettingsStyle.ROW_TITLE_SP, SettingsStyle.PRIMARY_TEXT,
-                this.style.fonts.regular));
-        final TextView value = this.style.text("", SettingsStyle.BODY_SP, SettingsStyle.PRIMARY_TEXT,
-                this.style.fonts.regular);
-        value.setPadding(0, this.style.dp(2), 0, 0);
-        value.setSingleLine(true);
-        value.setEllipsize(TextUtils.TruncateAt.END);
-        value.setVisibility(View.GONE);
-        labels.addView(value);
-        if (!description.isEmpty()) {
-            final TextView body = this.style.text(description, SettingsStyle.BODY_SP, SettingsStyle.SECONDARY_TEXT,
-                    this.style.fonts.regular);
-            body.setPadding(0, this.style.dp(2), 0, 0);
-            labels.addView(body);
-        }
-        row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        if (trailing != null) {
-            row.addView(trailing);
-        }
-        addRow(card, row);
-        return new Row(row, value, title, description, spokenState);
+    private static LinearLayout.LayoutParams fullWidth() {
+        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
     private HostToggle displayToggle(boolean checked) {
         final HostToggle toggle = new HostToggle(this.context);
         toggle.setChecked(checked);
-        toggle.setPadding(this.style.dp(16), 0, 0, 0);
         toggle.setClickable(false);
         toggle.setFocusable(false);
         toggle.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return toggle;
-    }
-
-    private void pressable(View row, Runnable action) {
-        row.setClickable(true);
-        row.setOnClickListener((view) -> action.run());
-    }
-
-    private static View.AccessibilityDelegate buttonDelegate() {
-        return new View.AccessibilityDelegate() {
-            @Override
-            @SuppressWarnings("NullableProblems")
-            public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
-                super.onInitializeAccessibilityNodeInfo(host, info);
-                info.setClassName(Button.class.getName());
-            }
-        };
-    }
-
-    public static final class Row {
-
-        final LinearLayout view;
-
-        private final TextView valueView;
-
-        private final String title;
-
-        private final String description;
-
-        private final String spokenState;
-
-        private Row(LinearLayout view, TextView valueView, String title, String description, String spokenState) {
-            this.view = view;
-            this.valueView = valueView;
-            this.title = title;
-            this.description = description;
-            this.spokenState = spokenState;
-            describe();
-        }
-
-        public void setValue(String value) {
-            this.valueView.setText(value);
-            this.valueView.setVisibility(value.isEmpty() ? View.GONE : View.VISIBLE);
-            describe();
-        }
-
-        private void describe() {
-            final StringBuilder spoken = new StringBuilder(this.title);
-            if (this.valueView.getVisibility() == View.VISIBLE) {
-                spoken.append(", ").append(this.valueView.getText());
-            }
-            if (this.spokenState != null) {
-                spoken.append(", ").append(this.spokenState);
-            }
-            if (!this.description.isEmpty()) {
-                spoken.append(", ").append(this.description);
-            }
-            this.view.setContentDescription(spoken);
-        }
-
     }
 
 }

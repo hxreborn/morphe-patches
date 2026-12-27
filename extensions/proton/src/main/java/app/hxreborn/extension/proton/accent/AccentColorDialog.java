@@ -73,7 +73,7 @@ final class AccentColorDialog {
 
     private static final int SWATCH_COLUMNS = 4;
 
-    private static final int SWATCH_CELL_HEIGHT_DP = 78;
+    private static final int CAPTION_MAX_LINES = 2;
 
     private static final int RING_STROKE_DP = 2;
 
@@ -207,7 +207,8 @@ final class AccentColorDialog {
 
         void show() {
             final LinearLayout contentLayout = PatchesDialog.createContentLayout(this.activity);
-            contentLayout.addView(PatchesDialog.createTitle(this.activity, AppliedPatches.accentColorName()));
+            contentLayout
+                .addView(PatchesDialog.createTitle(this.activity, AppliedPatches.name(AppliedPatches.ACCENT_COLOR)));
 
             final LinearLayout content = new LinearLayout(this.activity);
             content.setOrientation(LinearLayout.VERTICAL);
@@ -301,7 +302,7 @@ final class AccentColorDialog {
         }
 
         private LinearLayout.LayoutParams swatchLayoutParams() {
-            return new LinearLayout.LayoutParams(0, dp(SWATCH_CELL_HEIGHT_DP), 1f);
+            return new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         }
 
         private View createSliderRow(String name, TextView value, SeekBar slider) {
@@ -469,7 +470,7 @@ final class AccentColorDialog {
 
                 final TextView caption = createTextView(name, CAPTION_SP, Picker.this.textWeakColor);
                 caption.setGravity(Gravity.CENTER_HORIZONTAL);
-                caption.setSingleLine(true);
+                caption.setMaxLines(CAPTION_MAX_LINES);
 
                 final LinearLayout cell = new LinearLayout(Picker.this.activity);
                 cell.setOrientation(LinearLayout.VERTICAL);

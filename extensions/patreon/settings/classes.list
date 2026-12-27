@@ -10,5 +10,7 @@ app/hxreborn/extension/patreon/feed/QuipsAndAutoplay
 app/hxreborn/extension/patreon/search/SearchSuggestions
 app/hxreborn/extension/patreon/settings/SettingsRows
 app/hxreborn/extension/patreon/settings/SettingsStyle
+app/hxreborn/extension/patreon/settings/PatreonSection
+app/hxreborn/extension/patreon/settings/PatreonSwitch
 app/hxreborn/extension/patreon/tracking/Tracking
 app/hxreborn/extension/patreon/promotions/UpgradePromotions

@@ -107,11 +107,11 @@ public final class MapPickerView extends View implements OsmTileLoadListener {
             }
 
             @Override
-            public boolean onSingleTapUp(MotionEvent event) {
+            public boolean onSingleTapConfirmed(MotionEvent event) {
                 final double world = worldSize();
                 setCenter(MapPickerView.this.centerX + (event.getX() - getWidth() / 2f) / world,
                         MapPickerView.this.centerY + (event.getY() - getHeight() / 2f) / world);
-                MapPickerView.this.pinMoved = true;
+                choose();
                 return true;
             }
 
@@ -178,11 +178,15 @@ public final class MapPickerView extends View implements OsmTileLoadListener {
         final int action = event.getActionMasked();
         if ((action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) && this.pinMoved) {
             this.pinMoved = false;
-            if (this.listener != null) {
-                this.listener.onChosen(latitude(), longitude());
-            }
+            choose();
         }
         return true;
+    }
+
+    private void choose() {
+        if (this.listener != null) {
+            this.listener.onChosen(latitude(), longitude());
+        }
     }
 
     @Override

@@ -56,6 +56,8 @@ public final class WifiDetailsActivity extends HostScreenActivity {
 
     private static final int CLEAR_ICON_DP = 20;
 
+    private static final int CLEAR_TARGET_DP = 48;
+
     private static final String NOT_AVAILABLE = "N/A";
 
     private static final int EXTENSION_ELEMENT_ID = 255;
@@ -119,7 +121,8 @@ public final class WifiDetailsActivity extends HostScreenActivity {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setBackgroundColor(this.palette.background);
-        row.setPaddingRelative(dp(ROW_INSET_DP), dp(ROW_VERTICAL_DP), dp(ROW_INSET_DP), dp(ROW_VERTICAL_DP));
+        row.setPaddingRelative(dp(ROW_INSET_DP), 0, dp(ROW_INSET_DP), 0);
+        row.setMinimumHeight(dp(CLEAR_TARGET_DP));
         row.addView(text("Custom Name", BODY_MEDIUM, this.palette.keyText));
 
         final EditText input = new EditText(this);
@@ -146,7 +149,12 @@ public final class WifiDetailsActivity extends HostScreenActivity {
         clear.setContentDescription("Clear");
         clear.setOnClickListener((view) -> input.setText(""));
         clear.setVisibility((input.length() > 0) ? View.VISIBLE : View.GONE);
-        row.addView(clear, new LinearLayout.LayoutParams(dp(CLEAR_ICON_DP), dp(CLEAR_ICON_DP)));
+        final int clearInset = (dp(CLEAR_TARGET_DP) - dp(CLEAR_ICON_DP)) / 2;
+        clear.setPadding(clearInset, clearInset, clearInset, clearInset);
+        final LinearLayout.LayoutParams clearParams = new LinearLayout.LayoutParams(dp(CLEAR_TARGET_DP),
+                dp(CLEAR_TARGET_DP));
+        clearParams.setMarginEnd(-clearInset);
+        row.addView(clear, clearParams);
 
         input.addTextChangedListener(new AfterTextChanged((text) -> {
             clear.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);

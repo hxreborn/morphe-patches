@@ -27,16 +27,8 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
 
     private static final float DISABLED_ROW_ALPHA = 0.38f;
 
-    private final SettingsStyle style;
-
     SettingsRows(Context context, SettingsStyle style) {
         super(context, style);
-        this.style = style;
-    }
-
-    @Override
-    protected int resetIconResource() {
-        return this.style.iconResource(PatchIcons.RESET);
     }
 
     void setRowEnabled(LinearLayout row, boolean enabled) {

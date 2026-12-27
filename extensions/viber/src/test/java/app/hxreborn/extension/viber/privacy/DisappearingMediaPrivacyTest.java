@@ -39,8 +39,9 @@ import app.hxreborn.extension.viber.settings.AppliedPatches;
 import app.hxreborn.extension.viber.settings.PatchSetting;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(manifest = Config.NONE, sdk = 28, shadows = { DisappearingMediaPrivacyTest.AppliedPrivacy.class,
-        DisappearingMediaPrivacyTest.DatabaseUpdate.class })
+@Config(manifest = Config.NONE, sdk = 28,
+        shadows = { DisappearingMediaPrivacyTest.AppliedPrivacy.class,
+                DisappearingMediaPrivacyTest.DatabaseUpdate.class })
 @SuppressWarnings("deprecation")
 public final class DisappearingMediaPrivacyTest {
 
@@ -124,14 +125,14 @@ public final class DisappearingMediaPrivacyTest {
     public void keepSuppressedReceiptsOutOfQueueAfterDisabling() {
         enable();
         markUnreadRows();
-        PatchSettings.setEnabled(PatchSetting.DISAPPEARING_MEDIA_PRIVACY.key, false);
+        PatchSettings.setEnabled(PatchSetting.DISAPPEARING_MEDIA_PRIVACY.id, false);
         Assert.assertEquals(0, markUnreadRows());
         assertState(2, 0);
         Assert.assertFalse(DisappearingMediaPrivacy.blockScreenshot(2));
     }
 
     private void enable() {
-        PatchSettings.setEnabled(PatchSetting.DISAPPEARING_MEDIA_PRIVACY.key, true);
+        PatchSettings.setEnabled(PatchSetting.DISAPPEARING_MEDIA_PRIVACY.id, true);
     }
 
     private int markUnreadRows() {
@@ -156,8 +157,8 @@ public final class DisappearingMediaPrivacyTest {
     public static final class AppliedPrivacy {
 
         @Implementation
-        public static boolean disappearingMediaPrivacy() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return "disappearingMediaPrivacy".equals(key) ? "disappearingMediaPrivacy" : null;
         }
 
     }

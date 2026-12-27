@@ -40,6 +40,9 @@ import org.robolectric.shadows.ShadowActivity;
 
 import app.hxreborn.extension.utorrent.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.about.SwitchState;
+import app.hxreborn.extension.shared.torrent.HostSwitch;
+import app.hxreborn.extension.shared.torrent.TorrentSettingsActivity;
+import app.hxreborn.extension.shared.torrent.TorrentSettingsStyle;
 
 import static org.junit.Assert.assertEquals;
 
@@ -66,6 +69,7 @@ public final class PatchesMenuAboutTest {
     }
 
     @Test
+    @Config(shadows = { MenuPatchApplied.class })
     public void switchStateFollowsTheAmoledSwitch() {
         // given
         PatchesSettingsActivity activity = activity();
@@ -78,6 +82,7 @@ public final class PatchesMenuAboutTest {
     }
 
     @Test
+    @Config(shadows = { MenuPatchApplied.class })
     public void appliedPatchNamesListOnlyTheMenuPatchWithoutOtherPatches() {
         assertEquals(Set.of(AMOLED_PATCH), activity().appliedPatchNames());
     }
@@ -93,9 +98,25 @@ public final class PatchesMenuAboutTest {
         return Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
     }
 
-    @Implements(PatchesSettingsActivity.class)
+    @Implements(TorrentSettingsActivity.class)
+    @SuppressWarnings("unused")
+    public static final class MenuPatchApplied extends ShadowActivity {
+
+        @Implementation
+        protected static String amoledPatchName() {
+            return AMOLED_PATCH;
+        }
+
+    }
+
+    @Implements(TorrentSettingsActivity.class)
     @SuppressWarnings("unused")
     public static final class EveryPatchApplied extends ShadowActivity {
+
+        @Implementation
+        protected static String amoledPatchName() {
+            return AMOLED_PATCH;
+        }
 
         @Implementation
         protected static String premiumPatchName() {
@@ -109,7 +130,7 @@ public final class PatchesMenuAboutTest {
 
     }
 
-    @Implements(SettingsStyle.class)
+    @Implements(TorrentSettingsStyle.class)
     @SuppressWarnings("unused")
     public static final class HostColors {
 

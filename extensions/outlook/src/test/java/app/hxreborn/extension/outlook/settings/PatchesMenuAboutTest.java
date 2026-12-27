@@ -102,11 +102,40 @@ public final class PatchesMenuAboutTest {
         assertEquals(Set.of(KEEP_MESSAGES_UNREAD_PATCH, NAVIGATION_BUTTONS_PATCH), showDialog().appliedPatchNames());
     }
 
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void menuListsSectionsAndRowsInOrder() {
+        List<String> expected = List.of("Mail", "keepMessagesUnread", "removeInboxAds", "openEmailTemplates", "Search",
+                "selectMultipleSearchResults", "App", "hideCopilot", "addUnreadShortcut", "material3LoadingIndicator",
+                "Bottom bar", "Hide Calendar", "Hide Apps", "Hide bottom bar");
+        List<String> texts = ViewTexts.texts(showDialog().createContent());
+
+        texts.retainAll(expected);
+
+        assertEquals(expected, texts);
+    }
+
     private static PatchesSettingsDialog showDialog() {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
         PatchesSettingsDialog dialog = new PatchesSettingsDialog(activity);
         dialog.show();
         return dialog;
+    }
+
+    @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
+    @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
+    public static final class EveryPatchApplied {
+
+        @Implementation
+        protected static boolean isApplied(String key) {
+            return true;
+        }
+
+        @Implementation
+        protected static String name(String key) {
+            return key;
+        }
+
     }
 
     @Implements(value = AppliedPatches.class, isInAndroidSdk = false)

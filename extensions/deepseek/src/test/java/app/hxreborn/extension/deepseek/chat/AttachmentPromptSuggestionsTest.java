@@ -35,7 +35,8 @@ import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.deepseek.settings.AppliedPatches;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(manifest = Config.NONE, sdk = 28, shadows = AttachmentPromptSuggestionsTest.AppliedRemoveAttachmentPromptSuggestions.class)
+@Config(manifest = Config.NONE, sdk = 28,
+        shadows = AttachmentPromptSuggestionsTest.AppliedRemoveAttachmentPromptSuggestions.class)
 public final class AttachmentPromptSuggestionsTest {
 
     @Before
@@ -83,8 +84,8 @@ public final class AttachmentPromptSuggestionsTest {
     public static final class AppliedRemoveAttachmentPromptSuggestions {
 
         @Implementation
-        protected static boolean removeAttachmentPromptSuggestions() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS.equals(key)) ? key : null;
         }
 
     }

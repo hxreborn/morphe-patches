@@ -78,8 +78,8 @@ public final class ThinkingCodeBlocksTest {
     public static final class AppliedThinkingCodeCopy {
 
         @Implementation
-        protected static boolean thinkingCodeCopy() {
-            return true;
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.THINKING_CODE_COPY.equals(key)) ? key : null;
         }
 
     }

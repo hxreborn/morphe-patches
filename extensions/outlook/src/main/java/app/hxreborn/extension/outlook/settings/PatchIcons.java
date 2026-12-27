@@ -42,8 +42,6 @@ final class PatchIcons {
 
     static final String PROGRESS_ACTIVITY = "hx_outlook_ic_progress_activity";
 
-    static final String RESET = "hx_outlook_ic_reset";
-
     static final String BACK = "hx_outlook_ic_back";
 
     private PatchIcons() {

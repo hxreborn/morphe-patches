@@ -16,6 +16,8 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.deepseek.misc.settings.ApplicationAttachFingerprint
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
+import app.morphe.patches.deepseek.shared.ChatRequestSerializerFingerprint
+import app.morphe.patches.deepseek.shared.chatRequestRegister
 import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.deepseekKeywordRainExtensionPatch
@@ -49,14 +51,16 @@ val emojiRainOnKeywordsPatch: Patch = patch(
             "invoke-static { p0 }, $KEYWORD_RAIN_CLASS->install(Landroid/app/Application;)V",
         )
 
-        val request = ChatCompletionRequestFingerprint.method
+        val request = ChatRequestSerializerFingerprint.serializedTypeConstructor()
         val first = request.getInstruction(0)
         if (first.opcode != Opcode.INVOKE_DIRECT || first.getReference<MethodReference>()?.name != "<init>") {
             throw PatchException("Chat completion request constructor does not start with its super constructor call")
         }
+        val prompt = request.chatRequestRegister("prompt")
+        val action = request.chatRequestRegister("action")
         request.addInstructions(
             0,
-            "invoke-static { p3, p10 }, $KEYWORD_RAIN_CLASS->onSend(Ljava/lang/String;Ljava/lang/String;)V",
+            "invoke-static { $prompt, $action }, $KEYWORD_RAIN_CLASS->onSend(Ljava/lang/String;Ljava/lang/String;)V",
         )
     }
 }

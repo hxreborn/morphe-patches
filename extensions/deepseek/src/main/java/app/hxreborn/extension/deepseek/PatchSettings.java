@@ -65,17 +65,23 @@ public final class PatchSettings {
     public static final String CACHE_LAST_CLEANUP = "cache_last_cleanup";
 
     public static final String ACCENT_COLOR = "accent_color";
+
     public static final String AUTO_CONTINUE = "auto_continue";
 
     public static final String BACKGROUND_REPLIES = "background_replies";
 
     public static final String BACKGROUND_REPLIES_ASKED = "background_replies_notifications_asked";
+
     public static final String LOGIN_SCREEN_BUTTON = "login_screen_button";
+
     public static final String ATTACH_LONG_PASTED_TEXT = "attach_long_pasted_text";
+
     public static final String COPY_REPLY_AS_MARKDOWN = "copy_reply_as_markdown";
+
     public static final String USER_BUBBLE_COLOR_LIGHT = "user_bubble_color_light";
 
     public static final String USER_BUBBLE_COLOR_DARK = "user_bubble_color_dark";
+
     public static final String PAUSE_PATCHES_AFTER_CRASH = "pause_patches_after_crash";
 
     public static final String SWIPE_TO_SETTINGS = "swipe_to_settings";
@@ -109,6 +115,7 @@ public final class PatchSettings {
     public static final String TEXT_WAVE_SPEED = "text_wave_speed";
 
     public static final String LIFT_EDIT_AND_REGENERATE_LIMITS = "lift_edit_and_regenerate_limits";
+
     public static final String SHOW_EXPERT_AND_VISION_MODELS = "show_expert_and_vision_models";
 
     public static final String ACCEPT_EVERY_FILE_TYPE = "accept_every_file_type";
@@ -140,7 +147,8 @@ public final class PatchSettings {
         preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
         Context application = context.getApplicationContext();
         applicationContext = (application != null) ? application : context;
-        if (AppliedPatches.messageDetails() || AppliedPatches.saveChatAsMarkdown()) {
+        if (AppliedPatches.isApplied(AppliedPatches.MESSAGE_DETAILS)
+                || AppliedPatches.isApplied(AppliedPatches.SAVE_CHAT_AS_MARKDOWN)) {
             ForegroundActivity.register(applicationContext);
         }
     }
@@ -235,107 +243,112 @@ public final class PatchSettings {
     }
 
     public static boolean disableRootChecks() {
-        return AppliedPatches.disableRootChecks() && active(DISABLE_ROOT_CHECKS);
+        return AppliedPatches.isApplied(AppliedPatches.DISABLE_ROOT_CHECKS) && active(DISABLE_ROOT_CHECKS);
     }
 
     public static boolean disableUpdatePrompts() {
-        return AppliedPatches.disableUpdatePrompts() && active(DISABLE_UPDATE_PROMPTS);
+        return AppliedPatches.isApplied(AppliedPatches.DISABLE_UPDATE_PROMPTS) && active(DISABLE_UPDATE_PROMPTS);
     }
 
     public static boolean disableTracking() {
-        return AppliedPatches.disableTracking() && active(DISABLE_TRACKING);
+        return AppliedPatches.isApplied(AppliedPatches.DISABLE_TRACKING) && active(DISABLE_TRACKING);
     }
 
     public static boolean keepChatsOutOfTraining() {
-        return AppliedPatches.keepChatsOutOfTraining() && active(KEEP_CHATS_OUT_OF_TRAINING);
+        return AppliedPatches.isApplied(AppliedPatches.KEEP_CHATS_OUT_OF_TRAINING)
+                && active(KEEP_CHATS_OUT_OF_TRAINING);
     }
 
     public static boolean removeModelSwitchSuggestions() {
-        return AppliedPatches.removeModelSwitchSuggestions() && active(REMOVE_MODEL_SWITCH_SUGGESTIONS);
+        return AppliedPatches.isApplied(AppliedPatches.REMOVE_MODEL_SWITCH_SUGGESTIONS)
+                && active(REMOVE_MODEL_SWITCH_SUGGESTIONS);
     }
 
     public static boolean thinkingCodeCopy() {
-        return AppliedPatches.thinkingCodeCopy() && active(THINKING_CODE_COPY);
+        return AppliedPatches.isApplied(AppliedPatches.THINKING_CODE_COPY) && active(THINKING_CODE_COPY);
     }
 
     public static boolean standardHomeGreeting() {
-        return AppliedPatches.standardHomeGreeting() && active(STANDARD_HOME_GREETING);
+        return AppliedPatches.isApplied(AppliedPatches.STANDARD_HOME_GREETING) && active(STANDARD_HOME_GREETING);
     }
 
     public static boolean removeAttachmentPromptSuggestions() {
-        return AppliedPatches.removeAttachmentPromptSuggestions() && active(REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS);
+        return AppliedPatches.isApplied(AppliedPatches.REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS)
+                && active(REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS);
     }
 
     public static boolean amoledTheme() {
-        return AppliedPatches.amoledTheme() && active(AMOLED_THEME);
+        return AppliedPatches.isApplied(AppliedPatches.AMOLED_THEME) && active(AMOLED_THEME);
     }
 
     public static String accentColor() {
-        return AppliedPatches.customAccentColor() ? activeText(ACCENT_COLOR) : "";
+        return AppliedPatches.isApplied(AppliedPatches.CUSTOM_ACCENT_COLOR) ? activeText(ACCENT_COLOR) : "";
     }
 
     public static boolean autoContinue() {
-        return AppliedPatches.autoContinue() && active(AUTO_CONTINUE);
+        return AppliedPatches.isApplied(AppliedPatches.AUTO_CONTINUE) && active(AUTO_CONTINUE);
     }
 
     public static boolean backgroundReplies() {
-        return AppliedPatches.backgroundReplies() && active(BACKGROUND_REPLIES);
+        return AppliedPatches.isApplied(AppliedPatches.BACKGROUND_REPLIES) && active(BACKGROUND_REPLIES);
     }
 
     public static boolean loginScreenButton() {
-        return AppliedPatches.loginScreenPatchesButton() && active(LOGIN_SCREEN_BUTTON);
+        return AppliedPatches.isApplied(AppliedPatches.LOGIN_SCREEN_PATCHES_BUTTON) && active(LOGIN_SCREEN_BUTTON);
     }
 
     public static boolean attachLongPastedText() {
-        return AppliedPatches.attachLongPastedText() && active(ATTACH_LONG_PASTED_TEXT);
+        return AppliedPatches.isApplied(AppliedPatches.ATTACH_LONG_PASTED_TEXT) && active(ATTACH_LONG_PASTED_TEXT);
     }
 
     public static boolean copyReplyAsMarkdown() {
-        return AppliedPatches.copyReplyAsMarkdown() && active(COPY_REPLY_AS_MARKDOWN);
+        return AppliedPatches.isApplied(AppliedPatches.COPY_REPLY_AS_MARKDOWN) && active(COPY_REPLY_AS_MARKDOWN);
     }
 
     public static boolean swipeToSettings() {
-        return AppliedPatches.swipeToOpenSettings() && active(SWIPE_TO_SETTINGS);
+        return AppliedPatches.isApplied(AppliedPatches.SWIPE_TO_OPEN_SETTINGS) && active(SWIPE_TO_SETTINGS);
     }
 
     public static boolean swipeUpForNewChat() {
-        return AppliedPatches.swipeUpForNewChat() && active(SWIPE_UP_FOR_NEW_CHAT);
+        return AppliedPatches.isApplied(AppliedPatches.SWIPE_UP_FOR_NEW_CHAT) && active(SWIPE_UP_FOR_NEW_CHAT);
     }
 
     public static boolean showExpertAndVisionModels() {
-        return AppliedPatches.showExpertAndVisionModels() && active(SHOW_EXPERT_AND_VISION_MODELS);
+        return AppliedPatches.isApplied(AppliedPatches.SHOW_EXPERT_AND_VISION_MODELS)
+                && active(SHOW_EXPERT_AND_VISION_MODELS);
     }
 
     public static boolean acceptEveryFileType() {
-        return AppliedPatches.liftAttachmentLimits() && active(ACCEPT_EVERY_FILE_TYPE);
+        return AppliedPatches.isApplied(AppliedPatches.LIFT_ATTACHMENT_LIMITS) && active(ACCEPT_EVERY_FILE_TYPE);
     }
 
     public static boolean spinHomeWhale() {
-        return AppliedPatches.spinHomeWhale() && active(SPIN_HOME_WHALE);
+        return AppliedPatches.isApplied(AppliedPatches.SPIN_HOME_WHALE) && active(SPIN_HOME_WHALE);
     }
 
     public static boolean messageDetails() {
-        return AppliedPatches.messageDetails() && active(MESSAGE_DETAILS);
+        return AppliedPatches.isApplied(AppliedPatches.MESSAGE_DETAILS) && active(MESSAGE_DETAILS);
     }
 
     public static boolean copyReplyReasoning() {
-        return AppliedPatches.copyReplyReasoning() && active(COPY_REPLY_REASONING);
+        return AppliedPatches.isApplied(AppliedPatches.COPY_REPLY_REASONING) && active(COPY_REPLY_REASONING);
     }
 
     public static boolean saveChatAsMarkdown() {
-        return AppliedPatches.saveChatAsMarkdown() && active(SAVE_CHAT_AS_MARKDOWN);
+        return AppliedPatches.isApplied(AppliedPatches.SAVE_CHAT_AS_MARKDOWN) && active(SAVE_CHAT_AS_MARKDOWN);
     }
 
     public static boolean chatWallpaper() {
-        return AppliedPatches.chatWallpaper() && active(CHAT_WALLPAPER);
+        return AppliedPatches.isApplied(AppliedPatches.CHAT_WALLPAPER) && active(CHAT_WALLPAPER);
     }
 
     public static boolean textWave() {
-        return AppliedPatches.animatedReplyTextWave() && active(TEXT_WAVE);
+        return AppliedPatches.isApplied(AppliedPatches.ANIMATED_REPLY_TEXT_WAVE) && active(TEXT_WAVE);
     }
 
     public static boolean liftEditAndRegenerateLimits() {
-        return AppliedPatches.liftEditAndRegenerateLimits() && active(LIFT_EDIT_AND_REGENERATE_LIMITS);
+        return AppliedPatches.isApplied(AppliedPatches.LIFT_EDIT_AND_REGENERATE_LIMITS)
+                && active(LIFT_EDIT_AND_REGENERATE_LIMITS);
     }
 
 }

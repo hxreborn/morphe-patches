@@ -73,7 +73,7 @@ public final class VoiceRecordingTiming {
     }
 
     private static int chosen(VoiceSetting setting) {
-        boolean active = AppliedPatches.voiceRecordingTiming() && !PatchSettings.paused();
+        boolean active = AppliedPatches.isApplied(AppliedPatches.VOICE_RECORDING_TIMING) && !PatchSettings.paused();
         return active ? setting.saved() : VoiceSetting.APP_DEFAULT;
     }
 

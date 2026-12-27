@@ -70,7 +70,11 @@ private const val TWO_REGISTERS = 2
 
 private const val THREE_REGISTERS = 3
 
-private data class DrawerOpenReaders(val stateField: FieldReference, val isOpen: MethodReference)
+private data class DrawerOpenReaders(
+    val stateField: FieldReference,
+    val currentValue: MethodReference,
+    val openValue: FieldReference,
+)
 
 private fun Method.firstParameterRegister(): Int {
     val registerCount = implementation!!.registerCount
@@ -88,17 +92,23 @@ private fun drawerOpenReaders(drawerStateType: String): DrawerOpenReaders {
         it.opcode == Opcode.IPUT_OBJECT && (it as TwoRegisterInstruction).registerA == stateRegister
     }?.getReference<FieldReference>()
         ?: throw PatchException("$drawerStateType constructor does not store its state parameter")
-    val isOpen = instructions.firstOrNull {
+    val currentValue = instructions.firstOrNull {
         it.opcode == Opcode.INVOKE_VIRTUAL && (it as FiveRegisterInstruction).registerC == stateRegister &&
             it.getReference<MethodReference>()?.let { call ->
-                call.definingClass == stateType && call.parameterTypes.isEmpty() && call.returnType == "Z"
+                call.definingClass == stateType && call.parameterTypes.isEmpty()
             } == true
     }?.getReference<MethodReference>()
-        ?: throw PatchException("$drawerStateType constructor does not read the open state of $stateType")
+        ?: throw PatchException("$drawerStateType constructor does not read the current value of $stateType")
+    val openValue = instructions.filter { it.opcode == Opcode.SGET_OBJECT }
+        .mapNotNull { it.getReference<FieldReference>() }
+        .filter { it.type == currentValue.returnType }
+        .distinct()
+        .singleOrNull()
+        ?: throw PatchException("$drawerStateType constructor does not compare ${descriptor(currentValue)} with one value")
     if (stateField.type != stateType) {
         throw PatchException("${descriptor(stateField)} is not of type $stateType")
     }
-    return DrawerOpenReaders(stateField, isOpen)
+    return DrawerOpenReaders(stateField, currentValue, openValue)
 }
 
 @Suppress("unused")
@@ -166,12 +176,18 @@ val swipeToOpenSettingsPatch: Patch = patch(
         mutableClassDefBy(SETTINGS_SWIPE_HOST_CLASS).apply {
             replaceStub(
                 "isDrawerOpen",
-                ONE_REGISTER,
+                TWO_REGISTERS,
                 """
                     check-cast p0, $drawerStateType
                     iget-object p0, p0, ${descriptor(drawer.stateField)}
-                    invoke-virtual { p0 }, ${descriptor(drawer.isOpen)}
-                    move-result p0
+                    invoke-virtual { p0 }, ${descriptor(drawer.currentValue)}
+                    move-result-object p0
+                    sget-object v0, ${descriptor(drawer.openValue)}
+                    if-ne p0, v0, :not_open
+                    const/4 p0, 0x1
+                    return p0
+                    :not_open
+                    const/4 p0, 0x0
                     return p0
                 """,
             )

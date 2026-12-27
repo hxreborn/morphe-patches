@@ -10,12 +10,12 @@ package app.morphe.patches.deepseek.chat.newchatswipe
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.deepseek.shared.composableKey
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -28,10 +28,7 @@ internal object MessageListFingerprint : Fingerprint(
     isStatic = true,
     returnType = "V",
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.session.views.ChatMessageList (ChatMessageList.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        composableKey(0x671c85dc),
     ),
 )
 
@@ -57,10 +54,7 @@ internal object SelectionBarFingerprint : Fingerprint(
     isStatic = true,
     returnType = "V",
     filters = listOf(
-        string(
-            "com.deepseek.chat.ui.pages.chat.share.SelectionTopBar (SelectionTopBar.kt:",
-            StringComparisonType.STARTS_WITH,
-        ),
+        composableKey(-0xf9d7f5b),
     ),
 )
 
@@ -68,7 +62,7 @@ internal object NewChatButtonFingerprint : Fingerprint(
     isStatic = true,
     returnType = "V",
     filters = listOf(
-        string("com.deepseek.chat.ui.pages.chat.views.topbar.Actions (", StringComparisonType.STARTS_WITH),
+        composableKey(-0x65fdd524),
         string("chat_new"),
         opcode(Opcode.NEW_INSTANCE),
         opcode(Opcode.CHECK_CAST, MatchAfterWithin(CLICK_ACTION_WINDOW)),

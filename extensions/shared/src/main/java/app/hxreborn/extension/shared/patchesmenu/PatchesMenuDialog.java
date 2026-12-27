@@ -29,22 +29,22 @@ public final class PatchesMenuDialog extends Dialog {
 
     private RestartReminder reminder;
 
-    private MenuPages pages;
+    private BackHandler backHandler;
 
     public PatchesMenuDialog(Activity activity, int theme) {
         super(activity, theme);
         this.activity = activity;
     }
 
-    void attach(RestartReminder reminder, MenuPages pages) {
+    void attach(RestartReminder reminder, BackHandler backHandler) {
         this.reminder = reminder;
-        this.pages = pages;
+        this.backHandler = backHandler;
     }
 
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        if (this.pages != null && this.pages.close()) {
+        if (this.backHandler != null && this.backHandler.navigateBack()) {
             return;
         }
         super.onBackPressed();

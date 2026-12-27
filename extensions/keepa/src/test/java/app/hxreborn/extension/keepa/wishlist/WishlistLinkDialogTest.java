@@ -100,7 +100,7 @@ public final class WishlistLinkDialogTest implements ListReader {
     public void aReadableListIsChosenWithItsNameAndCount() {
         submit("My list " + LINK + "?ref_=wl_share");
         this.listener.onProgress(1);
-        assertTrue(texts().contains("Reading the list, 1 products"));
+        assertTrue(texts().contains("Reading the list, products: 1"));
         assertNull(this.store.list());
 
         this.listener.onRead(new WishlistRead(SyncStatus.DONE, "Gifts", List.of(new WishlistItem("I1", "B000000001"))));

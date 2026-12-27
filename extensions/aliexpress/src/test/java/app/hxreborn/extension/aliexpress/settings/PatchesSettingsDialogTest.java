@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.aliexpress.settings;
 
+import java.util.List;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -38,6 +40,8 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
+import org.robolectric.annotation.Implementation;
+import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowDialog;
 
@@ -89,6 +93,36 @@ public class PatchesSettingsDialogTest {
         Assert.assertSame(reset, ShadowAlertDialog.getLatestAlertDialog());
     }
 
+    @Test
+    @Config(shadows = { FakeHostStyle.class, NavigationPatches.class })
+    @SuppressWarnings("DataFlowIssue")
+    public void togglingFloatingBarKeepsHideNavigationButtonsRow() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        new PatchesSettingsDialog(activity, new TextView(activity)).show();
+        View menu = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+        View floatingRow = (View) findText(menu, NavigationPatches.FLOATING_BAR).getParent().getParent();
+
+        floatingRow.performClick();
+        floatingRow.performClick();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        Assert.assertNotNull(findText(menu, NavigationPatches.HIDE_BUTTONS));
+    }
+
+    @Test
+    @Config(shadows = { FakeHostStyle.class, AllPatches.class })
+    public void everyPatchSplitsTheMenuIntoSections() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        new PatchesSettingsDialog(activity, new TextView(activity)).show();
+        View menu = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+
+        for (String title : List.of("Browsing", "Navigation", "Rewards", "Launch", "chooseCheckoutCurrency",
+                "disableAnalytics")) {
+            Assert.assertNotNull(title, findText(menu, title));
+        }
+        Assert.assertNull(findText(menu, "removeSponsoredItems"));
+    }
+
     private static TextView findText(View view, String text) {
         if (view instanceof TextView && text.contentEquals(((TextView) view).getText())) {
             return (TextView) view;
@@ -103,6 +137,36 @@ public class PatchesSettingsDialogTest {
             }
         }
         return null;
+    }
+
+    @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
+    @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
+    public static final class AllPatches {
+
+        @Implementation
+        protected static String metadata(String key, boolean description) {
+            return description ? key + " description" : key;
+        }
+
+    }
+
+    @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
+    @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
+    public static final class NavigationPatches {
+
+        static final String FLOATING_BAR = "Floating navigation bar";
+
+        static final String HIDE_BUTTONS = "Hide navigation buttons";
+
+        @Implementation
+        protected static String metadata(String key, boolean description) {
+            return switch (key) {
+                case "floatingNavigationBar" -> description ? "Floats the bottom bar" : FLOATING_BAR;
+                case "hideNavigationButtons" -> description ? "Removes chosen buttons" : HIDE_BUTTONS;
+                default -> null;
+            };
+        }
+
     }
 
 }

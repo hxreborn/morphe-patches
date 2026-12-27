@@ -25,6 +25,7 @@ import java.util.List;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
@@ -45,16 +46,18 @@ public final class CacheRow {
 
     public static void add(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
         Activity activity = menu.activity();
-        String name = AppliedPatches.clearOldCachedImagesName();
+        String name = AppliedPatches.name(AppliedPatches.CLEAR_OLD_CACHED_IMAGES);
         int days = CacheAge.saved();
         menu.rows().patchStates().report(name, days != CacheAge.OFF);
         RestartSetting setting = menu.setting(PatchSettings.CACHE_CLEANUP_DAYS, RestartPolicy.REQUIRED,
                 CacheAge::saved);
         String title = MenuStrings.patchName(activity, name);
-        menu.rows()
+        TextView value = menu.rows()
             .choiceRow(card, ICON, title,
-                    MenuStrings.patchDescription(activity, name, AppliedPatches.clearOldCachedImagesDescription()),
+                    MenuStrings.patchDescription(activity, name,
+                            AppliedPatches.description(AppliedPatches.CLEAR_OLD_CACHED_IMAGES)),
                     label(activity, days), setting, (change) -> choose(menu, title, change, refresh));
+        menu.rows().showAsDefault(value, days == CacheAge.DEFAULT_DAYS);
     }
 
     private static void choose(PatchesMenuScreen menu, String title, RestartSetting setting, Runnable refresh) {

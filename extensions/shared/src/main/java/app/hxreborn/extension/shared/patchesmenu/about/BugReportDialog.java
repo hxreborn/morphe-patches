@@ -22,15 +22,13 @@ package app.hxreborn.extension.shared.patchesmenu.about;
 
 import android.app.AlertDialog;
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.drawable.InsetDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TableLayout;
+import android.widget.TableRow;
 import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
@@ -58,21 +56,13 @@ final class BugReportDialog {
 
     private static final int TITLE_BOTTOM_PADDING_DP = 16;
 
-    private static final int ACTION_VERTICAL_INSET_DP = 6;
-
     private static final int FIELDS_SIDE_PADDING_DP = 24;
 
     private static final int FIELDS_TOP_PADDING_DP = 8;
 
     private static final int FIELD_GAP_DP = 8;
 
-    private static final int LABEL_WIDTH_DP = 96;
-
     private static final int LABEL_GAP_DP = 12;
-
-    private static final int ACTION_HORIZONTAL_PADDING_DP = 20;
-
-    private static final int ACTION_RADIUS_DP = 20;
 
     private final AboutContent content;
 
@@ -114,27 +104,7 @@ final class BugReportDialog {
             .setNegativeButton(this.content.text("hx_menu_cancel", CANCEL), null)
             .show();
         this.style.styleDialog(dialog);
-        if (!this.style.usesHostDialogs()) {
-            fillOpenButton(dialog.getButton(AlertDialog.BUTTON_POSITIVE));
-        }
         return dialog;
-    }
-
-    private void fillOpenButton(Button open) {
-        if (open == null) {
-            return;
-        }
-        int inset = this.style.dp(ACTION_VERTICAL_INSET_DP);
-        int label = SettingsStyle.contentColorOn(this.style.accent);
-        open.setBackgroundTintList(null);
-        open.setBackground(new InsetDrawable(
-                new RippleDrawable(
-                        ColorStateList.valueOf(SettingsStyle.colorWithAlpha(label, SettingsStyle.PRESSED_ALPHA)),
-                        this.style.rounded(this.style.accent, ACTION_RADIUS_DP), null),
-                0, inset, 0, inset));
-        open.setTextColor(label);
-        open.setPadding(this.style.dp(ACTION_HORIZONTAL_PADDING_DP), open.getPaddingTop(),
-                this.style.dp(ACTION_HORIZONTAL_PADDING_DP), open.getPaddingBottom());
     }
 
     private View titleView() {
@@ -144,7 +114,7 @@ final class BugReportDialog {
         title.setPadding(this.style.dp(TITLE_SIDE_PADDING_DP), this.style.dp(TITLE_TOP_PADDING_DP),
                 this.style.dp(TITLE_SIDE_PADDING_DP), this.style.dp(TITLE_BOTTOM_PADDING_DP));
         ImageView icon = new ImageView(this.context);
-        icon.setImageDrawable(AboutIcons.bug(this.style.accent));
+        icon.setImageDrawable(AboutIcons.report(this.style.accent));
         icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         title.addView(icon, new LinearLayout.LayoutParams(this.style.dp(SettingsStyle.ICON_DP),
                 this.style.dp(SettingsStyle.ICON_DP)));
@@ -160,8 +130,9 @@ final class BugReportDialog {
     }
 
     private View fieldsView() {
-        LinearLayout fields = new LinearLayout(this.context);
-        fields.setOrientation(LinearLayout.VERTICAL);
+        TableLayout fields = new TableLayout(this.context);
+        fields.setColumnShrinkable(1, true);
+        fields.setColumnStretchable(1, true);
         fields.setPadding(this.style.dp(FIELDS_SIDE_PADDING_DP), this.style.dp(FIELDS_TOP_PADDING_DP),
                 this.style.dp(FIELDS_SIDE_PADDING_DP), 0);
         addField(fields, this.content.text("hx_menu_field_app", "App"), this.content.appLabel(), false);
@@ -171,15 +142,13 @@ final class BugReportDialog {
         return fields;
     }
 
-    private void addField(LinearLayout fields, String label, String value, boolean spaced) {
-        LinearLayout line = new LinearLayout(this.context);
-        line.addView(this.style.text(label, FIELD_SP, this.style.secondaryText, null),
-                new LinearLayout.LayoutParams(this.style.dp(LABEL_WIDTH_DP), ViewGroup.LayoutParams.WRAP_CONTENT));
-        LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT,
-                1f);
-        valueParams.setMarginStart(this.style.dp(LABEL_GAP_DP));
-        line.addView(this.style.text(value, FIELD_SP, this.style.primaryText, null), valueParams);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+    private void addField(TableLayout fields, String label, String value, boolean spaced) {
+        TableRow line = new TableRow(this.context);
+        TextView name = this.style.text(label, FIELD_SP, this.style.secondaryText, null);
+        name.setPaddingRelative(0, 0, this.style.dp(LABEL_GAP_DP), 0);
+        line.addView(name);
+        line.addView(this.style.text(value, FIELD_SP, this.style.primaryText, null));
+        TableLayout.LayoutParams params = new TableLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         if (spaced) {
             params.topMargin = this.style.dp(FIELD_GAP_DP);

@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
@@ -34,12 +35,15 @@ import app.morphe.patches.shared.misc.extension.utorrentSettingsMenuExtensionPat
 import app.morphe.patches.shared.misc.extension.utorrentSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
+import app.morphe.patches.shared.misc.fillPatchNameIfPresent
+import app.morphe.patches.shared.misc.extension.TORRENT_HOST_SWITCH_CLASS
+import app.morphe.patches.shared.misc.extension.TORRENT_SETTINGS_ACTIVITY_CLASS
+import app.morphe.patches.shared.misc.extension.TORRENT_SETTINGS_STYLE_CLASS
 
 private const val EXTENSION_PACKAGE = "Lapp/hxreborn/extension/utorrent/"
 private const val THEME_CLASS = "${EXTENSION_PACKAGE}theme/AmoledTheme;"
 private const val SETTINGS_CLASS = "${EXTENSION_PACKAGE}PatchSettings;"
 private const val MENU_CLASS = "${EXTENSION_PACKAGE}settings/PatchesMenu;"
-private const val SWITCH_CLASS = "${EXTENSION_PACKAGE}settings/HostSwitch;"
 private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.utorrent.settings.PatchesSettingsActivity"
 private const val ANDROID_BLACK = 0x0106000cL
 
@@ -69,7 +73,7 @@ private val amoledResourcesPatch = patch {
     dependsOn(utorrentSettingsExtensionPatch, sharedPatchesAboutExtensionPatch, hostedComponents.patch)
     execute {
         amoledResourceIds = addAmoledResources(DARK_DRAWABLES.keys, SETTINGS_ACTIVITY)
-        mutableClassDefBy("${EXTENSION_PACKAGE}settings/PatchesSettingsActivity;")
+        mutableClassDefBy(TORRENT_SETTINGS_ACTIVITY_CLASS)
             .replaceThemeStub("menuTheme", addStyle(SETTINGS_STYLE, SETTINGS_THEME))
         hostedComponents.host(SETTINGS_ACTIVITY, licenseCheckActivityHost)
         addAboutRow(AppCompatibilities.UTORRENT)
@@ -77,7 +81,7 @@ private val amoledResourcesPatch = patch {
 }
 
 @Suppress("unused")
-val amoledThemePatch = patch(
+val amoledThemePatch: Patch = patch(
     name = "AMOLED dark theme",
     description = "Adds an option to make dark surfaces pure black.",
 ) {
@@ -87,6 +91,7 @@ val amoledThemePatch = patch(
     dependsOn(removeProtectionPatch, amoledResourcesPatch)
 
     execute {
+        fillPatchNameIfPresent(TORRENT_SETTINGS_ACTIVITY_CLASS, "amoledPatchName", amoledThemePatch)
         val (drawableIds, switchLayoutId) = amoledResourceIds
         val themeClass = surfaceResourceFingerprint("color_controller_bg_dark").match().classDef.type
         val darkMode = darkModeFingerprint(themeClass).method
@@ -151,7 +156,10 @@ val amoledThemePatch = patch(
         mutableClassDefBy(MENU_CLASS).replaceResourceIdStubs(ResourceType.ID, mapOf(
             "downloadFolderRowId" to "rl_download_folder", "downloadFolderLabelId" to "tv_default_folder",
         ))
-        mutableClassDefBy("${EXTENSION_PACKAGE}settings/SettingsStyle;").apply {
+        mutableClassDefBy(MENU_CLASS).replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf(
+            "chevronIconId" to "icon_music_retract_dark",
+        ))
+        mutableClassDefBy(TORRENT_SETTINGS_STYLE_CLASS).apply {
             replaceResourceIdStubs(ResourceType.COLOR, mapOf(
                 "darkBackgroundId" to "color_controller_bg_dark",
                 "darkDividerId" to "color_dialog_line_dark", "lightDividerId" to "color_dialog_line",
@@ -160,8 +168,8 @@ val amoledThemePatch = patch(
                 "darkAccentId" to "primaryColor_dark", "lightAccentId" to "primaryColor",
             ))
             replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf(
-                "themeIconId" to "icon_theme", "resetIconId" to "icon_music_mode_recycle",
-                "backIconId" to "icon_back_white", "chevronIconId" to "icon_music_retract_dark",
+                "themeIconId" to "icon_theme",
+                "backIconId" to "icon_back_white",
             ))
         }
         val hostSwitchType = "Lcom/bittorrent/app/view/CustomSwitch;"
@@ -171,7 +179,7 @@ val amoledThemePatch = patch(
         val callback = classDefBy(listenerType).methods.single {
             it.parameterTypes == listOf("Z") && it.returnType == "V"
         }
-        mutableClassDefBy(SWITCH_CLASS).apply {
+        mutableClassDefBy(TORRENT_HOST_SWITCH_CLASS).apply {
             val change = methods.single { it.name == "change" && it.parameterTypes == listOf("Z") }
             addPatchInterface(listenerType, callback.name, change, listOf("Z"))
             replaceStub("create", 5, """

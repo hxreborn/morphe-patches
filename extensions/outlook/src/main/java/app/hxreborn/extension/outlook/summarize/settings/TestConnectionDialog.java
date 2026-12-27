@@ -471,7 +471,7 @@ public final class TestConnectionDialog {
     }
 
     private Button textButton(String label, Runnable action) {
-        Button button = this.icons.textAction(label, this.style.accent);
+        Button button = this.icons.textAction(label, this.style.accentText);
         button.setOnClickListener((view) -> action.run());
         return button;
     }

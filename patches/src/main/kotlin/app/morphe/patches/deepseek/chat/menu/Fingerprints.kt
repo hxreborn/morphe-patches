@@ -10,59 +10,61 @@ package app.morphe.patches.deepseek.chat.menu
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.deepseek.shared.composableKey
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
-private const val SELECT_TEXT_CONSTRUCTOR_WINDOW = 6
+internal const val ASSISTANT_MENU_ITEMS_KEY = 0x28edf689
 
-private const val MENU_PACKAGE = "com.deepseek.chat.ui.pages.chat.session.components.message_items.menu."
+private const val ACTION_CONSTRUCTOR_WINDOW = 6
 
-private fun menuItemsFilters(builder: String) = listOf(
-    string("$MENU_PACKAGE$builder (ContextMenu.kt:", StringComparisonType.STARTS_WITH),
+private fun menuItemsFilters(builderKey: Int) = listOf(
+    composableKey(builderKey),
     methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("Ljava/util/List;")),
     opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
 )
 
-private fun menuActionFilters(action: String) = listOf(
-    string("$MENU_PACKAGE$action (ContextMenu.kt:", StringComparisonType.STARTS_WITH),
+private fun menuActionFilters(label: String) = listOf(
+    resourceLiteral(ResourceType.STRING, label),
+    methodCall(
+        name = "<init>",
+        opcode = Opcode.INVOKE_DIRECT_RANGE,
+        location = MatchAfterWithin(ACTION_CONSTRUCTOR_WINDOW),
+    ),
 )
 
 internal object AssistantMenuItemsFingerprint : Fingerprint(
     isStatic = true,
-    filters = menuItemsFilters("buildAssistantMenuItems"),
+    filters = menuItemsFilters(ASSISTANT_MENU_ITEMS_KEY),
 )
 
 internal object UserMenuItemsFingerprint : Fingerprint(
     isStatic = true,
-    filters = menuItemsFilters("buildUserMenuItems"),
+    filters = menuItemsFilters(0x56b39154),
 )
 
 internal object SelectTextActionFingerprint : Fingerprint(
     isStatic = true,
-    filters = listOf(
-        resourceLiteral(ResourceType.STRING, "message_select_text"),
-        methodCall(
-            name = "<init>",
-            opcode = Opcode.INVOKE_DIRECT_RANGE,
-            location = MatchAfterWithin(SELECT_TEXT_CONSTRUCTOR_WINDOW),
-        ),
-    ),
+    filters = menuActionFilters("message_select_text"),
 )
 
 internal object CopyActionFingerprint : Fingerprint(
     isStatic = true,
-    filters = menuActionFilters("buildCopyAction"),
+    filters = menuActionFilters("message_press_copy"),
 )
 
 internal object ShareActionFingerprint : Fingerprint(
     isStatic = true,
-    filters = menuActionFilters("buildShareAction"),
+    filters = listOf(composableKey(0x7a82b8d1)),
+)
+
+internal object ChatSessionFingerprint : Fingerprint(
+    filters = listOf(string("A message cannot branch from itself")),
 )
 
 internal object MessageTextFingerprint : Fingerprint(

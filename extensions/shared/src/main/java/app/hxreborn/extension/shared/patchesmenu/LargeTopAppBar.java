@@ -21,7 +21,9 @@
 package app.hxreborn.extension.shared.patchesmenu;
 
 import android.content.Context;
+import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -53,11 +55,19 @@ public final class LargeTopAppBar {
 
     private static final int SMALL_TITLE_START_PADDING_DP = 12;
 
-    private static final int LEADING_SPACE_DP = 4;
-
-    private static final int TRAILING_SPACE_DP = 4;
-
     private static final int COLLAPSE_BLEND_DP = 24;
+
+    private static final int SEARCH_FIELD_MARGIN_DP = 8;
+
+    private static final int SEARCH_MOVE_MS = 250;
+
+    private static final float ORNAMENT_WIDTH_PER_TEXT_SIZE = 0.83f;
+
+    private static final float ORNAMENT_OVERHANG_PER_TEXT_SIZE = 0.25f;
+
+    private static final float ORNAMENT_RISE_PER_TEXT_SIZE = 1.15f;
+
+    private static final float ORNAMENT_SPACE_PER_TEXT_SIZE = 0.39f;
 
     private static final float EXPANDED = 0f;
 
@@ -77,6 +87,14 @@ public final class LargeTopAppBar {
 
     private float shownCollapseFraction = EXPANDED;
 
+    private View scrollAction;
+
+    private View scrollAnchor;
+
+    private View searchField;
+
+    private View pinnedContent;
+
     LargeTopAppBar(Context context, SettingsStyle style, String title, View back, View action) {
         this.style = style;
         this.collapseBlendPx = style.dp(COLLAPSE_BLEND_DP);
@@ -85,8 +103,8 @@ public final class LargeTopAppBar {
         this.pinnedRow.setGravity(Gravity.CENTER_VERTICAL);
         this.pinnedRow.setBackground(this.pinnedRowBackground);
         this.pinnedRow.setMinimumHeight(style.dp(SettingsStyle.APP_BAR_HEIGHT_DP));
-        this.pinnedRow.setPaddingRelative(style.dp(LEADING_SPACE_DP), 0,
-                style.dp((action != null) ? TRAILING_SPACE_DP : SettingsStyle.SCREEN_INSET_DP), 0);
+        this.pinnedRow.setPaddingRelative(style.dp(SettingsStyle.APP_BAR_EDGE_PADDING_DP), 0,
+                style.dp((action != null) ? SettingsStyle.APP_BAR_EDGE_PADDING_DP : SettingsStyle.SCREEN_INSET_DP), 0);
         this.pinnedRow.addView(back, touchTarget(style));
         this.smallTitle = style.text(title, SMALL_TITLE_SP, style.primaryText, null);
         configureTitle(this.smallTitle, SMALL_TITLE_LINE_HEIGHT_SP, SMALL_TITLE_MAX_LINES);
@@ -108,6 +126,101 @@ public final class LargeTopAppBar {
         SettingsStyle.markHeading(this.largeTitle);
     }
 
+    void addAction(View action, View shownPast) {
+        this.scrollAction = action;
+        this.scrollAnchor = shownPast;
+        action.setVisibility(View.INVISIBLE);
+        this.pinnedRow.setPaddingRelative(this.pinnedRow.getPaddingStart(), 0,
+                this.style.dp(SettingsStyle.APP_BAR_EDGE_PADDING_DP), 0);
+        this.pinnedRow.addView(action, touchTarget(this.style));
+    }
+
+    void removeAction() {
+        this.pinnedRow.removeView(this.scrollAction);
+        this.scrollAction = null;
+        this.scrollAnchor = null;
+        this.pinnedRow.setPaddingRelative(this.pinnedRow.getPaddingStart(), 0,
+                this.style.dp(SettingsStyle.SCREEN_INSET_DP), 0);
+    }
+
+    void showSearchField(View field) {
+        this.searchField = field;
+        this.smallTitle.setVisibility(View.GONE);
+        this.largeTitle.setVisibility(View.GONE);
+        this.scrollAction.setVisibility(View.GONE);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        params.setMarginStart(this.style.dp(SEARCH_FIELD_MARGIN_DP));
+        params.setMarginEnd(this.style.dp(SettingsStyle.SCREEN_INSET_DP) - this.pinnedRow.getPaddingEnd());
+        this.pinnedRow.addView(field, params);
+    }
+
+    void hideSearchField() {
+        this.pinnedRow.removeView(this.searchField);
+        this.searchField = null;
+        this.smallTitle.setVisibility(View.VISIBLE);
+        this.largeTitle.setVisibility(View.VISIBLE);
+        this.scrollAction.setVisibility(View.INVISIBLE);
+    }
+
+    int offsetFromTop(View view) {
+        int[] viewPosition = new int[2];
+        int[] rowPosition = new int[2];
+        view.getLocationInWindow(viewPosition);
+        this.pinnedRow.getLocationInWindow(rowPosition);
+        return viewPosition[1] - rowPosition[1];
+    }
+
+    void moveSearchFieldFrom(int offsetPx) {
+        ViewGroup screen = (ViewGroup) this.pinnedRow.getParent();
+        this.pinnedRow.setOutlineProvider(null);
+        this.pinnedRow.setTranslationZ(1f);
+        this.pinnedRow.setClipChildren(false);
+        screen.setClipChildren(false);
+        this.searchField.setTranslationY(Math.max(0, offsetPx));
+        this.searchField.animate().translationY(0f).setDuration(SEARCH_MOVE_MS).withEndAction(() -> {
+            this.pinnedRow.setTranslationZ(0f);
+            this.pinnedRow.setClipChildren(true);
+            screen.setClipChildren(true);
+        }).start();
+    }
+
+    void pinBelow(View content) {
+        this.pinnedContent = content;
+        content.setBackgroundColor(this.style.screenBackground);
+        content.setOutlineProvider(null);
+        content.setTranslationZ(1f);
+    }
+
+    private void keepPinned(ScrollView scroll) {
+        if (this.pinnedContent == null) {
+            return;
+        }
+        Rect position = new Rect();
+        scroll.offsetDescendantRectToMyCoords(this.pinnedContent, position);
+        this.pinnedContent.setTranslationY(Math.max(0, scroll.getScrollY() - position.top));
+    }
+
+    public void setTitleOrnament(Drawable ornament) {
+        float textSize = this.largeTitle.getTextSize();
+        this.largeTitle.setPaddingRelative(this.largeTitle.getPaddingStart(),
+                Math.round(textSize * ORNAMENT_SPACE_PER_TEXT_SIZE), this.largeTitle.getPaddingEnd(),
+                this.largeTitle.getPaddingBottom());
+        this.largeTitle.getOverlay().add(ornament);
+        this.largeTitle.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight,
+                oldBottom) -> placeOrnament(ornament, textSize));
+    }
+
+    private void placeOrnament(Drawable ornament, float textSize) {
+        int width = Math.round(textSize * ORNAMENT_WIDTH_PER_TEXT_SIZE);
+        int height = width * ornament.getIntrinsicHeight() / ornament.getIntrinsicWidth();
+        int overhang = Math.round(textSize * ORNAMENT_OVERHANG_PER_TEXT_SIZE);
+        boolean rightToLeft = this.largeTitle.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        int left = rightToLeft ? this.largeTitle.getWidth() - this.largeTitle.getPaddingRight() + overhang - width
+                : this.largeTitle.getPaddingLeft() - overhang;
+        int top = this.largeTitle.getBaseline() - Math.round(textSize * ORNAMENT_RISE_PER_TEXT_SIZE);
+        ornament.setBounds(left, top, left + width, top + height);
+    }
+
     public LinearLayout pinnedRow() {
         return this.pinnedRow;
     }
@@ -127,7 +240,11 @@ public final class LargeTopAppBar {
 
     public void collapseOnScroll(ScrollView scroll) {
         scroll.setVerticalFadingEdgeEnabled(false);
-        Runnable syncToScroll = () -> showCollapseFraction(collapseFraction(scroll.getScrollY()));
+        Runnable syncToScroll = () -> {
+            showCollapseFraction(collapseFraction(scroll.getScrollY()));
+            showActionPastAnchor();
+            keepPinned(scroll);
+        };
         View.OnScrollChangeListener onScroll = (view, scrollX, scrollY, oldScrollX, oldScrollY) -> syncToScroll.run();
         View.OnLayoutChangeListener onTitleLayout = (view, left, top, right, bottom, oldLeft, oldTop, oldRight,
                 oldBottom) -> syncToScroll.run();
@@ -163,7 +280,19 @@ public final class LargeTopAppBar {
             .setColor(SettingsStyle.blend(this.style.screenBackground, this.style.surfaceContainer, fraction));
     }
 
+    private void showActionPastAnchor() {
+        if (this.scrollAction == null || this.searchField != null) {
+            return;
+        }
+        boolean past = this.scrollAnchor.getHeight() > 0
+                && offsetFromTop(this.scrollAnchor) + this.scrollAnchor.getHeight() <= this.pinnedRow.getHeight();
+        this.scrollAction.setVisibility(past ? View.VISIBLE : View.INVISIBLE);
+    }
+
     private float collapseFraction(int scrollY) {
+        if (this.searchField != null) {
+            return Math.min(COLLAPSED, (float) scrollY / this.collapseBlendPx);
+        }
         if (this.largeTitle.getHeight() == 0) {
             return EXPANDED;
         }
