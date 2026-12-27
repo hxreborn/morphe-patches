@@ -114,6 +114,13 @@ internal object RatingPromptFingerprint : Fingerprint(
     strings = listOf("na_is_show_rating_guide", "rating_guide_show_count"),
 )
 
+internal object ImportBannerFingerprint : Fingerprint(
+    definingClass = "Lcom/dubox/drive/files/ui/cloudfile/fileListV2/DuboxFileFragmentV2;",
+    name = "initImportGuideHeaderView",
+    returnType = "V",
+    parameters = emptyList(),
+)
+
 internal object AccelerateToastFingerprint : Fingerprint(
     definingClass = VIDEO_PLAYER_ACTIVITY,
     name = "showAccelerateToast",
