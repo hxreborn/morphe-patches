@@ -240,6 +240,8 @@
   <string name="hx_patch_name_switch_between_saved_accounts">切換已儲存的帳號</string>
   <string name="hx_patch_description_switch_between_saved_accounts">切換帳號時不必登出</string>
   <string name="hx_deepseek_accounts_title">帳號</string>
+  <string name="hx_deepseek_accounts_saved">已儲存的帳號</string>
+  <string name="hx_deepseek_accounts_new">新帳號</string>
   <string name="hx_deepseek_accounts_current_description">目前的帳號</string>
   <string name="hx_deepseek_accounts_switch_description">點一下即可切換</string>
   <string name="hx_deepseek_accounts_unreadable_description">無法開啟。請移除後重新登入</string>

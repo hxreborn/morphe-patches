@@ -240,6 +240,8 @@
   <string name="hx_patch_name_switch_between_saved_accounts">切换已保存的账号</string>
   <string name="hx_patch_description_switch_between_saved_accounts">切换账号时无需退出登录</string>
   <string name="hx_deepseek_accounts_title">账号</string>
+  <string name="hx_deepseek_accounts_saved">已保存的账号</string>
+  <string name="hx_deepseek_accounts_new">新账号</string>
   <string name="hx_deepseek_accounts_current_description">当前账号</string>
   <string name="hx_deepseek_accounts_switch_description">点按即可切换</string>
   <string name="hx_deepseek_accounts_unreadable_description">无法打开。请移除后重新登录</string>

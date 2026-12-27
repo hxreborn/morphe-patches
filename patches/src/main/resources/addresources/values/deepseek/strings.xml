@@ -244,6 +244,8 @@
   <string name="hx_patch_name_switch_between_saved_accounts">Switch between saved accounts</string>
   <string name="hx_patch_description_switch_between_saved_accounts">Changes account without signing out</string>
   <string name="hx_deepseek_accounts_title">Accounts</string>
+  <string name="hx_deepseek_accounts_saved">Saved accounts</string>
+  <string name="hx_deepseek_accounts_new">New account</string>
   <string name="hx_deepseek_accounts_current_description">Current account</string>
   <string name="hx_deepseek_accounts_switch_description">Tap to switch</string>
   <string name="hx_deepseek_accounts_unreadable_description">Can\'t be opened. Remove it and sign in again</string>

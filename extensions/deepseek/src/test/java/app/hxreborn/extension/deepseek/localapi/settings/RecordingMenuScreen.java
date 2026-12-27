@@ -35,7 +35,7 @@ import app.hxreborn.extension.shared.patchesmenu.SettingValue;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
-final class RecordingMenuScreen implements PatchesMenuScreen {
+public final class RecordingMenuScreen implements PatchesMenuScreen {
 
     private final Activity activity;
 
@@ -46,13 +46,13 @@ final class RecordingMenuScreen implements PatchesMenuScreen {
     private final RestartReminder reminder = new RestartReminder((prompt) -> this.restartPrompts++, () -> {
     });
 
-    View page;
+    public View page;
 
     MenuConfirmation confirmation;
 
     int restartPrompts;
 
-    RecordingMenuScreen(Activity activity) {
+    public RecordingMenuScreen(Activity activity) {
         this.activity = activity;
         this.style = new SettingsStyle(activity, false, Color.WHITE, Color.WHITE, Color.GRAY, Color.BLACK, Color.DKGRAY,
                 Color.BLUE) {
