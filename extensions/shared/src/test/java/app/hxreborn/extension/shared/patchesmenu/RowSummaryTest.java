@@ -47,6 +47,12 @@ public class RowSummaryTest {
     }
 
     @Test
+    public void statusOnItsOwnLineStaysWhole() {
+        Assert.assertEquals("Collects coins\nChecked 1:38 AM: Failed. Not signed in",
+                RowSummary.of("Collects coins. Needs a switch.\nChecked 1:38 AM: Failed. Not signed in"));
+    }
+
+    @Test
     public void ellipsisAtTheEndStays() {
         Assert.assertEquals("Loading...", RowSummary.withoutPeriod("Loading..."));
     }

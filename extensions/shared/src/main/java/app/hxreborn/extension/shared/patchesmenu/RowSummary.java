@@ -24,6 +24,8 @@ final class RowSummary {
 
     private static final char PERIOD = '.';
 
+    private static final char LINE_BREAK = '\n';
+
     private static final char IDEOGRAPHIC_PERIOD = '\u3002';
 
     private RowSummary() {
@@ -33,12 +35,20 @@ final class RowSummary {
         if (description == null) {
             return null;
         }
-        for (int index = 0; index < description.length(); index++) {
-            if (endsSentence(description, index)) {
-                return description.substring(0, index);
+        int statusStart = description.indexOf(LINE_BREAK);
+        if (statusStart >= 0) {
+            return firstSentence(description.substring(0, statusStart)) + description.substring(statusStart);
+        }
+        return firstSentence(description);
+    }
+
+    private static String firstSentence(String text) {
+        for (int index = 0; index < text.length(); index++) {
+            if (endsSentence(text, index)) {
+                return text.substring(0, index);
             }
         }
-        return description;
+        return text;
     }
 
     static String withoutPeriod(String description) {

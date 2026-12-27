@@ -123,6 +123,20 @@ public class PatchesSettingsDialogTest {
         Assert.assertNull(findText(menu, "removeSponsoredItems"));
     }
 
+    @Test
+    @Config(shadows = { FakeHostStyle.class, RewardPatches.class })
+    public void rewardRowsShowTheirLastResults() {
+        PatchSettings.saveLastResult(AppliedPatches.COLLECT_DAILY_COINS, "Collected 10 coins", true);
+        PatchSettings.saveLastResult(AppliedPatches.BROWSE_TASKS, "Browse tasks failed: not signed in", false);
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        new PatchesSettingsDialog(activity, new TextView(activity)).show();
+        View menu = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+
+        Assert.assertNotNull(
+                findText(menu, "Collects coins\n" + PatchSettings.lastResult(AppliedPatches.COLLECT_DAILY_COINS) + "\n"
+                        + PatchSettings.lastResult(AppliedPatches.BROWSE_TASKS)));
+    }
+
     private static TextView findText(View view, String text) {
         if (view instanceof TextView && text.contentEquals(((TextView) view).getText())) {
             return (TextView) view;
@@ -165,6 +179,20 @@ public class PatchesSettingsDialogTest {
                 case "hideNavigationButtons" -> description ? "Removes chosen buttons" : HIDE_BUTTONS;
                 default -> null;
             };
+        }
+
+    }
+
+    @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
+    @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
+    public static final class RewardPatches {
+
+        @Implementation
+        protected static String metadata(String key, boolean description) {
+            if (!"collectDailyCoins".equals(key)) {
+                return null;
+            }
+            return description ? "Collects coins. Starts after you turn it on." : "Collect daily coins";
         }
 
     }
