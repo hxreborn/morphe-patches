@@ -21,8 +21,10 @@
 package app.hxreborn.extension.aliexpress;
 
 import java.util.List;
+import java.util.Set;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 
 import org.junit.After;
 import org.junit.Assert;
@@ -95,6 +97,22 @@ public class PatchSettingsTest {
             Assert.assertFalse(PatchSettings.isEnabled(key));
         }
         Assert.assertTrue(PatchSettings.isEnabled(AppliedPatches.REMOVE_SPONSORED_ITEMS));
+    }
+
+    @Test
+    public void resetClearsFloatingBarStyleAndKeepsRewardResults() {
+        SharedPreferences stored = RuntimeEnvironment.getApplication()
+            .getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE);
+        stored.edit()
+            .putInt("floating_navigation_bar_blur_radius", 12)
+            .putString("floating_navigation_bar_tint_color", "blue")
+            .commit();
+        PatchSettings.saveLastResult(AppliedPatches.COLLECT_DAILY_COINS, "Collected 10 coins", true);
+
+        PatchSettings.resetToDefaults();
+
+        Assert.assertEquals(Set.of("Collect daily coins.result", "Collect daily coins.result_time",
+                "Collect daily coins.confirmed_time"), stored.getAll().keySet());
     }
 
     @Test
