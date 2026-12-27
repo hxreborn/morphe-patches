@@ -33,6 +33,8 @@ PATCHES = [
     ("Unlock premium", ["MovieBox"]),
     ("Unlock premium", ["MovieBox TV"]),
     ("Unlock premium", ["Spike Stats - Valorant Tracker"]),
+    ("Unlock premium", ["ExifTool for photos"]),
+    ("Unlock premium", ["Castle for TV"]),
 ]
 GROUPS = {"DEEPSEEK": ["DeepSeek", "DSeek"], "IIEC": ["Cxxdroid", "Pydroid 3"], "PEPPER": PEPPER,
           "PROTON": ["Proton Mail", *PASS, *VPN]}
@@ -42,8 +44,8 @@ def constant(name):
     return "".join(character if character.isalnum() else "_" for character in name).upper()
 
 
-def compatibilities(target="1.0", retargeted=()):
-    names = sorted({name for _, names in PATCHES for name in names})
+def compatibilities(target="1.0", retargeted=(), removed=()):
+    names = sorted({name for _, names in PATCHES for name in names}.union(removed))
     apps = [f'    val {constant(name)} = Compatibility(\n        name = "{name}",\n'
             f'        targets = listOf(AppTarget(version = "{target if name in retargeted else "1.0"}")),\n    )\n'
             for name in names]
@@ -51,10 +53,10 @@ def compatibilities(target="1.0", retargeted=()):
     return "object AppCompatibilities {\n" + "\n".join(apps + groups) + "}\n"
 
 
-def named(entry, retargeted=()):
+def named(entry, retargeted=(), removed=()):
     patches_list = {"patches": [{"name": name, "compatiblePackages": [{"name": app} for app in names]}
                                 for name, names in PATCHES] + [{"name": "Change package name", "compatiblePackages": None}]}
-    revisions = {f"{COMMIT}^:{changelog_apps.COMPATIBILITIES}": compatibilities(),
+    revisions = {f"{COMMIT}^:{changelog_apps.COMPATIBILITIES}": compatibilities(removed=removed),
                  f"{COMMIT}:{changelog_apps.COMPATIBILITIES}": compatibilities("2.0", retargeted)}
     apps = changelog_apps.Apps(patches_list, compatibilities())
     with mock.patch.object(changelog_apps, "git", lambda command, revision: revisions[revision]):
@@ -95,8 +97,18 @@ class ChangelogAppsTest(unittest.TestCase):
     def test_entry_about_one_app_stays_as_written(self):
         for scope in ("Candy Crush Soda Saga - Add boosters", "Candy Crush Saga", "Pydroid 3 - Unlock premium", "USA VPN",
                       "Jujo - GmsCore support", "MovieBox", "imo HD - Hide ads", "Pepper NL", "DSeek - Chat wallpaper",
-                      "Proton Mail - Hide sidebar entries", "Spike Stats - Valorant Tracker - Unlock premium"):
+                      "Proton Mail - Hide sidebar entries"):
             self.assert_named(f"**{scope}:** fix it", f"**{scope}:** fix it")
+
+    def test_short_app_name_becomes_the_full_one(self):
+        self.assert_named("**ExifTool - Unlock premium:** skip", "**ExifTool for photos:** Unlock premium: skip")
+        self.assert_named("**ExifTool:** add support for `2.0`", "**ExifTool for photos:** add support for `2.0`")
+        for scope in ("Spike Stats - Unlock premium", "Spike Stats - Valorant Tracker - Unlock premium"):
+            self.assert_named(f"**{scope}:** skip", "**Spike Stats - Valorant Tracker:** Unlock premium: skip")
+
+    def test_removed_app_is_not_taken_for_a_longer_name(self):
+        entry = "**Castle:** remove patches"
+        self.assertEqual(named(entry, removed=("Castle",)), (entry, [f"* {entry}"]))
 
     def test_entry_about_a_shared_patch_stays_as_written(self):
         for scope in ("Shared - Patches menu", "Shared - GmsCore support", "GmsCore support"):
@@ -125,9 +137,10 @@ class ChangelogAppsTest(unittest.TestCase):
                 {"name": name, "compatiblePackages": [{"name": app} for app in names]} for name, names in PATCHES]}))
             git("add", ".")
             for subject in ("chore: start", "feat(imo - New patch): skip", "fix(imo - Hide ad): skip",
-                            "feat(New app - Hide ads): skip", "ci: tidy"):
+                            "feat(New app - Hide ads): skip",
+                            "feat(ExifTool - New patch): skip", "ci: tidy"):
                 git("commit", "--quiet", "--allow-empty", "--no-verify", "--no-gpg-sign", "-m", subject)
-            check = subprocess.run(["python3", SCRIPTS / "changelog_apps.py", "HEAD~4..HEAD"], cwd=checkout,
+            check = subprocess.run(["python3", SCRIPTS / "changelog_apps.py", "HEAD~5..HEAD"], cwd=checkout,
                                    capture_output=True, text=True)
         self.assertEqual(check.returncode, 1, check.stderr)
         self.assertRegex(check.stdout, r"\AUNNAMED \w{7} fix\(imo - Hide ad\): skip\n\Z")

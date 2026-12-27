@@ -48,6 +48,10 @@ class Apps:
                   key=len, default=scope.partition(SEPARATOR)[0])
         return app, scope[len(app) + len(SEPARATOR):]
 
+    def full_name(self, app):
+        longer = [name for name in self.names | self.new_names if app and re.match(rf"{re.escape(app)}\W", name)]
+        return longer[0] if app not in self.names and len(longer) == 1 else app
+
     def builds(self, app):
         group = self.groups.get(app.upper(), set())
         if app not in self.names:
@@ -71,8 +75,11 @@ class Apps:
 
     def entry_with_apps(self, scope, text, commit):
         app, patch = self.split(scope)
+        full_name = self.full_name(app)
+        if full_name != app and f'name = "{app}"' not in git("show", f"{commit}^:{COMPATIBILITIES}"):
+            app = full_name
         apps = self.changed_apps(app, patch, text, commit)
-        if apps - {app}:
+        if apps - {scope.partition(SEPARATOR)[0]}:
             return f"**{', '.join(sorted(apps, key=str.casefold))}:** {f'{patch}: ' if patch else ''}{text}"
         names_shared_patch = scope.removeprefix(SHARED + SEPARATOR) in self.patch_names
         return f"**{scope}:** {text}" if apps or app in self.new_names or names_shared_patch else None
@@ -99,7 +106,7 @@ def unnamed_commits(revision_range, apps):
         entry = SUBJECT.match(subject)
         if entry and not apps.entry_with_apps(entry["scope"] or "", entry["text"], commit):
             app, patch = apps.split(entry["scope"] or "")
-            new_patch = patch and apps.builds(app) and subprocess.run(
+            new_patch = patch and apps.builds(apps.full_name(app)) and subprocess.run(
                 ["git", "grep", "-qF", f'"{patch}"', head, "--", "patches/src/main/kotlin"]).returncode == 0
             if not new_patch:
                 yield f"{commit[:7]} {subject}"
