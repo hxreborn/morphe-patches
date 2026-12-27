@@ -49,22 +49,24 @@ public final class AppliedPatches {
 
     public static final String REMOVE_SPONSORED_ITEMS = "Remove sponsored items";
 
+    public static final String SANITIZE_SHARING_LINKS = "Sanitize sharing links";
+
     public static final String SKIP_SPLASH_PROMOTIONS = "Skip splash promotions";
 
     public static final String USE_DAILY_SPIN = "Use daily spin";
 
     public static final String CLAIM_GOGO_MATCH_CHECK_IN = "Claim GoGo Match check-in";
 
-    public static final List<String> SWITCH_KEYS = Collections.unmodifiableList(
-            Arrays.asList(REMOVE_SPONSORED_ITEMS, REMOVE_BUNDLE_DEALS, HIDE_SUPER_DEALS, DISABLE_ANALYTICS,
-                    DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING, REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS,
-                    COLLECT_DAILY_COINS, USE_DAILY_SPIN, CLAIM_GOGO_MATCH_CHECK_IN, FLOATING_NAVIGATION_BAR));
+    public static final List<String> SWITCH_KEYS = Collections.unmodifiableList(Arrays.asList(REMOVE_SPONSORED_ITEMS,
+            REMOVE_BUNDLE_DEALS, HIDE_SUPER_DEALS, DISABLE_ANALYTICS, DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING,
+            REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS, COLLECT_DAILY_COINS, USE_DAILY_SPIN,
+            CLAIM_GOGO_MATCH_CHECK_IN, FLOATING_NAVIGATION_BAR, SANITIZE_SHARING_LINKS));
 
-    private static final List<String> KEYS = Collections
-        .unmodifiableList(Arrays.asList("collectDailyCoins", "disableAnalytics", "disableUpdatePrompts",
-                "enableImageSaving", "darkTheme", "floatingNavigationBar", "gmsCoreSupport", "hideNavigationButtons",
-                "removePromotionalPopups", "removeBundleDeals", "removeSponsoredItems", "skipSplashPromotions",
-                "spoofSignature", "useDailySpin", "claimGoGoMatchCheckIn", "chooseCheckoutCurrency", "cloneApp"));
+    private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList("collectDailyCoins",
+            "disableAnalytics", "disableUpdatePrompts", "enableImageSaving", "darkTheme", "floatingNavigationBar",
+            "gmsCoreSupport", "hideNavigationButtons", "removePromotionalPopups", "removeBundleDeals",
+            "removeSponsoredItems", "sanitizeSharingLinks", "skipSplashPromotions", "spoofSignature", "useDailySpin",
+            "claimGoGoMatchCheckIn", "chooseCheckoutCurrency", "cloneApp"));
 
     private AppliedPatches() {
     }

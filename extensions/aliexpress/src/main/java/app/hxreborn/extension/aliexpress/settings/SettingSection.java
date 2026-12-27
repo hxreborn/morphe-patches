@@ -30,7 +30,7 @@ enum SettingSection implements SettingsSection {
     REWARDS("Rewards", "coins", "Daily coins, spin, GoGo Match"),
     CHECKOUT("Checkout", "currency", "Currency used for payment"),
     LAUNCH("Launch", "splash", "Splash promotions and update prompts"),
-    PRIVACY("Privacy", "analytics", "Analytics and usage tracking");
+    PRIVACY("Privacy", "analytics", "Analytics and shared links");
 
     private static final String RESOURCE_PREFIX = "hx_aliexpress_section_";
 

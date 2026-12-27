@@ -164,6 +164,11 @@ public final class PatchSettings {
         return isFeatureEnabled(AppliedPatches.isApplied("disableAnalytics"), AppliedPatches.DISABLE_ANALYTICS);
     }
 
+    public static boolean sanitizeSharingLinks() {
+        return isFeatureEnabled(AppliedPatches.isApplied("sanitizeSharingLinks"),
+                AppliedPatches.SANITIZE_SHARING_LINKS);
+    }
+
     public static boolean disableUpdatePrompts() {
         return isFeatureEnabled(AppliedPatches.isApplied("disableUpdatePrompts"),
                 AppliedPatches.DISABLE_UPDATE_PROMPTS);

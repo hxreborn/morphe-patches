@@ -64,3 +64,8 @@ internal val aliexpressHideNavigationButtonsExtensionPatch = patch {
     dependsOn(aliexpressSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/aliexpress-hide-navigation-buttons.mpe")
 }
+
+internal val aliexpressSanitizeSharingLinksExtensionPatch = patch {
+    dependsOn(aliexpressSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/aliexpress-sanitize-sharing-links.mpe")
+}

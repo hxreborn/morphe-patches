@@ -50,7 +50,9 @@ enum PatchToggle implements PatchSwitch {
     DISABLE_UPDATE_PROMPTS(SettingSection.LAUNCH, "disableUpdatePrompts", AppliedPatches.DISABLE_UPDATE_PROMPTS,
             "hx_aliexpress_ic_updates", RestartPolicy.LIVE),
     DISABLE_ANALYTICS(SettingSection.PRIVACY, "disableAnalytics", AppliedPatches.DISABLE_ANALYTICS,
-            "hx_aliexpress_ic_analytics", RestartPolicy.LIVE);
+            "hx_aliexpress_ic_analytics", RestartPolicy.LIVE),
+    SANITIZE_SHARING_LINKS(SettingSection.PRIVACY, "sanitizeSharingLinks", AppliedPatches.SANITIZE_SHARING_LINKS,
+            "hx_aliexpress_ic_link", RestartPolicy.LIVE);
 
     final SettingSection section;
 
