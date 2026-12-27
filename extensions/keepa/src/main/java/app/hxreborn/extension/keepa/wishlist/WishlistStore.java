@@ -68,6 +68,10 @@ final class WishlistStore {
         editor.apply();
     }
 
+    void deselectList() {
+        this.preferences.edit().remove(LIST).remove(LAST_SYNC).apply();
+    }
+
     SyncResult lastSync() {
         try {
             JSONObject json = read(LAST_SYNC);

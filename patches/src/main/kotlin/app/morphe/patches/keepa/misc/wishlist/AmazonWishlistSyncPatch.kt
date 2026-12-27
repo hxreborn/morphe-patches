@@ -20,11 +20,14 @@ import app.morphe.patches.shared.misc.extension.keepaWishlistSyncExtensionPatch
 import app.morphe.patches.shared.misc.extension.readBundledText
 import app.morphe.patches.shared.misc.hostedcomponents.licenseCheckActivityHost
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.smali.forwardStub
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 
 private const val WISHLIST_ACTIVITY = "app.hxreborn.extension.keepa.wishlist.WishlistActivity"
+private const val WISHLIST_BRIDGE = "Lapp/hxreborn/extension/keepa/wishlist/WishlistBridge;"
+private const val PATCHES_SETTINGS_ACTIVITY = "Lapp/hxreborn/extension/keepa/settings/PatchesSettingsActivity;"
 private const val WISHLIST_THEME_NAME = "AppTheme"
 private const val BUNDLE = "assets/app/bundle.mjs"
 private const val BROWSE_CHUNK = "assets/app/src_app_features_browse_browse_routes_ts.mjs"
@@ -46,6 +49,7 @@ val amazonWishlistSyncPatch: Patch = patch(
         keepaHostedComponents.host(WISHLIST_ACTIVITY, licenseCheckActivityHost)
         WishlistThemeStubFingerprint.classDef
             .replaceResourceIdStubs(ResourceType.STYLE, mapOf("appTheme" to WISHLIST_THEME_NAME))
+        forwardStub(PATCHES_SETTINGS_ACTIVITY, "deselectWishlist", WISHLIST_BRIDGE, "deselect")
         copyResources("keepa", ResourceGroup("drawable", "hx_keepa_ic_wishlist.xml"))
 
         val bundle = resourceFile(BUNDLE)

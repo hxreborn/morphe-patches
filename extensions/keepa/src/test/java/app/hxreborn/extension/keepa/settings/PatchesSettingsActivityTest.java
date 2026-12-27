@@ -25,7 +25,10 @@ import java.util.Map;
 import java.util.Set;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -41,9 +44,12 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowActivity;
+import org.robolectric.shadows.ShadowDialog;
+import org.robolectric.shadows.ShadowLooper;
 
 import app.hxreborn.extension.keepa.PatchSettings;
 import app.hxreborn.extension.keepa.theme.StockWindowColor;
+import app.hxreborn.extension.keepa.wishlist.WishlistBridge;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -140,6 +146,33 @@ public final class PatchesSettingsActivityTest {
         assertFalse(activity.isFinishing());
     }
 
+    @Test
+    @Config(shadows = WishlistDeselection.class)
+    public void resetClearsEverySettingAndKeepsTheProductsTheSyncAdded() {
+        // given
+        Context context = RuntimeEnvironment.getApplication();
+        SharedPreferences settings = PatchSettings.preferences(context);
+        settings.edit()
+            .putBoolean(PatchSettings.AMOLED_THEME, false)
+            .putBoolean(PatchSettings.OFFER_COUNTS, false)
+            .putBoolean(PatchSettings.PRICE_INCREASE, false)
+            .putInt("wishlist_drop_percent", 25)
+            .putBoolean("wishlist_remove_deleted", true)
+            .putBoolean("wishlist_sync_weekly", true)
+            .commit();
+        SharedPreferences wishlist = context.getSharedPreferences("hx_keepa_wishlist", Context.MODE_PRIVATE);
+        wishlist.edit().putString("list", "{}").putString("last_sync", "{}").putString("added", "[]").commit();
+
+        // when
+        row(activity().findViewById(android.R.id.content), "Reset to defaults").performClick();
+        ((AlertDialog) ShadowDialog.getLatestDialog()).getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper();
+
+        // then
+        assertEquals(Set.of(), settings.getAll().keySet());
+        assertEquals(Set.of("added"), wishlist.getAll().keySet());
+    }
+
     private static Intent openAccounts(PatchesSettingsActivity activity, ShadowActivity shadow) {
         row(activity.findViewById(android.R.id.content), "Accounts").performClick();
         return shadow.getNextStartedActivityForResult().intent;
@@ -168,6 +201,17 @@ public final class PatchesSettingsActivityTest {
     @SuppressWarnings("resource")
     private static PatchesSettingsActivity activity() {
         return Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
+    }
+
+    @Implements(PatchesSettingsActivity.class)
+    @SuppressWarnings("unused")
+    public static final class WishlistDeselection extends ShadowActivity {
+
+        @Implementation
+        protected static void deselectWishlist(Context context) {
+            WishlistBridge.deselect(context);
+        }
+
     }
 
     @Implements(AppliedPatches.class)
