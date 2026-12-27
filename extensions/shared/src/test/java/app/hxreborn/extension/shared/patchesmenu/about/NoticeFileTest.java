@@ -79,7 +79,7 @@ public class NoticeFileTest {
 
         Assertions.assertThat(titles)
             .containsExactly("Ported code | hx_menu_notices_ported_code", "Libraries | hx_menu_notices_libraries",
-                    "Artwork | hx_menu_notices_artwork", "Ideas | hx_menu_notices_ideas");
+                    "Artwork | hx_menu_notices_artwork");
     }
 
     @Test
@@ -102,7 +102,9 @@ public class NoticeFileTest {
                     "ByteEVM | GPLv3 | null | null | Proton Mail free accounts limit patch",
                     "Aoife McCullough | GPLv3 | null | null | Proton Mail signature patch",
                     "L-JINBIN/ApkSignatureKillerEx | no license stated | https://github.com/L-JINBIN/ApkSignatureKillerEx"
-                            + " | null | Signature check in the shared signature spoofing extension");
+                            + " | null | Signature check in the shared signature spoofing extension",
+                    "Deekseep by lllucccian | GPLv3 | https://github.com/lllucccian/Deekseep | null | "
+                            + "Parts of the DeepSeek Local API and ideas for the DeepSeek patches");
     }
 
     @Test
@@ -126,9 +128,6 @@ public class NoticeFileTest {
                     "GPLv3 logo by Christian Cadena | CC BY 3.0 | https://www.gnu.org/graphics/license-logos.html | "
                             + "https://creativecommons.org/licenses/by/3.0/ | "
                             + "GPLv3 logo on the License page, recolored to match each app");
-        Assertions.assertThat(describe(NOTICE.credits.get(3)))
-            .containsExactly("Deekseep by lllucccian | GPLv3 | https://github.com/lllucccian/Deekseep | null | "
-                    + "Ideas for the DeepSeek patches");
     }
 
     @Test

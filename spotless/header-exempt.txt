@@ -1,3 +1,9 @@
+extensions/deepseek/src/main/java/app/hxreborn/extension/deepseek/localapi/host/AnswerEnvelope.java
+extensions/deepseek/src/main/java/app/hxreborn/extension/deepseek/localapi/host/PromptText.java
+extensions/deepseek/src/main/java/app/hxreborn/extension/deepseek/localapi/host/RefusalText.java
+extensions/deepseek/src/main/java/app/hxreborn/extension/deepseek/localapi/host/ReplyDecoder.java
+extensions/deepseek/src/main/java/app/hxreborn/extension/deepseek/localapi/host/ReplyFragment.java
+extensions/deepseek/src/test/java/app/hxreborn/extension/deepseek/localapi/host/ReplyDecoderFramesTest.java
 extensions/proton/src/main/java/app/hxreborn/extension/protonvpn/freeservers/FreeServerLocations.java
 extensions/shared/src/main/java/app/hxreborn/extension/shared/loading/LoadingIndicatorShape.java
 extensions/shared/src/main/java/app/hxreborn/extension/shared/loading/LoadingIndicatorShapes.java

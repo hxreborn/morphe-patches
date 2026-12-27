@@ -129,6 +129,12 @@ Ported files keep the copyright and source lines in their headers.
   Signature check in the shared signature spoofing extension.
   extensions/shared/src/main/java/app/hxreborn/extension/shared/signature/SpoofSignature.java is
   adapted from it.
+- Deekseep by lllucccian (GPLv3), https://github.com/lllucccian/Deekseep
+  Parts of the DeepSeek Local API and ideas for the DeepSeek patches.
+  Adapted from it, in extensions/deepseek/src/main/java/app/hxreborn/extension/deepseek/localapi/:
+  host/PromptText.java, host/RefusalText.java, host/AnswerEnvelope.java, host/ReplyDecoder.java and
+  host/ReplyFragment.java. The test adapted from it is
+  extensions/deepseek/src/test/java/app/hxreborn/extension/deepseek/localapi/host/ReplyDecoderFramesTest.java.
 
 Libraries
 ---------
@@ -171,14 +177,6 @@ Artwork
 - GPLv3 logo by Christian Cadena (CC BY 3.0), https://www.gnu.org/graphics/license-logos.html
   GPLv3 logo on the License page, recolored to match each app.
   License: https://creativecommons.org/licenses/by/3.0/
-
-Ideas
------
-
-No code copied from these projects.
-
-- Deekseep by lllucccian (GPLv3), https://github.com/lllucccian/Deekseep
-  Ideas for the DeepSeek patches.
 
 Repository files
 ================

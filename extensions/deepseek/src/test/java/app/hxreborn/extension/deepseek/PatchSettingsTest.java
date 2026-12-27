@@ -49,6 +49,10 @@ public final class PatchSettingsTest {
 
     private static final String UNKNOWN_KEY = "unknown_key";
 
+    private static final String LOCAL_API_KEY = "sk-hx-test";
+
+    private static final String OWNED_SESSION = "account-1/session-1\n";
+
     private static final int FEATURE_GETTER_COUNT = 15;
 
     private static final List<String> NOT_FEATURES = Arrays.asList("paused", "resetToDefaults");
@@ -121,6 +125,51 @@ public final class PatchSettingsTest {
         Assert.assertTrue(PatchSettings.resetToDefaults());
 
         Assert.assertTrue(PatchSettings.isEnabled(PatchSettings.DISABLE_ROOT_CHECKS));
+    }
+
+    @Test
+    public void keepTheLocalApiKeyAfterReset() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setText(PatchSettings.LOCAL_API_KEY, LOCAL_API_KEY);
+
+        Assert.assertTrue(PatchSettings.resetToDefaults());
+
+        Assert.assertEquals(LOCAL_API_KEY, PatchSettings.text(PatchSettings.LOCAL_API_KEY));
+    }
+
+    @Test
+    public void keepStoredLocalApiChatsAfterReset() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setText(PatchSettings.LOCAL_API_OWNED_SESSIONS, OWNED_SESSION);
+
+        Assert.assertTrue(PatchSettings.resetToDefaults());
+
+        Assert.assertEquals(OWNED_SESSION, PatchSettings.text(PatchSettings.LOCAL_API_OWNED_SESSIONS));
+    }
+
+    @Test
+    public void keepLocalApiOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.LOCAL_API, true);
+
+        Assert.assertFalse(PatchSettings.localApi());
+    }
+
+    @Test
+    @Config(shadows = AppliedEveryPatch.class)
+    public void keepLocalApiOffUntilTheSwitchIsTurnedOn() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.localApi());
+    }
+
+    @Test
+    @Config(shadows = AppliedEveryPatch.class)
+    public void runLocalApiWhenTheSwitchIsOn() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.LOCAL_API, true);
+
+        Assert.assertTrue(PatchSettings.localApi());
     }
 
     @Test
@@ -390,6 +439,7 @@ public final class PatchSettingsTest {
     public void switchEveryFeatureOffWhilePaused() throws ReflectiveOperationException {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
         PatchSettings.setText(PatchSettings.ACCENT_COLOR, "violet");
+        PatchSettings.setEnabled(PatchSettings.LOCAL_API, true);
         List<Method> getters = featureGetters();
         Assert.assertTrue(getters.size() >= FEATURE_GETTER_COUNT);
         for (Method getter : getters) {
@@ -551,7 +601,7 @@ public final class PatchSettingsTest {
                         AppliedPatches.AMOLED_THEME, AppliedPatches.CUSTOM_ACCENT_COLOR, AppliedPatches.AUTO_CONTINUE,
                         AppliedPatches.LOGIN_SCREEN_PATCHES_BUTTON, AppliedPatches.ATTACH_LONG_PASTED_TEXT,
                         AppliedPatches.COPY_REPLY_AS_MARKDOWN, AppliedPatches.SWIPE_TO_OPEN_SETTINGS,
-                        AppliedPatches.SWIPE_UP_FOR_NEW_CHAT)
+                        AppliedPatches.SWIPE_UP_FOR_NEW_CHAT, AppliedPatches.LOCAL_API)
                 .contains(key)) ? key : null;
         }
 

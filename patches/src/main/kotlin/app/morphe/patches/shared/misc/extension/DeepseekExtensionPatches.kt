@@ -139,3 +139,8 @@ internal val deepseekBackgroundExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch)
     extendWithLicensed("extensions/hxreborn/deepseek-background.mpe")
 }
+
+internal val deepseekLocalApiExtensionPatch = patch {
+    dependsOn(deepseekSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/deepseek-localapi.mpe")
+}

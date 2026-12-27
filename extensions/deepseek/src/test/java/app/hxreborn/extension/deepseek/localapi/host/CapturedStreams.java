@@ -1,0 +1,195 @@
+/*
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
+ */
+package app.hxreborn.extension.deepseek.localapi.host;
+
+final class CapturedStreams {
+
+    static final String PLAIN = "event: ready\ndata: {\"request_message_id" + "\":1,\"response_message_id\":"
+            + "2,\"model_type\":\"default\"}\nevent: update_session\ndata: {\"updated_at\":1798391050.1" + "970088}\n\n"
+            + "data: {\"v\":{\"response\":{\"message_id\":2,\"parent_id\":1,\"model\":\"\",\"role\":\"A"
+            + "SSISTANT\",\"thinking_enabled\":false,\"ban_edit\":false,\"ban_regenerate\":false,\"stat"
+            + "us\":\"WIP\",\"incomplete_message\":null,\"accumulated_token_usage\":0,\"feedback\":null"
+            + ",\"inserted_at\":1798391050.187289,\"search_enabled\":false,\"fragments\":[{\"id\":2,\"t"
+            + "ype\":\"RESPONSE\",\"content\":\"p\",\"references\":[],\"stage_id\":1}],\"conversation_m"
+            + "ode\":\"DEFAULT\",\"has_pending_fragment\":false,\"auto_continue\":false,\"search_trigge"
+            + "red\":false,\"extra_search_providers\":[]}}}\n\n"
+            + "data: {\"p\":\"response/fragments/-1/content\",\"o\":\"APPEND\",\"v\":\"ong\"}\n\n"
+            + "data: {\"p\":\"response\",\"o\":\"BATCH\",\"v\":[{\"p\":\"accumulated_token_usage\",\"v"
+            + "\":69},{\"p\":\"quasi_status\",\"v\":\"FINISHED\"},{\"p\":\"usage_breakdown\",\"v\":{\"t"
+            + "itle\":\"Quota used\",\"description\":\"Calculated at off-peak rates\",\"badges\":[{\"te"
+            + "xt\":\"Free\",\"style\":\"secondary\"}],\"cost\":[{\"value\":\"$0.00001125\",\"currency"
+            + "\":\"USD\"}],\"sections\":[{\"items\":[{\"title\":\"Input\",\"subtitle\":\"Cache miss\","
+            + "\"unit_price\":\"$0.15 / 1M tokens\",\"quantity\":\"67 tokens\",\"cost\":\"$0.00001005\""
+            + "},{\"title\":\"Output\",\"unit_price\":\"$0.6 / 1M tokens\",\"quantity\":\"2 tokens\",\""
+            + "cost\":\"$0.0000012\"}]}],\"footer\":{\"text\":\"Context usage as of this turn: 0%\",\"p"
+            + "rogress\":0.0000679262222782258}}}]}\nevent: auto_tts_capability\ndata: {\"status\":\"re"
+            + "ady\"}\nevent: update_chat_status\ndata: {\"generated_at\":1798391050.378,\"mute\":null,"
+            + "\"quotas\":[]}\n\n"
+            + "data: {\"p\":\"response/status\",\"o\":\"SET\",\"v\":\"FINISHED\"}\nevent: update_sessio"
+            + "n\ndata: {\"updated_at\":1798391050.3830478}\nevent: title\ndata: {\"content\":\"Pong Re"
+            + "ply\"}\nevent: close\ndata: {\"click_behavior\":\"none\",\"auto_resume\":false}\n";
+
+    static final String THINKING = "event: ready\ndata: {\"request_message_id\":1,\"response_me"
+            + "ssage_id\":2,\"model_type\":" + "\"default\"}\n\n"
+            + "event: update_session\ndata: {\"updated_at\":1798391259.4930098}\n\n"
+            + "data: {\"v\":{\"response\":{\"message_id\":2,\"parent_id\":1,\"model\":\"\",\"role\":\"A"
+            + "SSISTANT\",\"thinking_enabled\":true,\"ban_edit\":false,\"ban_regenerate\":false,\"statu"
+            + "s\":\"WIP\",\"incomplete_message\":null,\"accumulated_token_usage\":0,\"feedback\":null,"
+            + "\"inserted_at\":1798391259.482976,\"search_enabled\":false,\"fragments\":[{\"id\":2,\"ty"
+            + "pe\":\"THINK\",\"content\":\"We\",\"elapsed_secs\":null,\"references\":[],\"stage_id\":1"
+            + "}],\"conversation_mode\":\"DEFAULT\",\"has_pending_fragment\":false,\"auto_continue\":fa"
+            + "lse,\"search_triggered\":false,\"extra_search_providers\":[]}}}\n\n"
+            + "data: {\"p\":\"response/fragments/-1/content\",\"o\":\"APPEND\",\"v\":\" need\"}\n\n"
+            + "data: {\"v\":\" answer\"}\n\n" + "data: {\"v\":\" only\"}\n\n" + "data: {\"v\":\" number\"}\n\n"
+            + "data: {\"v\":\".\"}\n\n" + "data: {\"v\":\" \"}\n\n" + "data: {\"v\":\"17\"}\n\n"
+            + "data: {\"v\":\"*\"}\n\n" + "data: {\"v\":\"23\"}\n\n" + "data: {\"v\":\" =\"}\n\n"
+            + "data: {\"v\":\" \"}\n\n" + "data: {\"v\":\"391\"}\n\n" + "data: {\"v\":\".\"}\n\n"
+            + "data: {\"v\":\" Need\"}\n\n" + "data: {\"v\":\" only\"}\n\n" + "data: {\"v\":\" number\"}\n\n"
+            + "data: {\"v\":\".\"}\n\n" + "data: {\"v\":\" \\n\"}\n\n"
+            + "data: {\"p\":\"response/fragments/-1/elapsed_secs\",\"o\":\"SET\",\"v\":0.273286691}\n\n"
+            + "data: {\"p\":\"response/fragments\",\"v\":[{\"id\":2,\"type\":\"THINK\",\"content\":\"We"
+            + " need answer only number. 17*23 = 391. Need only number. \\n\",\"elapsed_secs\":0.273286"
+            + "691,\"references\":[],\"stage_id\":1},{\"id\":3,\"type\":\"RESPONSE\",\"content\":\"391"
+            + "\",\"references\":[],\"stage_id\":1}]}\n\n"
+            + "data: {\"p\":\"response\",\"o\":\"BATCH\",\"v\":[{\"p\":\"accumulated_token_usage\",\"v"
+            + "\":74},{\"p\":\"quasi_status\",\"v\":\"FINISHED\"},{\"p\":\"usage_breakdown\",\"v\":{\"t"
+            + "itle\":\"Quota used\",\"description\":\"Calculated at off-peak rates\",\"badges\":[{\"te"
+            + "xt\":\"Free\",\"style\":\"secondary\"}],\"cost\":[{\"value\":\"$0.00002355\",\"currency"
+            + "\":\"USD\"}],\"sections\":[{\"items\":[{\"title\":\"Input\",\"subtitle\":\"Cache miss\","
+            + "\"unit_price\":\"$0.15 / 1M tokens\",\"quantity\":\"73 tokens\",\"cost\":\"$0.00001095\""
+            + "},{\"title\":\"Output\",\"unit_price\":\"$0.6 / 1M tokens\",\"quantity\":\"21 tokens\","
+            + "\"cost\":\"$0.0000126\"}]}],\"footer\":{\"text\":\"Context usage as of this turn: 0%\","
+            + "\"progress\":0.0000728484122983871}}}]}\n\n"
+            + "event: auto_tts_capability\ndata: {\"status\":\"ready\"}\n\n"
+            + "event: update_chat_status\ndata: {\"generated_at\":1798391259.865,\"mute\":null,\"quotas" + "\":[]}\n\n"
+            + "data: {\"p\":\"response/status\",\"o\":\"SET\",\"v\":\"FINISHED\"}\n\n"
+            + "event: update_session\ndata: {\"updated_at\":1798391259.872968}\n\n"
+            + "event: title\ndata: {\"content\":\"17 times 23\"}\n\n"
+            + "event: close\ndata: {\"click_behavior\":\"none\",\"auto_resume\":false}\n\n";
+
+    static final String STOPPED = "event: ready\ndata: {\"request_message_id\":1,\"response_me"
+            + "ssage_id\":2,\"model_type\":" + "\"default\"}\n\n"
+            + "event: update_session\ndata: {\"updated_at\":1798391326.382268}\n\n"
+            + "data: {\"v\":{\"response\":{\"message_id\":2,\"parent_id\":1,\"model\":\"\",\"role\":\"A"
+            + "SSISTANT\",\"thinking_enabled\":false,\"ban_edit\":false,\"ban_regenerate\":false,\"stat"
+            + "us\":\"WIP\",\"incomplete_message\":null,\"accumulated_token_usage\":0,\"feedback\":null"
+            + ",\"inserted_at\":1798391326.3596048,\"search_enabled\":false,\"fragments\":[{\"id\":2,\""
+            + "type\":\"RESPONSE\",\"content\":\"T\",\"references\":[],\"stage_id\":1}],\"conversation_"
+            + "mode\":\"DEFAULT\",\"has_pending_fragment\":false,\"auto_continue\":false,\"search_trigg"
+            + "ered\":false,\"extra_search_providers\":[]}}}\n\n"
+            + "data: {\"p\":\"response/fragments/-1/content\",\"o\":\"APPEND\",\"v\":\"ides\"}\n\n"
+            + "data: {\"v\":\" are\"}\n\n" + "data: {\"v\":\" the\"}\n\n" + "data: {\"v\":\" regular\"}\n\n"
+            + "data: {\"v\":\" rise\"}\n\n" + "data: {\"v\":\" and\"}\n\n" + "data: {\"v\":\" fall\"}\n\n"
+            + "data: {\"v\":\" of\"}\n\n" + "data: {\"v\":\" sea\"}\n\n" + "data: {\"v\":\" levels\"}\n\n"
+            + "data: {\"v\":\" caused\"}\n\n" + "data: {\"v\":\" primarily\"}\n\n" + "data: {\"v\":\" by\"}\n\n"
+            + "data: {\"v\":\" the\"}\n\n" + "data: {\"v\":\" gravitational\"}\n\n" + "data: {\"v\":\" pull\"}\n\n"
+            + "data: {\"v\":\" of\"}\n\n" + "data: {\"v\":\" the\"}\n\n" + "data: {\"v\":\" Moon\"}\n\n"
+            + "data: {\"v\":\" and\"}\n\n" + "data: {\"v\":\",\"}\n\n" + "data: {\"v\":\" to\"}\n\n"
+            + "data: {\"v\":\" a\"}\n\n" + "data: {\"v\":\" lesser\"}\n\n" + "data: {\"v\":\" extent\"}\n\n"
+            + "data: {\"v\":\",\"}\n\n" + "data: {\"v\":\" the\"}\n\n" + "data: {\"v\":\" Sun\"}\n\n"
+            + "data: {\"v\":\".\"}\n\n" + "data: {\"v\":\" As\"}\n\n" + "data: {\"v\":\" the\"}\n\n"
+            + "data: {\"v\":\" Earth\"}\n\n" + "data: {\"v\":\" rotates\"}\n\n" + "data: {\"v\":\",\"}\n\n"
+            + "data: {\"v\":\" the\"}\n\n" + "data: {\"v\":\" Moon\"}\n\n" + "data: {\"v\":\"'s\"}\n\n"
+            + "data: {\"v\":\" gravity\"}\n\n" + "data: {\"v\":\" pulls\"}\n\n" + "data: {\"v\":\" on\"}\n\n"
+            + "data: {\"v\":\" the\"}\n\n" + "data: {\"v\":\" ocean\"}\n\n" + "data: {\"v\":\" water\"}\n\n"
+            + "data: {\"p\":\"response\",\"o\":\"BATCH\",\"v\":[{\"p\":\"accumulated_token_usage\",\"v"
+            + "\":111},{\"p\":\"quasi_status\",\"v\":\"INCOMPLETE\"},{\"p\":\"usage_breakdown\",\"v\":{"
+            + "\"title\":\"Quota used\",\"description\":\"Calculated at off-peak rates\",\"badges\":[{"
+            + "\"text\":\"Free\",\"style\":\"secondary\"}],\"cost\":[{\"value\":\"$0.00003645\",\"curre"
+            + "ncy\":\"USD\"}],\"sections\":[{\"items\":[{\"title\":\"Input\",\"subtitle\":\"Cache miss"
+            + "\",\"unit_price\":\"$0.15 / 1M tokens\",\"quantity\":\"67 tokens\",\"cost\":\"$0.0000100"
+            + "5\"},{\"title\":\"Output\",\"unit_price\":\"$0.6 / 1M tokens\",\"quantity\":\"44 tokens"
+            + "\",\"cost\":\"$0.0000264\"}]}],\"footer\":{\"text\":\"Context usage as of this turn: 0%"
+            + "\",\"progress\":0.00010927261844758064}}}]}\n\n"
+            + "event: auto_tts_capability\ndata: {\"status\":\"ready\"}\n\n"
+            + "event: update_chat_status\ndata: {\"generated_at\":1798391326.791,\"mute\":null,\"quotas" + "\":[]}\n\n"
+            + "data: {\"p\":\"response/status\",\"o\":\"SET\",\"v\":\"INCOMPLETE\"}\n\n"
+            + "event: update_session\ndata: {\"updated_at\":1798391327.102128}\n\n"
+            + "event: title\ndata: {\"content\":\"Tides Explained\"}\n\n"
+            + "event: close\ndata: {\"click_behavior\":\"none\",\"auto_resume\":false}\n\n";
+
+    static final String INTERRUPTED = "event: ready\ndata: {\"request_message_id\":1,\"response_me"
+            + "ssage_id\":2,\"model_type\":" + "\"default\"}\n\n"
+            + "event: update_session\ndata: {\"updated_at\":1798391393.240099}\n\n"
+            + "data: {\"v\":{\"response\":{\"message_id\":2,\"parent_id\":1,\"model\":\"\",\"role\":\"A"
+            + "SSISTANT\",\"thinking_enabled\":false,\"ban_edit\":false,\"ban_regenerate\":false,\"stat"
+            + "us\":\"WIP\",\"incomplete_message\":null,\"accumulated_token_usage\":0,\"feedback\":null"
+            + ",\"inserted_at\":1798391393.222983,\"search_enabled\":false,\"fragments\":[{\"id\":2,\"t"
+            + "ype\":\"RESPONSE\",\"content\":\"T\",\"references\":[],\"stage_id\":1}],\"conversation_m"
+            + "ode\":\"DEFAULT\",\"has_pending_fragment\":false,\"auto_continue\":false,\"search_trigge"
+            + "red\":false,\"extra_search_providers\":[]}}}\n\n"
+            + "data: {\"p\":\"response/fragments/-1/content\",\"o\":\"APPEND\",\"v\":\"ides\"}\n\n"
+            + "data: {\"v\":\" are\"}\n\n" + "data: {\"v\":\" the\"}\n\n" + "data: {\"v\":\" periodic\"}\n\n"
+            + "data: {\"v\":\" rise\"}\n\n" + "data: {\"v\":\" and\"}\n\n" + "data: {\"v\":\" fall\"}\n\n"
+            + "data: {\"v\":\" of\"}\n\n" + "data: {\"v\":\" sea\"}\n\n" + "data: {\"v\":\" levels\"}\n\n"
+            + "data: {\"v\":\" caused\"}\n\n" + "data: {\"v\":\" primarily\"}\n\n" + "data: {\"v\":\" by\"}\n\n"
+            + "data: {\"v\":\" the\"}\n\n" + "data: {\"v\":\" gravitational\"}\n\n" + "data: {\"v\":\" pull\"}\n\n"
+            + "data: {\"v\":\" of\"}\n\n" + "data: {\"v\":\" the\"}\n\n" + "data: {\"v\":\" Moon\"}\n\n"
+            + "data: {\"v\":\" and\"}\n\n" + "data: {\"v\":\",\"}\n\n" + "data: {\"v\":\" to\"}\n\n"
+            + "data: {\"v\":\" a\"}\n\n" + "data: {\"v\":\" lesser\"}\n\n" + "data: {\"v\":\" extent\"}\n\n"
+            + "data: {\"v\":\",\"}\n\n" + "data: {\"v\":\" the\"}\n\n" + "data: {\"v\":\" Sun\"}\n\n"
+            + "data: {\"v\":\",\"}\n\n" + "data: {\"v\":\" combined\"}\n\n" + "data: {\"v\":\" with\"}\n\n"
+            + "data: {\"v\":\" Earth\"}\n\n" + "data: {\"v\":\"'s\"}\n\n" + "data: {\"v\":\" rotation\"}\n\n"
+            + "data: {\"v\":\".\"}\n\n" + "data: {\"v\":\" The\"}\n\n" + "data: {\"v\":\" Moon\"}\n\n"
+            + "data: {\"v\":\"'s\"}\n\n" + "data: {\"v\":\" gravity\"}\n\n" + "data: {\"v\":\" creates\"}\n\n";
+
+    static final String DSEEK_THINKING = "event: ready\ndata: {\"request_message_id\":1,\"response_me"
+            + "ssage_id\":2,\"model_type\":" + "\"default\"}\n\n"
+            + "event: update_session\ndata: {\"updated_at\":1798391491.641656}\n\n"
+            + "data: {\"v\":{\"response\":{\"message_id\":2,\"parent_id\":1,\"model\":\"\",\"role\":\"A"
+            + "SSISTANT\",\"thinking_enabled\":true,\"ban_edit\":false,\"ban_regenerate\":false,\"statu"
+            + "s\":\"WIP\",\"incomplete_message\":null,\"accumulated_token_usage\":0,\"feedback\":null,"
+            + "\"inserted_at\":1798391491.628628,\"search_enabled\":false,\"fragments\":[{\"id\":2,\"ty"
+            + "pe\":\"THINK\",\"content\":\"We\",\"elapsed_secs\":null,\"references\":[],\"stage_id\":1"
+            + "}],\"conversation_mode\":\"DEFAULT\",\"has_pending_fragment\":false,\"auto_continue\":fa"
+            + "lse,\"search_triggered\":false,\"extra_search_providers\":[]}}}\n\n"
+            + "data: {\"p\":\"response/fragments/-1/content\",\"o\":\"APPEND\",\"v\":\" need\"}\n\n"
+            + "data: {\"v\":\" answer\"}\n\n" + "data: {\"v\":\" number\"}\n\n" + "data: {\"v\":\" only\"}\n\n"
+            + "data: {\"v\":\".\"}\n\n" + "data: {\"v\":\" \"}\n\n" + "data: {\"v\":\"17\"}\n\n"
+            + "data: {\"v\":\"*\"}\n\n" + "data: {\"v\":\"23\"}\n\n" + "data: {\"v\":\"=\"}\n\n"
+            + "data: {\"v\":\"391\"}\n\n" + "data: {\"v\":\".\"}\n\n" + "data: {\"v\":\" Final\"}\n\n"
+            + "data: {\"v\":\" just\"}\n\n" + "data: {\"v\":\" \"}\n\n" + "data: {\"v\":\"391\"}\n\n"
+            + "data: {\"v\":\".\"}\n\n"
+            + "data: {\"p\":\"response/fragments/-1/elapsed_secs\",\"o\":\"SET\",\"v\":0.214112959}\n\n"
+            + "data: {\"p\":\"response/fragments\",\"v\":[{\"id\":2,\"type\":\"THINK\",\"content\":\"We"
+            + " need answer number only. 17*23=391. Final just 391.\",\"elapsed_secs\":0.214112959,\"re"
+            + "ferences\":[],\"stage_id\":1},{\"id\":3,\"type\":\"RESPONSE\",\"content\":\"391\",\"refe"
+            + "rences\":[],\"stage_id\":1}]}\n\n"
+            + "data: {\"p\":\"response\",\"o\":\"BATCH\",\"v\":[{\"p\":\"accumulated_token_usage\",\"v"
+            + "\":74},{\"p\":\"quasi_status\",\"v\":\"FINISHED\"},{\"p\":\"usage_breakdown\",\"v\":{\"t"
+            + "itle\":\"Quota used\",\"description\":\"Calculated at off-peak rates\",\"badges\":[{\"te"
+            + "xt\":\"Free\",\"style\":\"secondary\"}],\"cost\":[{\"value\":\"$0.00002295\",\"currency"
+            + "\":\"USD\"}],\"sections\":[{\"items\":[{\"title\":\"Input\",\"subtitle\":\"Cache miss\","
+            + "\"unit_price\":\"$0.15 / 1M tokens\",\"quantity\":\"73 tokens\",\"cost\":\"$0.00001095\""
+            + "},{\"title\":\"Output\",\"unit_price\":\"$0.6 / 1M tokens\",\"quantity\":\"20 tokens\","
+            + "\"cost\":\"$0.000012\"}]}],\"footer\":{\"text\":\"Context usage as of this turn: 0%\",\""
+            + "progress\":0.0000728484122983871}}}]}\n\n"
+            + "event: auto_tts_capability\ndata: {\"status\":\"ready\"}\n\n"
+            + "event: update_chat_status\ndata: {\"generated_at\":1798391491.962,\"mute\":null,\"quotas" + "\":[]}\n\n"
+            + "data: {\"p\":\"response/status\",\"o\":\"SET\",\"v\":\"FINISHED\"}\n\n"
+            + "event: update_session\ndata: {\"updated_at\":1798391491.966866}\n\n"
+            + "event: title\ndata: {\"content\":\"17 times 23\"}\n\n"
+            + "event: close\ndata: {\"click_behavior\":\"none\",\"auto_resume\":false}\n\n";
+
+    private CapturedStreams() {
+    }
+
+}

@@ -25,7 +25,7 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 
 enum SettingSection implements SettingsSection {
 
-    ACCOUNTS("Accounts", "accounts", "Switch between saved sign-ins"),
+    ACCOUNTS("Accounts", "accounts", "Saved sign-ins, local API"),
     REPLIES("Replies", "chat", "Copy, export, limits, emoji rain"),
     MESSAGE_BOX("Message box", "text_file", "Attachments, instructions, models"),
     HOME("Home", "greeting", "Greeting, whale, swipe gestures"),

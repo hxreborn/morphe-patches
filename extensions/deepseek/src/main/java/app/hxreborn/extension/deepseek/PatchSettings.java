@@ -21,6 +21,8 @@
 package app.hxreborn.extension.deepseek;
 
 import java.io.File;
+import java.util.Arrays;
+import java.util.List;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -124,6 +126,14 @@ public final class PatchSettings {
 
     public static final String ATTACHMENT_SIZE = "attachment_size";
 
+    public static final String LOCAL_API = "local_api";
+
+    public static final String LOCAL_API_PORT = "local_api_port";
+
+    public static final String LOCAL_API_KEY = "local_api_key";
+
+    public static final String LOCAL_API_OWNED_SESSIONS = "local_api_owned_sessions";
+
     public static final String PERSONAL_SETTINGS_OWNER = "personal_settings_owner";
 
     public static final String PERSONAL_FILES_FOLDER = "personal_files_folder";
@@ -133,6 +143,9 @@ public final class PatchSettings {
     public static final String AVATAR_DIRECTORY = "hx_deepseek";
 
     private static final String PERSONAL_FILES_DIRECTORY = "hx_deepseek_accounts";
+
+    private static final List<String> KEPT_AFTER_RESET = Arrays.asList(PERSONAL_SETTINGS_OWNER, PERSONAL_FILES_FOLDER,
+            LOCAL_API_KEY, LOCAL_API_OWNED_SESSIONS);
 
     private static volatile SharedPreferences preferences;
 
@@ -233,7 +246,7 @@ public final class PatchSettings {
             return false;
         }
         SharedPreferences.Editor editor = saved.edit().clear();
-        for (String key : new String[] { PERSONAL_SETTINGS_OWNER, PERSONAL_FILES_FOLDER }) {
+        for (String key : KEPT_AFTER_RESET) {
             String value = saved.getString(key, null);
             if (value != null) {
                 editor.putString(key, value);
@@ -349,6 +362,10 @@ public final class PatchSettings {
     public static boolean liftEditAndRegenerateLimits() {
         return AppliedPatches.isApplied(AppliedPatches.LIFT_EDIT_AND_REGENERATE_LIMITS)
                 && active(LIFT_EDIT_AND_REGENERATE_LIMITS);
+    }
+
+    public static boolean localApi() {
+        return AppliedPatches.isApplied(AppliedPatches.LOCAL_API) && !paused && isEnabled(LOCAL_API, false);
     }
 
 }
