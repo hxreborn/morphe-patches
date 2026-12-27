@@ -29,7 +29,7 @@ enum SettingSection implements SettingsSection {
 
     NAVIGATION("Navigation", "Bottom bar buttons", "hx_duolingo_ic_navigation"),
 
-    APP("App", "App icon, updates and debug mode", "hx_duolingo_ic_debug");
+    APP("App", "App icon, theme, tracking, updates and debug mode", "hx_duolingo_ic_debug");
 
     private final SectionInfo info;
 

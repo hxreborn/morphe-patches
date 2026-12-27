@@ -35,12 +35,17 @@ public final class EveryPatchApplied {
     static {
         PATCHES.put("unlockPremium", new String[] { "Unlock premium",
                 "Unlocks Super, removes ads and keeps energy full. Video calls do not work." });
+        PATCHES.put("amoledDarkTheme",
+                new String[] { "AMOLED dark theme", "Replaces the dark theme background with pure black." });
         PATCHES.put("disableDynamicAppIcon",
                 new String[] { "Disable dynamic app icon", "Keeps the default launcher icon." });
         PATCHES.put("disableForcedUpdate",
                 new String[] { "Disable forced update",
                         "Replaces the screen that blocks an outdated app with a daily reminder. "
                                 + "Features Duolingo drops for old versions can still fail." });
+        PATCHES.put("disableTracking",
+                new String[] { "Disable tracking", "Stops analytics, crash reports and ad attribution. "
+                        + "Removes the advertising ID permission." });
         PATCHES.put("enableDebugMode", new String[] { "Enable debug mode", "Injected enableDebugMode description." });
         PATCHES.put("hideNavigationButtons",
                 new String[] { "Hide navigation buttons", "Injected hideNavigationButtons description." });

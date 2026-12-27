@@ -43,8 +43,9 @@ private val trackingManifestPatch = patch {
 @Suppress("unused")
 val disableTrackingPatch: Patch = patch(
     name = "Disable tracking",
-    description = "Stops Adjust, Sentry, Firebase Analytics and Facebook from collecting usage data and removes " +
-        "the advertising ID and install attribution permissions.",
+    description = "Stops analytics, crash reports and ad attribution. " +
+        "Covers Adjust, Sentry, Firebase Analytics and Facebook, and removes the advertising ID and " +
+        "install attribution permissions.",
 ) {
     compatibleWith(AppCompatibilities.DUOLINGO)
 

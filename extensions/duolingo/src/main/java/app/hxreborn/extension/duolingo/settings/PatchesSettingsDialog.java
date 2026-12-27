@@ -95,7 +95,15 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         for (NavigationTab navigationTab : NavigationTab.values()) {
             cards.addSwitch(SettingSection.NAVIGATION, navigationTab);
         }
+        addAlwaysOnRow(cards.card(SettingSection.APP), "amoledDarkTheme", "hx_duolingo_ic_theme");
+        addAlwaysOnRow(cards.card(SettingSection.APP), "disableTracking", "hx_duolingo_ic_tracking");
         return createSectionedContent(cards.sections(), () -> confirmReset(PatchSettings::resetToDefaults));
+    }
+
+    private void addAlwaysOnRow(LinearLayout card, String patch, String iconName) {
+        if (AppliedPatches.isApplied(patch)) {
+            this.rows.alwaysOnRow(card, iconName, AppliedPatches.name(patch), AppliedPatches.description(patch));
+        }
     }
 
     @Override
