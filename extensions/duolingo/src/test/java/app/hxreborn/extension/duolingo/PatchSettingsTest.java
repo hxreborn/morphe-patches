@@ -48,8 +48,6 @@ public final class PatchSettingsTest {
 
     private static final int RAMPUP_SECONDS = 90;
 
-    private static final String UNKNOWN_SUBSCRIPTION = "GOLD";
-
     @Before
     public void useApplicationContext() {
         Utils.setContext(RuntimeEnvironment.getApplication());
@@ -107,41 +105,6 @@ public final class PatchSettingsTest {
     }
 
     @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void unlocksSuperWithoutMaxByDefault() {
-        assertEquals(PatchSettings.Subscription.SUPER, PatchSettings.subscription());
-        assertFalse(PatchSettings.isMaxUnlocked());
-    }
-
-    @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void unlocksMaxWhenMaxIsChosen() {
-        PatchSettings.setSubscription(PatchSettings.Subscription.MAX);
-
-        assertTrue(PatchSettings.isMaxUnlocked());
-    }
-
-    @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void keepsMaxLockedWhenUnlockPremiumIsOff() {
-        PatchSettings.setSubscription(PatchSettings.Subscription.MAX);
-        storeEnabled(AppliedPatches.UNLOCK_PREMIUM, false);
-
-        assertFalse(PatchSettings.isMaxUnlocked());
-    }
-
-    @Test
-    public void fallsBackToSuperForUnknownStoredSubscription() {
-        RuntimeEnvironment.getApplication()
-            .getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putString(PatchSettings.SUBSCRIPTION_KEY, UNKNOWN_SUBSCRIPTION)
-            .commit();
-
-        assertEquals(PatchSettings.Subscription.SUPER, PatchSettings.subscription());
-    }
-
-    @Test
     public void returnsFallbackAndStoresNothingWithoutContext() {
         // given
         Utils.setContext(null);
@@ -159,13 +122,11 @@ public final class PatchSettingsTest {
         // given
         storeEnabled(AppliedPatches.UNLOCK_PREMIUM, false);
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
-        PatchSettings.setSubscription(PatchSettings.Subscription.MAX);
 
         // when
         PatchSettings.resetToDefaults();
 
         // then
-        assertEquals(PatchSettings.Subscription.SUPER, PatchSettings.subscription());
         for (String key : new String[] { AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
                 AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));

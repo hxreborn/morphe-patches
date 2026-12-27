@@ -20,7 +20,6 @@
  */
 package app.hxreborn.extension.duolingo.settings;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
@@ -50,7 +49,7 @@ import app.hxreborn.extension.duolingo.PatchSettings;
 @Config(shadows = FakeHostResources.class)
 public final class PatchesSettingsDialogTest {
 
-    private static final String PREMIUM_SUMMARY = "Unlocks Super or Max and keeps energy full";
+    private static final String PREMIUM_SUMMARY = "Unlocks Super, removes ads and keeps energy full";
 
     private Activity activity;
 
@@ -127,7 +126,7 @@ public final class PatchesSettingsDialogTest {
         String shown = String.join("\n", shownTexts());
 
         int previous = -1;
-        for (String text : new String[] { "Learning", AppliedPatches.UNLOCK_PREMIUM, "Subscription",
+        for (String text : new String[] { "Learning", AppliedPatches.UNLOCK_PREMIUM,
                 AppliedPatches.UNLIMITED_RAMPUP_TIME, "App", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
                 AppliedPatches.ENABLE_DEBUG_MODE }) {
             int index = shown.indexOf(text + "\n", previous + 1);
@@ -152,37 +151,11 @@ public final class PatchesSettingsDialogTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
-    public void showsSharedPremiumDescriptionAndSelectedSuperSubscription() {
+    public void showsPremiumDescriptionWithoutSubscriptionChoice() {
         List<String> texts = shownTexts();
 
         assertTrue(texts.contains(PREMIUM_SUMMARY));
-        assertTrue(texts.contains(PatchSettings.Subscription.SUPER.description));
-    }
-
-    @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void showsSharedPremiumDescriptionAndSelectedMaxSubscription() {
-        PatchSettings.setSubscription(PatchSettings.Subscription.MAX);
-
-        List<String> texts = shownTexts();
-
-        assertTrue(texts.contains(PREMIUM_SUMMARY));
-        assertTrue(texts.contains(PatchSettings.Subscription.MAX.description));
-    }
-
-    @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void storesChosenSubscriptionAndAsksToRestart() {
-        // given
-        showDialog();
-        clickText("Subscription");
-
-        // when
-        clickText(PatchSettings.Subscription.MAX.label);
-
-        // then
-        assertEquals(PatchSettings.Subscription.MAX, PatchSettings.subscription());
-        assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
+        assertFalse(texts.contains("Subscription"));
     }
 
     @Test

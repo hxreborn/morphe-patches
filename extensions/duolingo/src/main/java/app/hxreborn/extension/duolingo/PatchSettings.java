@@ -28,7 +28,6 @@ import java.util.Set;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.util.Log;
 import app.morphe.extension.shared.Utils;
 
 import app.hxreborn.extension.duolingo.settings.AppliedPatches;
@@ -39,10 +38,6 @@ public final class PatchSettings {
     public static final String LOG_TAG = "hxDuolingo";
 
     public static final String PREFERENCES_NAME = "hx_duolingo_patches";
-
-    public static final String SUBSCRIPTION_KEY = "Subscription";
-
-    static final Subscription SUBSCRIPTION_DEFAULT = Subscription.SUPER;
 
     private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.UNLOCK_PREMIUM,
             AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.ENABLE_DEBUG_MODE,
@@ -57,10 +52,6 @@ public final class PatchSettings {
 
     public static boolean isPremiumUnlocked() {
         return isFeatureEnabled(AppliedPatches.isApplied("unlockPremium"), AppliedPatches.UNLOCK_PREMIUM);
-    }
-
-    public static boolean isMaxUnlocked() {
-        return isPremiumUnlocked() && subscription() == Subscription.MAX;
     }
 
     public static int energyOrMax(int energy, int maxEnergy) {
@@ -100,27 +91,6 @@ public final class PatchSettings {
         return preferences != null && preferences.edit().putBoolean(key, enabled).commit();
     }
 
-    public static Subscription subscription() {
-        SharedPreferences preferences = preferences();
-        String stored = (preferences != null) ? preferences.getString(SUBSCRIPTION_KEY, null) : null;
-        if (stored == null) {
-            return SUBSCRIPTION_DEFAULT;
-        }
-        try {
-            return Subscription.valueOf(stored);
-        } catch (IllegalArgumentException ex) {
-            Log.w(LOG_TAG, "Unknown stored subscription " + stored, ex);
-            return SUBSCRIPTION_DEFAULT;
-        }
-    }
-
-    public static void setSubscription(Subscription subscription) {
-        SharedPreferences preferences = preferences();
-        if (preferences != null) {
-            preferences.edit().putString(SUBSCRIPTION_KEY, subscription.name()).apply();
-        }
-    }
-
     @SuppressLint("ApplySharedPref")
     public static void resetToDefaults() {
         SharedPreferences preferences = preferences();
@@ -131,30 +101,12 @@ public final class PatchSettings {
         for (String key : SWITCH_KEYS) {
             editor.putBoolean(key, defaultEnabled(key));
         }
-        editor.putString(SUBSCRIPTION_KEY, SUBSCRIPTION_DEFAULT.name());
         editor.commit();
     }
 
     private static SharedPreferences preferences() {
         Context context = Utils.getContext();
         return (context != null) ? context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE) : null;
-    }
-
-    public enum Subscription {
-
-        SUPER("Super", "Removes ads and keeps energy full"),
-
-        MAX("Max", "Adds Explain My Mistake and the Max badge. Video Call does not work");
-
-        public final String label;
-
-        public final String description;
-
-        Subscription(String label, String description) {
-            this.label = label;
-            this.description = description;
-        }
-
     }
 
 }

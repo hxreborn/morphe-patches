@@ -31,9 +31,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
-import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.LinearLayout;
-import android.widget.RadioButton;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -42,23 +40,15 @@ import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsDialogBase;
-import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
-import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
-
-    private static final String SUBSCRIPTION_TITLE = "Subscription";
-
-    private static final String SUBSCRIPTION_MESSAGE = "Picks the tier to unlock";
 
     private static final int DIALOG_WIDTH_DP = 320;
 
     private static final int DIALOG_PADDING_DP = 24;
 
     private static final int DIALOG_GAP_DP = 8;
-
-    private static final int OPTION_PADDING_DP = 16;
 
     private final Activity activity;
 
@@ -99,19 +89,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     protected View createContent() {
         SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
         for (PatchSetting patchSetting : PatchSetting.values()) {
-            LinearLayout row = cards.addSwitch(patchSetting.section, patchSetting);
-            if (row != null && patchSetting == PatchSetting.UNLOCK_PREMIUM) {
-                addSubscriptionRow(cards.card(patchSetting.section));
-            }
+            cards.addSwitch(patchSetting.section, patchSetting);
         }
         return createSectionedContent(cards.sections(), () -> confirmReset(PatchSettings::resetToDefaults));
-    }
-
-    private void addSubscriptionRow(LinearLayout card) {
-        this.rows.choiceRow(card, "hx_duolingo_ic_subscription", SUBSCRIPTION_TITLE,
-                PatchSettings.subscription().description,
-                setting(PatchSettings.SUBSCRIPTION_KEY, RestartPolicy.REQUIRED, PatchSettings::subscription),
-                this::chooseSubscription);
     }
 
     @Override
@@ -122,49 +102,6 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     @Override
     public SettingsRows rows() {
         return this.rows;
-    }
-
-    private void chooseSubscription(RestartSetting setting) {
-        Dialog chooser = new Dialog(this.activity);
-        LinearLayout panel = dialogPanel(SUBSCRIPTION_TITLE, SUBSCRIPTION_MESSAGE);
-        PatchSettings.Subscription current = PatchSettings.subscription();
-        for (PatchSettings.Subscription subscription : PatchSettings.Subscription.values()) {
-            panel.addView(subscriptionOption(subscription, subscription == current, () -> {
-                chooser.dismiss();
-                if (subscription != current) {
-                    PatchSettings.setSubscription(subscription);
-                    refreshContent(this.scroll);
-                    setting.changed();
-                }
-            }), fullWidth(this.style.dp(DIALOG_GAP_DP)));
-        }
-        panel.addView(this.style.textButton("Cancel", (view) -> chooser.dismiss()),
-                fullWidth(this.style.dp(DIALOG_GAP_DP)));
-        showDialog(chooser, panel);
-    }
-
-    private View subscriptionOption(PatchSettings.Subscription subscription, boolean selected, Runnable onChosen) {
-        LinearLayout option = new LinearLayout(this.activity);
-        option.setOrientation(LinearLayout.VERTICAL);
-        int padding = this.style.dp(OPTION_PADDING_DP);
-        option.setPadding(padding, padding, padding, padding);
-        option.setBackground(this.style.outlined(this.style.snow, selected ? this.style.macaw : this.style.swan,
-                SettingsStyle.CARD_RADIUS_DP));
-        option.addView(this.style.boldText(subscription.label, SettingsStyle.ROW_TITLE_SP,
-                selected ? this.style.macaw : this.style.eel));
-        option.addView(this.style.regularText(subscription.description, SettingsStyle.SUMMARY_SP, this.style.wolf));
-        option.setAccessibilityDelegate(new View.AccessibilityDelegate() {
-            @Override
-            @SuppressWarnings({ "NullableProblems", "deprecation" })
-            public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo info) {
-                super.onInitializeAccessibilityNodeInfo(view, info);
-                info.setClassName(RadioButton.class.getName());
-                info.setCheckable(true);
-                info.setChecked(selected);
-            }
-        });
-        option.setOnClickListener((view) -> onChosen.run());
-        return option;
     }
 
     @Override

@@ -34,7 +34,7 @@ public final class EveryPatchApplied {
 
     static {
         PATCHES.put("unlockPremium", new String[] { "Unlock premium",
-                "Unlocks Super or Max and keeps energy full. Max Video Call does not work." });
+                "Unlocks Super, removes ads and keeps energy full. Video calls do not work." });
         PATCHES.put("disableDynamicAppIcon",
                 new String[] { "Disable dynamic app icon", "Keeps the default launcher icon." });
         PATCHES.put("enableDebugMode", new String[] { "Enable debug mode", "Injected enableDebugMode description." });

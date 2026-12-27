@@ -33,8 +33,8 @@ private const val ENERGY_CONFIG_CONSTRUCTOR_COUNT = 2
 @Suppress("unused")
 val unlockPremiumPatch: Patch = patch(
     name = "Unlock premium",
-    description = "Unlocks Super or Max and keeps energy full. " +
-        "Max Video Call does not work.",
+    description = "Unlocks Super, removes ads and keeps energy full. " +
+        "Video calls do not work.",
 ) {
     compatibleWith(AppCompatibilities.DUOLINGO)
 
@@ -46,10 +46,8 @@ val unlockPremiumPatch: Patch = patch(
         val (subscriberLevelWrite, _, hasPlusRead, isPaidWrite) = UserIsPaidFingerprint.instructionMatches
         val (subscriberLevelField, hasPlusField, isPaidField) = listOf(subscriberLevelWrite, hasPlusRead, isPaidWrite)
             .map { it.instruction.getReference<FieldReference>()!! }
-        val (_, hasMaxWrite) = UserHasMaxFingerprint.instructionMatches
-        val hasMaxField = hasMaxWrite.instruction.getReference<FieldReference>()!!
         val unlockedFlags = listOf(isPaidField, hasPlusField)
-        (unlockedFlags + hasMaxField + subscriberLevelField).forEach {
+        (unlockedFlags + subscriberLevelField).forEach {
             UserIsPaidFingerprint.classDef.fieldByName(it.name).removeFlags(AccessFlags.FINAL)
         }
 
@@ -63,12 +61,6 @@ val unlockPremiumPatch: Patch = patch(
                     const/4 p0, 0x1
                     ${unlockedFlags.joinToString("\n") { "iput-boolean p0, p1, $it" }}
                     sget-object p0, $SUBSCRIBER_LEVEL_CLASS->PREMIUM:$SUBSCRIBER_LEVEL_CLASS
-                    iput-object p0, p1, $subscriberLevelField
-                    invoke-static { }, $PATCH_SETTINGS_CLASS->isMaxUnlocked()Z
-                    move-result p0
-                    iput-boolean p0, p1, $hasMaxField
-                    if-eqz p0, :keep_user
-                    sget-object p0, $SUBSCRIBER_LEVEL_CLASS->GOLD:$SUBSCRIBER_LEVEL_CLASS
                     iput-object p0, p1, $subscriberLevelField
                 """,
                 ExternalLabel("keep_user", instructions.last()),
