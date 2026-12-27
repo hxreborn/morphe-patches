@@ -43,13 +43,15 @@ public final class AppliedPatches {
 
     public static final String SHOW_ULTIMATE_BADGE = "showUltimateBadge";
 
+    public static final String START_TAB = "startTab";
+
     public static final String UNLOCK_CHART_FEATURES = "unlockChartFeatures";
 
-    private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList("disableAnalytics",
-            "fixGoogleSignIn", FLOATING_NAVIGATION_BAR, "gmsCoreSupport", "hideAds", HIDE_BROKER_UI, HIDE_COMMUNITY_TAB,
-            HIDE_MENU_ROWS, HIDE_MINDS_IDEAS_TABS, "hideUpgradePromotions", HIDE_WATCHLIST_BAR, MATERIAL_YOU_COLORS,
-            "removeRatingPrompt", SHOW_ULTIMATE_BADGE, "skipChartTour", "skipSignUp", "spoofSignature",
-            UNLOCK_CHART_FEATURES));
+    private static final List<String> KEYS = Collections.unmodifiableList(
+            Arrays.asList("disableAnalytics", "fixGoogleSignIn", FLOATING_NAVIGATION_BAR, "gmsCoreSupport", "hideAds",
+                    HIDE_BROKER_UI, HIDE_COMMUNITY_TAB, HIDE_MENU_ROWS, HIDE_MINDS_IDEAS_TABS, "hideUpgradePromotions",
+                    HIDE_WATCHLIST_BAR, MATERIAL_YOU_COLORS, "removeRatingPrompt", SHOW_ULTIMATE_BADGE, "skipChartTour",
+                    "skipSignUp", "spoofSignature", START_TAB, UNLOCK_CHART_FEATURES));
 
     private AppliedPatches() {
     }

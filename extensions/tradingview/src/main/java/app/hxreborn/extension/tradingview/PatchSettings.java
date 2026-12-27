@@ -28,6 +28,7 @@ import android.content.SharedPreferences;
 import android.util.Log;
 
 import app.hxreborn.extension.tradingview.chart.ChartRefreshRate;
+import app.hxreborn.extension.tradingview.navigation.StartTab;
 import app.hxreborn.extension.tradingview.theme.ColorStyle;
 
 public final class PatchSettings {
@@ -53,6 +54,8 @@ public final class PatchSettings {
     public static final String MATERIAL_YOU_COLORS = "material_you_colors";
 
     public static final String CHART_REFRESH_RATE = "chart_refresh_rate";
+
+    public static final String START_TAB = "start_tab";
 
     static final String PREFERENCES_NAME = "hx_tradingview_patches";
 
@@ -92,6 +95,15 @@ public final class PatchSettings {
     @SuppressLint("ApplySharedPref")
     public static void setChartRefreshRate(Context context, ChartRefreshRate rate) {
         preferences(context).edit().putString(CHART_REFRESH_RATE, rate.name()).commit();
+    }
+
+    public static StartTab startTab(Context context) {
+        return StartTab.fromName(preferences(context).getString(START_TAB, StartTab.WATCHLIST.name()));
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static void setStartTab(Context context, StartTab tab) {
+        preferences(context).edit().putString(START_TAB, tab.name()).commit();
     }
 
     @SuppressLint("ApplySharedPref")

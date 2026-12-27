@@ -27,7 +27,7 @@ enum TradingViewSection implements SettingsSection {
 
     APPEARANCE("Appearance", "Material You color style", "hx_tradingview_ic_colors"),
     CHART("Chart", "How often live charts update", "hx_tradingview_ic_refresh"),
-    INTERFACE("Interface", "Hidden tabs and navigation bar", "hx_tradingview_ic_navigation"),
+    INTERFACE("Interface", "Start tab, hidden tabs and navigation bar", "hx_tradingview_ic_navigation"),
     MENU_TAB("Menu tab", "Ultimate badge and menu rows", "hx_tradingview_ic_badge");
 
     private final SectionInfo info;

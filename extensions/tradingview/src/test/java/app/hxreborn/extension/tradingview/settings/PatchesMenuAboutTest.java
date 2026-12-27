@@ -40,6 +40,7 @@ import org.robolectric.annotation.Implements;
 import app.hxreborn.extension.shared.patchesmenu.about.SwitchState;
 import app.hxreborn.extension.tradingview.PatchSettings;
 import app.hxreborn.extension.tradingview.chart.ChartRefreshRate;
+import app.hxreborn.extension.tradingview.navigation.StartTab;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 33, shadows = { AboutInfoShadow.class, PatchesMenuAboutTest.CommunityMenuRowsAndAdsApplied.class,
@@ -117,11 +118,35 @@ public final class PatchesMenuAboutTest {
     }
 
     @Test
+    public void startTabLeavesOutHiddenCommunityTab() {
+        PatchSettings.setStartTab(this.activity, StartTab.COMMUNITY);
+        Assert.assertEquals(StartTab.COMMUNITY, StartTab.selected(this.activity));
+
+        PatchSettings.setEnabled(this.activity, PatchSettings.HIDE_COMMUNITY_TAB, true);
+
+        Assert.assertEquals(StartTab.WATCHLIST, StartTab.selected(this.activity));
+        Assert.assertFalse(StartTab.shownTabs(this.activity).contains(StartTab.COMMUNITY));
+    }
+
+    @Test
     @Config(shadows = EveryPatchApplied.class)
+    public void fullMenuListsSectionsAsRows() {
+        List<String> expected = List.of("materialYouColors", CHART_REFRESH_ROW, "Interface", "Menu tab");
+        this.menu.show();
+        List<String> texts = ViewTexts.latestDialogTexts();
+
+        Assert.assertFalse(texts.contains("startTab"));
+        texts.retainAll(expected);
+
+        Assert.assertEquals(expected, texts);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchExceptMaterialYouApplied.class)
     public void menuListsSectionsAndRowsInOrder() {
-        List<String> expected = List.of("Appearance", "materialYouColors", "Chart", CHART_REFRESH_ROW, "Interface",
-                "hideCommunityTab", "hideBrokerUi", "hideMindsIdeasTabs", "hideWatchlistBar", "floatingNavigationBar",
-                "Menu tab", "showUltimateBadge", "Hide Refer a friend", "Hide Rate us");
+        List<String> expected = List.of("Chart", CHART_REFRESH_ROW, "Interface", "startTab", "hideCommunityTab",
+                "hideBrokerUi", "hideMindsIdeasTabs", "hideWatchlistBar", "floatingNavigationBar", "Menu tab",
+                "showUltimateBadge", "Hide Refer a friend", "Hide Rate us");
         List<String> texts = ViewTexts.texts(this.menu.createContent());
 
         texts.retainAll(expected);
@@ -136,6 +161,17 @@ public final class PatchesMenuAboutTest {
         @Implementation
         protected static String metadata(String key, boolean description) {
             return description ? "Description." : key;
+        }
+
+    }
+
+    @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
+    @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
+    public static final class EveryPatchExceptMaterialYouApplied {
+
+        @Implementation
+        protected static String metadata(String key, boolean description) {
+            return AppliedPatches.MATERIAL_YOU_COLORS.equals(key) ? null : EveryPatchApplied.metadata(key, description);
         }
 
     }
