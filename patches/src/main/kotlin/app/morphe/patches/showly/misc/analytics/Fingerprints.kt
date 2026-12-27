@@ -10,7 +10,11 @@ package app.morphe.patches.showly.misc.analytics
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 
-private const val QONVERSION_INTERNAL_PACKAGE = "Lcom/qonversion/android/sdk/internal/"
+internal const val QONVERSION_PACKAGE = "Lcom/qonversion/android/sdk/"
+internal const val QONVERSION_INTERNAL_PACKAGE = "${QONVERSION_PACKAGE}internal/"
+internal const val QONVERSION_PRODUCT_CENTER = "${QONVERSION_INTERNAL_PACKAGE}QProductCenterManager;"
+internal const val QONVERSION_INIT_REQUEST = "${QONVERSION_INTERNAL_PACKAGE}dto/request/data/InitRequestData;"
+private const val QONVERSION_ENVIRONMENT = "${QONVERSION_INTERNAL_PACKAGE}EnvironmentProvider;"
 
 internal object CrashlyticsCollectionLogFingerprint : Fingerprint(
     returnType = "V",
@@ -62,4 +66,34 @@ internal object InAppUpdateDestroyFingerprint : Fingerprint(
     classFingerprint = InAppUpdateCreateFingerprint,
     name = "onDestroy",
     returnType = "V",
+)
+
+internal object QonversionStartRequestFingerprint : Fingerprint(
+    definingClass = QONVERSION_PRODUCT_CENTER,
+    name = "processInit",
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf(QONVERSION_INIT_REQUEST),
+)
+
+internal object QonversionEntitlementCheckFingerprint : Fingerprint(
+    definingClass = QONVERSION_PRODUCT_CENTER,
+    name = "checkEntitlements",
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf("${QONVERSION_PACKAGE}listeners/QonversionEntitlementsCallback;"),
+)
+
+internal object QonversionDeviceIdFingerprint : Fingerprint(
+    definingClass = QONVERSION_ENVIRONMENT,
+    name = "getDeviceId",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+)
+
+internal object QonversionCarrierFingerprint : Fingerprint(
+    definingClass = QONVERSION_ENVIRONMENT,
+    name = "getCarrier",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
 )
