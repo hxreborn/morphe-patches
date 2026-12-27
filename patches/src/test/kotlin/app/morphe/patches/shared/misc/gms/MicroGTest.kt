@@ -10,6 +10,7 @@ package app.morphe.patches.shared.misc.gms
 import app.morphe.patcher.patch.OptionException
 import app.morphe.patcher.patch.Patch
 import app.morphe.patches.BundlePatches
+import app.morphe.patches.aloa.misc.gms.gmsCoreSupportPatch as aloaGmsCoreSupportPatch
 import app.morphe.patches.clevertanken.misc.gms.gmsCoreSupportPatch as cleverTankenGmsCoreSupportPatch
 import app.morphe.patches.elements
 import app.morphe.patches.parseManifest
@@ -68,6 +69,11 @@ internal class MicroGTest {
             emptyList(),
             users.filter { OPTION !in it.options.keys }.map { "${it.name} ${it.compatibility?.map { app -> app.name }}" },
         )
+    }
+
+    @Test
+    fun `is on by default in Aloa where Google is the only sign-in`() {
+        assertTrue(aloaGmsCoreSupportPatch.default)
     }
 
     @Test
