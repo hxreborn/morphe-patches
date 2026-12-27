@@ -275,6 +275,27 @@ public final class PatchSettingsTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
+    public void makesLessonProgressLinearByDefault() {
+        assertTrue(PatchSettings.isLessonProgressLinear());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsLessonProgressEasedWhenSwitchIsOff() {
+        storeEnabled(AppliedPatches.LINEAR_LESSON_PROGRESS, false);
+
+        assertFalse(PatchSettings.isLessonProgressLinear());
+    }
+
+    @Test
+    public void keepsLessonProgressEasedWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.LINEAR_LESSON_PROGRESS, true);
+
+        assertFalse(PatchSettings.isLessonProgressLinear());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
     public void persistsSwitchState() {
         PatchSettings.setEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
 
@@ -307,6 +328,7 @@ public final class PatchSettingsTest {
         storeEnabled(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, false);
         storeEnabled(AppliedPatches.PREVENT_SCREENSHOT_DETECTION, false);
         storeEnabled(AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, false);
+        storeEnabled(AppliedPatches.LINEAR_LESSON_PROGRESS, false);
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
         storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, false);
 
@@ -315,9 +337,10 @@ public final class PatchSettingsTest {
 
         // then
         for (String key : new String[] { AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
-                AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
-                AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
-                AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
+                AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.LINEAR_LESSON_PROGRESS,
+                AppliedPatches.PREVENT_SCREENSHOT_DETECTION, AppliedPatches.SHOW_KEYBOARD_BUTTON,
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES,
+                AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));
         }
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));

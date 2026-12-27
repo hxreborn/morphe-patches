@@ -35,6 +35,8 @@ public final class AppliedPatches {
 
     public static final String ENABLE_DEBUG_MODE = "Enable debug mode";
 
+    public static final String LINEAR_LESSON_PROGRESS = "Linear lesson progress";
+
     public static final String PREVENT_SCREENSHOT_DETECTION = "Prevent screenshot detection";
 
     public static final String SHOW_KEYBOARD_BUTTON = "Show keyboard button";
