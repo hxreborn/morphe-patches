@@ -27,6 +27,8 @@ enum SettingSection implements SettingsSection {
 
     LEARNING("Learning", "Premium, lessons and RampUp timer", "hx_duolingo_ic_premium"),
 
+    NAVIGATION("Navigation", "Bottom bar buttons", "hx_duolingo_ic_navigation"),
+
     APP("App", "App icon, updates and debug mode", "hx_duolingo_ic_debug");
 
     private final SectionInfo info;

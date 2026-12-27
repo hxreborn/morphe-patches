@@ -2,6 +2,9 @@ app/hxreborn/extension/duolingo/settings/AppliedPatches
 app/hxreborn/extension/duolingo/settings/PatchContext
 app/hxreborn/extension/duolingo/settings/PatchContext$1
 app/hxreborn/extension/duolingo/PatchSettings
+app/hxreborn/extension/duolingo/navigation/HostTabs
+app/hxreborn/extension/duolingo/navigation/NavigationTab
+app/hxreborn/extension/duolingo/navigation/NavigationTabs
 app/hxreborn/extension/duolingo/settings/PatchesMenu
 app/hxreborn/extension/duolingo/settings/PatchesSettingsDialog
 app/hxreborn/extension/duolingo/settings/SettingsRows

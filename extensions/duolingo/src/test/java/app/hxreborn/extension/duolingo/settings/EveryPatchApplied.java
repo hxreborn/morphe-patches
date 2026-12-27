@@ -42,6 +42,8 @@ public final class EveryPatchApplied {
                         "Replaces the screen that blocks an outdated app with a daily reminder. "
                                 + "Features Duolingo drops for old versions can still fail." });
         PATCHES.put("enableDebugMode", new String[] { "Enable debug mode", "Injected enableDebugMode description." });
+        PATCHES.put("hideNavigationButtons",
+                new String[] { "Hide navigation buttons", "Injected hideNavigationButtons description." });
         PATCHES.put("skipAfterLessonPrompts",
                 new String[] { "Skip after-lesson prompts", "Injected skipAfterLessonPrompts description." });
         PATCHES.put("unlimitedRampUpTime",

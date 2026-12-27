@@ -21,7 +21,7 @@
 package app.hxreborn.extension.duolingo;
 
 import java.util.Arrays;
-import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -39,12 +39,24 @@ public final class PatchSettings {
 
     public static final String PREFERENCES_NAME = "hx_duolingo_patches";
 
+    public static final String HIDE_QUESTS_KEY = "hide_navigation_tab_quests";
+
+    public static final String HIDE_LEAGUES_KEY = "hide_navigation_tab_leagues";
+
+    public static final String HIDE_FEED_KEY = "hide_navigation_tab_feed";
+
+    public static final String HIDE_SHOP_KEY = "hide_navigation_tab_shop";
+
+    public static final String HIDE_SUPER_KEY = "hide_navigation_tab_super";
+
     private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.UNLOCK_PREMIUM,
             AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.DISABLE_FORCED_UPDATE,
             AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
-            AppliedPatches.UNLIMITED_RAMPUP_TIME);
+            AppliedPatches.UNLIMITED_RAMPUP_TIME, HIDE_QUESTS_KEY, HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY,
+            HIDE_SUPER_KEY);
 
-    private static final Set<String> OFF_BY_DEFAULT = Collections.singleton(AppliedPatches.ENABLE_DEBUG_MODE);
+    private static final Set<String> OFF_BY_DEFAULT = new HashSet<>(Arrays.asList(AppliedPatches.ENABLE_DEBUG_MODE,
+            HIDE_QUESTS_KEY, HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY));
 
     private static final int UNLIMITED_RAMPUP_SECONDS = 3600;
 

@@ -43,6 +43,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowDialog;
 
 import app.hxreborn.extension.duolingo.PatchSettings;
+import app.hxreborn.extension.duolingo.navigation.NavigationTab;
 
 @SuppressWarnings({ "resource", "DataFlowIssue" })
 @RunWith(RobolectricTestRunner.class)
@@ -106,6 +107,7 @@ public final class PatchesSettingsDialogTest {
         List<String> texts = shownTexts();
 
         assertFalse(texts.contains("Learning"));
+        assertFalse(texts.contains("Navigation"));
         assertFalse(texts.contains(AppliedPatches.UNLOCK_PREMIUM));
     }
 
@@ -120,6 +122,9 @@ public final class PatchesSettingsDialogTest {
         assertTrue(texts.contains(AppliedPatches.DISABLE_DYNAMIC_APP_ICON));
         assertTrue(texts.contains(AppliedPatches.DISABLE_FORCED_UPDATE));
         assertTrue(texts.contains(AppliedPatches.ENABLE_DEBUG_MODE));
+        for (NavigationTab tab : NavigationTab.values()) {
+            assertTrue(tab.name(), texts.contains(tab.patchName()));
+        }
     }
 
     @Test
@@ -129,7 +134,8 @@ public final class PatchesSettingsDialogTest {
 
         int previous = -1;
         for (String text : new String[] { "Learning", AppliedPatches.UNLOCK_PREMIUM,
-                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.UNLIMITED_RAMPUP_TIME, "App",
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.UNLIMITED_RAMPUP_TIME, "Navigation",
+                "Hide Quests", "Hide Leagues", "Hide Feed", "Hide Shop", "Hide Super", "App",
                 AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.DISABLE_FORCED_UPDATE,
                 AppliedPatches.ENABLE_DEBUG_MODE }) {
             int index = shown.indexOf(text + "\n", previous + 1);
@@ -178,6 +184,20 @@ public final class PatchesSettingsDialogTest {
         // then
         assertFalse(PatchSettings.isPremiumUnlocked());
         assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesNavigationSwitchWithoutAskingToRestart() {
+        // given
+        showDialog();
+
+        // when
+        clickText("Hide Leagues");
+
+        // then
+        assertTrue(NavigationTab.LEAGUES.isEnabled(this.activity));
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
     @Test

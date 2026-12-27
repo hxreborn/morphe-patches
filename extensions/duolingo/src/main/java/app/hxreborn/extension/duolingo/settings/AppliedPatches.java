@@ -41,8 +41,9 @@ public final class AppliedPatches {
 
     private static final List<String> KEYS = Collections
         .unmodifiableList(Arrays.asList("amoledDarkTheme", "disableDynamicAppIcon", "disableForcedUpdate",
-                "disableTracking", "enableDebugMode", "linearLessonProgress", "preventScreenshotDetection",
-                "skipAfterLessonPrompts", "skipCollectedPuzzlePieces", "unlimitedRampUpTime", "unlockPremium"));
+                "disableTracking", "enableDebugMode", "hideNavigationButtons", "linearLessonProgress",
+                "preventScreenshotDetection", "skipAfterLessonPrompts", "skipCollectedPuzzlePieces",
+                "unlimitedRampUpTime", "unlockPremium"));
 
     private AppliedPatches() {
     }

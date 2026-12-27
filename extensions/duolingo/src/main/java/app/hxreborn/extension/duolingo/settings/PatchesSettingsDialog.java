@@ -36,6 +36,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import app.hxreborn.extension.duolingo.PatchSettings;
+import app.hxreborn.extension.duolingo.navigation.NavigationTab;
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MenuConfirmation;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
@@ -90,6 +91,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
         for (PatchSetting patchSetting : PatchSetting.values()) {
             cards.addSwitch(patchSetting.section, patchSetting);
+        }
+        for (NavigationTab navigationTab : NavigationTab.values()) {
+            cards.addSwitch(SettingSection.NAVIGATION, navigationTab);
         }
         return createSectionedContent(cards.sections(), () -> confirmReset(PatchSettings::resetToDefaults));
     }
