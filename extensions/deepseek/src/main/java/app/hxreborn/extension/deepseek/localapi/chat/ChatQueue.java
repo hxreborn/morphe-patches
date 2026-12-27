@@ -32,8 +32,6 @@ public final class ChatQueue implements ChatService {
 
     private static final long DEFAULT_COOLDOWN_MS = 30_000L;
 
-    private static final long VERIFICATION_COOLDOWN_MS = 60_000L;
-
     private static final long MAX_COOLDOWN_MS = 600_000L;
 
     private static final long QUEUE_FULL_RETRY_MS = 5_000L;
@@ -221,8 +219,7 @@ public final class ChatQueue implements ChatService {
     }
 
     private void beginCooldown(ChatFailure failure, long nowMs) {
-        long defaultMs = (failure.kind == FailureKind.VERIFICATION_NEEDED) ? VERIFICATION_COOLDOWN_MS : this.cooldownMs;
-        long requestedMs = (failure.retryAfterMs > 0L) ? failure.retryAfterMs : defaultMs;
+        long requestedMs = (failure.retryAfterMs > 0L) ? failure.retryAfterMs : this.cooldownMs;
         this.cooldownKind = failure.kind;
         this.cooldownEndMs = nowMs + Math.min(requestedMs, MAX_COOLDOWN_MS);
         while (!this.waiting.isEmpty()) {
@@ -239,19 +236,13 @@ public final class ChatQueue implements ChatService {
     }
 
     private static String cooldownMessage(FailureKind kind) {
-        switch (kind) {
-            case RATE_LIMITED:
-                return "DeepSeek is limiting this account. Try again later.";
-            case VERIFICATION_NEEDED:
-                return "DeepSeek asks for a verification.";
-            default:
-                return "DeepSeek is busy. Try again later.";
-        }
+        return (kind == FailureKind.RATE_LIMITED) ? "DeepSeek is limiting this account. Try again later."
+                : "DeepSeek is busy. Try again later.";
     }
 
     private static boolean needsCooldown(ChatFailure failure) {
-        return failure != null && (failure.kind == FailureKind.RATE_LIMITED || failure.kind == FailureKind.UPSTREAM_BUSY
-                || failure.kind == FailureKind.VERIFICATION_NEEDED);
+        return failure != null
+                && (failure.kind == FailureKind.RATE_LIMITED || failure.kind == FailureKind.UPSTREAM_BUSY);
     }
 
     private static ChatFailure cancelledFailure() {

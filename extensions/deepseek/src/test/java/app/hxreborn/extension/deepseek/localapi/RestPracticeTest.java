@@ -48,7 +48,7 @@ public final class RestPracticeTest {
     public final Timeout timeout = new Timeout(30, TimeUnit.SECONDS);
 
     private final LocalApi api = new LocalApi(new ScriptedBackend(), () -> KEY, () -> 1_000_000L, (message) -> {
-    });
+    }, new UnsavedCaptchaHold());
 
     private int port;
 

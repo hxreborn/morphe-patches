@@ -1,3 +1,6 @@
+app/hxreborn/extension/deepseek/localapi/CaptchaGuard
+app/hxreborn/extension/deepseek/localapi/CaptchaHold
+app/hxreborn/extension/deepseek/localapi/CaptchaSink
 app/hxreborn/extension/deepseek/localapi/LocalApi
 app/hxreborn/extension/deepseek/localapi/LocalApi$1
 app/hxreborn/extension/deepseek/localapi/LocalApiEntry
@@ -18,7 +21,6 @@ app/hxreborn/extension/deepseek/localapi/chat/ChatFinish
 app/hxreborn/extension/deepseek/localapi/chat/ChatMessage
 app/hxreborn/extension/deepseek/localapi/chat/ChatModel
 app/hxreborn/extension/deepseek/localapi/chat/ChatQueue
-app/hxreborn/extension/deepseek/localapi/chat/ChatQueue$1
 app/hxreborn/extension/deepseek/localapi/chat/ChatReply
 app/hxreborn/extension/deepseek/localapi/chat/ChatRequest
 app/hxreborn/extension/deepseek/localapi/chat/ChatRole
@@ -158,6 +160,7 @@ app/hxreborn/extension/deepseek/localapi/settings/LocalApiSettings
 app/hxreborn/extension/deepseek/localapi/settings/MaskedKey
 app/hxreborn/extension/deepseek/localapi/settings/PortDialog
 app/hxreborn/extension/deepseek/localapi/settings/PortNumber
+app/hxreborn/extension/deepseek/localapi/settings/SavedCaptchaHold
 app/hxreborn/extension/deepseek/localapi/settings/StatusLine
 app/hxreborn/extension/deepseek/localapi/settings/StatusLine$1
 app/hxreborn/extension/deepseek/localapi/settings/StatusPolling

@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.concurrent.CountDownLatch;
 
 import app.hxreborn.extension.deepseek.localapi.LocalApi;
+import app.hxreborn.extension.deepseek.localapi.UnsavedCaptchaHold;
 import app.hxreborn.extension.deepseek.localapi.host.MockedApp;
 import app.hxreborn.extension.deepseek.localapi.openai.OpenAiRoutes;
 import app.hxreborn.extension.deepseek.localapi.server.HttpServer;
@@ -42,7 +43,8 @@ public final class MockDeepSeek {
         PromptLog prompts = new PromptLog();
         long keepAliveIntervalMs = Long.getLong("mock.keepAliveMs", OpenAiRoutes.KEEP_ALIVE_INTERVAL_MS);
         LocalApi api = new LocalApi(new MockedApp(prompts).backend(), () -> key,
-                () -> System.nanoTime() / MILLISECOND_NS, System.err::println, keepAliveIntervalMs);
+                () -> System.nanoTime() / MILLISECOND_NS, System.err::println, new UnsavedCaptchaHold(),
+                keepAliveIntervalMs);
         HttpServer control = new HttpServer((head) -> null, prompts, ServerLimits.defaults(), System.err::println);
         System.out.println("MOCK READY port=" + api.start(port) + " control=" + control.start(0));
         new CountDownLatch(1).await();

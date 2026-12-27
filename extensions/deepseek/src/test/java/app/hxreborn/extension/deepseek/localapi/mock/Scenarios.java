@@ -49,6 +49,8 @@ final class Scenarios {
 
     private static final String SIGNED_OUT = "{\"code\":40003,\"msg\":\"\",\"data\":null}";
 
+    private static final String CAPTCHA = "{\"code\":40303,\"msg\":\"\",\"data\":null}";
+
     private Scenarios() {
     }
 
@@ -94,6 +96,8 @@ final class Scenarios {
                 return AnswerStream.finished("```json\n{\"city\": \"Lisbon\"}\n```", TOKEN_CHARS);
             case "signed_out":
                 return SIGNED_OUT;
+            case "slow_captcha":
+                return CAPTCHA;
             case "failure":
             case "slow_failure":
                 return FAILED;

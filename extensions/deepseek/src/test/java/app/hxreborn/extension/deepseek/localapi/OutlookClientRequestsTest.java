@@ -68,7 +68,7 @@ public final class OutlookClientRequestsTest {
     private final ExecutorService clients = Executors.newCachedThreadPool();
 
     private final LocalApi api = new LocalApi(this.backend, () -> KEY, () -> CLOCK_MS, (message) -> {
-    });
+    }, new UnsavedCaptchaHold());
 
     private int port;
 
@@ -221,8 +221,10 @@ public final class OutlookClientRequestsTest {
         RawAnswer retry = exchange(this.outlook.summary());
 
         Assert.assertEquals(503, retry.status);
-        Assert.assertEquals("7", retry.header("Retry-After"));
-        Assert.assertEquals("DeepSeek asks for a verification. Open DeepSeek and send a message there, then try again.",
+        Assert.assertNull(retry.header("Retry-After"));
+        Assert.assertEquals(
+                "DeepSeek asks for a captcha, so Local API is paused. Open DeepSeek on the phone, "
+                        + "send a message, solve the captcha, then switch Local API off and on.",
                 retry.error().getString("message"));
         Assert.assertNull(this.backend.pollCall(0L));
     }

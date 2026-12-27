@@ -32,6 +32,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.Timeout;
 
+import app.hxreborn.extension.deepseek.localapi.chat.FailureKind;
 import app.hxreborn.extension.deepseek.localapi.server.RawClient;
 
 public final class WaitingStreamTest {
@@ -41,6 +42,8 @@ public final class WaitingStreamTest {
     private static final String KEEP_ALIVE = ": keep-alive\n\n";
 
     private static final String STREAM_END = "0\r\n\r\n";
+
+    private static final String CAPTCHA_CODE = "deepseek_verification_needed";
 
     private static final long KEEP_ALIVE_INTERVAL_MS = 50L;
 
@@ -53,8 +56,10 @@ public final class WaitingStreamTest {
 
     private final AtomicLong queueClockMs = new AtomicLong();
 
+    private final CaptchaHold hold = new UnsavedCaptchaHold();
+
     private final LocalApi api = new LocalApi(this.backend, () -> KEY, this.queueClockMs::get, (message) -> {
-    }, KEEP_ALIVE_INTERVAL_MS);
+    }, this.hold, KEEP_ALIVE_INTERVAL_MS);
 
     private int port;
 
@@ -104,6 +109,44 @@ public final class WaitingStreamTest {
             Assert.assertEquals(1, answer.events().size());
             Assert.assertTrue(answer.body, answer.events().get(0).contains("\"code\":\"timeout\""));
         }
+    }
+
+    @Test
+    public void endsWaitingStreamWithErrorEventAndPausesAfterCaptcha() throws Exception {
+        try (RawClient first = sendStreamRequest(); RawClient queued = waitBehind(first)) {
+            // given
+            ScriptedCall call = this.backend.awaitCall();
+            String waiting = queued.readUntil(KEEP_ALIVE);
+
+            // when
+            call.fail(FailureKind.VERIFICATION_NEEDED, 0L);
+
+            // then
+            String end = first.readUntil(STREAM_END);
+            Assert.assertTrue(end, end.contains(CAPTCHA_CODE));
+            Assert.assertFalse(end, end.contains("[DONE]"));
+            RawAnswer answer = RawAnswer.parse(waiting + queued.readUntil(STREAM_END));
+            Assert.assertEquals(1, answer.events().size());
+            Assert.assertTrue(answer.body, answer.events().get(0).contains(CAPTCHA_CODE));
+            Assert.assertTrue(this.hold.isPending());
+            Assert.assertNull(this.backend.pollCall(0L));
+        }
+    }
+
+    @Test
+    public void refusesStreamWithoutOpeningItWhilePaused() throws Exception {
+        this.hold.setPending(true);
+
+        try (RawClient refused = sendStreamRequest()) {
+            RawAnswer answer = RawAnswer.parse(refused.readUntil("}}"));
+
+            Assert.assertEquals(503, answer.status);
+            Assert.assertEquals("application/json; charset=utf-8", answer.header("Content-Type"));
+            Assert.assertEquals("false", answer.header("x-should-retry"));
+            Assert.assertNull(answer.header("Retry-After"));
+            Assert.assertEquals(CAPTCHA_CODE, answer.error().getString("code"));
+        }
+        Assert.assertNull(this.backend.pollCall(0L));
     }
 
     @Test

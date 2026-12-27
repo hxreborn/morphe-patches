@@ -65,9 +65,9 @@ public final class LocalApiLastFailureTest {
 
     private static final int UNREAD_DELTA_CHARACTERS = 1024 * 1024;
 
-    private static final List<FailureKind> RECORDED_KINDS = List.of(FailureKind.SIGNED_OUT,
-            FailureKind.VERIFICATION_NEEDED, FailureKind.NO_NETWORK, FailureKind.RATE_LIMITED,
-            FailureKind.UPSTREAM_BUSY, FailureKind.UPSTREAM_ERROR, FailureKind.TIMEOUT, FailureKind.UNAVAILABLE);
+    private static final List<FailureKind> RECORDED_KINDS = List.of(FailureKind.SIGNED_OUT, FailureKind.NO_NETWORK,
+            FailureKind.RATE_LIMITED, FailureKind.UPSTREAM_BUSY, FailureKind.UPSTREAM_ERROR, FailureKind.TIMEOUT,
+            FailureKind.UNAVAILABLE);
 
     private static final List<FailureKind> CLIENT_KINDS = List.of(FailureKind.INVALID_REQUEST,
             FailureKind.UNKNOWN_MODEL, FailureKind.QUEUE_FULL, FailureKind.CANCELLED);
@@ -81,8 +81,10 @@ public final class LocalApiLastFailureTest {
 
     private final ExecutorService clients = Executors.newCachedThreadPool();
 
+    private final CaptchaHold hold = new UnsavedCaptchaHold();
+
     private final LocalApi api = new LocalApi(this.backend, () -> KEY, this.clockMs::get, (message) -> {
-    });
+    }, this.hold);
 
     private int port;
 
@@ -136,6 +138,36 @@ public final class LocalApiLastFailureTest {
 
         Assert.assertEquals("Hello ", pending.get().message().getString("content"));
         Assert.assertTrue("The backend was not cancelled", call.awaitCancel());
+        Assert.assertNull(this.api.lastFailure());
+    }
+
+    @Test
+    public void clearsFailureAtFirstReasoning() throws Exception {
+        // given
+        failChat(FailureKind.NO_NETWORK);
+        Future<ApiAnswer> pending = postInBackground();
+        ScriptedCall call = this.backend.awaitCall();
+
+        // when
+        call.sink.reasoning("Hm");
+
+        // then
+        while (this.api.lastFailure() != null) {
+            Thread.sleep(CHECK_INTERVAL_MS);
+        }
+        call.fail(FailureKind.UPSTREAM_BUSY, 0L);
+        pending.get();
+        Assert.assertEquals(FailureKind.UPSTREAM_BUSY, this.api.lastFailure());
+    }
+
+    @Test
+    public void forgetsEarlierFailureAfterCaptcha() throws Exception {
+        failChat(FailureKind.NO_NETWORK);
+        failChat(FailureKind.VERIFICATION_NEEDED);
+        Assert.assertEquals(FailureKind.VERIFICATION_NEEDED, this.api.lastFailure());
+
+        this.hold.setPending(false);
+
         Assert.assertNull(this.api.lastFailure());
     }
 

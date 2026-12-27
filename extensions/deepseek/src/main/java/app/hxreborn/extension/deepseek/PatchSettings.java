@@ -132,6 +132,8 @@ public final class PatchSettings {
 
     public static final String LOCAL_API_OWNED_SESSIONS = "local_api_owned_sessions";
 
+    public static final String LOCAL_API_CAPTCHA_PENDING = "local_api_captcha_pending";
+
     public static final String PERSONAL_SETTINGS_OWNER = "personal_settings_owner";
 
     public static final String PERSONAL_FILES_FOLDER = "personal_files_folder";
@@ -231,6 +233,9 @@ public final class PatchSettings {
             if (value != null) {
                 editor.putString(key, value);
             }
+        }
+        if (saved.getBoolean(LOCAL_API_CAPTCHA_PENDING, false)) {
+            editor.putBoolean(LOCAL_API_CAPTCHA_PENDING, true);
         }
         return editor.commit();
     }

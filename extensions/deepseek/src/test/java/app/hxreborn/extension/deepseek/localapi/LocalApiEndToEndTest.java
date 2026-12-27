@@ -83,7 +83,8 @@ public final class LocalApiEndToEndTest {
 
     private final ExecutorService clients = Executors.newCachedThreadPool();
 
-    private final LocalApi api = new LocalApi(this.backend, () -> KEY, () -> CLOCK_MS, this.warnings::add);
+    private final LocalApi api = new LocalApi(this.backend, () -> KEY, () -> CLOCK_MS, this.warnings::add,
+            new UnsavedCaptchaHold());
 
     private int port;
 

@@ -71,8 +71,8 @@ final class StatusLine {
             case SIGNED_OUT:
                 return new StatusLine("signed_out", "Sign in to DeepSeek to answer requests");
             case VERIFICATION_NEEDED:
-                return new StatusLine("verification",
-                        "DeepSeek asks for a verification. Open a chat and send a message");
+                return new StatusLine("verification", "Paused: DeepSeek asks for a captcha. Send a message in a chat, "
+                        + "solve the captcha, then switch Local API off and on");
             case NO_NETWORK:
                 return new StatusLine("no_network", "No network");
             case RATE_LIMITED:

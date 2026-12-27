@@ -77,6 +77,9 @@ final class ObservedChat implements ChatService {
             case QUEUE_FULL:
             case CANCELLED:
                 break;
+            case VERIFICATION_NEEDED:
+                this.lastFailure = null;
+                break;
             default:
                 this.lastFailure = kind;
                 break;

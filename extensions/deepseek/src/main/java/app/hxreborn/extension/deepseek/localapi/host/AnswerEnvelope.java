@@ -87,6 +87,11 @@ final class AnswerEnvelope {
         return RefusalText.namesMissingSession(this.serverText);
     }
 
+    String codes() {
+        String codes = "DeepSeek code " + this.code;
+        return (this.bizCode != SUCCESS) ? codes + ", biz code " + this.bizCode : codes;
+    }
+
     FailureKind failureKind() {
         FailureKind kind = kindOfCodes();
         return (kind != null) ? kind : RefusalText.kindOf(this.serverText);

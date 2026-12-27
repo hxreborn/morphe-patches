@@ -292,6 +292,34 @@ public final class DeepSeekBackendTest {
     }
 
     @Test
+    public void logsTheCodeOfARefusal() throws InterruptedException {
+        assertRefusal(40303, FailureKind.VERIFICATION_NEEDED);
+
+        assertLogEndsWith(" (DeepSeek code 40303)");
+    }
+
+    @Test
+    public void logsTheBizCodeOfARefusal() throws InterruptedException {
+        this.host.answer(COMPLETION, () -> FakeResponse
+            .json("{\"code\":0,\"msg\":\"\",\"data\":{\"biz_code\":5,\"biz_msg\":\"private\",\"biz_data\":null}}"));
+
+        send(MODEL);
+
+        assertPrivateFailure(FailureKind.RATE_LIMITED);
+        assertLogEndsWith(" (DeepSeek code 0, biz code 5)");
+    }
+
+    @Test
+    public void logsTheHttpStatusOfARefusal() throws InterruptedException {
+        this.host.answer(COMPLETION, () -> FakeResponse.status(403));
+
+        send(MODEL);
+
+        assertPrivateFailure(FailureKind.VERIFICATION_NEEDED);
+        assertLogEndsWith(" (HTTP 403)");
+    }
+
+    @Test
     public void expiredSignInCodeIsSignedOut() throws InterruptedException {
         assertRefusal(40003, FailureKind.SIGNED_OUT);
     }
@@ -314,7 +342,7 @@ public final class DeepSeekBackendTest {
         send(MODEL);
 
         assertPrivateFailure(FailureKind.UPSTREAM_ERROR);
-        Assert.assertEquals("DeepSeek answered with HTTP status 503", this.sink.received.failure.getMessage());
+        Assert.assertEquals("DeepSeek refused the request (HTTP 503)", this.sink.received.failure.getMessage());
     }
 
     @Test
@@ -512,7 +540,13 @@ public final class DeepSeekBackendTest {
         RecordingSink reply = this.sink.awaitEnd();
         reply.assertFailed(kind);
         Assert.assertFalse(reply.failure.getMessage().contains("private"));
-        Assert.assertEquals(List.of("Local API request failed: " + kind), this.log.warnings);
+        Assert.assertEquals(List.of("Local API request failed: " + kind + ", " + reply.failure.getMessage()),
+                this.log.warnings);
+    }
+
+    private void assertLogEndsWith(String codes) {
+        String line = this.log.warnings.get(0);
+        Assert.assertTrue(line, line.endsWith(codes));
     }
 
     private void assertCalls(String... expected) {

@@ -33,7 +33,11 @@ public final class LocalApiSettings implements ApiKeySource {
     }
 
     boolean saveSwitch(boolean on) {
-        return (!on || createKeyIfMissing()) && PatchSettings.setEnabled(PatchSettings.LOCAL_API, on);
+        boolean saved = (!on || createKeyIfMissing()) && PatchSettings.setEnabled(PatchSettings.LOCAL_API, on);
+        if (saved && on) {
+            new SavedCaptchaHold().setPending(false);
+        }
+        return saved;
     }
 
     public int port() {

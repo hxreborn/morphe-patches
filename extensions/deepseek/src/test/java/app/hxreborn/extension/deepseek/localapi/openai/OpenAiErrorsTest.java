@@ -54,15 +54,16 @@ public final class OpenAiErrorsTest {
     @Test
     public void givesTemporaryFailureWithoutDelayDefaultRetryAfter() {
         for (FailureKind kind : List.of(FailureKind.RATE_LIMITED, FailureKind.QUEUE_FULL, FailureKind.UPSTREAM_BUSY,
-                FailureKind.VERIFICATION_NEEDED, FailureKind.NO_NETWORK, FailureKind.UNAVAILABLE)) {
+                FailureKind.NO_NETWORK, FailureKind.UNAVAILABLE)) {
             Assert.assertEquals(kind.name(), "30", retryAfter(kind, 0L));
         }
     }
 
     @Test
     public void omitsRetryAfterWhereWaitingDoesNotHelp() {
-        for (FailureKind kind : List.of(FailureKind.SIGNED_OUT, FailureKind.INVALID_REQUEST, FailureKind.UNKNOWN_MODEL,
-                FailureKind.UPSTREAM_ERROR, FailureKind.TIMEOUT)) {
+        for (FailureKind kind : List.of(FailureKind.SIGNED_OUT, FailureKind.VERIFICATION_NEEDED,
+                FailureKind.INVALID_REQUEST, FailureKind.UNKNOWN_MODEL, FailureKind.UPSTREAM_ERROR,
+                FailureKind.TIMEOUT)) {
             Assert.assertNull(kind.name(), retryAfter(kind, 0L));
         }
     }

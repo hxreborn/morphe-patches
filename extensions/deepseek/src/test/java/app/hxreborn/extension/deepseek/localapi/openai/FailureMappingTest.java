@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Map;
+import java.util.Set;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -43,7 +44,11 @@ public final class FailureMappingTest {
 
     private static final Map<FailureKind, String> FIXED_MESSAGES = Map.of(FailureKind.SIGNED_OUT,
             "DeepSeek is signed out on this phone. Open DeepSeek and sign in.", FailureKind.VERIFICATION_NEEDED,
-            "DeepSeek asks for a verification. Open DeepSeek and send a message there, then try again.");
+            "DeepSeek asks for a captcha, so Local API is paused. Open DeepSeek on the phone, "
+                    + "send a message, solve the captcha, then switch Local API off and on.");
+
+    private static final Set<FailureKind> NEVER_RETRIED = Set.of(FailureKind.SIGNED_OUT,
+            FailureKind.VERIFICATION_NEEDED);
 
     private final FakeChatService chat = new FakeChatService();
 
@@ -134,7 +139,7 @@ public final class FailureMappingTest {
 
     private void assertHttpError() throws JSONException {
         Assert.assertEquals(this.status, this.exchange.response.status);
-        Assert.assertEquals((this.kind != FailureKind.SIGNED_OUT) ? "2" : null,
+        Assert.assertEquals(NEVER_RETRIED.contains(this.kind) ? null : "2",
                 this.exchange.response.headers.get("Retry-After"));
         assertError(this.exchange.error());
     }

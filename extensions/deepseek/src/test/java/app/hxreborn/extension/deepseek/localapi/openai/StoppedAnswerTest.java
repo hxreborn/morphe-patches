@@ -115,18 +115,20 @@ public final class StoppedAnswerTest {
     }
 
     private void finish(FinishReason reason, String body, String... deltas) throws IOException {
-        for (String delta : deltas) {
-            this.chat.reply.then(ChatEvent.text(delta));
-        }
+        script(deltas);
         this.chat.reply.then(ChatEvent.finished(new ChatFinish(reason, null)));
         RouteCalls.complete(this.chat, this.exchange, body);
     }
 
     private void send(String body, String... deltas) throws IOException {
+        script(deltas);
+        RouteCalls.complete(this.chat, this.exchange, body);
+    }
+
+    private void script(String... deltas) {
         for (String delta : deltas) {
             this.chat.reply.then(ChatEvent.text(delta));
         }
-        RouteCalls.complete(this.chat, this.exchange, body);
     }
 
     private void assertWhole(String content, String finishReason) throws JSONException {

@@ -20,7 +20,11 @@
  */
 package app.hxreborn.extension.deepseek.localapi.settings;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Proxy;
+
 import android.content.Context;
+import android.content.SharedPreferences;
 
 import org.junit.After;
 import org.junit.Assert;
@@ -41,6 +45,8 @@ public final class LocalApiSettingsTest {
 
     private final LocalApiSettings settings = new LocalApiSettings();
 
+    private final SavedCaptchaHold captchaHold = new SavedCaptchaHold();
+
     @Before
     public void initializeSettings() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
@@ -48,11 +54,7 @@ public final class LocalApiSettingsTest {
 
     @After
     public void clearPreferences() {
-        RuntimeEnvironment.getApplication()
-            .getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .clear()
-            .commit();
+        preferences().edit().clear().commit();
     }
 
     @Test
@@ -100,6 +102,75 @@ public final class LocalApiSettingsTest {
         PatchSettings.resetToDefaults();
 
         Assert.assertFalse(this.settings.isSwitchedOn());
+    }
+
+    @Test
+    public void endsTheCaptchaPauseWhenSwitchedOn() {
+        this.captchaHold.setPending(true);
+
+        Assert.assertTrue(this.settings.saveSwitch(true));
+
+        Assert.assertFalse(this.captchaHold.isPending());
+    }
+
+    @Test
+    public void keepsTheCaptchaPauseWhenSwitchedOff() {
+        this.captchaHold.setPending(true);
+
+        Assert.assertTrue(this.settings.saveSwitch(false));
+
+        Assert.assertTrue(this.captchaHold.isPending());
+    }
+
+    @Test
+    public void keepsTheCaptchaPauseWhenTheSwitchIsNotSaved() throws ReflectiveOperationException {
+        // given
+        this.settings.createKeyIfMissing();
+        this.captchaHold.setPending(true);
+        refuseToSave(PatchSettings.LOCAL_API);
+
+        // when
+        boolean saved = this.settings.saveSwitch(true);
+
+        // then
+        Assert.assertFalse(saved);
+        Assert.assertTrue(this.captchaHold.isPending());
+    }
+
+    @Test
+    public void keepsTheCaptchaPauseAfterResettingToDefaults() {
+        this.captchaHold.setPending(true);
+
+        Assert.assertTrue(PatchSettings.resetToDefaults());
+
+        Assert.assertTrue(this.captchaHold.isPending());
+    }
+
+    @Test
+    public void startsNoCaptchaPauseByResettingToDefaults() {
+        Assert.assertTrue(PatchSettings.resetToDefaults());
+
+        Assert.assertFalse(this.captchaHold.isPending());
+    }
+
+    private static void refuseToSave(String refusedKey) throws ReflectiveOperationException {
+        SharedPreferences saved = preferences();
+        ClassLoader loader = LocalApiSettingsTest.class.getClassLoader();
+        Object refusingEditor = Proxy.newProxyInstance(loader, new Class<?>[] { SharedPreferences.Editor.class },
+                (proxy, method, args) -> method.getName().equals("commit") ? (Object) false : proxy);
+        Object editor = Proxy.newProxyInstance(loader, new Class<?>[] { SharedPreferences.Editor.class },
+                (proxy, method, args) -> (args != null && refusedKey.equals(args[0])) ? refusingEditor
+                        : method.invoke(saved.edit(), args));
+        Object refusing = Proxy.newProxyInstance(loader, new Class<?>[] { SharedPreferences.class },
+                (proxy, method, args) -> method.getName().equals("edit") ? editor : method.invoke(saved, args));
+        Field field = PatchSettings.class.getDeclaredField("preferences");
+        field.setAccessible(true);
+        field.set(null, refusing);
+    }
+
+    private static SharedPreferences preferences() {
+        return RuntimeEnvironment.getApplication()
+            .getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
     @Test

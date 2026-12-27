@@ -276,7 +276,7 @@
   <string name="hx_deepseek_local_api_status_may_stop">Android stopped it in the background. Open DeepSeek to start it again</string>
   <string name="hx_deepseek_local_api_status_failed">Couldn\'t start</string>
   <string name="hx_deepseek_local_api_status_signed_out">Sign in to DeepSeek to answer requests</string>
-  <string name="hx_deepseek_local_api_status_verification">DeepSeek asks for a verification. Open a chat and send a message</string>
+  <string name="hx_deepseek_local_api_status_verification">Paused: DeepSeek asks for a captcha. Open a chat, send a message and solve it, then switch Local API off and on</string>
   <string name="hx_deepseek_local_api_status_no_network">No network</string>
   <string name="hx_deepseek_local_api_status_rate_limited">DeepSeek is limiting this account. Try again later</string>
   <string name="hx_deepseek_local_api_status_busy">DeepSeek\'s server is busy</string>

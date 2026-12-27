@@ -60,7 +60,7 @@ public final class LocalApiToolCallsTest {
     private final ExecutorService clients = Executors.newCachedThreadPool();
 
     private final LocalApi api = new LocalApi(this.backend, () -> KEY, () -> 1_000_000L, (warning) -> {
-    });
+    }, new UnsavedCaptchaHold());
 
     private ApiClient client;
 

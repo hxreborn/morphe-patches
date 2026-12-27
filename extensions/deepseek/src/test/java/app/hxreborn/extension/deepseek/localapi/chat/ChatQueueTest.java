@@ -48,8 +48,6 @@ public class ChatQueueTest {
 
     private static final long COOLDOWN_MS = 30_000L;
 
-    private static final long VERIFICATION_COOLDOWN_MS = 60_000L;
-
     private static final long DEFAULT_MAX_WAIT_MS = 60_000L;
 
     private static final long MAX_COOLDOWN_MS = 600_000L;
@@ -380,30 +378,9 @@ public class ChatQueueTest {
     }
 
     @Test
-    public void pausesForAMinuteWhileDeepSeekAsksForVerification() throws Exception {
-        open("a");
-        this.backend.call(0).fail(FailureKind.VERIFICATION_NEEDED, 0L);
-
-        ChatFailure failure = next(open("b")).failure;
-
-        Assert.assertEquals(FailureKind.VERIFICATION_NEEDED, failure.kind);
-        Assert.assertEquals(VERIFICATION_COOLDOWN_MS, failure.retryAfterMs);
-        Assert.assertEquals(List.of("a"), this.backend.sentModels());
-    }
-
-    @Test
-    public void usesTheTimeGivenWithAVerificationFailure() throws Exception {
+    public void leavesTheVerificationPauseToTheBackend() {
         open("a");
         this.backend.call(0).fail(FailureKind.VERIFICATION_NEEDED, 10_000L);
-
-        Assert.assertEquals(10_000L, next(open("b")).failure.retryAfterMs);
-    }
-
-    @Test
-    public void acceptsRequestsAfterTheVerificationPause() {
-        open("a");
-        this.backend.call(0).fail(FailureKind.VERIFICATION_NEEDED, 0L);
-        this.clock.advance(VERIFICATION_COOLDOWN_MS);
 
         open("b");
 

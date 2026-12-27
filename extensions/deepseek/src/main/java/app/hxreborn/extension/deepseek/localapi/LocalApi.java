@@ -40,17 +40,21 @@ public final class LocalApi {
 
     private final AccessGate gate;
 
+    private final CaptchaHold captchaHold;
+
     private final ObservedChat chat;
 
     private final HttpServer server;
 
-    public LocalApi(ChatBackend backend, ApiKeySource keys, ChatClock clock, ServerLog log) {
-        this(backend, keys, clock, log, OpenAiRoutes.KEEP_ALIVE_INTERVAL_MS);
+    public LocalApi(ChatBackend backend, ApiKeySource keys, ChatClock clock, ServerLog log, CaptchaHold captchaHold) {
+        this(backend, keys, clock, log, captchaHold, OpenAiRoutes.KEEP_ALIVE_INTERVAL_MS);
     }
 
-    public LocalApi(ChatBackend backend, ApiKeySource keys, ChatClock clock, ServerLog log, long keepAliveIntervalMs) {
+    public LocalApi(ChatBackend backend, ApiKeySource keys, ChatClock clock, ServerLog log, CaptchaHold captchaHold,
+            long keepAliveIntervalMs) {
         this.gate = new AccessGate(keys);
-        this.chat = new ObservedChat(new ChatQueue(backend, clock));
+        this.captchaHold = captchaHold;
+        this.chat = new ObservedChat(new ChatQueue(new CaptchaGuard(backend, captchaHold), clock));
         this.server = new HttpServer(this::refusalOf, new OpenAiRoutes(this.chat, keepAliveIntervalMs),
                 ServerLimits.defaults(), log);
     }
@@ -72,7 +76,7 @@ public final class LocalApi {
     }
 
     public FailureKind lastFailure() {
-        return this.chat.lastFailure();
+        return this.captchaHold.isPending() ? FailureKind.VERIFICATION_NEEDED : this.chat.lastFailure();
     }
 
     private HttpResponse refusalOf(HttpRequest head) {

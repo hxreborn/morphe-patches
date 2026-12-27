@@ -43,8 +43,8 @@ public final class OpenAiErrors {
 
     private static final String SIGNED_OUT_MESSAGE = "DeepSeek is signed out on this phone. Open DeepSeek and sign in.";
 
-    private static final String VERIFICATION_MESSAGE = "DeepSeek asks for a verification. "
-            + "Open DeepSeek and send a message there, then try again.";
+    private static final String VERIFICATION_MESSAGE = "DeepSeek asks for a captcha, so Local API is paused. Open "
+            + "DeepSeek on the phone, send a message, solve the captcha, then switch Local API off and on.";
 
     private static final long SECOND_MS = 1000L;
 
@@ -108,11 +108,15 @@ public final class OpenAiErrors {
     }
 
     private static boolean canRetryHelp(FailureKind kind) {
-        return kind != FailureKind.SIGNED_OUT && kind != FailureKind.VERIFICATION_NEEDED && kind != FailureKind.TIMEOUT;
+        return !needsUser(kind) && kind != FailureKind.TIMEOUT;
+    }
+
+    private static boolean needsUser(FailureKind kind) {
+        return kind == FailureKind.SIGNED_OUT || kind == FailureKind.VERIFICATION_NEEDED;
     }
 
     private static long retryAfterMs(ChatFailure failure, int status) {
-        if (failure.kind == FailureKind.SIGNED_OUT) {
+        if (needsUser(failure.kind)) {
             return 0L;
         }
         boolean temporary = status == HttpStatus.TOO_MANY_REQUESTS || status == HttpStatus.UNAVAILABLE;

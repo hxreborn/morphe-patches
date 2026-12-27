@@ -38,16 +38,24 @@ final class UpstreamFailure {
         return new ChatFailure(kind, message(kind));
     }
 
+    static ChatFailure of(FailureKind kind, String codes) {
+        return new ChatFailure(kind, message(kind) + " (" + codes + ")");
+    }
+
     static ChatFailure ofHttpStatus(int status) {
+        return of(kindOfHttpStatus(status), "HTTP " + status);
+    }
+
+    private static FailureKind kindOfHttpStatus(int status) {
         switch (status) {
             case UNAUTHORIZED:
-                return of(FailureKind.SIGNED_OUT);
+                return FailureKind.SIGNED_OUT;
             case FORBIDDEN:
-                return of(FailureKind.VERIFICATION_NEEDED);
+                return FailureKind.VERIFICATION_NEEDED;
             case TOO_MANY_REQUESTS:
-                return of(FailureKind.RATE_LIMITED);
+                return FailureKind.RATE_LIMITED;
             default:
-                return new ChatFailure(FailureKind.UPSTREAM_ERROR, "DeepSeek answered with HTTP status " + status);
+                return FailureKind.UPSTREAM_ERROR;
         }
     }
 

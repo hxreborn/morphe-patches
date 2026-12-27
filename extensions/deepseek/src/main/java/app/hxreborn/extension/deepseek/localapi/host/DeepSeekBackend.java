@@ -89,7 +89,7 @@ public final class DeepSeekBackend implements ChatBackend {
         } else if (failure.kind == FailureKind.CANCELLED) {
             this.log.info("Local API request was cancelled");
         } else {
-            this.log.warn("Local API request failed: " + failure.kind);
+            this.log.warn("Local API request failed: " + failure.kind + ", " + failure.getMessage());
         }
         outcome.deliver();
     }

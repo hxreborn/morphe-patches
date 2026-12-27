@@ -92,7 +92,7 @@ final class DeepSeekApi {
     }
 
     static ChatFailure refusal(AnswerEnvelope answer) {
-        return UpstreamFailure.of(answer.failureKind());
+        return UpstreamFailure.of(answer.failureKind(), answer.codes());
     }
 
     private AnswerEnvelope post(String path, String json) throws Exception {

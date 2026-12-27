@@ -100,7 +100,9 @@ public final class StatusLineTest {
 
     @Test
     public void asksToPassTheCheckAfterAVerificationFailure() {
-        Assert.assertEquals("DeepSeek asks for a verification. Open a chat and send a message",
+        Assert.assertEquals(
+                "Paused: DeepSeek asks for a captcha. Send a message in a chat, solve the captcha, "
+                        + "then switch Local API off and on",
                 text(line(ServerState.LISTENING, FailureKind.VERIFICATION_NEEDED)));
     }
 

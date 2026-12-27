@@ -33,6 +33,7 @@ import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.deepseek.localapi.LocalApi;
 import app.hxreborn.extension.deepseek.localapi.chat.ChatBackend;
 import app.hxreborn.extension.deepseek.localapi.settings.LocalApiSettings;
+import app.hxreborn.extension.deepseek.localapi.settings.SavedCaptchaHold;
 
 public final class LocalApiRunner implements LocalApiControl {
 
@@ -68,7 +69,7 @@ public final class LocalApiRunner implements LocalApiControl {
         this.context = context;
         this.backend = new AwakeBackend(backend, () -> RequestWakeLock.acquire(context));
         this.api = new LocalApi(this.backend, this.settings, SystemClock::elapsedRealtime,
-                (message) -> Log.w(PatchSettings.LOG_TAG, message));
+                (message) -> Log.w(PatchSettings.LOG_TAG, message), new SavedCaptchaHold());
         HandlerThread thread = new HandlerThread("hx-local-api-control");
         thread.start();
         this.worker = new Handler(thread.getLooper());
