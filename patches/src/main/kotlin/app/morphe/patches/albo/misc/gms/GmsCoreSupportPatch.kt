@@ -11,4 +11,4 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatchFor
 
 @Suppress("unused")
-val gmsCoreSupportPatch = gmsCoreSupportPatchFor(AppCompatibilities.ALBO)
+val gmsCoreSupportPatch = gmsCoreSupportPatchFor(AppCompatibilities.ALBO, default = true)

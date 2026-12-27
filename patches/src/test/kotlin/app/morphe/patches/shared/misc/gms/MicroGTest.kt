@@ -10,6 +10,7 @@ package app.morphe.patches.shared.misc.gms
 import app.morphe.patcher.patch.OptionException
 import app.morphe.patcher.patch.Patch
 import app.morphe.patches.BundlePatches
+import app.morphe.patches.albo.misc.gms.gmsCoreSupportPatch as alboGmsCoreSupportPatch
 import app.morphe.patches.aloa.misc.gms.gmsCoreSupportPatch as aloaGmsCoreSupportPatch
 import app.morphe.patches.clevertanken.misc.gms.gmsCoreSupportPatch as cleverTankenGmsCoreSupportPatch
 import app.morphe.patches.elements
@@ -72,8 +73,9 @@ internal class MicroGTest {
     }
 
     @Test
-    fun `is on by default in Aloa where Google is the only sign-in`() {
+    fun `is on by default in Aloa and Albo where an account needs Google`() {
         assertTrue(aloaGmsCoreSupportPatch.default)
+        assertTrue(alboGmsCoreSupportPatch.default)
     }
 
     @Test
