@@ -74,4 +74,41 @@ public final class NotesActivityTest {
         Assert.assertNull(intent.getComponent());
     }
 
+    @Test
+    public void searchLowercasesNonAsciiCapitals() {
+        Assert.assertEquals("élan*", NotesActivity.matchExpression("Élan"));
+        Assert.assertEquals("война*", NotesActivity.matchExpression("Война"));
+    }
+
+    @Test
+    public void searchKeepsPlainWords() {
+        Assert.assertEquals("quiet river*", NotesActivity.matchExpression("quiet river"));
+    }
+
+    @Test
+    public void searchSplitsWordsAtHyphens() {
+        Assert.assertEquals("well known*", NotesActivity.matchExpression("well-known"));
+        Assert.assertEquals("known*", NotesActivity.matchExpression("-known"));
+    }
+
+    @Test
+    public void searchSplitsWordsAtQuotes() {
+        Assert.assertEquals("quiet river*", NotesActivity.matchExpression("\"quiet\" river\""));
+    }
+
+    @Test
+    public void searchKeepsNonAsciiPunctuationInsideWords() {
+        Assert.assertEquals("don\u2019t*", NotesActivity.matchExpression("don\u2019t"));
+    }
+
+    @Test
+    public void searchTreatsOperatorsAsWords() {
+        Assert.assertEquals("ships or river*", NotesActivity.matchExpression("ships OR river"));
+    }
+
+    @Test
+    public void searchWithoutWordsHasNoExpression() {
+        Assert.assertEquals("", NotesActivity.matchExpression("- \""));
+    }
+
 }
