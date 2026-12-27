@@ -33,6 +33,7 @@ import android.widget.TextView;
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 import app.hxreborn.extension.shared.torrent.TorrentSettingsStyle;
 import app.hxreborn.extension.utorrent.PatchSettings;
+import app.hxreborn.extension.utorrent.theme.AmoledTheme;
 
 @SuppressWarnings("unused")
 public final class PatchesMenu {
@@ -54,7 +55,8 @@ public final class PatchesMenu {
 
     public static void attach(Activity activity) {
         PatchSettings.initialize(activity);
-        TorrentSettingsStyle style = new TorrentSettingsStyle(activity, PatchSettings.isDark(activity), 0);
+        TorrentSettingsStyle style = new TorrentSettingsStyle(activity, PatchSettings.isDark(activity),
+                AmoledTheme.resourceId(TorrentSettingsStyle.darkBackgroundId()));
         View existing = activity.getWindow().getDecorView().findViewWithTag(ROW_TAG);
         if (existing instanceof LinearLayout row) {
             ((TextView) row.getChildAt(0)).setTextColor(style.secondaryText);
