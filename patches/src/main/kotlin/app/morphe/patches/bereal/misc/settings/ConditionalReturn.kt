@@ -9,11 +9,10 @@ package app.morphe.patches.bereal.misc.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import app.morphe.patcher.util.writeRegister
+import app.morphe.patches.shared.misc.smali.argumentRegister
 
 internal fun MutableMethod.returnEarlyWhen(check: String, returnsNull: Boolean = false) {
     val returnInstructions = if (returnsNull) {
@@ -34,11 +33,8 @@ internal fun MutableMethod.returnEarlyWhen(check: String, returnsNull: Boolean =
 }
 
 internal fun MutableMethod.filterRegisterAfter(index: Int, body: (register: Int) -> String) {
-    val register = when (val construction = getInstruction(index)) {
-        is FiveRegisterInstruction -> construction.registerC
-        is RegisterRangeInstruction -> construction.startRegister
-        else -> throw PatchException("Unexpected constructor call: ${construction.opcode}")
-    }
+    val instruction = getInstruction(index)
+    val register = instruction.writeRegister ?: instruction.argumentRegister(0)
     addInstructions(
         index + 1,
         body(register),

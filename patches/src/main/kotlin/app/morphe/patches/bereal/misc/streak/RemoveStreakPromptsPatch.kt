@@ -15,10 +15,11 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
 import app.morphe.patches.bereal.misc.settings.filterRegisterAfter
+import app.morphe.patches.bereal.misc.settings.instructionMatch
 import app.morphe.patches.bereal.misc.settings.markFeaturePatched
-import app.morphe.patches.bereal.misc.settings.returnEarlyWhen
 import app.morphe.patches.bereal.misc.settings.settingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 
 private const val EXTENSION_CLASS = "${BEREAL_EXTENSION_PACKAGE}streak/StreakPrompts;"
@@ -35,7 +36,7 @@ val removeStreakPromptsPatch: Patch = patch(
         markFeaturePatched(EXTENSION_CLASS, removeStreakPromptsPatch)
 
         replaceComebackOffer()
-        if (ComebackHomeBannerToStringFingerprint.matchOrNull() != null) ignoreStoredComebackOffer()
+        if (ComebackHomeBannerToStringFingerprint.matchOrNull() != null) hideStoredComebackOffer()
         returnNotEligible(StreakSaveOfferEligibleToStringFingerprint.match().classDef)
     }
 }
@@ -75,9 +76,22 @@ private fun replaceComebackOffer() {
     }
 }
 
-private fun ignoreStoredComebackOffer() {
+private fun hideStoredComebackOffer() {
     val serialized = SerializedComebackOfferToStringFingerprint.match().classDef.type
     val stored = StoredComebackOfferToStringFingerprint.match().classDef.type
-    readStoredComebackOfferFingerprint(serialized, stored).method
-        .returnEarlyWhen("$EXTENSION_CLASS->removed()Z", returnsNull = true)
+    val conversion = storedComebackOfferConversionFingerprint(serialized, stored).method
+    val reads = listOf(
+        storedComebackOfferFlowFingerprint(conversion).match(),
+        storedComebackOfferReadFingerprint(conversion).match(),
+    )
+    for (read in reads) {
+        read.method.filterRegisterAfter(read.instructionMatch(Opcode.MOVE_RESULT_OBJECT).index) { offer ->
+            """
+                invoke-static { }, $EXTENSION_CLASS->removed()Z
+                move-result t0
+                if-eqz t0, :keep
+                const/16 v$offer, 0x0
+            """
+        }
+    }
 }

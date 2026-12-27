@@ -68,9 +68,10 @@ public final class WishlistSyncTest {
     private WishlistStore store;
 
     @Before
-    public void openStore() {
+    public void openStore() throws JSONException {
         this.context = RuntimeEnvironment.getApplication();
         this.store = new WishlistStore(this.context);
+        this.store.selectList(LIST);
     }
 
     @After
@@ -622,6 +623,39 @@ public final class WishlistSyncTest {
         // then
         assertEquals(SyncStatus.STOPPED, this.listener.result.status);
         assertNull(this.reader.listener);
+    }
+
+    @Test
+    public void listDeselectedDuringTheReadIsNotSavedAgain() throws JSONException {
+        // given
+        this.reader.next = null;
+        create(LIST, ADD_ONLY).start();
+        this.store.deselectList();
+
+        // when
+        this.reader.listener.onRead(read(item("A1")));
+
+        // then
+        assertEquals(SyncStatus.STOPPED, this.listener.result.status);
+        assertNull(this.store.list());
+        assertNull(this.store.lastSync());
+    }
+
+    @Test
+    public void listDeselectedDuringAnImportStopsTheNextBatch() {
+        // given
+        this.server.holdImports = true;
+        this.reader.next = read(items(30));
+        create(LIST, ADD_ONLY).start();
+        this.store.deselectList();
+
+        // when
+        this.server.release();
+
+        // then
+        assertEquals(SyncStatus.STOPPED, this.listener.result.status);
+        assertEquals(20, this.listener.result.added);
+        assertEquals(1, this.server.arguments("importProducts").size());
     }
 
     @Test

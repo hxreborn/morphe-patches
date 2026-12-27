@@ -15,7 +15,7 @@ import app.morphe.patches.duolingo.misc.settings.markPatchApplied
 import app.morphe.patches.duolingo.misc.settings.patchesSettingsPatch
 import app.morphe.patches.duolingo.shared.integrity.disableLoginIntegrityPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 @Suppress("unused")
 val linearLessonProgressPatch: Patch = patch(
@@ -42,8 +42,11 @@ val linearLessonProgressPatch: Patch = patch(
             """,
         )
 
-        val addBarHeight = AnimatedBarPercentFingerprint.instructionMatches.single()
-        val headStartRegister = addBarHeight.getInstruction<TwoRegisterInstruction>().registerA
-        AnimatedBarPercentFingerprint.method.addInstruction(addBarHeight.index, "const/4 v$headStartRegister, 0x0")
+        val (headStart, barHeightToFloat) = AnimatedBarPercentFingerprint.instructionMatches
+        val headStartRegister = headStart.getInstruction<OneRegisterInstruction>().registerA
+        AnimatedBarPercentFingerprint.method.addInstruction(
+            barHeightToFloat.index + 1,
+            "const/4 v$headStartRegister, 0x0",
+        )
     }
 }

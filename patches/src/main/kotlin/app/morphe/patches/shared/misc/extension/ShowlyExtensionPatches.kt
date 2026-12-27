@@ -23,3 +23,8 @@ internal val showlySettingsExtensionPatch = patch {
     )
     extendWithLicensed("extensions/hxreborn/showly-settings.mpe")
 }
+
+internal val showlyBackupExtensionPatch = patch {
+    dependsOn(sharedDimensionsExtensionPatch, sharedDocumentPickerExtensionPatch, sharedStreamsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/showly-backup.mpe")
+}

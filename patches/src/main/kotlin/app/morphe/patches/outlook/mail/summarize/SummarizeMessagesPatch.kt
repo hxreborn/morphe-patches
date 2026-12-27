@@ -469,6 +469,7 @@ val summarizeMessagesPatch: Patch = patch(
             )
         }
         forwardStub(PATCHES_SETTINGS_DIALOG, "addProviderRows", PROVIDER_ROWS)
+        forwardStub(PATCHES_SETTINGS_DIALOG, "resetProviderSettings", PROVIDER_ROWS, "resetToDefaults")
 
         val actionSelected = MessageActionSelectedFingerprint.match()
         val (activityCall, dismissCall) = actionSelected.instructionMatches

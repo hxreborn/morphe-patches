@@ -33,7 +33,7 @@ jobs:
           path: assets
 
       - name: Generate banner
-        run: python3 .github/scripts/generate_banner.py assets
+        run: python3 .github/scripts/readme/generate_banner.py assets
 
       - name: Replace the assets branch with one commit
         working-directory: assets

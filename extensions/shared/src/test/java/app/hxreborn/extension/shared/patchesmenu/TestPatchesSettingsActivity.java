@@ -48,6 +48,8 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
 
     public boolean largeTopAppBar;
 
+    boolean sectioned;
+
     String resetDeletions;
 
     int confirmationTheme;
@@ -57,6 +59,8 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
     int restarts;
 
     private static final int CONTENT_BOTTOM_PADDING_DP = 24;
+
+    private static final int ROWS_PER_SECTION = 6;
 
     @Override
     protected boolean showScreenOnCreate() {
@@ -73,6 +77,9 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
 
     @Override
     protected View createContent() {
+        if (this.sectioned) {
+            return createSections();
+        }
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(style().dp(app.hxreborn.extension.shared.patchesmenu.SettingsStyle.SCREEN_INSET_DP), 0,
@@ -103,6 +110,15 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
         PageRoutes.opener(pages.getChildAt(0), "test");
         addSection(column, "Pages", pages);
         return column;
+    }
+
+    private View createSections() {
+        SectionCards<TestSection> cards = new SectionCards<>(this, TestSection.class);
+        for (int index = 0; index < ROWS_PER_SECTION; index++) {
+            cards.addSwitch(TestSection.CHATS, new TestSwitch("Chat option " + index, true));
+            cards.addSwitch(TestSection.PRIVACY, new TestSwitch("Privacy option " + index, true));
+        }
+        return createSectionedContent(cards.sections(), this::confirmReset);
     }
 
     private void openTestPage() {

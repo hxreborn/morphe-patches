@@ -132,7 +132,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         addFilterDealsRow(cards.card(PepperSection.FEED), this, () -> refreshContent(this.scroll));
         addNavigationSection(cards.card(PepperSection.INTERFACE), this);
         return createSectionedContent(cards.sections(),
-                () -> confirm(MenuConfirmation.reset(this.activity, this::resetToDefaults)));
+                () -> confirm(MenuConfirmation.reset(this, this::resetToDefaults)));
     }
 
     @Override

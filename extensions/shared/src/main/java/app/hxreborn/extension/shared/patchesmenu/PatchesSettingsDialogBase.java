@@ -192,7 +192,7 @@ public abstract class PatchesSettingsDialogBase implements PatchesMenuScreen {
     }
 
     protected final void confirmReset(Runnable reset, Runnable refresh, Runnable afterReset) {
-        showConfirmation(MenuConfirmation.reset(this.activity, () -> {
+        showConfirmation(MenuConfirmation.reset(this, () -> {
             reset.run();
             refresh.run();
             if (afterReset != null) {

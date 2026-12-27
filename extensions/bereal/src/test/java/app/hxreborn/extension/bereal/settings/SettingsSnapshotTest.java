@@ -57,7 +57,7 @@ public final class SettingsSnapshotTest {
         DownloadFolder.choose(resolver(), PICKED_FOLDER);
 
         // when
-        snapshot.restore(resolver());
+        snapshot.restore(RuntimeEnvironment.getApplication());
 
         // then
         assertEquals(0, resolver().getPersistedUriPermissions().size());

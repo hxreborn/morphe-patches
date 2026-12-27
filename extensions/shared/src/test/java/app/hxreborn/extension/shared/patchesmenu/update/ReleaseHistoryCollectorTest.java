@@ -23,6 +23,7 @@ package app.hxreborn.extension.shared.patchesmenu.update;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -38,6 +39,9 @@ public class ReleaseHistoryCollectorTest {
     private static final String STABLE_AND_DEV = "changelog-1.95.0.txt";
 
     private static final String DEV_ONLY = "changelog-excerpt.txt";
+
+    private static final String[] SIBLING_APPS = { "Proton Pass", "Proton Pass (F-Droid)", "Proton VPN",
+            "Proton VPN (F-Droid)", "RedReader", "RedReader Alpha", "DeepSeek", "DSeek", "Pepper", "Pepper NL" };
 
     private static final int KIBIBYTE = 1024;
 
@@ -213,6 +217,36 @@ public class ReleaseHistoryCollectorTest {
     }
 
     @Test
+    public void releaseWithAppNamesShowsEachAppOnlyItsOwnLine() throws IOException {
+        for (String app : SIBLING_APPS) {
+            Assert.assertEquals(Collections.singletonList(app + " 2.0"), supportTexts("1.114.0-dev.1", app));
+        }
+    }
+
+    @Test
+    public void releaseWithAppNamesShowsLinesOfSeveralAppsAndOfEveryMenu() throws IOException {
+        String text = "## [1.114.0](x)\n\n### Bug Fixes\n\n* **Proton Pass, Proton Pass (F-Droid):** ours\n"
+                + "* **Shared - Patches menu:** ours too\n* **Proton Pass, Proton VPN:** not ours\n";
+
+        List<ChangelogRelease> releases = read(new TrackedStream(text), siblingScope("Proton Pass (F-Droid)"));
+
+        Assert.assertEquals(2, releases.get(0).changes.size());
+        Assert.assertEquals("Ours", releases.get(0).changes.get(0).text);
+        Assert.assertEquals("Ours too", releases.get(0).changes.get(1).text);
+    }
+
+    @Test
+    public void releaseWithShortNamesShowsAVariantTheLinesOfItsBaseApp() throws IOException {
+        Assert.assertEquals(Arrays.asList("Proton Pass 2.0", "Proton Pass (F-Droid) 2.0"),
+                supportTexts("1.113.0", "Proton Pass (F-Droid)"));
+        Assert.assertEquals(Arrays.asList("Proton VPN 2.0", "Proton VPN (F-Droid) 2.0"),
+                supportTexts("1.113.0", "Proton VPN (F-Droid)"));
+        Assert.assertEquals(Arrays.asList("RedReader 2.0", "RedReader Alpha 2.0"),
+                supportTexts("1.113.0", "RedReader Alpha"));
+        Assert.assertEquals(Arrays.asList("Pepper 2.0", "Pepper NL 2.0"), supportTexts("1.113.0", "Pepper NL"));
+    }
+
+    @Test
     public void headingWithoutADateKeepsTheVersion() throws IOException {
         String text = "## [1.2.0](x)\n\n### Bug Fixes\n\n* **Pepper - Menu:** ours\n";
 
@@ -250,12 +284,29 @@ public class ReleaseHistoryCollectorTest {
         return releases;
     }
 
+    private static List<String> supportTexts(String version, String app) throws IOException {
+        StringBuilder text = new StringBuilder("## [" + version + "](x)\n\n### Updated App Support\n\n");
+        for (String sibling : SIBLING_APPS) {
+            text.append("* **").append(sibling).append(":** add support for `2.0`\n");
+        }
+        List<String> texts = new ArrayList<>();
+        for (ChangeEntry change : read(new TrackedStream(text.toString()), siblingScope(app)).get(0).changes) {
+            texts.add(change.text);
+        }
+        return texts;
+    }
+
+    private static CheckScope siblingScope(String app) {
+        return new CheckScope("1.113.0", app, Arrays.asList(app.replace(" (F-Droid)", ""), app),
+                Arrays.asList("Shared", app.split(" ")[0]), Collections.singleton("Patches menu"), true);
+    }
+
     private static CheckScope protonScope() {
         return protonScope("Proton");
     }
 
     private static CheckScope protonScope(String appScope) {
-        return new CheckScope("1.95.0", Collections.singletonList(appScope), Collections.<String>emptyList(),
+        return new CheckScope("1.95.0", appScope, Collections.singletonList(appScope), Collections.<String>emptyList(),
                 new HashSet<String>(), true);
     }
 

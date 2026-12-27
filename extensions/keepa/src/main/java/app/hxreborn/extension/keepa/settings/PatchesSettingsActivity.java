@@ -23,6 +23,7 @@ package app.hxreborn.extension.keepa.settings;
 import java.util.Collection;
 
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -140,8 +141,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     @Override
     protected boolean resetToDefaults() {
         boolean saved = PatchSettings.resetToDefaults(this);
+        deselectWishlist(this);
         StartupTheme.selectLaunchScreen(this);
         return saved;
+    }
+
+    private static void deselectWishlist(Context context) {
     }
 
     @Override

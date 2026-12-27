@@ -27,7 +27,7 @@ tasks.register<Exec>("checkMovieBoxApiLevel") {
     val classes = javac.flatMap { it.destinationDirectory }
     val sources = layout.projectDirectory.dir("src/main/java")
     val apiVersions = sdkComponents.sdkDirectory.map { it.file("platforms/android-${android.compileSdk}/data/api-versions.xml") }
-    val checker = rootProject.file(".github/scripts/check_android_api_level.py")
+    val checker = rootProject.file(".github/scripts/checks/check_android_api_level.py")
     dependsOn(javac)
     inputs.file(checker)
     inputs.file(apiVersions)

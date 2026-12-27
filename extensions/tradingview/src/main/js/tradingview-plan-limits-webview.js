@@ -23,8 +23,8 @@
   window.hxPlanLimits = true;
   var CHART_HOST = 'widgetdata.tradingview.com';
   var REPLAY_HOST = 'history-data.tradingview.com';
-  var CONNECT_TIMEOUT_MS = 6000;
-  var CHART_HOST_RETRY_MS = 30000;
+  var BACKUP_HOST_DELAY_MS = 1500;
+  var HOST_RETRY_MS = 30000;
   var REPLAY_SESSION_TIMEOUT_MS = 15000;
   var REPLAY_ANSWER_TIMEOUT_MS = 5000;
   var REPLAY_CONNECT_DELAY_MS = 100;
@@ -567,7 +567,7 @@
   }
   var connection;
   var pageHost = CHART_HOST;
-  var connectTimeoutMs = CONNECT_TIMEOUT_MS;
+  var backupHostDelayMs = BACKUP_HOST_DELAY_MS;
   function isLiveHost(host) {
     return host === CHART_HOST || host === pageHost;
   }
@@ -577,41 +577,47 @@
     connection.disconnect();
     connection.connect();
   }
+  function whenHostAnswers(host, delayMs, onAnswer) {
+    var probe = null;
+    var timer = setTimeout(tryHost, delayMs);
+    function tryHost() {
+      var startedAt = Date.now();
+      if (probe) probe.close();
+      probe = new NativeWebSocket('wss://' + host + '/socket.io/websocket');
+      probe.addEventListener('open', function () { onAnswer(Date.now() - startedAt); });
+      timer = setTimeout(tryHost, HOST_RETRY_MS);
+    }
+    return function stopTrying() {
+      clearTimeout(timer);
+      if (probe) probe.close();
+    };
+  }
   function switchHostWhenUnreachable(socket, host) {
+    var otherHost = host === CHART_HOST ? pageHost : CHART_HOST;
     var opened = false;
+    var stopTrying = whenHostAnswers(otherHost, backupHostDelayMs, function () {
+      if (isAwaited()) reconnectTo(otherHost);
+    });
     function isAwaited() {
       return !opened && connection && !connection.isConnected() && connection.getHost() === host;
     }
-    var timeout = setTimeout(function () {
-      if (!isAwaited()) return;
-      connectTimeoutMs *= 2;
-      reconnectTo(host === CHART_HOST ? pageHost : CHART_HOST);
-    }, connectTimeoutMs);
     socket.addEventListener('open', function () {
       opened = true;
-      clearTimeout(timeout);
-      connectTimeoutMs = CONNECT_TIMEOUT_MS;
+      stopTrying();
     });
     socket.addEventListener('close', function () {
-      clearTimeout(timeout);
+      stopTrying();
       if (!isAwaited()) return;
       if (host === CHART_HOST) reconnectTo(pageHost);
       else connection._suggestedHost = CHART_HOST;
     });
   }
   function returnWhenChartHostAnswers(socket) {
-    var probe = null;
-    var retryTimer = setInterval(function () {
-      if (probe) probe.close();
-      probe = new NativeWebSocket('wss://' + CHART_HOST + '/socket.io/websocket');
-      probe.addEventListener('open', function () {
-        if (connection.getHost() === pageHost) reconnectTo(CHART_HOST);
-      });
-    }, CHART_HOST_RETRY_MS);
-    socket.addEventListener('close', function () {
-      clearInterval(retryTimer);
-      if (probe) probe.close();
-    });
+    socket.addEventListener('close', whenHostAnswers(CHART_HOST, HOST_RETRY_MS, function (answerMs) {
+      if (connection.getHost() !== pageHost) return;
+      backupHostDelayMs = Math.max(BACKUP_HOST_DELAY_MS, 2 * answerMs);
+      reconnectTo(CHART_HOST);
+    }));
   }
   function ChartWebSocket(url, protocols) {
     var socket = arguments.length > 1 ? new NativeWebSocket(url, protocols) : new NativeWebSocket(url);

@@ -8,31 +8,28 @@
 package app.morphe.patches.gammascan.ads
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.Opcode
 
 private const val ADD_ROW_WINDOW = 12
 
-internal object BannerAdLoadFingerprint : Fingerprint(
-    returnType = "V",
-    parameters = listOf("Landroid/app/Activity;", "Z"),
+internal object BannerAdCreationFingerprint : Fingerprint(
     filters = listOf(
-        methodCall(definingClass = "Lcom/google/android/gms/ads/BaseAdView;", name = "loadAd"),
+        opcode(Opcode.NEW_INSTANCE),
+        resourceLiteral(ResourceType.STRING, "key_banner", location = MatchAfterImmediately()),
     ),
 )
 
-internal object InterstitialAdLoadFingerprint : Fingerprint(
+internal fun bannerAdLoadFingerprint(bannerAdType: String) = Fingerprint(
+    definingClass = bannerAdType,
     returnType = "V",
-    parameters = listOf("Landroid/content/Context;"),
-    filters = listOf(
-        methodCall(
-            definingClass = "Lcom/google/android/gms/ads/interstitial/InterstitialAd;",
-            name = "load",
-        ),
-    ),
+    parameters = listOf("Z"),
 )
 
 internal object NativeAdLoadFingerprint : Fingerprint(

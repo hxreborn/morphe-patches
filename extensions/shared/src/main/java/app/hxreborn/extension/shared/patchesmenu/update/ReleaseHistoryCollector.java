@@ -45,6 +45,8 @@ final class ReleaseHistoryCollector implements ChangelogCollector {
 
     private ReleaseDraft current;
 
+    private CheckScope releaseScope;
+
     ReleaseHistoryCollector(CheckScope checkScope) {
         this.checkScope = checkScope;
     }
@@ -66,6 +68,7 @@ final class ReleaseHistoryCollector implements ChangelogCollector {
         }
         draft.addHeading(headingVersion, date);
         this.current = draft;
+        this.releaseScope = this.checkScope.forRelease(version);
         return true;
     }
 
@@ -77,7 +80,7 @@ final class ReleaseHistoryCollector implements ChangelogCollector {
         if (entry.sha != null && !this.seenShas.add(entry.sha)) {
             return;
         }
-        ChangeEntry change = ScopeMatcher.match(entry.text, type, entry.sha, this.checkScope);
+        ChangeEntry change = ScopeMatcher.match(entry.text, type, entry.sha, this.releaseScope);
         if (change != null) {
             this.current.changes.add(change);
         }

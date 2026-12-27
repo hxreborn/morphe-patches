@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.113.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**920 patches** across **263 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.114.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**921 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -502,7 +502,7 @@
 
 **Supported versions:**
 
-| 3.101.1 | 🧪&nbsp;3.105.1 |
+| 3.101.1 | 3.105.1 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1336,7 +1336,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 6.108.3 | 6.109.5 |
+| 6.109.5 | 🧪&nbsp;6.110.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3760,7 +3760,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="qr-barcode-scanner-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/gammascan/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data. |
-| <a id="qr-barcode-scanner-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/gammascan/ads/HideAdsPatch.kt) | Disables banner, interstitial, and native ads, and removes the Remove ads row from the side menu. |
+| <a id="qr-barcode-scanner-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/gammascan/ads/HideAdsPatch.kt) | Disables banner and native ads, and removes the Remove ads row from the side menu. |
 | <a id="qr-barcode-scanner-remove-rating-prompt"></a>[**Remove rating prompt**](patches/src/main/kotlin/app/morphe/patches/gammascan/rating/RemoveRatingPromptPatch.kt) | Removes the "How do you like this app?" dialog. |
 
 ---
@@ -4115,6 +4115,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="showly-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/showly/misc/analytics/DisableAnalyticsPatch.kt) | Stops Firebase Analytics, Crashlytics and Sessions, Play Billing diagnostics, Qonversion crash reports and Facebook attribution, advertising ID and install referrer collection, and Play Store update checks. Drops the permission to change network state. Qonversion, Firebase Remote Config and push messaging still connect. |
 | <a id="showly-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/showly/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating glass bar over the page, with an option for a glass search bar. Blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
 | <a id="showly-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/showly/misc/premium/UnlockPremiumPatch.kt) | Unlocks ad removal, light theme, custom images, list view types, quick ratings, transparent widgets, and the News feed. |
+
+---
+
+## Showly OSS (com.michaldrabik.showly_oss)
+
+<img src="https://raw.githubusercontent.com/1RandomDev/showly-oss/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.28.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="showly-oss-backup-and-restore"></a>[**Backup and restore**](patches/src/main/kotlin/app/morphe/patches/showly/misc/backup/BackupAndRestorePatch.kt) | Adds Export backup and Import backup to Settings. The file holds shows, movies, watched episodes, lists, ratings and settings, without the Trakt sign-in. Showly from Google Play and IzzyOnDroid can read it, and you can import their backups here. |
 
 ---
 

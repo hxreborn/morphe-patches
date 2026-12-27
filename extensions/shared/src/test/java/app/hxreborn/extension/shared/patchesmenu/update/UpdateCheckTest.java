@@ -904,8 +904,8 @@ public class UpdateCheckTest {
     }
 
     private static CheckScope checkScope(String installed, boolean enabled) {
-        return new CheckScope(installed, Collections.singletonList("Proton Mail"), Arrays.asList("Shared", "Proton"),
-                Collections.singleton("Floating navigation bar"), enabled);
+        return new CheckScope(installed, "Proton Mail", Collections.singletonList("Proton Mail"),
+                Arrays.asList("Shared", "Proton"), Collections.singleton("Floating navigation bar"), enabled);
     }
 
     private List<String> logLines() {

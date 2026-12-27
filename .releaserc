@@ -7,7 +7,7 @@
     }
   ],
   "plugins": [
-    "./.github/scripts/release.mjs",
+    "./.github/scripts/release/release.mjs",
     [
         "@semantic-release/commit-analyzer", {
         "preset": "conventionalcommits",
@@ -22,7 +22,7 @@
         }
     ],
     [
-        "@semantic-release/release-notes-generator", {
+        "./.github/scripts/release/release_notes.mjs", {
         "preset": "conventionalcommits",
         "presetConfig": {
             "types": [
@@ -52,7 +52,7 @@
       "@semantic-release/exec",
       {
         "verifyReleaseCmd": "test -f patches/build/libs/patches-${nextRelease.version}.mpp && jq -e --arg version \"${nextRelease.version}\" '.version == $version' patches-list.json",
-        "prepareCmd": "bash .github/scripts/prepare_release.sh ${nextRelease.version}"
+        "prepareCmd": "bash .github/scripts/release/prepare_release.sh ${nextRelease.version}"
       }
     ],
     [

@@ -12,8 +12,10 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
+import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 internal object ComebackRecoveryToStringFingerprint : Fingerprint(
     name = "toString",
@@ -80,8 +82,24 @@ internal object StoredComebackOfferToStringFingerprint : Fingerprint(
     strings = listOf("StoredComebackOffer(offerId="),
 )
 
-internal fun readStoredComebackOfferFingerprint(serializedType: String, storedType: String) = Fingerprint(
+internal fun storedComebackOfferConversionFingerprint(serializedType: String, storedType: String) = Fingerprint(
     isStatic = true,
     returnType = storedType,
     parameters = listOf(serializedType),
+)
+
+internal fun storedComebackOfferFlowFingerprint(conversion: MethodReference) = Fingerprint(
+    name = "emit",
+    filters = listOf(
+        methodCall(reference = conversion),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+    ),
+)
+
+internal fun storedComebackOfferReadFingerprint(conversion: MethodReference) = Fingerprint(
+    filters = listOf(
+        methodCall(reference = conversion),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        opcode(Opcode.RETURN_OBJECT, location = MatchAfterImmediately()),
+    ),
 )

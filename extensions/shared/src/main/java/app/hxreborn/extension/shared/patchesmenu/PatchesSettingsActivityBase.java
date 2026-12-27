@@ -61,7 +61,7 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
 
     private ScrollView screenScroll;
 
-    private Bundle pagesToReopen;
+    private Bundle pagesToOpen;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -100,16 +100,18 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
         super.onPostCreate(savedInstanceState);
         if (savedInstanceState != null) {
             this.content.restore(MenuPosition.restore(savedInstanceState), this.screenScroll);
-            this.pagesToReopen = savedInstanceState;
+            this.pagesToOpen = savedInstanceState;
+        } else {
+            this.pagesToOpen = getIntent().getExtras();
         }
     }
 
     @Override
     protected void onPostResume() {
         super.onPostResume();
-        if (this.pagesToReopen != null) {
-            PageRoutes.reopen(this.pagesToReopen, findViewById(android.R.id.content));
-            this.pagesToReopen = null;
+        if (this.pagesToOpen != null) {
+            PageRoutes.open(this.pagesToOpen, findViewById(android.R.id.content));
+            this.pagesToOpen = null;
         }
     }
 
@@ -272,6 +274,7 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
         this.pages.clear();
         setContentView(createScreen());
         this.content.restore(position, this.screenScroll);
+        this.pages.finishTransition();
     }
 
     protected boolean styleSystemBarsOnCreate() {
@@ -321,7 +324,7 @@ public abstract class PatchesSettingsActivityBase extends Activity implements Pa
     }
 
     protected String resetDescription() {
-        return MenuStrings.text(this, "hx_menu_reset_description", PatchesMenuText.RESET_DESCRIPTION);
+        return MenuConfirmation.resetDescription(this);
     }
 
     protected String resetAlsoDeletes() {

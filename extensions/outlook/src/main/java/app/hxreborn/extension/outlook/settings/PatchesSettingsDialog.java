@@ -25,6 +25,7 @@ import java.util.Collection;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.view.View;
@@ -155,6 +156,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
     static void addProviderRows(PatchesMenuScreen screen, LinearLayout card) {
     }
 
+    static void resetProviderSettings(Context context) {
+    }
+
     static void addFloatingBarRows(PatchesMenuScreen screen, LinearLayout card) {
     }
 
@@ -162,6 +166,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase implements V
         boolean[] saved = new boolean[1];
         confirmReset(() -> {
             saved[0] = PatchSettings.resetToDefaults();
+            resetProviderSettings(this.activity);
             PatchSettings.updateUnreadShortcut(this.activity);
         }, () -> refreshContent(this.scroll), () -> {
             if (saved[0]) {

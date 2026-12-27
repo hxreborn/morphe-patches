@@ -59,6 +59,8 @@ public final class PatchSettings {
 
     private static final String TAB_TITLE_PREFIX = "navigation_tab_title_";
 
+    private static final String FLOATING_BAR_PREFIX = "floating_navigation_bar_";
+
     private static final Set<String> OFF_BY_DEFAULT = Set.of(AppliedPatches.COLLECT_DAILY_COINS,
             AppliedPatches.USE_DAILY_SPIN, AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN,
             AppliedPatches.FLOATING_NAVIGATION_BAR);
@@ -291,6 +293,11 @@ public final class PatchSettings {
         }
         for (NavigationTab tab : NavigationTab.values()) {
             editor.remove(HIDDEN_TAB_PREFIX + tab.name());
+        }
+        for (String key : stored.getAll().keySet()) {
+            if (key.startsWith(FLOATING_BAR_PREFIX)) {
+                editor.remove(key);
+            }
         }
         editor.remove(CHECKOUT_CURRENCY_KEY);
         editor.remove(PAY_IN_USD_AT_CHECKOUT);

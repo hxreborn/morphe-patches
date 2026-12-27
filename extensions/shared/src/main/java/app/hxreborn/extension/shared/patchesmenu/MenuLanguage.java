@@ -64,6 +64,16 @@ public final class MenuLanguage {
         }
     }
 
+    public static RestartSetting restartSetting(Context context, SettingsMenu menu) {
+        MenuStrings.initialize(context);
+        return menu.setting(KEY, RestartPolicy.REQUIRED, MenuLanguage::selected);
+    }
+
+    static void resetToDefault(Context context) {
+        select(Locale.ROOT);
+        apply(context);
+    }
+
     @SuppressWarnings("deprecation")
     static boolean isApplied() {
         if (BaseSettings.MORPHE_LANGUAGE.get() != AppLanguage.DEFAULT) {

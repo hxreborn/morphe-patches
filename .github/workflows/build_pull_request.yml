@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       - run: npm ci --ignore-scripts --no-audit --no-fund --fetch-retries=3 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=15000
-      - run: bash .github/scripts/run_script_tests.sh
+      - run: bash .github/scripts/checks/run_script_tests.sh
       - uses: gradle/actions/wrapper-validation@v6
 
   dependencies:
@@ -51,7 +51,7 @@ jobs:
         id: keys
         env:
           BUILD_INPUTS: ${{ hashFiles('**/*.gradle', '**/*.gradle.kts', '**/gradle.lockfile', 'gradle/*.toml', 'gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties', '.github/workflows/build_pull_request.yml') }}
-          SDK_INPUTS: ${{ hashFiles('.github/scripts/PrepareRobolectricSdks.java', '.github/scripts/robolectric/*.gradle') }}
+          SDK_INPUTS: ${{ hashFiles('.github/scripts/robolectric/PrepareRobolectricSdks.java', '.github/scripts/robolectric/*.gradle') }}
         run: |
           version=$(python3 -c 'import tomllib; print(tomllib.load(open("gradle/libs.versions.toml", "rb"))["versions"]["robolectric"])')
           echo "gradle=extension-gradle-$RUNNER_OS-$RUNNER_ARCH-$BUILD_INPUTS" >> "$GITHUB_OUTPUT"
@@ -77,13 +77,13 @@ jobs:
           restore-keys: robolectric-
       - name: Resolve Robolectric SDKs
         if: matrix.cache == 'robolectric' && steps.lookup.outputs.cache-hit != 'true'
-        run: .github/scripts/run_gradle_tests.sh -p .github/scripts/robolectric prepareRobolectricSdks
+        run: .github/scripts/checks/run_gradle_tests.sh -p .github/scripts/robolectric prepareRobolectricSdks
       - name: Resolve Gradle dependencies
         if: matrix.cache == 'gradle' && steps.lookup.outputs.cache-hit != 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          .github/scripts/run_gradle_tests.sh --no-configuration-cache -I .github/scripts/extension-dependencies.gradle resolveValidationDependencies :extensions:shared:processDebugUnitTestResources --rerun :patches:prepareBundleSigner
+          .github/scripts/checks/run_gradle_tests.sh --no-configuration-cache -I .github/scripts/checks/extension-dependencies.gradle resolveValidationDependencies :extensions:shared:processDebugUnitTestResources --rerun :patches:prepareBundleSigner
           mkdir -p "$RUNNER_TEMP/extension-dependencies/gradle"
           rsync -a --exclude='*.lock' --exclude=gc.properties ~/.gradle/caches/modules-2/ "$RUNNER_TEMP/extension-dependencies/gradle/modules-2/"
       - name: Save shared dependency cache
@@ -128,7 +128,7 @@ jobs:
         id: bundle
         run: |
           git fetch --no-tags origin '+refs/notes/semantic-release*:refs/notes/semantic-release*'
-          node .github/scripts/bundle_version.mjs
+          node .github/scripts/release/bundle_version.mjs
 
   build:
     name: Build
@@ -148,7 +148,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.version.outputs.version }}
         run: |
-          .github/scripts/run_gradle_tests.sh --offline :patches:test :patches:generatePatchesList :patches:prepareBundleSigner "-Pversion=$VERSION" ${{ github.event_name == 'workflow_dispatch' && '--profile' || '' }}
+          .github/scripts/checks/run_gradle_tests.sh --offline :patches:test :patches:generatePatchesList :patches:prepareBundleSigner "-Pversion=$VERSION" ${{ github.event_name == 'workflow_dispatch' && '--profile' || '' }}
           jq --arg version "$VERSION" '.version = $version' patches-list.json > patches-list.tmp
           mv patches-list.tmp patches-list.json
           bundle="patches/build/libs/patches-$VERSION.mpp"
@@ -201,7 +201,7 @@ jobs:
           openssl pkey -in "$RUNNER_TEMP/test-key.pem" -pubout -outform DER | tail -c 32 | base64 > morphe-signing.pub
           MORPHE_SIGNING_KEY=$(openssl pkey -in "$RUNNER_TEMP/test-key.pem" -outform DER | tail -c 32 | base64)
           export MORPHE_SIGNING_KEY
-          bash .github/scripts/prepare_release.sh "$version"
+          bash .github/scripts/release/prepare_release.sh "$version"
           test "$(unzip -p "patches/build/libs/patches-$version.mpp" bundle-version.txt)" = "$version"
 
   release:

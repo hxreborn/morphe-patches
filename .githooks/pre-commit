@@ -2,9 +2,22 @@
 set -e
 hook=$(basename "$0")
 if [[ "$hook" == pre-commit ]]; then
-  python3 .github/scripts/check_android_regex.py --staged
-  python3 .github/scripts/check_vendor_content.py --staged
-  python3 .github/scripts/check_headers.py --staged
+  for check in check_android_regex check_vendor_content check_headers; do
+    python3 "$(git ls-files ".github/scripts/$check.py" ".github/scripts/checks/$check.py")" --staged
+  done
+fi
+if [[ "$hook" == pre-push ]]; then
+  pushed_refs=$(cat)
+  published=$(git for-each-ref --format='%(objectname)' refs/remotes/origin/dev refs/remotes/origin/main)
+  while read -r _ local_sha remote_ref remote_sha; do
+    [[ "$remote_ref" =~ ^refs/heads/(dev|main)$ && ! "$local_sha" =~ ^0+$ ]] || continue
+    git cat-file -e "$remote_sha" 2>/dev/null && published+=" $remote_sha"
+    if ! python3 "$(dirname "$0")/../.github/scripts/release/changelog_apps.py" "$local_sha" --not $published >&2; then
+      echo "Push to ${remote_ref#refs/heads/} refused: reword the commits above so the changelog names the changed apps." >&2
+      exit 1
+    fi
+  done <<<"$pushed_refs"
+  exec <<<"$pushed_refs"
 fi
 global_dir="$(git config --global --get core.hooksPath || true)"
 if [[ -n "$global_dir" && -x "$global_dir/$hook" && ! "$global_dir/$hook" -ef "$0" ]]; then

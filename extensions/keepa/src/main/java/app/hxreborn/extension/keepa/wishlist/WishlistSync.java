@@ -150,10 +150,6 @@ final class WishlistSync implements ReadListener {
     }
 
     private void changeTrackings(List<WishlistItem> items, JSONObject overview) throws JSONException {
-        if (anotherListSelected()) {
-            finish(SyncStatus.STOPPED);
-            return;
-        }
         this.store.selectList(this.list);
         this.addedBySync.addAll(this.store.added());
         applyOverview(overview);
@@ -175,9 +171,9 @@ final class WishlistSync implements ReadListener {
         });
     }
 
-    private boolean anotherListSelected() {
+    private boolean isDeselected() {
         Wishlist selected = this.store.list();
-        return selected != null && !selected.id.equals(this.list.id);
+        return selected == null || !selected.id.equals(this.list.id);
     }
 
     private void applyOverview(JSONObject overview) throws JSONException {
@@ -290,7 +286,7 @@ final class WishlistSync implements ReadListener {
     }
 
     private void continueUnlessStopped(SyncStep step) throws JSONException {
-        if (this.stopped) {
+        if (this.stopped || isDeselected()) {
             finish(SyncStatus.STOPPED);
         } else {
             step.run();
@@ -320,7 +316,7 @@ final class WishlistSync implements ReadListener {
         SyncResult result = new SyncResult(status, System.currentTimeMillis(), this.addedCount, this.removedCount,
                 this.pending.size(), this.unknownCount);
         try {
-            if (!anotherListSelected()) {
+            if (!isDeselected()) {
                 this.store.saveLastSync(result);
             }
         } catch (JSONException ex) {

@@ -24,7 +24,7 @@ import com.android.tools.smali.dexlib2.Opcode
 
 private const val INLINE_TRANSLATE_VIEW_NULL_CHECK_WINDOW = 1
 private const val CHATGPT_SETTINGS_ROW_CREATION_WINDOW = 2
-private const val DAILIES_GATE_CALL_WINDOW = 6
+private const val DAILIES_GATE_CALL_WINDOW = 9
 
 internal object MoreScreenDailiesGateFingerprint : Fingerprint(
     definingClass = "Lcom/viber/voip/user/more/MoreFragment;",

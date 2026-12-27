@@ -26,6 +26,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Locale;
 
 import android.content.ContentResolver;
 import android.net.Uri;
@@ -35,8 +36,10 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.bereal.PatchSettings;
 import app.hxreborn.extension.bereal.download.DownloadFolder;
+import app.hxreborn.extension.shared.patchesmenu.MenuLanguage;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.morphe.extension.shared.Utils;
+import hx.testing.ViewTexts;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -45,6 +48,8 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
+import org.robolectric.shadows.ShadowDialog;
+import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowSystemClock;
 
 @RunWith(RobolectricTestRunner.class)
@@ -64,6 +69,7 @@ public final class PatchesSettingsActivityTest {
     public void restoreDefaults() {
         PatchSettings.GALLERY_PHOTOS.save(false);
         PatchSettings.DOWNLOAD_FOLDER.resetToDefault();
+        MenuLanguage.select(Locale.ROOT);
     }
 
     @Test
@@ -111,6 +117,26 @@ public final class PatchesSettingsActivityTest {
 
         // then
         assertTrue(PatchSettings.GALLERY_PHOTOS.get());
+    }
+
+    @Test
+    public void undoRestoresTheMenuLanguageAfterTheActivityIsRecreated() {
+        // given
+        final Locale language = Locale.forLanguageTag("zh-CN");
+        MenuLanguage.select(language);
+        final ActivityController<PatchesSettingsActivity> controller = Robolectric
+            .buildActivity(PatchesSettingsActivity.class)
+            .setup();
+        click(controller.get().getWindow().getDecorView(), "Reset to defaults");
+        click(ShadowDialog.getLatestDialog().getWindow().getDecorView(), "Reset");
+        assertEquals(Locale.ROOT, MenuLanguage.selected());
+        controller.recreate();
+
+        // when
+        undo(controller.get()).performClick();
+
+        // then
+        assertEquals(language, MenuLanguage.selected());
     }
 
     @Test
@@ -180,6 +206,15 @@ public final class PatchesSettingsActivityTest {
         } catch (AssertionError ex) {
             return false;
         }
+    }
+
+    private static void click(View root, String label) {
+        View view = ViewTexts.find(root, label);
+        while (!view.hasOnClickListeners()) {
+            view = (View) view.getParent();
+        }
+        view.performClick();
+        ShadowLooper.idleMainLooper();
     }
 
     private static View undo(PatchesSettingsActivity activity) {

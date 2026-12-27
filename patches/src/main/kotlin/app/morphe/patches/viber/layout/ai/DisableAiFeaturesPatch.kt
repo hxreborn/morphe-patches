@@ -63,7 +63,7 @@ val disableAiFeaturesPatch: Patch = patch(
             val (_, visibility, _, _) = instructionMatches
             method.addFilterCallAfter(visibility.index, "$EXTENSION_CLASS_DESCRIPTOR->showFeature(Z)Z")
         }
-        MoreScreenDailiesGateFingerprint.matchOrNull()?.apply {
+        MoreScreenDailiesGateFingerprint.match().apply {
             val (_, _, availability, dailiesRow) = instructionMatches
             val availabilityRegister = method.getInstruction<OneRegisterInstruction>(availability.index).registerA
             method.addFilterCall(

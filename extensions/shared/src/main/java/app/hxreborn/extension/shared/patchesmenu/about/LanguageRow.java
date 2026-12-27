@@ -41,8 +41,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuLanguage;
-import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
-import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
@@ -80,10 +78,9 @@ final class LanguageRow {
     private TextView detail;
 
     private LanguageRow(AboutContent content) {
-        MenuStrings.initialize(content.host.activity());
         this.content = content;
         this.style = content.host.style();
-        this.setting = content.host.menu().setting(MenuLanguage.KEY, RestartPolicy.REQUIRED, MenuLanguage::selected);
+        this.setting = MenuLanguage.restartSetting(content.host.activity(), content.host.menu());
     }
 
     static LinearLayout create(AboutContent content) {

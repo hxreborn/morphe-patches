@@ -87,6 +87,10 @@ public final class WishlistBridge {
                     Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
     }
 
+    public static void deselect(Context context) {
+        new WishlistStore(context).deselectList();
+    }
+
     static void suspendKeepa(KeepaRequests requests) {
         requests.send("suspend", new JSONObject(), (reply) -> {
         });

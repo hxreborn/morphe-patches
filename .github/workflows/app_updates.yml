@@ -82,7 +82,7 @@ jobs:
           ONLY: ${{ inputs.only }}
         run: |
           mkdir -p ~/.cache/app-updates
-          python .github/scripts/app_updates.py --out app-updates \
+          python .github/scripts/updates/app_updates.py --out app-updates \
             --cli tools/*-all.jar --mpp tools/*.mpp --issues ${ONLY:+--only "$ONLY"}
 
       - name: Summary
@@ -118,4 +118,4 @@ jobs:
       - name: Open draft bump PRs
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/bump_prs.py app-updates/app-updates.json
+        run: python3 .github/scripts/updates/bump_prs.py app-updates/app-updates.json
