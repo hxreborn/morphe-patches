@@ -20,7 +20,7 @@ ICON_SWITCH = re.compile(r"^INCLUDE_APP_ICONS = (True|False)$", re.MULTILINE)
 PLAY_STORE_ICON_HOST = "publicmetadata.co.uk"
 OVERRIDE_ICON_PACKAGE = "com.unbrokensoftware.launchbox"
 OVERRIDE_ICON_HOST = "launchbox-app.com/apple-touch-icon"
-RAW_OVERRIDE_ICON_HOST = "raw.githubusercontent.com/QuantumBadger"
+APP_ICON = re.compile(r'^<img src="https://[^"]+" width="48" height="48"', re.MULTILINE)
 YUKA_HEADING_ANCHOR = "yuka-ioyukaandroid"
 UNIVERSAL_HEADING_ANCHOR = "universal"
 AMPERSAND_HEADING_ANCHOR = "transparent-clock--weather-comdroid27transparentclockweather"
@@ -133,7 +133,7 @@ with tempfile.TemporaryDirectory() as temp:
 
 with tempfile.TemporaryDirectory() as temp:
     readme, patches_doc = generate(Path(temp), icons=True)
-    assert patches_doc.count(f'src="https://{PLAY_STORE_ICON_HOST}/') + patches_doc.count(OVERRIDE_ICON_HOST) + patches_doc.count(RAW_OVERRIDE_ICON_HOST) == app_count
+    assert len(APP_ICON.findall(patches_doc)) == app_count
     assert OVERRIDE_ICON_PACKAGE in readme and OVERRIDE_ICON_HOST in patches_doc
     assert PLAY_STORE_ICON_HOST in readme
     rows = [line.split(" | ") for line in readme.splitlines() if INDEX_ROW.match(line)]
