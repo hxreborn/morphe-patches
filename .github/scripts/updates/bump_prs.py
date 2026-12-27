@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""python3 .github/scripts/bump_prs.py app-updates/app-updates.json"""
+"""python3 .github/scripts/updates/bump_prs.py app-updates/app-updates.json"""
 
 import json
 import os
@@ -9,6 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from update_report import issue_body
 from versions import update_title, build_tags, compare
 

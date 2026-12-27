@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""python3 .github/scripts/test_shipped_requests.py"""
+"""python3 .github/scripts/release/test_shipped_requests.py"""
 
 import sys
 from pathlib import Path

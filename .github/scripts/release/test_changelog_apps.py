@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""python3 .github/scripts/test_changelog_apps.py"""
+"""python3 .github/scripts/release/test_changelog_apps.py"""
 
 import json
 import subprocess
@@ -11,7 +11,7 @@ from unittest import mock
 import changelog_apps
 
 SCRIPTS = Path(__file__).resolve().parent
-ROOT = SCRIPTS.parents[1]
+ROOT = SCRIPTS.parents[2]
 COMMIT = "0123456789abcdef0123456789abcdef01234567"
 LINK = f" ([0123456](https://github.com/example/patches/commit/{COMMIT})), closes [#1](https://github.com/example/patches/issues/1)"
 PASS = ["Proton Pass", "Proton Pass (F-Droid)"]

@@ -64,7 +64,7 @@ jobs:
           REPO: ${{ github.repository }}
           TAG: ${{ steps.release.outputs.new_release_git_tag }}
           LAST: ${{ steps.release.outputs.last_release_git_tag }}
-        run: python3 .github/scripts/release_issues.py "$REPO" "$LAST" "$TAG" --apply
+        run: python3 .github/scripts/release/release_issues.py "$REPO" "$LAST" "$TAG" --apply
 
       - name: Comment on app requests shipped in the pre-release
         if: "!cancelled() && steps.release.outputs.new_release_tagged == 'true' && github.ref_name == 'dev'"
@@ -79,7 +79,7 @@ jobs:
           git show "$LAST:patches-list.json" > "$RUNNER_TEMP/previous.json"
           git show "$TAG:patches-list.json" > "$RUNNER_TEMP/current.json"
           bash -eo pipefail "$discussion" list app-requests > "$RUNNER_TEMP/requests.json"
-          python3 .github/scripts/shipped_requests.py "$RUNNER_TEMP/previous.json" "$RUNNER_TEMP/current.json" "$RUNNER_TEMP/requests.json" "$TAG" "$REPO" |
+          python3 .github/scripts/release/shipped_requests.py "$RUNNER_TEMP/previous.json" "$RUNNER_TEMP/current.json" "$RUNNER_TEMP/requests.json" "$TAG" "$REPO" |
           while read -r row; do
             n=$(jq -r .number <<< "$row")
             app=$(jq -r .app <<< "$row")
@@ -104,7 +104,7 @@ jobs:
           git show "$LAST:patches-list.json" > "$RUNNER_TEMP/previous.json"
           git show "$TAG:patches-list.json" > "$RUNNER_TEMP/current.json"
           bash -eo pipefail "$discussion" list app-requests > "$RUNNER_TEMP/requests.json"
-          python3 .github/scripts/shipped_requests.py "$RUNNER_TEMP/previous.json" "$RUNNER_TEMP/current.json" "$RUNNER_TEMP/requests.json" |
+          python3 .github/scripts/release/shipped_requests.py "$RUNNER_TEMP/previous.json" "$RUNNER_TEMP/current.json" "$RUNNER_TEMP/requests.json" |
           while read -r row; do
             n=$(jq -r .number <<< "$row")
             app=$(jq -r .app <<< "$row")

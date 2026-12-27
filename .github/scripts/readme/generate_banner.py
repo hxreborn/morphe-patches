@@ -10,9 +10,9 @@ import zlib
 from pathlib import Path
 
 
-SCRIPTS = Path(__file__).resolve().parent
-FONT_FILE = SCRIPTS.parent / "assets" / "fonts" / "fredoka-semibold-subset.woff2"
-SUBTITLE_FONT_FILE = SCRIPTS.parent / "assets" / "fonts" / "fredoka-regular-subset.woff2"
+ASSETS = Path(__file__).resolve().parents[2] / "assets"
+FONT_FILE = ASSETS / "fonts" / "fredoka-semibold-subset.woff2"
+SUBTITLE_FONT_FILE = ASSETS / "fonts" / "fredoka-regular-subset.woff2"
 THEMES = {"light": "#1f2328", "dark": "#f0f6fc"}
 SUBTITLE = {"light": "#59636e", "dark": "#9198a1"}
 

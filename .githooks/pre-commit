@@ -2,9 +2,9 @@
 set -e
 hook=$(basename "$0")
 if [[ "$hook" == pre-commit ]]; then
-  python3 .github/scripts/check_android_regex.py --staged
-  python3 .github/scripts/check_vendor_content.py --staged
-  python3 .github/scripts/check_headers.py --staged
+  for check in check_android_regex check_vendor_content check_headers; do
+    python3 "$(git ls-files ".github/scripts/$check.py" ".github/scripts/checks/$check.py")" --staged
+  done
 fi
 global_dir="$(git config --global --get core.hooksPath || true)"
 if [[ -n "$global_dir" && -x "$global_dir/$hook" && ! "$global_dir/$hook" -ef "$0" ]]; then

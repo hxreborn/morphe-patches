@@ -7,9 +7,10 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from versions import APK_DOWNLOAD_WARNING, APK_VERSION_URLS
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / ".github/actions/triage"))
 from app_update import decide
 from replies import supported_downloads
@@ -69,7 +70,7 @@ with tempfile.TemporaryDirectory() as temp:
     readme_patches["patches"].append(PATCHES["patches"][0])
     patches.write_text(json.dumps(readme_patches))
     subprocess.run(
-        [sys.executable, str(ROOT / ".github/scripts/generate_patches_readme.py"),
+        [sys.executable, str(ROOT / ".github/scripts/readme/generate_patches_readme.py"),
          "hxreborn/morphe-patches", "dev", str(patches), str(readme), str(patches_doc)],
         cwd=ROOT, capture_output=True, text=True, check=True,
     )

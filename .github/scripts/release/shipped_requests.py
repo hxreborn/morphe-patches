@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "actions" / "triage"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "actions" / "triage"))
 from app_request import find_package, supported_apps
 from replies import prerelease_request
 

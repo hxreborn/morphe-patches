@@ -10,8 +10,8 @@ from datetime import datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / ".github/scripts/generate_patches_readme.py"
+ROOT = Path(__file__).resolve().parents[3]
+SCRIPT = ROOT / ".github/scripts/readme/generate_patches_readme.py"
 ICON_SWITCH = re.compile(r"^INCLUDE_APP_ICONS = (True|False)$", re.MULTILINE)
 PLAY_STORE_ICON_HOST = "publicmetadata.co.uk"
 OVERRIDE_ICON_PACKAGE = "com.unbrokensoftware.launchbox"

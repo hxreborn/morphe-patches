@@ -18,11 +18,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import requests
 from update_report import issue_body
 from versions import update_title, build_tags, compare, form_factor, tracked_version, variant_labels, version_key
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "actions" / "triage"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "actions" / "triage"))
 from replies import BROKEN_FORMS, bundle
 from app_update import reports_failure
 
@@ -33,7 +34,7 @@ LOOKUP_TIMEOUT = 120
 DOWNLOAD_TIMEOUT = 600
 PATCH_TIMEOUT = 900
 
-PAIRIP_TABLES = Path(__file__).resolve().parents[2] / "patches" / "src" / "main" / "resources" / "pairip"
+PAIRIP_TABLES = Path(__file__).resolve().parents[3] / "patches" / "src" / "main" / "resources" / "pairip"
 
 ISSUE_LABEL = "app-update"
 NON_DEX_LABEL = "non-dex"
@@ -669,7 +670,7 @@ def sync_close_comment(app, bundle_version):
 
 
 def sync_issues(apps, results, bundle_version):
-    catalog = json.loads(Path(__file__).resolve().parents[1].joinpath("labels.json").read_text())
+    catalog = json.loads(Path(__file__).resolve().parents[2].joinpath("labels.json").read_text())
     label = catalog["labels"][ISSUE_LABEL]
     gh("label", "create", ISSUE_LABEL, "--force", "--color", label["color"],
        "--description", label["description"])

@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import release_issues
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 REPO = "example/patches"
 LABEL = "in pre-release"
 
@@ -136,9 +136,9 @@ class ReleaseIssues(unittest.TestCase):
 
     def test_release_notes_name_only_closing_issues(self):
         script = """import { readFileSync } from 'node:fs'
-import { generateNotes } from './.github/scripts/release_notes.mjs'
+import { generateNotes } from './.github/scripts/release/release_notes.mjs'
 const plugins = JSON.parse(readFileSync('.releaserc', 'utf8')).plugins
-const [, config] = plugins.find(entry => entry[0] === './.github/scripts/release_notes.mjs')
+const [, config] = plugins.find(entry => entry[0] === './.github/scripts/release/release_notes.mjs')
 const messages = ['feat(Player - Skip ads): skip ads\\n\\nCloses #1', 'fix(Player): resume playback\\n\\nRefs #2',
   'feat(Reader - Sync): restore sync\\n\\nFixes #3\\nReferences #4', 'fix(Reader): load feeds\\n\\nRefs other/repo#5']
 process.stdout.write(await generateNotes(config, {
@@ -162,7 +162,7 @@ process.stdout.write(await generateNotes(config, {
     def test_record_tag_before_later_plugins_fail(self):
         plugins = json.loads((ROOT / ".releaserc").read_text())["plugins"]
         names = [entry[0] if isinstance(entry, list) else entry for entry in plugins]
-        hook = "./.github/scripts/release.mjs"
+        hook = "./.github/scripts/release/release.mjs"
         github = names.index("@semantic-release/github")
         self.assertEqual(0, names.index(hook))
         self.assertIs(False, plugins[github][1]["successCommentCondition"])

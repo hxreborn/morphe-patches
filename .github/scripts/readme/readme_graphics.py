@@ -6,7 +6,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
-FONT_FILE = Path(__file__).resolve().parents[1] / "readme" / "third_party" / "fredoka" / "fredoka-latin.woff2"
+FONT_FILE = Path(__file__).resolve().parents[2] / "readme" / "third_party" / "fredoka" / "fredoka-latin.woff2"
 WEIGHTS = (500, 600)
 STATIC = {weight: instancer.instantiateVariableFont(TTFont(FONT_FILE, recalcTimestamp=False), {"wght": weight}) for weight in WEIGHTS}
 CMAP = STATIC[500].getBestCmap()

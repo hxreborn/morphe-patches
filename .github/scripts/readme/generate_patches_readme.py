@@ -12,10 +12,11 @@ from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import readme_graphics
 from versions import APK_DOWNLOAD_WARNING, APK_VERSION_URLS
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "actions" / "triage"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "actions" / "triage"))
 from fields import field, normalize, parse_fields
 
 INCLUDE_APP_ICONS = True
@@ -221,7 +222,7 @@ def app_icon(package_name, size):
     return f'<img src="{src}" width="{size}" height="{size}" align="top" alt="">'
 
 
-APP_NOTES_DIR = Path(__file__).resolve().parents[1] / "readme-notes"
+APP_NOTES_DIR = Path(__file__).resolve().parents[2] / "readme-notes"
 
 
 def app_notes(pkg):

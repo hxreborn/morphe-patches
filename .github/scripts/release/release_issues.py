@@ -6,10 +6,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from closed_issues import REFERENCING, issue_subjects
 from versions import targets, tracked_version
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "actions" / "triage"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "actions" / "triage"))
 from replies import release_notes
 
 PRERELEASE_LABEL = "in pre-release"

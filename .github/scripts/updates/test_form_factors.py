@@ -4,11 +4,12 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import app_updates
 import bump_prs
 from versions import variant_targets
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "actions" / "triage"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "actions" / "triage"))
 from app_update import decide
 
 PACKAGE = "com.reworewo.prayertimes"
@@ -68,7 +69,7 @@ with tempfile.TemporaryDirectory() as temp:
     templates.mkdir(parents=True)
     for name in ("app_update.yml", "bug_report.yml", "not_working.yml"):
         (templates / name).write_text("        # generated:apps\n        # /generated\n")
-    subprocess.run([sys.executable, str(Path(__file__).with_name("generate_issue_forms.py").resolve()), str(path)],
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / "release/generate_issue_forms.py"), str(path)],
                    cwd=root, check=True, capture_output=True)
     generated = (templates / "app_update.yml").read_text()
     assert json.dumps(MOBILE) in generated and json.dumps(WEAR) in generated

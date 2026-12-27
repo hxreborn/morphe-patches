@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""python3 .github/scripts/test_bump_prs.py"""
+"""python3 .github/scripts/updates/test_bump_prs.py"""
 
 import json
 import os

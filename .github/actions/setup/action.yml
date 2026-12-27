@@ -16,7 +16,7 @@ runs:
 
     - name: Fetch the README assets branch
       shell: bash
-      run: bash .github/scripts/fetch_assets.sh
+      run: bash .github/scripts/readme/fetch_assets.sh
 
     - name: Install script test dependencies
       shell: bash

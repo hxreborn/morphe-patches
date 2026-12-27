@@ -99,6 +99,7 @@ def evaluate(example, directory):
 
 class RelatedReports(unittest.TestCase):
     def test_replace_release_emoji_with_release_notes_link(self):
+        sys.path.insert(0, str(COMMENT.parent / 'release'))
         from release_issues import release_comment
 
         body = release_comment({"title": "Example", "labels": ["feature"]}, [], "example/patches", "v2.0.0")

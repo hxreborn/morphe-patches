@@ -4,7 +4,7 @@ import re
 import subprocess
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 README = ROOT / "README.md"
 ASSETS_URL = "https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/"
 ASSETS_REF = "origin/assets"

@@ -28,7 +28,7 @@ const commitLinksByLine = notes => JSON.stringify(notes.split('\n').map(line => 
 
 export async function generateNotes(pluginConfig, context) {
   const rawNotes = await generateRawNotes(pluginConfig, context)
-  const { status, error, stdout, stderr } = spawnSync('python3', ['.github/scripts/changelog_apps.py'], {
+  const { status, error, stdout, stderr } = spawnSync('python3', ['.github/scripts/release/changelog_apps.py'], {
     cwd: context.cwd,
     env: context.env,
     input: rawNotes,
