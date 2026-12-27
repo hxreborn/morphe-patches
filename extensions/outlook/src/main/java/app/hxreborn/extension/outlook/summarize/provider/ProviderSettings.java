@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -83,6 +84,9 @@ public final class ProviderSettings {
     private static final String SYSTEM_PROMPT_KEY = "system_prompt";
 
     private static final String QUICK_PROMPTS_KEY = "quick_prompts";
+
+    private static final Set<String> USER_WRITTEN_KEYS = Set.of(CUSTOM_INSTRUCTIONS_KEY, SYSTEM_PROMPT_KEY,
+            QUICK_PROMPTS_KEY);
 
     private static final String LABEL_FIELD = "label";
 
@@ -344,6 +348,26 @@ public final class ProviderSettings {
             return ApiKeySaveResult.STORAGE_FAILED;
         }
         return ApiKeySaveResult.SAVED;
+    }
+
+    public void resetToDefaults() {
+        synchronized (STORE_LOCK) {
+            migrateLegacyKey();
+            SharedPreferences.Editor editor = this.preferences.edit();
+            for (String key : this.preferences.getAll().keySet()) {
+                if (!isKeptOnReset(key)) {
+                    editor.remove(key);
+                }
+            }
+            if (!editor.commit()) {
+                Log.w(PatchSettings.LOG_TAG, "Provider settings could not be reset");
+            }
+        }
+    }
+
+    private static boolean isKeptOnReset(String key) {
+        return USER_WRITTEN_KEYS.contains(key) || key.startsWith(API_KEY_SLOT_PREFIX)
+                || key.startsWith(KEY_TAIL_SLOT_PREFIX);
     }
 
     static String keySlot(String baseUrl) {

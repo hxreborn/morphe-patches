@@ -27,6 +27,7 @@ import java.util.Map;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
@@ -195,6 +196,10 @@ public final class ProviderRows {
 
     public static void add(PatchesMenuScreen screen, LinearLayout card) {
         new ProviderRows(screen, ChatBackend.forContext(screen.activity())).addPageRow(card);
+    }
+
+    public static void resetToDefaults(Context context) {
+        new ProviderSettings(context).resetToDefaults();
     }
 
     void addPageRow(LinearLayout card) {

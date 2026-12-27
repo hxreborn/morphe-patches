@@ -147,6 +147,47 @@ public final class ProviderSettingsTest {
     }
 
     @Test
+    public void resetKeepsTheSavedKeyAndWhatTheUserWrote() {
+        // given
+        ProviderSettings settings = new ProviderSettings(this.preferences, new ReversingCipher());
+        settings.setBaseUrl(BASE_URL);
+        settings.setModel(MODEL);
+        settings.setSystemPrompt("Answer briefly");
+        settings.setCustomInstructions("Use Spanish");
+        settings.setQuickPrompts(List.of(QuickPrompt.of("Tone", "What is the tone?")));
+        settings.setApiKey(PLAIN_KEY, settings.baseUrl());
+
+        // when
+        settings.resetToDefaults();
+
+        // then
+        assertEquals("", settings.baseUrl());
+        assertEquals("", settings.model());
+        assertEquals("Answer briefly", settings.systemPrompt());
+        assertEquals("Use Spanish", settings.customInstructions());
+        assertEquals(1, settings.quickPrompts().size());
+        assertEquals(BaseUrlSaveResult.SAVED_WITH_KEY, settings.setBaseUrl(BASE_URL));
+        assertEquals("", settings.model());
+        assertEquals(PLAIN_KEY, settings.readConfig().apiKey);
+    }
+
+    @Test
+    public void resetKeepsAKeySavedBeforeAddressesHadTheirOwn() {
+        // given
+        ProviderSettings settings = new ProviderSettings(this.preferences, new ReversingCipher());
+        this.preferences.edit()
+            .putString("base_url", BASE_URL)
+            .putString(LEGACY_KEY, new ReversingCipher().encrypt(PLAIN_KEY))
+            .commit();
+
+        // when
+        settings.resetToDefaults();
+
+        // then
+        assertEquals(Set.of(ProviderSettings.keySlot(BASE_URL)), this.preferences.getAll().keySet());
+    }
+
+    @Test
     public void emptyKeyClearsStoredKey() {
         // given
         ProviderSettings settings = new ProviderSettings(this.preferences, new ReversingCipher());
