@@ -43,15 +43,11 @@ public final class WakeOnLanActivity extends HostScreenActivity {
 
     static final String EXTRA_MAC = "mac";
 
-    static final String EXTRA_NAME = "name";
-
     private static final String[] MODES = { "Local", "Remote" };
 
     private static final int REMOTE_MODE = 1;
 
     private static final int CONTENT_INSET_DP = 16;
-
-    private static final int FIELD_GAP_DP = 12;
 
     private static final int ROW_GAP_DP = 8;
 
@@ -90,11 +86,6 @@ public final class WakeOnLanActivity extends HostScreenActivity {
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         this.macField.input().setText(getIntent().getStringExtra(EXTRA_MAC));
         column.addView(this.macField, matchWidth());
-
-        final FilledField nameField = new FilledField(this, this.palette, "Name", "Name for history (optional)",
-                InputType.TYPE_CLASS_TEXT);
-        nameField.input().setText(getIntent().getStringExtra(EXTRA_NAME));
-        column.addView(nameField, topGap(FIELD_GAP_DP));
 
         final LinearLayout.LayoutParams segmentParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(SEGMENT_HEIGHT_DP));
