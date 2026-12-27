@@ -33,6 +33,8 @@ final class Scenarios {
 
     private static final int TOKEN_CHARS = 6;
 
+    private static final long SLOW_FIRST_BYTE_MS = 1_500L;
+
     private static final String BLOCK_START = "<<<TOOL_CALLS>>>\n";
 
     private static final String BLOCK_END = "\n<<<END_TOOL_CALLS>>>";
@@ -42,6 +44,8 @@ final class Scenarios {
     private static final String TIME = "{\"name\":\"get_time\",\"arguments\":{\"zone\":\"Europe/Lisbon\"}}";
 
     private static final String UNKNOWN = "{\"name\":\"delete_all\",\"arguments\":{}}";
+
+    private static final String FAILED = "{\"code\":50000,\"msg\":\"\",\"data\":null}";
 
     private Scenarios() {
     }
@@ -57,9 +61,14 @@ final class Scenarios {
         return (prompt.indexOf(TOOL_RESULT, end) >= 0) ? "tool_after_result" : name;
     }
 
-    static String stream(String name) {
+    static long delayMs(String name) {
+        return name.startsWith("slow_") ? SLOW_FIRST_BYTE_MS : 0L;
+    }
+
+    static String answer(String name) {
         switch (name) {
             case "plain":
+            case "slow_first_byte":
                 return CapturedStreams.PLAIN;
             case "thinking":
                 return CapturedStreams.THINKING;
@@ -77,6 +86,9 @@ final class Scenarios {
                 return AnswerStream.finished(block(UNKNOWN), TOKEN_CHARS);
             case "tool_after_result":
                 return AnswerStream.finished("It is 19 degrees in Lisbon.", TOKEN_CHARS);
+            case "failure":
+            case "slow_failure":
+                return FAILED;
             case "cut":
                 return AnswerStream.cut(BLOCK_START + "{\"calls\":[" + WEATHER + "]}", TOKEN_CHARS);
             default:

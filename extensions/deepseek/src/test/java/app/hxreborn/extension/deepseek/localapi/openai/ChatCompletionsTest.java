@@ -107,6 +107,17 @@ public final class ChatCompletionsTest {
     }
 
     @Test
+    public void closesReplyWhenFirstKeepAliveCannotBeWritten() {
+        this.chat.reply.thenEmptyPolls(15);
+        this.exchange.failingWrite = 0;
+
+        Assert.assertThrows(IOException.class,
+                () -> RouteCalls.complete(this.chat, this.exchange, RouteCalls.STREAMED));
+
+        Assert.assertTrue(this.chat.reply.closed);
+    }
+
+    @Test
     public void closesReplyWhenWholeAnswerCannotBeWritten() {
         this.chat.reply.then(FINISHED);
         this.exchange.failingWrite = 0;

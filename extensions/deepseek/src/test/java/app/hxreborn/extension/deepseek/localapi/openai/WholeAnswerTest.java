@@ -66,6 +66,14 @@ public final class WholeAnswerTest {
     }
 
     @Test
+    public void waitsSilentlyForWholeAnswer() throws IOException, JSONException {
+        this.chat.reply.thenEmptyPolls(60).then(ChatEvent.text("Answer"));
+
+        Assert.assertEquals("Answer", message(complete(STOP)).getString("content"));
+        Assert.assertFalse(this.exchange.streamOpened);
+    }
+
+    @Test
     public void writesLengthFinishReason() throws IOException, JSONException {
         Assert.assertEquals("length", finishReason(FinishReason.LENGTH));
     }

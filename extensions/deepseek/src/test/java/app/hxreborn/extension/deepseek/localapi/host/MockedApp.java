@@ -30,12 +30,16 @@ public final class MockedApp {
     private final FakeHost host = new FakeHost();
 
     public MockedApp(StreamScript script) {
-        this.host.answer(DeepSeekApi.COMPLETION_PATH, () -> FakeResponse.stream(script.streamFor(lastPrompt())));
+        this.host.answer(DeepSeekApi.COMPLETION_PATH, () -> response(script.answerFor(lastPrompt())));
     }
 
     public ChatBackend backend() {
         OwnedSessions sessions = new OwnedSessions(MemoryPreferences.create(), new HiddenSessions(() -> 0L));
         return new DeepSeekBackend(this.host, sessions, RequestTimer.withDefaultLimits(), new RecordingLog());
+    }
+
+    private static FakeResponse response(String answer) {
+        return answer.startsWith("{") ? FakeResponse.json(answer) : FakeResponse.stream(answer);
     }
 
     private String lastPrompt() throws JSONException {

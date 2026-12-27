@@ -34,8 +34,6 @@ import app.hxreborn.extension.deepseek.localapi.server.HttpExchange;
 
 final class StreamedAnswer implements CompletionAnswer {
 
-    private static final long KEEP_ALIVE_INTERVAL_MS = 15_000L;
-
     private final HttpExchange exchange;
 
     private final CompletionJson json;
@@ -43,6 +41,8 @@ final class StreamedAnswer implements CompletionAnswer {
     private final boolean includeUsage;
 
     private final ChatClock elapsedClock;
+
+    private final long keepAliveIntervalMs;
 
     private final ToolCallReader toolCalls;
 
@@ -52,29 +52,34 @@ final class StreamedAnswer implements CompletionAnswer {
 
     private EventStream stream;
 
+    private boolean answerBegun;
+
     private long lastWriteMs;
 
-    StreamedAnswer(HttpExchange exchange, CompletionJson json, CompletionRequest request, ChatClock elapsedClock) {
+    StreamedAnswer(HttpExchange exchange, CompletionJson json, CompletionRequest request, ChatClock elapsedClock,
+            long keepAliveIntervalMs) {
         this.exchange = exchange;
         this.json = json;
         this.includeUsage = request.includeUsage;
         this.toolCalls = new ToolCallReader(request.tools);
         this.elapsedClock = elapsedClock;
+        this.keepAliveIntervalMs = keepAliveIntervalMs;
+        this.lastWriteMs = elapsedClock.nowMs();
     }
 
     @Override
     public void write(ChatEvent event) throws IOException {
         switch (event.kind) {
             case REASONING:
-                open();
+                beginAnswer();
                 sendDelta("reasoning_content", this.reasoning.append(event.text));
                 break;
             case TEXT:
-                open();
+                beginAnswer();
                 sendDelta("content", this.content.append(this.toolCalls.append(event.text)));
                 break;
             case FINISHED:
-                open();
+                beginAnswer();
                 finish(event.finish);
                 break;
             case FAILED:
@@ -82,23 +87,30 @@ final class StreamedAnswer implements CompletionAnswer {
                 fail(event.failure);
                 break;
         }
-        keepAlive();
     }
 
     @Override
     public void keepAlive() throws IOException {
         long nowMs = this.elapsedClock.nowMs();
-        if (this.stream != null && nowMs - this.lastWriteMs >= KEEP_ALIVE_INTERVAL_MS) {
+        if (nowMs - this.lastWriteMs >= this.keepAliveIntervalMs) {
+            openStream();
             this.stream.comment("keep-alive");
             this.lastWriteMs = nowMs;
         }
     }
 
-    private void open() throws IOException {
-        if (this.stream != null) {
+    private void openStream() throws IOException {
+        if (this.stream == null) {
+            this.stream = this.exchange.openEventStream();
+        }
+    }
+
+    private void beginAnswer() throws IOException {
+        if (this.answerBegun) {
             return;
         }
-        this.stream = this.exchange.openEventStream();
+        this.answerBegun = true;
+        openStream();
         sendChunk(new JsonFields().with("role", "assistant").with("content", "").json(), JSONObject.NULL);
     }
 

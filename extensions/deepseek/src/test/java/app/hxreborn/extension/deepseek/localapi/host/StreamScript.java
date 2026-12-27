@@ -22,6 +22,6 @@ package app.hxreborn.extension.deepseek.localapi.host;
 
 public interface StreamScript {
 
-    String streamFor(String prompt);
+    String answerFor(String prompt) throws InterruptedException;
 
 }

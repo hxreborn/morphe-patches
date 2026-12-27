@@ -31,19 +31,21 @@ import app.hxreborn.extension.deepseek.localapi.server.HttpRequest;
 
 public final class OpenAiRoutes implements HttpHandler {
 
+    public static final long KEEP_ALIVE_INTERVAL_MS = 15_000L;
+
     private static final long MILLISECOND_NS = 1_000_000L;
 
     private final HttpHandler models;
 
     private final HttpHandler completions;
 
-    public OpenAiRoutes(ChatService chat) {
-        this(chat, System::currentTimeMillis, () -> System.nanoTime() / MILLISECOND_NS);
+    public OpenAiRoutes(ChatService chat, long keepAliveIntervalMs) {
+        this(chat, System::currentTimeMillis, () -> System.nanoTime() / MILLISECOND_NS, keepAliveIntervalMs);
     }
 
-    OpenAiRoutes(ChatService chat, ChatClock wallClock, ChatClock elapsedClock) {
+    OpenAiRoutes(ChatService chat, ChatClock wallClock, ChatClock elapsedClock, long keepAliveIntervalMs) {
         this.models = new ModelList(chat);
-        this.completions = new ChatCompletions(chat, wallClock, elapsedClock);
+        this.completions = new ChatCompletions(chat, wallClock, elapsedClock, keepAliveIntervalMs);
     }
 
     @Override

@@ -52,10 +52,13 @@ final class ChatCompletions implements HttpHandler {
 
     private final ChatClock elapsedClock;
 
-    ChatCompletions(ChatService chat, ChatClock wallClock, ChatClock elapsedClock) {
+    private final long keepAliveIntervalMs;
+
+    ChatCompletions(ChatService chat, ChatClock wallClock, ChatClock elapsedClock, long keepAliveIntervalMs) {
         this.chat = chat;
         this.wallClock = wallClock;
         this.elapsedClock = elapsedClock;
+        this.keepAliveIntervalMs = keepAliveIntervalMs;
     }
 
     @Override
@@ -85,7 +88,7 @@ final class ChatCompletions implements HttpHandler {
         CompletionJson json = new CompletionJson(OpenAiId.create("chatcmpl-"), this.wallClock.nowMs() / SECOND_MS,
                 completion.chat.model);
         if (completion.stream) {
-            return new StreamedAnswer(exchange, json, completion, this.elapsedClock);
+            return new StreamedAnswer(exchange, json, completion, this.elapsedClock, this.keepAliveIntervalMs);
         }
         return new WholeAnswer(exchange, json, completion.tools);
     }
@@ -101,23 +104,22 @@ final class ChatCompletions implements HttpHandler {
                 }
                 lastCheckMs = nowMs;
             }
-            if (event == null) {
-                answer.keepAlive();
-                continue;
+            if (event != null) {
+                if (event.kind == ChatEventKind.FAILED && event.failure.kind == FailureKind.CANCELLED) {
+                    throw new IOException("The chat was cancelled");
+                }
+                answer.write(event);
+                if (event.isTerminal()) {
+                    return;
+                }
             }
-            if (event.kind == ChatEventKind.FAILED && event.failure.kind == FailureKind.CANCELLED) {
-                throw new IOException("The chat was cancelled");
-            }
-            answer.write(event);
-            if (event.isTerminal()) {
-                return;
-            }
+            answer.keepAlive();
         }
     }
 
-    private static ChatEvent poll(ChatReply reply) throws InterruptedIOException {
+    private ChatEvent poll(ChatReply reply) throws InterruptedIOException {
         try {
-            return reply.poll(POLL_TIMEOUT_MS);
+            return reply.poll(Math.min(POLL_TIMEOUT_MS, this.keepAliveIntervalMs));
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
             throw new InterruptedIOException("Interrupted while waiting for the reply");

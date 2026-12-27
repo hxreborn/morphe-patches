@@ -207,6 +207,29 @@ public final class StreamedAnswerTest {
         Assert.assertFalse(this.exchange.written.contains(KEEP_ALIVE));
     }
 
+    @Test
+    public void opensStreamWithKeepAliveAfterFifteenSilentSeconds() throws IOException, JSONException {
+        this.chat.reply.thenEmptyPolls(15).then(ChatEvent.text("Hi")).then(FINISHED);
+
+        stream(RouteCalls.STREAMED);
+
+        Assert.assertEquals(5, this.exchange.written.size());
+        Assert.assertEquals(KEEP_ALIVE, this.exchange.written.get(0));
+        assertDelta("{\"role\":\"assistant\",\"content\":\"\"}", 1);
+        assertDelta("{\"content\":\"Hi\"}", 2);
+        Assert.assertEquals(DONE, this.exchange.written.get(4));
+    }
+
+    @Test
+    public void repeatsKeepAliveBeforeFirstEvent() throws IOException {
+        this.chat.reply.thenEmptyPolls(59).then(FINISHED);
+
+        stream(RouteCalls.STREAMED);
+
+        Assert.assertEquals(List.of(KEEP_ALIVE, KEEP_ALIVE, KEEP_ALIVE), this.exchange.written.subList(0, 3));
+        Assert.assertEquals(6, this.exchange.written.size());
+    }
+
     private void stream(String body) throws IOException {
         RouteCalls.complete(this.chat, this.exchange, body);
     }

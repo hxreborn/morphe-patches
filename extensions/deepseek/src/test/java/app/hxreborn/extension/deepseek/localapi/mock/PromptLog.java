@@ -38,20 +38,25 @@ final class PromptLog implements StreamScript, HttpHandler {
     private final JSONArray entries = new JSONArray();
 
     @Override
-    public synchronized String streamFor(String prompt) {
+    public String answerFor(String prompt) throws InterruptedException {
         String scenario = Scenarios.nameIn(prompt);
-        try {
-            this.entries.put(new JSONObject().put("scenario", scenario).put("prompt", prompt));
-        } catch (JSONException ex) {
-            throw new IllegalStateException("Cannot record the prompt", ex);
-        }
-        return Scenarios.stream(scenario);
+        record(scenario, prompt);
+        Thread.sleep(Scenarios.delayMs(scenario));
+        return Scenarios.answer(scenario);
     }
 
     @Override
     public void handle(HttpRequest request, HttpExchange exchange) throws IOException {
         boolean known = "GET".equals(request.method) && "/__mock/log".equals(request.path);
         exchange.send(known ? HttpResponse.json(HttpStatus.OK, json()) : HttpResponse.json(HttpStatus.NOT_FOUND, "{}"));
+    }
+
+    private synchronized void record(String scenario, String prompt) {
+        try {
+            this.entries.put(new JSONObject().put("scenario", scenario).put("prompt", prompt));
+        } catch (JSONException ex) {
+            throw new IllegalStateException("Cannot record the prompt", ex);
+        }
     }
 
     private synchronized String json() {

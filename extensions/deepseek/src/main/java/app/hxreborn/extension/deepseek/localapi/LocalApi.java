@@ -45,9 +45,14 @@ public final class LocalApi {
     private final HttpServer server;
 
     public LocalApi(ChatBackend backend, ApiKeySource keys, ChatClock clock, ServerLog log) {
+        this(backend, keys, clock, log, OpenAiRoutes.KEEP_ALIVE_INTERVAL_MS);
+    }
+
+    public LocalApi(ChatBackend backend, ApiKeySource keys, ChatClock clock, ServerLog log, long keepAliveIntervalMs) {
         this.gate = new AccessGate(keys);
         this.chat = new ObservedChat(new ChatQueue(backend, clock));
-        this.server = new HttpServer(this::refusalOf, new OpenAiRoutes(this.chat), ServerLimits.defaults(), log);
+        this.server = new HttpServer(this::refusalOf, new OpenAiRoutes(this.chat, keepAliveIntervalMs),
+                ServerLimits.defaults(), log);
     }
 
     public int start(int port) throws IOException {

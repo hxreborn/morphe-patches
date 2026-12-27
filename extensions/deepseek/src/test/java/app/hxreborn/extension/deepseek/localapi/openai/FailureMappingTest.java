@@ -91,7 +91,7 @@ public final class FailureMappingTest {
 
     @Test
     public void answersStreamRequestWithStatusBeforeFirstText() throws IOException, JSONException {
-        this.chat.reply.thenEmptyPolls(20).then(failed());
+        this.chat.reply.thenEmptyPolls(14).then(failed());
 
         RouteCalls.complete(this.chat, this.exchange, RouteCalls.STREAMED);
 
@@ -106,6 +106,26 @@ public final class FailureMappingTest {
 
         Assert.assertEquals(3, this.exchange.written.size());
         assertError(this.exchange.chunk(2).getJSONObject("error"));
+    }
+
+    @Test
+    public void answersLateFailureWithStatusWhenStreamIsStillClosed() throws IOException, JSONException {
+        this.chat.reply.thenEmptyPolls(14).thenAfter(1500L, failed());
+
+        RouteCalls.complete(this.chat, this.exchange, RouteCalls.STREAMED);
+
+        assertHttpError();
+    }
+
+    @Test
+    public void endsWaitingStreamWithErrorEvent() throws IOException, JSONException {
+        this.chat.reply.thenEmptyPolls(15).then(failed());
+
+        RouteCalls.complete(this.chat, this.exchange, RouteCalls.STREAMED);
+
+        Assert.assertEquals(2, this.exchange.written.size());
+        Assert.assertEquals(": keep-alive", this.exchange.written.get(0));
+        assertError(this.exchange.chunk(1).getJSONObject("error"));
     }
 
     private ChatEvent failed() {

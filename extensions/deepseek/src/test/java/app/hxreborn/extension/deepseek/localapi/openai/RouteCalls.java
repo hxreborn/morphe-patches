@@ -53,7 +53,8 @@ final class RouteCalls {
     }
 
     static void call(FakeChatService chat, FakeHttpExchange exchange, HttpRequest request) throws IOException {
-        new OpenAiRoutes(chat, new FakeClock(NOW_MS), chat.clock).handle(request, exchange);
+        new OpenAiRoutes(chat, new FakeClock(NOW_MS), chat.clock, OpenAiRoutes.KEEP_ALIVE_INTERVAL_MS).handle(request,
+                exchange);
     }
 
 }
