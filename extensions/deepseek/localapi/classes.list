@@ -75,6 +75,7 @@ app/hxreborn/extension/deepseek/localapi/host/SessionIdReader
 app/hxreborn/extension/deepseek/localapi/host/StreamEvents
 app/hxreborn/extension/deepseek/localapi/host/TimedStream
 app/hxreborn/extension/deepseek/localapi/host/TokenUsage
+app/hxreborn/extension/deepseek/localapi/host/UnderlyingNetworks
 app/hxreborn/extension/deepseek/localapi/host/UpstreamFailure
 app/hxreborn/extension/deepseek/localapi/host/UpstreamFailure$1
 app/hxreborn/extension/deepseek/localapi/host/WorkLimit

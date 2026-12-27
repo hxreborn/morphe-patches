@@ -20,11 +20,9 @@
  */
 package app.hxreborn.extension.deepseek.localapi.host;
 
-import android.annotation.SuppressLint;
 import android.app.Application;
 import android.content.Context;
 import android.net.ConnectivityManager;
-import android.net.NetworkCapabilities;
 
 final class AppHost implements HostAccess {
 
@@ -56,12 +54,10 @@ final class AppHost implements HostAccess {
     }
 
     @Override
-    @SuppressLint("MissingPermission")
     public boolean hasNetwork() {
         ConnectivityManager connectivity = (ConnectivityManager) this.application
             .getSystemService(Context.CONNECTIVITY_SERVICE);
-        NetworkCapabilities active = connectivity.getNetworkCapabilities(connectivity.getActiveNetwork());
-        return active != null && active.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+        return new UnderlyingNetworks(connectivity).hasInternet();
     }
 
     @Override
