@@ -22,9 +22,11 @@ import app.morphe.patcher.resource.resourceId
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.sharedGlassNavigationExtensionPatch
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_SETTING_CLASS
+import app.morphe.patches.shared.misc.glass.FLOATING_NAVIGATION_VIEW_CLASS
 import app.morphe.patches.shared.misc.glass.fillFloatingBarSettings
+import app.morphe.patches.shared.misc.glass.fillFloatingNavigationViewSettings
+import app.morphe.patches.shared.misc.smali.replaceIntStub
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
-import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.misc.smali.toJavaClassName
 import app.morphe.patches.tradingview.layout.community.BottomTabViewInitViewsFingerprint
 import app.morphe.patches.tradingview.misc.settings.markPatchApplied
@@ -37,10 +39,9 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import org.w3c.dom.Element
 
-private const val ANDROID_ICON_ID = "0x01020006"
-private const val ANDROID_TEXT1_ID = "0x01020014"
-private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
-private val NAVIGATION_VIEW_TAG = NAVIGATION_VIEW_CLASS.toJavaClassName()
+private const val ANDROID_ICON_ID = 0x01020006
+private const val ANDROID_TEXT1_ID = 0x01020014
+private val NAVIGATION_VIEW_TAG = FLOATING_NAVIGATION_VIEW_CLASS.toJavaClassName()
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/tradingview/navigation/FloatingNavigationBar;"
 private const val RESERVE_SPACE = "$EXTENSION_CLASS->reserveSpace(Landroid/view/View;)V"
 private const val DIVIDER_VIEW = "com.tradingview.tradingviewapp.core.view.custom.DividerView"
@@ -49,11 +50,6 @@ private const val PILL_DRAWABLE = "hx_tradingview_glass_navigation"
 private const val CONTENT_ID = "main_fl_content_container"
 private const val SNACKBAR_VIEW = "$SNACKBAR_CLASS->view:Lcom/google/android/material/snackbar/BaseTransientBottomBar\$SnackbarBaseLayout;"
 private const val VIEW_HOLDER_ITEM = "Landroidx/recyclerview/widget/RecyclerView\$ViewHolder;->itemView:Landroid/view/View;"
-private val SETTING_STUBS = mapOf(
-    "blurStrengthDp" to "$EXTENSION_CLASS->blurStrengthDp(Landroid/content/Context;)I",
-    "tintAlpha" to "$EXTENSION_CLASS->tintAlpha(Landroid/content/Context;)I",
-    "labelsMode" to "$EXTENSION_CLASS->labelsMode(Landroid/content/Context;)I",
-)
 
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
@@ -92,17 +88,8 @@ val floatingNavigationBarPatch: Patch = patch(
             publicIds.getDefinedIds()
         }
         mutableClassDefBy(EXTENSION_CLASS).apply {
-            mapOf("pillDrawableId" to ids.getValue("drawable" to PILL_DRAWABLE), "dividerId" to ids.getValue("id" to DIVIDER_ID))
-                .forEach { (stub, id) ->
-                    replaceStub(
-                        stub,
-                        1,
-                        """
-                            const v0, $id
-                            return v0
-                        """,
-                    )
-                }
+            replaceIntStub("pillDrawableId", ids.getValue("drawable" to PILL_DRAWABLE))
+            replaceIntStub("dividerId", ids.getValue("id" to DIVIDER_ID))
             replaceResourceIdStubs(ResourceType.ID, mapOf("overlayId" to "main_cbo_bottom", "contentId" to CONTENT_ID))
             replaceResourceIdStubs(ResourceType.ARRAY, mapOf("tabIconsId" to "tab_icons", "tabTitlesId" to "tab_titles"))
             replaceResourceIdStubs(ResourceType.DIMEN, mapOf("barHeightId" to "bottom_tab_layout_size"))
@@ -111,38 +98,11 @@ val floatingNavigationBarPatch: Patch = patch(
                 mapOf("tabLayoutId" to "layout_tab", "tabSpaceLayoutId" to "layout_tab_space"),
             )
         }
-        mutableClassDefBy(NAVIGATION_VIEW_CLASS).apply {
+        mutableClassDefBy(FLOATING_NAVIGATION_VIEW_CLASS).apply {
             replaceResourceIdStubs(ResourceType.ID, mapOf("sourceId" to CONTENT_ID))
-            mapOf("iconId" to ANDROID_ICON_ID, "labelId" to ANDROID_TEXT1_ID).forEach { (stub, id) ->
-                replaceStub(
-                    stub,
-                    1,
-                    """
-                        const v0, $id
-                        return v0
-                    """,
-                )
-            }
-            replaceStub(
-                "isEnabled",
-                2,
-                """
-                    invoke-static { }, $EXTENSION_CLASS->isEnabled()Z
-                    move-result v0
-                    return v0
-                """,
-            )
-            SETTING_STUBS.forEach { (stub, setting) ->
-                replaceStub(
-                    stub,
-                    2,
-                    """
-                        invoke-static { p0 }, $setting
-                        move-result v0
-                        return v0
-                    """,
-                )
-            }
+            replaceIntStub("iconId", ANDROID_ICON_ID)
+            replaceIntStub("labelId", ANDROID_TEXT1_ID)
+            fillFloatingNavigationViewSettings(EXTENSION_CLASS, "$EXTENSION_CLASS->isEnabled()Z")
         }
 
         BottomTabViewInitViewsFingerprint.method.apply {

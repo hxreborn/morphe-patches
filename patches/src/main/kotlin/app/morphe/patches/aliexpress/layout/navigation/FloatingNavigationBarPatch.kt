@@ -24,7 +24,10 @@ import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.aliexpressFloatingNavigationBarExtensionPatch
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_SETTING_CLASS
+import app.morphe.patches.shared.misc.glass.FLOATING_NAVIGATION_VIEW_CLASS
 import app.morphe.patches.shared.misc.glass.fillFloatingBarSettings
+import app.morphe.patches.shared.misc.glass.fillFloatingNavigationViewSettings
+import app.morphe.patches.shared.misc.smali.replaceIntStub
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -35,7 +38,6 @@ private const val PREVIEW_CLASS = "Lapp/hxreborn/extension/aliexpress/navigation
 private const val MENU_CLASS = "Lapp/hxreborn/extension/aliexpress/navigation/NavigationBarMenu;"
 private const val MENU_SCREEN = "Lapp/hxreborn/extension/shared/patchesmenu/PatchesMenuScreen;"
 private const val SETTINGS_DIALOG_CLASS = "Lapp/hxreborn/extension/aliexpress/settings/PatchesSettingsDialog;"
-private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
 private const val GLASS_BACKDROP_CLASS = "Lapp/hxreborn/extension/shared/glass/GlassBackdrop;"
 private const val UC_WEB_VIEW_CLASS = "Lcom/uc/webview/internal/android/WebViewAndroid;"
 private const val RECYCLER_VIEW = "Landroidx/recyclerview/widget/RecyclerView;"
@@ -45,11 +47,6 @@ private const val BADGE_ID = "hx_aliexpress_tab_badge"
 private const val CHOICE_ICON = "hx_aliexpress_ic_choice"
 private const val ICON_VIEW_ID = "game_navigation_bar_item_icon_view"
 private const val LABELS_GROUP_ID = "game_navigation_bar_item_labels_group"
-private val SETTING_STUBS = mapOf(
-    "blurStrengthDp" to "$EXTENSION_CLASS->blurStrengthDp(Landroid/content/Context;)I",
-    "tintAlpha" to "$EXTENSION_CLASS->tintAlpha(Landroid/content/Context;)I",
-    "labelsMode" to "$EXTENSION_CLASS->labelsMode(Landroid/content/Context;)I",
-)
 
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
@@ -100,9 +97,9 @@ val floatingNavigationBarPatch: Patch = patch(
                     "labelsGroupId" to LABELS_GROUP_ID,
                 ),
             )
-            replaceStub("contentId", 1, returnConstant(contentId))
-            replaceStub("badgeId", 1, returnConstant(badgeId))
-            replaceStub("choiceIconId", 1, returnConstant(choiceIconId))
+            replaceIntStub("contentId", contentId)
+            replaceIntStub("badgeId", badgeId)
+            replaceIntStub("choiceIconId", choiceIconId)
             replaceStub(
                 "isHostList",
                 2,
@@ -156,35 +153,16 @@ val floatingNavigationBarPatch: Patch = patch(
                 """,
             )
         }
-        mutableClassDefBy(NAVIGATION_VIEW_CLASS).apply {
+        mutableClassDefBy(FLOATING_NAVIGATION_VIEW_CLASS).apply {
             replaceResourceIdStubs(
                 ResourceType.ID,
                 mapOf("iconId" to ICON_VIEW_ID, "labelId" to LABELS_GROUP_ID),
             )
-            replaceStub("sourceId", 1, returnConstant(contentId))
-            replaceStub("badgeId", 1, returnConstant(badgeId))
+            replaceIntStub("sourceId", contentId)
+            replaceIntStub("badgeId", badgeId)
             replaceStub("measuresTabsWithoutBadge", 1, returnTrue)
             replaceStub("tintsTabsWithColorMatrix", 1, returnTrue)
-            replaceStub(
-                "isEnabled",
-                2,
-                """
-                    invoke-static { }, $EXTENSION_CLASS->isEnabled()Z
-                    move-result v0
-                    return v0
-                """,
-            )
-            SETTING_STUBS.forEach { (stub, setting) ->
-                replaceStub(
-                    stub,
-                    2,
-                    """
-                        invoke-static { p0 }, $setting
-                        move-result v0
-                        return v0
-                    """,
-                )
-            }
+            fillFloatingNavigationViewSettings(EXTENSION_CLASS, "$EXTENSION_CLASS->isEnabled()Z")
         }
 
         MainLayoutFingerprint.match().let { match ->
@@ -228,8 +206,3 @@ val floatingNavigationBarPatch: Patch = patch(
         )
     }
 }
-
-private fun returnConstant(value: Int) = """
-    const v0, $value
-    return v0
-"""

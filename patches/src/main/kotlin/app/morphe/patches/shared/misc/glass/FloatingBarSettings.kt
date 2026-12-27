@@ -11,6 +11,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.shared.misc.smali.replaceStub
 
 internal const val FLOATING_BAR_SETTING_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingBarSetting;"
+internal const val FLOATING_NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
 internal val FLOATING_BAR_ICONS =
     listOf("width", "edge", "height", "spacing", "margin", "preset", "tint", "shine", "corner")
 
@@ -57,6 +58,31 @@ internal fun MutableClass.fillFloatingBarSettings(
             1,
             """
                 const/4 v0, 0x1
+                return v0
+            """,
+        )
+    }
+}
+
+internal fun MutableClass.fillFloatingNavigationViewSettings(barClass: String, isEnabled: String? = null) {
+    isEnabled?.let {
+        replaceStub(
+            "isEnabled",
+            2,
+            """
+                invoke-static { }, $it
+                move-result v0
+                return v0
+            """,
+        )
+    }
+    listOf("blurStrengthDp", "tintAlpha", "labelsMode").forEach { stub ->
+        replaceStub(
+            stub,
+            2,
+            """
+                invoke-static { p0 }, $barClass->$stub(Landroid/content/Context;)I
+                move-result v0
                 return v0
             """,
         )

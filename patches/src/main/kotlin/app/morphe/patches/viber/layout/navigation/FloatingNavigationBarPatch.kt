@@ -22,7 +22,10 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.viberFloatingNavigationBarExtensionPatch
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_SETTING_CLASS
+import app.morphe.patches.shared.misc.glass.FLOATING_NAVIGATION_VIEW_CLASS
 import app.morphe.patches.shared.misc.glass.fillFloatingBarSettings
+import app.morphe.patches.shared.misc.glass.fillFloatingNavigationViewSettings
+import app.morphe.patches.shared.misc.smali.replaceIntStub
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.misc.smali.toJavaClassName
@@ -36,8 +39,7 @@ import org.w3c.dom.Document
 import org.w3c.dom.Element
 
 private const val APP_NAMESPACE = "http://schemas.android.com/apk/res-auto"
-private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
-private val NAVIGATION_VIEW_TAG = NAVIGATION_VIEW_CLASS.toJavaClassName()
+private val NAVIGATION_VIEW_TAG = FLOATING_NAVIGATION_VIEW_CLASS.toJavaClassName()
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/viber/navigation/FloatingNavigationBar;"
 private const val PREVIEW_CLASS = "Lapp/hxreborn/extension/viber/navigation/NavigationBarPreview;"
 private const val MENU_CLASS = "Lapp/hxreborn/extension/viber/navigation/NavigationBarMenu;"
@@ -56,11 +58,6 @@ private val BAR_CONSTRAINTS = listOf(
     "layout_constraintBottom_toBottomOf",
     "layout_constraintEnd_toEndOf",
     "layout_constraintStart_toStartOf",
-)
-private val SETTING_STUBS = mapOf(
-    "blurStrengthDp" to "$EXTENSION_CLASS->blurStrengthDp(Landroid/content/Context;)I",
-    "tintAlpha" to "$EXTENSION_CLASS->tintAlpha(Landroid/content/Context;)I",
-    "labelsMode" to "$EXTENSION_CLASS->labelsMode(Landroid/content/Context;)I",
 )
 
 @Suppress("unused")
@@ -116,17 +113,8 @@ val floatingNavigationBarPatch: Patch = patch(
         }
 
         mutableClassDefBy(EXTENSION_CLASS).apply {
-            mapOf("glassHomeLayoutId" to GLASS_HOME_LAYOUT, "glassItemLayoutId" to GLASS_ITEM_LAYOUT)
-                .forEach { (stub, layout) ->
-                    replaceStub(
-                        stub,
-                        1,
-                        """
-                            const v0, ${ids.getValue("layout" to layout)}
-                            return v0
-                        """,
-                    )
-                }
+            replaceIntStub("glassHomeLayoutId", ids.getValue("layout" to GLASS_HOME_LAYOUT))
+            replaceIntStub("glassItemLayoutId", ids.getValue("layout" to GLASS_ITEM_LAYOUT))
             replaceResourceIdStubs(
                 ResourceType.ID,
                 mapOf(
@@ -144,39 +132,13 @@ val floatingNavigationBarPatch: Patch = patch(
             replaceResourceIdStubs(ResourceType.DIMEN, mapOf("barHeightId" to "bottom_navigation_height"))
             replaceResourceIdStubs(ResourceType.ATTR, mapOf("barBackgroundAttribute" to "bottomNavigationBackground"))
         }
-        mutableClassDefBy(NAVIGATION_VIEW_CLASS).apply {
-            replaceStub(
-                "sourceId",
-                1,
-                """
-                    const v0, ${ids.getValue("id" to CONTENT_ID)}
-                    return v0
-                """,
-            )
+        mutableClassDefBy(FLOATING_NAVIGATION_VIEW_CLASS).apply {
+            replaceIntStub("sourceId", ids.getValue("id" to CONTENT_ID))
             replaceResourceIdStubs(
                 ResourceType.ID,
                 mapOf("iconId" to "bottomBarItemIcon", "labelId" to "bottomBarItemTitle", "badgeId" to "bottomBarItemBadge"),
             )
-            replaceStub(
-                "isEnabled",
-                2,
-                """
-                    invoke-static { }, $EXTENSION_CLASS->isEnabled()Z
-                    move-result v0
-                    return v0
-                """,
-            )
-            SETTING_STUBS.forEach { (stub, setting) ->
-                replaceStub(
-                    stub,
-                    2,
-                    """
-                        invoke-static { p0 }, $setting
-                        move-result v0
-                        return v0
-                    """,
-                )
-            }
+            fillFloatingNavigationViewSettings(EXTENSION_CLASS, "$EXTENSION_CLASS->isEnabled()Z")
         }
 
         HomeActivityOnCreateFingerprint.match().swapLayout("$EXTENSION_CLASS->homeLayout(I)I")

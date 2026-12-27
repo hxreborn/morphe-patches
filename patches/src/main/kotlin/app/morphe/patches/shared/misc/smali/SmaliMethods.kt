@@ -178,17 +178,17 @@ internal fun MutableClass.addFieldReader(field: FieldReference): String {
     )
 }
 
+internal fun MutableClass.replaceIntStub(name: String, value: Number) = replaceStub(
+    name,
+    1,
+    """
+        const v0, $value
+        return v0
+    """,
+)
+
 internal fun MutableClass.replaceResourceIdStubs(type: ResourceType, stubs: Map<String, String>) =
-    stubs.forEach { (stub, resourceName) ->
-        replaceStub(
-            stub,
-            1,
-            """
-                const v0, ${resourceId(type, resourceName)}
-                return v0
-            """,
-        )
-    }
+    stubs.forEach { (stub, resourceName) -> replaceIntStub(stub, resourceId(type, resourceName)) }
 
 internal fun MutableClass.replaceMethod(name: String, registers: Int, smali: String) =
     replaceMethod(methods.single { it.name == name }, registers, smali)
