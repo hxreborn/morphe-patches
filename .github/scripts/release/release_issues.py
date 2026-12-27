@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from changelog_apps import COMPATIBILITIES, Apps, git
+from changelog_apps import MENU, apps_at, show
 from closed_issues import REFERENCING, issue_subjects
 from versions import targets, tracked_version
 
@@ -36,19 +36,18 @@ def issues(repo):
 
 @functools.cache
 def tag_targets(tag):
-    return targets(json.loads(subprocess.check_output(["git", "show", f"{tag}:patches-list.json"], text=True)))
+    return targets(json.loads(show(tag, "patches-list.json")))
 
 
-@functools.cache
-def tag_apps(tag):
-    return Apps(json.loads(git("show", f"{tag}:patches-list.json")), git("show", f"{tag}:{COMPATIBILITIES}"))
+tag_apps = functools.cache(apps_at)
 
 
 def linked_feature(scope, issue_title, repo, tag):
     apps = tag_apps(tag)
     app, patch = apps.split(scope)
     app = apps.full_name(app)
-    names = sorted(apps.with_patch(app, patch), key=lambda name: (name not in issue_title, name.casefold()))
+    names = [] if patch == MENU else sorted(
+        apps.apps_for(app, patch), key=lambda name: (name not in issue_title, name.casefold()))
     if not names:
         return f"{patch} for {app}" if app in apps.names else patch
     anchor = re.sub(r"[^a-z0-9]+", "-", f"{names[0]} {patch}".lower()).strip("-")

@@ -9,6 +9,7 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from versions import OFF_PLAY_PAGES
@@ -99,7 +100,7 @@ def fake_git(log=(), baseline=None, diffs=None, baseline_days=None):
         if args[:2] == ("rev-parse", "--is-shallow-repository"):
             return ["false"]
         if args[0] == "log" and "--no-merges" in args:
-            return list(log)
+            return [f" {subject}" for subject in log]
         if args[0] == "log":
             return list(diffs or {})
         if args[0] == "rev-list":
@@ -256,10 +257,51 @@ with tempfile.TemporaryDirectory() as temp:
     pass_and_vpn = {"Proton Pass": "proton.android.pass", "Proton Pass (F-Droid)": "proton.android.pass.fdroid",
                     "Proton VPN": "ch.protonvpn.android", "Proton VPN (F-Droid)": "ch.protonvpn.android.reproducible"}
     generator["CHANGELOG_APPS"].groups["PROTON"] = {"Proton Mail", *pass_and_vpn}
-    generator["git_lines"] = fake_git(log=["fix(Proton - Floating navigation bar): pass taps to the page"], baseline=baseline)
+    for scope in ("Proton", "Proton apps", "Proton Pass and VPN"):
+        generator["git_lines"] = fake_git(log=[f"fix({scope} - Floating navigation bar): pass taps to the page"], baseline=baseline)
+        entries = generator["changelog_entries"](since, generator["packages_by_name_key"]())
+        assert {pkg: entry["fixed"] for pkg, entry in entries.items()} == dict.fromkeys(pass_and_vpn.values(), 1), entries
+        assert generator["tape_items"]() == [("Fixed", scope, "Floating navigation bar")]
+    generator["git_lines"] = fake_git(log=["fix(Proton Mail and VPN - Custom accent color): tint buttons"], baseline=baseline)
     entries = generator["changelog_entries"](since, generator["packages_by_name_key"]())
-    assert {pkg: entry["fixed"] for pkg, entry in entries.items()} == dict.fromkeys(pass_and_vpn.values(), 1), entries
-    assert generator["tape_items"]() == [("Fixed", "Proton", "Floating navigation bar")]
+    assert entries.keys() == {"ch.protonmail.android", "ch.protonvpn.android", "ch.protonvpn.android.reproducible"}, entries
+
+    changelog_apps = sys.modules["changelog_apps"]
+    generator["CHANGELOG_APPS"] = changelog_apps.Apps(data, (ROOT / changelog_apps.COMPATIBILITIES).read_text())
+    proton_vpn, pepper = {"Proton VPN", "Proton VPN (F-Droid)"}, generator["CHANGELOG_APPS"].groups["PEPPER"]
+    for subjects, retargeted, features, fixed, versions in (
+        (["fix(Viber): keep icon", "fix(Viber - Clone app): keep badge", "perf(Viber): start faster"], (), {}, {"Viber": 3}, {}),
+        (["feat(Viber): show dates", "fix(Viber): keep icon", "fix(1Weather): load map"], (), {"Viber": 1}, {"Viber": 1, "1Weather": 1}, {}),
+        (["feat(Viber - Clone app)!: use new package name"], (), {"Viber": 1}, {}, {}),
+        (["fix(Proton VPN - Pause VPN): keep notification"], (), {}, dict.fromkeys(proton_vpn, 1), {}),
+        (["feat(Proton VPN): add Pause VPN patch"], (), dict.fromkeys(proton_vpn, 1), {}, {}),
+        (["fix(Pepper): stop crash", "fix(Pepper NL): keep deals"], (), {}, dict.fromkeys(pepper, 1) | {"Pepper NL": 2}, {}),
+        (["fix(DeepSeek): stop crash", "fix(DSeek): keep chats"], (), {}, {"DeepSeek": 1, "DSeek": 2}, {}),
+        (["bump(Proton VPN): add support for `9.9`"], ["Proton VPN"], {}, {}, {"Proton VPN": 1}),
+        (["bump(Pepper): add support for `9.9`", "feat(Viber): add support for `9.9`"], ["Pepper NL"], {}, {}, {"Pepper NL": 1, "Viber": 1}),
+        (["fix(Walpy - Wallpapers): stop crash"], (), {}, {"Walpy - Wallpapers": 1}, {}),
+        (["ci: tidy", "build(Viber): sort", "fix: stop crash", "fix(Vibre): stop crash", "fix(Shared - Patches menu): scroll"], (), {}, {}, {}),
+    ):
+        generator["git_lines"] = fake_git(log=subjects)
+        with mock.patch.object(changelog_apps, "retargeted_apps", lambda commit: set(retargeted)):
+            entries = generator["changelog_entries"](since, generator["packages_by_name_key"]())
+        counted = {generator["by_pkg"][pkg]["name"]: (len(entry["feature_patches"]), entry["fixed"], entry["versions"])
+                   for pkg, entry in entries.items()}
+        assert counted == {app: (features.get(app, 0), fixed.get(app, 0), versions.get(app, 0))
+                           for app in {*features, *fixed, *versions}}, (subjects, counted)
+
+    for subjects, cards in ((["fix(Pepper): stop crash", "fix(Proton VPN): stop crash"], {"Pepper", "Proton VPN"}),
+                            (["fix(Pepper NL): stop crash", "fix(DSeek): stop crash"], {"Pepper NL", "DSeek"}),
+                            (["fix(Proton Mail and Pass): stop crash"], {"Proton Mail", "Proton Pass"})):
+        generator["git_lines"] = fake_git(log=subjects, baseline=baseline)
+        shown = [generator["by_pkg"][pkg]["name"] for pkg, _ in generator["hot_apps"]()]
+        assert sorted(shown) == sorted(cards), (subjects, shown)
+
+    added = min(weather_patches)
+    before = {"patches": [patch for patch in baseline["patches"] if patch["name"] != added]}
+    generator["git_lines"] = fake_git(log=[f"feat(1Weather): add {added} patch"], baseline=before)
+    hot = dict(generator["hot_apps"]())
+    assert hot[weather] == ["1&nbsp;new&nbsp;patch"], hot
 
     readera = "org.readera"
     generator["SOURCES"] = {("Read footnotes aloud", readera): "A.kt", ("Omit words and symbols", readera): "C.kt", ("Unrelated new", readera): "B.kt"}

@@ -22,9 +22,6 @@ import { spawnSync } from 'node:child_process'
 import { generateNotes as generateRawNotes } from '@semantic-release/release-notes-generator'
 
 const TIMEOUT_MS = 60_000
-const COMMIT_LINK = /\/commit\/[0-9a-f]+/g
-
-const commitLinksByLine = notes => JSON.stringify(notes.split('\n').map(line => line.match(COMMIT_LINK)))
 
 export async function generateNotes(pluginConfig, context) {
   const rawNotes = await generateRawNotes(pluginConfig, context)
@@ -36,7 +33,7 @@ export async function generateNotes(pluginConfig, context) {
     timeout: TIMEOUT_MS,
   })
   if (stderr) context.stderr.write(stderr)
-  if (status === 0 && commitLinksByLine(stdout) === commitLinksByLine(rawNotes)) return stdout
+  if (status === 0) return stdout
   context.stderr.write(`::warning::Release notes do not name their apps: ${error?.message ?? `exit code ${status}`}\n`)
   return rawNotes
 }

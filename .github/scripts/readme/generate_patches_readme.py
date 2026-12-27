@@ -17,7 +17,7 @@ import readme_graphics
 from versions import APK_DOWNLOAD_WARNING, APK_VERSION_URLS, OFF_PLAY_PAGES
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "release"))
-from changelog_apps import Apps
+from changelog_apps import COMPATIBILITIES, COMPATIBILITY, SUBJECT, Apps
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "actions" / "triage"))
 from fields import field, normalize, parse_fields
@@ -86,7 +86,8 @@ def app_anchor(app_name, package_name):
 
 
 PATCHES_SRC  = Path("patches/src/main/kotlin")
-COMPAT_FILE  = PATCHES_SRC / "app/morphe/patches/shared/compat/AppCompatibilities.kt"
+COMPAT_FILE  = Path(COMPATIBILITIES)
+COMPAT_SOURCE = COMPAT_FILE.read_text(encoding="utf-8") if COMPAT_FILE.is_file() else ""
 
 
 def build_source_index():
@@ -94,12 +95,10 @@ def build_source_index():
         return {}
 
     compat = {}
-    if COMPAT_FILE.is_file():
-        text = COMPAT_FILE.read_text(encoding="utf-8")
-        for const, body in re.findall(r"val (\w+) = Compatibility\((.*?)\n    \)", text, re.DOTALL):
-            pkg = re.search(r'packageName = "([^"]+)"', body)
-            if pkg:
-                compat[const] = pkg.group(1)
+    for declared in COMPATIBILITY.finditer(COMPAT_SOURCE):
+        pkg = re.search(r'packageName = "([^"]+)"', declared[0])
+        if pkg:
+            compat[declared[1]] = pkg.group(1)
 
     index = {}
     for path in PATCHES_SRC.rglob("*.kt"):
@@ -118,7 +117,7 @@ def build_source_index():
 
 
 SOURCES = build_source_index()
-CHANGELOG_APPS = Apps(data, COMPAT_FILE.read_text(encoding="utf-8") if COMPAT_FILE.is_file() else "")
+CHANGELOG_APPS = Apps(data, COMPAT_SOURCE)
 
 
 def patch_cell(patch, pkg, pid):
@@ -220,7 +219,6 @@ SHOWCASE_IMAGE_URL = "https://raw.githubusercontent.com/hxreborn/morphe-patches/
 SHOWCASE_IMAGE_ALT = "Animated tour of the patches: liquid glass and Material 3 navbars, Material You colors, M3E controls, account swipe, AMOLED black and DeepSeek emoji rain"
 HOT_LIMIT = 6
 REPORT_WEIGHT = 2
-CHANGELOG_SUBJECT = re.compile(r"^(feat|fix|perf|bump)\(([^)]+)\)!?: (.*)")
 VERSION_SUPPORT_SUBJECT = re.compile(r"^(?:add )?support (?:for )?`?\d")
 def app_icon(package_name, size):
     src = escape(ICON_URLS.get(package_name, f"{PLAY_STORE_ICON_URL}/{package_name}"))
@@ -247,38 +245,31 @@ def packages_by_name_key():
     return keys
 
 
-def packages_for_scope(app, patch, keys):
-    key = normalize(app)
-    if not key:
-        return []
-    if key in keys:
-        return keys[key]
-    prefixed = [name for name in keys if name.startswith(key)]
-    if len(prefixed) == 1:
-        return keys[prefixed[0]]
-    names = sorted(CHANGELOG_APPS.apps_for(app, patch), key=str.casefold)
-    return [pkg for name in names for pkg in keys.get(normalize(name), [])]
+def changelog_commits(since, keys):
+    for line in git_lines("log", f"--since={since.isoformat()}", "--no-merges", "--format=%H %s") or []:
+        commit, _, subject = line.partition(" ")
+        entry = SUBJECT.match(subject)
+        if not entry or not entry["scope"]:
+            continue
+        kind, text = entry["kind"], entry["text"]
+        app, patch = CHANGELOG_APPS.split(entry["scope"])
+        names = CHANGELOG_APPS.changed_apps(CHANGELOG_APPS.full_name(app), patch, text, commit) or {app}
+        pkgs = [pkg for name in sorted(names, key=str.casefold) for pkg in keys.get(normalize(name), [])]
+        if kind == "feat" and not patch and VERSION_SUPPORT_SUBJECT.match(text):
+            kind = "bump"
+        if pkgs:
+            yield kind, app, patch, text, pkgs
 
 
 def changelog_entries(since, keys):
     if git_lines("rev-parse", "--is-shallow-repository") != ["false"]:
         return None
-    subjects = git_lines("log", f"--since={since.isoformat()}", "--no-merges", "--format=%s")
-    if subjects is None:
-        return None
     entries = {}
-    for subject in subjects:
-        match = CHANGELOG_SUBJECT.match(subject)
-        if not match:
-            continue
-        kind, scope, text = match.groups()
-        app, _, patch = scope.partition(" - ")
-        if kind == "feat" and not patch and VERSION_SUPPORT_SUBJECT.match(text):
-            kind = "bump"
-        for pkg in packages_for_scope(app, patch, keys):
+    for kind, _, patch, text, pkgs in changelog_commits(since, keys):
+        for pkg in pkgs:
             entry = entries.setdefault(pkg, {"feature_patches": [], "fixed": 0, "versions": 0})
             if kind == "feat":
-                entry["feature_patches"].append(patch or None)
+                entry["feature_patches"].append(patch or CHANGELOG_APPS.added_patch(patch, text))
             elif kind == "bump":
                 entry["versions"] += 1
             else:
@@ -428,6 +419,11 @@ def hot_apps():
     return [(pkg, hot_activity_lines(pkg, changes.get(pkg), names_before, since)) for pkg in ranked]
 
 
+def main_builds():
+    builds = {app: CHANGELOG_APPS.builds(app, "") for app in CHANGELOG_APPS.names}
+    return {build: app for app in sorted(builds, key=lambda app: len(builds[app])) for build in builds[app]}
+
+
 def hot_apps_since(since, days, keys):
     changes = changelog_entries(since, keys)
     if changes is None:
@@ -439,11 +435,15 @@ def hot_apps_since(since, days, keys):
         activity = release_note_count(changes.get(pkg)) + REPORT_WEIGHT * reports.get(pkg, 0)
         return activity + math.log2(1 + len(by_pkg[pkg]["patches"])) if activity else 0
 
-    ranked = sorted((pkg for pkg in by_pkg if not (FEATURED_APPS_VISIBLE and pkg in FEATURED_PACKAGES) and score(pkg) > 0),
-                    key=lambda pkg: (-score(pkg), by_pkg[pkg]["name"].lower()))
-    for pkg in ranked[:HOT_LIMIT]:
+    mains = main_builds()
+    active = [pkg for pkg in by_pkg if not (FEATURED_APPS_VISIBLE and pkg in FEATURED_PACKAGES) and score(pkg) > 0]
+    best_build = {}
+    for pkg in sorted(active, key=lambda pkg: (-score(pkg), by_pkg[pkg]["name"] not in mains.values(), by_pkg[pkg]["name"].lower())):
+        best_build.setdefault(mains[by_pkg[pkg]["name"]], pkg)
+    ranked = list(best_build.values())[:HOT_LIMIT]
+    for pkg in ranked:
         sys.stderr.write(f"Hot ({days} days): {by_pkg[pkg]['name']} {release_note_count(changes.get(pkg))} changes, {reports.get(pkg, 0)} reports\n")
-    return ranked[:HOT_LIMIT], changes
+    return ranked, changes
 
 
 GRID_COLUMNS = 3
@@ -591,18 +591,10 @@ def tape_items():
         return []
     keys = packages_by_name_key()
     items = []
-    for subject in git_lines("log", f"--since={since.isoformat()}", "--no-merges", "--format=%s") or []:
-        match = CHANGELOG_SUBJECT.match(subject)
-        if not match:
-            continue
-        kind, scope, text = match.groups()
-        app, _, patch = scope.partition(" - ")
-        pkgs = packages_for_scope(app, patch, keys)
-        if not pkgs:
-            continue
+    for kind, app, patch, text, pkgs in changelog_commits(since, keys):
         pkg = pkgs[0]
         name = by_pkg[pkg]["name"] if len(pkgs) == 1 else app
-        if not patch and (kind == "bump" or (kind == "feat" and VERSION_SUPPORT_SUBJECT.match(text))):
+        if not patch and kind == "bump":
             version = TAPE_VERSION.match(text)
             tokens = [quoted or bare for quoted, bare in TAPE_VERSION_TOKEN.findall(version.group(1))] if version else []
             if not tokens:

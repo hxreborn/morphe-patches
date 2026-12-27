@@ -139,6 +139,7 @@ class ReleaseIssues(unittest.TestCase):
         for title, scope, feature in (
             ("Add glass bar", "Proton - Glass bar", f"[Glass bar]({url}#proton-mail-glass-bar) for Proton Mail, Proton VPN"),
             ("Proton VPN: glass bar", "Proton - Glass bar", f"[Glass bar]({url}#proton-vpn-glass-bar) for Proton VPN, Proton Mail"),
+            ("Bar", "Proton VPN and Mail - Glass bar", f"[Glass bar]({url}#proton-mail-glass-bar) for Proton Mail, Proton VPN"),
             ("Guest mode", "Proton - Guest mode", f"[Guest mode]({url}#proton-vpn-guest-mode) for Proton VPN"),
             ("Premium", "Reader - Unlock premium",
              f"[Unlock premium]({url}#reader-books-and-news-unlock-premium) for Reader: Books and News"),
