@@ -80,6 +80,11 @@ public final class WishlistActivity extends Activity implements SyncListener {
             setTheme(StartupTheme.select(this, theme));
         }
         super.onCreate(savedInstanceState);
+        if (!WishlistBridge.isConnected()) {
+            setResult(RESULT_OK);
+            finish();
+            return;
+        }
         this.views = new KeepaViews(this);
         this.store = new WishlistStore(this);
         this.syncText = new SyncText(this);

@@ -65,6 +65,8 @@ public final class WishlistActivityTest {
 
     @Before
     public void openStore() {
+        WishlistBridge.connect((json) -> {
+        });
         this.context = RuntimeEnvironment.getApplication();
         this.store = new WishlistStore(this.context);
     }
@@ -144,6 +146,16 @@ public final class WishlistActivityTest {
         click(activity, "Stop");
         WishlistBridge.answer(new JSONObject(requests.get(0)).getString("id"), "{}");
         assertFalse(WishlistSync.isRunning());
+    }
+
+    @Test
+    public void theScreenGoesBackToKeepaWhenAndroidRestoresItFirst() {
+        WishlistBridge.connect(null);
+
+        WishlistActivity restored = Robolectric.buildActivity(WishlistActivity.class).create().get();
+
+        assertTrue(restored.isFinishing());
+        assertEquals(Activity.RESULT_OK, Shadows.shadowOf(restored).getResultCode());
     }
 
     @Test
