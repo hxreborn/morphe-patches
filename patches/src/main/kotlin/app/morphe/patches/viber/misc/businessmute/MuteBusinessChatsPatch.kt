@@ -93,6 +93,22 @@ val muteBusinessChatsPatch: Patch = patch(
                 ExternalLabel("show", method.getInstruction(notSnoozed + 8)),
             )
         }
+        BusinessChatHeaderTapFingerprint.match().apply {
+            val (systemAccounts, containsAccount, _, noSections) = instructionMatches
+            val account = method.getInstruction<FiveRegisterInstruction>(containsAccount.index)
+            val contains = account.getReference<MethodReference>()!!
+            val showsAccountPage = method.getInstruction<OneRegisterInstruction>(noSections.index).registerA
+            method.addInstructions(
+                noSections.index + 1,
+                """
+                    sget-object t0, ${systemAccounts.instruction.getReference<FieldReference>()!!}
+                    invoke-virtual { t0, v${account.registerD}, v${account.registerE} }, $contains
+                    move-result t0
+                    invoke-static { v$showsAccountPage, t0 }, $EXTENSION_CLASS_DESCRIPTOR->showsAccountPage(ZZ)Z
+                    move-result v$showsAccountPage
+                """,
+            )
+        }
         ServerMuteListFingerprint.match().apply {
             val (_, muteStatus, _, mutedResult) = instructionMatches
             val conversation = method.getInstruction<FiveRegisterInstruction>(muteStatus.index).registerC

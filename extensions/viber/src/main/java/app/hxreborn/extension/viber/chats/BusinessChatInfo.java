@@ -52,6 +52,14 @@ public final class BusinessChatInfo {
         return shown;
     }
 
+    public static boolean showsAccountPage(boolean noSections, boolean systemAccount) {
+        return showsAccountPage(noSections, systemAccount, PatchSettings.muteBusinessChats());
+    }
+
+    static boolean showsAccountPage(boolean noSections, boolean systemAccount, boolean enabled) {
+        return noSections || (enabled && systemAccount);
+    }
+
     public static boolean unmuteMissingFromServer(boolean muted, long muteEndTime) {
         return unmuteMissingFromServer(muted, muteEndTime, System.currentTimeMillis(),
                 PatchSettings.muteBusinessChats());

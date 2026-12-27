@@ -29,6 +29,19 @@ internal object BusinessChatInfoSectionsFingerprint : Fingerprint(
     ),
 )
 
+private const val LONG_SPARSE_SET = "Lcom/viber/voip/core/collection/LongSparseSet;"
+
+internal object BusinessChatHeaderTapFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.SGET_OBJECT, type = LONG_SPARSE_SET),
+        methodCall(definingClass = LONG_SPARSE_SET, name = "contains", location = MatchAfterImmediately()),
+        methodCall(definingClass = "Ljava/util/Map;", name = "isEmpty"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        string("Chat Header"),
+    ),
+)
+
 internal const val CONVERSATION_ENTITY = "Lcom/viber/voip/feature/model/main/conversation/ConversationEntity;"
 
 internal object ServerMuteListFingerprint : Fingerprint(

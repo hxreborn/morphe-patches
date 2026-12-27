@@ -58,6 +58,18 @@ public class BusinessChatInfoTest {
     }
 
     @Test
+    public void keepAccountPageOfSystemAccounts() {
+        Assert.assertTrue(BusinessChatInfo.showsAccountPage(false, true, true));
+        Assert.assertFalse(BusinessChatInfo.showsAccountPage(false, false, true));
+    }
+
+    @Test
+    public void keepHostPageChoiceWhenDisabled() {
+        Assert.assertTrue(BusinessChatInfo.showsAccountPage(true, false, false));
+        Assert.assertFalse(BusinessChatInfo.showsAccountPage(false, true, false));
+    }
+
+    @Test
     public void keepRunningMuteMissingFromServer() {
         Assert.assertFalse(BusinessChatInfo.unmuteMissingFromServer(true, -1, NOW, true));
         Assert.assertFalse(BusinessChatInfo.unmuteMissingFromServer(true, NOW + 1, NOW, true));
