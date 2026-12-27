@@ -40,7 +40,7 @@ val multiSelectFilesPatch = patch(
         "add or remove them, then open them all at once in separate tabs. Select all and Clear appear in the " +
         "toolbar, and Back cancels the selection.",
 ) {
-    compatibleWith(AppCompatibilities.PYDROID)
+    compatibleWith(*AppCompatibilities.IIEC_APPS)
 
     dependsOn(bypassSignatureCheckPatch, iiecOpenMultipleFilesExtensionPatch)
 
