@@ -112,9 +112,6 @@ public final class LocalApiEntry extends ActivityCallbacksAdapter implements Net
 
     private void checkLeftovers() {
         this.remainingLeftoverChecks--;
-        if (PatchSettings.paused()) {
-            return;
-        }
         if (mayUseNetwork()) {
             this.backend.deleteLeftoverSessions();
         } else if (this.remainingLeftoverChecks > 0) {

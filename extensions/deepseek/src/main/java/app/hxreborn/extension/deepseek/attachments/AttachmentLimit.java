@@ -82,8 +82,7 @@ enum AttachmentLimit {
     }
 
     boolean isChosen() {
-        return AppliedPatches.isApplied(AppliedPatches.LIFT_ATTACHMENT_LIMITS) && !PatchSettings.paused()
-                && saved() != APP_DEFAULT;
+        return AppliedPatches.isApplied(AppliedPatches.LIFT_ATTACHMENT_LIMITS) && saved() != APP_DEFAULT;
     }
 
     int chosenValue() {

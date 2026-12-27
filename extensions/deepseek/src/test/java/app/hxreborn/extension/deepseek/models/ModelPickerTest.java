@@ -20,8 +20,6 @@
  */
 package app.hxreborn.extension.deepseek.models;
 
-import java.lang.reflect.Field;
-
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
@@ -41,23 +39,15 @@ import app.hxreborn.extension.deepseek.settings.AppliedPatches;
 public final class ModelPickerTest {
 
     @Before
-    public void initializePreferences() throws ReflectiveOperationException {
-        clearPause();
+    public void initializePreferences() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
         PatchSettings.resetToDefaults();
         Assert.assertTrue(PatchSettings.showExpertAndVisionModels());
     }
 
     @After
-    public void resetPreferences() throws ReflectiveOperationException {
+    public void resetPreferences() {
         PatchSettings.resetToDefaults();
-        clearPause();
-    }
-
-    private static void clearPause() throws ReflectiveOperationException {
-        Field paused = PatchSettings.class.getDeclaredField("paused");
-        paused.setAccessible(true);
-        paused.setBoolean(null, false);
     }
 
     @Test
@@ -89,13 +79,6 @@ public final class ModelPickerTest {
         Assert.assertFalse(ModelPicker.isSwitchable("expert", false));
         Assert.assertFalse(ModelPicker.isSwitchable("vision", false));
         Assert.assertTrue(ModelPicker.isSwitchable("expert", true));
-    }
-
-    @Test
-    public void crashPauseKeepsTheHostValue() {
-        PatchSettings.pause();
-
-        Assert.assertFalse(ModelPicker.isSwitchable("expert", false));
     }
 
     @Implements(AppliedPatches.class)

@@ -22,8 +22,6 @@ package app.hxreborn.extension.deepseek.keywordrain;
 
 import static org.robolectric.Shadows.shadowOf;
 
-import java.lang.reflect.Field;
-
 import android.app.Activity;
 import android.app.Application;
 import android.os.Looper;
@@ -62,10 +60,7 @@ public final class KeywordRainTest {
     }
 
     @After
-    public void resetPreferences() throws ReflectiveOperationException {
-        Field paused = PatchSettings.class.getDeclaredField("paused");
-        paused.setAccessible(true);
-        paused.setBoolean(null, false);
+    public void resetPreferences() {
         PatchSettings.resetToDefaults();
     }
 
@@ -88,17 +83,6 @@ public final class KeywordRainTest {
         shadowOf(Looper.getMainLooper()).runOneTask();
 
         Assert.assertEquals(1, rainViews());
-    }
-
-    @Test
-    public void skipTheRainWhilePatchesArePaused() {
-        KeywordRain.save("kfc=" + CHICKEN);
-        PatchSettings.pause();
-
-        KeywordRain.onSend("kfc", null);
-        shadowOf(Looper.getMainLooper()).idle();
-
-        Assert.assertEquals(0, rainViews());
     }
 
     @Test

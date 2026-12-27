@@ -158,8 +158,7 @@ public final class UserBubbleColor {
     }
 
     private static String savedFor(boolean light) {
-        return PatchSettings.activeText(light ? PatchSettings.USER_BUBBLE_COLOR_LIGHT
-                : PatchSettings.USER_BUBBLE_COLOR_DARK);
+        return PatchSettings.text(light ? PatchSettings.USER_BUBBLE_COLOR_LIGHT : PatchSettings.USER_BUBBLE_COLOR_DARK);
     }
 
     private static double channel(int shifted) {

@@ -62,7 +62,7 @@ public final class AssistantAvatar {
     }
 
     private static AvatarMode activeMode() {
-        return AvatarMode.fromKey(PatchSettings.activeText(PatchSettings.ASSISTANT_AVATAR_MODE));
+        return AvatarMode.fromKey(PatchSettings.text(PatchSettings.ASSISTANT_AVATAR_MODE));
     }
 
     static AvatarMode mode() {

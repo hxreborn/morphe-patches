@@ -98,12 +98,6 @@
   <string name="hx_deepseek_bubble_clear">清除</string>
   <string name="hx_patch_name_custom_user_message_color">自訂訊息泡泡顏色</string>
   <string name="hx_patch_description_custom_user_message_color">變更你的訊息泡泡顏色</string>
-  <string name="hx_deepseek_section_stability">穩定性</string>
-  <string name="hx_deepseek_safe_mode_title">修補程式已暫停</string>
-  <string name="hx_deepseek_safe_mode_message">%1$s 剛才意外關閉，這次啟動已暫停 hxreborn 的修補程式開關。重新啟動 %1$s 即可恢復</string>
-  <string name="hx_deepseek_safe_mode_button">確定</string>
-  <string name="hx_patch_name_pause_patches_after_a_crash">閃退後暫停修補程式</string>
-  <string name="hx_patch_description_pause_patches_after_a_crash">閃退後的下一次啟動停用修補程式</string>
   <string name="hx_patch_name_swipe_to_open_settings">滑動開啟設定</string>
   <string name="hx_patch_description_swipe_to_open_settings">從右側往左滑即可開啟設定</string>
   <string name="hx_patch_name_swipe_up_to_start_a_new_chat">上滑開新對話</string>
@@ -305,5 +299,4 @@
   <string name="hx_deepseek_section_summary_storage">統計、備份、圖片快取</string>
   <string name="hx_deepseek_section_summary_accounts">已儲存的帳號、本機 API</string>
   <string name="hx_deepseek_section_summary_updates">封鎖應用程式更新提示</string>
-  <string name="hx_deepseek_section_summary_stability">當機後暫停修補程式</string>
 </resources>

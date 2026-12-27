@@ -71,9 +71,7 @@ enum SwitchSetting implements PatchSwitch {
     KEEP_CHATS_OUT_OF_TRAINING(SettingSection.PRIVACY, AppliedPatches.KEEP_CHATS_OUT_OF_TRAINING,
             PatchSettings.KEEP_CHATS_OUT_OF_TRAINING, "training_off", RestartPolicy.LIVE),
     DISABLE_UPDATE_PROMPTS(SettingSection.UPDATES, AppliedPatches.DISABLE_UPDATE_PROMPTS,
-            PatchSettings.DISABLE_UPDATE_PROMPTS, "update", RestartPolicy.LIVE),
-    PAUSE_PATCHES_AFTER_CRASH(SettingSection.STABILITY, AppliedPatches.PAUSE_PATCHES_AFTER_CRASH,
-            PatchSettings.PAUSE_PATCHES_AFTER_CRASH, "pause_circle", RestartPolicy.REQUIRED);
+            PatchSettings.DISABLE_UPDATE_PROMPTS, "update", RestartPolicy.LIVE);
 
     private static final String ICON_PREFIX = "hx_deepseek_ic_";
 

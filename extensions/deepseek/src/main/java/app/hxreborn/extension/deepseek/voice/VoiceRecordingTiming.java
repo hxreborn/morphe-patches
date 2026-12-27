@@ -22,7 +22,6 @@ package app.hxreborn.extension.deepseek.voice;
 
 import android.content.SharedPreferences;
 
-import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.deepseek.settings.AppliedPatches;
 
 @SuppressWarnings("unused")
@@ -73,8 +72,8 @@ public final class VoiceRecordingTiming {
     }
 
     private static int chosen(VoiceSetting setting) {
-        boolean active = AppliedPatches.isApplied(AppliedPatches.VOICE_RECORDING_TIMING) && !PatchSettings.paused();
-        return active ? setting.saved() : VoiceSetting.APP_DEFAULT;
+        return AppliedPatches.isApplied(AppliedPatches.VOICE_RECORDING_TIMING) ? setting.saved()
+                : VoiceSetting.APP_DEFAULT;
     }
 
 }

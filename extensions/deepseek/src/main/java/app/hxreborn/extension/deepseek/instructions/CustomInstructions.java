@@ -36,7 +36,7 @@ public final class CustomInstructions {
         if (prompt == null || parentMessageId != null || action != null) {
             return prompt;
         }
-        String instructions = PatchSettings.activeText(PatchSettings.CUSTOM_INSTRUCTIONS);
+        String instructions = PatchSettings.text(PatchSettings.CUSTOM_INSTRUCTIONS);
         return instructions.isEmpty() ? prompt : instructions + SEPARATOR + prompt;
     }
 

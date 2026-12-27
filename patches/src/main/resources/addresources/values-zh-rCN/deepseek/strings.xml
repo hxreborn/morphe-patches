@@ -98,12 +98,6 @@
   <string name="hx_deepseek_bubble_clear">清除</string>
   <string name="hx_patch_name_custom_user_message_color">自定义消息气泡颜色</string>
   <string name="hx_patch_description_custom_user_message_color">更改你发出的消息气泡颜色</string>
-  <string name="hx_deepseek_section_stability">稳定性</string>
-  <string name="hx_deepseek_safe_mode_title">补丁已暂停</string>
-  <string name="hx_deepseek_safe_mode_message">%1$s 刚才意外退出，本次启动已暂停 hxreborn 补丁开关。重启 %1$s 即可重新启用</string>
-  <string name="hx_deepseek_safe_mode_button">确定</string>
-  <string name="hx_patch_name_pause_patches_after_a_crash">崩溃后暂停补丁</string>
-  <string name="hx_patch_description_pause_patches_after_a_crash">崩溃后的下一次启动停用补丁</string>
   <string name="hx_patch_name_swipe_to_open_settings">滑动打开设置</string>
   <string name="hx_patch_description_swipe_to_open_settings">从右侧向左滑打开设置</string>
   <string name="hx_patch_name_swipe_up_to_start_a_new_chat">上滑开启新对话</string>
@@ -305,5 +299,4 @@
   <string name="hx_deepseek_section_summary_storage">统计、备份、图片缓存</string>
   <string name="hx_deepseek_section_summary_accounts">已保存的账号、本地 API</string>
   <string name="hx_deepseek_section_summary_updates">屏蔽应用更新提示</string>
-  <string name="hx_deepseek_section_summary_stability">崩溃后暂停补丁</string>
 </resources>

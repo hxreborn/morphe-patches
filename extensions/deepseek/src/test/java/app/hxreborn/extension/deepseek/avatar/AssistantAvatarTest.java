@@ -22,7 +22,6 @@ package app.hxreborn.extension.deepseek.avatar;
 
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.Field;
 
 import org.junit.After;
 import org.junit.Assert;
@@ -52,10 +51,7 @@ public final class AssistantAvatarTest {
     }
 
     @After
-    public void resetPreferences() throws ReflectiveOperationException {
-        Field paused = PatchSettings.class.getDeclaredField("paused");
-        paused.setAccessible(true);
-        paused.setBoolean(null, false);
+    public void resetPreferences() {
         PatchSettings.resetToDefaults();
     }
 
@@ -151,15 +147,6 @@ public final class AssistantAvatarTest {
         PatchSettings.setText(PatchSettings.ASSISTANT_AVATAR_FILE, "assistant_avatar_2.png");
 
         Assert.assertNotEquals(first, AssistantAvatar.signature());
-    }
-
-    @Test
-    public void keepTheStockFlagWhilePatchesArePaused() {
-        AssistantAvatar.saveMode(AvatarMode.WHALE);
-        PatchSettings.pause();
-
-        Assert.assertTrue(AssistantAvatar.applyMode(true));
-        Assert.assertNull(AssistantAvatar.imageModel());
     }
 
     @Test

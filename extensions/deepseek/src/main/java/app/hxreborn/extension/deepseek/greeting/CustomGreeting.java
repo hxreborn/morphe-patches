@@ -31,7 +31,7 @@ public final class CustomGreeting {
     }
 
     public static String replace(String stock) {
-        String custom = PatchSettings.activeText(PatchSettings.CUSTOM_GREETING);
+        String custom = PatchSettings.text(PatchSettings.CUSTOM_GREETING);
         return custom.isEmpty() ? stock : custom;
     }
 

@@ -74,10 +74,6 @@ internal val deepseekBubbleExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/deepseek-bubble.mpe")
 }
-internal val deepseekSafeModeExtensionPatch = patch {
-    dependsOn(deepseekSettingsExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch)
-    extendWithLicensed("extensions/hxreborn/deepseek-safemode.mpe")
-}
 internal val deepseekSwipeExtensionPatch = patch {
     dependsOn(deepseekSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/deepseek-swipe.mpe")

@@ -45,7 +45,7 @@ public final class KeywordRain {
             return;
         }
         try {
-            String emoji = RainRules.parse(PatchSettings.activeText(PatchSettings.KEYWORD_RAIN)).emojiFor(prompt);
+            String emoji = RainRules.parse(PatchSettings.text(PatchSettings.KEYWORD_RAIN)).emojiFor(prompt);
             if (emoji != null) {
                 new Handler(Looper.getMainLooper()).post(() -> rain(emoji));
             }

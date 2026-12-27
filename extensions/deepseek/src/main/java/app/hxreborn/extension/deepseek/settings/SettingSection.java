@@ -33,8 +33,7 @@ enum SettingSection implements SettingsSection {
     VOICE_INPUT("Voice input", "waves", "Hold time, timeout, quality"),
     PRIVACY("Privacy", "shield", "Root checks, tracking, training"),
     STORAGE("Storage", "storage", "Statistics, backup, image cache"),
-    UPDATES("Updates", "update", "Block the app's update prompts"),
-    STABILITY("Stability", "pause_circle", "Pause patches after a crash");
+    UPDATES("Updates", "update", "Block the app's update prompts");
 
     private final SectionInfo info;
 

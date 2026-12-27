@@ -20,8 +20,6 @@
  */
 package app.hxreborn.extension.deepseek.instructions;
 
-import java.lang.reflect.Field;
-
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
@@ -48,10 +46,7 @@ public final class CustomInstructionsTest {
     }
 
     @After
-    public void resetPreferences() throws ReflectiveOperationException {
-        Field paused = PatchSettings.class.getDeclaredField("paused");
-        paused.setAccessible(true);
-        paused.setBoolean(null, false);
+    public void resetPreferences() {
         PatchSettings.resetToDefaults();
     }
 
@@ -100,14 +95,6 @@ public final class CustomInstructionsTest {
     public void keepTheMessageAfterReset() {
         CustomInstructions.save(INSTRUCTIONS);
         PatchSettings.resetToDefaults();
-
-        Assert.assertEquals(MESSAGE, CustomInstructions.prefix(MESSAGE, null, null));
-    }
-
-    @Test
-    public void keepTheMessageWhilePaused() {
-        CustomInstructions.save(INSTRUCTIONS);
-        PatchSettings.pause();
 
         Assert.assertEquals(MESSAGE, CustomInstructions.prefix(MESSAGE, null, null));
     }
