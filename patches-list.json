@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.114.0",
+  "version": "1.115.0-dev.2",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -2341,6 +2341,52 @@
       "options": []
     },
     {
+      "name": "Always show entire message",
+      "description": "Opens long messages in full, without tapping View entire message.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ch.protonmail.android",
+          "name": "Proton Mail",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.12.13",
+              "versionCodes": {
+                "ARM64_V8A": 19432,
+                "ARMEABI_V7A": 19432,
+                "X86_64": 19432,
+                "X86": 19432
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "7.12.14",
+              "versionCodes": {
+                "ARM64_V8A": 19532,
+                "ARMEABI_V7A": 19532,
+                "X86_64": 19532,
+                "X86": 19532
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Amazon wishlist sync",
       "description": "Adds a sync button that tracks the products of an Amazon wishlist in Keepa. The wishlist is picked in Browse or from its public link and synced in hxreborn patches > Amazon wishlist.",
       "default": true,
@@ -2747,6 +2793,50 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block shop",
+      "description": "Adds Block shop to a listing's menu and hides that shop's listings in search and image search results. The same menu unblocks the shop.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.etsy.android",
+          "name": "Etsy",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#F1641E",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0",
+              "versionCodes": {
+                "ARM64_V8A": 80400152,
+                "ARMEABI_V7A": 80400152,
+                "X86_64": 80400152,
+                "X86": 80400152
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "8.6.0",
+              "versionCodes": {
+                "ARM64_V8A": 80600112,
+                "ARMEABI_V7A": 80600112,
+                "X86_64": 80600112,
+                "X86": 80600112
+              },
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -6225,7 +6315,7 @@
     },
     {
       "name": "Disable analytics",
-      "description": "Stops Firebase Analytics, Crashlytics and Sessions, Play Billing diagnostics, Qonversion crash reports and Facebook attribution, advertising ID and install referrer collection, and Play Store update checks. Drops the permission to change network state. Qonversion, Firebase Remote Config and push messaging still connect.",
+      "description": "Stops analytics, crash reports, Firebase Remote Config, Play Store update checks and the developer's news notifications. Purchases still connect to Qonversion, without the device ID. Removes the Privacy switches from Settings.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -6843,6 +6933,52 @@
       "options": []
     },
     {
+      "name": "Disable cut and paste on long press",
+      "description": "Stops the X, C and V keys from cutting, copying and pasting text when held.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ridmik.keyboard",
+          "name": "Ridmik Keyboard",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#037238",
+          "signatures": [
+            "f5f1ac10f17936cfa2da8f8073b6065e3341feca502c04014b8f6d08852ef881"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 336,
+                "ARMEABI_V7A": 336,
+                "X86_64": 336,
+                "X86": 336
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "21.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 347,
+                "ARMEABI_V7A": 347,
+                "X86_64": 347,
+                "X86": 347
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable data collection",
       "description": "Turns off ad tracking, Firebase crash reports and sessions, Amplitude and Datadog analytics, Adjust attribution and the Shake bug reporter.",
       "default": true,
@@ -7007,6 +7143,86 @@
                 "ARMEABI_V7A": 13320060,
                 "X86_64": 13320060,
                 "X86": 13320060
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable forced update",
+      "description": "Replaces the screen that blocks an outdated app with a daily reminder. Features Duolingo drops for old versions can still fail.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.109.5",
+              "versionCodes": {
+                "ARM64_V8A": 2520,
+                "ARMEABI_V7A": 2520,
+                "X86_64": 2520,
+                "X86": 2520
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "6.110.2",
+              "versionCodes": {
+                "ARM64_V8A": 2523,
+                "ARMEABI_V7A": 2523,
+                "X86_64": 2523,
+                "X86": 2523
+              },
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable long press eyedropper",
+      "description": "Keeps drawing in your color when you press and hold or start a line slowly. The eyedropper button still works.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vblast.flipaclip",
+          "name": "FlipaClip",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "9addfb5e975ac696d02c1a6b9c0d5035be76d587761ba3ddac1bf551b2b6a0cd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.3",
+              "versionCodes": {
+                "ARM64_V8A": 962,
+                "ARMEABI_V7A": 962,
+                "X86_64": 962,
+                "X86": 962
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -7235,6 +7451,52 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable space bar cursor control",
+      "description": "Stops the space bar from vibrating and moving the cursor when held.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ridmik.keyboard",
+          "name": "Ridmik Keyboard",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#037238",
+          "signatures": [
+            "f5f1ac10f17936cfa2da8f8073b6065e3341feca502c04014b8f6d08852ef881"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 336,
+                "ARMEABI_V7A": 336,
+                "X86_64": 336,
+                "X86": 336
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "21.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 347,
+                "ARMEABI_V7A": 347,
+                "X86_64": 347,
+                "X86": 347
+              },
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
@@ -8270,7 +8532,7 @@
     },
     {
       "name": "Disable tracking",
-      "description": "Stops Adjust, Sentry, Firebase Analytics and Facebook from collecting usage data and removes the advertising ID and install attribution permissions.",
+      "description": "Stops analytics, crash reports and ad attribution. Covers Adjust, Sentry, Firebase Analytics and Facebook, and removes the advertising ID and install attribution permissions.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -13684,6 +13946,67 @@
       "options": []
     },
     {
+      "name": "Faster side quest progress",
+      "description": "Each side quest fills at least 20% of the bar that unlocks the next story mission. Can be set to 35%, 50% or 100%.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.rusergames.overpeak",
+          "name": "OverPeak",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "84b0be4769aaed02350f36b21d180dd9c38e266ad45d6616d3d38383c5f75f28"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.71",
+              "versionCodes": {
+                "ARM64_V8A": 5,
+                "ARMEABI_V7A": 5,
+                "X86_64": 5,
+                "X86": 5
+              },
+              "isExperimental": false,
+              "minSdk": 25,
+              "description": null
+            },
+            {
+              "version": "0.72",
+              "versionCodes": {
+                "ARM64_V8A": 6,
+                "ARMEABI_V7A": 6,
+                "X86_64": 6,
+                "X86": 6
+              },
+              "isExperimental": false,
+              "minSdk": 25,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "sideQuestGain",
+          "title": "Gain per side quest",
+          "description": "Smallest share of the bar that one side quest fills.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "20%",
+          "values": {
+            "20%": "20%",
+            "35%": "35%",
+            "50%": "50%",
+            "100%": "100%"
+          }
+        }
+      ]
+    },
+    {
       "name": "Filter business chats",
       "description": "Filters selected business chats after reading and removes inbox discovery prompts. Shows unread chats and verification-code chats.",
       "default": true,
@@ -16238,7 +16561,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -16403,7 +16726,7 @@
     {
       "name": "GmsCore support",
       "description": "Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -16756,7 +17079,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Opens Chipolo with its map and Google sign-in on phones without Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.",
+      "description": "Opens Chipolo with its map and Google sign-in on phones without Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options. The position dot also needs MicroG to have precise location access all the time.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -19105,6 +19428,52 @@
       "options": []
     },
     {
+      "name": "Hide Buy and Sell bar",
+      "description": "Hides the Buy and Sell bar below the chart until you prepare an order. Needs TradingView 1.20.87.2.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.tradingview.tradingviewapp",
+          "name": "TradingView",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#131722",
+          "signatures": [
+            "44f047fc6b34b0ba0c491f825bb4e43770d2bc941220d290a70f3a8467aed601"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.20.86.0.1002565",
+              "versionCodes": {
+                "ARM64_V8A": 1002565,
+                "ARMEABI_V7A": 1002565,
+                "X86_64": 1002565,
+                "X86": 1002565
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "1.20.87.2.1002610",
+              "versionCodes": {
+                "ARM64_V8A": 1002610,
+                "ARMEABI_V7A": 1002610,
+                "X86_64": 1002610,
+                "X86": 1002610
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide BuzzBox",
       "description": "Removes the BuzzBox tabs from the bottom navigation bar and the home screen.",
       "default": true,
@@ -19610,6 +19979,50 @@
       "options": []
     },
     {
+      "name": "Hide Discover button",
+      "description": "Hides the Discover button on the Home screen and turns off the swipe that opens the news page. Links and the widget still open it.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ai.perplexity.app.android",
+          "name": "Perplexity",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#20808D",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.106.1",
+              "versionCodes": {
+                "ARM64_V8A": 260683,
+                "ARMEABI_V7A": 260683,
+                "X86_64": 260683,
+                "X86": 260683
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "2.107.0",
+              "versionCodes": {
+                "ARM64_V8A": 260688,
+                "ARMEABI_V7A": 260688,
+                "X86_64": 260688,
+                "X86": 260688
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Home categories and rows",
       "description": "Hides the home screen categories and rows you pick in the patches menu.",
       "default": true,
@@ -20010,6 +20423,50 @@
       ]
     },
     {
+      "name": "Hide News tab",
+      "description": "Hides the News tab from the bottom bar. News links open the Today screen.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.handmark.expressweather",
+          "name": "1Weather",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#089AED",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "13.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 130010,
+                "ARMEABI_V7A": 130010,
+                "X86_64": 130010,
+                "X86": 130010
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "12.9.3",
+              "versionCodes": {
+                "ARM64_V8A": 120093,
+                "ARMEABI_V7A": 120093,
+                "X86_64": 120093,
+                "X86": 120093
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Polish message",
       "description": "Hides the AI Polish message button above the message input.",
       "default": false,
@@ -20060,6 +20517,40 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Queues tab",
+      "description": "Lets you turn off the Queues tab in the app's Arrange tabs setting. You can still open queues from the widget and notification.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "in.krosbits.musicolet",
+          "name": "Musicolet",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#65FFA0",
+          "signatures": [
+            "8a4d4121f541e3644c1fd1e5c3502eb4bea49792cafd26e600d413cd1f10851f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.14.1 build540",
+              "versionCodes": {
+                "ARM64_V8A": 54000,
+                "ARMEABI_V7A": 54000,
+                "X86_64": 54000,
+                "X86": 54000
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -20228,6 +20719,52 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Social Feed",
+      "description": "Removes the Social Feed tab from Updates, which then opens on Notifications.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "wp.wattpad",
+          "name": "Wattpad",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FF500A",
+          "signatures": [
+            "012de45837d20561255a02bbc22334c1f681d01b366fe31bef418baf535903ef"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "11.44.0",
+              "versionCodes": {
+                "ARM64_V8A": 3845,
+                "ARMEABI_V7A": 3845,
+                "X86_64": 3845,
+                "X86": 3845
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "11.45.0",
+              "versionCodes": {
+                "ARM64_V8A": 3846,
+                "ARMEABI_V7A": 3846,
+                "X86_64": 3846,
+                "X86": 3846
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -21547,6 +22084,77 @@
       "options": []
     },
     {
+      "name": "Hide chat list call button",
+      "description": "Hides the call button beside each chat in the chat list. Calls still start from inside a chat.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.imo.android.imoim",
+          "name": "imo",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#1B4A91",
+          "signatures": [
+            "44483f98c17bf49fbde08d3376af09c6fc1f9370c7a046c35a3dca45f5785150"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.1031",
+              "versionCodes": {
+                "ARM64_V8A": 26111031,
+                "ARMEABI_V7A": 26111031,
+                "X86_64": 26111031,
+                "X86": 26111031
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "2026.11.1041",
+              "versionCodes": {
+                "ARM64_V8A": 26111041,
+                "ARMEABI_V7A": 26111041,
+                "X86_64": 26111041,
+                "X86": 26111041
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.imo.android.imoimhd",
+          "name": "imo HD",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#1B4A91",
+          "signatures": [
+            "44483f98c17bf49fbde08d3376af09c6fc1f9370c7a046c35a3dca45f5785150"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.10.1048",
+              "versionCodes": {
+                "ARM64_V8A": 26101048,
+                "ARMEABI_V7A": 26101048,
+                "X86_64": 26101048,
+                "X86": 26101048
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide consent form",
       "description": "Hides the ad consent form shown at startup.",
       "default": true,
@@ -22401,6 +23009,40 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide forecast videos",
+      "description": "Hides the video headline, the Video button and the pollen video on the forecast page.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.wetter.androidclient",
+          "name": "weather24",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FBBF31",
+          "signatures": [
+            "0d4facb5aedccec85e26512473ca51d63d8b415059d4ce8b0a387e0ba8b32f04"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.78.2",
+              "versionCodes": {
+                "ARM64_V8A": 1515278200,
+                "ARMEABI_V7A": 1515278200,
+                "X86_64": 1515278200,
+                "X86": 1515278200
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -23268,6 +23910,52 @@
     },
     {
       "name": "Hide navigation buttons",
+      "description": "Removes Quests, Leagues, Feed, Shop or Super from the bottom bar. Choose them in the patches menu.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.109.5",
+              "versionCodes": {
+                "ARM64_V8A": 2520,
+                "ARMEABI_V7A": 2520,
+                "X86_64": 2520,
+                "X86": 2520
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "6.110.2",
+              "versionCodes": {
+                "ARM64_V8A": 2523,
+                "ARMEABI_V7A": 2523,
+                "X86_64": 2523,
+                "X86": 2523
+              },
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide navigation buttons",
       "description": "Hides Calendar, Apps or the whole bottom bar. Choose which in the patches menu.",
       "default": true,
       "category": null,
@@ -23537,6 +24225,52 @@
       "options": []
     },
     {
+      "name": "Hide paywalled stories",
+      "description": "Hides stories labeled Subscription may be required in For You, topics and related stories. Some paywalled stories have no label and still show. If every newly loaded story would be hidden, Flipboard shows them.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "flipboard.app",
+          "name": "Flipboard",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#F52828",
+          "signatures": [
+            "a6785fa9b3da2a1da4ac1a6f70656046dd7cdda0a442e9f1b50d97076905fca5"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.3.68",
+              "versionCodes": {
+                "ARM64_V8A": 5526,
+                "ARMEABI_V7A": 5526,
+                "X86_64": 5526,
+                "X86": 5526
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "4.3.69",
+              "versionCodes": {
+                "ARM64_V8A": 5527,
+                "ARMEABI_V7A": 5527,
+                "X86_64": 5527,
+                "X86": 5527
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide pending backup card",
       "description": "Removes the pending backup card and the camera upload prompt from the top of the Transfer List.",
       "default": true,
@@ -23701,7 +24435,7 @@
     },
     {
       "name": "Hide promotions",
-      "description": "Removes Premium and sale offers, plus prize and campaign cards, speed-up prompts, floating invites and coupon popups.",
+      "description": "Removes Premium and sale offers, plus prize and campaign cards, speed-up prompts, floating invites, coupon popups, rating prompts and the import banner on Files.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -23738,6 +24472,50 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide rating and widget prompts",
+      "description": "Hides the rating dialog and the prompt to add a widget that appear when the app opens.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.handmark.expressweather",
+          "name": "1Weather",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#089AED",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "13.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 130010,
+                "ARMEABI_V7A": 130010,
+                "X86_64": 130010,
+                "X86": 130010
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "12.9.3",
+              "versionCodes": {
+                "ARM64_V8A": 120093,
+                "ARMEABI_V7A": 120093,
+                "X86_64": 120093,
+                "X86": 120093
+              },
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -23784,6 +24562,89 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide real IP address",
+      "description": "Shows dots instead of your real IP address while disconnected or connecting.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ch.protonvpn.android",
+          "name": "Proton VPN",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.22.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 605220300,
+                "ARMEABI_V7A": 605220300,
+                "X86_64": 605220300,
+                "X86": 605220300
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "5.22.38.0",
+              "versionCodes": {
+                "ARM64_V8A": 605223800,
+                "ARMEABI_V7A": 605223800,
+                "X86_64": 605223800,
+                "X86": 605223800
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "ch.protonvpn.android.reproducible",
+          "name": "Proton VPN (F-Droid)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.22.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 605220300,
+                "ARMEABI_V7A": 605220300,
+                "X86_64": 605220300,
+                "X86": 605220300
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "5.22.38.0",
+              "versionCodes": {
+                "ARM64_V8A": 605223800,
+                "ARMEABI_V7A": 605223800,
+                "X86_64": 605223800,
+                "X86": 605223800
+              },
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -24064,6 +24925,40 @@
       "options": []
     },
     {
+      "name": "Hide ski areas",
+      "description": "Hides the ski areas and the ski button on the forecast page.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.wetter.androidclient",
+          "name": "weather24",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FBBF31",
+          "signatures": [
+            "0d4facb5aedccec85e26512473ca51d63d8b415059d4ce8b0a387e0ba8b32f04"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.78.2",
+              "versionCodes": {
+                "ARM64_V8A": 1515278200,
+                "ARMEABI_V7A": 1515278200,
+                "X86_64": 1515278200,
+                "X86": 1515278200
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide sponsored stories and promos",
       "description": "Hides the sponsored stories feed and the promo card carousel from the Today screen.",
       "default": true,
@@ -24100,6 +24995,52 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide status bar",
+      "description": "Gives the canvas the space of the status bar. Swipe down from the top to see the bar for a moment. On phones with a camera cutout, only landscape gains space.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.co.celsys.clipstudiopaint.googleplay",
+          "name": "Clip Studio Paint",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#3F9BF5",
+          "signatures": [
+            "2c7507b2c986a1e3750c0d4876d6b1e8035b873a5d221149c167293b3e5449ca"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.2.1",
+              "versionCodes": {
+                "ARM64_V8A": 261202150,
+                "ARMEABI_V7A": 261202150,
+                "X86_64": 261202150,
+                "X86": 261202150
+              },
+              "isExperimental": false,
+              "minSdk": 31,
+              "description": null
+            },
+            {
+              "version": "5.2.0",
+              "versionCodes": {
+                "ARM64_V8A": 261125160,
+                "ARMEABI_V7A": 261125160,
+                "X86_64": 261125160,
+                "X86": 261125160
+              },
+              "isExperimental": false,
+              "minSdk": 31,
               "description": null
             }
           ]
@@ -24620,7 +25561,7 @@
     },
     {
       "name": "Hide upgrade promotions",
-      "description": "Hides the Upgrade button, plan banners, subscription card, full-screen sale offers and paywalls. Extra indicators, watchlists, flag colors, alerts, second and tick intervals, and intraday replay are not unlocked.",
+      "description": "Hides the Upgrade button, plan banners, subscription card, full-screen sale offers and paywalls. Shows a short message when your plan blocks an action. Extra indicators, watchlists, flag colors, alerts, second and tick intervals, and intraday replay are not unlocked.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -24711,6 +25652,52 @@
       "options": []
     },
     {
+      "name": "Hide video stories",
+      "description": "Hides video stories in For You, topics and related stories. If every newly loaded story would be hidden, Flipboard shows them.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "flipboard.app",
+          "name": "Flipboard",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#F52828",
+          "signatures": [
+            "a6785fa9b3da2a1da4ac1a6f70656046dd7cdda0a442e9f1b50d97076905fca5"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.3.68",
+              "versionCodes": {
+                "ARM64_V8A": 5526,
+                "ARMEABI_V7A": 5526,
+                "X86_64": 5526,
+                "X86": 5526
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "4.3.69",
+              "versionCodes": {
+                "ARM64_V8A": 5527,
+                "ARMEABI_V7A": 5527,
+                "X86_64": 5527,
+                "X86": 5527
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide voice buttons",
       "description": "Hides the microphone and voice mode buttons below the ask box. Keeps the plus, search mode, model and Send buttons.",
       "default": false,
@@ -24790,6 +25777,50 @@
                 "ARMEABI_V7A": 1002610,
                 "X86_64": 1002610,
                 "X86": 1002610
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide wildfire cards",
+      "description": "Hides the wildfire cards from the Today screen, even when a fire is close to you. Keeps official weather alerts.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.handmark.expressweather",
+          "name": "1Weather",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#089AED",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "13.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 130010,
+                "ARMEABI_V7A": 130010,
+                "X86_64": 130010,
+                "X86": 130010
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "12.9.3",
+              "versionCodes": {
+                "ARM64_V8A": 120093,
+                "ARMEABI_V7A": 120093,
+                "X86_64": 120093,
+                "X86": 120093
               },
               "isExperimental": false,
               "minSdk": 26,
@@ -24929,6 +25960,52 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Improve email printing",
+      "description": "Moves Print to the top of an email's three-dot menu and prints across the full page, with dark text in dark mode too.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.microsoft.office.outlook",
+          "name": "Outlook",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#0078D4",
+          "signatures": [
+            "cc66de496bc68a04cfcdc4db906b602a1a3ee916af6c4b3e772ac2755190f50f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.2645.1",
+              "versionCodes": {
+                "ARM64_V8A": 72645119,
+                "ARMEABI_V7A": 72645119,
+                "X86_64": 72645119,
+                "X86": 72645119
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "5.2647.1",
+              "versionCodes": {
+                "ARM64_V8A": 72647119,
+                "ARMEABI_V7A": 72647119,
+                "X86_64": 72647119,
+                "X86": 72647119
+              },
+              "isExperimental": false,
+              "minSdk": 30,
               "description": null
             }
           ]
@@ -25920,7 +26997,7 @@
     },
     {
       "name": "LAN device details",
-      "description": "Adds a details page for each device in the LAN scan with its names, Wake on LAN, Bonjour and UPnP services and web interface, plus text and CSV export of the scan.",
+      "description": "Adds a details page for each device in the LAN scan with its names, Wake on LAN, Bonjour and UPnP services and web interface.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -26196,7 +27273,7 @@
     },
     {
       "name": "Linear lesson progress",
-      "description": "The lesson progress bar starts almost empty, and every correct answer moves it by the same amount. A mistake still moves it less, or moves it back.",
+      "description": "Moves the lesson progress bar by the same amount for every correct answer. The bar starts almost empty. A mistake still moves it less, or moves it back.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -26334,6 +27411,66 @@
                 "ARMEABI_V7A": 9070847,
                 "X86_64": 9070847,
                 "X86": 9070847
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Local API",
+      "description": "Lets other apps on this phone use your DeepSeek account, at an address and with a key that work like the OpenAI API. Turn it on in the patches menu. Only apps on this phone can reach it, and requests count toward your account's limits.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.deepseek.chat",
+          "name": "DeepSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
+            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.11.1",
+              "versionCodes": {
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.deepseek.chat.nov",
+          "name": "DSeek",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4D6BFE",
+          "signatures": [
+            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.11.1",
+              "versionCodes": {
+                "ARM64_V8A": 314,
+                "ARMEABI_V7A": 314,
+                "X86_64": 314,
+                "X86": 314
               },
               "isExperimental": false,
               "minSdk": 24,
@@ -29197,6 +30334,52 @@
       "options": []
     },
     {
+      "name": "Move action buttons to top",
+      "description": "Moves Delete, Archive and the other action buttons from the bottom to the top when reading or selecting emails.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.microsoft.office.outlook",
+          "name": "Outlook",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#0078D4",
+          "signatures": [
+            "cc66de496bc68a04cfcdc4db906b602a1a3ee916af6c4b3e772ac2755190f50f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.2645.1",
+              "versionCodes": {
+                "ARM64_V8A": 72645119,
+                "ARMEABI_V7A": 72645119,
+                "X86_64": 72645119,
+                "X86": 72645119
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "5.2647.1",
+              "versionCodes": {
+                "ARM64_V8A": 72647119,
+                "ARMEABI_V7A": 72647119,
+                "X86_64": 72647119,
+                "X86": 72647119
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Multi-line file names",
       "description": "Shows long file names on up to three lines in Files and search results.",
       "default": true,
@@ -29248,6 +30431,88 @@
       "default": true,
       "category": null,
       "compatiblePackages": [
+        {
+          "packageName": "ru.iiec.cxxdroid",
+          "name": "Cxxdroid",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#51596D",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.6_arm64",
+              "versionCodes": {
+                "ARM64_V8A": 1074,
+                "ARMEABI_V7A": 1074,
+                "X86_64": 1074,
+                "X86": 1074
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "6.0_arm64",
+              "versionCodes": {
+                "ARM64_V8A": 1075,
+                "ARMEABI_V7A": 1075,
+                "X86_64": 1075,
+                "X86": 1075
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "6.1_arm64",
+              "versionCodes": {
+                "ARM64_V8A": 1077,
+                "ARMEABI_V7A": 1077,
+                "X86_64": 1077,
+                "X86": 1077
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "ru.iiec.jvdroid",
+          "name": "Jvdroid",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E76F00",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.8",
+              "versionCodes": {
+                "ARM64_V8A": 1041,
+                "ARMEABI_V7A": 1041,
+                "X86_64": 1041,
+                "X86": 1041
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "2.9",
+              "versionCodes": {
+                "ARM64_V8A": 1042,
+                "ARMEABI_V7A": 1042,
+                "X86_64": 1042,
+                "X86": 1042
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        },
         {
           "packageName": "ru.iiec.pydroid3",
           "name": "Pydroid 3",
@@ -29325,6 +30590,110 @@
               },
               "isExperimental": false,
               "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Mute business chats",
+      "description": "Adds Viber's own Mute item to the chat list menus of business chats and shows its full chat info page with the Mute chat switch. Blocking the business replaces the Receive messages switch there.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.viber.voip",
+          "name": "Viber",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#7360F2",
+          "signatures": [
+            "6e9857865c0d4568e02ef76dc838ed282a3d24b12c7027b3926190d99b42fe09"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "29.10.1-b.0",
+              "versionCodes": {
+                "ARM64_V8A": 1291011,
+                "ARMEABI_V7A": 1291011,
+                "X86_64": 1291011,
+                "X86": 1291011
+              },
+              "isExperimental": true,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.9.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290900,
+                "ARMEABI_V7A": 1290900,
+                "X86_64": 1290900,
+                "X86": 1290900
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.8.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290801,
+                "ARMEABI_V7A": 1290801,
+                "X86_64": 1290801,
+                "X86": 1290801
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Mute character voices",
+      "description": "Mutes the characters in Math and Chess. Keeps the Math tutor, sound effects and language lesson voices.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.109.5",
+              "versionCodes": {
+                "ARM64_V8A": 2520,
+                "ARMEABI_V7A": 2520,
+                "X86_64": 2520,
+                "X86": 2520
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "6.110.2",
+              "versionCodes": {
+                "ARM64_V8A": 2523,
+                "ARMEABI_V7A": 2523,
+                "X86_64": 2523,
+                "X86": 2523
+              },
+              "isExperimental": true,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -29551,6 +30920,52 @@
               },
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Open articles in browser",
+      "description": "Opens news articles in the default browser instead of the built-in page.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.checkitt",
+          "name": "Ground News",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#111111",
+          "signatures": [
+            "2d064f962bf658ca5a445219e9fb3e1afbc4fcf9592148d011f8b638ec9e6507"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.2.0",
+              "versionCodes": {
+                "ARM64_V8A": 1232,
+                "ARMEABI_V7A": 1232,
+                "X86_64": 1232,
+                "X86": 1232
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "5.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 1239,
+                "ARMEABI_V7A": 1239,
+                "X86_64": 1239,
+                "X86": 1239
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -30030,6 +31445,97 @@
       "options": []
     },
     {
+      "name": "Open feed on Recent",
+      "description": "Opens the main feed on Recent. You can still pick another feed under Filter by.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.nextdoor",
+          "name": "Nextdoor",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#1B8751",
+          "signatures": [
+            "6b0039757b3666404626f2d606ee17b56ad47770f5aebad2d7b7326882190dbd",
+            "8c9c1bb5ffab26c1d2e7b0132ed74d58b11898b336c090133d8968e50192a448"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.39.2",
+              "versionCodes": {
+                "ARM64_V8A": 1254760,
+                "ARMEABI_V7A": 1254760,
+                "X86_64": 1254760,
+                "X86": 1254760
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "5.41.7",
+              "versionCodes": {
+                "ARM64_V8A": 1255074,
+                "ARMEABI_V7A": 1255074,
+                "X86_64": 1255074,
+                "X86": 1255074
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Open only books and documents",
+      "description": "Offers ReadEra only for books and documents when you open a file in another app. ZIP and RAR archives no longer open in ReadEra from other apps. FB2, FB3 and AZW books open only when the other app passes on the file name.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.readera",
+          "name": "ReadEra",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#0061BD",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.05.20+2300",
+              "versionCodes": {
+                "ARM64_V8A": 2300,
+                "ARMEABI_V7A": 2300,
+                "X86_64": 2300,
+                "X86": 2300
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "26.11.06+2360",
+              "versionCodes": {
+                "ARM64_V8A": 2360,
+                "ARMEABI_V7A": 2360,
+                "X86_64": 2360,
+                "X86": 2360
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Open patches from sign-in",
       "description": "Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you sign in. The button appears on that screen only.",
       "default": false,
@@ -30488,66 +31994,6 @@
       "options": []
     },
     {
-      "name": "Pause patches after a crash",
-      "description": "Turns the patch switches off for one launch after DeepSeek crashes or stops responding in the last five minutes, then shows a Patches paused notice. Needs Android 11 or later.",
-      "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.deepseek.chat",
-          "name": "DeepSeek",
-          "description": null,
-          "apkFileType": "APKS",
-          "appIconColor": "#4D6BFE",
-          "signatures": [
-            "1eecc46fdc2173437d70140f163aaa97941d41b04d91da3eb689aec4f339abeb",
-            "c6893c5368f7b5122fecdafc6c4ecf49e0b3dc4e42bd166cdb646907788c7ffa"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.11.1",
-              "versionCodes": {
-                "ARM64_V8A": 314,
-                "ARMEABI_V7A": 314,
-                "X86_64": 314,
-                "X86": 314
-              },
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.deepseek.chat.nov",
-          "name": "DSeek",
-          "description": null,
-          "apkFileType": "APKS",
-          "appIconColor": "#4D6BFE",
-          "signatures": [
-            "4de87ddd3c6ec3a229242f1a01e2ce52a3c1a921d62b7eccbebde13fc6420fbf"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.11.1",
-              "versionCodes": {
-                "ARM64_V8A": 314,
-                "ARMEABI_V7A": 314,
-                "X86_64": 314,
-                "X86": 314
-              },
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Per-account notifications",
       "description": "Turns off new mail notifications for chosen signed-in accounts, with a switch for each account in the patches menu.",
       "default": true,
@@ -30767,7 +32213,7 @@
     },
     {
       "name": "Prevent screenshot detection",
-      "description": "Screenshots save to the gallery while the lesson keeps going, with no Share this sentence sheet or detected screenshot notice.",
+      "description": "Keeps the lesson going when you take a screenshot. The screenshot saves to the gallery, with no Share this sentence sheet or detected screenshot notice.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -30875,6 +32321,50 @@
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Quick Settings tile",
+      "description": "Adds a Scan tile to Quick Settings that opens the scanner.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.gamma.scan",
+          "name": "QR & Barcode Scanner",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#2196F3",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.227",
+              "versionCodes": {
+                "ARM64_V8A": 227,
+                "ARMEABI_V7A": 227,
+                "X86_64": 227,
+                "X86": 227
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "2.2.229",
+              "versionCodes": {
+                "ARM64_V8A": 229,
+                "ARMEABI_V7A": 229,
+                "X86_64": 229,
+                "X86": 229
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -31939,6 +33429,86 @@
                 "ARMEABI_V7A": 50020133,
                 "X86_64": 50020133,
                 "X86": 50020133
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remember forecast list",
+      "description": "Opens the forecast details on the list you chose last: 48 hours, 7 days or 16 days. A tapped hour or day opens as usual, and links open 48 hours.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.wetter.androidclient",
+          "name": "weather24",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FBBF31",
+          "signatures": [
+            "0d4facb5aedccec85e26512473ca51d63d8b415059d4ce8b0a387e0ba8b32f04"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.78.2",
+              "versionCodes": {
+                "ARM64_V8A": 1515278200,
+                "ARMEABI_V7A": 1515278200,
+                "X86_64": 1515278200,
+                "X86": 1515278200
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remember video quality",
+      "description": "Keeps the chosen video quality in new streams and after a restart. Disables over-the-air updates that would remove the change.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.kick.mobile",
+          "name": "Kick",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#53FC18",
+          "signatures": [
+            "b12320227268c9c37e190b493120a7f6ce83c0e9a761f9213df677b58d095b73"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "40.35.4",
+              "versionCodes": {
+                "ARM64_V8A": 60006993,
+                "ARMEABI_V7A": 60006993,
+                "X86_64": 60006993,
+                "X86": 60006993
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "40.35.11",
+              "versionCodes": {
+                "ARM64_V8A": 60007012,
+                "ARMEABI_V7A": 60007012,
+                "X86_64": 60007012,
+                "X86": 60007012
               },
               "isExperimental": false,
               "minSdk": 29,
@@ -35915,7 +37485,7 @@
     },
     {
       "name": "Remove inbox ads",
-      "description": "Removes sponsored messages from Focused and Other.",
+      "description": "Removes sponsored messages from Focused and Other, and Microsoft 365 offers from the inbox and Settings.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -36229,7 +37799,7 @@
     },
     {
       "name": "Remove nags",
-      "description": "Removes the rate-the-app and promotion pop-ups and the Go to Premium button.",
+      "description": "Removes the rate-the-app and promotion pop-ups, the Go to Premium button and the Premium rows in the Text to speech and Backup & Restore settings.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -36556,6 +38126,52 @@
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove promotional notifications",
+      "description": "Stops notifications that AliExpress marks as promotions. Order, delivery and seller messages still arrive.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.alibaba.aliexpresshd",
+          "name": "AliExpress",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FF4747",
+          "signatures": [
+            "4fc3b267393ea2351c4716b37e6910517f197eb479bc43d9c9a5a46d49dd700e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.180.1",
+              "versionCodes": {
+                "ARM64_V8A": 80005998,
+                "ARMEABI_V7A": 80005998,
+                "X86_64": 80005998,
+                "X86": 80005998
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "8.180.6",
+              "versionCodes": {
+                "ARM64_V8A": 80006006,
+                "ARMEABI_V7A": 80006006,
+                "X86_64": 80006006,
+                "X86": 80006006
+              },
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -36908,6 +38524,52 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove rating prompt",
+      "description": "Removes the star rating dialog that opens at launch.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.tradingview.tradingviewapp",
+          "name": "TradingView",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#131722",
+          "signatures": [
+            "44f047fc6b34b0ba0c491f825bb4e43770d2bc941220d290a70f3a8467aed601"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.20.86.0.1002565",
+              "versionCodes": {
+                "ARM64_V8A": 1002565,
+                "ARMEABI_V7A": 1002565,
+                "X86_64": 1002565,
+                "X86": 1002565
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "1.20.87.2.1002610",
+              "versionCodes": {
+                "ARM64_V8A": 1002610,
+                "ARMEABI_V7A": 1002610,
+                "X86_64": 1002610,
+                "X86": 1002610
+              },
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -37471,6 +39133,50 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove screenshot restriction",
+      "description": "Allows screenshots and screen recording of checkout and the order confirmation.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.etsy.android",
+          "name": "Etsy",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#F1641E",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0",
+              "versionCodes": {
+                "ARM64_V8A": 80400152,
+                "ARMEABI_V7A": 80400152,
+                "X86_64": 80400152,
+                "X86": 80400152
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "8.6.0",
+              "versionCodes": {
+                "ARM64_V8A": 80600112,
+                "ARMEABI_V7A": 80600112,
+                "X86_64": 80600112,
+                "X86": 80600112
+              },
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -38272,6 +39978,52 @@
       "options": []
     },
     {
+      "name": "Remove unit switch prompts",
+      "description": "Keeps the chosen distance units without asking to switch to the units of the current country.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.sygic.aura",
+          "name": "Sygic",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#1E90FF",
+          "signatures": [
+            "982d28261c4cbcc2ff8c9ce397d66af80150a0f4e684aed8eef328c0af169019"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.7.1-123008",
+              "versionCodes": {
+                "ARM64_V8A": 272607010,
+                "ARMEABI_V7A": 272607010,
+                "X86_64": 272607010,
+                "X86": 272607010
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "26.7.2-123554",
+              "versionCodes": {
+                "ARM64_V8A": 272607020,
+                "ARMEABI_V7A": 272607020,
+                "X86_64": 272607020,
+                "X86": 272607020
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove update prompts",
       "description": "Removes BeReal's required and suggested update dialogs, the Play Store update prompt and the Update BeReal notification.",
       "default": true,
@@ -38550,6 +40302,52 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Sanitize sharing links",
+      "description": "Shares and copies the plain product link instead of a tracked short link.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.alibaba.aliexpresshd",
+          "name": "AliExpress",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FF4747",
+          "signatures": [
+            "4fc3b267393ea2351c4716b37e6910517f197eb479bc43d9c9a5a46d49dd700e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.180.1",
+              "versionCodes": {
+                "ARM64_V8A": 80005998,
+                "ARMEABI_V7A": 80005998,
+                "X86_64": 80005998,
+                "X86": 80005998
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "8.180.6",
+              "versionCodes": {
+                "ARM64_V8A": 80006006,
+                "ARMEABI_V7A": 80006006,
+                "X86_64": 80006006,
+                "X86": 80006006
+              },
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -39017,6 +40815,52 @@
       "options": []
     },
     {
+      "name": "Search with system keyboard",
+      "description": "Opens the device's keyboard when you press OK on the search box. The on-screen letters still work.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.community.mbox.tv",
+          "name": "MovieBox TV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#30E66D",
+          "signatures": [
+            "03d4b741632d136bc23e2de4c6adcdb7712f1980b619c183221801730bbd0410"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.2.4.1214.03",
+              "versionCodes": {
+                "ARM64_V8A": 50040023,
+                "ARMEABI_V7A": 50040023,
+                "X86_64": 50040023,
+                "X86": 50040023
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "1.2.3.1113.03",
+              "versionCodes": {
+                "ARM64_V8A": 50040022,
+                "ARMEABI_V7A": 50040022,
+                "X86_64": 50040022,
+                "X86": 50040022
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Select multiple search results",
       "description": "Long-press search results to select several, then mark, move or delete them together. Mail tab of search only.",
       "default": true,
@@ -39356,6 +41200,50 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show 24-hour times",
+      "description": "Shows an afternoon train as 15:49 when the phone uses the 12-hour clock.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.thetrainline",
+          "name": "Trainline",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#00A88F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "443.0.0.186294",
+              "versionCodes": {
+                "ARM64_V8A": 1286294,
+                "ARMEABI_V7A": 1286294,
+                "X86_64": 1286294,
+                "X86": 1286294
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "445.0.0.187228",
+              "versionCodes": {
+                "ARM64_V8A": 1287228,
+                "ARMEABI_V7A": 1287228,
+                "X86_64": 1287228,
+                "X86": 1287228
+              },
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -40424,6 +42312,52 @@
       "options": []
     },
     {
+      "name": "Show keyboard button",
+      "description": "Adds the keyboard button to word bank translations. They open with the keyboard or the word bank, whichever you picked last.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.109.5",
+              "versionCodes": {
+                "ARM64_V8A": 2520,
+                "ARMEABI_V7A": 2520,
+                "X86_64": 2520,
+                "X86": 2520
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "6.110.2",
+              "versionCodes": {
+                "ARM64_V8A": 2523,
+                "ARMEABI_V7A": 2523,
+                "X86_64": 2523,
+                "X86": 2523
+              },
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Show message details",
       "description": "Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons.",
       "default": false,
@@ -40476,6 +42410,52 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show newest message first",
+      "description": "Shows the newest message at the top of a conversation.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ch.protonmail.android",
+          "name": "Proton Mail",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.12.13",
+              "versionCodes": {
+                "ARM64_V8A": 19432,
+                "ARMEABI_V7A": 19432,
+                "X86_64": 19432,
+                "X86": 19432
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "7.12.14",
+              "versionCodes": {
+                "ARM64_V8A": 19532,
+                "ARMEABI_V7A": 19532,
+                "X86_64": 19532,
+                "X86": 19532
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -40969,6 +42949,40 @@
       "options": []
     },
     {
+      "name": "Show tithi names in month widget",
+      "description": "Shows the name of each tithi in the month widget instead of its number. Keeps the number when the widget is too narrow for the names.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.alokmandavgane.hinducalendar",
+          "name": "Hindu Calendar",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#F89532",
+          "signatures": [
+            "1dc3da6664982c69c3c7326282beaf0c6f153daa7da36bd7ec4cd4313e664651"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.4.0",
+              "versionCodes": {
+                "ARM64_V8A": 177,
+                "ARMEABI_V7A": 177,
+                "X86_64": 177,
+                "X86": 177
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Show who called in groups",
       "description": "Shows the caller's name under missed and answered calls in group chats.",
       "default": true,
@@ -41069,6 +43083,52 @@
           "values": null
         }
       ]
+    },
+    {
+      "name": "Skip after-lesson prompts",
+      "description": "Skips the screens after a lesson that ask for a rating, a survey, friends, notifications, a reminder or a home screen widget, and the promos for other Duolingo features. XP, streak, quest, league and reward screens are unchanged.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.109.5",
+              "versionCodes": {
+                "ARM64_V8A": 2520,
+                "ARMEABI_V7A": 2520,
+                "X86_64": 2520,
+                "X86": 2520
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "6.110.2",
+              "versionCodes": {
+                "ARM64_V8A": 2523,
+                "ARMEABI_V7A": 2523,
+                "X86_64": 2523,
+                "X86": 2523
+              },
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Skip autofill confirmation",
@@ -41201,7 +43261,7 @@
     },
     {
       "name": "Skip collected puzzle pieces",
-      "description": "Lesson rewards in avatar collection events give a puzzle piece you don't own yet. After you finish every puzzle, lessons award duplicates again. Pieces bought in the shop are unchanged.",
+      "description": "Gives puzzle pieces you don't own yet after lessons. Works in avatar collection events. After you finish every puzzle, lessons award duplicates again. Pieces bought in the shop are unchanged.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -41671,6 +43731,40 @@
       "options": []
     },
     {
+      "name": "Skip feature tours",
+      "description": "Skips the feature tours with skill questions and offers that open with the app. The first start keeps its tour.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.ultimateguitar.tabs",
+          "name": "Ultimate Guitar",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#141417",
+          "signatures": [
+            "47448c666caa451f8e5febb3b69262081f4d495405bda9a4f22d079febbfaef8"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.3.38",
+              "versionCodes": {
+                "ARM64_V8A": 4009339,
+                "ARMEABI_V7A": 4009339,
+                "X86_64": 4009339,
+                "X86": 4009339
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Skip headers and footers",
       "description": "Makes Read aloud skip page headers, footers and page numbers in PDF and DjVu files.",
       "default": true,
@@ -41707,52 +43801,6 @@
               },
               "isExperimental": false,
               "minSdk": 23,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Skip lesson widget promos",
-      "description": "After a lesson, skips the screens that ask you to add a Duolingo widget to your home screen. XP, streak, streak goal and lesson complete screens are unchanged.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.duolingo",
-          "name": "Duolingo",
-          "description": null,
-          "apkFileType": "APKS_REQUIRED",
-          "appIconColor": "#58CC02",
-          "signatures": [
-            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "6.109.5",
-              "versionCodes": {
-                "ARM64_V8A": 2520,
-                "ARMEABI_V7A": 2520,
-                "X86_64": 2520,
-                "X86": 2520
-              },
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "6.110.2",
-              "versionCodes": {
-                "ARM64_V8A": 2523,
-                "ARMEABI_V7A": 2523,
-                "X86_64": 2523,
-                "X86": 2523
-              },
-              "isExperimental": true,
-              "minSdk": 29,
               "description": null
             }
           ]
@@ -41979,6 +44027,52 @@
       "options": []
     },
     {
+      "name": "Skip sign-in prompt",
+      "description": "Opens Settings without the sign-in window. The Log in button still opens it.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.community.mbox.tv",
+          "name": "MovieBox TV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#30E66D",
+          "signatures": [
+            "03d4b741632d136bc23e2de4c6adcdb7712f1980b619c183221801730bbd0410"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.2.4.1214.03",
+              "versionCodes": {
+                "ARM64_V8A": 50040023,
+                "ARMEABI_V7A": 50040023,
+                "X86_64": 50040023,
+                "X86": 50040023
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "1.2.3.1113.03",
+              "versionCodes": {
+                "ARM64_V8A": 50040022,
+                "ARMEABI_V7A": 50040022,
+                "X86_64": 50040022,
+                "X86": 50040022
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Skip sign-up screen",
       "description": "Opens the app without signing in. Sign in later from the menu.",
       "default": true,
@@ -42152,7 +44246,7 @@
     },
     {
       "name": "Snooze chats forever",
-      "description": "Keeps snoozed chats muted at the bottom of the chat list until you unsnooze them.",
+      "description": "Keeps snoozed groups, communities and channels muted at the bottom of the chat list until you unsnooze them.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -43574,6 +45668,52 @@
       ]
     },
     {
+      "name": "Start tab",
+      "description": "Opens the app on the tab you choose in the Patches menu. Watchlist until you change it.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.tradingview.tradingviewapp",
+          "name": "TradingView",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#131722",
+          "signatures": [
+            "44f047fc6b34b0ba0c491f825bb4e43770d2bc941220d290a70f3a8467aed601"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.20.86.0.1002565",
+              "versionCodes": {
+                "ARM64_V8A": 1002565,
+                "ARMEABI_V7A": 1002565,
+                "X86_64": 1002565,
+                "X86": 1002565
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "1.20.87.2.1002610",
+              "versionCodes": {
+                "ARM64_V8A": 1002610,
+                "ARMEABI_V7A": 1002610,
+                "X86_64": 1002610,
+                "X86": 1002610
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Start without subtitles",
       "description": "Starts videos with subtitles off, even when the file marks a track as default or forced. A track the app remembers for a file still shows.",
       "default": true,
@@ -43644,6 +45784,52 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Stop automatic playback",
+      "description": "Opens posts without playing them and stops the next item from starting by itself.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.patreon.android",
+          "name": "Patreon",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#000000",
+          "signatures": [
+            "58474964025470a3b95e2a1e319079a787180878af8915f81a2d1e77683ae23a"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "126.48.0.15",
+              "versionCodes": {
+                "ARM64_V8A": 248015,
+                "ARMEABI_V7A": 248015,
+                "X86_64": 248015,
+                "X86": 248015
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "126.49.0.14",
+              "versionCodes": {
+                "ARM64_V8A": 249014,
+                "ARMEABI_V7A": 249014,
+                "X86_64": 249014,
+                "X86": 249014
+              },
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -44022,6 +46208,40 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Sync subtitles by line",
+      "description": "Adds Pick the line you hear to Subtitle Delay in the player. It lists the subtitle lines, and tapping the one being spoken sets the delay while the video keeps playing.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.community.oneroom",
+          "name": "MovieBox",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#30E66D",
+          "signatures": [
+            "03d4b741632d136bc23e2de4c6adcdb7712f1980b619c183221801730bbd0410"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.03.1020.03",
+              "versionCodes": {
+                "ARM64_V8A": 50020133,
+                "ARMEABI_V7A": 50020133,
+                "X86_64": 50020133,
+                "X86": 50020133
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -44715,6 +46935,52 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Dynamic Colors theme",
+      "description": "Adds Dynamic Colors to Outlook's theme picker, with colors that follow the system wallpaper. Requires Android 14 or later.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.microsoft.office.outlook",
+          "name": "Outlook",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#0078D4",
+          "signatures": [
+            "cc66de496bc68a04cfcdc4db906b602a1a3ee916af6c4b3e772ac2755190f50f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.2645.1",
+              "versionCodes": {
+                "ARM64_V8A": 72645119,
+                "ARMEABI_V7A": 72645119,
+                "X86_64": 72645119,
+                "X86": 72645119
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "5.2647.1",
+              "versionCodes": {
+                "ARM64_V8A": 72647119,
+                "ARMEABI_V7A": 72647119,
+                "X86_64": 72647119,
+                "X86": 72647119
+              },
+              "isExperimental": false,
+              "minSdk": 30,
               "description": null
             }
           ]
@@ -45991,7 +48257,7 @@
     },
     {
       "name": "Unlock chart features",
-      "description": "Unlocks layouts with up to 8 charts, more than 3 indicators per chart, bar replay on intraday timeframes and the Renko, Kagi, Point & Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan. Live charts refresh every second, or at a slower speed you pick in the Patches menu.",
+      "description": "Unlocks layouts with up to 8 charts, more than 3 indicators and 30 drawings per chart, bar replay on intraday timeframes and the Renko, Kagi, Point & Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan. Live charts refresh every second, or at a slower speed you pick in the Patches menu.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -47852,7 +50118,7 @@
     },
     {
       "name": "Unlock premium",
-      "description": "Unlocks Super or Max and keeps energy full. Max Video Call does not work.",
+      "description": "Unlocks Super, removes ads and keeps energy full. Video calls do not work.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -49738,7 +52004,7 @@
     },
     {
       "name": "Unlock premium",
-      "description": "Unlocks full-length playback and VIP titles, and removes region blocks.",
+      "description": "Unlocks full-length playback and VIP titles, and removes region blocks and the Premium button, card and promo banner on Home.",
       "default": true,
       "category": null,
       "compatiblePackages": [

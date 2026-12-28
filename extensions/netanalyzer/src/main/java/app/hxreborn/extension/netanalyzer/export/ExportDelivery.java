@@ -54,11 +54,14 @@ final class ExportDelivery {
     private static final String TRUNCATED_MESSAGE = "The export string has been truncated to 350KB as larger strings "
             + "cannot be passed between apps.";
 
+    private static final String NOTHING_TO_EXPORT = "Nothing to export";
+
     private ExportDelivery() {
     }
 
     static void shareText(Activity activity, String subject, String text) {
-        if (text == null) {
+        if (isBlank(text)) {
+            Toast.makeText(activity, NOTHING_TO_EXPORT, Toast.LENGTH_SHORT).show();
             return;
         }
         String body = text;
@@ -78,7 +81,7 @@ final class ExportDelivery {
 
     @SuppressWarnings("DataFlowIssue")
     static void shareCsv(Activity activity, String subject, String csv) {
-        if (!ExportFileProvider.isDeclared(activity)) {
+        if (isBlank(csv) || !ExportFileProvider.isDeclared(activity)) {
             shareText(activity, subject, csv);
             return;
         }
@@ -101,6 +104,10 @@ final class ExportDelivery {
             .setDataAndType(ExportFileProvider.uri(activity), ExportFileProvider.CSV_MIME)
             .setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         activity.startActivity(Intent.createChooser(view, CHOOSER_TITLE));
+    }
+
+    private static boolean isBlank(String text) {
+        return text == null || text.trim().isEmpty();
     }
 
 }

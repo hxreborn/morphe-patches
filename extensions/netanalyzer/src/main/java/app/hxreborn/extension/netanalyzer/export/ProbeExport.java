@@ -114,6 +114,9 @@ final class ProbeExport extends TableExport {
             return super.text(context);
         }
         final HostTools.Snapshot snapshot = snapshot();
+        if (snapshot.probes.isEmpty()) {
+            return "";
+        }
         final ExportOutline outline = new ExportOutline();
         hostDetails(outline, snapshot.probes);
         statistics(outline, snapshot);

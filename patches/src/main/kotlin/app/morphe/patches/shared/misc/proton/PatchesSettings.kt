@@ -25,6 +25,7 @@ import app.morphe.patcher.resource.hasResourceId
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.ResourceGroup
@@ -34,7 +35,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.logging.Logger
-import org.w3c.dom.Element
 
 private val logger = Logger.getLogger("PatchesSettings")
 
@@ -66,6 +66,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_proton_ic_group_add.xml",
     "hx_proton_ic_help.xml",
     "hx_proton_ic_lan.xml",
+    "hx_proton_ic_location_off.xml",
     "hx_proton_ic_mobile_vibrate.xml",
     "hx_proton_ic_more_time.xml",
     "hx_proton_ic_notifications.xml",
@@ -83,6 +84,8 @@ private val ICON_RESOURCES = arrayOf(
     "hx_proton_ic_swipe_vertical.xml",
     "hx_proton_ic_swipe.xml",
     "hx_proton_ic_toggle_on.xml",
+    "hx_proton_ic_unfold_more.xml",
+    "hx_proton_ic_vertical_align_top.xml",
     "hx_proton_ic_visibility_off.xml",
 )
 
@@ -122,12 +125,7 @@ internal fun patchesSettingsActivityPatch(
         patch {
             finalize {
                 document("AndroidManifest.xml").use { document ->
-                    val application = document.getElementsByTagName("application").item(0) as Element
-                    val activity = document.createElement("activity")
-                    activity.setAttribute("android:name", SETTINGS_ACTIVITY_CLASS)
-                    activity.setAttribute("android:exported", "false")
-                    activity.setAttribute("android:theme", themeStyle)
-                    application.appendChild(activity)
+                    document.addPrivateActivity(SETTINGS_ACTIVITY_CLASS, themeStyle)
                 }
             }
         },

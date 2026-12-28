@@ -116,8 +116,8 @@ public class PatchesSettingsDialogTest {
         new PatchesSettingsDialog(activity, new TextView(activity)).show();
         View menu = ShadowDialog.getLatestDialog().getWindow().getDecorView();
 
-        for (String title : List.of("Browsing", "Navigation", "Rewards", "Launch", "chooseCheckoutCurrency",
-                "disableAnalytics")) {
+        for (String title : List.of("Browsing", "Navigation", "Rewards", "Launch", "Privacy",
+                "chooseCheckoutCurrency")) {
             Assert.assertNotNull(title, findText(menu, title));
         }
         Assert.assertNull(findText(menu, "removeSponsoredItems"));

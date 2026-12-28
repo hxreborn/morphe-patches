@@ -54,3 +54,13 @@ internal fun promoMenuItemsFingerprint(promoClass: String, promoModeMethod: Stri
         methodCall(definingClass = promoClass, name = promoModeMethod),
     ),
 )
+
+internal object BackupPremiumHintFingerprint : Fingerprint(
+    definingClass = "Lorg/readera/BackupActivity;",
+    accessFlags = listOf(AccessFlags.PROTECTED),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(definingClass = "Ljava/util/concurrent/TimeUnit;", name = "toDays"),
+    ),
+)

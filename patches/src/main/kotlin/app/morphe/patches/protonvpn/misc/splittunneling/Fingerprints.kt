@@ -30,6 +30,13 @@ internal fun splitTunnelingRestrictionFingerprint() = restrictionGuardFingerprin
 
 internal object SplitTunnelingSettingsToStringFingerprint : ToStringFingerprint("SplitTunnelingSettings(isEnabled=")
 
+internal fun sameSplitTunnelingFingerprint() = Fingerprint(
+    classFingerprint = SplitTunnelingSettingsToStringFingerprint,
+    isStatic = false,
+    returnType = "Z",
+    parameters = listOf(SplitTunnelingSettingsToStringFingerprint.originalClassDef.type),
+)
+
 internal fun appsSplitTunnelingFingerprint() = Fingerprint(
     returnType = "V",
     parameters = listOf(

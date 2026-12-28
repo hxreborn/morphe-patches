@@ -12,10 +12,7 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
-import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.analytics.disableFirebaseCollectionPatch
 import app.morphe.patches.shared.misc.analytics.putApplicationMetaData
 
 private const val SENTRY_AUTO_INIT = "io.sentry.auto-init"
@@ -28,12 +25,7 @@ val disableTrackingPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.NEETPREP)
 
-    dependsOn(
-        disableAnalyticsCollectionPatch,
-        disableCrashlyticsCollectionPatch,
-        deactivateFirebaseAnalyticsPatch,
-        disableFirebaseSessionsPatch,
-    )
+    dependsOn(disableFirebaseCollectionPatch)
 
     execute {
         document("AndroidManifest.xml").use { document ->

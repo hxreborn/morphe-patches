@@ -24,6 +24,7 @@ import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
 import app.morphe.patches.shared.misc.hostedcomponents.addStyle
 import app.morphe.patches.shared.misc.hostedcomponents.replaceThemeStub
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.smali.replaceMethod
 import app.morphe.util.asSequence
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -92,11 +93,7 @@ internal val patchesSettingsPatch = patch {
                     general.insertBefore(row, general.firstChild)
                 }
                 document("AndroidManifest.xml").use { document ->
-                    val activity = document.createElement("activity")
-                    activity.setAttribute("android:name", SETTINGS_ACTIVITY)
-                    activity.setAttribute("android:exported", "false")
-                    activity.setAttribute("android:theme", "@style/$SETTINGS_STYLE")
-                    document.getElementsByTagName("application").item(0).appendChild(activity)
+                    document.addPrivateActivity(SETTINGS_ACTIVITY, "@style/$SETTINGS_STYLE")
                 }
                 mutableClassDefBy(SETTINGS_ACTIVITY_TYPE)
                     .replaceThemeStub("menuTheme", addStyle(SETTINGS_STYLE, SETTINGS_THEME))

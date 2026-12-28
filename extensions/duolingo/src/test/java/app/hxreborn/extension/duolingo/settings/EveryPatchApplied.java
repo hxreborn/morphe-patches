@@ -34,10 +34,34 @@ public final class EveryPatchApplied {
 
     static {
         PATCHES.put("unlockPremium", new String[] { "Unlock premium",
-                "Unlocks Super or Max and keeps energy full. Max Video Call does not work." });
+                "Unlocks Super, removes ads and keeps energy full. Video calls do not work." });
+        PATCHES.put("amoledDarkTheme",
+                new String[] { "AMOLED dark theme", "Replaces the dark theme background with pure black." });
         PATCHES.put("disableDynamicAppIcon",
                 new String[] { "Disable dynamic app icon", "Keeps the default launcher icon." });
+        PATCHES.put("disableForcedUpdate",
+                new String[] { "Disable forced update",
+                        "Replaces the screen that blocks an outdated app with a daily reminder. "
+                                + "Features Duolingo drops for old versions can still fail." });
+        PATCHES.put("disableTracking",
+                new String[] { "Disable tracking", "Stops analytics, crash reports and ad attribution. "
+                        + "Removes the advertising ID permission." });
         PATCHES.put("enableDebugMode", new String[] { "Enable debug mode", "Injected enableDebugMode description." });
+        PATCHES.put("hideNavigationButtons",
+                new String[] { "Hide navigation buttons", "Injected hideNavigationButtons description." });
+        PATCHES.put("linearLessonProgress",
+                new String[] { "Linear lesson progress", "Injected linearLessonProgress description." });
+        PATCHES.put("muteCharacterVoices",
+                new String[] { "Mute character voices", "Injected muteCharacterVoices description." });
+        PATCHES.put("preventScreenshotDetection",
+                new String[] { "Prevent screenshot detection", "Injected preventScreenshotDetection description." });
+        PATCHES.put("showKeyboardButton",
+                new String[] { "Show keyboard button", "Adds the keyboard button to word bank translations. "
+                        + "They open with the keyboard or the word bank, whichever you picked last." });
+        PATCHES.put("skipAfterLessonPrompts",
+                new String[] { "Skip after-lesson prompts", "Injected skipAfterLessonPrompts description." });
+        PATCHES.put("skipCollectedPuzzlePieces",
+                new String[] { "Skip collected puzzle pieces", "Injected skipCollectedPuzzlePieces description." });
         PATCHES.put("unlimitedRampUpTime",
                 new String[] { "Unlimited RampUp time", "Holds the RampUp timer at one hour." });
     }

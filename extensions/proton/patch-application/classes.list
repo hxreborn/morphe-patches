@@ -3,3 +3,5 @@ app/hxreborn/extension/protonmail/settings/AccountsPage
 app/hxreborn/extension/protonmail/settings/MailSettings
 app/hxreborn/extension/protonmail/layout/SidebarEntries
 app/hxreborn/extension/protonmail/listposition/ListPosition
+app/hxreborn/extension/protonmail/conversation/MessageOrder
+app/hxreborn/extension/protonmail/conversation/EntireMessage

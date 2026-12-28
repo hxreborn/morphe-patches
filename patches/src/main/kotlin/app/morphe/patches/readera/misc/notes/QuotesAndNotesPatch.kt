@@ -27,6 +27,7 @@ import app.morphe.patches.readera.shared.registerReadEraPatch
 import app.morphe.patches.readera.shared.showDrawerItem
 import app.morphe.patches.readera.shared.stringNamesByEnglishText
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.smali.replaceMethod
 import app.morphe.util.asSequence
@@ -99,11 +100,7 @@ private val notesActivityManifestPatch = patch {
     execute {
         readEraHostedComponents.host(NOTES_ACTIVITY, readEraScreenHost)
         document("AndroidManifest.xml").use { document ->
-            val application = document.getElementsByTagName("application").item(0) as Element
-            val activity = document.createElement("activity")
-            activity.setAttribute("android:name", NOTES_ACTIVITY)
-            activity.setAttribute("android:exported", "false")
-            application.appendChild(activity)
+            document.addPrivateActivity(NOTES_ACTIVITY)
         }
     }
 }

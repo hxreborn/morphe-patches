@@ -44,6 +44,7 @@ public enum PatchSetting implements PatchSwitch {
     COMPACT_CHATGPT_REPLIES(SettingSection.CHATS, "compactChatGptReplies", RestartPolicy.REQUIRED),
     SAVE_DISAPPEARING_MEDIA(SettingSection.CHATS, "saveDisappearingMedia", RestartPolicy.LIVE),
     FILTER_BUSINESS_CHATS(SettingSection.CHATS, "filterBusinessChats", RestartPolicy.REQUIRED),
+    MUTE_BUSINESS_CHATS(SettingSection.CHATS, "muteBusinessChats", RestartPolicy.LIVE),
     IGNORE_ACCENTS_IN_CONTACT_SEARCH(SettingSection.CHATS, "ignoreAccentsInContactSearch", RestartPolicy.LIVE),
     SNOOZE_CHATS_FOREVER(SettingSection.CHATS, "snoozeChatsForever", RestartPolicy.LIVE),
     MUTE_REACTION_SOUND(SettingSection.CHATS, "muteReactionSound", RestartPolicy.LIVE),

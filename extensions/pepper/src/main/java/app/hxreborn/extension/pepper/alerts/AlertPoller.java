@@ -29,7 +29,7 @@ import android.util.Log;
 
 final class AlertPoller {
 
-    static final int MAX_MATCHES_PER_ALERT = 3;
+    static final int MAX_INDIVIDUAL_DEALS = 3;
 
     static final int MAX_CONSECUTIVE_FAILURES = 3;
 
@@ -38,8 +38,7 @@ final class AlertPoller {
     private AlertPoller() {
     }
 
-    static List<AlertMatch> poll(LocalAlertStore store, DealSource source, Set<String> accountKeywords) {
-        List<AlertMatch> matches = new ArrayList<>();
+    static void poll(LocalAlertStore store, DealSource source, Set<String> accountKeywords, AlertAnnouncer announcer) {
         int consecutiveFailures = 0;
         for (LocalAlert alert : store.alerts()) {
             if (accountKeywords.contains(alert.normalizedKeyword())) {
@@ -58,17 +57,19 @@ final class AlertPoller {
             }
             Set<String> seen = store.seenDealIds(alert.getId());
             List<String> currentIds = new ArrayList<>(deals.size());
-            int alertMatches = 0;
+            List<Deal> newDeals = new ArrayList<>();
             for (Deal deal : deals) {
                 currentIds.add(deal.getId());
-                if (seen != null && alertMatches < MAX_MATCHES_PER_ALERT && !seen.contains(deal.getId())) {
-                    matches.add(new AlertMatch(alert, deal));
-                    alertMatches++;
+                if (seen != null && !seen.contains(deal.getId())) {
+                    newDeals.add(deal);
                 }
             }
-            store.rememberDealIds(alert.getId(), currentIds);
+            int individualCount = Math.min(newDeals.size(), MAX_INDIVIDUAL_DEALS);
+            if (newDeals.isEmpty() || announcer.announce(alert, newDeals.subList(0, individualCount),
+                    newDeals.subList(individualCount, newDeals.size()))) {
+                store.rememberDealIds(alert.getId(), currentIds);
+            }
         }
-        return matches;
     }
 
 }

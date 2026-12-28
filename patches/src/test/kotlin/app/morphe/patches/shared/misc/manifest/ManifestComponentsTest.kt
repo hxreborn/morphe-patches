@@ -14,6 +14,29 @@ import kotlin.test.assertEquals
 
 internal class ManifestComponentsTest {
     @Test
+    fun `adds private activities with only the requested attributes`() {
+        val manifest = parseManifest("""
+            <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+                <application><activity android:name="main" /></application>
+            </manifest>
+        """.trimIndent())
+
+        manifest.addPrivateActivity("notes")
+        manifest.addPrivateActivity("picker", "@style/Picker", excludeFromRecents = true)
+
+        val (_, notes, picker) = manifest.elements("activity")
+        assertEquals("notes", notes.getAttribute("android:name"))
+        assertEquals("false", notes.getAttribute("android:exported"))
+        assertEquals(false, notes.hasAttribute("android:theme"))
+        assertEquals(false, notes.hasAttribute("android:excludeFromRecents"))
+        assertEquals("picker", picker.getAttribute("android:name"))
+        assertEquals("false", picker.getAttribute("android:exported"))
+        assertEquals("@style/Picker", picker.getAttribute("android:theme"))
+        assertEquals("true", picker.getAttribute("android:excludeFromRecents"))
+        assertEquals("application", picker.parentNode.nodeName)
+    }
+
+    @Test
     fun `disables selected components without changing sign in or nested metadata`() {
         val manifest = parseManifest("""
             <manifest xmlns:android="http://schemas.android.com/apk/res/android">

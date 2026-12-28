@@ -115,4 +115,13 @@ class Il2CppAssemblyEditorTest {
         assertEquals(offsetOf(7), editor.unusedMethodBody(closure, "d", 1))
         assertFailsWith<PatchException> { editor.unusedMethodBody(closure, "d", 1_000_000) }
     }
+
+    @Test
+    fun `tells overloads of an unused method apart by parameter count`() {
+        val editor = editor(39)
+        val gate = editor.topLevelType("Gate")
+
+        assertEquals(offsetOf(1), editor.unusedMethodBody(gate, "IsOn", 1))
+        assertEquals(offsetOf(2), editor.unusedMethodBody(gate, "IsOn", 1, parameterCount = 1))
+    }
 }

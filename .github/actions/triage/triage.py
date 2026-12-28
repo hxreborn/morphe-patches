@@ -38,6 +38,8 @@ BUNDLE_SOURCE = re.compile(r"^[ \t]*Source:[ \t]*hxreborn[\u2019']s patches[ \t]
 REPACKAGERS = ("softonic", "happymod", "apkmod", "apkmody", "modyolo", "moddroid", "an1.com", "rexdl",
                "apkdone", "liteapks", "apkmb", "apk4free", "androeed", "apkrabi")
 
+APK_FILE = re.compile(r"\.(?:apk[ms]?|xapk)\s*$", re.I)
+
 MARKER = "<!-- triage-bot -->"
 
 REPORT = re.compile(
@@ -142,6 +144,14 @@ def version_text(value):
     text = re.sub(r"\(\s*(?:build\s+)?\d+\s*\)", " ", text)
     text = re.sub(r"\b(?:split(?:[ -]apks?)?|apks?|apkm|xapk)\b", " ", text)
     return re.sub(r"[(),\s]+", " ", text).strip()
+
+
+def version_in_file_name(value, package):
+    if not APK_FILE.search(value):
+        return ""
+    prefix = app_prefix(value, package)
+    version = re.search(r"\d+(?:\.\d+)+", value[prefix.end():] if prefix else value)
+    return version[0] if version else ""
 
 
 def matches_target(version, target):
@@ -282,7 +292,7 @@ if fields and not report_attached and (
     labels.append("needs info")
 
 visual_description = "\n".join(filter(None, (description, title)))
-if (fields and not shows_media and VISUAL_PROBLEM.search(visual_description)
+if (fields and not what_happened and not shows_media and VISUAL_PROBLEM.search(visual_description)
         and not failure.startswith(OPTIONS_CRASH)):
     notes.append(
         "The report describes a problem on screen but has no screenshot or screen recording. "
@@ -311,6 +321,8 @@ if matched and typed_version == app_name:
     reported_version = re.sub(r"^[\W_]+", "", shown_name[prefix_length:])
 elif matched and (prefix := app_prefix(typed_version, matched[0])):
     reported_version = re.sub(r"^[\W_]+", "", typed_version[prefix.end():])
+if matched and (file_version := version_in_file_name(typed_version, matched[1])):
+    reported_version = file_version
 if manager_app and matched and manager_app[1] == matched[1] and (not reported_version or another_version):
     reported_version = manager_app[2].strip()
     another_version = False

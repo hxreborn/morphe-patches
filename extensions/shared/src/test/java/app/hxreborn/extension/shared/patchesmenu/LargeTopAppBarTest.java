@@ -99,6 +99,16 @@ public class LargeTopAppBarTest {
     }
 
     @Test
+    public void weightedContentIsClippedInAColumnThatStartsWithoutClipping() {
+        LinearLayout column = MenuLayout.createColumn(this.activity);
+        column.setClipChildren(false);
+
+        MenuLayout.addWeightedContent(column, new View(this.activity));
+
+        Assertions.assertThat(column.getClipChildren()).isTrue();
+    }
+
+    @Test
     public void searchFieldEndsWhereTheCardsEnd() {
         LargeTopAppBar bar = bar();
         bar.addAction(new View(this.activity), new View(this.activity));

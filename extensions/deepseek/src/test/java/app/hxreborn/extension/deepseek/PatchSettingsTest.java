@@ -22,11 +22,7 @@ package app.hxreborn.extension.deepseek;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
 import java.lang.reflect.Proxy;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import android.content.SharedPreferences;
@@ -49,15 +45,14 @@ public final class PatchSettingsTest {
 
     private static final String UNKNOWN_KEY = "unknown_key";
 
-    private static final int FEATURE_GETTER_COUNT = 15;
+    private static final String LOCAL_API_KEY = "sk-hx-test";
 
-    private static final List<String> NOT_FEATURES = Arrays.asList("paused", "resetToDefaults");
+    private static final String OWNED_SESSION = "account-1/session-1\n";
+
+    private static final String REMOVED_CRASH_PAUSE_KEY = "pause_patches_after_crash";
 
     @After
-    public void resetPreferences() throws ReflectiveOperationException {
-        Field paused = PatchSettings.class.getDeclaredField("paused");
-        paused.setAccessible(true);
-        paused.setBoolean(null, false);
+    public void resetPreferences() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
         PatchSettings.resetToDefaults();
     }
@@ -121,6 +116,64 @@ public final class PatchSettingsTest {
         Assert.assertTrue(PatchSettings.resetToDefaults());
 
         Assert.assertTrue(PatchSettings.isEnabled(PatchSettings.DISABLE_ROOT_CHECKS));
+    }
+
+    @Test
+    @Config(shadows = AppliedAmoledTheme.class)
+    public void ignoreTheSavedValueOfTheRemovedCrashPause() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(REMOVED_CRASH_PAUSE_KEY, true);
+
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.amoledTheme());
+        Assert.assertTrue(PatchSettings.resetToDefaults());
+        Assert.assertFalse(PatchSettings.isEnabled(REMOVED_CRASH_PAUSE_KEY, false));
+    }
+
+    @Test
+    public void keepTheLocalApiKeyAfterReset() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setText(PatchSettings.LOCAL_API_KEY, LOCAL_API_KEY);
+
+        Assert.assertTrue(PatchSettings.resetToDefaults());
+
+        Assert.assertEquals(LOCAL_API_KEY, PatchSettings.text(PatchSettings.LOCAL_API_KEY));
+    }
+
+    @Test
+    public void keepStoredLocalApiChatsAfterReset() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setText(PatchSettings.LOCAL_API_OWNED_SESSIONS, OWNED_SESSION);
+
+        Assert.assertTrue(PatchSettings.resetToDefaults());
+
+        Assert.assertEquals(OWNED_SESSION, PatchSettings.text(PatchSettings.LOCAL_API_OWNED_SESSIONS));
+    }
+
+    @Test
+    public void keepLocalApiOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.LOCAL_API, true);
+
+        Assert.assertFalse(PatchSettings.localApi());
+    }
+
+    @Test
+    @Config(shadows = AppliedEveryPatch.class)
+    public void keepLocalApiOffUntilTheSwitchIsTurnedOn() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.localApi());
+    }
+
+    @Test
+    @Config(shadows = AppliedEveryPatch.class)
+    public void runLocalApiWhenTheSwitchIsOn() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.LOCAL_API, true);
+
+        Assert.assertTrue(PatchSettings.localApi());
     }
 
     @Test
@@ -351,83 +404,6 @@ public final class PatchSettingsTest {
     }
 
     @Test
-    @Config(shadows = AppliedAmoledTheme.class)
-    public void keepStockThemeWhilePaused() {
-        PatchSettings.initialize(RuntimeEnvironment.getApplication());
-        PatchSettings.pause();
-
-        Assert.assertFalse(PatchSettings.amoledTheme());
-    }
-
-    @Test
-    @Config(shadows = AppliedDisableTracking.class)
-    public void allowTrackingWhilePaused() {
-        PatchSettings.initialize(RuntimeEnvironment.getApplication());
-        PatchSettings.pause();
-
-        Assert.assertFalse(PatchSettings.disableTracking());
-    }
-
-    @Test
-    @Config(shadows = AppliedDisableRootChecks.class)
-    public void showRootTracesWhilePaused() {
-        PatchSettings.initialize(RuntimeEnvironment.getApplication());
-        PatchSettings.pause();
-
-        Assert.assertFalse(PatchSettings.disableRootChecks());
-    }
-
-    @Test
-    public void keepSavedSwitchValueWhilePaused() {
-        PatchSettings.initialize(RuntimeEnvironment.getApplication());
-        PatchSettings.pause();
-
-        Assert.assertTrue(PatchSettings.isEnabled(PatchSettings.AMOLED_THEME));
-    }
-
-    @Test
-    @Config(shadows = AppliedEveryPatch.class)
-    public void switchEveryFeatureOffWhilePaused() throws ReflectiveOperationException {
-        PatchSettings.initialize(RuntimeEnvironment.getApplication());
-        PatchSettings.setText(PatchSettings.ACCENT_COLOR, "violet");
-        List<Method> getters = featureGetters();
-        Assert.assertTrue(getters.size() >= FEATURE_GETTER_COUNT);
-        for (Method getter : getters) {
-            Assert.assertTrue(getter.getName(), isActive(getter.invoke(null)));
-        }
-
-        PatchSettings.pause();
-
-        for (Method getter : getters) {
-            Assert.assertFalse(getter.getName(), isActive(getter.invoke(null)));
-        }
-    }
-
-    @Test
-    public void keepPatchesRunningWhenThePatchIsNotApplied() {
-        PatchSettings.initialize(RuntimeEnvironment.getApplication());
-
-        Assert.assertFalse(PatchSettings.paused());
-    }
-
-    private static List<Method> featureGetters() {
-        List<Method> getters = new ArrayList<>();
-        for (Method method : PatchSettings.class.getDeclaredMethods()) {
-            boolean feature = Modifier.isPublic(method.getModifiers()) && Modifier.isStatic(method.getModifiers())
-                    && method.getParameterTypes().length == 0 && !NOT_FEATURES.contains(method.getName());
-            Class<?> type = method.getReturnType();
-            if (feature && (type == boolean.class || type == String.class)) {
-                getters.add(method);
-            }
-        }
-        return getters;
-    }
-
-    private static boolean isActive(Object value) {
-        return (value instanceof Boolean) ? (Boolean) value : !((String) value).isEmpty();
-    }
-
-    @Test
     public void keepMessageDetailsOffWhenThePatchIsNotApplied() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
 
@@ -551,7 +527,7 @@ public final class PatchSettingsTest {
                         AppliedPatches.AMOLED_THEME, AppliedPatches.CUSTOM_ACCENT_COLOR, AppliedPatches.AUTO_CONTINUE,
                         AppliedPatches.LOGIN_SCREEN_PATCHES_BUTTON, AppliedPatches.ATTACH_LONG_PASTED_TEXT,
                         AppliedPatches.COPY_REPLY_AS_MARKDOWN, AppliedPatches.SWIPE_TO_OPEN_SETTINGS,
-                        AppliedPatches.SWIPE_UP_FOR_NEW_CHAT)
+                        AppliedPatches.SWIPE_UP_FOR_NEW_CHAT, AppliedPatches.LOCAL_API)
                 .contains(key)) ? key : null;
         }
 

@@ -20,6 +20,8 @@
  */
 package app.hxreborn.extension.pepper.alerts;
 
+import java.util.List;
+
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -30,49 +32,105 @@ import android.net.Uri;
 import android.os.Build;
 import android.util.Log;
 
-final class AlertNotifications {
+final class AlertNotifications implements AlertAnnouncer {
 
     private static final String LOG_TAG = "hxPepper";
 
-    private AlertNotifications() {
+    private static final String GROUPED_DEALS_ID_SUFFIX = "-grouped";
+
+    private final Context context;
+
+    private final NotificationManager manager;
+
+    AlertNotifications(Context context) {
+        this.context = context;
+        this.manager = notificationManager(context);
     }
 
     static boolean areEnabled(Context context) {
-        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-        return manager != null && (Build.VERSION.SDK_INT < Build.VERSION_CODES.N || manager.areNotificationsEnabled());
+        NotificationManager manager = notificationManager(context);
+        return manager != null && (Build.VERSION.SDK_INT < Build.VERSION_CODES.N || manager.areNotificationsEnabled())
+                && !isKeywordChannelBlocked(manager);
     }
 
-    static void post(Context context, AlertMatch match) {
-        if (!areEnabled(context)) {
+    @Override
+    public boolean announce(LocalAlert alert, List<Deal> individualDeals, List<Deal> groupedDeals) {
+        if (!areEnabled(this.context)) {
             Log.w(LOG_TAG, "Notifications are not enabled for this app");
-            return;
+            return false;
         }
-        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-        Deal deal = match.getDeal();
-        Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse(deal.getLink())).setPackage(context.getPackageName());
-        PendingIntent contentIntent = PendingIntent.getActivity(context, 0, open,
+        for (Deal deal : individualDeals) {
+            postDeal(alert, deal);
+        }
+        if (!groupedDeals.isEmpty()) {
+            postGroupedDeals(alert, groupedDeals);
+        }
+        return true;
+    }
+
+    private void postDeal(LocalAlert alert, Deal deal) {
+        Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse(deal.getLink()))
+            .setPackage(this.context.getPackageName());
+        String text = deal.getPrice().isEmpty() ? alert.getKeyword() : deal.getPrice() + ", " + alert.getKeyword();
+        post(alert.getId() + deal.getId(), builder(open).setContentTitle(deal.getTitle()).setContentText(text));
+    }
+
+    private void postGroupedDeals(LocalAlert alert, List<Deal> deals) {
+        Intent open = new Intent(this.context, LocalAlertsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        String title = deals.size() + ((deals.size() == 1) ? " more deal for " : " more deals for ")
+                + alert.getKeyword();
+        String dealTitles = dealTitles(deals);
+        post(alert.getId() + GROUPED_DEALS_ID_SUFFIX,
+                builder(open).setContentTitle(title)
+                    .setContentText(dealTitles)
+                    .setStyle(new Notification.BigTextStyle().bigText(dealTitles)));
+    }
+
+    private void post(String key, Notification.Builder builder) {
+        this.manager.notify(key.hashCode(), builder.build());
+    }
+
+    private Notification.Builder builder(Intent open) {
+        PendingIntent contentIntent = PendingIntent.getActivity(this.context, 0, open,
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        String text = deal.getPrice().isEmpty() ? match.getAlert().getKeyword()
-                : deal.getPrice() + ", " + match.getAlert().getKeyword();
-        Notification.Builder builder = builder(context, manager);
-        builder.setSmallIcon(LocalAlerts.smallIconResourceId())
-            .setContentTitle(deal.getTitle())
-            .setContentText(text)
+        return channelBuilder().setSmallIcon(LocalAlerts.smallIconResourceId())
             .setContentIntent(contentIntent)
             .setAutoCancel(true);
-        manager.notify((match.getAlert().getId() + deal.getId()).hashCode(), builder.build());
     }
 
-    private static Notification.Builder builder(Context context, NotificationManager manager) {
+    private Notification.Builder channelBuilder() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            return new Notification.Builder(context);
+            return new Notification.Builder(this.context);
         }
         String channelId = LocalAlerts.keywordAlertChannelId();
         NotificationChannel channel = new NotificationChannel(channelId,
-                context.getString(LocalAlerts.channelNameResourceId()), NotificationManager.IMPORTANCE_DEFAULT);
-        channel.setDescription(context.getString(LocalAlerts.channelDescriptionResourceId()));
-        manager.createNotificationChannel(channel);
-        return new Notification.Builder(context, channelId);
+                this.context.getString(LocalAlerts.channelNameResourceId()), NotificationManager.IMPORTANCE_DEFAULT);
+        channel.setDescription(this.context.getString(LocalAlerts.channelDescriptionResourceId()));
+        this.manager.createNotificationChannel(channel);
+        return new Notification.Builder(this.context, channelId);
+    }
+
+    private static NotificationManager notificationManager(Context context) {
+        return (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+    }
+
+    private static boolean isKeywordChannelBlocked(NotificationManager manager) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return false;
+        }
+        NotificationChannel channel = manager.getNotificationChannel(LocalAlerts.keywordAlertChannelId());
+        return channel != null && channel.getImportance() == NotificationManager.IMPORTANCE_NONE;
+    }
+
+    private static String dealTitles(List<Deal> deals) {
+        StringBuilder titles = new StringBuilder();
+        for (Deal deal : deals) {
+            if (titles.length() > 0) {
+                titles.append('\n');
+            }
+            titles.append(deal.getTitle());
+        }
+        return titles.toString();
     }
 
 }

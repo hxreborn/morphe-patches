@@ -22,6 +22,7 @@ package app.hxreborn.extension.duolingo;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
@@ -33,12 +34,15 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.util.ReflectionHelpers;
 
 import app.hxreborn.extension.duolingo.settings.AppliedPatches;
 import app.hxreborn.extension.duolingo.settings.EveryPatchApplied;
 
 @RunWith(RobolectricTestRunner.class)
 public final class PatchSettingsTest {
+
+    private static final String OLD_AMOLED_KEY = "AMOLED dark theme";
 
     private static final int ENERGY = 3;
 
@@ -48,11 +52,30 @@ public final class PatchSettingsTest {
 
     private static final int RAMPUP_SECONDS = 90;
 
-    private static final String UNKNOWN_SUBSCRIPTION = "GOLD";
+    private static final int INSTALLED_VERSION = 2520;
+
+    private static final Integer NEWER_VERSION = 2600;
+
+    private static final Integer OLDER_VERSION = 2400;
+
+    private static final int NO_REQUIRED_VERSION = 0;
+
+    private static final int REMINDER_TEXT = 1;
+
+    private static final int UNSUPPORTED_TEXT = 2;
+
+    private static final float SILENT = 0f;
+
+    private static final float FULL_VOLUME = 1f;
 
     @Before
     public void useApplicationContext() {
         Utils.setContext(RuntimeEnvironment.getApplication());
+    }
+
+    @Before
+    public void forgetMutedVoices() {
+        ReflectionHelpers.setStaticField(PatchSettings.class, "voiceVolumeChanged", false);
     }
 
     private static void storeEnabled(String key, boolean enabled) {
@@ -93,6 +116,320 @@ public final class PatchSettingsTest {
     }
 
     @Test
+    public void hidesKeyboardButtonWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, true);
+
+        assertFalse(PatchSettings.isKeyboardButtonShown());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showsKeyboardButtonByDefault() {
+        assertTrue(PatchSettings.isKeyboardButtonShown());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void hidesKeyboardButtonWhenSwitchIsOff() {
+        storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, false);
+
+        assertFalse(PatchSettings.isKeyboardButtonShown());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showsKeyboardButtonWithoutPreferences() {
+        Utils.setContext(null);
+
+        assertTrue(PatchSettings.isKeyboardButtonShown());
+    }
+
+    private static void assertReminderReplacesWall() {
+        assertNull(PatchSettings.minimumVersionOrNull(NEWER_VERSION));
+        assertEquals(NEWER_VERSION.intValue(), PatchSettings.requiredVersion(NEWER_VERSION, INSTALLED_VERSION));
+        assertEquals(UNSUPPORTED_TEXT, PatchSettings.updateReminderMessage(REMINDER_TEXT, UNSUPPORTED_TEXT));
+    }
+
+    private static void assertWallStays() {
+        assertEquals(NEWER_VERSION, PatchSettings.minimumVersionOrNull(NEWER_VERSION));
+        assertOwnReminderStays(NEWER_VERSION);
+    }
+
+    private static void assertOwnReminderStays(Integer minimumVersion) {
+        assertEquals(NO_REQUIRED_VERSION, PatchSettings.requiredVersion(minimumVersion, INSTALLED_VERSION));
+        assertEquals(REMINDER_TEXT, PatchSettings.updateReminderMessage(REMINDER_TEXT, UNSUPPORTED_TEXT));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void replacesUpdateWallWithReminderByDefault() {
+        assertReminderReplacesWall();
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void replacesUpdateWallWithReminderWithoutPreferences() {
+        Utils.setContext(null);
+
+        assertReminderReplacesWall();
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsUpdateWallWhenSwitchIsOff() {
+        storeEnabled(AppliedPatches.DISABLE_FORCED_UPDATE, false);
+
+        assertWallStays();
+    }
+
+    @Test
+    public void keepsUpdateWallWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.DISABLE_FORCED_UPDATE, true);
+
+        assertWallStays();
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsOwnReminderWithoutMinimumVersion() {
+        assertOwnReminderStays(null);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsOwnReminderWhenInstalledVersionIsTheMinimum() {
+        assertOwnReminderStays(INSTALLED_VERSION);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void restoresOwnReminderTextOnceVersionIsSupportedAgain() {
+        // given
+        PatchSettings.requiredVersion(NEWER_VERSION, INSTALLED_VERSION);
+
+        // when
+        PatchSettings.requiredVersion(OLDER_VERSION, INSTALLED_VERSION);
+
+        // then
+        assertEquals(REMINDER_TEXT, PatchSettings.updateReminderMessage(REMINDER_TEXT, UNSUPPORTED_TEXT));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void skipsAfterLessonPromptsByDefault() {
+        assertTrue(PatchSettings.areAfterLessonPromptsSkipped());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsAfterLessonPromptsWhenSwitchIsOff() {
+        storeEnabled(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, false);
+
+        assertFalse(PatchSettings.areAfterLessonPromptsSkipped());
+    }
+
+    @Test
+    public void keepsAfterLessonPromptsWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, true);
+
+        assertFalse(PatchSettings.areAfterLessonPromptsSkipped());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void skipsAfterLessonPromptsWithoutPreferences() {
+        Utils.setContext(null);
+
+        assertTrue(PatchSettings.areAfterLessonPromptsSkipped());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void preventsScreenshotDetectionByDefault() {
+        assertTrue(PatchSettings.isScreenshotDetectionPrevented());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void allowsScreenshotDetectionWhenSwitchIsOff() {
+        storeEnabled(AppliedPatches.PREVENT_SCREENSHOT_DETECTION, false);
+
+        assertFalse(PatchSettings.isScreenshotDetectionPrevented());
+    }
+
+    @Test
+    public void allowsScreenshotDetectionWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.PREVENT_SCREENSHOT_DETECTION, true);
+
+        assertFalse(PatchSettings.isScreenshotDetectionPrevented());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void skipsCollectedPuzzlePiecesByDefault() {
+        assertTrue(PatchSettings.areCollectedPuzzlePiecesSkipped());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsCollectedPuzzlePiecesWhenSwitchIsOff() {
+        storeEnabled(AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, false);
+
+        assertFalse(PatchSettings.areCollectedPuzzlePiecesSkipped());
+    }
+
+    @Test
+    public void keepsCollectedPuzzlePiecesWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, true);
+
+        assertFalse(PatchSettings.areCollectedPuzzlePiecesSkipped());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void makesLessonProgressLinearByDefault() {
+        assertTrue(PatchSettings.isLessonProgressLinear());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsLessonProgressEasedWhenSwitchIsOff() {
+        storeEnabled(AppliedPatches.LINEAR_LESSON_PROGRESS, false);
+
+        assertFalse(PatchSettings.isLessonProgressLinear());
+    }
+
+    @Test
+    public void keepsLessonProgressEasedWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.LINEAR_LESSON_PROGRESS, true);
+
+        assertFalse(PatchSettings.isLessonProgressLinear());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void disablesTrackingByDefault() {
+        assertTrue(PatchSettings.isTrackingDisabled());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void allowsTrackingWhenSwitchIsOff() {
+        storeEnabled(AppliedPatches.DISABLE_TRACKING, false);
+
+        assertFalse(PatchSettings.isTrackingDisabled());
+    }
+
+    @Test
+    public void allowsTrackingWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.DISABLE_TRACKING, true);
+
+        assertFalse(PatchSettings.isTrackingDisabled());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void disablesTrackingWithoutPreferences() {
+        Utils.setContext(null);
+
+        assertTrue(PatchSettings.isTrackingDisabled());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void enablesAmoledThemeByDefault() {
+        assertTrue(PatchSettings.isAmoledThemeEnabled());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void disablesAmoledThemeWhenSwitchIsOff() {
+        storeEnabled(PatchSettings.AMOLED_DARK_THEME_KEY, false);
+
+        assertFalse(PatchSettings.isAmoledThemeEnabled());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void ignoresAmoledChoiceStoredByOlderVersion() {
+        storeEnabled(OLD_AMOLED_KEY, false);
+
+        assertTrue(PatchSettings.isAmoledThemeEnabled());
+    }
+
+    private static void playCharacterVoice() {
+        PatchSettings.onCharacterVoice();
+        PatchSettings.onVoiceStart();
+    }
+
+    private static void assertVoiceVolume(float expected) {
+        assertTrue(PatchSettings.isVoiceVolumeChanged());
+        assertEquals(expected, PatchSettings.voiceVolume(), 0f);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void mutesCharacterVoiceByDefault() {
+        playCharacterVoice();
+
+        assertVoiceVolume(SILENT);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void restoresVolumeForLanguageVoiceAfterMutedOne() {
+        // given
+        playCharacterVoice();
+
+        // when
+        PatchSettings.onVoiceStart();
+
+        // then
+        assertVoiceVolume(FULL_VOLUME);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void restoresVolumeForCharacterVoiceOnceSwitchIsOff() {
+        // given
+        playCharacterVoice();
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, false);
+
+        // when
+        playCharacterVoice();
+
+        // then
+        assertVoiceVolume(FULL_VOLUME);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void leavesVolumeAloneBeforeFirstMutedVoice() {
+        PatchSettings.onVoiceStart();
+
+        assertFalse(PatchSettings.isVoiceVolumeChanged());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void leavesVolumeAloneWhenVoiceSwitchIsOff() {
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, false);
+
+        playCharacterVoice();
+
+        assertFalse(PatchSettings.isVoiceVolumeChanged());
+    }
+
+    @Test
+    public void leavesVolumeAloneWhenVoicePatchIsNotApplied() {
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
+
+        playCharacterVoice();
+
+        assertFalse(PatchSettings.isVoiceVolumeChanged());
+    }
+
+    @Test
     @Config(shadows = EveryPatchApplied.class)
     public void persistsSwitchState() {
         PatchSettings.setEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
@@ -104,41 +441,6 @@ public final class PatchSettingsTest {
     @Config(shadows = EveryPatchApplied.class)
     public void keepsDebugModeOffByDefault() {
         assertFalse(PatchSettings.isDebugModeEnabled());
-    }
-
-    @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void unlocksSuperWithoutMaxByDefault() {
-        assertEquals(PatchSettings.Subscription.SUPER, PatchSettings.subscription());
-        assertFalse(PatchSettings.isMaxUnlocked());
-    }
-
-    @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void unlocksMaxWhenMaxIsChosen() {
-        PatchSettings.setSubscription(PatchSettings.Subscription.MAX);
-
-        assertTrue(PatchSettings.isMaxUnlocked());
-    }
-
-    @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void keepsMaxLockedWhenUnlockPremiumIsOff() {
-        PatchSettings.setSubscription(PatchSettings.Subscription.MAX);
-        storeEnabled(AppliedPatches.UNLOCK_PREMIUM, false);
-
-        assertFalse(PatchSettings.isMaxUnlocked());
-    }
-
-    @Test
-    public void fallsBackToSuperForUnknownStoredSubscription() {
-        RuntimeEnvironment.getApplication()
-            .getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putString(PatchSettings.SUBSCRIPTION_KEY, UNKNOWN_SUBSCRIPTION)
-            .commit();
-
-        assertEquals(PatchSettings.Subscription.SUPER, PatchSettings.subscription());
     }
 
     @Test
@@ -158,16 +460,26 @@ public final class PatchSettingsTest {
     public void resetWritesEverySwitchBackToItsDefault() {
         // given
         storeEnabled(AppliedPatches.UNLOCK_PREMIUM, false);
+        storeEnabled(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, false);
+        storeEnabled(AppliedPatches.PREVENT_SCREENSHOT_DETECTION, false);
+        storeEnabled(AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, false);
+        storeEnabled(AppliedPatches.LINEAR_LESSON_PROGRESS, false);
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, false);
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
-        PatchSettings.setSubscription(PatchSettings.Subscription.MAX);
+        storeEnabled(AppliedPatches.DISABLE_TRACKING, false);
+        storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, false);
+        storeEnabled(PatchSettings.AMOLED_DARK_THEME_KEY, false);
 
         // when
         PatchSettings.resetToDefaults();
 
         // then
-        assertEquals(PatchSettings.Subscription.SUPER, PatchSettings.subscription());
         for (String key : new String[] { AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
-                AppliedPatches.UNLIMITED_RAMPUP_TIME }) {
+                AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.DISABLE_TRACKING,
+                AppliedPatches.LINEAR_LESSON_PROGRESS, AppliedPatches.MUTE_CHARACTER_VOICES,
+                AppliedPatches.PREVENT_SCREENSHOT_DETECTION, AppliedPatches.SHOW_KEYBOARD_BUTTON,
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES,
+                AppliedPatches.UNLIMITED_RAMPUP_TIME, PatchSettings.AMOLED_DARK_THEME_KEY }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));
         }
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));

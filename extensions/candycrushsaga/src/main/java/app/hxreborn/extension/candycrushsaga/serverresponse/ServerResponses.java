@@ -73,8 +73,9 @@ public final class ServerResponses {
             "ads_map_balloon", "ads_treat_machine", "ads_hard_level_offer", "ads_arcade", "ads_quest",
             "ads_episode_race", "ads_skip_an_ad", "mini_ads_game", "ads_interstitials"));
 
-    private static final Set<String> EVENT_PLUGINS = new HashSet<>(Arrays.asList("episode_race", "chocolate_box",
-            "club_clash", "club_quest", "crushomaster", "cannon_frenzy", "leaderboard_event"));
+    private static final Set<String> EVENT_PLUGINS = new HashSet<>(
+            Arrays.asList("episode_race", "chocolate_box", "club_clash", "club_quest", "crushomaster", "cannon_frenzy",
+                    "leaderboard_event", "weekly_race_ol", "expeditions"));
 
     private static final Set<String> SODA_AD_PLUGINS = new HashSet<>(Arrays.asList("prelevel_ads", "ads_watch_another",
             "ool_watch_another", "interstitial_ads", "ads_onboarding", "ads_dynamic_fallback"));

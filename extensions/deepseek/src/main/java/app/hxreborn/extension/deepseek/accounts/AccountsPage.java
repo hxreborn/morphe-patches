@@ -45,8 +45,6 @@ final class AccountsPage {
 
     private static final String REMOVE_ICON = "hx_deepseek_ic_account_remove";
 
-    private static final int CARD_GAP_DP = 16;
-
     private final PatchesMenuScreen menu;
 
     private final Activity activity;
@@ -80,15 +78,16 @@ final class AccountsPage {
         for (SavedAccount account : this.switcher.others()) {
             addSavedRow(list, account);
         }
-        this.column.addView(list);
+        if (list.getChildCount() > 0) {
+            this.column.addView(rows.sectionHeader(text("saved", "Saved accounts")));
+            this.column.addView(list);
+        }
         if (current != null) {
             LinearLayout actions = rows.card();
             rows.actionRow(actions, ADD_ICON, text("add_title", "Add another account"),
                     text("add_description", "Keeps the current account signed in"), () -> confirmAdd(current));
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT);
-            params.topMargin = this.menu.style().dp(CARD_GAP_DP);
-            this.column.addView(actions, params);
+            this.column.addView(rows.sectionHeader(text("new", "New account")));
+            this.column.addView(actions);
         }
         rows.footerNote(this.column,
                 text("note", "Each account keeps its own chats, custom instructions, greeting, wallpaper, "

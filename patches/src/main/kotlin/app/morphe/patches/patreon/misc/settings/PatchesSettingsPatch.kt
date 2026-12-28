@@ -24,6 +24,7 @@ import app.morphe.patches.shared.misc.fillPatchDetails
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.returnTrueFrom
 import app.morphe.patches.shared.misc.smali.addMethod
@@ -39,7 +40,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstructio
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.logging.Logger
-import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.patreonSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
@@ -54,6 +54,7 @@ private val DRAWABLE_RESOURCES = listOf(
     "hx_patreon_ic_recommended", "hx_patreon_ic_home_tab", "hx_patreon_ic_feed",
     "hx_patreon_ic_library", "hx_patreon_ic_quip", "hx_patreon_ic_community", "hx_patreon_ic_notifications",
     "hx_patreon_ic_promotions", "hx_patreon_ic_prompts", "hx_patreon_ic_tracking", "hx_patreon_ic_quips", "hx_patreon_ic_search",
+    "hx_patreon_ic_playback",
     "hx_patreon_switch_thumb", "hx_patreon_switch_thumb_checked", "hx_patreon_switch_thumb_unchecked",
     "hx_patreon_switch_thumb_pressed", "hx_patreon_switch_track", "hx_patreon_switch_track_decoration",
     "hx_patreon_switch_check",
@@ -156,12 +157,7 @@ internal val patchesSettingsPatch = patch {
             }
             finalize {
                 document("AndroidManifest.xml").use { document ->
-                    val application = document.getElementsByTagName("application").item(0) as Element
-                    val activity = document.createElement("activity")
-                    activity.setAttribute("android:name", SETTINGS_ACTIVITY_CLASS)
-                    activity.setAttribute("android:exported", "false")
-                    activity.setAttribute("android:theme", "@android:style/Theme.DeviceDefault.NoActionBar")
-                    application.appendChild(activity)
+                    document.addPrivateActivity(SETTINGS_ACTIVITY_CLASS, "@android:style/Theme.DeviceDefault.NoActionBar")
                 }
             }
         },

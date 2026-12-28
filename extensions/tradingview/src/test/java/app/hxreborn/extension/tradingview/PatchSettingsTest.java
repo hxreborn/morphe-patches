@@ -34,6 +34,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 
 import app.hxreborn.extension.tradingview.chart.ChartRefreshRate;
+import app.hxreborn.extension.tradingview.navigation.StartTab;
 
 @RunWith(RobolectricTestRunner.class)
 public class PatchSettingsTest {
@@ -43,7 +44,7 @@ public class PatchSettingsTest {
             PatchSettings.HIDE_WATCHLIST_BAR, PatchSettings.SHOW_ULTIMATE_BADGE);
 
     private static final List<String> ON_BY_DEFAULT_KEYS = List.of(PatchSettings.HIDE_BROKER_UI,
-            PatchSettings.HIDE_REFER_FRIEND, PatchSettings.HIDE_RATE_US);
+            PatchSettings.HIDE_BUY_SELL_BAR, PatchSettings.HIDE_REFER_FRIEND, PatchSettings.HIDE_RATE_US);
 
     private final Context context = RuntimeEnvironment.getApplication();
 
@@ -102,6 +103,24 @@ public class PatchSettingsTest {
         PatchSettings.preferences(this.context).edit().putString(PatchSettings.CHART_REFRESH_RATE, "REMOVED").commit();
 
         assertEquals(ChartRefreshRate.EVERY_SECOND, PatchSettings.chartRefreshRate(this.context));
+    }
+
+    @Test
+    public void startTabIsKeptUntilReset() {
+        assertEquals(StartTab.WATCHLIST, PatchSettings.startTab(this.context));
+
+        PatchSettings.setStartTab(this.context, StartTab.CHART);
+        assertEquals(StartTab.CHART, PatchSettings.startTab(this.context));
+
+        PatchSettings.resetToDefaults(this.context);
+        assertEquals(StartTab.WATCHLIST, PatchSettings.startTab(this.context));
+    }
+
+    @Test
+    public void unknownStartTabFallsBackToWatchlist() {
+        PatchSettings.preferences(this.context).edit().putString(PatchSettings.START_TAB, "REMOVED").commit();
+
+        assertEquals(StartTab.WATCHLIST, PatchSettings.startTab(this.context));
     }
 
 }

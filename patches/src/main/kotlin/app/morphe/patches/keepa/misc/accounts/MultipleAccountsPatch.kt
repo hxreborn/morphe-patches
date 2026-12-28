@@ -9,19 +9,20 @@ package app.morphe.patches.keepa.misc.accounts
 
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patches.keepa.misc.Edit
 import app.morphe.patches.keepa.misc.MinifiedSource
-import app.morphe.patches.keepa.misc.addPrivateActivity
 import app.morphe.patches.keepa.misc.constsCount
 import app.morphe.patches.keepa.misc.keepaHostedComponents
 import app.morphe.patches.keepa.misc.settings.markPatchApplied
 import app.morphe.patches.keepa.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.hostedcomponents.licenseCheckActivityHost
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.extension.keepaMultipleAccountsExtensionPatch
@@ -68,7 +69,7 @@ val multipleAccountsPatch: Patch = patch(
     }
 
     finalize {
-        addPrivateActivity(ACCOUNTS_ACTIVITY_CLASS, ACCOUNTS_ACTIVITY_THEME)
+        document("AndroidManifest.xml").use { it.addPrivateActivity(ACCOUNTS_ACTIVITY_CLASS, ACCOUNTS_ACTIVITY_THEME) }
     }
 }
 

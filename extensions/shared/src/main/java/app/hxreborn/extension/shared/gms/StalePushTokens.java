@@ -29,8 +29,6 @@ final class StalePushTokens {
 
     private static final String TAG = "hxMicroG";
 
-    private static final String PREFERENCES = "hxreborn_microg";
-
     private static final String ISSUING_INSTALL_SUFFIX = ".push_token_install";
 
     private static final String TOKEN_KEY_MARKER = "|T|";
@@ -49,7 +47,7 @@ final class StalePushTokens {
             Log.i(TAG, MicroG.label() + " is not installed, keeping the push token");
             return;
         }
-        SharedPreferences preferences = this.context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
+        SharedPreferences preferences = MicroG.preferences(this.context);
         String key = MicroG.packageName() + ISSUING_INSTALL_SUFFIX;
         if (preferences.getLong(key, 0) == installTime) {
             return;

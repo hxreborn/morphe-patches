@@ -13,10 +13,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.analytics.SingularInitFingerprint
-import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
-import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.analytics.disableFirebaseCollectionPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -28,12 +25,7 @@ val disableTrackingPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.PIXLR)
 
-    dependsOn(
-        disableAnalyticsCollectionPatch,
-        deactivateFirebaseAnalyticsPatch,
-        disableCrashlyticsCollectionPatch,
-        disableFirebaseSessionsPatch,
-    )
+    dependsOn(disableFirebaseCollectionPatch)
 
     execute {
         SingularInitFingerprint.method.returnEarly(false)

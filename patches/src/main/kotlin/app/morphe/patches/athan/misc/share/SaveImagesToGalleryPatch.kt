@@ -18,10 +18,10 @@ import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
 import app.morphe.patches.shared.misc.hostedcomponents.TRANSLUCENT_THEME
 import app.morphe.patches.shared.misc.hostedcomponents.googleSignInActivityHost
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.athanSaveImagesToGalleryExtensionPatch
 
 private const val SAVE_IMAGE_ACTIVITY = "app.hxreborn.extension.athan.share.SaveImageActivity"
@@ -33,13 +33,7 @@ private val saveImageActivityPatch = patch {
     execute {
         hostedComponents.host(SAVE_IMAGE_ACTIVITY, googleSignInActivityHost)
         document("AndroidManifest.xml").use { document ->
-            val application = document.getElementsByTagName("application").item(0) as Element
-            val activity = document.createElement("activity")
-            activity.setAttribute("android:name", SAVE_IMAGE_ACTIVITY)
-            activity.setAttribute("android:exported", "false")
-            activity.setAttribute("android:excludeFromRecents", "true")
-            activity.setAttribute("android:theme", TRANSLUCENT_THEME)
-            application.appendChild(activity)
+            document.addPrivateActivity(SAVE_IMAGE_ACTIVITY, TRANSLUCENT_THEME, excludeFromRecents = true)
         }
     }
 }

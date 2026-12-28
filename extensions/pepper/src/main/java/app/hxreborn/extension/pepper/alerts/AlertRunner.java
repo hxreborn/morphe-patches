@@ -20,8 +20,6 @@
  */
 package app.hxreborn.extension.pepper.alerts;
 
-import java.util.List;
-
 import android.content.Context;
 import android.util.Log;
 
@@ -48,12 +46,9 @@ final class AlertRunner {
                 Log.w(LOG_TAG, "Signing material is not stored yet, open the app once while online");
                 return;
             }
-            List<AlertMatch> matches = AlertPoller.poll(store,
+            AlertPoller.poll(store,
                     new DealSearch(context, credentials, context.getString(LocalAlerts.domainResourceId())),
-                    AccountAlerts.keywordsOf(AccountAlerts.of(context).alerts()));
-            for (AlertMatch match : matches) {
-                AlertNotifications.post(context, match);
-            }
+                    AccountAlerts.keywordsOf(AccountAlerts.of(context).alerts()), new AlertNotifications(context));
         }
     }
 

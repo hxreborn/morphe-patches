@@ -25,6 +25,8 @@ import java.util.Set;
 
 import android.app.Activity;
 import android.content.Context;
+import android.provider.Settings;
+import android.view.View;
 import hx.testing.AboutAssertions;
 import hx.testing.AboutInfoShadow;
 import hx.testing.AboutRowsShadow;
@@ -39,6 +41,8 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
+import org.robolectric.shadows.ShadowDialog;
+import org.robolectric.shadows.ShadowLooper;
 
 import app.hxreborn.extension.shared.patchesmenu.about.SwitchState;
 
@@ -104,15 +108,46 @@ public final class PatchesMenuAboutTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
-    public void menuListsSectionsAndRowsInOrder() {
-        List<String> expected = List.of("Mail", "keepMessagesUnread", "removeInboxAds", "openEmailTemplates", "Search",
-                "selectMultipleSearchResults", "App", "hideCopilot", "addUnreadShortcut", "material3LoadingIndicator",
-                "Bottom bar", "Hide Calendar", "Hide Apps", "Hide bottom bar");
-        List<String> texts = ViewTexts.texts(showDialog().createContent());
+    public void firstScreenListsSectionsInOrder() {
+        assertListsInOrder(List.of("Mail", "selectMultipleSearchResults", "App", "Bottom bar"),
+                showDialog().createContent());
+    }
 
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void mailSectionListsItsRowsInOrder() {
+        // given
+        disableAnimations();
+        showDialog();
+        View root = ShadowDialog.getLatestDialog().getWindow().getDecorView();
+
+        // when
+        clickRow(root, "Mail");
+
+        // then
+        assertListsInOrder(List.of("keepMessagesUnread", "moveActionButtonsToTop", "removeInboxAds",
+                "openEmailTemplates", "improveEmailPrinting"), root);
+    }
+
+    private static void assertListsInOrder(List<String> expected, View root) {
+        List<String> texts = ViewTexts.texts(root);
         texts.retainAll(expected);
 
         assertEquals(expected, texts);
+    }
+
+    private static void disableAnimations() {
+        Settings.Global.putFloat(RuntimeEnvironment.getApplication().getContentResolver(),
+                Settings.Global.ANIMATOR_DURATION_SCALE, 0f);
+    }
+
+    private static void clickRow(View root, String title) {
+        View row = ViewTexts.find(root, title);
+        while (!row.isClickable()) {
+            row = (View) row.getParent();
+        }
+        row.performClick();
+        ShadowLooper.idleMainLooper();
     }
 
     private static PatchesSettingsDialog showDialog() {

@@ -31,12 +31,21 @@ enum OutlookSwitch implements PatchSwitch {
             PatchIcons.UNREAD, RestartPolicy.LIVE,
             "Opening a message, or flagging or moving it from the reading pane, leaves it unread"),
 
+    MOVE_ACTION_BUTTONS_TO_TOP(OutlookSection.MAIL, AppliedPatches.MOVE_ACTION_BUTTONS_TO_TOP,
+            PatchSettings.MOVE_ACTION_BUTTONS_TO_TOP, PatchIcons.ACTION_BUTTONS, RestartPolicy.REQUIRED,
+            "Shows Delete, Archive and the other buttons at the top when reading or selecting emails"),
+
     REMOVE_INBOX_ADS(OutlookSection.MAIL, AppliedPatches.REMOVE_INBOX_ADS, PatchSettings.REMOVE_INBOX_ADS,
-            PatchIcons.ADS, RestartPolicy.REQUIRED, "Removes sponsored messages from Focused and Other"),
+            PatchIcons.ADS, RestartPolicy.REQUIRED,
+            "Removes sponsored messages from Focused and Other, and Microsoft 365 offers from the inbox and Settings"),
 
     OPEN_EMAIL_TEMPLATES(OutlookSection.MAIL, AppliedPatches.OPEN_EMAIL_TEMPLATES, PatchSettings.OPEN_EMAIL_TEMPLATES,
             PatchIcons.TEMPLATES, RestartPolicy.LIVE,
             "Opens .oft template attachments as new drafts, without Microsoft 365"),
+
+    IMPROVE_EMAIL_PRINTING(OutlookSection.MAIL, AppliedPatches.IMPROVE_EMAIL_PRINTING,
+            PatchSettings.IMPROVE_EMAIL_PRINTING, PatchIcons.PRINT, RestartPolicy.LIVE,
+            "Moves Print to the top of an email's three-dot menu and prints across the full page, with dark text"),
 
     SELECT_MULTIPLE_SEARCH_RESULTS(OutlookSection.SEARCH, AppliedPatches.SELECT_MULTIPLE_SEARCH_RESULTS,
             PatchSettings.SELECT_MULTIPLE_SEARCH_RESULTS, PatchIcons.SEARCH, RestartPolicy.LIVE,

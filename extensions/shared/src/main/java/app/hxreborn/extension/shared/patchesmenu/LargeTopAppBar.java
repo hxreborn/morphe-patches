@@ -55,7 +55,7 @@ public final class LargeTopAppBar {
 
     private static final int SMALL_TITLE_START_PADDING_DP = 12;
 
-    private static final int COLLAPSE_BLEND_DP = 24;
+    private static final int SEARCH_BLEND_DP = 24;
 
     private static final int SEARCH_FIELD_MARGIN_DP = 8;
 
@@ -83,7 +83,9 @@ public final class LargeTopAppBar {
 
     private final TextView largeTitle;
 
-    private final int collapseBlendPx;
+    private final int titleBlendPx;
+
+    private final int searchBlendPx;
 
     private float shownCollapseFraction = EXPANDED;
 
@@ -97,7 +99,8 @@ public final class LargeTopAppBar {
 
     LargeTopAppBar(Context context, SettingsStyle style, String title, View back, View action) {
         this.style = style;
-        this.collapseBlendPx = style.dp(COLLAPSE_BLEND_DP);
+        this.titleBlendPx = style.dp(LARGE_TITLE_BOTTOM_PADDING_DP);
+        this.searchBlendPx = style.dp(SEARCH_BLEND_DP);
         this.pinnedRowBackground = new ColorDrawable(style.screenBackground);
         this.pinnedRow = new LinearLayout(context);
         this.pinnedRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -230,7 +233,7 @@ public final class LargeTopAppBar {
         if (previousParent != null) {
             previousParent.removeView(this.largeTitle);
         }
-        LinearLayout column = MenuLayout.createColumn(this.pinnedRow.getContext());
+        LinearLayout column = new LargeTitleColumn(this.pinnedRow.getContext(), this.largeTitle);
         column.addView(this.largeTitle, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         column.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -291,13 +294,13 @@ public final class LargeTopAppBar {
 
     private float collapseFraction(int scrollY) {
         if (this.searchField != null) {
-            return Math.min(COLLAPSED, (float) scrollY / this.collapseBlendPx);
+            return Math.min(COLLAPSED, (float) scrollY / this.searchBlendPx);
         }
         if (this.largeTitle.getHeight() == 0) {
             return EXPANDED;
         }
-        float passedUnderRowPx = scrollY - (this.largeTitle.getBottom() - this.collapseBlendPx);
-        return Math.max(EXPANDED, Math.min(COLLAPSED, passedUnderRowPx / this.collapseBlendPx));
+        float passedUnderRowPx = scrollY - (this.largeTitle.getBottom() - this.titleBlendPx);
+        return Math.max(EXPANDED, Math.min(COLLAPSED, passedUnderRowPx / this.titleBlendPx));
     }
 
     private static LinearLayout.LayoutParams touchTarget(SettingsStyle style) {

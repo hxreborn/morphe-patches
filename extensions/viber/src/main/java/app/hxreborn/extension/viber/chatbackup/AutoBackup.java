@@ -69,7 +69,7 @@ public final class AutoBackup {
         ChatBackup.startFolderBackup(folder);
     }
 
-    static void saveToFolder(Context context, Uri source, Uri tree) {
+    static boolean saveToFolder(Context context, Uri source, Uri tree) {
         ContentResolver resolver = context.getContentResolver();
         String name = new SimpleDateFormat(AutoBackupPolicy.FILE_NAME_FORMAT, Locale.ROOT).format(new Date());
         AutoBackupResult result = store(resolver, source, tree, name);
@@ -77,6 +77,7 @@ public final class AutoBackup {
         if (result == AutoBackupResult.SAVED) {
             deleteExpired(resolver, tree, name);
         }
+        return result == AutoBackupResult.SAVED;
     }
 
     private static AutoBackupResult store(ContentResolver resolver, Uri source, Uri tree, String name) {
@@ -86,6 +87,9 @@ public final class AutoBackup {
         } catch (FileNotFoundException | SecurityException ex) {
             Log.w(PatchSettings.LOG_TAG, "Cannot create the backup file in the folder", ex);
             return AutoBackupResult.FOLDER_ACCESS_LOST;
+        } catch (RuntimeException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Document provider failed to create the backup file", ex);
+            return AutoBackupResult.FAILED;
         }
         if (file == null) {
             return AutoBackupResult.FAILED;

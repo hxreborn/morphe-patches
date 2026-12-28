@@ -291,6 +291,26 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean newestMessageFirst() {
+            return true;
+        }
+
+        @Implementation
+        public static String newestMessageFirstName() {
+            return "Show newest message first";
+        }
+
+        @Implementation
+        public static boolean entireMessage() {
+            return true;
+        }
+
+        @Implementation
+        public static String entireMessageName() {
+            return "Always show entire message";
+        }
+
+        @Implementation
         public static boolean chooseLauncherIcon() {
             return true;
         }
@@ -385,6 +405,16 @@ public final class PatchedBuild {
         @Implementation
         public static String hideUpdateAndFeedbackPromptsName() {
             return "Hide update and feedback prompts";
+        }
+
+        @Implementation
+        public static boolean hideRealIpAddress() {
+            return true;
+        }
+
+        @Implementation
+        public static String hideRealIpAddressName() {
+            return "Hide real IP address";
         }
 
         @Implementation

@@ -30,3 +30,19 @@ internal object AdsEligibilityCheckFingerprint : Fingerprint(
         ),
     ),
 )
+
+internal object AccountOfferCheckFingerprint : Fingerprint(
+    definingClass = "Lcom/microsoft/office/outlook/iap/IAPChecker;",
+    name = "isM365UpsellInAccountInfoAllowed",
+    isStatic = false,
+    returnType = "Z",
+    parameters = listOf("Lcom/microsoft/office/outlook/olmcore/model/interfaces/accounts/OMAccount;"),
+)
+
+internal object SettingsOfferCheckFingerprint : Fingerprint(
+    definingClass = "Lcom/microsoft/office/outlook/ui/settings/hosts/UpsellCardHost;",
+    name = "shouldShowUpsellBanner",
+    isStatic = false,
+    returnType = "Z",
+    parameters = emptyList(),
+)

@@ -1366,6 +1366,20 @@ internal object AppCompatibilities {
         packageName = "com.kick.mobile",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x53FC18,
+        signatures = setOf(
+            "b12320227268c9c37e190b493120a7f6ce83c0e9a761f9213df677b58d095b73",
+        ),
+        targets = listOf(
+            AppTarget(version = "40.35.4", versionCode = 60006993, minSdk = 24),
+            AppTarget(version = "40.35.11", versionCode = 60007012, minSdk = 29),
+        ),
+    )
+
+    val KICK_ANY_VERSION = Compatibility(
+        name = KICK.name!!,
+        packageName = KICK.packageName!!,
+        apkFileType = KICK.apkFileType,
+        appIconColor = KICK.appIconColor,
     )
 
     val KEEPA = Compatibility(

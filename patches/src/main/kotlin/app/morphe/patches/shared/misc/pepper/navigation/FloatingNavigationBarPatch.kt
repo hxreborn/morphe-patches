@@ -23,10 +23,13 @@ import app.morphe.patches.shared.misc.extension.pepperNavigationBarExtensionPatc
 import app.morphe.patches.shared.misc.extension.sharedGlassNavigationExtensionPatch
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_SETTING_CLASS
+import app.morphe.patches.shared.misc.glass.FLOATING_NAVIGATION_VIEW_CLASS
 import app.morphe.patches.shared.misc.glass.fillFloatingBarSettings
+import app.morphe.patches.shared.misc.glass.fillFloatingNavigationViewSettings
 import app.morphe.patches.shared.misc.pepper.settings.PATCHES_SETTINGS
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
 import app.morphe.patches.shared.misc.pepper.settings.patchesSettingsPatch
+import app.morphe.patches.shared.misc.smali.replaceIntStub
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.misc.smali.toJavaClassName
@@ -42,8 +45,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 
-private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
-private val NAVIGATION_VIEW_TAG = NAVIGATION_VIEW_CLASS.toJavaClassName()
+private val NAVIGATION_VIEW_TAG = FLOATING_NAVIGATION_VIEW_CLASS.toJavaClassName()
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/pepper/navigation/FloatingNavigationBar;"
 private const val VIEW = "Landroid/view/View;"
 private const val SIDE_MARGIN = "24.0dp"
@@ -55,12 +57,6 @@ private const val PREVIEW_LAYOUT = "hx_pepper_navigation_preview"
 private const val MAIN_LAYOUT = "activity_main_v2"
 private const val GLASS_MAIN_LAYOUT = "hx_pepper_activity_main_glass"
 private val SETTING_ICONS = FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "bottom_navigation", "tune", "style")
-
-private val SETTING_STUBS = mapOf(
-    "blurStrengthDp" to "$EXTENSION_CLASS->blurStrengthDp(Landroid/content/Context;)I",
-    "tintAlpha" to "$EXTENSION_CLASS->tintAlpha(Landroid/content/Context;)I",
-    "labelsMode" to "$EXTENSION_CLASS->labelsMode(Landroid/content/Context;)I",
-)
 
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
@@ -98,14 +94,7 @@ val floatingNavigationBarPatch: Patch = patch(
             publicIds.getDefinedIds()
         }
         mutableClassDefBy(PREVIEW_CLASS).apply {
-            replaceStub(
-                "previewLayoutId",
-                1,
-                """
-                    const v0, ${layoutIds.getValue("layout" to PREVIEW_LAYOUT)}
-                    return v0
-                """,
-            )
+            replaceIntStub("previewLayoutId", layoutIds.getValue("layout" to PREVIEW_LAYOUT))
             replaceResourceIdStubs(ResourceType.DIMEN, mapOf("barHeightId" to "design_bottom_navigation_height"))
         }
         document("res/layout/$GLASS_MAIN_LAYOUT.xml").use { document ->
@@ -129,16 +118,9 @@ val floatingNavigationBarPatch: Patch = patch(
         }
         mutableClassDefBy(EXTENSION_CLASS).apply {
             replaceResourceIdStubs(ResourceType.ID, mapOf("contentId" to "activity_main_content"))
-            replaceStub(
-                "glassMainLayoutId",
-                1,
-                """
-                    const v0, ${layoutIds.getValue("layout" to GLASS_MAIN_LAYOUT)}
-                    return v0
-                """,
-            )
+            replaceIntStub("glassMainLayoutId", layoutIds.getValue("layout" to GLASS_MAIN_LAYOUT))
         }
-        mutableClassDefBy(NAVIGATION_VIEW_CLASS).apply {
+        mutableClassDefBy(FLOATING_NAVIGATION_VIEW_CLASS).apply {
             replaceResourceIdStubs(
                 ResourceType.ID,
                 mapOf(
@@ -147,17 +129,7 @@ val floatingNavigationBarPatch: Patch = patch(
                     "labelId" to "navigation_bar_item_labels_group",
                 ),
             )
-            SETTING_STUBS.forEach { (stub, setting) ->
-                replaceStub(
-                    stub,
-                    2,
-                    """
-                        invoke-static { p0 }, $setting
-                        move-result v0
-                        return v0
-                    """,
-                )
-            }
+            fillFloatingNavigationViewSettings(EXTENSION_CLASS)
         }
         MainActivityOnCreateFingerprint.method.apply {
             val layoutIndex = indexOfFirstLiteralInstructionOrThrow(resourceId(ResourceType.LAYOUT, MAIN_LAYOUT))

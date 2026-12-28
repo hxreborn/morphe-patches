@@ -1,3 +1,10 @@
+/*
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
 package app.morphe.patches.flipboard.ads
 
 import app.morphe.patcher.Fingerprint
@@ -192,20 +199,20 @@ internal fun roundupAdapterCountFingerprint(adapter: String) = Fingerprint(
     ),
 )
 
+internal fun nestedFeedItemFingerprint(getter: String, field: String) = Fingerprint(
+    definingClass = SERVER_ITEM,
+    name = getter,
+    isStatic = false,
+    parameters = emptyList(),
+    returnType = ITEM_LIST,
+    filters = listOf(
+        fieldAccess(SERVER_ITEM, field, ITEM_LIST, Opcode.IGET_OBJECT, location = MatchFirst()),
+        opcode(Opcode.RETURN_OBJECT),
+    ),
+)
+
 internal val nestedFeedItemFingerprints = mapOf(
     "getItems" to "items",
     "getInlineItems" to "inlineItems",
     "getSimilarItems" to "similarItems",
-).map { (getter, field) ->
-    Fingerprint(
-        definingClass = SERVER_ITEM,
-        name = getter,
-        isStatic = false,
-        parameters = emptyList(),
-        returnType = ITEM_LIST,
-        filters = listOf(
-            fieldAccess(SERVER_ITEM, field, ITEM_LIST, Opcode.IGET_OBJECT, location = MatchFirst()),
-            opcode(Opcode.RETURN_OBJECT, MatchAfterImmediately()),
-        ),
-    )
-}
+).map { (getter, field) -> nestedFeedItemFingerprint(getter, field) }

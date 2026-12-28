@@ -20,16 +20,22 @@
  */
 package app.hxreborn.extension.keepa.accounts;
 
+import java.util.List;
+
 import android.app.Activity;
+import android.content.Context;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import hx.testing.ViewTexts;
+import org.json.JSONException;
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
@@ -74,6 +80,31 @@ public final class AccountsActivityTest {
         // then
         Assert.assertTrue(activity.isFinishing());
         Assert.assertEquals(Activity.RESULT_OK, Shadows.shadowOf(activity).getResultCode());
+    }
+
+    @Test
+    public void limitsAndAccountsHaveSectionHeaders() throws JSONException {
+        // given
+        Context context = RuntimeEnvironment.getApplication();
+        Accounts accounts = AccountStore.of(context).load();
+        accounts.upsertByUsername("t1", "alice", "", 1);
+        accounts.upsertByUsername("t2", "bob", "", 2);
+        AccountStore.of(context).save(accounts);
+
+        // when
+        List<String> texts = ViewTexts.texts(Robolectric.buildActivity(AccountsActivity.class).setup().get());
+
+        // then
+        Assert.assertEquals(texts.indexOf(accounts.summary()) - 1, texts.indexOf("Tracking"));
+        Assert.assertEquals(texts.indexOf("bob") - 1, texts.indexOf("Saved accounts"));
+    }
+
+    @Test
+    public void noSectionHeaderIsShownWithoutAccounts() {
+        List<String> texts = ViewTexts.texts(Robolectric.buildActivity(AccountsActivity.class).setup().get());
+
+        Assert.assertFalse(texts.contains("Tracking"));
+        Assert.assertFalse(texts.contains("Saved accounts"));
     }
 
 }

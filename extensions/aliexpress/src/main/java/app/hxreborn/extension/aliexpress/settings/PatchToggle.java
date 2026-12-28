@@ -34,6 +34,8 @@ enum PatchToggle implements PatchSwitch {
             "hx_aliexpress_ic_bundles", RestartPolicy.LIVE),
     REMOVE_PROMOTIONAL_POPUPS(SettingSection.BROWSING, "removePromotionalPopups",
             AppliedPatches.REMOVE_PROMOTIONAL_POPUPS, "hx_aliexpress_ic_promotions", RestartPolicy.LIVE),
+    REMOVE_PROMOTIONAL_NOTIFICATIONS(SettingSection.BROWSING, "removePromotionalNotifications",
+            AppliedPatches.REMOVE_PROMOTIONAL_NOTIFICATIONS, "hx_aliexpress_ic_notifications", RestartPolicy.LIVE),
     ENABLE_IMAGE_SAVING(SettingSection.BROWSING, "enableImageSaving", AppliedPatches.ENABLE_IMAGE_SAVING,
             "hx_aliexpress_ic_images", RestartPolicy.LIVE),
     FLOATING_NAVIGATION_BAR(SettingSection.NAVIGATION, "floatingNavigationBar", AppliedPatches.FLOATING_NAVIGATION_BAR,
@@ -50,7 +52,9 @@ enum PatchToggle implements PatchSwitch {
     DISABLE_UPDATE_PROMPTS(SettingSection.LAUNCH, "disableUpdatePrompts", AppliedPatches.DISABLE_UPDATE_PROMPTS,
             "hx_aliexpress_ic_updates", RestartPolicy.LIVE),
     DISABLE_ANALYTICS(SettingSection.PRIVACY, "disableAnalytics", AppliedPatches.DISABLE_ANALYTICS,
-            "hx_aliexpress_ic_analytics", RestartPolicy.LIVE);
+            "hx_aliexpress_ic_analytics", RestartPolicy.LIVE),
+    SANITIZE_SHARING_LINKS(SettingSection.PRIVACY, "sanitizeSharingLinks", AppliedPatches.SANITIZE_SHARING_LINKS,
+            "hx_aliexpress_ic_link", RestartPolicy.LIVE);
 
     final SettingSection section;
 

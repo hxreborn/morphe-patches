@@ -19,8 +19,11 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_SETTING_CLASS
+import app.morphe.patches.shared.misc.glass.FLOATING_NAVIGATION_VIEW_CLASS
 import app.morphe.patches.shared.misc.glass.fillFloatingBarSettings
+import app.morphe.patches.shared.misc.glass.fillFloatingNavigationViewSettings
 import app.morphe.patches.shared.misc.smali.descriptor
+import app.morphe.patches.shared.misc.smali.replaceIntStub
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.util.ResourceGroup
@@ -35,7 +38,6 @@ private const val TAB_ROW_CLASS = "${FLOATING_BAR_PACKAGE}NavigationTabRow;"
 private const val OVERLAY_CLASS = "${FLOATING_BAR_PACKAGE}NavigationOverlay;"
 private const val ROWS_CLASS = "${FLOATING_BAR_PACKAGE}NavigationBarRows;"
 internal const val FLOATING_BAR_TABS_CLASS = "${FLOATING_BAR_PACKAGE}BarTabs;"
-private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
 private const val CONTEXT = "Landroid/content/Context;"
 private const val BAR_LAYOUT = "hx_proton_navigation_bar"
 private const val ICON_PREFIX = "hx_proton_ic_"
@@ -48,12 +50,6 @@ private const val NAVIGATION_INSET_HEIGHT = """
     move-result v2
     add-float/2addr v2, p2
 """
-
-private val SETTING_STUBS = mapOf(
-    "blurStrengthDp" to "$FLOATING_BAR_CLASS->blurStrengthDp($CONTEXT)I",
-    "tintAlpha" to "$FLOATING_BAR_CLASS->tintAlpha($CONTEXT)I",
-    "labelsMode" to "$FLOATING_BAR_CLASS->labelsMode($CONTEXT)I",
-)
 
 private val ID_STUBS = mapOf(
     "sourceId" to "$FLOATING_BAR_CLASS->sourceId()I",
@@ -79,14 +75,7 @@ internal fun installFloatingBar(defaultTabs: String, enabledByDefault: Boolean) 
         publicIds.createPublicId("layout", BAR_LAYOUT)
         publicIds.getDefinedIds()
     }
-    mutableClassDefBy(OVERLAY_CLASS).replaceStub(
-        "layoutId",
-        1,
-        """
-            const v0, ${layoutIds.getValue("layout" to BAR_LAYOUT)}
-            return v0
-        """,
-    )
+    mutableClassDefBy(OVERLAY_CLASS).replaceIntStub("layoutId", layoutIds.getValue("layout" to BAR_LAYOUT))
     mutableClassDefBy(FLOATING_BAR_SETTING_CLASS).fillFloatingBarSettings(
         "$FLOATING_BAR_CLASS->preferences($CONTEXT)Landroid/content/SharedPreferences;",
         "floating_navigation_bar_",
@@ -112,16 +101,7 @@ internal fun installFloatingBar(defaultTabs: String, enabledByDefault: Boolean) 
             """,
         )
     }
-    mutableClassDefBy(NAVIGATION_VIEW_CLASS).apply {
-        replaceStub(
-            "isEnabled",
-            2,
-            """
-                invoke-static { }, $FLOATING_BAR_CLASS->isEnabled()Z
-                move-result v0
-                return v0
-            """,
-        )
+    mutableClassDefBy(FLOATING_NAVIGATION_VIEW_CLASS).apply {
         ID_STUBS.forEach { (stub, source) ->
             replaceStub(
                 stub,
@@ -133,17 +113,7 @@ internal fun installFloatingBar(defaultTabs: String, enabledByDefault: Boolean) 
                 """,
             )
         }
-        SETTING_STUBS.forEach { (stub, setting) ->
-            replaceStub(
-                stub,
-                2,
-                """
-                    invoke-static { p0 }, $setting
-                    move-result v0
-                    return v0
-                """,
-            )
-        }
+        fillFloatingNavigationViewSettings(FLOATING_BAR_CLASS, "$FLOATING_BAR_CLASS->isEnabled()Z")
     }
     mutableClassDefBy(TAB_ROW_CLASS).replaceResourceIdStubs(
         ResourceType.ATTR,

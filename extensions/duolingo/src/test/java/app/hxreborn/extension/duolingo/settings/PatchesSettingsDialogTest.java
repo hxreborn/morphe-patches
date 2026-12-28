@@ -20,18 +20,15 @@
  */
 package app.hxreborn.extension.duolingo.settings;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import android.app.Activity;
+import android.os.Looper;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
 import app.morphe.extension.shared.Utils;
 import hx.testing.ViewTexts;
 
@@ -40,17 +37,27 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowDialog;
 
 import app.hxreborn.extension.duolingo.PatchSettings;
+import app.hxreborn.extension.duolingo.navigation.NavigationTab;
 
 @SuppressWarnings({ "resource", "DataFlowIssue" })
 @RunWith(RobolectricTestRunner.class)
 @Config(shadows = FakeHostResources.class)
 public final class PatchesSettingsDialogTest {
 
-    private static final String PREMIUM_SUMMARY = "Unlocks Super or Max and keeps energy full";
+    private static final String PREMIUM_SUMMARY = "Unlocks Super, removes ads and keeps energy full";
+
+    private static final String AMOLED_PATCH = "AMOLED dark theme";
+
+    private static final String TRACKING_SUMMARY = "Stops analytics, crash reports and ad attribution\n"
+            + "Ad permissions and ad IDs come back only when you patch again without it";
+
+    private static final String AMOLED_SUMMARY = "Replaces the dark theme background with pure black\n"
+            + "The widget placeholder and parts of notifications only change when you patch again without it";
 
     private Activity activity;
 
@@ -69,36 +76,33 @@ public final class PatchesSettingsDialogTest {
         new PatchesSettingsDialog(this.activity).show();
     }
 
+    private void openSection(SettingSection section) {
+        showDialog();
+        clickText(section.info().title(this.activity));
+    }
+
+    private List<String> sectionTexts(SettingSection section) {
+        openSection(section);
+        return ViewTexts.latestDialogTexts();
+    }
+
     private static void clickText(String text) {
-        View view = null;
-        for (TextView candidate : latestDialogTextViews()) {
-            if (text.equals(candidate.getText().toString())) {
-                view = candidate;
-                break;
-            }
-        }
+        View view = ViewTexts.find(ShadowDialog.getLatestDialog().getWindow().getDecorView(), text);
         assertNotNull("No view shows " + text, view);
         while (!view.isClickable() && view.getParent() instanceof View) {
             view = (View) view.getParent();
         }
         assertTrue("No clickable view holds " + text, view.isClickable());
         view.performClick();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
     }
 
-    private static List<TextView> latestDialogTextViews() {
-        List<TextView> views = new ArrayList<>();
-        collectTextViews(ShadowDialog.getLatestDialog().getWindow().getDecorView(), views);
-        return views;
-    }
-
-    private static void collectTextViews(View view, List<TextView> views) {
-        if (view instanceof TextView) {
-            views.add((TextView) view);
-        }
-        if (view instanceof ViewGroup group) {
-            for (int index = 0; index < group.getChildCount(); index++) {
-                collectTextViews(group.getChildAt(index), views);
-            }
+    private static void assertInOrder(List<String> texts, String... expected) {
+        int previous = -1;
+        for (String text : expected) {
+            int index = texts.indexOf(text);
+            assertTrue(text + " is missing or out of order in " + texts, index > previous);
+            previous = index;
         }
     }
 
@@ -107,40 +111,189 @@ public final class PatchesSettingsDialogTest {
         List<String> texts = shownTexts();
 
         assertFalse(texts.contains("Learning"));
+        assertFalse(texts.contains("Navigation"));
+        assertFalse(texts.contains(AppliedPatches.UNLOCK_PREMIUM));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void firstScreenListsSectionsInsteadOfRows() {
+        List<String> texts = shownTexts();
+
+        assertInOrder(texts, "Search settings", "Learning", "Navigation", "App", "Reset to defaults");
         assertFalse(texts.contains(AppliedPatches.UNLOCK_PREMIUM));
     }
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void showsSwitchRowForEveryAppliedPatch() {
-        List<String> texts = shownTexts();
-
-        assertTrue(texts.contains(AppliedPatches.UNLOCK_PREMIUM));
-        assertTrue(texts.contains(AppliedPatches.UNLIMITED_RAMPUP_TIME));
-        assertTrue(texts.contains(AppliedPatches.DISABLE_DYNAMIC_APP_ICON));
-        assertTrue(texts.contains(AppliedPatches.ENABLE_DEBUG_MODE));
+        for (PatchSetting setting : PatchSetting.values()) {
+            assertTrue(setting.name(), sectionTexts(setting.section).contains(setting.patchName()));
+        }
+        List<String> navigationTexts = sectionTexts(SettingSection.NAVIGATION);
+        for (NavigationTab tab : NavigationTab.values()) {
+            assertTrue(tab.name(), navigationTexts.contains(tab.patchName()));
+        }
     }
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
-    public void listsRowsInOrderUnderTheirSections() {
-        String shown = String.join("\n", shownTexts());
+    public void listsRowsInOrderInTheirSections() {
+        assertInOrder(sectionTexts(SettingSection.LEARNING), AppliedPatches.UNLOCK_PREMIUM,
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.LINEAR_LESSON_PROGRESS,
+                AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
+                AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.MUTE_CHARACTER_VOICES,
+                AppliedPatches.UNLIMITED_RAMPUP_TIME);
+        assertInOrder(sectionTexts(SettingSection.NAVIGATION), "Hide Quests", "Hide Leagues", "Hide Feed", "Hide Shop",
+                "Hide Super");
+        assertInOrder(sectionTexts(SettingSection.APP), AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
+                AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.DISABLE_TRACKING,
+                AMOLED_PATCH);
+    }
 
-        int previous = -1;
-        for (String text : new String[] { "Learning", AppliedPatches.UNLOCK_PREMIUM, "Subscription",
-                AppliedPatches.UNLIMITED_RAMPUP_TIME, "App", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
-                AppliedPatches.ENABLE_DEBUG_MODE }) {
-            int index = shown.indexOf(text + "\n", previous + 1);
-            assertTrue(text + " is missing or out of order", index > previous);
-            previous = index;
-        }
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesAfterLessonPromptsSwitchWithoutAskingToRestart() {
+        // given
+        openSection(SettingSection.LEARNING);
+
+        // when
+        clickText(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS);
+
+        // then
+        assertFalse(PatchSettings.areAfterLessonPromptsSkipped());
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesScreenshotSwitchWithoutAskingToRestart() {
+        // given
+        openSection(SettingSection.LEARNING);
+
+        // when
+        clickText(AppliedPatches.PREVENT_SCREENSHOT_DETECTION);
+
+        // then
+        assertFalse(PatchSettings.isScreenshotDetectionPrevented());
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesPuzzlePiecesSwitchWithoutAskingToRestart() {
+        // given
+        openSection(SettingSection.LEARNING);
+
+        // when
+        clickText(AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES);
+
+        // then
+        assertFalse(PatchSettings.areCollectedPuzzlePiecesSkipped());
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesLessonProgressSwitchWithoutAskingToRestart() {
+        // given
+        openSection(SettingSection.LEARNING);
+
+        // when
+        clickText(AppliedPatches.LINEAR_LESSON_PROGRESS);
+
+        // then
+        assertFalse(PatchSettings.isLessonProgressLinear());
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void hidesKeyboardButtonWithoutRestartWhenSwitchChanges() {
+        // given
+        openSection(SettingSection.LEARNING);
+
+        // when
+        clickText(AppliedPatches.SHOW_KEYBOARD_BUTTON);
+
+        // then
+        assertFalse(PatchSettings.isKeyboardButtonShown());
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesCharacterVoicesSwitchWithoutAskingToRestart() {
+        // given
+        openSection(SettingSection.LEARNING);
+
+        // when
+        clickText(AppliedPatches.MUTE_CHARACTER_VOICES);
+
+        // then
+        assertFalse(PatchSettings.areCharacterVoicesMuted());
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void asksToRestartWhenForcedUpdateSwitchChanges() {
+        // given
+        openSection(SettingSection.APP);
+
+        // when
+        clickText(AppliedPatches.DISABLE_FORCED_UPDATE);
+
+        // then
+        assertFalse(PatchSettings.isForcedUpdateDisabled());
+        assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void asksToRestartWhenTrackingSwitchChanges() {
+        // given
+        openSection(SettingSection.APP);
+
+        // when
+        clickText(AppliedPatches.DISABLE_TRACKING);
+
+        // then
+        assertFalse(PatchSettings.isTrackingDisabled());
+        assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void trackingRowNamesPartsThatNeedRepatching() {
+        assertTrue(sectionTexts(SettingSection.APP).contains(TRACKING_SUMMARY));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void asksToRestartWhenAmoledSwitchChanges() {
+        // given
+        openSection(SettingSection.APP);
+
+        // when
+        clickText(AMOLED_PATCH);
+
+        // then
+        assertFalse(PatchSettings.isAmoledThemeEnabled());
+        assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void amoledRowNamesPartsThatNeedRepatching() {
+        assertTrue(sectionTexts(SettingSection.APP).contains(AMOLED_SUMMARY));
     }
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void asksToRestartWhenPremiumSwitchChanges() {
         // given
-        showDialog();
+        openSection(SettingSection.LEARNING);
 
         // when
         clickText(AppliedPatches.UNLOCK_PREMIUM);
@@ -152,37 +305,25 @@ public final class PatchesSettingsDialogTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
-    public void showsSharedPremiumDescriptionAndSelectedSuperSubscription() {
-        List<String> texts = shownTexts();
-
-        assertTrue(texts.contains(PREMIUM_SUMMARY));
-        assertTrue(texts.contains(PatchSettings.Subscription.SUPER.description));
-    }
-
-    @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void showsSharedPremiumDescriptionAndSelectedMaxSubscription() {
-        PatchSettings.setSubscription(PatchSettings.Subscription.MAX);
-
-        List<String> texts = shownTexts();
-
-        assertTrue(texts.contains(PREMIUM_SUMMARY));
-        assertTrue(texts.contains(PatchSettings.Subscription.MAX.description));
-    }
-
-    @Test
-    @Config(shadows = EveryPatchApplied.class)
-    public void storesChosenSubscriptionAndAsksToRestart() {
+    public void savesNavigationSwitchWithoutAskingToRestart() {
         // given
-        showDialog();
-        clickText("Subscription");
+        openSection(SettingSection.NAVIGATION);
 
         // when
-        clickText(PatchSettings.Subscription.MAX.label);
+        clickText("Hide Leagues");
 
         // then
-        assertEquals(PatchSettings.Subscription.MAX, PatchSettings.subscription());
-        assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
+        assertTrue(NavigationTab.LEAGUES.isEnabled(this.activity));
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showsPremiumDescriptionWithoutSubscriptionChoice() {
+        List<String> texts = sectionTexts(SettingSection.LEARNING);
+
+        assertTrue(texts.contains(PREMIUM_SUMMARY));
+        assertFalse(texts.contains("Subscription"));
     }
 
     @Test

@@ -164,6 +164,11 @@ public final class PatchSettings {
         return isFeatureEnabled(AppliedPatches.isApplied("disableAnalytics"), AppliedPatches.DISABLE_ANALYTICS);
     }
 
+    public static boolean sanitizeSharingLinks() {
+        return isFeatureEnabled(AppliedPatches.isApplied("sanitizeSharingLinks"),
+                AppliedPatches.SANITIZE_SHARING_LINKS);
+    }
+
     public static boolean disableUpdatePrompts() {
         return isFeatureEnabled(AppliedPatches.isApplied("disableUpdatePrompts"),
                 AppliedPatches.DISABLE_UPDATE_PROMPTS);
@@ -177,6 +182,20 @@ public final class PatchSettings {
     public static boolean removePromotionalPopups() {
         return isFeatureEnabled(AppliedPatches.isApplied("removePromotionalPopups"),
                 AppliedPatches.REMOVE_PROMOTIONAL_POPUPS);
+    }
+
+    public static boolean removePromotionalNotifications() {
+        reloadPreferences();
+        return isFeatureEnabled(AppliedPatches.isApplied("removePromotionalNotifications"),
+                AppliedPatches.REMOVE_PROMOTIONAL_NOTIFICATIONS);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void reloadPreferences() {
+        Context context = applicationContext;
+        if (context != null) {
+            preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_MULTI_PROCESS);
+        }
     }
 
     public static boolean skipSplashPromotions() {

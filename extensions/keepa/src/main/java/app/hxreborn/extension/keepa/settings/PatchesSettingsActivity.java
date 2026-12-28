@@ -89,13 +89,13 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     @Override
     protected View createContent() {
         SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
-        LinearLayout screens = cards.card(SettingSection.SCREENS);
+        LinearLayout tracking = cards.card(SettingSection.TRACKING);
         if (AppliedPatches.isApplied(AppliedPatches.MULTIPLE_ACCOUNTS)) {
-            addScreenRow(screens, "hx_keepa_ic_accounts", text("hx_keepa_menu_accounts", "Accounts"),
+            addScreenRow(tracking, "hx_keepa_ic_accounts", text("hx_keepa_menu_accounts", "Accounts"),
                     text("hx_keepa_menu_accounts_description", "Manages Keepa accounts"), ACCOUNTS_ACTIVITY);
         }
         if (AppliedPatches.isApplied(AppliedPatches.WISHLIST_SYNC)) {
-            addScreenRow(screens, "hx_keepa_ic_wishlist", text("hx_keepa_menu_wishlist", "Amazon wishlist"),
+            addScreenRow(tracking, "hx_keepa_ic_wishlist", text("hx_keepa_menu_wishlist", "Amazon wishlist"),
                     text("hx_keepa_menu_wishlist_description", "Tracks the products on a wishlist"), WISHLIST_ACTIVITY);
         }
         for (PatchToggle toggle : PatchToggle.values()) {

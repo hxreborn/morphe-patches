@@ -16,6 +16,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.ultimea.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.shared.misc.dart.dartAotLibrary
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
@@ -24,7 +25,6 @@ import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
 import app.morphe.patches.shared.misc.hostedcomponents.declarePublicStyle
 import app.morphe.patches.shared.misc.hostedcomponents.replaceThemeStub
-import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.ultimeaSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -87,12 +87,7 @@ internal val patchesSettingsPatch = patch {
             val library = dartAotLibrary()
             library.writeBytes(library.readBytes().apply { addPatchesMenu() })
             document("AndroidManifest.xml").use { document ->
-                val application = document.getElementsByTagName("application").item(0) as Element
-                val activity = document.createElement("activity")
-                activity.setAttribute("android:name", ACTIVITY)
-                activity.setAttribute("android:exported", "false")
-                activity.setAttribute("android:theme", "@style/$MENU_STYLE")
-                application.appendChild(activity)
+                document.addPrivateActivity(ACTIVITY, "@style/$MENU_STYLE")
             }
         }
     })

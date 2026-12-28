@@ -93,7 +93,11 @@ private fun Instruction.reference() = (this as? ReferenceInstruction)?.reference
 internal fun findPropertyField(toString: Fingerprint, property: String): FieldReference {
     toString.match()
     val instructions = toString.originalMethod.implementation!!.instructions.toList()
-    val labels = instructions.mapNotNull { (it.reference() as? StringReference)?.string }.filter { it.endsWith("=") }
+    val (nextLabels, openingLabel) = instructions
+        .mapNotNull { (it.reference() as? StringReference)?.string }
+        .filter { it.endsWith("=") }
+        .partition { it.startsWith(", ") }
+    val labels = openingLabel + nextLabels
     val labelIndex = labels.indexOfFirst { label ->
         label.endsWith("$property=") &&
             label.dropLast(property.length + 1).let { it.endsWith("(") || it.endsWith(", ") }

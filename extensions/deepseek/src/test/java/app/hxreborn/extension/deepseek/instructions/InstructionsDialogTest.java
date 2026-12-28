@@ -147,7 +147,12 @@ public final class InstructionsDialogTest {
                 editor);
         SharedPreferences failing = (SharedPreferences) Proxy.newProxyInstance(
                 InstructionsDialogTest.class.getClassLoader(), new Class<?>[] { SharedPreferences.class },
-                (proxy, method, args) -> method.getName().equals("edit") ? failingEditor : null);
+                (proxy, method, args) -> {
+                    if (method.getName().equals("edit")) {
+                        return failingEditor;
+                    }
+                    return method.getReturnType() == boolean.class ? args[1] : null;
+                });
         Field preferences = PatchSettings.class.getDeclaredField("preferences");
         preferences.setAccessible(true);
         preferences.set(null, failing);

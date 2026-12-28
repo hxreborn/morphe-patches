@@ -88,6 +88,7 @@ public final class DealLinkResolver {
             final int status = connection.getResponseCode();
             final String location = connection.getHeaderField("Location");
             if (status < 300 || status > 399 || location == null) {
+                Log.w(LOG_TAG, "Deal link lookup returned HTTP " + status + " without a redirect target");
                 return null;
             }
             final String target = new URL(new URL(url), location).toString();

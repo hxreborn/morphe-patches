@@ -31,14 +31,42 @@ enum PatchSetting implements PatchSwitch {
     UNLOCK_PREMIUM(SettingSection.LEARNING, "unlockPremium", AppliedPatches.UNLOCK_PREMIUM, "hx_duolingo_ic_premium",
             RestartPolicy.REQUIRED),
 
+    SKIP_AFTER_LESSON_PROMPTS(SettingSection.LEARNING, "skipAfterLessonPrompts",
+            AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, "hx_duolingo_ic_after_lesson", RestartPolicy.LIVE),
+
+    LINEAR_LESSON_PROGRESS(SettingSection.LEARNING, "linearLessonProgress", AppliedPatches.LINEAR_LESSON_PROGRESS,
+            "hx_duolingo_ic_progress", RestartPolicy.LIVE),
+
+    SKIP_COLLECTED_PUZZLE_PIECES(SettingSection.LEARNING, "skipCollectedPuzzlePieces",
+            AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, "hx_duolingo_ic_puzzle", RestartPolicy.LIVE),
+
+    PREVENT_SCREENSHOT_DETECTION(SettingSection.LEARNING, "preventScreenshotDetection",
+            AppliedPatches.PREVENT_SCREENSHOT_DETECTION, "hx_duolingo_ic_screenshot", RestartPolicy.LIVE),
+
+    SHOW_KEYBOARD_BUTTON(SettingSection.LEARNING, "showKeyboardButton", AppliedPatches.SHOW_KEYBOARD_BUTTON,
+            "hx_duolingo_ic_keyboard", RestartPolicy.LIVE),
+
+    MUTE_CHARACTER_VOICES(SettingSection.LEARNING, "muteCharacterVoices", AppliedPatches.MUTE_CHARACTER_VOICES,
+            "hx_duolingo_ic_voice", RestartPolicy.LIVE),
+
     UNLIMITED_RAMPUP_TIME(SettingSection.LEARNING, "unlimitedRampUpTime", AppliedPatches.UNLIMITED_RAMPUP_TIME,
             "hx_duolingo_ic_rampup", RestartPolicy.LIVE),
 
     DISABLE_DYNAMIC_APP_ICON(SettingSection.APP, "disableDynamicAppIcon", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
             "hx_duolingo_ic_dynamic_icon", RestartPolicy.LIVE),
 
+    DISABLE_FORCED_UPDATE(SettingSection.APP, "disableForcedUpdate", AppliedPatches.DISABLE_FORCED_UPDATE,
+            "hx_duolingo_ic_update", RestartPolicy.REQUIRED),
+
     ENABLE_DEBUG_MODE(SettingSection.APP, "enableDebugMode", AppliedPatches.ENABLE_DEBUG_MODE, "hx_duolingo_ic_debug",
-            RestartPolicy.REQUIRED);
+            RestartPolicy.REQUIRED),
+
+    DISABLE_TRACKING(SettingSection.APP, "disableTracking", AppliedPatches.DISABLE_TRACKING, "hx_duolingo_ic_tracking",
+            RestartPolicy.REQUIRED, "Ad permissions and ad IDs come back only when you patch again without it"),
+
+    AMOLED_DARK_THEME(SettingSection.APP, "amoledDarkTheme", PatchSettings.AMOLED_DARK_THEME_KEY,
+            "hx_duolingo_ic_theme", RestartPolicy.REQUIRED,
+            "The widget placeholder and parts of notifications only change when you patch again without it");
 
     final SettingSection section;
 
@@ -50,12 +78,20 @@ enum PatchSetting implements PatchSwitch {
 
     private final RestartPolicy restartPolicy;
 
+    private final String repatchNote;
+
     PatchSetting(SettingSection section, String patch, String key, String iconName, RestartPolicy restartPolicy) {
+        this(section, patch, key, iconName, restartPolicy, null);
+    }
+
+    PatchSetting(SettingSection section, String patch, String key, String iconName, RestartPolicy restartPolicy,
+            String repatchNote) {
         this.section = section;
         this.patch = patch;
         this.key = key;
         this.iconName = iconName;
         this.restartPolicy = restartPolicy;
+        this.repatchNote = repatchNote;
     }
 
     @Override
@@ -70,7 +106,8 @@ enum PatchSetting implements PatchSwitch {
 
     @Override
     public String description(Context context) {
-        return AppliedPatches.description(this.patch);
+        String description = AppliedPatches.description(this.patch);
+        return (this.repatchNote != null) ? description + "\n" + this.repatchNote : description;
     }
 
     @Override

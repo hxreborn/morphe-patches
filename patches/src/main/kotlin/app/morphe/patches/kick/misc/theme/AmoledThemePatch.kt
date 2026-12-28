@@ -90,7 +90,7 @@ val amoledThemePatch = patch(
     description = "Replaces the dark theme background with pure black. " +
         "Disables over-the-air updates that would restore the original background.",
 ) {
-    compatibleWith(AppCompatibilities.KICK)
+    compatibleWith(AppCompatibilities.KICK_ANY_VERSION)
     dependsOn(bundledAssetsThemePatch)
 
     execute {

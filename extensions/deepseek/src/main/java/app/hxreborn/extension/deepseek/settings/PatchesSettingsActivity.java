@@ -51,6 +51,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     public static final String ACCOUNTS_PAGE_TAG = "hx_accounts_page";
 
+    public static final String OPEN_LOCAL_API = "hx_open_local_api";
+
     static final String OPEN_ACCOUNTS = "hx_open_accounts";
 
     private static WeakReference<PatchesSettingsActivity> live = new WeakReference<>(null);
@@ -85,6 +87,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
         if (savedInstanceState == null && getIntent().getBooleanExtra(OPEN_ACCOUNTS, false)) {
             openAccountsPage(this);
+        }
+        if (savedInstanceState == null && getIntent().getBooleanExtra(OPEN_LOCAL_API, false)) {
+            openLocalApiPage(this);
         }
     }
 
@@ -177,8 +182,13 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     protected View createContent() {
         SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
         LinearLayout accounts = cards.card(SettingSection.ACCOUNTS);
+        int actionOnlyRows = 0;
         if (AppliedPatches.isApplied(AppliedPatches.ACCOUNT_SWITCHER)) {
             addAccountsRow(accounts, this);
+            actionOnlyRows++;
+        }
+        if (AppliedPatches.isApplied(AppliedPatches.LOCAL_API)) {
+            addLocalApiRow(accounts, this);
         }
         LinearLayout replies = cards.card(SettingSection.REPLIES);
         addSwitches(cards, SwitchSetting.COPY_REPLY_AS_MARKDOWN, SwitchSetting.COPY_REPLY_REASONING,
@@ -248,7 +258,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         addSwitches(cards, SwitchSetting.DISABLE_ROOT_CHECKS, SwitchSetting.DISABLE_TRACKING,
                 SwitchSetting.KEEP_CHATS_OUT_OF_TRAINING, SwitchSetting.DISABLE_UPDATE_PROMPTS);
         LinearLayout storage = cards.card(SettingSection.STORAGE);
-        int actionOnlyRows = 0;
         if (AppliedPatches.isApplied(AppliedPatches.CHAT_STATISTICS)) {
             addChatStatisticsRow(storage, this);
             actionOnlyRows++;
@@ -260,8 +269,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.isApplied(AppliedPatches.CLEAR_OLD_CACHED_IMAGES)) {
             addCacheRow(storage, this, this::refreshContent);
         }
-        addSwitches(cards, SwitchSetting.PAUSE_PATCHES_AFTER_CRASH);
-        int resettableRows = -accounts.getChildCount() - actionOnlyRows;
+        int resettableRows = -actionOnlyRows;
         for (SettingSection section : SettingSection.values()) {
             resettableRows += cards.card(section).getChildCount();
         }
@@ -278,6 +286,15 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void openAccountsPage(PatchesMenuScreen menu) {
+    }
+
+    private static void addLocalApiRow(LinearLayout card, PatchesMenuScreen menu) {
+    }
+
+    private static void openLocalApiPage(PatchesMenuScreen menu) {
+    }
+
+    private static void applyLocalApiSettings() {
     }
 
     private static void addCustomGreetingRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
@@ -376,6 +393,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
         if (saved && AppliedPatches.isApplied(AppliedPatches.CHAT_WALLPAPER)) {
             removeChatWallpaperPicture(this);
+        }
+        if (saved && AppliedPatches.isApplied(AppliedPatches.LOCAL_API)) {
+            applyLocalApiSettings();
         }
         boolean restored = !AppliedPatches.isApplied(AppliedPatches.CHOOSE_LAUNCHER_ICON) || restoreLauncherIcon(this);
         return saved && restored;

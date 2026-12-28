@@ -27,6 +27,6 @@ internal val berealUpdatePromptsExtensionPatch = patch {
 }
 
 internal val berealSettingsExtensionPatch = patch {
-    dependsOn(sharedPatchesMenuExtensionPatch, berealContactsPermissionExtensionPatch, berealDataCollectionExtensionPatch, berealSponsoredPostsExtensionPatch, berealUpdatePromptsExtensionPatch, morpheLibraryCoreExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch, sharedDimensionsExtensionPatch, sharedHostedComponentsExtensionPatch)
+    dependsOn(sharedPatchesMenuExtensionPatch, berealContactsPermissionExtensionPatch, berealDataCollectionExtensionPatch, berealSponsoredPostsExtensionPatch, berealUpdatePromptsExtensionPatch, morpheLibraryCoreExtensionPatch, sharedActivityCallbacksAdapterExtensionPatch, sharedDimensionsExtensionPatch, sharedHostedComponentsExtensionPatch, sharedOsmTilesExtensionPatch)
     extendWithLicensed("extensions/hxreborn/bereal-settings.mpe")
 }

@@ -27,7 +27,7 @@ private const val PREMIUM_HOME_CARD_TYPE = 6
 val hidePromotionsPatch: Patch = patch(
     name = "Hide promotions",
     description = "Removes Premium and sale offers, plus prize and campaign cards, speed-up prompts, " +
-        "floating invites and coupon popups.",
+        "floating invites, coupon popups, rating prompts and the import banner on Files.",
 ) {
     compatibleWith(AppCompatibilities.TERABOX)
     dependsOn(patchesSettingsPatch)
@@ -48,9 +48,12 @@ val hidePromotionsPatch: Patch = patch(
             AccelerateTrialToastFingerprint,
             WebPlayerStutterGuideFingerprint,
             FloatWindowUpdateFingerprint,
+            ImportBannerFingerprint,
         ).forEach { it.method.overrideWhenEnabled(PROMOTIONS_HIDDEN) { returnEarly() } }
 
-        PremiumPopupLimitFingerprint.method.overrideWhenEnabled(PROMOTIONS_HIDDEN) { returnEarly(false) }
+        listOf(PremiumPopupLimitFingerprint, RatingPromptFingerprint).forEach {
+            it.method.overrideWhenEnabled(PROMOTIONS_HIDDEN) { returnEarly(false) }
+        }
 
         SearchOperationEntryFingerprint.method.overrideWhenEnabled(PROMOTIONS_HIDDEN) { returnEarly(null) }
 

@@ -41,6 +41,10 @@ public final class PatchSettings {
 
     static final String SELECT_MULTIPLE_SEARCH_RESULTS = "select_multiple_search_results";
 
+    static final String MOVE_ACTION_BUTTONS_TO_TOP = "move_action_buttons_to_top";
+
+    static final String IMPROVE_EMAIL_PRINTING = "improve_email_printing";
+
     static final String HIDE_COPILOT = "hide_copilot";
 
     static final String ADD_UNREAD_SHORTCUT = "add_unread_shortcut";
@@ -59,12 +63,15 @@ public final class PatchSettings {
 
     private static volatile SharedPreferences preferences;
 
+    private static volatile boolean actionButtonsOnTopSinceStart;
+
     private PatchSettings() {
     }
 
     public static void initialize(Context context) {
         if (preferences == null) {
             preferences = context.getApplicationContext().getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+            actionButtonsOnTopSinceStart = isEnabled(MOVE_ACTION_BUTTONS_TO_TOP);
         }
     }
 
@@ -86,6 +93,14 @@ public final class PatchSettings {
 
     public static boolean searchActionBarEnabled(boolean featureEnabled) {
         return featureEnabled || selectMultipleSearchResults();
+    }
+
+    public static boolean moveActionButtonsToTop() {
+        return actionButtonsOnTopSinceStart;
+    }
+
+    public static boolean improveEmailPrinting() {
+        return isEnabled(IMPROVE_EMAIL_PRINTING);
     }
 
     public static boolean hideCopilot() {

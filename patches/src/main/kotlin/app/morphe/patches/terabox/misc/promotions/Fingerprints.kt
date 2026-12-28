@@ -108,6 +108,19 @@ internal object PremiumPopupLimitFingerprint : Fingerprint(
     strings = listOf("premium_popup_limit_intercept"),
 )
 
+internal object RatingPromptFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = emptyList(),
+    strings = listOf("na_is_show_rating_guide", "rating_guide_show_count"),
+)
+
+internal object ImportBannerFingerprint : Fingerprint(
+    definingClass = "Lcom/dubox/drive/files/ui/cloudfile/fileListV2/DuboxFileFragmentV2;",
+    name = "initImportGuideHeaderView",
+    returnType = "V",
+    parameters = emptyList(),
+)
+
 internal object AccelerateToastFingerprint : Fingerprint(
     definingClass = VIDEO_PLAYER_ACTIVITY,
     name = "showAccelerateToast",

@@ -52,6 +52,7 @@ import app.hxreborn.extension.tradingview.chart.ChartRefresh;
 import app.hxreborn.extension.tradingview.chart.ChartRefreshRate;
 import app.hxreborn.extension.tradingview.navigation.NavigationBarSetting;
 import app.hxreborn.extension.tradingview.navigation.NavigationPreview;
+import app.hxreborn.extension.tradingview.navigation.StartTab;
 import app.hxreborn.extension.tradingview.theme.ColorStyle;
 
 final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
@@ -63,6 +64,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final String CHART_REFRESH_ICON = "hx_tradingview_ic_refresh";
 
     private static final String CHART_REFRESH_TITLE = "Chart refresh speed";
+
+    private static final String START_TAB_ICON = "hx_tradingview_ic_start_tab";
 
     private static final String REFER_ICON = "hx_tradingview_ic_refer";
 
@@ -123,6 +126,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         SectionCards<TradingViewSection> cards = new SectionCards<>(this, TradingViewSection.class);
         addColorStyleRow(cards.card(TradingViewSection.APPEARANCE));
         addChartRefreshRow(cards.card(TradingViewSection.CHART));
+        addStartTabRow(cards.card(TradingViewSection.INTERFACE));
         for (TradingViewSwitch patchSwitch : TradingViewSwitch.values()) {
             LinearLayout row = cards.addSwitch(patchSwitch.section, patchSwitch);
             if (patchSwitch == TradingViewSwitch.FLOATING_NAVIGATION_BAR && row != null) {
@@ -207,6 +211,29 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                     PatchSettings.setChartRefreshRate(this.activity, rates[index]);
                     ChartRefresh.applySavedRate(this.activity);
                 }, setting);
+    }
+
+    private void addStartTabRow(LinearLayout card) {
+        String patchName = AppliedPatches.name(AppliedPatches.START_TAB);
+        if (patchName == null) {
+            return;
+        }
+        StartTab tab = StartTab.selected(this.activity);
+        this.rows.patchStates().report(patchName, tab != StartTab.WATCHLIST);
+        this.rows.choiceRow(card, START_TAB_ICON, patchName, "Opens at the next launch", tab.label(),
+                setting(PatchSettings.START_TAB, RestartPolicy.LIVE, () -> PatchSettings.startTab(this.activity)),
+                this::showStartTabPicker);
+    }
+
+    private void showStartTabPicker(RestartSetting setting) {
+        List<StartTab> tabs = StartTab.shownTabs(this.activity);
+        String[] labels = new String[tabs.size()];
+        for (int index = 0; index < labels.length; index++) {
+            labels[index] = tabs.get(index).label();
+        }
+        showPicker(AppliedPatches.name(AppliedPatches.START_TAB), labels,
+                tabs.indexOf(StartTab.selected(this.activity)),
+                (dialog, index) -> PatchSettings.setStartTab(this.activity, tabs.get(index)), setting);
     }
 
     private void showPicker(String title, String[] labels, int selected, DialogInterface.OnClickListener save,

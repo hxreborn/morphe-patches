@@ -7,6 +7,7 @@ app/hxreborn/extension/tradingview/navigation/BottomSpace
 app/hxreborn/extension/tradingview/navigation/FloatingNavigationBar
 app/hxreborn/extension/tradingview/navigation/NavigationBarSetting
 app/hxreborn/extension/tradingview/navigation/NavigationPreview
+app/hxreborn/extension/tradingview/navigation/StartTab
 app/hxreborn/extension/tradingview/settings/PatchesMenu
 app/hxreborn/extension/tradingview/settings/PatchesSettingsDialog
 app/hxreborn/extension/tradingview/settings/SettingsRows
@@ -16,3 +17,4 @@ app/hxreborn/extension/tradingview/theme/ColorStyle
 app/hxreborn/extension/tradingview/theme/SystemShades
 app/hxreborn/extension/tradingview/settings/TradingViewSection
 app/hxreborn/extension/tradingview/settings/TradingViewSwitch
+app/hxreborn/extension/tradingview/upselling/PlanLimitNotice

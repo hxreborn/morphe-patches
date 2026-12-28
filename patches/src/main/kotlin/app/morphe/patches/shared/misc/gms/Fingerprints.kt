@@ -150,6 +150,19 @@ internal object MapsPlayServicesCheckFingerprint : Fingerprint(
     custom = { method, _ -> method.parameterTypes.firstOrNull()?.toString() == "Landroid/content/Context;" },
 )
 
+private const val SET_MY_LOCATION_ENABLED_TRANSACTION = 22
+
+internal object MapDelegateFingerprint : Fingerprint(
+    strings = listOf("com.google.android.gms.maps.internal.IGoogleMapDelegate"),
+)
+
+internal object ShowMapPositionFingerprint : Fingerprint(
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf("Z"),
+    filters = listOf(literal(SET_MY_LOCATION_ENABLED_TRANSACTION)),
+)
+
 private const val ANDROID_BUTTON1_ID = 0x1020019
 
 internal object MapUnavailableMessageFingerprint : Fingerprint(

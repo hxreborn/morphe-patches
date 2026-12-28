@@ -20,7 +20,6 @@
  */
 package app.hxreborn.extension.deepseek.attachments;
 
-import java.lang.reflect.Field;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
@@ -55,8 +54,7 @@ public final class AttachmentLimitsTest {
     private SharedPreferences host;
 
     @Before
-    public void initializePreferences() throws ReflectiveOperationException {
-        clearPause();
+    public void initializePreferences() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
         PatchSettings.resetToDefaults();
         this.host = RuntimeEnvironment.getApplication().getSharedPreferences("host", Context.MODE_PRIVATE);
@@ -64,16 +62,9 @@ public final class AttachmentLimitsTest {
     }
 
     @After
-    public void resetPreferences() throws ReflectiveOperationException {
+    public void resetPreferences() {
         PatchSettings.resetToDefaults();
         this.host.edit().clear().commit();
-        clearPause();
-    }
-
-    private static void clearPause() throws ReflectiveOperationException {
-        Field paused = PatchSettings.class.getDeclaredField("paused");
-        paused.setAccessible(true);
-        paused.setBoolean(null, false);
     }
 
     @Test
@@ -123,15 +114,6 @@ public final class AttachmentLimitsTest {
         PatchSettings.setInteger(PatchSettings.ATTACHMENT_COUNT, 99);
 
         Assert.assertEquals(HOST_COUNT, AttachmentLimits.fileCount(HOST_COUNT));
-    }
-
-    @Test
-    public void crashPauseKeepsTheHostLimits() {
-        PatchSettings.setInteger(PatchSettings.ATTACHMENT_COUNT, 0);
-        PatchSettings.pause();
-
-        Assert.assertEquals(HOST_COUNT, AttachmentLimits.fileCount(HOST_COUNT));
-        Assert.assertFalse(AttachmentLimits.acceptsFileType(Collections.emptySet(), "zip"));
     }
 
     @Test

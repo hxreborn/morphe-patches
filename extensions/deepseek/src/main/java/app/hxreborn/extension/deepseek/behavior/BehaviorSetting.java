@@ -109,8 +109,7 @@ enum BehaviorSetting {
 
     BehaviorChoice chosen() {
         int index = saved();
-        if (!AppliedPatches.isApplied(AppliedPatches.CHAT_BEHAVIOR_OPTIONS) || PatchSettings.paused()
-                || index == APP_DEFAULT) {
+        if (!AppliedPatches.isApplied(AppliedPatches.CHAT_BEHAVIOR_OPTIONS) || index == APP_DEFAULT) {
             return null;
         }
         return this.choices[index];

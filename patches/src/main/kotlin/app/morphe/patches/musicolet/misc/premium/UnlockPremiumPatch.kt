@@ -13,13 +13,8 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
-import app.morphe.patches.musicolet.misc.fix.cast.castPluginAccessPatch
-import app.morphe.patches.musicolet.misc.fix.integrity.forcePassedIntegrityVerdictPatch
-import app.morphe.patches.musicolet.misc.fix.signature.spoofSignaturePatch
-import app.morphe.patches.musicolet.misc.pairip.restoreVirtualizedMethodsPatch
+import app.morphe.patches.musicolet.misc.protection.removeAppProtectionPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
-import app.morphe.patches.shared.misc.pairip.removePairipVirtualizationPatch
 import app.morphe.patches.shared.misc.requireArm64
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -33,13 +28,8 @@ val unlockPremiumPatch = patch(
     availability(requireArm64)
 
     dependsOn(
-        removePairipVirtualizationPatch,
-        removePairipProtectionPatch,
-        restoreVirtualizedMethodsPatch,
-        spoofSignaturePatch,
-        castPluginAccessPatch,
+        removeAppProtectionPatch,
         unlockNativeLicenseLevelPatch,
-        forcePassedIntegrityVerdictPatch,
         markLicensedTierPatch,
     )
 

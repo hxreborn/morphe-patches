@@ -9,10 +9,7 @@ package app.morphe.patches.xplore.misc.tracking
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.analytics.deactivateFirebaseAnalyticsPatch
-import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
-import app.morphe.patches.shared.misc.analytics.disableFirebaseSessionsPatch
+import app.morphe.patches.shared.misc.analytics.disableFirebaseCollectionPatch
 import app.morphe.patches.xplore.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.xplore.misc.pairip.restoreVirtualizedMethodsPatch
 
@@ -26,9 +23,6 @@ val disableTrackingPatch = patch(
     dependsOn(
         restoreVirtualizedMethodsPatch,
         spoofSignaturePatch,
-        disableAnalyticsCollectionPatch,
-        deactivateFirebaseAnalyticsPatch,
-        disableCrashlyticsCollectionPatch,
-        disableFirebaseSessionsPatch,
+        disableFirebaseCollectionPatch,
     )
 }

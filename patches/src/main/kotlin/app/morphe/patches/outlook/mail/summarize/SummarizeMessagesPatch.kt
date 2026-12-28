@@ -475,14 +475,7 @@ val summarizeMessagesPatch: Patch = patch(
         val (activityCall, dismissCall) = actionSelected.instructionMatches
         val activityGetter = activityCall.instruction.getReference<MethodReference>()!!
 
-        val actionsMenu = MessageActionsMenuFingerprint.match()
-        val inflateCall = actionsMenu.instructionMatches[1]
-        val menuRegister = (inflateCall.instruction as? FiveRegisterInstruction)?.registerE
-            ?: throw PatchException("The message actions menu is inflated by a range call")
-        actionsMenu.method.addInstructions(
-            inflateCall.index + 1,
-            "invoke-static { v$menuRegister }, $SUMMARIZE_ACTION->prepareMenuItem(Landroid/view/Menu;)V",
-        )
+        passMessageActionsMenuTo("$SUMMARIZE_ACTION->prepareMenuItem")
         val dismiss = dismissCall.instruction.getReference<MethodReference>()!!
         val messageField = actionSelected.classDef.fields.singleOrNull { it.type == MESSAGE }
             ?: throw PatchException("$MESSAGE_ACTIONS_DIALOG has no single $MESSAGE field")

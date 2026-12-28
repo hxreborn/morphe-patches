@@ -25,7 +25,7 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 
 enum SettingSection implements SettingsSection {
 
-    ACCOUNTS("Accounts", "accounts", "Switch between saved sign-ins"),
+    ACCOUNTS("Accounts", "accounts", "Saved sign-ins, local API"),
     REPLIES("Replies", "chat", "Copy, export, limits, emoji rain"),
     MESSAGE_BOX("Message box", "text_file", "Attachments, instructions, models"),
     HOME("Home", "greeting", "Greeting, whale, swipe gestures"),
@@ -33,8 +33,7 @@ enum SettingSection implements SettingsSection {
     VOICE_INPUT("Voice input", "waves", "Hold time, timeout, quality"),
     PRIVACY("Privacy", "shield", "Root checks, tracking, training"),
     STORAGE("Storage", "storage", "Statistics, backup, image cache"),
-    UPDATES("Updates", "update", "Block the app's update prompts"),
-    STABILITY("Stability", "pause_circle", "Pause patches after a crash");
+    UPDATES("Updates", "update", "Block the app's update prompts");
 
     private final SectionInfo info;
 

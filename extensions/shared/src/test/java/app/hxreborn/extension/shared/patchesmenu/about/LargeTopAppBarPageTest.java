@@ -60,7 +60,7 @@ public final class LargeTopAppBarPageTest {
 
     private static final float LARGE_TITLE_TOKEN_SP = 36f;
 
-    private static final int COLLAPSE_BLEND_DP = 24;
+    private static final int COLLAPSE_BLEND_DP = 12;
 
     private static final int PAGE_WIDTH_PX = 1080;
 
@@ -196,6 +196,50 @@ public final class LargeTopAppBarPageTest {
         scroll(page).scrollTo(0, largeTitle(page).getBottom() - blendPx / 2);
 
         Assertions.assertThat(smallTitle(page).getAlpha()).isBetween(0.01f, 0.99f);
+    }
+
+    @Test
+    public void noScrollPositionShowsBothTitles() {
+        View page = largePage(TITLE, null, TALL_CONTENT_PX);
+        TextView large = largeTitle(page);
+        int textBottom = large.getBottom() - large.getPaddingBottom();
+
+        for (int scrollY = 0; scrollY <= large.getBottom(); scrollY++) {
+            scroll(page).scrollTo(0, scrollY);
+
+            Assertions.assertThat(scrollY < textBottom && smallTitle(page).getAlpha() > 0f)
+                .as("both titles at scroll %d", scrollY)
+                .isFalse();
+        }
+        Assertions.assertThat(smallTitle(page).getAlpha()).isEqualTo(1f);
+    }
+
+    @Test
+    public void pageThatScrollsLessThanItsTitleStillEndsCollapsed() {
+        View fitting = largePage(TITLE, null, SHORT_CONTENT_PX);
+        int titlePx = largeTitle(fitting).getHeight();
+        int contentAreaPx = scroll(fitting).getHeight() - titlePx;
+
+        for (int overflowPx : new int[] { 1, titlePx / 2, titlePx - 1, titlePx, titlePx + 1 }) {
+            View page = largePage(TITLE, null, contentAreaPx + overflowPx);
+
+            scroll(page).scrollTo(0, FAR_SCROLL_PX);
+
+            Assertions.assertThat(scroll(page).getScrollY()).isEqualTo(Math.max(titlePx, overflowPx));
+            Assertions.assertThat(smallTitle(page).getAlpha()).isEqualTo(1f);
+        }
+    }
+
+    @Test
+    public void pageThatExactlyFillsTheScreenDoesNotScroll() {
+        View fitting = largePage(TITLE, null, SHORT_CONTENT_PX);
+        int contentAreaPx = scroll(fitting).getHeight() - largeTitle(fitting).getHeight();
+        View page = largePage(TITLE, null, contentAreaPx);
+
+        scroll(page).scrollTo(0, FAR_SCROLL_PX);
+
+        Assertions.assertThat(scroll(page).getScrollY()).isEqualTo(0);
+        Assertions.assertThat(smallTitle(page).getAlpha()).isEqualTo(0f);
     }
 
     @Test

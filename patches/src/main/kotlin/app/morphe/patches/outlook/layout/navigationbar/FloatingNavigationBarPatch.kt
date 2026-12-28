@@ -29,9 +29,12 @@ import app.morphe.patches.shared.misc.extension.outlookAppliedPatchesExtensionPa
 import app.morphe.patches.shared.misc.extension.outlookFloatingNavigationBarExtensionPatch
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_SETTING_CLASS
+import app.morphe.patches.shared.misc.glass.FLOATING_NAVIGATION_VIEW_CLASS
 import app.morphe.patches.shared.misc.glass.fillFloatingBarSettings
+import app.morphe.patches.shared.misc.glass.fillFloatingNavigationViewSettings
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.forwardStub
+import app.morphe.patches.shared.misc.smali.replaceIntStub
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.shared.misc.smali.toJavaClassName
@@ -52,8 +55,7 @@ private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/outlook/navigation/
 private const val PREVIEW_CLASS = "Lapp/hxreborn/extension/outlook/navigation/NavigationPreview;"
 private const val MENU_ROWS_CLASS = "Lapp/hxreborn/extension/outlook/navigation/FloatingBarRows;"
 private const val PATCHES_SETTINGS_DIALOG = "Lapp/hxreborn/extension/outlook/settings/PatchesSettingsDialog;"
-private const val NAVIGATION_VIEW_CLASS = "Lapp/hxreborn/extension/shared/glass/FloatingNavigationView;"
-private val NAVIGATION_VIEW_TAG = NAVIGATION_VIEW_CLASS.toJavaClassName()
+private val NAVIGATION_VIEW_TAG = FLOATING_NAVIGATION_VIEW_CLASS.toJavaClassName()
 private val MENU_VIEW_TAG = MENU_VIEW_CLASS.toJavaClassName()
 private const val VIEW = "Landroid/view/View;"
 private const val GLASS_BAR_ID = "hx_outlook_glass_bar"
@@ -76,11 +78,6 @@ private val GLASS_LAYOUTS = mapOf(
 private val ICON_RESOURCES = (FLOATING_BAR_ICONS + listOf("blur", "opacity", "labels", "tune", "style"))
     .map { "hx_outlook_ic_$it.xml" }
     .toTypedArray()
-private val SETTING_STUBS = mapOf(
-    "blurStrengthDp" to "$EXTENSION_CLASS->blurStrengthDp(Landroid/content/Context;)I",
-    "tintAlpha" to "$EXTENSION_CLASS->tintAlpha(Landroid/content/Context;)I",
-    "labelsMode" to "$EXTENSION_CLASS->labelsMode(Landroid/content/Context;)I",
-)
 
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
@@ -139,31 +136,12 @@ val floatingNavigationBarPatch: Patch = patch(
             publicIds.getDefinedIds()
         }
 
-        mutableClassDefBy(NAVIGATION_VIEW_CLASS).apply {
+        mutableClassDefBy(FLOATING_NAVIGATION_VIEW_CLASS).apply {
             replaceResourceIdStubs(
                 ResourceType.ID,
                 mapOf("sourceId" to BLUR_SOURCE_ID, "iconId" to "icon", "labelId" to "label"),
             )
-            replaceStub(
-                "isEnabled",
-                2,
-                """
-                    invoke-static { }, $EXTENSION_CLASS->isEnabled()Z
-                    move-result v0
-                    return v0
-                """,
-            )
-            SETTING_STUBS.forEach { (stub, setting) ->
-                replaceStub(
-                    stub,
-                    2,
-                    """
-                        invoke-static { p0 }, $setting
-                        move-result v0
-                        return v0
-                    """,
-                )
-            }
+            fillFloatingNavigationViewSettings(EXTENSION_CLASS, "$EXTENSION_CLASS->isEnabled()Z")
         }
 
         mutableClassDefBy(PREVIEW_CLASS).replaceResourceIdStubs(
@@ -251,22 +229,8 @@ val floatingNavigationBarPatch: Patch = patch(
                     return-void
                 """,
             )
-            replaceStub(
-                "glassBarId",
-                1,
-                """
-                    const v0, ${ids.getValue("id" to GLASS_BAR_ID)}
-                    return v0
-                """,
-            )
-            replaceStub(
-                "sheetHostId",
-                1,
-                """
-                    const v0, ${ids.getValue("id" to SHEET_HOST_ID)}
-                    return v0
-                """,
-            )
+            replaceIntStub("glassBarId", ids.getValue("id" to GLASS_BAR_ID))
+            replaceIntStub("sheetHostId", ids.getValue("id" to SHEET_HOST_ID))
             val layoutMapping = GLASS_LAYOUTS.entries.withIndex().joinToString("\n") { (index, layout) ->
                 val stockName = layout.key.substringAfterLast('/').removeSuffix(".xml")
                 """

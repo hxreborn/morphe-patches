@@ -61,6 +61,8 @@ public final class ChatBackup {
 
     private static volatile Object backupManager;
 
+    private static volatile boolean copyFailed;
+
     private static final TargetClaim<BackupTarget> TARGET = new TargetClaim<>(STALE_CLAIM_MS);
 
     private ChatBackup() {
@@ -167,16 +169,29 @@ public final class ChatBackup {
         if (target == null) {
             return false;
         }
+        saveToTarget(context, source, target);
+        return true;
+    }
+
+    static void saveToTarget(Context context, Uri source, BackupTarget target) {
         if (target.isFolder()) {
-            AutoBackup.saveToFolder(context, source, target.uri());
-            return true;
+            copyFailed = !AutoBackup.saveToFolder(context, source, target.uri());
+            return;
         }
-        if (!copy(context.getContentResolver(), source, target.uri())) {
+        copyFailed = !copy(context.getContentResolver(), source, target.uri());
+        if (copyFailed) {
             showToastOnMainThread(context, "hx_viber_chat_backup_failed", "Could not write the backup file");
-            return true;
+            return;
         }
         showToastOnMainThread(context, "hx_viber_chat_backup_saved", "Chats saved to the file");
-        return true;
+    }
+
+    public static void clearCopyFailure() {
+        copyFailed = false;
+    }
+
+    public static int shownMessageId(int messageId, int completeId, int errorId) {
+        return (copyFailed && messageId == completeId) ? errorId : messageId;
     }
 
     private static boolean startBackup(Object manager) {
@@ -195,7 +210,7 @@ public final class ChatBackup {
             }
             transfer(input, output);
             return true;
-        } catch (IOException | SecurityException ex) {
+        } catch (IOException | RuntimeException ex) {
             Log.e(PatchSettings.LOG_TAG, "Cannot copy the chat backup between files", ex);
             return false;
         }

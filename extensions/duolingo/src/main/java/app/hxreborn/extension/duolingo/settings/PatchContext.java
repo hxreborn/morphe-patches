@@ -26,6 +26,7 @@ import android.app.Activity;
 import android.app.Application;
 import app.morphe.extension.shared.Utils;
 
+import app.hxreborn.extension.duolingo.theme.AmoledTheme;
 import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 
 @SuppressWarnings("unused")
@@ -38,6 +39,7 @@ public final class PatchContext {
 
     public static void attach(Application application) {
         Utils.setContext(application);
+        AmoledTheme.applyStoredChoice(application);
         application.registerActivityLifecycleCallbacks(new ActivityCallbacksAdapter() {
             @Override
             public void onActivityResumed(Activity activity) {

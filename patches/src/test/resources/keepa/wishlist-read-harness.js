@@ -43,7 +43,7 @@ function page({ title = "Gifts", items = [], more = next(""), captcha = false, t
   };
 }
 
-async function read(first, { responses = {}, address = LIST } = {}) {
+async function read(first, { responses = {}, address = LIST, responseStatus = 200 } = {}) {
   const window = {};
   const fetches = [];
   const location = { href: address, origin: new URL(address).origin };
@@ -54,8 +54,9 @@ async function read(first, { responses = {}, address = LIST } = {}) {
     return Promise.resolve({ url: response.url || url, ok: response.ok !== false, text: () => Promise.resolve(response) });
   };
   class DOMParser { parseFromString(response) { return response.page; } }
-  new Function("window", "document", "location", "fetch", "DOMParser", "setTimeout", "console", script)(
-    window, first, location, fetch, DOMParser, (callback) => setImmediate(callback), logger);
+  const performance = { getEntriesByType: () => [{ responseStatus }] };
+  new Function("window", "document", "location", "fetch", "DOMParser", "setTimeout", "console", "performance", script)(
+    window, first, location, fetch, DOMParser, (callback) => setImmediate(callback), logger, performance);
   for (let turn = 0; turn < 2000 && window.hxWishlistRead.status === "running"; turn++)
     await new Promise((resolve) => setImmediate(resolve));
   return { result: window.hxWishlistRead, fetches };
@@ -85,6 +86,9 @@ async function read(first, { responses = {}, address = LIST } = {}) {
   assert.equal(await status(page({ items: one })), "complete");
   assert.equal(await status(page()), "empty", "a list without items");
   assert.equal(await status(page({ title: null, items: one })), "empty", "a page without a list title");
+  assert.equal(await status(page({ title: null }), { responseStatus: 404 }), "empty", "a private or missing list");
+  assert.equal(await status(page({ title: null }), { responseStatus: 503 }), "unreadable", "a server error");
+  assert.equal(await status(page({ captcha: true }), { responseStatus: 503 }), "captcha", "a captcha sent as an error");
   assert.equal(await status(page({ items: one, more: null })), "unreadable", "a page without the next page field");
   assert.equal(await status(page({ captcha: true })), "captcha");
   assert.equal(await status(page(), { address: ORIGIN + "/ap/signin" }), "signIn");

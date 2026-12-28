@@ -20,8 +20,6 @@
  */
 package app.hxreborn.extension.deepseek.behavior;
 
-import java.lang.reflect.Field;
-
 import android.content.Context;
 import android.content.SharedPreferences;
 
@@ -64,23 +62,9 @@ public final class ChatBehaviorTest {
     }
 
     @After
-    public void resetPreferences() throws ReflectiveOperationException {
-        Field paused = PatchSettings.class.getDeclaredField("paused");
-        paused.setAccessible(true);
-        paused.setBoolean(null, false);
+    public void resetPreferences() {
         PatchSettings.resetToDefaults();
         this.host.edit().clear().commit();
-    }
-
-    @Test
-    @Config(shadows = AppliedChatBehaviorOptions.class)
-    public void followTheHostWhilePatchesArePaused() {
-        this.host.edit().putBoolean(HOST_KEY, true).commit();
-        PatchSettings.setInteger(BehaviorSetting.SELECT_TEXT.preferenceKey, FIRST_CHOICE);
-        PatchSettings.pause();
-
-        Assert.assertTrue(ChatBehavior.readSelectText(this.host, HOST_KEY));
-        Assert.assertFalse(ChatBehavior.containsSearchAtLaunch(this.host, SEARCH_KEY));
     }
 
     @Test

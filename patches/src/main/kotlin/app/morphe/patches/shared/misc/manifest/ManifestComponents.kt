@@ -14,6 +14,15 @@ import org.w3c.dom.Element
 private val permissionTags = setOf("uses-permission", "uses-permission-sdk-23")
 private val componentTags = setOf("activity", "activity-alias", "service", "receiver", "provider")
 
+internal fun Document.addPrivateActivity(name: String, theme: String? = null, excludeFromRecents: Boolean = false) {
+    val activity = createElement("activity")
+    activity.setAttribute("android:name", name)
+    activity.setAttribute("android:exported", "false")
+    if (excludeFromRecents) activity.setAttribute("android:excludeFromRecents", "true")
+    theme?.let { activity.setAttribute("android:theme", it) }
+    getElementsByTagName("application").item(0).appendChild(activity)
+}
+
 internal fun Document.disableApplicationComponents(names: Set<String>) {
     val application = getElementsByTagName("application").item(0) as Element
     application.childNodes.asSequence().filterIsInstance<Element>()

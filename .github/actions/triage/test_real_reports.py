@@ -35,6 +35,7 @@ PATCHES = {"version": "1.89.0-dev.5", "patches": [{"compatiblePackages": [
     package("Proton VPN", "ch.protonvpn.android", "5.21.57.0"),
     package("YouTube Music", "com.google.android.apps.youtube.music", "9.30.53"),
     package("Audiomack", "com.audiomack", "8.11.4"),
+    package("Cx File Explorer", "com.cxinventor.file.explorer", "2.8.1", "2.8.3"),
 ]}]}
 
 
@@ -636,6 +637,56 @@ It will not more scroll(fix) when lyrics are end
 - [x] All requested information has been provided properly.'''
 
 
+CX_FILE_NAME = "com.cxinventor.file.explorer_2.8.3-2831_minAPI32(arm64-v8a,armeabi-v7a,x86,x86_64)(nodpi)_apkmirror.com.apk"
+
+CX_PATCHING_ERROR_1731 = f'''### What happened
+
+Patching started and stopped with an error
+
+### Did this work before
+
+I have not checked
+
+### App and version
+
+Cx File Explorer 2.8.3
+
+### Other version
+
+{CX_FILE_NAME}
+
+### Patched with
+
+Morphe desktop
+
+### Manager, desktop or CLI version
+
+Desktop: 2.9.0 Patcher: 2.9.2
+
+### APK source
+
+https://www.apkmirror.com/apk/cx-file-explorer/cx-file-explorer/cx-file-explorer-2-8-3-release/cx-file-explorer-2-8-3-android-apk-download/
+
+### Architecture
+
+All of them (universal)
+
+### Bug description
+
+App: Cx File Explorer
+Package: com.cxinventor.file.explorer
+Version: 2.8.3
+Patches: 3
+Failed patch: AMOLED dark theme
+
+app.morphe.patcher.patch.PatchException: The patch "AMOLED dark theme" depends on "Dark theme", which raised an exception
+Caused by: app.morphe.patcher.patch.PatchException: Could not find the startup night mode call to restore
+
+### Acknowledgements
+
+- [x] Nothing personal in my screenshots or logs.
+'''
+
 MOVIEBOX_RESOLUTIONS_1602 = '''### App and version
 
 Movie box 4.0.03.1020.03
@@ -832,6 +883,20 @@ class RealReports(unittest.TestCase):
         self.assertIn("no screenshot or screen recording", result["comment"])
         shown = body.replace("### Screenshots\n\nabove issue", "### Screenshots\n\n![layout](https://github.com/user-attachments/assets/1)")
         self.assertEqual("pass", self.triage(shown)["verdict"])
+
+    def test_pass_a_patching_error_on_a_supported_version_given_as_a_file_name(self):
+        self.assertEqual("pass", self.triage(CX_PATCHING_ERROR_1731)["verdict"])
+
+    def test_pass_a_supported_version_in_any_file_name(self):
+        for file_name in ("Cx File Explorer_2.8.1.apkm", "cx.explorer_2.8.3-2831_apkmirror.com.apk"):
+            with self.subTest(file_name=file_name):
+                self.assertEqual("pass", self.triage(CX_PATCHING_ERROR_1731.replace(CX_FILE_NAME, file_name))["verdict"])
+
+    def test_name_only_the_version_of_an_unsupported_file(self):
+        result = self.triage(CX_PATCHING_ERROR_1731.replace(
+            CX_FILE_NAME, "com.cxinventor.file.explorer_2.9.0-2900_apkmirror.com.xapk"))
+        self.assertEqual(["untargeted version"], result["labels"])
+        self.assertIn("but not `2.9.0` yet", result["comment"])
 
     def test_pass_a_report_with_a_placeholder_in_steps_and_logs_when_the_description_is_clear(self):
         self.assertIn("### Steps to reproduce\n\nN/A", GROUND_NEWS_NOTIFICATIONS_910)

@@ -20,8 +20,6 @@
  */
 package app.hxreborn.extension.deepseek.greeting;
 
-import java.lang.reflect.Field;
-
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
@@ -90,19 +88,6 @@ public final class CustomGreetingTest {
         PatchSettings.resetToDefaults();
 
         Assert.assertEquals(STOCK, CustomGreeting.replace(STOCK));
-    }
-
-    @Test
-    public void keepTheStockGreetingWhilePaused() throws ReflectiveOperationException {
-        CustomGreeting.save(CUSTOM);
-        PatchSettings.pause();
-        try {
-            Assert.assertEquals(STOCK, CustomGreeting.replace(STOCK));
-        } finally {
-            Field paused = PatchSettings.class.getDeclaredField("paused");
-            paused.setAccessible(true);
-            paused.setBoolean(null, false);
-        }
     }
 
     @Test

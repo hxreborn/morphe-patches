@@ -98,10 +98,8 @@ public final class LanDeviceActivity extends HostScreenActivity {
                 }
             });
         }
-        clickableRow("Wake on LAN", "",
-                (view) -> startActivity(new Intent(this, WakeOnLanActivity.class)
-                    .putExtra(WakeOnLanActivity.EXTRA_MAC, nullToEmpty(lanScan.mac(device)))
-                    .putExtra(WakeOnLanActivity.EXTRA_NAME, lanScan.name(device))));
+        clickableRow("Wake on LAN", "", (view) -> startActivity(new Intent(this, WakeOnLanActivity.class)
+            .putExtra(WakeOnLanActivity.EXTRA_MAC, nullToEmpty(lanScan.mac(device)))));
         serviceRow("Bonjour Services", device.bonjour, BonjourActivity.class, device);
         serviceRow("UPnP Services", device.upnp, UpnpActivity.class, device);
         final String url = device.webUrl();

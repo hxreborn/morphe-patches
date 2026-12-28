@@ -19,6 +19,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.pepperLocalAlertsExtensionPatch
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.pepper.field
 import app.morphe.patches.shared.misc.pepper.privacy.PepperApplicationOnCreateFingerprint
 import app.morphe.patches.shared.misc.pepper.settings.markPatchApplied
@@ -54,13 +55,7 @@ private val registerComponentsPatch = patch {
                     setAttribute("android:permission", "android.permission.BIND_JOB_SERVICE")
                 },
             )
-            application.appendChild(
-                document.createElement("activity").apply {
-                    setAttribute("android:name", ALERTS_ACTIVITY)
-                    setAttribute("android:exported", "false")
-                    setAttribute("android:theme", "@android:style/Theme.DeviceDefault.DayNight")
-                },
-            )
+            document.addPrivateActivity(ALERTS_ACTIVITY, "@android:style/Theme.DeviceDefault.DayNight")
         }
     }
 }

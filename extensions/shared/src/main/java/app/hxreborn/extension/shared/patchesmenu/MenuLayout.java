@@ -37,6 +37,7 @@ public final class MenuLayout {
     }
 
     public static void addWeightedContent(LinearLayout column, View content) {
+        column.setClipChildren(true);
         column.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
     }
 

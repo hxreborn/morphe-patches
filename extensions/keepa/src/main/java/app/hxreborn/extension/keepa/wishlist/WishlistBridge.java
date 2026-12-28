@@ -91,6 +91,10 @@ public final class WishlistBridge {
         new WishlistStore(context).deselectList();
     }
 
+    static boolean isConnected() {
+        return keepa != null;
+    }
+
     static void suspendKeepa(KeepaRequests requests) {
         requests.send("suspend", new JSONObject(), (reply) -> {
         });
@@ -98,7 +102,7 @@ public final class WishlistBridge {
 
     static void send(String operation, JSONObject arguments, KeepaReply reply) {
         try {
-            if (keepa == null) {
+            if (!isConnected()) {
                 Log.w(PatchSettings.LOG_TAG, "Keepa is not connected to the wishlist sync");
                 reply.onReply(new JSONObject().put("refused", "failed"));
                 return;

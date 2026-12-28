@@ -22,6 +22,7 @@ package app.hxreborn.extension.shared.gms;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
@@ -51,11 +52,28 @@ public final class MissingMicroGNoticeTest {
 
     private final Activity activity = Robolectric.buildActivity(Activity.class).create().get();
 
-    private final MissingMicroGNotice notice = new MissingMicroGNotice();
+    private MissingMicroGNotice notice;
 
     private static void installAuthenticator(String accountType) {
         Shadows.shadowOf(AccountManager.get(RuntimeEnvironment.getApplication()))
             .addAuthenticator(new AuthenticatorDescription(accountType, "com.example.microg", 0, 0, 0, 0));
+    }
+
+    private void startApp() {
+        this.notice = new MissingMicroGNotice(this.activity);
+        this.notice.onActivityResumed(this.activity);
+    }
+
+    private void failGoogleSignIn() {
+        Intent signIn = new Intent("<microg-package>.auth.GOOGLE_SIGN_IN");
+        Activity signInScreen = Robolectric.buildActivity(Activity.class, signIn).get();
+        this.notice.onActivityPaused(this.activity);
+        this.notice.onActivityCreated(signInScreen, null);
+        this.notice.onActivityResumed(this.activity);
+    }
+
+    private static CharSequence shownMessage() {
+        return Shadows.shadowOf(shownDialog()).getMessage();
     }
 
     private static AlertDialog shownDialog() {
@@ -71,7 +89,7 @@ public final class MissingMicroGNoticeTest {
     public void opensTheDownloadPageWhenOnlyTheOtherIsInstalled() {
         installAuthenticator("<other-account-type>");
 
-        this.notice.onActivityResumed(this.activity);
+        startApp();
         press(DialogInterface.BUTTON_POSITIVE);
 
         Intent opened = Shadows.shadowOf(this.activity).getNextStartedActivity();
@@ -81,7 +99,7 @@ public final class MissingMicroGNoticeTest {
     @Test
     public void staysAwayAfterNotNow() {
         installAuthenticator("<other-account-type>");
-        this.notice.onActivityResumed(this.activity);
+        startApp();
         AlertDialog first = shownDialog();
         press(DialogInterface.BUTTON_NEGATIVE);
         this.notice.onActivityPaused(this.activity);
@@ -94,7 +112,7 @@ public final class MissingMicroGNoticeTest {
     @Test
     public void movesTheDialogToTheNextScreen() {
         installAuthenticator("<other-account-type>");
-        this.notice.onActivityResumed(this.activity);
+        startApp();
         AlertDialog first = shownDialog();
         Activity next = Robolectric.buildActivity(Activity.class).create().get();
 
@@ -110,16 +128,73 @@ public final class MissingMicroGNoticeTest {
         installAuthenticator("<account-type>");
         installAuthenticator("<other-account-type>");
 
-        this.notice.onActivityResumed(this.activity);
+        startApp();
 
         assertNull(ShadowAlertDialog.getLatestDialog());
     }
 
     @Test
-    public void staysAwayWithoutAnyMicroG() {
-        this.notice.onActivityResumed(this.activity);
+    public void namesTheNeededMicroGAtTheFirstLaunchWithoutAnyMicroG() {
+        startApp();
 
-        assertNull(ShadowAlertDialog.getLatestDialog());
+        assertEquals("Google features and notifications won't work until you install <microg-label>.",
+                shownMessage().toString());
+    }
+
+    @Test
+    public void staysAwayAtTheNextLaunchAfterNotNowWithoutAnyMicroG() {
+        startApp();
+        AlertDialog first = shownDialog();
+        press(DialogInterface.BUTTON_NEGATIVE);
+
+        startApp();
+
+        assertSame(first, shownDialog());
+    }
+
+    @Test
+    public void returnsAtTheNextLaunchWhileOnlyTheOtherIsInstalled() {
+        installAuthenticator("<other-account-type>");
+        startApp();
+        AlertDialog first = shownDialog();
+        press(DialogInterface.BUTTON_NEGATIVE);
+
+        startApp();
+
+        assertNotSame(first, shownDialog());
+    }
+
+    @Test
+    public void explainsTheOtherMicroGWhenItIsInstalled() {
+        installAuthenticator("<other-account-type>");
+
+        startApp();
+
+        assertTrue(shownMessage().toString().endsWith("<microg-label>. <side-by-side-notice>"));
+    }
+
+    @Test
+    public void returnsAtGoogleSignInAfterNotNow() {
+        startApp();
+        AlertDialog first = shownDialog();
+        press(DialogInterface.BUTTON_NEGATIVE);
+
+        failGoogleSignIn();
+
+        assertNotSame(first, shownDialog());
+        assertTrue(shownDialog().isShowing());
+    }
+
+    @Test
+    public void staysAwayAtGoogleSignInOnceTheNeededMicroGIsInstalled() {
+        startApp();
+        AlertDialog first = shownDialog();
+        installAuthenticator("<account-type>");
+
+        failGoogleSignIn();
+
+        assertSame(first, shownDialog());
+        assertFalse(first.isShowing());
     }
 
     @Test
@@ -137,7 +212,7 @@ public final class MissingMicroGNoticeTest {
     private void assertHeadlineColor(int baseline, int wallpaperColorId) {
         installAuthenticator("<other-account-type>");
 
-        this.notice.onActivityResumed(this.activity);
+        startApp();
 
         int headlineId = Resources.getSystem().getIdentifier("alertTitle", "id", "android");
         TextView headline = shownDialog().findViewById(headlineId);

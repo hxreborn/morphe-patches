@@ -146,7 +146,6 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_copy_markdown.xml",
                         "hx_deepseek_ic_stats.xml",
                         "hx_deepseek_ic_bubble_color.xml",
-                        "hx_deepseek_ic_pause_circle.xml",
                         "hx_deepseek_ic_swipe.xml",
                         "hx_deepseek_ic_swipe_up.xml",
                         "hx_deepseek_ic_apps.xml",
@@ -171,6 +170,12 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_file_types.xml",
                         "hx_deepseek_ic_file_count.xml",
                         "hx_deepseek_ic_notifications.xml",
+                        "hx_deepseek_ic_local_api.xml",
+                        "hx_deepseek_ic_link.xml",
+                        "hx_deepseek_ic_key.xml",
+                        "hx_deepseek_ic_replace_key.xml",
+                        "hx_deepseek_ic_port.xml",
+                        "hx_deepseek_ic_copy.xml",
                     ),
                 )
             }

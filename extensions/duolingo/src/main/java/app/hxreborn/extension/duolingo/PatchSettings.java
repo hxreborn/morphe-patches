@@ -21,14 +21,13 @@
 package app.hxreborn.extension.duolingo;
 
 import java.util.Arrays;
-import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.util.Log;
 import app.morphe.extension.shared.Utils;
 
 import app.hxreborn.extension.duolingo.settings.AppliedPatches;
@@ -40,27 +39,48 @@ public final class PatchSettings {
 
     public static final String PREFERENCES_NAME = "hx_duolingo_patches";
 
-    public static final String SUBSCRIPTION_KEY = "Subscription";
+    public static final String AMOLED_DARK_THEME_KEY = "amoled_dark_theme";
 
-    static final Subscription SUBSCRIPTION_DEFAULT = Subscription.SUPER;
+    public static final String HIDE_QUESTS_KEY = "hide_navigation_tab_quests";
+
+    public static final String HIDE_LEAGUES_KEY = "hide_navigation_tab_leagues";
+
+    public static final String HIDE_FEED_KEY = "hide_navigation_tab_feed";
+
+    public static final String HIDE_SHOP_KEY = "hide_navigation_tab_shop";
+
+    public static final String HIDE_SUPER_KEY = "hide_navigation_tab_super";
 
     private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.UNLOCK_PREMIUM,
-            AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.ENABLE_DEBUG_MODE,
-            AppliedPatches.UNLIMITED_RAMPUP_TIME);
+            AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.DISABLE_FORCED_UPDATE,
+            AppliedPatches.DISABLE_TRACKING, AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.LINEAR_LESSON_PROGRESS,
+            AppliedPatches.MUTE_CHARACTER_VOICES, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
+            AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
+            AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.UNLIMITED_RAMPUP_TIME, AMOLED_DARK_THEME_KEY,
+            HIDE_QUESTS_KEY, HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY);
 
-    private static final Set<String> OFF_BY_DEFAULT = Collections.singleton(AppliedPatches.ENABLE_DEBUG_MODE);
+    private static final Set<String> OFF_BY_DEFAULT = new HashSet<>(Arrays.asList(AppliedPatches.ENABLE_DEBUG_MODE,
+            HIDE_QUESTS_KEY, HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY));
 
     private static final int UNLIMITED_RAMPUP_SECONDS = 3600;
+
+    private static final float SILENT = 0f;
+
+    private static final float FULL_VOLUME = 1f;
+
+    private static volatile boolean updateRequired;
+
+    private static volatile boolean nextVoiceMuted;
+
+    private static volatile boolean voiceMuted;
+
+    private static volatile boolean voiceVolumeChanged;
 
     private PatchSettings() {
     }
 
     public static boolean isPremiumUnlocked() {
         return isFeatureEnabled(AppliedPatches.isApplied("unlockPremium"), AppliedPatches.UNLOCK_PREMIUM);
-    }
-
-    public static boolean isMaxUnlocked() {
-        return isPremiumUnlocked() && subscription() == Subscription.MAX;
     }
 
     public static int energyOrMax(int energy, int maxEnergy) {
@@ -72,13 +92,87 @@ public final class PatchSettings {
                 AppliedPatches.DISABLE_DYNAMIC_APP_ICON);
     }
 
+    public static boolean isAmoledThemeEnabled() {
+        return isFeatureEnabled(AppliedPatches.isApplied("amoledDarkTheme"), AMOLED_DARK_THEME_KEY);
+    }
+
+    public static boolean isTrackingDisabled() {
+        return isFeatureEnabled(AppliedPatches.isApplied("disableTracking"), AppliedPatches.DISABLE_TRACKING);
+    }
+
     public static boolean isDebugModeEnabled() {
         return isFeatureEnabled(AppliedPatches.isApplied("enableDebugMode"), AppliedPatches.ENABLE_DEBUG_MODE);
+    }
+
+    public static boolean areAfterLessonPromptsSkipped() {
+        return isFeatureEnabled(AppliedPatches.isApplied("skipAfterLessonPrompts"),
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS);
+    }
+
+    public static boolean isScreenshotDetectionPrevented() {
+        return isFeatureEnabled(AppliedPatches.isApplied("preventScreenshotDetection"),
+                AppliedPatches.PREVENT_SCREENSHOT_DETECTION);
+    }
+
+    public static boolean areCollectedPuzzlePiecesSkipped() {
+        return isFeatureEnabled(AppliedPatches.isApplied("skipCollectedPuzzlePieces"),
+                AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES);
+    }
+
+    public static boolean isLessonProgressLinear() {
+        return isFeatureEnabled(AppliedPatches.isApplied("linearLessonProgress"),
+                AppliedPatches.LINEAR_LESSON_PROGRESS);
+    }
+
+    public static boolean isKeyboardButtonShown() {
+        return isFeatureEnabled(AppliedPatches.isApplied("showKeyboardButton"), AppliedPatches.SHOW_KEYBOARD_BUTTON);
+    }
+
+    public static boolean areCharacterVoicesMuted() {
+        return isFeatureEnabled(AppliedPatches.isApplied("muteCharacterVoices"), AppliedPatches.MUTE_CHARACTER_VOICES);
+    }
+
+    public static void onCharacterVoice() {
+        nextVoiceMuted = areCharacterVoicesMuted();
+    }
+
+    public static void onVoiceStart() {
+        voiceMuted = nextVoiceMuted;
+        nextVoiceMuted = false;
+        if (voiceMuted) {
+            voiceVolumeChanged = true;
+        }
+    }
+
+    public static boolean isVoiceVolumeChanged() {
+        return voiceVolumeChanged;
+    }
+
+    public static float voiceVolume() {
+        return voiceMuted ? SILENT : FULL_VOLUME;
     }
 
     public static int rampUpSecondsOrUnlimited(int seconds) {
         return isFeatureEnabled(AppliedPatches.isApplied("unlimitedRampUpTime"), AppliedPatches.UNLIMITED_RAMPUP_TIME)
                 ? UNLIMITED_RAMPUP_SECONDS : seconds;
+    }
+
+    public static boolean isForcedUpdateDisabled() {
+        return isFeatureEnabled(AppliedPatches.isApplied("disableForcedUpdate"), AppliedPatches.DISABLE_FORCED_UPDATE);
+    }
+
+    public static Integer minimumVersionOrNull(Integer minimumVersion) {
+        return isForcedUpdateDisabled() ? null : minimumVersion;
+    }
+
+    public static int requiredVersion(Integer minimumVersion, int installedVersion) {
+        boolean required = isForcedUpdateDisabled() && minimumVersion != null && minimumVersion > installedVersion;
+        updateRequired = required;
+        return required ? minimumVersion : 0;
+    }
+
+    public static int updateReminderMessage(int message, int unsupportedMessage) {
+        return updateRequired ? unsupportedMessage : message;
     }
 
     static boolean isFeatureEnabled(boolean patched, String key) {
@@ -100,27 +194,6 @@ public final class PatchSettings {
         return preferences != null && preferences.edit().putBoolean(key, enabled).commit();
     }
 
-    public static Subscription subscription() {
-        SharedPreferences preferences = preferences();
-        String stored = (preferences != null) ? preferences.getString(SUBSCRIPTION_KEY, null) : null;
-        if (stored == null) {
-            return SUBSCRIPTION_DEFAULT;
-        }
-        try {
-            return Subscription.valueOf(stored);
-        } catch (IllegalArgumentException ex) {
-            Log.w(LOG_TAG, "Unknown stored subscription " + stored, ex);
-            return SUBSCRIPTION_DEFAULT;
-        }
-    }
-
-    public static void setSubscription(Subscription subscription) {
-        SharedPreferences preferences = preferences();
-        if (preferences != null) {
-            preferences.edit().putString(SUBSCRIPTION_KEY, subscription.name()).apply();
-        }
-    }
-
     @SuppressLint("ApplySharedPref")
     public static void resetToDefaults() {
         SharedPreferences preferences = preferences();
@@ -131,30 +204,12 @@ public final class PatchSettings {
         for (String key : SWITCH_KEYS) {
             editor.putBoolean(key, defaultEnabled(key));
         }
-        editor.putString(SUBSCRIPTION_KEY, SUBSCRIPTION_DEFAULT.name());
         editor.commit();
     }
 
     private static SharedPreferences preferences() {
         Context context = Utils.getContext();
         return (context != null) ? context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE) : null;
-    }
-
-    public enum Subscription {
-
-        SUPER("Super", "Removes ads and keeps energy full"),
-
-        MAX("Max", "Adds Explain My Mistake and the Max badge. Video Call does not work");
-
-        public final String label;
-
-        public final String description;
-
-        Subscription(String label, String description) {
-            this.label = label;
-            this.description = description;
-        }
-
     }
 
 }

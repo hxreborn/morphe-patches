@@ -27,6 +27,9 @@ import app.hxreborn.extension.tradingview.PatchSettings;
 
 enum TradingViewSwitch implements app.hxreborn.extension.shared.patchesmenu.PatchSwitch {
 
+    HIDE_BUY_SELL_BAR(TradingViewSection.CHART, AppliedPatches.HIDE_BUY_SELL_BAR, PatchSettings.HIDE_BUY_SELL_BAR,
+            "hx_tradingview_ic_buy_sell_bar", RestartPolicy.REQUIRED),
+
     HIDE_COMMUNITY_TAB(TradingViewSection.INTERFACE, AppliedPatches.HIDE_COMMUNITY_TAB,
             PatchSettings.HIDE_COMMUNITY_TAB, "hx_tradingview_ic_community", RestartPolicy.REQUIRED),
 

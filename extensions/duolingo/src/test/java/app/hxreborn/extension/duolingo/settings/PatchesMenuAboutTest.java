@@ -20,7 +20,9 @@
  */
 package app.hxreborn.extension.duolingo.settings;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import android.app.Activity;
 import app.morphe.extension.shared.Utils;
@@ -36,6 +38,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.duolingo.PatchSettings;
+import app.hxreborn.extension.duolingo.navigation.NavigationTab;
 import app.hxreborn.extension.shared.patchesmenu.about.SwitchState;
 
 import static org.junit.Assert.assertEquals;
@@ -44,6 +47,8 @@ import static org.junit.Assert.assertEquals;
 @Config(shadows = { FakeHostResources.class, EveryPatchApplied.class })
 @SuppressWarnings({ "resource", "DataFlowIssue" })
 public final class PatchesMenuAboutTest {
+
+    private static final String NAVIGATION_BUTTONS_PATCH = "Hide navigation buttons";
 
     @After
     public void restoreDefaults() {
@@ -76,8 +81,36 @@ public final class PatchesMenuAboutTest {
     }
 
     @Test
-    public void appliedPatchNamesListEveryPatchSwitch() {
-        assertEquals(4, showDialog().appliedPatchNames().size());
+    public void trackingPatchReportsItsSwitchState() {
+        // given
+        PatchesSettingsDialog dialog = showDialog();
+        String trackingPatch = AppliedPatches.name("disableTracking");
+        assertEquals(SwitchState.ON, AboutAssertions.switchState(dialog, trackingPatch));
+
+        // when
+        PatchSettings.setEnabled(AppliedPatches.DISABLE_TRACKING, false);
+
+        // then
+        assertEquals(SwitchState.OFF, AboutAssertions.switchState(dialog, trackingPatch));
+    }
+
+    @Test
+    public void appliedPatchNamesListEveryPatchAndNavigationSwitch() {
+        // given
+        Set<String> expected = new HashSet<>();
+        expected.add(NAVIGATION_BUTTONS_PATCH);
+        for (PatchSetting setting : PatchSetting.values()) {
+            expected.add(setting.patchName());
+        }
+        for (NavigationTab tab : NavigationTab.values()) {
+            expected.add(tab.patchName());
+        }
+
+        // when
+        Set<String> names = showDialog().appliedPatchNames();
+
+        // then
+        assertEquals(expected, names);
     }
 
     private static PatchesSettingsDialog showDialog() {

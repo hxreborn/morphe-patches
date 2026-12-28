@@ -29,6 +29,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -110,6 +111,8 @@ public final class NotesActivity extends Activity {
 
     private static final String BOOK_TITLE = "coalesce(nullif(d.user_title, ''), nullif(d.doc_title, ''), "
             + "d.doc_file_name_title)";
+
+    private static final String ASCII_WORD_SEPARATORS = "[\\p{ASCII}&&[^a-z0-9]]+";
 
     private static final int BOOKS_GROUPING = 1;
 
@@ -332,9 +335,10 @@ public final class NotesActivity extends Activity {
         if (filter != null) {
             sql.append(" AND (").append(filter).append(')');
         }
-        if (!this.query.isEmpty()) {
+        String matchExpression = matchExpression(this.query);
+        if (!matchExpression.isEmpty()) {
             sql.append(" AND n.note_id IN (SELECT docid FROM fts_notes WHERE fts_notes MATCH ?)");
-            arguments.add(this.query.replace('"', ' ') + "*");
+            arguments.add(matchExpression);
         }
         if (grouping.keyColumn != null) {
             sql.append(" ORDER BY (")
@@ -345,7 +349,7 @@ public final class NotesActivity extends Activity {
         } else {
             sql.append(" ORDER BY n.note_modified_time DESC");
         }
-        boolean narrowed = filter != null || !this.query.isEmpty();
+        boolean narrowed = filter != null || !matchExpression.isEmpty();
         int generation = ++this.queryGeneration;
         String[] argumentArray = arguments.toArray(new String[0]);
         this.queryExecutor.execute(() -> {
@@ -378,9 +382,15 @@ public final class NotesActivity extends Activity {
                 result.add(row);
             }
         } catch (RuntimeException ex) {
+            Log.w(PatchSettings.LOG_TAG, "Could not read the quotes and notes list");
             result.clear();
         }
         return result;
+    }
+
+    static String matchExpression(String query) {
+        String words = query.toLowerCase(Locale.US).replaceAll(ASCII_WORD_SEPARATORS, " ").trim();
+        return words.isEmpty() ? "" : words + "*";
     }
 
     private void showRows(int generation, Grouping grouping, boolean narrowed, List<Row> result) {

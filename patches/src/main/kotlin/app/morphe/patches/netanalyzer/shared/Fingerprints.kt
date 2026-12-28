@@ -8,6 +8,7 @@
 package app.morphe.patches.netanalyzer.shared
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -39,6 +40,10 @@ internal object MainActivityOnCreateFingerprint : Fingerprint(
     name = "onCreate",
     returnType = "V",
     parameters = listOf("Landroid/os/Bundle;"),
+    filters = listOf(
+        methodCall(definingClass = "Landroid/app/Activity;", name = "isFinishing"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+    ),
 )
 
 private const val STRING_TYPE = "Ljava/lang/String;"

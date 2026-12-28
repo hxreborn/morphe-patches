@@ -25,7 +25,7 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 
 enum OutlookSection implements SettingsSection {
 
-    MAIL("Mail", "Unread, ads, templates and AI summary", "hx_outlook_ic_unread"),
+    MAIL("Mail", "Unread, action buttons, ads, templates, printing and AI summary", "hx_outlook_ic_unread"),
     SEARCH("Search", "Selecting several search results", "hx_outlook_ic_search"),
     APP("App", "Copilot, unread shortcut, loading indicator", "hx_outlook_ic_apps"),
     BOTTOM_BAR("Bottom bar", "Hidden tabs and floating bar", "hx_outlook_ic_navigation");

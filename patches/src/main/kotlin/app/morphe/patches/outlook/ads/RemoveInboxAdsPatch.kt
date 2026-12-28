@@ -24,7 +24,8 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 @Suppress("unused")
 val removeInboxAdsPatch: Patch = patch(
     name = "Remove inbox ads",
-    description = "Removes sponsored messages from Focused and Other.",
+    description = "Removes sponsored messages from Focused and Other, and Microsoft 365 offers " +
+        "from the inbox and Settings.",
 ) {
     dependsOn(outlookAppliedPatchesExtensionPatch)
     compatibleWith(AppCompatibilities.OUTLOOK)
@@ -53,6 +54,22 @@ val removeInboxAdsPatch: Patch = patch(
                 """,
                 ExternalLabel("check_ads", getInstruction(0)),
             )
+        }
+
+        listOf(AccountOfferCheckFingerprint, SettingsOfferCheckFingerprint).forEach { offerCheck ->
+            offerCheck.method.apply {
+                addInstructions(
+                    0,
+                    """
+                        invoke-static {}, $OUTLOOK_PATCH_SETTINGS_CLASS->removeInboxAds()Z
+                        move-result t0
+                        if-eqz t0, :check_offer
+                        const/4 t0, 0x0
+                        return t0
+                    """,
+                    ExternalLabel("check_offer", getInstruction(0)),
+                )
+            }
         }
     }
 }

@@ -29,6 +29,8 @@ import android.view.View;
 import app.hxreborn.extension.proton.settings.AppSettings;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.SettingsScreen;
+import app.hxreborn.extension.protonmail.conversation.EntireMessage;
+import app.hxreborn.extension.protonmail.conversation.MessageOrder;
 import app.hxreborn.extension.protonmail.layout.SidebarEntries;
 import app.hxreborn.extension.protonmail.listposition.ListPosition;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -68,6 +70,14 @@ public final class MailSettings implements AppSettings {
         return false;
     }
 
+    public static boolean newestMessageFirst() {
+        return false;
+    }
+
+    public static boolean entireMessage() {
+        return false;
+    }
+
     public static boolean chooseLauncherIcon() {
         return false;
     }
@@ -104,6 +114,14 @@ public final class MailSettings implements AppSettings {
         return null;
     }
 
+    public static String newestMessageFirstName() {
+        return null;
+    }
+
+    public static String entireMessageName() {
+        return null;
+    }
+
     public static String chooseLauncherIconName() {
         return null;
     }
@@ -128,6 +146,18 @@ public final class MailSettings implements AppSettings {
             rows.add(screen.patchSwitchRow(PatchesIcons.SWIPE_VERTICAL, keepListPositionName(),
                     "Shows Select All in the toolbar", ListPosition.isKept(),
                     screen.setting(ListPosition.KEY, RestartPolicy.LIVE, ListPosition::isKept), ListPosition::setKept));
+        }
+        if (newestMessageFirst()) {
+            rows.add(screen.patchSwitchRow(PatchesIcons.VERTICAL_ALIGN_TOP, newestMessageFirstName(),
+                    "Puts the latest message at the top of a conversation", MessageOrder.isNewestFirst(),
+                    screen.setting(MessageOrder.KEY, RestartPolicy.LIVE, MessageOrder::isNewestFirst),
+                    MessageOrder::setNewestFirst));
+        }
+        if (entireMessage()) {
+            rows.add(screen.patchSwitchRow(PatchesIcons.UNFOLD_MORE, entireMessageName(),
+                    "Opens long messages in full", EntireMessage.isShown(),
+                    screen.setting(EntireMessage.KEY, RestartPolicy.LIVE, EntireMessage::isShown),
+                    EntireMessage::setShown));
         }
     }
 
@@ -194,6 +224,12 @@ public final class MailSettings implements AppSettings {
         }
         if (keepListPosition()) {
             icons.put(keepListPositionName(), PatchesIcons.SWIPE_VERTICAL);
+        }
+        if (newestMessageFirst()) {
+            icons.put(newestMessageFirstName(), PatchesIcons.VERTICAL_ALIGN_TOP);
+        }
+        if (entireMessage()) {
+            icons.put(entireMessageName(), PatchesIcons.UNFOLD_MORE);
         }
         if (chooseLauncherIcon()) {
             icons.put(chooseLauncherIconName(), PatchesIcons.APPS);

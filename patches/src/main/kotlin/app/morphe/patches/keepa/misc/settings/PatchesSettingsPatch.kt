@@ -8,6 +8,7 @@
 package app.morphe.patches.keepa.misc.settings
 
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
@@ -15,7 +16,6 @@ import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.all.misc.resources.localesBulgarianRussian
 import app.morphe.patches.all.misc.resources.setAddResourceLocale
-import app.morphe.patches.keepa.misc.addPrivateActivity
 import app.morphe.patches.keepa.misc.keepaHostedComponents
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
@@ -23,6 +23,7 @@ import app.morphe.patches.shared.misc.extension.keepaSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.readBundledText
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.hostedcomponents.licenseCheckActivityHost
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
@@ -68,6 +69,6 @@ internal val patchesSettingsPatch = patch {
     }
 
     finalize {
-        addPrivateActivity(SETTINGS_ACTIVITY, SETTINGS_ACTIVITY_THEME)
+        document("AndroidManifest.xml").use { it.addPrivateActivity(SETTINGS_ACTIVITY, SETTINGS_ACTIVITY_THEME) }
     }
 }

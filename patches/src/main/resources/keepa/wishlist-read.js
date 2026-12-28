@@ -21,6 +21,7 @@
 (() => {
   const PAGE_LIMIT = 300;
   const PAGE_DELAY_MS = 400;
+  const SERVER_ERROR = 500;
   const ITEMS = 'li[data-itemid],li[id^="itemWrapper_"]';
   const NEXT_PAGE = 'input[name="showMoreUrl"],input.showMoreUrl';
   const TITLE = '[id^="listTitle_"],#profile-list-name';
@@ -82,6 +83,8 @@
   async function* pages() {
     const visited = new Set();
     let page = requireListPage(document, location.href);
+    const [{ responseStatus }] = performance.getEntriesByType("navigation");
+    if (responseStatus >= SERVER_ERROR) throw unreadable(`HTTP ${responseStatus}`);
     for (;;) {
       yield page;
       const address = nextAddress(page);
