@@ -69,8 +69,8 @@ internal class Il2CppAssemblyEditor(
                 "The method at 0x${methodOffset.toString(16)} does not call the one at 0x${callee.toString(16)}",
             )
 
-    fun unusedMethodBody(type: Int, name: String, instructionCount: Int): Int {
-        val offset = methodOffset(type, name)
+    fun unusedMethodBody(type: Int, name: String, instructionCount: Int, parameterCount: Int = 0): Int {
+        val offset = methodOffset(type, name, parameterCount)
         val available = library.exclusiveBodyBytes(offset)
         val needed = instructionCount * Arm64.INSTRUCTION_BYTES
         if (needed > available) {
