@@ -191,6 +191,15 @@ internal object AppCompatibilities {
         ),
     )
 
+    val ARC_PLAYER_READING_SYSTEM_BRIGHTNESS = Compatibility(
+        name = ARC_PLAYER.name!!,
+        packageName = ARC_PLAYER.packageName!!,
+        apkFileType = ARC_PLAYER.apkFileType,
+        appIconColor = ARC_PLAYER.appIconColor,
+        signatures = ARC_PLAYER.signatures,
+        targets = ARC_PLAYER.targets.filterNot { it.version == "1.4.2.141" },
+    )
+
     val ARDUINODROID = Compatibility(
         name = "ArduinoDroid",
         packageName = "name.antonsmirnov.android.arduinodroid2",
