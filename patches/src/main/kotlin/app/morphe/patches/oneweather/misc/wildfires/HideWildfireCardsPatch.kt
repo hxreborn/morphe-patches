@@ -7,20 +7,22 @@
  */
 package app.morphe.patches.oneweather.misc.wildfires
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patches.oneweather.misc.todaycards.hideTodayCards
+import app.morphe.patches.oneweather.misc.settings.markPatchApplied
+import app.morphe.patches.oneweather.misc.todaycards.removeHiddenTodayCardsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val hideWildfireCardsPatch = patch(
+val hideWildfireCardsPatch: Patch = patch(
     name = "Hide wildfire cards",
     description = "Hides the wildfire cards from the Today screen, even when a fire is close to you. " +
-        "Keeps official weather alerts.",
-    default = false,
+        "Keeps official weather alerts. Turn it on in the patches menu.",
 ) {
+    dependsOn(removeHiddenTodayCardsPatch)
     compatibleWith(AppCompatibilities.ONE_WEATHER)
 
     execute {
-        hideTodayCards("ACTIVE_WILD_FIRES", "WILDFIRE_NEAR_YOU")
+        markPatchApplied("hideWildfireCards", hideWildfireCardsPatch)
     }
 }

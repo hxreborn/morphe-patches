@@ -10,7 +10,6 @@ package app.morphe.patches.oneweather.misc.todaycards
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 internal object VisibleTodayCardsFingerprint : Fingerprint(
@@ -24,12 +23,4 @@ internal object VisibleTodayCardsFingerprint : Fingerprint(
         ),
         opcode(Opcode.RETURN_OBJECT),
     ),
-)
-
-internal object TodayCardsFingerprint : Fingerprint(
-    definingClass = "Lcom/oneweather/remotelibrary/sources/firebase/models/TodayCardsOderMap;",
-    name = "getTodayCards",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Ljava/util/Map;",
-    parameters = emptyList(),
 )
