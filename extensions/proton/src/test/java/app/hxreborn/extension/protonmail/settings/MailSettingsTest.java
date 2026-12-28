@@ -80,19 +80,21 @@ public final class MailSettingsTest {
                 Arrays.asList("Remove 'Sent from' signature", "Remove free accounts limit",
                         "Scheduled Trash and Spam deletion", "Unlock custom time picker", "Swipe to switch accounts",
                         "Per-account notifications", "GmsCore support", "Keep list position",
-                        "Choose launcher icon"),
+                        "Show newest message first", "Choose launcher icon"),
                 new ArrayList<>(new MailSettings().appliedPatchIcons().keySet()));
     }
 
     @Test
     @Config(shadows = { PatchedBuild.Mail.class })
-    public void patchedBuildAddsTheAccountsAndListPositionRows() {
+    public void patchedBuildAddsTheAccountsListPositionAndMessageOrderRows() {
         final MailSettings settings = new MailSettings();
 
         this.screen.rowsFrom(settings, "general");
 
-        assertEquals(Arrays.asList(AccountsPage.TITLE, "Keep list position"), this.screen.titles());
-        assertEquals(Arrays.asList(PatchesIcons.SUPERVISOR_ACCOUNT, PatchesIcons.SWIPE_VERTICAL), this.screen.icons());
+        assertEquals(Arrays.asList(AccountsPage.TITLE, "Keep list position", "Show newest message first"),
+                this.screen.titles());
+        assertEquals(Arrays.asList(PatchesIcons.SUPERVISOR_ACCOUNT, PatchesIcons.SWIPE_VERTICAL,
+                PatchesIcons.VERTICAL_ALIGN_TOP), this.screen.icons());
         assertEquals(Collections.singletonMap("Swipe to switch accounts", true), this.screen.patchStates());
     }
 

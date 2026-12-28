@@ -83,6 +83,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_proton_ic_swipe_vertical.xml",
     "hx_proton_ic_swipe.xml",
     "hx_proton_ic_toggle_on.xml",
+    "hx_proton_ic_vertical_align_top.xml",
     "hx_proton_ic_visibility_off.xml",
 )
 

@@ -291,6 +291,16 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean newestMessageFirst() {
+            return true;
+        }
+
+        @Implementation
+        public static String newestMessageFirstName() {
+            return "Show newest message first";
+        }
+
+        @Implementation
         public static boolean chooseLauncherIcon() {
             return true;
         }
