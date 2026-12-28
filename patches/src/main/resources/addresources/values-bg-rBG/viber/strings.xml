@@ -168,6 +168,7 @@
   <string name="hx_patch_summary_compact_chatgpt_replies">Показва отговорите на един ред, който може да разгънете</string>
   <string name="hx_patch_summary_filter_business_chats">Филтрира избраните чатове, след като ги прочетете</string>
   <string name="hx_patch_summary_mute_business_chats">Добавя изключване на звука за бизнес чатове</string>
+  <string name="hx_patch_summary_hide_viber_dating">Скрива реда в Настройки, банера в Чатове и иконата горе</string>
   <string name="hx_patch_summary_remove_locked_plus_items">Премахва заключените редове на Plus, значката и Невидим статус</string>
   <string name="hx_patch_summary_send_any_file_type">Изпраща файлове, които Viber блокира, например APK</string>
   <string name="hx_patch_summary_snooze_chats_forever">Държи отложените групи и общности без звук</string>

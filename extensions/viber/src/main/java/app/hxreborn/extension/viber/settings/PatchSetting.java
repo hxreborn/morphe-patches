@@ -55,6 +55,7 @@ public enum PatchSetting implements PatchSwitch {
     START_FOLDER(SettingSection.FOLDERS, "startFolder", RestartPolicy.REQUIRED),
     RAISE_FOLDER_LIMIT(SettingSection.FOLDERS, "raiseFolderLimit", RestartPolicy.LIVE),
     HIDE_ADS(SettingSection.ADS, "hideAds", "Hide ads", RestartPolicy.LIVE),
+    HIDE_VIBER_DATING(SettingSection.ADS, "hideViberDating", RestartPolicy.REQUIRED),
     HIDE_PROMOTIONS(SettingSection.ADS, "hidePromotions", RestartPolicy.REQUIRED),
     CHANGE_HEADER(SettingSection.NAVIGATION, "changeHeader", RestartPolicy.LIVE),
     HIDE_NAVIGATION_BUTTONS(SettingSection.NAVIGATION, "hideNavigationButtons", "Hide navigation buttons",

@@ -168,6 +168,7 @@
   <string name="hx_patch_summary_compact_chatgpt_replies">Показывает ответы одной строкой, которую можно развернуть</string>
   <string name="hx_patch_summary_filter_business_chats">Скрывает выбранные чаты после прочтения</string>
   <string name="hx_patch_summary_mute_business_chats">Добавляет «Без звука» в бизнес-чаты</string>
+  <string name="hx_patch_summary_hide_viber_dating">Скрывает пункт настроек, баннер в чатах и значок сверху</string>
   <string name="hx_patch_summary_remove_locked_plus_items">Убирает заблокированные пункты Plus, метку и «Невидимость»</string>
   <string name="hx_patch_summary_send_any_file_type">Отправляет файлы, которые Viber блокирует, например APK</string>
   <string name="hx_patch_summary_snooze_chats_forever">Держит отключённые группы и сообщества без звука</string>

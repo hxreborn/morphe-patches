@@ -169,6 +169,14 @@ public final class PatchSettings {
         return isActive(PatchSetting.HIDE_PROMOTIONS);
     }
 
+    public static boolean hideViberDating() {
+        return isActive(PatchSetting.HIDE_VIBER_DATING);
+    }
+
+    public static boolean showViberDating(boolean shown) {
+        return shown && !hideViberDating();
+    }
+
     public static boolean showPromotion(boolean shown) {
         return shown && !hidePromotions();
     }

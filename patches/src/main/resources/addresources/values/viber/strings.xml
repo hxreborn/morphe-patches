@@ -168,6 +168,7 @@
   <string name="hx_patch_summary_compact_chatgpt_replies">Shows replies as one line you can expand</string>
   <string name="hx_patch_summary_filter_business_chats">Filters the chats you choose after you read them</string>
   <string name="hx_patch_summary_mute_business_chats">Adds Mute to business chats</string>
+  <string name="hx_patch_summary_hide_viber_dating">Hides the Settings entry, Chats banner and top bar icon</string>
   <string name="hx_patch_summary_remove_locked_plus_items">Removes locked Plus rows, badge and Invisible options</string>
   <string name="hx_patch_summary_send_any_file_type">Sends files Viber blocks, such as APK files</string>
   <string name="hx_patch_summary_snooze_chats_forever">Keeps snoozed groups and communities muted</string>

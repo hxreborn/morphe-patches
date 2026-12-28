@@ -123,10 +123,10 @@ public final class PatchesSettingsActivityTest {
                 "Injected business name", "Mute business chats", "Ignore accents in contact search",
                 "Snooze chats forever", "Mute reaction sound", "Injected folder title",
                 "Injected foldered groups title", "Injected start folder title", "Injected folder limit title",
-                "Hide ads", "Injected promotions title", "Change header", "Hide navigation buttons",
-                "Floating navigation bar", "Hide More screen items", "Injected online status title",
-                "Injected media privacy title", "Disable analytics", "Injected secondary device title",
-                "Remove locked Plus items", PLUS_TITLE), titles);
+                "Hide ads", "Hide Viber Dating", "Injected promotions title", "Change header",
+                "Hide navigation buttons", "Floating navigation bar", "Hide More screen items",
+                "Injected online status title", "Injected media privacy title", "Disable analytics",
+                "Injected secondary device title", "Remove locked Plus items", PLUS_TITLE), titles);
     }
 
     @Test
@@ -791,6 +791,8 @@ public final class PatchesSettingsActivityTest {
                 case "removeOnlineStatusLimit":
                     return description ? "Injected removeOnlineStatusLimit description."
                             : "Injected online status title";
+                case "hideViberDating":
+                    return description ? "Injected hideViberDating description." : "Hide Viber Dating";
                 case "hidePromotions":
                     return description ? "Injected hidePromotions description." : "Injected promotions title";
                 case "disableAnalytics":
