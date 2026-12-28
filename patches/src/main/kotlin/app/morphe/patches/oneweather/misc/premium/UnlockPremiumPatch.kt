@@ -8,24 +8,28 @@
 package app.morphe.patches.oneweather.misc.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.oneweather.misc.settings.markPatchApplied
+import app.morphe.patches.oneweather.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
 private const val LIFETIME_PLAN_CLASS = "Lcom/oneweather/premium/domain/model/UserPlan\$LifetimePlan;"
 
 @Suppress("unused")
-val unlockPremiumPatch = patch(
+val unlockPremiumPatch: Patch = patch(
     name = "Unlock premium",
     description = "Unlocks premium and removes ads.",
 ) {
-    dependsOn(spoofCertificateHeaderPatch)
+    dependsOn(patchesSettingsPatch, spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.ONE_WEATHER)
 
     execute {
+        markPatchApplied("unlockPremium", unlockPremiumPatch)
         PremiumUserFingerprint.method.returnEarly(true)
 
         PremiumUserFlowFingerprint.method.addInstructions(
