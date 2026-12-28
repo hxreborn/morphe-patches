@@ -35,6 +35,7 @@ internal class AppliedPatchMarkerTest {
         AppCompatibilities.DSEEK,
         AppCompatibilities.DUOLINGO,
         AppCompatibilities.HIDDEN_SETTINGS,
+        AppCompatibilities.KEEPA,
         AppCompatibilities.LIFTOFF,
         AppCompatibilities.NETWORK_ANALYZER,
         AppCompatibilities.ONE_WEATHER,
@@ -50,6 +51,7 @@ internal class AppliedPatchMarkerTest {
         AppCompatibilities.READERA,
         AppCompatibilities.REDREADER,
         AppCompatibilities.REDREADER_ALPHA,
+        AppCompatibilities.RIDMIK_KEYBOARD,
         AppCompatibilities.SHOWLY,
         AppCompatibilities.TERABOX,
         AppCompatibilities.TRADINGVIEW,
@@ -59,6 +61,7 @@ internal class AppliedPatchMarkerTest {
         AppCompatibilities.UTORRENT,
         AppCompatibilities.VIBER,
         AppCompatibilities.VPN_SUPER,
+        AppCompatibilities.WEATHER24,
     ) + AppCompatibilities.PEPPER_APPS
 
     private val kotlinTexts: Map<File, String> by lazy {
