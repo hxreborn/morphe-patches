@@ -89,7 +89,7 @@
   <string name="hx_patch_description_chat_backup_to_file">Добавя \"Архивиране на чатовете\" и \"Възстановяване на чатовете\" в менюто с пачове. Записва съобщенията във файл по твой избор и ги чете обратно без Google Drive. Може да записва и резервно копие в папка по график. Планираните копия се правят, докато Viber е отворен.</string>
   <string name="hx_patch_description_send_any_file_type">Позволява да избираш и изпращаш файлове от всякакъв тип, например APK, от екрана за изпращане на файлове и от други приложения.</string>
   <string name="hx_patch_description_clone_app">Инсталира Viber като отделно приложение със собствени данни. Копието стартира като свързано устройство, когато е включен пачът \"Свързване като второ устройство\". Прилага и \"Подправяне на подписа\".</string>
-  <string name="hx_patch_description_link_as_secondary_device">Стартира новата инсталация като устройство, свързано с основния ти телефон с Viber. На свързаните устройства Viber скрива \"Добавяне на контакт\" и \"Скрий чат\".</string>
+  <string name="hx_patch_description_link_as_secondary_device">Стартира копието от \"Клониране на приложението\" като устройство, свързано с основния ти телефон с Viber. На свързаните устройства Viber скрива \"Добавяне на контакт\" и \"Скрий чат\".</string>
   <string name="hx_patch_description_raise_folder_limit">Позволява до 10 папки с чатове.</string>
   <string name="hx_patch_description_remove_caller_id_prompts">Премахва въвеждащите прозорци на Разпознаване на обаждането и банера в раздела Обаждания.</string>
   <string name="hx_patch_description_remove_chat_payment_actions">Премахва действията за плащане от менютата в чатовете.</string>

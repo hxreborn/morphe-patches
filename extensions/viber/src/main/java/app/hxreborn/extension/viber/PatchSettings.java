@@ -35,6 +35,7 @@ import android.view.MenuItem;
 
 import app.hxreborn.extension.viber.chatbackup.BackupKeep;
 import app.hxreborn.extension.viber.header.HeaderLogo;
+import app.hxreborn.extension.viber.settings.AppliedPatches;
 import app.hxreborn.extension.viber.settings.HomeTab;
 import app.hxreborn.extension.viber.settings.PatchSetting;
 
@@ -247,6 +248,10 @@ public final class PatchSettings {
 
     public static boolean activateAsSecondary(boolean tablet) {
         return tablet || linkAsSecondaryDevice();
+    }
+
+    public static boolean activateCloneAsSecondary(boolean tablet) {
+        return AppliedPatches.cloneApp() ? activateAsSecondary(tablet) : tablet;
     }
 
     public static String[] filterBackupPermissions(String[] permissions) {

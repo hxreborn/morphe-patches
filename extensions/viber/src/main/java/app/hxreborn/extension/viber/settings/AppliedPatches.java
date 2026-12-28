@@ -60,6 +60,10 @@ public final class AppliedPatches {
         return isApplied("gmsCoreSupport");
     }
 
+    public static boolean cloneApp() {
+        return isApplied("cloneApp");
+    }
+
     static List<String> keys() {
         return KEYS;
     }

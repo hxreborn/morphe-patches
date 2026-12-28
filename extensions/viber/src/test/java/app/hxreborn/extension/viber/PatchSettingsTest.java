@@ -322,6 +322,43 @@ public class PatchSettingsTest {
 
     @Test
     @Config(shadows = AppliedSecondaryDevice.class)
+    public void activateNormalInstallAsMainPhone() {
+        Assert.assertFalse(PatchSettings.activateCloneAsSecondary(false));
+    }
+
+    @Test
+    @Config(shadows = AppliedSecondaryDevice.class)
+    public void keepTabletActivationForNormalInstall() {
+        Assert.assertTrue(PatchSettings.activateCloneAsSecondary(true));
+    }
+
+    @Test
+    @Config(shadows = AppliedSecondaryClone.class)
+    public void activateCloneAsSecondaryWithAppliedPatches() {
+        Assert.assertTrue(PatchSettings.activateCloneAsSecondary(false));
+    }
+
+    @Test
+    @Config(shadows = AppliedSecondaryClone.class)
+    public void activateCloneAsMainPhoneWithDisabledPatch() {
+        PatchSettings.setEnabled(PatchSetting.LINK_AS_SECONDARY_DEVICE.id, false);
+        Assert.assertFalse(PatchSettings.activateCloneAsSecondary(false));
+    }
+
+    @Test
+    @Config(shadows = AppliedClone.class)
+    public void activateCloneAsMainPhoneWithoutLinkPatch() {
+        Assert.assertFalse(PatchSettings.activateCloneAsSecondary(false));
+    }
+
+    @Test
+    @Config(shadows = AppliedSecondaryDevice.class)
+    public void keepBackupForLinkedNormalInstall() {
+        Assert.assertFalse(PatchSettings.restrictBackupToPrimary(true));
+    }
+
+    @Test
+    @Config(shadows = AppliedSecondaryDevice.class)
     public void keepStoragePermissionForBackupProviders() {
         String[] permissions = { "android.permission.GET_ACCOUNTS", "android.permission.READ_CONTACTS",
                 "android.permission.WRITE_CONTACTS", "android.permission.READ_EXTERNAL_STORAGE" };
@@ -416,6 +453,28 @@ public class PatchSettingsTest {
         @Implementation
         protected static String metadata(String key, boolean description) {
             return "linkAsSecondaryDevice".equals(key) ? "linkAsSecondaryDevice" : null;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static class AppliedSecondaryClone {
+
+        @Implementation
+        protected static String metadata(String key, boolean description) {
+            return "linkAsSecondaryDevice".equals(key) || "cloneApp".equals(key) ? key : null;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
+    public static class AppliedClone {
+
+        @Implementation
+        protected static String metadata(String key, boolean description) {
+            return "cloneApp".equals(key) ? key : null;
         }
 
     }
