@@ -141,6 +141,14 @@ public final class PatchSettings {
         return isActive(PatchSetting.DISABLE_AI_FEATURES);
     }
 
+    public static boolean hidePolishMessage() {
+        return isActive(PatchSetting.HIDE_POLISH_MESSAGE);
+    }
+
+    public static Object polishMessageEnabled(Object enabled) {
+        return hidePolishMessage() ? Boolean.FALSE : enabled;
+    }
+
     public static boolean compactChatGptReplies() {
         return isActive(PatchSetting.COMPACT_CHATGPT_REPLIES);
     }

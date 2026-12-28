@@ -111,6 +111,7 @@ internal val patchesSettingsPatch = patch {
                 "remove_typing_privacy_banner" to "keyboard",
                 "disable_ai_features" to "auto_awesome",
                 "compact_chatgpt_replies" to "unfold_less",
+                "hide_polish_message" to "edit_off",
                 "hide_ads" to "ad_off", "hide_more_items" to "more_horiz",
                 "change_header" to "toolbar",
                 "hide_navigation_buttons" to "bottom_navigation", "disable_analytics" to "shield",

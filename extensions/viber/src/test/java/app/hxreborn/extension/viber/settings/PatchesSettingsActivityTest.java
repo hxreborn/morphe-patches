@@ -118,12 +118,12 @@ public final class PatchesSettingsActivityTest {
 
         Assert.assertEquals(Arrays.asList("Remove chat payment actions", "Remove deleted message notices",
                 "Keep deleted messages", "Keep edit history", "Chat backup to file", "Hide image remix",
-                "Remove typing privacy banner", "Remove list gaps", "Disable AI features", "Compact ChatGPT replies",
-                "Injected disappearing media title", "Injected business name", "Mute business chats",
-                "Ignore accents in contact search", "Snooze chats forever", "Mute reaction sound",
-                "Injected folder title", "Injected foldered groups title", "Injected start folder title",
-                "Injected folder limit title", "Hide ads", "Injected promotions title", "Change header",
-                "Hide navigation buttons", "Floating navigation bar", "Hide More screen items",
+                "Remove typing privacy banner", "Remove list gaps", "Disable AI features", "Hide Polish message",
+                "Compact ChatGPT replies", "Injected disappearing media title", "Injected business name",
+                "Mute business chats", "Ignore accents in contact search", "Snooze chats forever",
+                "Mute reaction sound", "Injected folder title", "Injected foldered groups title",
+                "Injected start folder title", "Injected folder limit title", "Hide ads", "Injected promotions title",
+                "Change header", "Hide navigation buttons", "Floating navigation bar", "Hide More screen items",
                 "Injected online status title", "Injected media privacy title", "Disable analytics",
                 "Injected secondary device title", "Remove locked Plus items", PLUS_TITLE), titles);
     }
@@ -747,6 +747,8 @@ public final class PatchesSettingsActivityTest {
                     return description ? "Injected unfiledChats description." : "Injected folder title";
                 case "disableAiFeatures":
                     return description ? "Injected disableAiFeatures description." : "Disable AI features";
+                case "hidePolishMessage":
+                    return description ? "Injected hidePolishMessage description." : "Hide Polish message";
                 case "compactChatGptReplies":
                     return description ? "Injected compactChatGptReplies description." : "Compact ChatGPT replies";
                 case "removeChatPayments":

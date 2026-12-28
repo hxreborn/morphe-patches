@@ -41,6 +41,7 @@ public enum PatchSetting implements PatchSwitch {
     REMOVE_TYPING_PRIVACY_BANNER(SettingSection.CHATS, "removeTypingPrivacyBanner", RestartPolicy.REQUIRED),
     REMOVE_LIST_GAPS(SettingSection.CHATS, "removeListGaps", RestartPolicy.REQUIRED),
     DISABLE_AI_FEATURES(SettingSection.CHATS, "disableAiFeatures", "Disable AI features", RestartPolicy.REQUIRED),
+    HIDE_POLISH_MESSAGE(SettingSection.CHATS, "hidePolishMessage", RestartPolicy.REQUIRED),
     COMPACT_CHATGPT_REPLIES(SettingSection.CHATS, "compactChatGptReplies", RestartPolicy.REQUIRED),
     SAVE_DISAPPEARING_MEDIA(SettingSection.CHATS, "saveDisappearingMedia", RestartPolicy.LIVE),
     FILTER_BUSINESS_CHATS(SettingSection.CHATS, "filterBusinessChats", RestartPolicy.REQUIRED),
