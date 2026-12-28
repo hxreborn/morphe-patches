@@ -493,17 +493,17 @@ public final class PatchSettingsTest {
 
     @Test
     @Config(shadows = AppliedTextWave.class)
-    public void waveTextWhenThePatchIsAppliedByDefault() {
+    public void waveTextWhenTheSwitchIsOn() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.TEXT_WAVE, true);
 
         Assert.assertTrue(PatchSettings.textWave());
     }
 
     @Test
     @Config(shadows = AppliedTextWave.class)
-    public void keepTextPlainWhenTheWaveSwitchIsOff() {
+    public void keepTextPlainUntilTheWaveSwitchIsTurnedOn() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
-        PatchSettings.setEnabled(PatchSettings.TEXT_WAVE, false);
 
         Assert.assertFalse(PatchSettings.textWave());
     }
