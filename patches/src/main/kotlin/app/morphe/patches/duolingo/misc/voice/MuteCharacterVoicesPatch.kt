@@ -26,7 +26,6 @@ val muteCharacterVoicesPatch: Patch = patch(
     name = "Mute character voices",
     description = "Mutes the characters in Math and Chess. " +
         "Keeps the Math tutor, sound effects and language lesson voices.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.DUOLINGO)
 

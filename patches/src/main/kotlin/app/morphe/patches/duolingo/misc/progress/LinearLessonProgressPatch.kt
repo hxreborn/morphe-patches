@@ -24,7 +24,6 @@ val linearLessonProgressPatch: Patch = patch(
     name = "Linear lesson progress",
     description = "Moves the lesson progress bar by the same amount for every correct answer. " +
         "The bar starts almost empty. A mistake still moves it less, or moves it back.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.DUOLINGO)
 
