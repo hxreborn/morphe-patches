@@ -26,6 +26,7 @@ import app.hxreborn.extension.patreon.PatchSettings;
 import app.hxreborn.extension.patreon.feed.HomeFeedFilter;
 import app.hxreborn.extension.patreon.feed.QuipsAndAutoplay;
 import app.hxreborn.extension.patreon.navigation.HomeTab;
+import app.hxreborn.extension.patreon.playback.AutomaticPlayback;
 import app.hxreborn.extension.patreon.promotions.AppPrompts;
 import app.hxreborn.extension.patreon.promotions.UpgradePromotions;
 import app.hxreborn.extension.patreon.search.SearchSuggestions;
@@ -40,6 +41,8 @@ enum PatreonSwitch implements PatchSwitch {
     HOME_TAB(PatreonSection.FEED, HomeTab.HIDE_HOME_TAB, "hx_patreon_ic_home_tab", RestartPolicy.REQUIRED),
     QUIPS_AND_AUTOPLAY(PatreonSection.FEED, QuipsAndAutoplay.DISABLE_QUIPS_AND_AUTOPLAY, "hx_patreon_ic_quips",
             RestartPolicy.REQUIRED),
+    AUTOMATIC_PLAYBACK(PatreonSection.PLAYBACK, AutomaticPlayback.STOP_AUTOMATIC_PLAYBACK, "hx_patreon_ic_playback",
+            RestartPolicy.LIVE),
     SEARCH_SUGGESTIONS(PatreonSection.SEARCH, SearchSuggestions.HIDE_SEARCH_SUGGESTIONS, "hx_patreon_ic_search",
             RestartPolicy.LIVE),
     UPGRADE_PROMOTIONS(PatreonSection.APP, UpgradePromotions.HIDE_UPGRADE_PROMOTIONS, "hx_patreon_ic_promotions",
@@ -68,6 +71,7 @@ enum PatreonSwitch implements PatchSwitch {
             case RECOMMENDED_CREATORS -> HomeFeedFilter.isPatched();
             case HOME_TAB -> HomeTab.isPatched();
             case QUIPS_AND_AUTOPLAY -> QuipsAndAutoplay.isPatched();
+            case AUTOMATIC_PLAYBACK -> AutomaticPlayback.isPatched();
             case SEARCH_SUGGESTIONS -> SearchSuggestions.isPatched();
             case UPGRADE_PROMOTIONS -> UpgradePromotions.isPatched();
             case APP_PROMPTS -> AppPrompts.isPatched();
@@ -81,6 +85,7 @@ enum PatreonSwitch implements PatchSwitch {
             case RECOMMENDED_CREATORS -> HomeFeedFilter.patchName();
             case HOME_TAB -> HomeTab.patchName();
             case QUIPS_AND_AUTOPLAY -> QuipsAndAutoplay.patchName();
+            case AUTOMATIC_PLAYBACK -> AutomaticPlayback.patchName();
             case SEARCH_SUGGESTIONS -> SearchSuggestions.patchName();
             case UPGRADE_PROMOTIONS -> UpgradePromotions.patchName();
             case APP_PROMPTS -> AppPrompts.patchName();
@@ -94,6 +99,7 @@ enum PatreonSwitch implements PatchSwitch {
             case RECOMMENDED_CREATORS -> HomeFeedFilter.patchDescription();
             case HOME_TAB -> HomeTab.patchDescription();
             case QUIPS_AND_AUTOPLAY -> QuipsAndAutoplay.patchDescription();
+            case AUTOMATIC_PLAYBACK -> AutomaticPlayback.patchDescription();
             case SEARCH_SUGGESTIONS -> SearchSuggestions.patchDescription();
             case UPGRADE_PROMOTIONS -> UpgradePromotions.patchDescription();
             case APP_PROMPTS -> AppPrompts.patchDescription();
@@ -122,6 +128,7 @@ enum PatreonSwitch implements PatchSwitch {
             case RECOMMENDED_CREATORS -> HomeFeedFilter.isEnabled();
             case HOME_TAB -> HomeTab.isHidden();
             case QUIPS_AND_AUTOPLAY -> QuipsAndAutoplay.isDisabled();
+            case AUTOMATIC_PLAYBACK -> AutomaticPlayback.isStopped();
             case SEARCH_SUGGESTIONS -> SearchSuggestions.isEnabled();
             case UPGRADE_PROMOTIONS -> UpgradePromotions.isHidden();
             case APP_PROMPTS -> AppPrompts.isRemoved();

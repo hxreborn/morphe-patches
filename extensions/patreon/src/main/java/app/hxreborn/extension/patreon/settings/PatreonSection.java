@@ -26,6 +26,7 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 enum PatreonSection implements SettingsSection {
 
     FEED("Feed", "Recommended creators, Home tab, Quips", "hx_patreon_ic_home_tab"),
+    PLAYBACK("Playback", "Opened posts and the next item", "hx_patreon_ic_playback"),
     SEARCH("Search", "Search page suggestions", "hx_patreon_ic_search"),
     NAVIGATION_BAR("Navigation bar", "Bottom bar tabs to hide", "hx_patreon_ic_library"),
     APP("App", "Promotions, prompts and tracking", "hx_patreon_ic_tracking");

@@ -7,6 +7,7 @@ app/hxreborn/extension/patreon/settings/PatchesMenu
 app/hxreborn/extension/patreon/settings/PatchesMenu$RowClickHandler
 app/hxreborn/extension/patreon/settings/PatchesSettingsActivity
 app/hxreborn/extension/patreon/feed/QuipsAndAutoplay
+app/hxreborn/extension/patreon/playback/AutomaticPlayback
 app/hxreborn/extension/patreon/search/SearchSuggestions
 app/hxreborn/extension/patreon/settings/SettingsRows
 app/hxreborn/extension/patreon/settings/SettingsStyle
