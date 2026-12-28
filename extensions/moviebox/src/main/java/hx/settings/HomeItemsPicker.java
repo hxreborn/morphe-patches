@@ -106,36 +106,47 @@ final class HomeItemsPicker {
         });
     }
 
-    void showRowCategories(RestartSetting setting) {
-        List<HomeCategory> categories = new ArrayList<>();
-        for (HomeCategory category : offeredCategories()) {
-            if (category.hasRows()) {
-                categories.add(category);
-            }
+    int countHiddenRows() {
+        List<HomeRow> hidden = HiddenHomeItems.rows(this.activity);
+        List<HomeCategory> categories = categoriesWithRows();
+        int count = rowsOutside(categories, hidden).size();
+        for (HomeCategory category : categories) {
+            count += countHidden(rowsIn(category, hidden), hidden);
         }
-        if (categories.isEmpty()) {
+        return count;
+    }
+
+    void showRowCategories(RestartSetting setting) {
+        List<HomeRow> hidden = HiddenHomeItems.rows(this.activity);
+        List<HomeCategory> categories = categoriesWithRows();
+        List<HomeRow> otherRegionRows = rowsOutside(categories, hidden);
+        List<CharSequence> labels = new ArrayList<>();
+        for (HomeCategory category : categories) {
+            labels.add(labelWithHiddenRows(category.name, countHidden(rowsIn(category, hidden), hidden)));
+        }
+        if (!otherRegionRows.isEmpty()) {
+            labels.add(labelWithHiddenRows(otherRegionTitle(), otherRegionRows.size()));
+        }
+        if (labels.isEmpty()) {
             showHomeNotLoaded(rowsTitle());
             return;
         }
-        List<HomeRow> hidden = HiddenHomeItems.rows(this.activity);
-        CharSequence[] labels = new CharSequence[categories.size()];
-        for (int index = 0; index < labels.length; index++) {
-            labels[index] = labelWithHiddenRows(categories.get(index), hidden);
-        }
         show(new AlertDialog.Builder(this.activity, this.style.dialogTheme()).setTitle(rowsTitle())
-            .setItems(labels, (dialog, index) -> showRows(categories.get(index), setting))
+            .setItems(labels.toArray(new CharSequence[0]), (dialog, index) -> {
+                if (index < categories.size()) {
+                    showRowsOf(categories.get(index), setting);
+                } else {
+                    showRows(otherRegionTitle(), otherRegionRows, setting);
+                }
+            })
             .setNegativeButton(cancelLabel(), null));
     }
 
-    private CharSequence labelWithHiddenRows(HomeCategory category, List<HomeRow> hidden) {
-        int count = 0;
-        for (HomeRow row : hidden) {
-            count += row.isInCategory(category.tabId) ? 1 : 0;
-        }
+    private CharSequence labelWithHiddenRows(String name, int count) {
         if (count == 0) {
-            return category.name;
+            return name;
         }
-        SpannableStringBuilder sb = new SpannableStringBuilder(category.name).append(COUNT_GAP);
+        SpannableStringBuilder sb = new SpannableStringBuilder(name).append(COUNT_GAP);
         int start = sb.length();
         sb.append(hiddenCount(count));
         sb.setSpan(new ForegroundColorSpan(this.style.accentText), start, sb.length(),
@@ -143,15 +154,18 @@ final class HomeItemsPicker {
         return sb;
     }
 
-    private void showRows(HomeCategory category, RestartSetting setting) {
-        HomeCatalog catalog = new HomeCatalog(this.activity);
-        List<HomeRow> rows = catalog.rows(category.tabId);
+    private void showRowsOf(HomeCategory category, RestartSetting setting) {
+        List<HomeRow> rows = rowsIn(category, HiddenHomeItems.rows(this.activity));
         if (rows.isEmpty()) {
-            showMessage(category.name, catalog.isRecorded(category.tabId)
+            showMessage(category.name, new HomeCatalog(this.activity).isRecorded(category.tabId)
                     ? text("hx_moviebox_category_without_rows", "This category has no rows to hide")
                     : text("hx_moviebox_category_not_loaded", "Open this category on Home once to list its rows"));
             return;
         }
+        showRows(category.name, rows, setting);
+    }
+
+    private void showRows(String title, List<HomeRow> rows, RestartSetting setting) {
         List<HomeRow> saved = HiddenHomeItems.rows(this.activity);
         String[] labels = new String[rows.size()];
         boolean[] ticked = new boolean[rows.size()];
@@ -160,7 +174,7 @@ final class HomeItemsPicker {
             ticked[index] = rows.get(index).isIn(saved);
         }
         boolean[] before = ticked.clone();
-        showChoices(category.name, labels, ticked, () -> {
+        showChoices(title, labels, ticked, () -> {
             List<HomeRow> hidden = new ArrayList<>(saved);
             boolean everyRowHidden = true;
             for (int index = 0; index < ticked.length; index++) {
@@ -183,6 +197,53 @@ final class HomeItemsPicker {
                 finishSaving(setting);
             }
         });
+    }
+
+    private List<HomeRow> rowsIn(HomeCategory category, List<HomeRow> hidden) {
+        List<HomeRow> rows = new HomeCatalog(this.activity).rows(category.tabId);
+        for (HomeRow row : hidden) {
+            if (row.isInCategory(category.tabId) && !row.isIn(rows)) {
+                rows.add(row);
+            }
+        }
+        return rows;
+    }
+
+    private static List<HomeRow> rowsOutside(List<HomeCategory> categories, List<HomeRow> hidden) {
+        List<HomeRow> rows = new ArrayList<>();
+        for (HomeRow row : hidden) {
+            if (!isInAny(categories, row) && !row.isIn(rows)) {
+                rows.add(row);
+            }
+        }
+        return rows;
+    }
+
+    private static boolean isInAny(List<HomeCategory> categories, HomeRow row) {
+        for (HomeCategory category : categories) {
+            if (row.isInCategory(category.tabId)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static int countHidden(List<HomeRow> rows, List<HomeRow> hidden) {
+        int count = 0;
+        for (HomeRow row : rows) {
+            count += row.isIn(hidden) ? 1 : 0;
+        }
+        return count;
+    }
+
+    private List<HomeCategory> categoriesWithRows() {
+        List<HomeCategory> categories = new ArrayList<>();
+        for (HomeCategory category : offeredCategories()) {
+            if (category.hasRows()) {
+                categories.add(category);
+            }
+        }
+        return categories;
     }
 
     private List<HomeCategory> offeredCategories() {
@@ -227,6 +288,10 @@ final class HomeItemsPicker {
 
     private void show(AlertDialog.Builder builder) {
         this.style.styleDialog(builder.show());
+    }
+
+    private String otherRegionTitle() {
+        return text("hx_moviebox_other_region_rows", "From another region");
     }
 
     private String cancelLabel() {
