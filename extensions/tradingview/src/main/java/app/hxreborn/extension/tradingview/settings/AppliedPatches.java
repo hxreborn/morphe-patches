@@ -45,6 +45,8 @@ public final class AppliedPatches {
 
     public static final String MATERIAL_YOU_COLORS = "materialYouColors";
 
+    public static final String REMOVE_RATING_PROMPT = "removeRatingPrompt";
+
     public static final String SHOW_ULTIMATE_BADGE = "showUltimateBadge";
 
     public static final String SKIP_CHART_TOUR = "skipChartTour";
@@ -56,7 +58,7 @@ public final class AppliedPatches {
     private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList("disableAnalytics",
             "fixGoogleSignIn", FLOATING_NAVIGATION_BAR, "gmsCoreSupport", "hideAds", HIDE_BROKER_UI, HIDE_BUY_SELL_BAR,
             HIDE_COMMUNITY_TAB, HIDE_MENU_ROWS, HIDE_MINDS_IDEAS_TABS, HIDE_UPGRADE_PROMOTIONS, HIDE_WATCHLIST_BAR,
-            MATERIAL_YOU_COLORS, "removeRatingPrompt", SHOW_ULTIMATE_BADGE, SKIP_CHART_TOUR, "skipSignUp",
+            MATERIAL_YOU_COLORS, REMOVE_RATING_PROMPT, SHOW_ULTIMATE_BADGE, SKIP_CHART_TOUR, "skipSignUp",
             "spoofSignature", START_TAB, UNLOCK_CHART_FEATURES));
 
     private AppliedPatches() {

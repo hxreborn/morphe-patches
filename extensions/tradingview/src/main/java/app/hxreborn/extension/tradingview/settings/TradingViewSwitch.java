@@ -52,7 +52,10 @@ enum TradingViewSwitch implements app.hxreborn.extension.shared.patchesmenu.Patc
             PatchSettings.HIDE_UPGRADE_PROMOTIONS, "hx_tradingview_ic_promotions", RestartPolicy.REQUIRED),
 
     SKIP_CHART_TOUR(TradingViewSection.PROMPTS, AppliedPatches.SKIP_CHART_TOUR, PatchSettings.SKIP_CHART_TOUR,
-            "hx_tradingview_ic_tour", RestartPolicy.REQUIRED);
+            "hx_tradingview_ic_tour", RestartPolicy.REQUIRED),
+
+    REMOVE_RATING_PROMPT(TradingViewSection.PROMPTS, AppliedPatches.REMOVE_RATING_PROMPT,
+            PatchSettings.REMOVE_RATING_PROMPT, "hx_tradingview_ic_rating_prompt", RestartPolicy.REQUIRED);
 
     final TradingViewSection section;
 
