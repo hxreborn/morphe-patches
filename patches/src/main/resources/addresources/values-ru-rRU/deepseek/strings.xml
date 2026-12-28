@@ -30,7 +30,7 @@
   <string name="hx_patch_description_remove_attachment_prompt_suggestions">Скрывает подсказки, появляющиеся после прикрепления файла</string>
   <string name="hx_deepseek_section_storage">Хранилище</string>
   <string name="hx_deepseek_cache_off">Выключено</string>
-  <string name="hx_deepseek_cache_days">%1$d дней</string>
+  <string name="hx_deepseek_cache_days">Дней: %1$d</string>
   <string name="hx_patch_name_clear_old_cached_images">Очистка старого кэша картинок</string>
   <string name="hx_patch_description_clear_old_cached_images">Удаляет кэшированные изображения по сроку хранения</string>
   <string name="hx_deepseek_accent_stock_blue">Стандартный синий</string>
