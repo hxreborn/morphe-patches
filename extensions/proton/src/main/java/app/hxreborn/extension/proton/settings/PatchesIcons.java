@@ -54,6 +54,8 @@ public final class PatchesIcons {
 
     public static final String VERTICAL_ALIGN_TOP = PREFIX + "vertical_align_top";
 
+    public static final String UNFOLD_MORE = PREFIX + "unfold_more";
+
     public static final String ALT_ROUTE = PREFIX + "alt_route";
 
     public static final String APPS = PREFIX + "apps";

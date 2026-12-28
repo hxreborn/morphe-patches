@@ -301,6 +301,16 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean entireMessage() {
+            return true;
+        }
+
+        @Implementation
+        public static String entireMessageName() {
+            return "Always show entire message";
+        }
+
+        @Implementation
         public static boolean chooseLauncherIcon() {
             return true;
         }
