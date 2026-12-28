@@ -12,7 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
-import app.morphe.patches.botim.misc.settings.PATCH_SETTINGS_CLASS
+import app.morphe.patches.botim.misc.settings.BOTIM_PATCH_SETTINGS_CLASS
 import app.morphe.patches.botim.misc.settings.markPatchApplied
 import app.morphe.patches.botim.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -32,7 +32,7 @@ val removeBotimAiPatch: Patch = patch(
             addInstructions(
                 0,
                 """
-                    invoke-static { }, $PATCH_SETTINGS_CLASS->isBotimAiRemoved()Z
+                    invoke-static { }, $BOTIM_PATCH_SETTINGS_CLASS->isBotimAiRemoved()Z
                     move-result v0
                     if-eqz v0, :original
                     const/4 v0, 0x0

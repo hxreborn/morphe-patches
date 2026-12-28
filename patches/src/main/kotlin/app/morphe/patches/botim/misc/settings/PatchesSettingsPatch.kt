@@ -28,7 +28,7 @@ import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-internal const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/botim/PatchSettings;"
+internal const val BOTIM_PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/botim/PatchSettings;"
 private const val SETTINGS_PACKAGE = "Lapp/hxreborn/extension/botim/settings/"
 private const val APPLIED_PATCHES_CLASS = "${SETTINGS_PACKAGE}AppliedPatches;"
 private const val PATCHES_MENU_CLASS = "${SETTINGS_PACKAGE}PatchesMenu;"
@@ -42,7 +42,7 @@ internal fun markPatchApplied(key: String, patch: Patch) = addAppliedPatchMetada
 
 private fun attachSettings() = mutableClassDefBy(APPLICATION_CLASS).methods
     .single { it.name == "onCreate" && it.parameterTypes.isEmpty() }
-    .addInstruction(0, "invoke-static/range { p0 .. p0 }, $PATCH_SETTINGS_CLASS->attach(Landroid/app/Application;)V")
+    .addInstruction(0, "invoke-static/range { p0 .. p0 }, $BOTIM_PATCH_SETTINGS_CLASS->attach(Landroid/app/Application;)V")
 
 private fun addPatchesRowHandler() {
     val match = SettingsPageHandlersFingerprint.match()

@@ -15,7 +15,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
-import app.morphe.patches.botim.misc.settings.PATCH_SETTINGS_CLASS
+import app.morphe.patches.botim.misc.settings.BOTIM_PATCH_SETTINGS_CLASS
 import app.morphe.patches.botim.misc.settings.markPatchApplied
 import app.morphe.patches.botim.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -59,7 +59,7 @@ val hideHomeTabPatch: Patch = patch(
             addInstructions(
                 homeTabResult + 1,
                 """
-                    invoke-static { }, $PATCH_SETTINGS_CLASS->isHomeTabHidden()Z
+                    invoke-static { }, $BOTIM_PATCH_SETTINGS_CLASS->isHomeTabHidden()Z
                     move-result t0
                     if-eqz t0, :home
                     invoke-virtual { p0 }, $MAIN_ACTIVITY->${callsTabGetter.name}()$callsTabType
