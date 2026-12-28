@@ -901,6 +901,15 @@ internal object AppCompatibilities {
         ),
     )
 
+    val ECHO_EQUALIZER_RUN_WITHOUT_NOTIFICATIONS = Compatibility(
+        name = ECHO_EQUALIZER.name!!,
+        packageName = ECHO_EQUALIZER.packageName!!,
+        apkFileType = ECHO_EQUALIZER.apkFileType,
+        appIconColor = ECHO_EQUALIZER.appIconColor,
+        signatures = ECHO_EQUALIZER.signatures,
+        targets = ECHO_EQUALIZER.targets.filterNot { it.version == "10.4" },
+    )
+
     val ECHOGRAM = Compatibility(
         name = "Echogram",
         packageName = "com.liori.echogram",
