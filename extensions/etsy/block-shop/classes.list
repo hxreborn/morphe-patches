@@ -1,0 +1,4 @@
+app/hxreborn/extension/etsy/shops/BlockShopRow
+app/hxreborn/extension/etsy/shops/BlockedShops
+app/hxreborn/extension/etsy/shops/ShopBlocking
+app/hxreborn/extension/etsy/shops/ShopIdReader
