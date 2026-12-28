@@ -508,6 +508,16 @@ public final class PatchSettingsTest {
         Assert.assertFalse(PatchSettings.textWave());
     }
 
+    @Test
+    @Config(shadows = AppliedEveryPatch.class)
+    public void keepTheHomeWhaleStillUntilTheSwitchIsTurnedOn() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.spinHomeWhale());
+        PatchSettings.setEnabled(PatchSettings.SPIN_HOME_WHALE, true);
+        Assert.assertTrue(PatchSettings.spinHomeWhale());
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedEveryPatch {
