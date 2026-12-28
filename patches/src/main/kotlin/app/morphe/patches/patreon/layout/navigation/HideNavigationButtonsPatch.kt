@@ -43,7 +43,6 @@ private const val NAVIGATION_BUTTONS_CLASS = "${PATREON_EXTENSION_PACKAGE}naviga
 val hideNavigationButtonsPatch: Patch = patch(
     name = "Hide navigation buttons",
     description = "Removes chosen tabs from the bottom bar.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.PATREON)
 
