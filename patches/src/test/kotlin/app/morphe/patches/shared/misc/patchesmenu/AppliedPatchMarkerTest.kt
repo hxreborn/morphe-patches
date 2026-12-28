@@ -37,6 +37,7 @@ internal class AppliedPatchMarkerTest {
         AppCompatibilities.HIDDEN_SETTINGS,
         AppCompatibilities.LIFTOFF,
         AppCompatibilities.NETWORK_ANALYZER,
+        AppCompatibilities.ONE_WEATHER,
         AppCompatibilities.OUTLOOK,
         AppCompatibilities.PATREON,
         AppCompatibilities.PHOTO_EDITOR_PRO,
