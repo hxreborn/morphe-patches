@@ -43,6 +43,10 @@ enum OutlookSwitch implements PatchSwitch {
             PatchIcons.TEMPLATES, RestartPolicy.LIVE,
             "Opens .oft template attachments as new drafts, without Microsoft 365"),
 
+    IMPROVE_EMAIL_PRINTING(OutlookSection.MAIL, AppliedPatches.IMPROVE_EMAIL_PRINTING,
+            PatchSettings.IMPROVE_EMAIL_PRINTING, PatchIcons.PRINT, RestartPolicy.LIVE,
+            "Moves Print to the top of an email's three-dot menu and prints across the full page, with dark text"),
+
     SELECT_MULTIPLE_SEARCH_RESULTS(OutlookSection.SEARCH, AppliedPatches.SELECT_MULTIPLE_SEARCH_RESULTS,
             PatchSettings.SELECT_MULTIPLE_SEARCH_RESULTS, PatchIcons.SEARCH, RestartPolicy.LIVE,
             "Long-press a result in the Mail tab of search to select several, then mark, move or delete them together"),

@@ -37,6 +37,8 @@ public final class AppliedPatches {
 
     public static final String MOVE_ACTION_BUTTONS_TO_TOP = "moveActionButtonsToTop";
 
+    public static final String IMPROVE_EMAIL_PRINTING = "improveEmailPrinting";
+
     public static final String HIDE_COPILOT = "hideCopilot";
 
     public static final String ADD_UNREAD_SHORTCUT = "addUnreadShortcut";
@@ -54,8 +56,8 @@ public final class AppliedPatches {
     private static final List<String> KEYS = Collections
         .unmodifiableList(Arrays.asList("fixSignIn", REMOVE_INBOX_ADS, KEEP_MESSAGES_UNREAD, ADD_UNREAD_SHORTCUT,
                 OPEN_EMAIL_TEMPLATES, SUMMARIZE_MESSAGES_WITH_AI, HIDE_COPILOT, SELECT_MULTIPLE_SEARCH_RESULTS,
-                MOVE_ACTION_BUTTONS_TO_TOP, HIDE_NAVIGATION_BUTTONS, FLOATING_NAVIGATION_BAR, ADD_CUSTOM_THEMES,
-                "unlockDynamicColorsTheme", MATERIAL3_LOADING_INDICATOR, "gmsCoreSupport"));
+                MOVE_ACTION_BUTTONS_TO_TOP, IMPROVE_EMAIL_PRINTING, HIDE_NAVIGATION_BUTTONS, FLOATING_NAVIGATION_BAR,
+                ADD_CUSTOM_THEMES, "unlockDynamicColorsTheme", MATERIAL3_LOADING_INDICATOR, "gmsCoreSupport"));
 
     private AppliedPatches() {
     }

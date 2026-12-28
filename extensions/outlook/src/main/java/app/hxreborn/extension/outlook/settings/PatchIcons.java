@@ -28,6 +28,8 @@ final class PatchIcons {
 
     static final String ACTION_BUTTONS = "hx_outlook_ic_action_buttons";
 
+    static final String PRINT = "hx_outlook_ic_print";
+
     static final String TEMPLATES = "hx_outlook_ic_templates";
 
     static final String SEARCH = "hx_outlook_ic_search";

@@ -43,6 +43,8 @@ public final class PatchSettings {
 
     static final String MOVE_ACTION_BUTTONS_TO_TOP = "move_action_buttons_to_top";
 
+    static final String IMPROVE_EMAIL_PRINTING = "improve_email_printing";
+
     static final String HIDE_COPILOT = "hide_copilot";
 
     static final String ADD_UNREAD_SHORTCUT = "add_unread_shortcut";
@@ -95,6 +97,10 @@ public final class PatchSettings {
 
     public static boolean moveActionButtonsToTop() {
         return actionButtonsOnTopSinceStart;
+    }
+
+    public static boolean improveEmailPrinting() {
+        return isEnabled(IMPROVE_EMAIL_PRINTING);
     }
 
     public static boolean hideCopilot() {

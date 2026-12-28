@@ -33,6 +33,11 @@ internal val outlookTopActionBarExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/outlook-top-action-bar.mpe")
 }
 
+internal val outlookEmailPrintingExtensionPatch = patch {
+    dependsOn(outlookSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/outlook-email-printing.mpe")
+}
+
 internal val outlookUnreadShortcutExtensionPatch = patch {
     dependsOn(outlookSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/outlook-unread-shortcut.mpe")
