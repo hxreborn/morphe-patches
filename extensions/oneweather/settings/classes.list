@@ -1,0 +1,10 @@
+app/hxreborn/extension/oneweather/PatchSettings
+app/hxreborn/extension/oneweather/settings/AppliedPatches
+app/hxreborn/extension/oneweather/settings/PatchToggle
+app/hxreborn/extension/oneweather/settings/PatchesMenu
+app/hxreborn/extension/oneweather/settings/PatchesSettingsActivity
+app/hxreborn/extension/oneweather/settings/SettingSection
+app/hxreborn/extension/oneweather/settings/SettingsStyle
+app/hxreborn/extension/oneweather/todaycards/SwitchedCards
+app/hxreborn/extension/oneweather/todaycards/TodayCard
+app/hxreborn/extension/oneweather/todaycards/TodayCards
