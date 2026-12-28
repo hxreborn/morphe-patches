@@ -55,6 +55,20 @@ public final class MainTabsTest {
     }
 
     @Test
+    public void keepsTheHomeTabUntilItsSwitchIsOn() {
+        assertEquals(Arrays.asList(HOME, CALLS, ALL),
+                Arrays.asList(MainTabs.withoutHomeTab(tabs(), HOME).values().toArray()));
+    }
+
+    @Test
+    public void removesTheHomeTabWhenItsSwitchIsOn() {
+        hide(PatchSettings.HIDE_HOME_TAB);
+
+        assertEquals(Arrays.asList(CALLS, ALL),
+                Arrays.asList(MainTabs.withoutHomeTab(tabs(), HOME).values().toArray()));
+    }
+
+    @Test
     public void keepsTheAllTabUntilItsSwitchIsOn() {
         assertEquals(Arrays.asList(HOME, CALLS, ALL), Arrays.asList(MainTabs.withoutAllTab(tabs()).values().toArray()));
     }
@@ -98,6 +112,10 @@ public final class MainTabsTest {
         tabs.put("calls", CALLS);
 
         assertEquals(2, MainTabs.withoutTabsOfType(tabs, Integer.class).size());
+    }
+
+    private static void hide(String key) {
+        PatchSettings.setEnabled(RuntimeEnvironment.getApplication(), key, true);
     }
 
     private static Map<Object, Object> tabs() {

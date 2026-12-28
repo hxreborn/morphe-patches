@@ -8,29 +8,30 @@
 package app.morphe.patches.botim.layout.navigation
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.botim.misc.settings.PATCH_SETTINGS_CLASS
 import app.morphe.patches.botim.misc.settings.markPatchApplied
 import app.morphe.patches.botim.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.botimMainTabsExtensionPatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
-import app.morphe.patches.shared.misc.extension.botimMainTabsExtensionPatch
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/botim/navigation/MainTabs;"
 
 @Suppress("unused")
 val hideHomeTabPatch: Patch = patch(
     name = "Hide Home tab",
-    description = "Hides the Home tab from the bottom bar and opens the app on Calls.",
-    default = false,
+    description = "Hides the Home tab from the bottom bar and opens the app on Calls. Turn it on in the patches menu.",
 ) {
     dependsOn(botimMainTabsExtensionPatch, patchesSettingsPatch)
     compatibleWith(AppCompatibilities.BOTIM)
@@ -53,9 +54,18 @@ val hideHomeTabPatch: Patch = patch(
                     call?.definingClass == MAIN_ACTIVITY &&
                     call.name == homeTabGetter.name
             }
-            replaceInstruction(
-                homeTabCall.location.index,
-                "invoke-virtual { p0 }, $MAIN_ACTIVITY->${callsTabGetter.name}()$callsTabType",
+            val homeTabResult = homeTabCall.location.index + 1
+            val startTab = getInstruction<OneRegisterInstruction>(homeTabResult).registerA
+            addInstructions(
+                homeTabResult + 1,
+                """
+                    invoke-static { }, $PATCH_SETTINGS_CLASS->isHomeTabHidden()Z
+                    move-result t0
+                    if-eqz t0, :home
+                    invoke-virtual { p0 }, $MAIN_ACTIVITY->${callsTabGetter.name}()$callsTabType
+                    move-result-object v$startTab
+                """,
+                ExternalLabel("home", getInstruction(homeTabResult + 1)),
             )
         }
 
@@ -67,7 +77,7 @@ val hideHomeTabPatch: Patch = patch(
                 """
                     invoke-virtual { p0 }, $MAIN_ACTIVITY->${homeTabGetter.name}()$homeTabType
                     move-result-object p0
-                    invoke-static { v$tabsRegister, p0 }, $EXTENSION_CLASS->withoutTab(Ljava/util/Map;Ljava/lang/Object;)Ljava/util/Map;
+                    invoke-static { v$tabsRegister, p0 }, $EXTENSION_CLASS->withoutHomeTab(Ljava/util/Map;Ljava/lang/Object;)Ljava/util/Map;
                     move-result-object v$tabsRegister
                 """,
             )

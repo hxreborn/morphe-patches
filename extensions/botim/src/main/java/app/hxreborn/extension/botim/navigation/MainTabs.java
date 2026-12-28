@@ -32,13 +32,17 @@ public final class MainTabs {
 
     }
 
-    public static Map<Object, Object> withoutTab(Map<Object, Object> tabs, Object tab) {
-        tabs.values().remove(tab);
-        return tabs;
+    public static Map<Object, Object> withoutHomeTab(Map<Object, Object> tabs, Object homeTab) {
+        return PatchSettings.isHomeTabHidden() ? withoutTab(tabs, homeTab) : tabs;
     }
 
     public static Map<Object, Object> withoutAllTab(Map<Object, Object> tabs) {
         return PatchSettings.isAllTabHidden() ? withoutTabsOfType(tabs, allTabType()) : tabs;
+    }
+
+    static Map<Object, Object> withoutTab(Map<Object, Object> tabs, Object tab) {
+        tabs.values().remove(tab);
+        return tabs;
     }
 
     static Map<Object, Object> withoutTabsOfType(Map<Object, Object> tabs, Class<?> tabType) {

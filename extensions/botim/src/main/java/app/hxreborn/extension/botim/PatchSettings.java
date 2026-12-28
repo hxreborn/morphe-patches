@@ -43,10 +43,12 @@ public final class PatchSettings {
 
     public static final String HIDE_ALL_TAB = "hide_all_tab";
 
+    public static final String HIDE_HOME_TAB = "hide_home_tab";
+
     public static final String PREFERENCES_NAME = "hx_botim_patches";
 
     private static final Set<String> OFF_BY_DEFAULT = Collections
-        .unmodifiableSet(new HashSet<>(Arrays.asList(HIDE_ALL_TAB)));
+        .unmodifiableSet(new HashSet<>(Arrays.asList(HIDE_ALL_TAB, HIDE_HOME_TAB)));
 
     private PatchSettings() {
     }
@@ -65,6 +67,10 @@ public final class PatchSettings {
 
     public static boolean isAllTabHidden() {
         return isEnabled(HIDE_ALL_TAB);
+    }
+
+    public static boolean isHomeTabHidden() {
+        return isEnabled(HIDE_HOME_TAB);
     }
 
     private static boolean isEnabled(String key) {
