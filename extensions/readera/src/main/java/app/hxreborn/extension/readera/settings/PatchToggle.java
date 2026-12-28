@@ -23,19 +23,23 @@ package app.hxreborn.extension.readera.settings;
 import android.content.Context;
 
 import app.hxreborn.extension.readera.PatchSettings;
+import app.hxreborn.extension.readera.files.OpenWithEntries;
 import app.hxreborn.extension.shared.patchesmenu.PatchSwitch;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
-enum SpeechSwitch implements PatchSwitch {
+enum PatchToggle implements PatchSwitch {
 
     FOOTNOTES("Read footnotes aloud", PatchSettings.FOOTNOTES),
-    SKIP_HEADERS("Skip headers and footers", PatchSettings.SKIP_HEADERS);
+    SKIP_HEADERS("Skip headers and footers", PatchSettings.SKIP_HEADERS),
+    PAUSE_FOR_SHORT_SOUNDS("Pause Read aloud for short sounds", PatchSettings.PAUSE_FOR_SHORT_SOUNDS),
+    IMPORT_LOG_NAMED_TEXT("Import log-named text files", PatchSettings.IMPORT_LOG_NAMED_TEXT),
+    OPEN_ONLY_BOOKS("Open only books and documents", OpenWithEntries.SETTING);
 
     private final String patchName;
 
     private final String key;
 
-    SpeechSwitch(String patchName, String key) {
+    PatchToggle(String patchName, String key) {
         this.patchName = patchName;
         this.key = key;
     }
@@ -72,12 +76,20 @@ enum SpeechSwitch implements PatchSwitch {
 
     @Override
     public boolean isEnabled(Context context) {
-        return PatchSettings.nativeEnabled(this.key, true);
+        return switch (this) {
+            case FOOTNOTES, SKIP_HEADERS -> PatchSettings.nativeEnabled(this.key, true);
+            case PAUSE_FOR_SHORT_SOUNDS, IMPORT_LOG_NAMED_TEXT -> PatchSettings.isEnabled(this.key);
+            case OPEN_ONLY_BOOKS -> OpenWithEntries.onlyBooks(context);
+        };
     }
 
     @Override
     public boolean save(Context context, boolean enabled) {
-        return PatchSettings.setNativeEnabled(this.key, enabled);
+        return switch (this) {
+            case FOOTNOTES, SKIP_HEADERS -> PatchSettings.setNativeEnabled(this.key, enabled);
+            case PAUSE_FOR_SHORT_SOUNDS, IMPORT_LOG_NAMED_TEXT -> PatchSettings.setEnabled(this.key, enabled);
+            case OPEN_ONLY_BOOKS -> OpenWithEntries.setOnlyBooks(context, enabled);
+        };
     }
 
 }

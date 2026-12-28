@@ -51,7 +51,14 @@ private val drawables = listOf(
     "ic_font_download", "ic_dictionary", "ic_format_color_text", "ic_description", "ic_view_module", "ic_toggle_on",
     "ic_bedtime", "ic_pin", "ic_photo_library", "ic_sticky_note_2", "ic_record_voice_over", "ic_notifications",
     "ic_hearing", "ic_do_not_disturb_on", "ic_search", "ic_graphic_eq", "ic_speed", "ic_fullscreen_exit",
+    "ic_menu_book",
 )
+
+internal fun readSwitch(register: Int, key: String) = """
+    const-string v$register, "$key"
+    invoke-static { v$register }, $READERA_SETTINGS->isEnabled(Ljava/lang/String;)Z
+    move-result v$register
+"""
 
 internal fun registerReadEraPatch(name: String, explanation: String) {
     appliedExplanations[name] = explanation

@@ -54,7 +54,7 @@ public final class PatchIcons {
         icons.put("Material 3 controls", "toggle_on");
         icons.put("More sleep timer choices", "bedtime");
         icons.put("Omit words and symbols", "format_strikethrough");
-        icons.put("Open only books and documents", "description");
+        icons.put("Open only books and documents", "menu_book");
         icons.put("Page counter in long chapters", "pin");
         icons.put("Page thumbnails", "photo_library");
         icons.put("Pause Read aloud for short sounds", "graphic_eq");

@@ -7,10 +7,14 @@
  */
 package app.morphe.patches.readera.misc.audiofocus
 
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.readera.shared.disableSignatureChecksPatch
 import app.morphe.patches.readera.shared.patchesSettingsPatch
+import app.morphe.patches.readera.shared.readSwitch
 import app.morphe.patches.readera.shared.registerReadEraPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
@@ -22,7 +26,6 @@ val pauseReadAloudForShortSoundsPatch = patch(
     name = "Pause Read aloud for short sounds",
     description = "Pauses Read aloud while another app plays a short sound, such as a notification, " +
         "and resumes it afterwards.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.READERA)
 
@@ -35,9 +38,18 @@ val pauseReadAloudForShortSoundsPatch = patch(
         val focusChange = AudioFocusChangeFingerprint.matchAll(1..1).single()
         val (_, pause, _, lowerVolume) = focusChange.instructionMatches
         val listener = lowerVolume.getInstruction<FiveRegisterInstruction>().registerC
-        focusChange.method.replaceInstruction(
-            lowerVolume.index,
-            "invoke-virtual {v$listener}, ${descriptor(pause.methodReference)}",
-        )
+        focusChange.method.apply {
+            val enabled = findFreeRegister(lowerVolume.index, listener)
+            addInstructionsWithLabels(
+                lowerVolume.index,
+                """
+                    ${readSwitch(enabled, "pause_for_short_sounds")}
+                    if-eqz v$enabled, :lower_volume
+                    invoke-virtual { v$listener }, ${descriptor(pause.methodReference)}
+                    return-void
+                """,
+                ExternalLabel("lower_volume", getInstruction(lowerVolume.index)),
+            )
+        }
     }
 }

@@ -13,6 +13,8 @@ import org.w3c.dom.Document
 import org.w3c.dom.Element
 
 private const val READ_ACTIVITY = "org.readera.read.ReadActivity"
+private const val BOOKS_ENTRY = "org.readera.read.OpenBooks"
+private const val ALL_FILES_ENTRY = "org.readera.read.OpenAllFiles"
 private const val VIEW_ACTION = "android.intent.action.VIEW"
 private const val ANY_TYPE = "*/*"
 private const val MIME_TYPE = "android:mimeType"
@@ -32,13 +34,27 @@ private fun Element.dataValues(attribute: String) =
 private fun List<Element>.pathEntries(ending: String) =
     flatMap { it.children("data") }.filter { it.getAttribute(PATH_PATTERN).endsWith(ending) }
 
-internal fun Document.acceptOnlyBooksAndDocuments() {
+private fun Element.addEntry(name: String, enabled: Boolean, filters: List<Element>) {
+    val entry = ownerDocument.createElement("activity-alias")
+    mapOf(
+        "name" to name,
+        "targetActivity" to READ_ACTIVITY,
+        "enabled" to enabled.toString(),
+        "exported" to "true",
+    ).forEach { (attribute, value) -> entry.setAttribute("android:$attribute", value) }
+    filters.forEach(entry::appendChild)
+    parentNode.insertBefore(entry, nextSibling)
+}
+
+internal fun Document.addOpenWithEntries() {
     val readActivity = getElementsByTagName("activity").asSequence().filterIsInstance<Element>()
         .singleOrNull { it.getAttribute("android:name") == READ_ACTIVITY }
         ?: throw PatchException("No $READ_ACTIVITY in AndroidManifest.xml")
     val viewFilters = readActivity.children("intent-filter")
         .filter { filter -> filter.children("action").any { it.getAttribute("android:name") == VIEW_ACTION } }
+        .filter { it.dataValues(MIME_TYPE).any() }
         .toList()
+    val stockFilters = viewFilters.map { it.cloneNode(true) as Element }
 
     val anyTypeFilters = viewFilters.filter { ANY_TYPE in it.dataValues(MIME_TYPE) }
     val catchAllFilters = anyTypeFilters
@@ -57,4 +73,7 @@ internal fun Document.acceptOnlyBooksAndDocuments() {
 
     (catchAllFilters + genericTypeEntries + anyTypeFilters.pathEntries(RAR_ENDING))
         .forEach { it.parentNode.removeChild(it) }
+
+    readActivity.addEntry(ALL_FILES_ENTRY, enabled = false, stockFilters)
+    readActivity.addEntry(BOOKS_ENTRY, enabled = true, viewFilters - catchAllFilters.toSet())
 }

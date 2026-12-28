@@ -26,8 +26,8 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 enum SettingSection implements SettingsSection {
 
     APPEARANCE("Appearance", "palette", "App theme and accent color"),
-    READ_ALOUD("Read aloud", "hearing", "Screen lock, footnotes, filters, highlight"),
-    LIBRARY("Library", "view_module", "Full screen library view");
+    READ_ALOUD("Read aloud", "hearing", "Screen lock, footnotes, filters, short sounds, highlight"),
+    LIBRARY("Library", "view_module", "Full screen view, log files, files from other apps");
 
     private final SectionInfo info;
 
