@@ -130,7 +130,7 @@ internal val patchesSettingsPatch = patch {
                 "link_as_secondary_device" to "devices", "remove_locked_plus_items" to "lock",
                 "raise_folder_limit" to "create_new_folder",
                 "start_folder" to "drive_file_move",
-                "save_disappearing_media" to "timer_off",
+                "save_disappearing_media" to "timer_off", "send_any_file_type" to "attach_file",
                 "disappearing_media_privacy" to "hourglass_disabled",
                 "patches" to "patches",
                 "back" to "arrow_back",

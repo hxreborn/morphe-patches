@@ -225,6 +225,14 @@ public final class PatchSettings {
         return disappearing && !saveDisappearingMedia();
     }
 
+    public static boolean sendAnyFileType() {
+        return isActive(PatchSetting.SEND_ANY_FILE_TYPE);
+    }
+
+    public static String[] blockedFileExtensions(String[] extensions) {
+        return sendAnyFileType() ? new String[0] : extensions;
+    }
+
     public static boolean linkAsSecondaryDevice() {
         return isActive(PatchSetting.LINK_AS_SECONDARY_DEVICE);
     }
