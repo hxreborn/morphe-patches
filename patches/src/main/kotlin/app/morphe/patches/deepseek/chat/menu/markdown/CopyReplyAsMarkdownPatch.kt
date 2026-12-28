@@ -20,7 +20,6 @@ val copyReplyAsMarkdownPatch: Patch = patch(
     description = "Adds a Copy as Markdown row to the long-press menu of a reply. " +
         "Copies the reply with its Markdown formatting and removes citation markers. " +
         "Shows a Copied toast below Android 13.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(messageMenuHookPatch, patchesSettingsPatch)

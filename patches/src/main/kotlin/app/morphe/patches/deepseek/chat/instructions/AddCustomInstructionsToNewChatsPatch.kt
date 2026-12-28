@@ -35,7 +35,6 @@ val addCustomInstructionsToNewChatsPatch: Patch = patch(
     name = "Custom instructions",
     description = "Adds your text before the first message of each new chat. It shows in that message. " +
         "Sends the stock message while the text is empty.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekInstructionsExtensionPatch, patchesSettingsPatch)

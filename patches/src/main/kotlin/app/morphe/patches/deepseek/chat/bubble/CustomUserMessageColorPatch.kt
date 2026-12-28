@@ -81,7 +81,6 @@ val customUserMessageColorPatch: Patch = patch(
     name = "Custom user message color",
     description = "Recolors the bubble behind your own messages, the fade on long messages and the font size " +
         "preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekBubbleExtensionPatch, patchesSettingsPatch)

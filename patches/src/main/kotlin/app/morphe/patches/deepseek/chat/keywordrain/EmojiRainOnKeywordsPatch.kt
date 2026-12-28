@@ -36,7 +36,6 @@ val emojiRainOnKeywordsPatch: Patch = patch(
     name = "Emoji rain on keywords",
     description = "Rains your emoji over the chat when a message you send contains one of your keywords, " +
         "matched anywhere in the text and ignoring case. Does nothing until you add a keyword in the patches menu.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekKeywordRainExtensionPatch, patchesSettingsPatch)

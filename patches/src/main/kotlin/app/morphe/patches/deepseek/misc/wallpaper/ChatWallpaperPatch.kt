@@ -100,7 +100,6 @@ val chatWallpaperPatch: Patch = patch(
         "A visibility slider blends it with the page color and a fit row places it on the full screen, " +
         "the top half or the bottom half. On tablets the sidebar sits on the picture too. " +
         "In-app Settings pages keep their solid color.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekWallpaperExtensionPatch, patchesSettingsPatch)

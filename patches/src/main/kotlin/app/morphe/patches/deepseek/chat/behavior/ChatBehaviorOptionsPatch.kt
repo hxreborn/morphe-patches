@@ -45,7 +45,6 @@ val chatBehaviorOptionsPatch: Patch = patch(
         "inline or separate panel text selection, how single dollar math renders, whether HTML previews show, " +
         "and the web search state at launch and in new chats. " +
         "Every row follows the app's own value until you pick one.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekBehaviorExtensionPatch, patchesSettingsPatch)

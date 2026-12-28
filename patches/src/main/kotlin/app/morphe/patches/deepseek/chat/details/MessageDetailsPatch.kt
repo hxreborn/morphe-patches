@@ -47,7 +47,6 @@ val messageDetailsPatch: Patch = patch(
     description = "Adds a Details row to the long-press menu of a message. " +
         "Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, " +
         "with Copy and Close buttons.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(messageMenuHookPatch, patchesSettingsPatch)

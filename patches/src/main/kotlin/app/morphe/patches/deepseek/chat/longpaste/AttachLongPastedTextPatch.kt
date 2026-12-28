@@ -30,7 +30,6 @@ val attachLongPastedTextPatch: Patch = patch(
     name = "Attach long pasted text as a file",
     description = "Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or " +
         "more and within the model input limit.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekPasteExtensionPatch, patchesSettingsPatch)

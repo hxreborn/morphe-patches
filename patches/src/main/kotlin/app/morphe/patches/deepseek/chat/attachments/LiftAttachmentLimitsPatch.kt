@@ -60,7 +60,6 @@ val liftAttachmentLimitsPatch: Patch = patch(
     description = "Raises the app limits on attachment count and size and can accept any file type. " +
         "Adds rows in the Message box section for each. A value lower than the server limit keeps the server limit. " +
         "The server may still refuse a file.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekAttachmentsExtensionPatch, patchesSettingsPatch)

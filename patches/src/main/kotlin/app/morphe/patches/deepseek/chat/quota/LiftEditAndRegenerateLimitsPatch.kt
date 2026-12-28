@@ -21,7 +21,6 @@ private const val MESSAGE_LIMITS_CLASS = "Lapp/hxreborn/extension/deepseek/quota
 val liftEditAndRegenerateLimitsPatch: Patch = patch(
     name = "Lift edit and regenerate limits",
     description = "Removes the app cap on editing messages and regenerating replies. The server can still refuse.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekQuotaExtensionPatch, patchesSettingsPatch)

@@ -161,7 +161,6 @@ val continuePausedRepliesAutomaticallyPatch: Patch = patch(
     name = "Continue paused replies automatically",
     description = "Taps Continue for you when the server stops a long reply early, up to five times per reply. " +
         "Stopping a reply yourself still stops it.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekChatExtensionPatch, patchesSettingsPatch)
