@@ -44,7 +44,8 @@ public class PatchSettingsTest {
             PatchSettings.FLOATING_NAVIGATION_BAR, PatchSettings.HIDE_WATCHLIST_BAR, PatchSettings.SHOW_ULTIMATE_BADGE);
 
     private static final List<String> ON_BY_DEFAULT_KEYS = List.of(PatchSettings.HIDE_BROKER_UI,
-            PatchSettings.HIDE_REFER_FRIEND, PatchSettings.HIDE_RATE_US, PatchSettings.HIDE_UPGRADE_PROMOTIONS);
+            PatchSettings.HIDE_REFER_FRIEND, PatchSettings.HIDE_RATE_US, PatchSettings.HIDE_UPGRADE_PROMOTIONS,
+            PatchSettings.SKIP_CHART_TOUR);
 
     private final Context context = RuntimeEnvironment.getApplication();
 

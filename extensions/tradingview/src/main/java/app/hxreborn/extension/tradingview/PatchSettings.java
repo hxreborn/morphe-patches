@@ -55,6 +55,8 @@ public final class PatchSettings {
 
     public static final String HIDE_UPGRADE_PROMOTIONS = "hide_upgrade_promotions";
 
+    public static final String SKIP_CHART_TOUR = "skip_chart_tour";
+
     public static final String MATERIAL_YOU_COLORS = "material_you_colors";
 
     public static final String CHART_REFRESH_RATE = "chart_refresh_rate";
