@@ -31,9 +31,12 @@ enum SettingSection implements SettingsSection {
     HOME("Home", "greeting", "Greeting, whale, swipe gestures"),
     APPEARANCE("Appearance", "palette", "Theme, colors, wallpaper, avatar"),
     VOICE_INPUT("Voice input", "waves", "Hold time, timeout, quality"),
-    PRIVACY("Privacy", "shield", "Root checks, tracking, training"),
+    PRIVACY("Privacy", "shield", "Tracking, training"),
     STORAGE("Storage", "storage", "Statistics, backup, image cache"),
     UPDATES("Updates", "update", "Block the app's update prompts");
+
+    private static final SectionInfo PRIVACY_WITH_ROOT_CHECKS = new SectionInfo("hx_deepseek_section_root_checks_",
+            "Privacy", "Root checks, tracking, training", "hx_deepseek_ic_shield");
 
     private final SectionInfo info;
 
@@ -43,6 +46,9 @@ enum SettingSection implements SettingsSection {
 
     @Override
     public SectionInfo info() {
+        if (this == PRIVACY && AppliedPatches.isApplied(AppliedPatches.DISABLE_ROOT_CHECKS)) {
+            return PRIVACY_WITH_ROOT_CHECKS;
+        }
         return this.info;
     }
 

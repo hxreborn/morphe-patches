@@ -300,7 +300,9 @@
   <string name="hx_deepseek_section_summary_home">問候語、鯨魚、滑動手勢</string>
   <string name="hx_deepseek_section_summary_appearance">主題、顏色、桌布、頭像</string>
   <string name="hx_deepseek_section_summary_voice_input">按住時間、逾時、音質</string>
-  <string name="hx_deepseek_section_summary_privacy">Root 檢查、追蹤、訓練</string>
+  <string name="hx_deepseek_section_summary_privacy">追蹤、訓練</string>
+  <string name="hx_deepseek_section_root_checks_privacy">隱私權</string>
+  <string name="hx_deepseek_section_root_checks_summary_privacy">Root 檢查、追蹤、訓練</string>
   <string name="hx_deepseek_section_summary_storage">統計、備份、圖片快取</string>
   <string name="hx_deepseek_section_summary_accounts">已儲存的帳號、本機 API</string>
   <string name="hx_deepseek_section_summary_updates">封鎖應用程式更新提示</string>
