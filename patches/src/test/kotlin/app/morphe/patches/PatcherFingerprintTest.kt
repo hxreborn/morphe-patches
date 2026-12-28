@@ -9,14 +9,11 @@ package app.morphe.patches
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.Patcher
-import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.StringComparisonType.STARTS_WITH
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
-import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
@@ -26,19 +23,11 @@ import app.morphe.patches.protonvpn.misc.anchors.resourceField
 import app.morphe.patches.protonvpn.misc.anchors.resourceFieldsPatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.Opcodes
-import com.android.tools.smali.dexlib2.immutable.ImmutableClassDef
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.value.ImmutableIntEncodedValue
-import com.android.tools.smali.dexlib2.writer.io.MemoryDataStore
-import com.android.tools.smali.dexlib2.writer.pool.DexPool
 import com.reandroid.arsc.chunk.TableBlock
-import java.nio.file.Files
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
-import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -64,7 +53,7 @@ internal class PatcherFingerprintTest {
             """,
         )
         val secondMethod = fixtureMethod("second", "const-string v0, \"$prefix second\"\nreturn-void")
-        val dex = fixtureDex(listOf(firstMethod, secondMethod))
+        val dex = fixtureDex(FIXTURE_CLASS, listOf(firstMethod, secondMethod))
         val checkMatches = patch(name = "Check fixture matches") {
             execute {
                 val exact = Fingerprint(strings = listOf(prefix))
@@ -93,7 +82,7 @@ internal class PatcherFingerprintTest {
             "rightToLeft",
             "invoke-static { v0, v0, v0, v0, v0 }, $FIXTURE_CLASS->lerp(JFJ)J\nreturn-void",
         )
-        val dex = fixtureDex(listOf(leftToRight, rightToLeft))
+        val dex = fixtureDex(FIXTURE_CLASS, listOf(leftToRight, rightToLeft))
         val checkMatches = patch(name = "Check fixture variants") {
             execute {
                 val lerp = Fingerprint(
@@ -120,7 +109,7 @@ internal class PatcherFingerprintTest {
         val select = "invoke-virtual { v0, v1, v2, v3 }, Lfixture/Manager;->select(Ljava/lang/Object;Ljava/lang/Object;Lfixture/Excluded;Ljava/lang/Object;)Ljava/lang/Object;"
         val selection = fixtureMethod("selection", "$selector\n$select\nmove-result-object v0\nreturn-void", registers = 6)
         val withoutSelector = fixtureMethod("withoutSelector", "$select\nmove-result-object v0\nreturn-void", registers = 6)
-        val dex = fixtureDex(listOf(selection, withoutSelector))
+        val dex = fixtureDex(FIXTURE_CLASS, listOf(selection, withoutSelector))
         val checkMatches = patch(name = "Check fixture selection") {
             execute {
                 val fingerprint = Fingerprint(
@@ -181,6 +170,7 @@ internal class PatcherFingerprintTest {
                 ImmutableIntEncodedValue(id), emptyList(), emptySet(),
             )
             val dex = fixtureDex(
+                FIXTURE_CLASS,
                 listOf(
                     fixtureMethod("byField", "sget v0, $FIXTURE_CLASS->spinner:I\nreturn-void"),
                     fixtureMethod("byLiteral", "const v0, $id\nreturn-void"),
@@ -198,39 +188,4 @@ internal class PatcherFingerprintTest {
         AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
         null, null, ImmutableMethodImplementation(registers, smali.trimIndent().toInstructions(), null, null),
     )
-
-    private fun fixtureDex(methods: List<ImmutableMethod>, fields: List<ImmutableField> = emptyList()): ByteArray {
-        val pool = DexPool(Opcodes.getDefault())
-        pool.internClass(
-            ImmutableClassDef(
-                FIXTURE_CLASS, AccessFlags.PUBLIC.value, "Ljava/lang/Object;",
-                emptyList(), null, null, fields, methods,
-            ),
-        )
-        return MemoryDataStore().also(pool::writeTo).data
-    }
-
-    private fun runFixture(patch: Patch, dex: ByteArray, resources: ByteArray? = null) {
-        val directory = Files.createTempDirectory("patcher-fingerprint").toFile()
-        try {
-            val apk = directory.resolve("fixture.apk")
-            ZipOutputStream(apk.outputStream()).use { zip ->
-                zip.putNextEntry(ZipEntry("AndroidManifest.xml"))
-                checkNotNull(javaClass.getResourceAsStream("/metadata/AndroidManifest.axml")).use { it.copyTo(zip) }
-                zip.putNextEntry(ZipEntry("classes.dex"))
-                zip.write(dex)
-                if (resources != null) {
-                    zip.putNextEntry(ZipEntry("resources.arsc"))
-                    zip.write(resources)
-                }
-            }
-            Patcher(PatcherConfig(apk, directory.resolve("work"), targetPatcherVersion = "2.5.0", validate = true))
-                .use { patcher ->
-                    patcher += setOf(patch)
-                    runBlocking { patcher().collect { it.exception?.let { failure -> throw failure } } }
-                }
-        } finally {
-            directory.deleteRecursively()
-        }
-    }
 }
