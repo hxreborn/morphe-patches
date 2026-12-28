@@ -27,7 +27,6 @@ private const val ENTIRE_MESSAGE_CLASS = "Lapp/hxreborn/extension/protonmail/con
 val alwaysShowEntireMessagePatch: Patch = patch(
     name = "Always show entire message",
     description = "Opens long messages in full, without tapping View entire message.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.PROTON_MAIL)
     dependsOn(patchesSettingsPatch)

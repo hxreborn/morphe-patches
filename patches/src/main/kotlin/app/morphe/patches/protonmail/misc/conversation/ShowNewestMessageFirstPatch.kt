@@ -24,7 +24,6 @@ private const val MESSAGE_ORDER_CLASS = "Lapp/hxreborn/extension/protonmail/conv
 val showNewestMessageFirstPatch: Patch = patch(
     name = "Show newest message first",
     description = "Shows the newest message at the top of a conversation.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.PROTON_MAIL)
     dependsOn(patchesSettingsPatch)
