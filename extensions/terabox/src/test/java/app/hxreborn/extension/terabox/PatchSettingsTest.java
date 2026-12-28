@@ -65,6 +65,7 @@ public final class PatchSettingsTest {
         Assert.assertFalse(PatchSettings.isRecentPanelRemoved());
         Assert.assertFalse(PatchSettings.isBackupCountShown());
         Assert.assertFalse(PatchSettings.isOriginalDateSorted());
+        Assert.assertFalse(PatchSettings.isFileNamesMultiLine());
         Assert.assertEquals(AUTO_SHOW_DELAY, PatchSettings.promotionAutoShow(AUTO_SHOW_DELAY));
     }
 
@@ -79,6 +80,7 @@ public final class PatchSettingsTest {
         Assert.assertTrue(PatchSettings.isRecentPanelRemoved());
         Assert.assertTrue(PatchSettings.isBackupCountShown());
         Assert.assertTrue(PatchSettings.isOriginalDateSorted());
+        Assert.assertTrue(PatchSettings.isFileNamesMultiLine());
         Assert.assertEquals(0, PatchSettings.promotionAutoShow(AUTO_SHOW_DELAY));
     }
 

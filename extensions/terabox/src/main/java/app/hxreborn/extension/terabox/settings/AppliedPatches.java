@@ -35,6 +35,8 @@ public final class AppliedPatches {
 
     public static final String HIDE_VIDEO_RECOMMENDATIONS = "Hide video recommendations";
 
+    public static final String MULTI_LINE_FILE_NAMES = "Multi-line file names";
+
     public static final String REMOVE_RECENT_PANEL = "Remove recent panel";
 
     public static final String SHOW_BACKUP_COUNT = "Show backup count";

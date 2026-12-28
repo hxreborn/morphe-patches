@@ -31,7 +31,7 @@ enum SettingSection implements SettingsSection {
 
     BACKUP("Backup", "Remaining backup files", "hx_terabox_ic_backup"),
 
-    FILES("Files", "Sorting by original date", "hx_terabox_ic_sort"),
+    FILES("Files", "Long file names and original dates", "hx_terabox_ic_sort"),
 
     VIDEOS("Videos", "Video recommendations and Premium Plus", "hx_terabox_ic_video"),
 
