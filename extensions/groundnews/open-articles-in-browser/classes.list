@@ -1,0 +1,5 @@
+app/hxreborn/extension/groundnews/browser/DefaultBrowser
+app/hxreborn/extension/groundnews/browser/HostSources
+app/hxreborn/extension/groundnews/browser/SourceArticle
+app/hxreborn/extension/groundnews/browser/SourceLookup
+app/hxreborn/extension/groundnews/browser/SourceOpener
