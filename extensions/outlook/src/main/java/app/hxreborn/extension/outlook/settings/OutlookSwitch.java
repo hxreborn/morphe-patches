@@ -36,7 +36,8 @@ enum OutlookSwitch implements PatchSwitch {
             "Shows Delete, Archive and the other buttons at the top when reading or selecting emails"),
 
     REMOVE_INBOX_ADS(OutlookSection.MAIL, AppliedPatches.REMOVE_INBOX_ADS, PatchSettings.REMOVE_INBOX_ADS,
-            PatchIcons.ADS, RestartPolicy.REQUIRED, "Removes sponsored messages from Focused and Other"),
+            PatchIcons.ADS, RestartPolicy.REQUIRED,
+            "Removes sponsored messages from Focused and Other, and Microsoft 365 offers from the inbox and Settings"),
 
     OPEN_EMAIL_TEMPLATES(OutlookSection.MAIL, AppliedPatches.OPEN_EMAIL_TEMPLATES, PatchSettings.OPEN_EMAIL_TEMPLATES,
             PatchIcons.TEMPLATES, RestartPolicy.LIVE,
