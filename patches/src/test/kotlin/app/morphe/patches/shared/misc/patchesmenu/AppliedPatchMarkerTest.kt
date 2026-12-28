@@ -30,6 +30,7 @@ internal class AppliedPatchMarkerTest {
         AppCompatibilities.ALIEXPRESS,
         AppCompatibilities.BEREAL,
         AppCompatibilities.BITTORRENT,
+        AppCompatibilities.BOTIM,
         AppCompatibilities.DEEPSEEK,
         AppCompatibilities.DSEEK,
         AppCompatibilities.DUOLINGO,

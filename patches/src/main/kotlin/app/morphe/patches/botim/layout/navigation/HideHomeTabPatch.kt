@@ -10,9 +10,12 @@ package app.morphe.patches.botim.layout.navigation
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.botim.misc.settings.markPatchApplied
+import app.morphe.patches.botim.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -24,15 +27,17 @@ import app.morphe.patches.shared.misc.extension.botimMainTabsExtensionPatch
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/botim/navigation/MainTabs;"
 
 @Suppress("unused")
-val hideHomeTabPatch = patch(
+val hideHomeTabPatch: Patch = patch(
     name = "Hide Home tab",
     description = "Hides the Home tab from the bottom bar and opens the app on Calls.",
     default = false,
 ) {
-    dependsOn(botimMainTabsExtensionPatch)
+    dependsOn(botimMainTabsExtensionPatch, patchesSettingsPatch)
     compatibleWith(AppCompatibilities.BOTIM)
 
     execute {
+        markPatchApplied("hideHomeTab", hideHomeTabPatch)
+
         val factory = TabFragmentFactoryFingerprint.match()
         val (homeTypeMatch, _, callsTypeMatch) = factory.instructionMatches
         val homeTabType = homeTypeMatch.instruction.getReference<TypeReference>()!!.type

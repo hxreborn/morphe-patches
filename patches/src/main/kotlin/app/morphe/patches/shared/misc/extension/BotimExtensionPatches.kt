@@ -9,6 +9,10 @@ package app.morphe.patches.shared.misc.extension
 
 import app.morphe.patcher.patch.patch
 
+internal val botimSettingsExtensionPatch = patch {
+    dependsOn(sharedPatchesMenuExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/botim-settings.mpe")
+}
 
 internal val botimRemoveHomeSectionsExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/botim-remove-home-sections.mpe")

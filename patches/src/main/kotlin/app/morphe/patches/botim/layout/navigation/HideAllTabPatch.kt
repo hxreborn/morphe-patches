@@ -9,9 +9,12 @@ package app.morphe.patches.botim.layout.navigation
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.botim.misc.settings.markPatchApplied
+import app.morphe.patches.botim.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
@@ -22,15 +25,17 @@ import app.morphe.patches.shared.misc.extension.botimMainTabsExtensionPatch
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/botim/navigation/MainTabs;"
 
 @Suppress("unused")
-val hideAllTabPatch = patch(
+val hideAllTabPatch: Patch = patch(
     name = "Hide All tab",
     description = "Hides the All tab from the bottom bar.",
     default = false,
 ) {
-    dependsOn(botimMainTabsExtensionPatch)
+    dependsOn(botimMainTabsExtensionPatch, patchesSettingsPatch)
     compatibleWith(AppCompatibilities.BOTIM)
 
     execute {
+        markPatchApplied("hideAllTab", hideAllTabPatch)
+
         val (allTabTypeCheck) = AllTabFragmentFactoryFingerprint.match().instructionMatches
         val allTabType = allTabTypeCheck.instruction.getReference<TypeReference>()!!.type
 
