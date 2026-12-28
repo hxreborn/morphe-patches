@@ -23,6 +23,7 @@ private const val DETAIL_VIEW_MODEL_CLASS =
 private const val DETAIL_SCREEN_STATE_CLASS =
     "Lcom/wetter/androidclient/content/locationdetail/list/uistate/LocationDetailScreenState;"
 private const val FORECAST_PACKAGE = "Lcom/wetter/androidclient/content/locationoverview/forecast/newscreen"
+private const val FORECAST_VIEW_MODEL_CLASS = "$FORECAST_PACKAGE/ForecastViewModel;"
 internal const val DETAIL_LIST_CLASS = "Lcom/wetter/androidclient/content/locationdetail/LocationDetailType;"
 internal const val DETAIL_TIMESTAMP_CLASS = "Lcom/wetter/shared/location/utils/LocationDetailTimestamp;"
 
@@ -62,6 +63,19 @@ internal object OpenedDetailListFingerprint : Fingerprint(
 internal object OpenDetailsFromLinkFingerprint : Fingerprint(
     definingClass = "Lcom/wetter/androidclient/content/favorites/FavoriteLoaderActivity;",
     filters = listOf(methodCall(name = "buildLocationDetailIntent")),
+)
+
+internal object StoreSkiAreasFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(FORECAST_VIEW_MODEL_CLASS, "Ljava/util/List;"),
+    isStatic = true,
+    filters = listOf(
+        fieldAccess(
+            definingClass = FORECAST_VIEW_MODEL_CLASS,
+            name = "skiAreas",
+            opcode = Opcode.IPUT_OBJECT,
+        ),
+    ),
 )
 
 internal object InfoItemsFingerprint : Fingerprint(
