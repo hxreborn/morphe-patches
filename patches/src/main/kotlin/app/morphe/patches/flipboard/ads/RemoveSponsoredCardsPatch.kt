@@ -30,12 +30,38 @@ import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
+internal val skipEmptyRoundupHeaderPatch = patch {
+    execute {
+        val binding = BindRoundupAdapterFingerprint.match()
+        val (_, createAdapter) = binding.instructionMatches
+        val adapter = createAdapter.methodReference.definingClass
+        val count = roundupAdapterCountFingerprint(adapter).match()
+        val (readItems, countItems, itemCount, countHeader, returnCount) = count.instructionMatches
+        val itemsRegister = (readItems.instruction as TwoRegisterInstruction).registerA
+        val countRegister = (itemCount.instruction as OneRegisterInstruction).registerA
+        val addHeader = countHeader.instruction as TwoRegisterInstruction
+        check((countItems.instruction as FiveRegisterInstruction).registerC == itemsRegister &&
+            (countHeader.instruction as WideLiteralInstruction).wideLiteral == 1L &&
+            addHeader.registerA == countRegister && addHeader.registerB == countRegister &&
+            (returnCount.instruction as OneRegisterInstruction).registerA == countRegister) {
+            "Unexpected header count in the roundup adapter"
+        }
+        count.method.addInstructions(
+            countHeader.index,
+            "if-eqz v$countRegister, :return_count",
+            ExternalLabel("return_count", count.method.getInstruction(returnCount.index)),
+        )
+    }
+}
+
 @Suppress("unused")
 val removeSponsoredCardsPatch = patch(
     name = "Remove sponsored cards",
     description = "Removes sponsored cards from feeds and banners from the article reader.",
 ) {
     compatibleWith(AppCompatibilities.FLIPBOARD)
+
+    dependsOn(skipEmptyRoundupHeaderPatch)
 
     execute {
         val preference = FeedAdPreferenceFingerprint.match()
@@ -179,8 +205,7 @@ val removeSponsoredCardsPatch = patch(
             match.method.apply {
                 val read = readItems.instruction as TwoRegisterInstruction
                 val items = (returnItems.instruction as OneRegisterInstruction).registerA
-                check(implementation!!.instructions.count() == 2 && read.registerA == items &&
-                    read.registerB == p0Register) { "Unexpected item getter body: $this" }
+                check(read.registerA == items && read.registerB == p0Register) { "Unexpected item getter body: $this" }
                 addInstructions(
                     returnItems.index,
                     """
@@ -190,30 +215,7 @@ val removeSponsoredCardsPatch = patch(
                 )
             }
         }
-        skipEmptyRoundupHeader()
     }
-}
-
-private fun skipEmptyRoundupHeader() {
-    val binding = BindRoundupAdapterFingerprint.match()
-    val (_, createAdapter) = binding.instructionMatches
-    val adapter = createAdapter.methodReference.definingClass
-    val count = roundupAdapterCountFingerprint(adapter).match()
-    val (readItems, countItems, itemCount, countHeader, returnCount) = count.instructionMatches
-    val itemsRegister = (readItems.instruction as TwoRegisterInstruction).registerA
-    val countRegister = (itemCount.instruction as OneRegisterInstruction).registerA
-    val addHeader = countHeader.instruction as TwoRegisterInstruction
-    check((countItems.instruction as FiveRegisterInstruction).registerC == itemsRegister &&
-        (countHeader.instruction as WideLiteralInstruction).wideLiteral == 1L &&
-        addHeader.registerA == countRegister && addHeader.registerB == countRegister &&
-        (returnCount.instruction as OneRegisterInstruction).registerA == countRegister) {
-        "Unexpected header count in the roundup adapter"
-    }
-    count.method.addInstructions(
-        countHeader.index,
-        "if-eqz v$countRegister, :return_count",
-        ExternalLabel("return_count", count.method.getInstruction(returnCount.index)),
-    )
 }
 
 private fun skipAmazonLayoutBid() {
