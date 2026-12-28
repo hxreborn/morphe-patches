@@ -62,8 +62,8 @@ public final class EveryPatchApplied {
                 new String[] { "Skip after-lesson prompts", "Injected skipAfterLessonPrompts description." });
         PATCHES.put("skipCollectedPuzzlePieces",
                 new String[] { "Skip collected puzzle pieces", "Injected skipCollectedPuzzlePieces description." });
-        PATCHES.put("unlimitedRampUpTime",
-                new String[] { "Unlimited RampUp time", "Holds the RampUp timer at one hour." });
+        PATCHES.put("unlimitedRampUpTime", new String[] { "Unlimited RampUp time",
+                "Holds the RampUp timer at one hour. Turn it on in the patches menu." });
     }
 
     @Implementation

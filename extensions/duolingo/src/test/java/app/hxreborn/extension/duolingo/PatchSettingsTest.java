@@ -100,6 +100,15 @@ public final class PatchSettingsTest {
         assertTrue(PatchSettings.isPremiumUnlocked());
         assertTrue(PatchSettings.isDynamicAppIconDisabled());
         assertEquals(MAX_ENERGY, PatchSettings.energyOrMax(ENERGY, MAX_ENERGY));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsRampUpTimeUntilSwitchIsTurnedOn() {
+        assertEquals(RAMPUP_SECONDS, PatchSettings.rampUpSecondsOrUnlimited(RAMPUP_SECONDS));
+
+        storeEnabled(AppliedPatches.UNLIMITED_RAMPUP_TIME, true);
+
         assertEquals(UNLIMITED_RAMPUP_SECONDS, PatchSettings.rampUpSecondsOrUnlimited(RAMPUP_SECONDS));
     }
 
@@ -466,6 +475,7 @@ public final class PatchSettingsTest {
         storeEnabled(AppliedPatches.LINEAR_LESSON_PROGRESS, false);
         storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, false);
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
+        storeEnabled(AppliedPatches.UNLIMITED_RAMPUP_TIME, true);
         storeEnabled(AppliedPatches.DISABLE_TRACKING, false);
         storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, false);
         storeEnabled(PatchSettings.AMOLED_DARK_THEME_KEY, false);
@@ -479,10 +489,11 @@ public final class PatchSettingsTest {
                 AppliedPatches.LINEAR_LESSON_PROGRESS, AppliedPatches.MUTE_CHARACTER_VOICES,
                 AppliedPatches.PREVENT_SCREENSHOT_DETECTION, AppliedPatches.SHOW_KEYBOARD_BUTTON,
                 AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES,
-                AppliedPatches.UNLIMITED_RAMPUP_TIME, PatchSettings.AMOLED_DARK_THEME_KEY }) {
+                PatchSettings.AMOLED_DARK_THEME_KEY }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));
         }
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));
+        assertFalse(PatchSettings.isEnabled(AppliedPatches.UNLIMITED_RAMPUP_TIME, true));
     }
 
 }
