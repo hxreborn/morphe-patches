@@ -13,3 +13,5 @@ import app.morphe.patcher.patch.patch
 internal val muvizwidgetsFixWeatherExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/muvizwidgets-fix-weather.mpe")
 }
+
+internal val muvizwidgetsFixClockExtensionPatch = extensionPayload("muvizwidgets-fix-clock")
