@@ -398,6 +398,16 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean hideRealIpAddress() {
+            return true;
+        }
+
+        @Implementation
+        public static String hideRealIpAddressName() {
+            return "Hide real IP address";
+        }
+
+        @Implementation
         public static boolean unlockLanConnections() {
             return true;
         }

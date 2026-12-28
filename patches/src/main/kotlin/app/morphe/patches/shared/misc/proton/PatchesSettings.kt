@@ -66,6 +66,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_proton_ic_group_add.xml",
     "hx_proton_ic_help.xml",
     "hx_proton_ic_lan.xml",
+    "hx_proton_ic_location_off.xml",
     "hx_proton_ic_mobile_vibrate.xml",
     "hx_proton_ic_more_time.xml",
     "hx_proton_ic_notifications.xml",
