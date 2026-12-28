@@ -31,6 +31,8 @@ public final class AppliedPatches {
 
     public static final String HIDE_BROKER_UI = "hideBrokerUi";
 
+    public static final String HIDE_BUY_SELL_BAR = "hideBuySellBar";
+
     public static final String HIDE_MENU_ROWS = "hideMenuRows";
 
     public static final String HIDE_MINDS_IDEAS_TABS = "hideMindsIdeasTabs";
@@ -47,11 +49,11 @@ public final class AppliedPatches {
 
     public static final String UNLOCK_CHART_FEATURES = "unlockChartFeatures";
 
-    private static final List<String> KEYS = Collections.unmodifiableList(
-            Arrays.asList("disableAnalytics", "fixGoogleSignIn", FLOATING_NAVIGATION_BAR, "gmsCoreSupport", "hideAds",
-                    HIDE_BROKER_UI, HIDE_COMMUNITY_TAB, HIDE_MENU_ROWS, HIDE_MINDS_IDEAS_TABS, "hideUpgradePromotions",
-                    HIDE_WATCHLIST_BAR, MATERIAL_YOU_COLORS, "removeRatingPrompt", SHOW_ULTIMATE_BADGE, "skipChartTour",
-                    "skipSignUp", "spoofSignature", START_TAB, UNLOCK_CHART_FEATURES));
+    private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList("disableAnalytics",
+            "fixGoogleSignIn", FLOATING_NAVIGATION_BAR, "gmsCoreSupport", "hideAds", HIDE_BROKER_UI, HIDE_BUY_SELL_BAR,
+            HIDE_COMMUNITY_TAB, HIDE_MENU_ROWS, HIDE_MINDS_IDEAS_TABS, "hideUpgradePromotions", HIDE_WATCHLIST_BAR,
+            MATERIAL_YOU_COLORS, "removeRatingPrompt", SHOW_ULTIMATE_BADGE, "skipChartTour", "skipSignUp",
+            "spoofSignature", START_TAB, UNLOCK_CHART_FEATURES));
 
     private AppliedPatches() {
     }

@@ -26,7 +26,7 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 enum TradingViewSection implements SettingsSection {
 
     APPEARANCE("Appearance", "Material You color style", "hx_tradingview_ic_colors"),
-    CHART("Chart", "How often live charts update", "hx_tradingview_ic_refresh"),
+    CHART("Chart", "Refresh speed and the Buy and Sell bar", "hx_tradingview_ic_refresh"),
     INTERFACE("Interface", "Start tab, hidden tabs and navigation bar", "hx_tradingview_ic_navigation"),
     MENU_TAB("Menu tab", "Ultimate badge and menu rows", "hx_tradingview_ic_badge");
 

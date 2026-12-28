@@ -131,7 +131,7 @@ public final class PatchesMenuAboutTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void fullMenuListsSectionsAsRows() {
-        List<String> expected = List.of("materialYouColors", CHART_REFRESH_ROW, "Interface", "Menu tab");
+        List<String> expected = List.of("materialYouColors", "Chart", "Interface", "Menu tab");
         this.menu.show();
         List<String> texts = ViewTexts.latestDialogTexts();
 
@@ -142,11 +142,11 @@ public final class PatchesMenuAboutTest {
     }
 
     @Test
-    @Config(shadows = EveryPatchExceptMaterialYouApplied.class)
+    @Config(shadows = ShortMenuApplied.class)
     public void menuListsSectionsAndRowsInOrder() {
-        List<String> expected = List.of("Chart", CHART_REFRESH_ROW, "Interface", "startTab", "hideCommunityTab",
-                "hideBrokerUi", "hideMindsIdeasTabs", "hideWatchlistBar", "floatingNavigationBar", "Menu tab",
-                "showUltimateBadge", "Hide Refer a friend", "Hide Rate us");
+        List<String> expected = List.of("Chart", CHART_REFRESH_ROW, "hideBuySellBar", "Interface", "startTab",
+                "hideCommunityTab", "hideBrokerUi", "hideMindsIdeasTabs", "hideWatchlistBar", "floatingNavigationBar",
+                "Menu tab", "Hide Refer a friend", "Hide Rate us");
         List<String> texts = ViewTexts.texts(this.menu.createContent());
 
         texts.retainAll(expected);
@@ -167,11 +167,14 @@ public final class PatchesMenuAboutTest {
 
     @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
     @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
-    public static final class EveryPatchExceptMaterialYouApplied {
+    public static final class ShortMenuApplied {
+
+        private static final List<String> LEFT_OUT = List.of(AppliedPatches.MATERIAL_YOU_COLORS,
+                AppliedPatches.SHOW_ULTIMATE_BADGE);
 
         @Implementation
         protected static String metadata(String key, boolean description) {
-            return AppliedPatches.MATERIAL_YOU_COLORS.equals(key) ? null : EveryPatchApplied.metadata(key, description);
+            return LEFT_OUT.contains(key) ? null : EveryPatchApplied.metadata(key, description);
         }
 
     }
