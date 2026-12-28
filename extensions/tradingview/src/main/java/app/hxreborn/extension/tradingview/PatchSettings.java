@@ -59,6 +59,8 @@ public final class PatchSettings {
 
     public static final String REMOVE_RATING_PROMPT = "remove_rating_prompt";
 
+    public static final String SKIP_SIGN_UP = "skip_sign_up";
+
     public static final String MATERIAL_YOU_COLORS = "material_you_colors";
 
     public static final String CHART_REFRESH_RATE = "chart_refresh_rate";

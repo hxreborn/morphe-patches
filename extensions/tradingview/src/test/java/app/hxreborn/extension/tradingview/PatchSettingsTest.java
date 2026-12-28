@@ -45,7 +45,7 @@ public class PatchSettingsTest {
 
     private static final List<String> ON_BY_DEFAULT_KEYS = List.of(PatchSettings.HIDE_BROKER_UI,
             PatchSettings.HIDE_REFER_FRIEND, PatchSettings.HIDE_RATE_US, PatchSettings.HIDE_UPGRADE_PROMOTIONS,
-            PatchSettings.SKIP_CHART_TOUR, PatchSettings.REMOVE_RATING_PROMPT);
+            PatchSettings.SKIP_CHART_TOUR, PatchSettings.REMOVE_RATING_PROMPT, PatchSettings.SKIP_SIGN_UP);
 
     private final Context context = RuntimeEnvironment.getApplication();
 

@@ -157,7 +157,8 @@ public final class PatchesMenuAboutTest {
     @Test
     @Config(shadows = PromptPatchesApplied.class)
     public void promptsSectionListsItsSwitchesInOrder() {
-        List<String> expected = List.of("Prompts", "hideUpgradePromotions", "skipChartTour", "removeRatingPrompt");
+        List<String> expected = List.of("Prompts", "hideUpgradePromotions", "skipChartTour", "removeRatingPrompt",
+                "skipSignUp");
         List<String> texts = ViewTexts.texts(this.menu.createContent());
 
         texts.retainAll(expected);
@@ -170,7 +171,7 @@ public final class PatchesMenuAboutTest {
     public static final class PromptPatchesApplied {
 
         private static final List<String> APPLIED = List.of(AppliedPatches.HIDE_UPGRADE_PROMOTIONS,
-                AppliedPatches.SKIP_CHART_TOUR, AppliedPatches.REMOVE_RATING_PROMPT);
+                AppliedPatches.SKIP_CHART_TOUR, AppliedPatches.REMOVE_RATING_PROMPT, AppliedPatches.SKIP_SIGN_UP);
 
         @Implementation
         protected static String metadata(String key, boolean description) {
@@ -196,7 +197,7 @@ public final class PatchesMenuAboutTest {
 
         private static final List<String> LEFT_OUT = List.of(AppliedPatches.MATERIAL_YOU_COLORS,
                 AppliedPatches.SHOW_ULTIMATE_BADGE, AppliedPatches.HIDE_UPGRADE_PROMOTIONS,
-                AppliedPatches.SKIP_CHART_TOUR, AppliedPatches.REMOVE_RATING_PROMPT);
+                AppliedPatches.SKIP_CHART_TOUR, AppliedPatches.REMOVE_RATING_PROMPT, AppliedPatches.SKIP_SIGN_UP);
 
         @Implementation
         protected static String metadata(String key, boolean description) {

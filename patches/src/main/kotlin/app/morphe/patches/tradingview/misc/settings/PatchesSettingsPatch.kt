@@ -61,6 +61,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_tradingview_ic_start_tab.xml",
     "hx_tradingview_ic_promotions.xml",
     "hx_tradingview_ic_rating_prompt.xml",
+    "hx_tradingview_ic_sign_up.xml",
     "hx_tradingview_ic_tour.xml",
 )
 
