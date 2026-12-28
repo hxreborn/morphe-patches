@@ -37,20 +37,24 @@ enum PatchToggle implements PatchSwitch {
                     + "A notification shows the stop time plus Stop now and Add 10 min."),
     RECEIVED_NOTIFICATION(AppliedPatches.RECEIVED_FILES_NOTIFICATION, PatchSettings.RECEIVED_NOTIFICATION,
             "hx_localsend_ic_notification", "Shows a notification when a file arrives while LocalSend is closed."),
-    KEEP_OPEN_FILE_PROMPT(AppliedPatches.KEEP_OPEN_FILE_PROMPT, PatchSettings.KEEP_OPEN_FILE_PROMPT,
-            "hx_localsend_ic_pin", "Keeps the Open file prompt on screen after a Quick Save until you close it.");
+    REPLACE_EXISTING_FILES(AppliedPatches.REPLACE_EXISTING_FILES, PatchSettings.KEEP_BOTH_FILES,
+            "hx_localsend_ic_file_copy", "Saves a received file over a file with the same name"),
+    KEEP_OPEN_FILE_PROMPT(AppliedPatches.KEEP_OPEN_FILE_PROMPT, PatchSettings.OPEN_FILE_AUTO_CLOSE,
+            "hx_localsend_ic_pin", "Keeps the Open file prompt on screen after a Quick Save until you close it."),
+    KEEP_SCREEN_ON(AppliedPatches.KEEP_SCREEN_ON, PatchSettings.STOCK_SCREEN_TIMEOUT, "hx_localsend_ic_light_mode",
+            "Keeps the screen on while LocalSend sends or receives files");
 
     private final String patchKey;
 
-    private final String preferenceKey;
+    private final String settingName;
 
     private final String iconName;
 
     private final String description;
 
-    PatchToggle(String patchKey, String preferenceKey, String iconName, String description) {
+    PatchToggle(String patchKey, String settingName, String iconName, String description) {
         this.patchKey = patchKey;
-        this.preferenceKey = preferenceKey;
+        this.settingName = settingName;
         this.iconName = iconName;
         this.description = description;
     }
@@ -77,7 +81,7 @@ enum PatchToggle implements PatchSwitch {
 
     @Override
     public String key() {
-        return this.preferenceKey;
+        return this.settingName;
     }
 
     @Override
@@ -87,27 +91,30 @@ enum PatchToggle implements PatchSwitch {
 
     @Override
     public boolean isEnabled(Context context) {
-        if (this == RECEIVE_IN_BACKGROUND) {
-            return PatchSettings.receiveInBackground(context);
-        }
-        if (this == RECEIVED_NOTIFICATION) {
-            return PatchSettings.receivedNotification(context);
-        }
-        return PatchSettings.keepOpenFilePrompt(context);
+        return switch (this) {
+            case RECEIVE_IN_BACKGROUND -> PatchSettings.receiveInBackground(context);
+            case RECEIVED_NOTIFICATION -> PatchSettings.receivedNotification(context);
+            case REPLACE_EXISTING_FILES, KEEP_OPEN_FILE_PROMPT, KEEP_SCREEN_ON ->
+                isApplied() && !PatchSettings.usesStockBehavior(context, this.settingName);
+        };
     }
 
     @Override
     public boolean save(Context context, boolean enabled) {
-        if (this == KEEP_OPEN_FILE_PROMPT) {
-            return PatchSettings.setKeepOpenFilePrompt(context, enabled);
+        return switch (this) {
+            case RECEIVE_IN_BACKGROUND -> saveReceiveInBackground(context, enabled);
+            case RECEIVED_NOTIFICATION -> PatchSettings.setEnabled(context, this.settingName, enabled);
+            case REPLACE_EXISTING_FILES, KEEP_OPEN_FILE_PROMPT, KEEP_SCREEN_ON ->
+                PatchSettings.setStockBehavior(context, this.settingName, !enabled);
+        };
+    }
+
+    private boolean saveReceiveInBackground(Context context, boolean enabled) {
+        boolean saved = PatchSettings.setEnabled(context, this.settingName, enabled);
+        if (!enabled && ReceiveService.isRunning()) {
+            ReceiveService.stop(context);
         }
-        boolean saved = PatchSettings.setEnabled(context, this.preferenceKey, enabled);
-        if (this == RECEIVE_IN_BACKGROUND) {
-            if (!enabled && ReceiveService.isRunning()) {
-                ReceiveService.stop(context);
-            }
-            ReceiveTileService.refresh();
-        }
+        ReceiveTileService.refresh();
         return saved;
     }
 

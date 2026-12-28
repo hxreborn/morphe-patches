@@ -49,11 +49,16 @@ public final class PatchSettings {
 
     public static final String SEND_CLIPBOARD_SHORTCUT = "send_clipboard_shortcut";
 
-    public static final String KEEP_OPEN_FILE_PROMPT = "keep_open_file_prompt";
+    public static final String OPEN_FILE_AUTO_CLOSE = "hx_localsend_open_file_auto_close";
+
+    public static final String KEEP_BOTH_FILES = "hx_localsend_keep_both_files";
+
+    public static final String STOCK_SCREEN_TIMEOUT = "hx_localsend_stock_screen_timeout";
 
     public static final int DEFAULT_SESSION_MINUTES = 10;
 
-    private static final String OPEN_FILE_AUTO_CLOSE_FILE = "hx_localsend_open_file_auto_close";
+    private static final List<String> STOCK_SETTINGS = Collections
+        .unmodifiableList(Arrays.asList(OPEN_FILE_AUTO_CLOSE, KEEP_BOTH_FILES, STOCK_SCREEN_TIMEOUT));
 
     private static final List<Integer> SESSION_MINUTES_CHOICES = Collections
         .unmodifiableList(Arrays.asList(5, DEFAULT_SESSION_MINUTES, 30, 60));
@@ -90,21 +95,19 @@ public final class PatchSettings {
                 && isEnabled(context, SEND_CLIPBOARD_SHORTCUT);
     }
 
-    public static boolean keepOpenFilePrompt(Context context) {
-        return AppliedPatches.isApplied(AppliedPatches.KEEP_OPEN_FILE_PROMPT)
-                && !openFileAutoCloseFile(context).exists();
+    public static boolean usesStockBehavior(Context context, String stockSetting) {
+        return stockSettingFile(context, stockSetting).exists();
     }
 
-    public static boolean setKeepOpenFilePrompt(Context context, boolean enabled) {
-        File autoClose = openFileAutoCloseFile(context);
+    public static boolean setStockBehavior(Context context, String stockSetting, boolean stock) {
+        File file = stockSettingFile(context, stockSetting);
         try {
-            if (enabled ? (!autoClose.exists() || autoClose.delete())
-                    : (autoClose.exists() || autoClose.createNewFile())) {
+            if (file.exists() == stock || (stock ? file.createNewFile() : file.delete())) {
                 return true;
             }
-            Log.e(LOG_TAG, "Open file prompt setting could not be saved");
+            Log.e(LOG_TAG, "Patch setting could not be saved: " + stockSetting);
         } catch (IOException ex) {
-            Log.e(LOG_TAG, "Open file prompt setting could not be saved", ex);
+            Log.e(LOG_TAG, "Patch setting could not be saved: " + stockSetting, ex);
         }
         return false;
     }
@@ -123,8 +126,10 @@ public final class PatchSettings {
 
     @SuppressLint("ApplySharedPref")
     public static boolean resetToDefaults(Context context) {
-        setKeepOpenFilePrompt(context, true);
         boolean saved = preferences(context).edit().clear().commit();
+        for (String stockSetting : STOCK_SETTINGS) {
+            saved &= setStockBehavior(context, stockSetting, false);
+        }
         if (!saved) {
             Log.e(LOG_TAG, "Patch settings reset could not be saved");
         }
@@ -140,8 +145,8 @@ public final class PatchSettings {
         return saved;
     }
 
-    private static File openFileAutoCloseFile(Context context) {
-        return new File(context.getFilesDir(), OPEN_FILE_AUTO_CLOSE_FILE);
+    private static File stockSettingFile(Context context, String stockSetting) {
+        return new File(context.getFilesDir(), stockSetting);
     }
 
     private static SharedPreferences preferences(Context context) {
