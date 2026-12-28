@@ -151,7 +151,7 @@ public final class PatchSettings {
             LOCAL_API_KEY, LOCAL_API_OWNED_SESSIONS);
 
     private static final Set<String> OFF_BY_DEFAULT = Collections
-        .unmodifiableSet(new HashSet<>(Arrays.asList(SPIN_HOME_WHALE, TEXT_WAVE)));
+        .unmodifiableSet(new HashSet<>(Arrays.asList(SPIN_HOME_WHALE, TEXT_WAVE, BACKGROUND_REPLIES)));
 
     private static volatile SharedPreferences preferences;
 

@@ -518,6 +518,16 @@ public final class PatchSettingsTest {
         Assert.assertTrue(PatchSettings.spinHomeWhale());
     }
 
+    @Test
+    @Config(shadows = AppliedEveryPatch.class)
+    public void keepBackgroundRepliesOffUntilTheSwitchIsTurnedOn() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.backgroundReplies());
+        PatchSettings.setEnabled(PatchSettings.BACKGROUND_REPLIES, true);
+        Assert.assertTrue(PatchSettings.backgroundReplies());
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedEveryPatch {
