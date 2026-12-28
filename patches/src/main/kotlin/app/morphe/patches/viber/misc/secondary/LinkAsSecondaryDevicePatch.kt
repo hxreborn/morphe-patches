@@ -60,8 +60,11 @@ val linkAsSecondaryDevicePatch: Patch = patch(
 
     execute {
         markPatchApplied("linkAsSecondaryDevice", linkAsSecondaryDevicePatch)
-        val activation = if (linkWithoutCloneApp == true) "activateAsSecondary" else "activateCloneAsSecondary"
-        val activateAsSecondaryCall = "$VIBER_SETTINGS_CLASS->$activation(Z)Z"
+        val activateAsSecondaryCall = if (linkWithoutCloneApp == true) {
+            "$VIBER_SETTINGS_CLASS->activateAsSecondary(Z)Z"
+        } else {
+            "$VIBER_SETTINGS_CLASS->activateCloneAsSecondary(Z)Z"
+        }
         val secondaryDefault = SecondaryModeDefaultFingerprint.match()
         val (tabletCall, defaultTabletResult) = secondaryDefault.instructionMatches
         val tabletCheck = tabletCall.instruction.getReference<MethodReference>()!!
