@@ -57,7 +57,7 @@ public final class CacheCleanup {
     }
 
     static boolean cleanIfDue(SharedPreferences preferences, File cacheDir, long now) {
-        int days = CacheAge.normalize(preferences.getInt(PatchSettings.CACHE_CLEANUP_DAYS, CacheAge.DEFAULT_DAYS));
+        int days = CacheAge.normalize(preferences.getInt(PatchSettings.CACHE_CLEANUP_DAYS, CacheAge.OFF));
         if (days == CacheAge.OFF || !CacheAge.due(now, preferences.getLong(PatchSettings.CACHE_LAST_CLEANUP, 0))) {
             return false;
         }

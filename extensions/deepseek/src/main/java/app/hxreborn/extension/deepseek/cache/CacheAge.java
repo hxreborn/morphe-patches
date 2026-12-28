@@ -30,9 +30,7 @@ final class CacheAge {
 
     static final int OFF = 0;
 
-    static final int DEFAULT_DAYS = 7;
-
-    static final List<Integer> CHOICES = Collections.unmodifiableList(Arrays.asList(OFF, 3, DEFAULT_DAYS, 30));
+    static final List<Integer> CHOICES = Collections.unmodifiableList(Arrays.asList(OFF, 3, 7, 30));
 
     private static final long DAY_MS = 24L * 60 * 60 * 1000;
 
@@ -40,7 +38,7 @@ final class CacheAge {
     }
 
     static int saved() {
-        return normalize(PatchSettings.integer(PatchSettings.CACHE_CLEANUP_DAYS, DEFAULT_DAYS));
+        return normalize(PatchSettings.integer(PatchSettings.CACHE_CLEANUP_DAYS, OFF));
     }
 
     static boolean save(int days) {
@@ -48,7 +46,7 @@ final class CacheAge {
     }
 
     static int normalize(int days) {
-        return CHOICES.contains(days) ? days : DEFAULT_DAYS;
+        return CHOICES.contains(days) ? days : OFF;
     }
 
     static boolean due(long now, long lastCleanup) {

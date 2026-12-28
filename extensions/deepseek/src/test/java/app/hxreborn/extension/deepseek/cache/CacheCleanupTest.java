@@ -66,7 +66,8 @@ public final class CacheCleanupTest {
     }
 
     @Test
-    public void cleanSevenDaysByDefault() throws IOException {
+    public void deleteOnlyFilesOlderThanTheChosenAge() throws IOException {
+        PatchSettings.setInteger(PatchSettings.CACHE_CLEANUP_DAYS, 7);
         File cache = this.temporary.newFolder("cache");
         File old = file(cache, "image_cache/a.0", NOW - 8 * DAY_MS);
         File fresh = file(cache, "image_cache/b.0", NOW - 6 * DAY_MS);
@@ -78,8 +79,7 @@ public final class CacheCleanupTest {
     }
 
     @Test
-    public void deleteNothingWhenOff() throws IOException {
-        PatchSettings.setInteger(PatchSettings.CACHE_CLEANUP_DAYS, CacheAge.OFF);
+    public void deleteNothingUntilAnAgeIsChosen() throws IOException {
         File cache = this.temporary.newFolder("cache");
         File old = file(cache, "image_cache/a.0", NOW - 90 * DAY_MS);
 
@@ -90,6 +90,7 @@ public final class CacheCleanupTest {
 
     @Test
     public void stampTheCleanupSoTheNextOneWaits() throws IOException {
+        PatchSettings.setInteger(PatchSettings.CACHE_CLEANUP_DAYS, 7);
         File cache = this.temporary.newFolder("cache");
 
         Assert.assertTrue(CacheCleanup.cleanIfDue(this.preferences, cache, NOW));
@@ -114,8 +115,8 @@ public final class CacheCleanupTest {
     }
 
     @Test
-    public void readSevenDaysUntilAChoiceIsSaved() {
-        Assert.assertEquals(CacheAge.DEFAULT_DAYS, CacheAge.saved());
+    public void readOffUntilAChoiceIsSaved() {
+        Assert.assertEquals(CacheAge.OFF, CacheAge.saved());
 
         Assert.assertTrue(CacheAge.save(30));
 
@@ -123,11 +124,11 @@ public final class CacheCleanupTest {
     }
 
     @Test
-    public void readSevenDaysAfterReset() {
-        CacheAge.save(CacheAge.OFF);
+    public void readOffAfterReset() {
+        CacheAge.save(30);
         PatchSettings.resetToDefaults();
 
-        Assert.assertEquals(CacheAge.DEFAULT_DAYS, CacheAge.saved());
+        Assert.assertEquals(CacheAge.OFF, CacheAge.saved());
     }
 
     private static File file(File root, String path, long modified) throws IOException {
