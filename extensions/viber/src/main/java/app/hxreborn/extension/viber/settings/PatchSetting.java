@@ -54,6 +54,7 @@ public enum PatchSetting implements PatchSwitch {
     RAISE_FOLDER_LIMIT(SettingSection.FOLDERS, "raiseFolderLimit", RestartPolicy.LIVE),
     HIDE_ADS(SettingSection.ADS, "hideAds", "Hide ads", RestartPolicy.LIVE),
     HIDE_PROMOTIONS(SettingSection.ADS, "hidePromotions", RestartPolicy.REQUIRED),
+    CHANGE_HEADER(SettingSection.NAVIGATION, "changeHeader", RestartPolicy.LIVE),
     HIDE_NAVIGATION_BUTTONS(SettingSection.NAVIGATION, "hideNavigationButtons", "Hide navigation buttons",
             RestartPolicy.REQUIRED),
     FLOATING_NAVIGATION_BAR(SettingSection.NAVIGATION, "floatingNavigationBar", RestartPolicy.ON_LEAVE),

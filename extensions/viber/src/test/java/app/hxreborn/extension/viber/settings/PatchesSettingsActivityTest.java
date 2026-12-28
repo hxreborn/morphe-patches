@@ -61,6 +61,8 @@ import app.hxreborn.extension.viber.chatbackup.BackupInterval;
 import app.hxreborn.extension.viber.chatbackup.BackupKeep;
 import app.hxreborn.extension.viber.folders.StartFolder;
 import app.hxreborn.extension.viber.folders.StartFolderTest;
+import app.hxreborn.extension.viber.header.HeaderLogo;
+import app.hxreborn.extension.viber.header.HeaderTitleTest;
 import app.hxreborn.extension.viber.navigation.NavigationBarMenu;
 
 @RunWith(RobolectricTestRunner.class)
@@ -120,10 +122,10 @@ public final class PatchesSettingsActivityTest {
                 "Injected disappearing media title", "Injected business name", "Mute business chats",
                 "Ignore accents in contact search", "Snooze chats forever", "Mute reaction sound",
                 "Injected folder title", "Injected foldered groups title", "Injected start folder title",
-                "Injected folder limit title", "Hide ads", "Injected promotions title", "Hide navigation buttons",
-                "Floating navigation bar", "Hide More screen items", "Injected online status title",
-                "Injected media privacy title", "Disable analytics", "Injected secondary device title",
-                PLUS_TITLE), titles);
+                "Injected folder limit title", "Hide ads", "Injected promotions title", "Change header",
+                "Hide navigation buttons", "Floating navigation bar", "Hide More screen items",
+                "Injected online status title", "Injected media privacy title", "Disable analytics",
+                "Injected secondary device title", PLUS_TITLE), titles);
     }
 
     @Test
@@ -533,6 +535,23 @@ public final class PatchesSettingsActivityTest {
         Assert.assertNotEquals(RESTART_TITLE, latestDialogTitle());
     }
 
+    @Test
+    @Config(shadows = { EveryPatchApplied.class, HeaderTitleTest.HostImages.class })
+    public void saveChosenHeaderWithoutRestartPrompt() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchesSettingsActivity activity = openSection("Navigation");
+        clickableParent(findText(activity.getWindow().getDecorView(), "Change header")).performClick();
+        Assert.assertTrue(textsOf(activity).contains("Changes the logo in the top bar"));
+        AlertDialog picker = (AlertDialog) ShadowDialog.getLatestDialog();
+        Assert.assertEquals(HeaderLogo.VIBER.ordinal(), picker.getListView().getCheckedItemPosition());
+
+        picker.getListView().performItemClick(null, HeaderLogo.ICON_ONLY.ordinal(), HeaderLogo.ICON_ONLY.ordinal());
+
+        Assert.assertEquals(HeaderLogo.ICON_ONLY, PatchSettings.headerLogo());
+        Assert.assertNotEquals(RESTART_TITLE, latestDialogTitle());
+        Assert.assertTrue(textsOf(activity).contains("Icon only"));
+    }
+
     @SuppressWarnings("resource")
     private static PatchesSettingsActivity openSection(String title) {
         Settings.Global.putFloat(RuntimeEnvironment.getApplication().getContentResolver(),
@@ -747,6 +766,8 @@ public final class PatchesSettingsActivityTest {
                     return description ? "Injected hideAds description." : "Hide ads";
                 case "hideMoreItems":
                     return description ? "Injected hideMoreItems description." : "Hide More screen items";
+                case "changeHeader":
+                    return description ? "Injected changeHeader description." : "Change header";
                 case "hideNavigationButtons":
                     return description ? "Injected hideNavigationButtons description." : "Hide navigation buttons";
                 case "floatingNavigationBar":

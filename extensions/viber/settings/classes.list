@@ -14,6 +14,10 @@ app/hxreborn/extension/viber/settings/SettingsRows
 app/hxreborn/extension/viber/settings/SettingsStyle
 app/hxreborn/extension/viber/settings/SettingsStyle$1
 app/hxreborn/extension/viber/folders/StartFolder
+app/hxreborn/extension/viber/header/HeaderImage
+app/hxreborn/extension/viber/header/HeaderImage$1
+app/hxreborn/extension/viber/header/HeaderLogo
+app/hxreborn/extension/viber/header/HeaderTitle
 app/hxreborn/extension/viber/chatbackup/AutoBackupResult
 app/hxreborn/extension/viber/chatbackup/BackupFolderLabel
 app/hxreborn/extension/viber/chatbackup/BackupFolderUsage

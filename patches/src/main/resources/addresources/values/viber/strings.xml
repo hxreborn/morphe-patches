@@ -37,6 +37,7 @@
   <string name="hx_patch_name_hide_image_remix">Hide image remix</string>
   <string name="hx_patch_name_hide_more_screen_items">Hide More screen items</string>
   <string name="hx_patch_name_hide_navigation_buttons">Hide navigation buttons</string>
+  <string name="hx_patch_name_change_header">Change header</string>
   <string name="hx_patch_name_hide_polish_message">Hide Polish message</string>
   <string name="hx_patch_name_hide_viber_dating">Hide Viber Dating</string>
   <string name="hx_patch_name_hide_viber_out_and_channel_promotions">Hide Viber Out and channel promotions</string>
@@ -81,6 +82,7 @@
   <string name="hx_patch_description_hide_foldered_groups">Hides groups and communities in your folders from the All tab</string>
   <string name="hx_patch_description_hide_image_remix">Hides Remix actions and the Remix introduction popup on images.</string>
   <string name="hx_patch_description_hide_navigation_buttons">Hides the chosen tabs from the bottom bar.</string>
+  <string name="hx_patch_description_change_header">Replaces the Rakuten Viber logo in the top bar with the word Viber. The patches menu also offers the Viber icon with or without the word, and the original logo.</string>
   <string name="hx_patch_description_ignore_accents_in_contact_search">Matches accented contact names when the search has no accents.</string>
   <string name="hx_patch_description_keep_deleted_messages">Keeps incoming messages the sender deleted for everyone and marks them as deleted. Wins over Remove deleted message notices for those messages.</string>
   <string name="hx_patch_description_keep_edit_history">Keeps earlier versions of messages that you or other people edit and adds Edit history to the message menu. Saves the versions on this device, outside Viber backups.</string>
@@ -148,12 +150,16 @@
   <string name="hx_viber_tab_marketplace">Marketplace</string>
   <string name="hx_viber_tab_pay">Pay</string>
   <string name="hx_viber_tab_shortica">Shortica</string>
+  <string name="hx_viber_header_viber">Viber</string>
+  <string name="hx_viber_header_viber_with_icon">Viber with icon</string>
+  <string name="hx_viber_header_icon_only">Icon only</string>
+  <string name="hx_viber_header_original">Original</string>
   <string name="hx_viber_unfiled_empty_title">No unfiled chats</string>
   <string name="hx_viber_unfiled_empty_subtitle">Chats in your folders appear in All.</string>
   <string name="hx_viber_section_summary_chats">Deleted messages, backups, AI, business chats</string>
   <string name="hx_viber_section_summary_folders">Start folder, unfiled chats, folder limit</string>
   <string name="hx_viber_section_summary_ads">Ads, Viber Out and channel promotions</string>
-  <string name="hx_viber_section_summary_navigation">Bottom tabs, floating bar, More screen</string>
+  <string name="hx_viber_section_summary_navigation">Header, bottom tabs, More screen</string>
   <string name="hx_viber_section_summary_privacy">Online status, media, analytics</string>
   <string name="hx_viber_section_summary_app">Linked devices, Viber Plus</string>
   <string name="hx_patch_summary_remove_deleted_message_notices">Deleted messages leave no notice in chats</string>
@@ -165,5 +171,6 @@
   <string name="hx_patch_summary_snooze_chats_forever">Keeps snoozed groups and communities muted</string>
   <string name="hx_patch_summary_hide_viber_out_and_channel_promotions">Hides Viber Out banners and channel suggestions</string>
   <string name="hx_patch_summary_floating_navigation_bar">Shows the bottom tabs in a floating bar over the page</string>
+  <string name="hx_patch_summary_change_header">Changes the logo in the top bar</string>
   <string name="hx_patch_summary_disable_analytics">Stops Viber and its trackers from sending usage data</string>
 </resources>

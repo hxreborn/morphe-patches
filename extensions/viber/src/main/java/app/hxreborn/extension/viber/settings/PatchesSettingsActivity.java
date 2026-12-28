@@ -50,6 +50,8 @@ import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 import app.hxreborn.extension.viber.PatchSettings;
 import app.hxreborn.extension.viber.chatbackup.BackupFolderUsage;
 import app.hxreborn.extension.viber.folders.StartFolder;
+import app.hxreborn.extension.viber.header.HeaderLogo;
+import app.hxreborn.extension.viber.header.HeaderTitle;
 
 @SuppressLint("SetTextI18n")
 @SuppressWarnings("unused")
@@ -160,6 +162,15 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                         (change) -> showStartFolderSelection(setting, change));
                 this.rows.showAsDefault(startFolder, PatchSettings.startFolder().isEmpty());
                 break;
+            case CHANGE_HEADER:
+                HeaderLogo logo = PatchSettings.headerLogo();
+                TextView header = this.rows.choiceRow(card, setting.iconName(), setting.title(this),
+                        MenuStrings.text(this, "hx_patch_summary_change_header", "Changes the logo in the top bar"),
+                        logo.label(this),
+                        setting(PatchSettings.HEADER_LOGO, setting.restartPolicy(), PatchSettings::headerLogo),
+                        (change) -> showHeaderSelection(setting, change));
+                this.rows.showAsDefault(header, logo == HeaderLogo.VIBER);
+                break;
             case FLOATING_NAVIGATION_BAR:
                 View floatingBar = cards.addSwitch(setting.section, setting);
                 addNavigationBarRow(this, card, floatingBar);
@@ -246,6 +257,21 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             .setSingleChoiceItems(names, StartFolder.savedFolderIndexOrAll(), (dialog, index) -> {
                 String folderId = StartFolder.folderId(choices.get(index));
                 PatchSettings.setStartFolder(folderId);
+                dialog.dismiss();
+                applyChoice(change);
+            })
+            .setNegativeButton(MenuStrings.text(this, "hx_menu_cancel", "Cancel"), null));
+    }
+
+    private void showHeaderSelection(PatchSetting setting, RestartSetting change) {
+        HeaderLogo[] logos = HeaderLogo.values();
+        CharSequence[] previews = new CharSequence[logos.length];
+        for (int index = 0; index < logos.length; index++) {
+            previews[index] = HeaderTitle.create(this, logos[index], logos[index].label(this), this.style.primaryText);
+        }
+        showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(setting.title(this))
+            .setSingleChoiceItems(previews, PatchSettings.headerLogo().ordinal(), (dialog, index) -> {
+                PatchSettings.setHeaderLogo(logos[index]);
                 dialog.dismiss();
                 applyChoice(change);
             })

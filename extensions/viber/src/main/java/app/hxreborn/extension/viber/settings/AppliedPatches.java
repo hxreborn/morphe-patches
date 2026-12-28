@@ -27,7 +27,7 @@ public final class AppliedPatches {
 
     private static final List<String> KEYS = List.of("removeListGaps", "removeTypingPrivacyBanner", "disableAiFeatures",
             "removeChatPayments", "removeDeletedMessageNotices", "keepDeletedMessages", "hideImageRemix", "hideAds",
-            "hidePromotions", "hideMoreItems", "hideNavigationButtons", "startFolder", "unfiledChats",
+            "hidePromotions", "hideMoreItems", "changeHeader", "hideNavigationButtons", "startFolder", "unfiledChats",
             "hideFolderedGroups", "raiseFolderLimit", "disappearingMediaPrivacy", "saveDisappearingMedia",
             "filterBusinessChats", "muteBusinessChats", "ignoreAccentsInContactSearch", "snoozeChatsForever",
             "muteReactionSound",

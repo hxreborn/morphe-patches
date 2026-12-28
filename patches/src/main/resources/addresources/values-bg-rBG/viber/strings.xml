@@ -37,6 +37,7 @@
   <string name="hx_patch_name_hide_more_screen_items">Скриване на елементи от екрана Още</string>
   <string name="hx_patch_name_floating_navigation_bar">Плаваща лента за навигация</string>
   <string name="hx_patch_name_hide_navigation_buttons">Скриване на бутоните за навигация</string>
+  <string name="hx_patch_name_change_header">Смяна на логото</string>
   <string name="hx_patch_name_hide_polish_message">Скриване на AI изглаждането на съобщения</string>
   <string name="hx_patch_name_hide_viber_dating">Скриване на Viber Dating</string>
   <string name="hx_patch_name_hide_viber_out_and_channel_promotions">Скриване на рекламите за Viber Out и канали</string>
@@ -81,6 +82,7 @@
   <string name="hx_patch_description_hide_image_remix">Скрива действията Remix и въвеждащия прозорец на Remix при изображенията.</string>
   <string name="hx_patch_description_floating_navigation_bar">Показва долните раздели в плаваща лента над страницата, като Liquid glass или Material 3. Замъгляването на стъклото изисква Android 12 или по-нова версия, а стъклената леща изисква Android 13 или по-нова версия.</string>
   <string name="hx_patch_description_hide_navigation_buttons">Скрива избраните раздели от долната лента.</string>
+  <string name="hx_patch_description_change_header">Заменя логото Rakuten Viber в горната лента с думата Viber. В менюто с пачове може да изберете и иконата на Viber със или без думата, както и оригиналното лого.</string>
   <string name="hx_patch_description_ignore_accents_in_contact_search">Намира контакти с ударения или диакритика в името, когато търсенето е без тях.</string>
   <string name="hx_patch_description_keep_deleted_messages">Запазва входящите съобщения, които подателят е изтрил за всички, и ги маркира като изтрити. За тези съобщения има предимство пред \"Премахване на бележките за изтрити съобщения\".</string>
   <string name="hx_patch_description_keep_edit_history">Запазва по-ранните версии на съобщенията, които ти или други хора редактирате, и добавя \"История на редакциите\" в менюто на съобщението. Пази версиите на това устройство, извън резервните копия на Viber.</string>
@@ -148,12 +150,16 @@
   <string name="hx_viber_tab_marketplace">Пазар</string>
   <string name="hx_viber_tab_pay">Pay</string>
   <string name="hx_viber_tab_shortica">Shortica</string>
+  <string name="hx_viber_header_viber">Viber</string>
+  <string name="hx_viber_header_viber_with_icon">Viber с икона</string>
+  <string name="hx_viber_header_icon_only">Само икона</string>
+  <string name="hx_viber_header_original">Оригинално</string>
   <string name="hx_viber_unfiled_empty_title">Няма чатове извън папки</string>
   <string name="hx_viber_unfiled_empty_subtitle">Чатовете от папките ти се показват във Всички.</string>
   <string name="hx_viber_section_summary_chats">Изтрити съобщения, архиви, ИИ, бизнес чатове</string>
   <string name="hx_viber_section_summary_folders">Начална папка, чатове без папка, лимит на папките</string>
   <string name="hx_viber_section_summary_ads">Реклами, промоции на Viber Out и канали</string>
-  <string name="hx_viber_section_summary_navigation">Долни раздели, плаваща лента, екран \"Още\"</string>
+  <string name="hx_viber_section_summary_navigation">Лого, долни раздели, екран \"Още\"</string>
   <string name="hx_viber_section_summary_privacy">Онлайн статус, медия, анализи</string>
   <string name="hx_viber_section_summary_app">Свързани устройства, Viber Plus</string>
   <string name="hx_patch_summary_remove_deleted_message_notices">Изтритите съобщения не оставят следа в чатовете</string>
@@ -165,5 +171,6 @@
   <string name="hx_patch_summary_snooze_chats_forever">Държи отложените групи и общности без звук</string>
   <string name="hx_patch_summary_hide_viber_out_and_channel_promotions">Скрива банерите на Viber Out и предложенията за канали</string>
   <string name="hx_patch_summary_floating_navigation_bar">Показва долните раздели в плаваща лента над страницата</string>
+  <string name="hx_patch_summary_change_header">Сменя логото в горната лента</string>
   <string name="hx_patch_summary_disable_analytics">Спира Viber и тракерите му да изпращат данни за употреба</string>
 </resources>

@@ -28,7 +28,7 @@ enum SettingSection implements SettingsSection {
     CHATS("Chats", "Deleted messages, backups, AI, business chats", "select_business_chats"),
     FOLDERS("Folders", "Start folder, unfiled chats, folder limit", "raise_folder_limit"),
     ADS("Ads", "Ads, Viber Out and channel promotions", "hide_ads"),
-    NAVIGATION("Navigation", "Bottom tabs, floating bar, More screen", "hide_navigation_buttons"),
+    NAVIGATION("Navigation", "Header, bottom tabs, More screen", "hide_navigation_buttons"),
     PRIVACY("Privacy", "Online status, media, analytics", "disable_analytics"),
     APP("App", "Linked devices, Viber Plus", "tune");
 
