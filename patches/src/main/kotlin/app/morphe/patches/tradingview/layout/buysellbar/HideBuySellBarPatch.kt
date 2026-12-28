@@ -24,8 +24,8 @@ private const val HIDE_BUY_SELL_BAR_KEY = "hide_buy_sell_bar"
 @Suppress("unused")
 val hideBuySellBarPatch: Patch = patch(
     name = "Hide Buy and Sell bar",
-    description = "Hides the Buy and Sell bar below the chart until you prepare an order. Needs TradingView 1.20.87.2.",
-    default = false,
+    description = "Hides the Buy and Sell bar below the chart until you prepare an order. Needs TradingView 1.20.87.2. " +
+        "Starts after you turn it on in the Patches menu.",
 ) {
     compatibleWith(AppCompatibilities.TRADINGVIEW)
     dependsOn(patchesSettingsPatch)
