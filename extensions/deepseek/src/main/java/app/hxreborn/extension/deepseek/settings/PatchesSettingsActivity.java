@@ -297,6 +297,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private static void applyLocalApiSettings() {
     }
 
+    static void selectLaunchScreen(Activity activity) {
+    }
+
     private static void addCustomGreetingRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
     }
 
@@ -389,6 +392,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     protected boolean resetToDefaults() {
         boolean saved = PatchSettings.resetToDefaults();
         if (saved) {
+            selectLaunchScreen(this);
             deleteAssistantAvatarPicture(this);
         }
         if (saved && AppliedPatches.isApplied(AppliedPatches.CHAT_WALLPAPER)) {

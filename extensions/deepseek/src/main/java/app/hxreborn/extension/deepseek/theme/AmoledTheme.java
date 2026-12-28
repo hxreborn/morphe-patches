@@ -20,6 +20,10 @@
  */
 package app.hxreborn.extension.deepseek.theme;
 
+import android.app.Activity;
+import android.content.res.Resources;
+import android.os.Build;
+
 import app.hxreborn.extension.deepseek.PatchSettings;
 
 @SuppressWarnings("unused")
@@ -32,6 +36,17 @@ public final class AmoledTheme {
 
     public static long background(long color) {
         return PatchSettings.amoledTheme() ? COMPOSE_BLACK : color;
+    }
+
+    public static void selectLaunchScreen(Activity activity) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            activity.getSplashScreen()
+                .setSplashScreenTheme(PatchSettings.amoledTheme() ? Resources.ID_NULL : stockSplashStyle());
+        }
+    }
+
+    private static int stockSplashStyle() {
+        return 0;
     }
 
 }

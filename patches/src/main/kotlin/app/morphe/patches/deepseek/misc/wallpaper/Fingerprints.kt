@@ -133,10 +133,3 @@ internal object ChatDrawerContentFingerprint : Fingerprint(
         composableKey(0x8930e7d),
     ),
 )
-
-internal object MainActivityCreateFingerprint : Fingerprint(
-    definingClass = "Lcom/deepseek/chat/MainActivity;",
-    name = "onCreate",
-    parameters = listOf("Landroid/os/Bundle;"),
-    returnType = "V",
-)
