@@ -8,7 +8,9 @@
 package app.morphe.patches.ringtonemaker.misc.premium
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -41,4 +43,14 @@ internal fun purchaseScreenFingerprint(baseType: String) = Fingerprint(
     returnType = "V",
     parameters = listOf("Landroid/os/Bundle;"),
     custom = { _, classDef -> classDef.superclass == baseType },
+)
+
+internal object LoadConsentFormFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        methodCall(definingClass = "Lcom/google/android/ump/ConsentInformation;", name = "getConsentStatus"),
+        opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+        methodCall(definingClass = "Lcom/google/android/ump/UserMessagingPlatform;", name = "loadConsentForm"),
+    ),
 )
