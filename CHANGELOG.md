@@ -1,3 +1,42 @@
+## [1.115.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.115.0-dev.1...v1.115.0-dev.2) (2026-12-28)
+
+### Bug Fixes
+
+* **Albo - GmsCore support:** sign in with Google by default ([61d60c4](https://github.com/hxreborn/morphe-patches/commit/61d60c453275cc4dee474fb340acee4e1b8630a0))
+* **Chollometro, Dealabs, HotUKDeals, Mydealz, Pepper, Pepper NL, Pepper PL, Pepper SE, Preisjäger, PromoDescuentos:** Local keyword alerts: announce every new matching deal ([9d48e0a](https://github.com/hxreborn/morphe-patches/commit/9d48e0a04d86648e7a8f94e9e1b62dbf2f2997e2))
+* **ReadEra - Quotes and notes section:** match hyphens and accented caps ([f12f0e0](https://github.com/hxreborn/morphe-patches/commit/f12f0e0041e26278e26c1a7456ee86800ed3f9c5))
+* **ReadEra - Remove nags:** hide Premium rows in TTS and Backup ([7115c91](https://github.com/hxreborn/morphe-patches/commit/7115c91f09a77e0508b0a4f8148495b6c933bf08))
+
+### New Features
+
+* **1Weather:** add Hide rating and widget prompts patch ([e398dc3](https://github.com/hxreborn/morphe-patches/commit/e398dc36daca5c3d270a741cf4eebcb719b5abc9))
+* **Clip Studio Paint:** add Hide status bar patch ([5e85a48](https://github.com/hxreborn/morphe-patches/commit/5e85a48714b94eb6ee4bfbc33f14acc9ade18932))
+* **Duolingo - AMOLED dark theme:** add patches menu switch ([584691b](https://github.com/hxreborn/morphe-patches/commit/584691b89aac62b6c824e2158048819b6804aa1f))
+* **Duolingo - Disable forced update:** keep outdated versions usable ([e9def11](https://github.com/hxreborn/morphe-patches/commit/e9def11ec1232af0240f35728f33b710d8ba7336))
+* **Duolingo - Disable tracking:** add patches menu switch ([0af34e3](https://github.com/hxreborn/morphe-patches/commit/0af34e3768695321262073eebd16bcda000b43db))
+* **Duolingo - Hide navigation buttons:** remove chosen bottom bar tabs ([ea56eb5](https://github.com/hxreborn/morphe-patches/commit/ea56eb54c1ed7aca6a674c9328017238a1a3044d))
+* **Duolingo - Linear lesson progress:** add patches menu switch ([3dd4dec](https://github.com/hxreborn/morphe-patches/commit/3dd4decc8d61a1fb36b6ba7ac7fcdac39820f4b3))
+* **Duolingo - Mute character voices:** silence spoken lines in Math ([a402fdc](https://github.com/hxreborn/morphe-patches/commit/a402fdc1a6fbcd2c51510a73b188feac63f210e4))
+* **Duolingo - Patches menu:** list AMOLED theme and tracking patches ([7bd6b4d](https://github.com/hxreborn/morphe-patches/commit/7bd6b4d879bea9a72bc2eee88020d229a8e51e01))
+* **Duolingo - Prevent screenshot detection:** add patches menu switch ([2a3b5ba](https://github.com/hxreborn/morphe-patches/commit/2a3b5bae65153837c3bd1e9bb568316512e5fb99))
+* **Duolingo - Show keyboard button:** type word bank translations ([c444337](https://github.com/hxreborn/morphe-patches/commit/c444337e3cad52e866e65087236c4eb843191b4d))
+* **Duolingo - Skip after-lesson prompts:** remove ratings and surveys ([e229695](https://github.com/hxreborn/morphe-patches/commit/e229695a7b541d3038b746afabfe52f02aaae440))
+* **Duolingo - Skip collected puzzle pieces:** add patches menu switch ([4774d08](https://github.com/hxreborn/morphe-patches/commit/4774d08d1abf14730adf9e4122f1dac19325026c))
+* **FlipaClip:** add Disable long press eyedropper patch ([ffb7d7d](https://github.com/hxreborn/morphe-patches/commit/ffb7d7d43cad9cf0121e75e676342579aa5b86e5))
+* **Hindu Calendar:** add Show tithi names in month widget patch ([d5f3f20](https://github.com/hxreborn/morphe-patches/commit/d5f3f20c31ae1d235751a0dda74dfceeded9b72d))
+* **MovieBox TV - Unlock premium:** hide Premium offers on Home ([f3252cf](https://github.com/hxreborn/morphe-patches/commit/f3252cfd2fc9dfeacd9d2a85acb11c8f41ffe698))
+* **MovieBox TV:** add Search with system keyboard patch ([dce784f](https://github.com/hxreborn/morphe-patches/commit/dce784f9d3834b40fbafbdd8bd8d13990a0d3522))
+* **MovieBox TV:** add Skip sign-in prompt patch ([f0f6820](https://github.com/hxreborn/morphe-patches/commit/f0f6820f10a467c94ab23de4c7666d954e0a64af))
+* **Musicolet:** add Hide Queues tab patch ([fbc0811](https://github.com/hxreborn/morphe-patches/commit/fbc0811fb39492aa4f43c5d1021d9f61d1e1f329))
+* **OverPeak:** add Faster side quest progress patch ([dcc897e](https://github.com/hxreborn/morphe-patches/commit/dcc897ef4bd0d2a5521217b856216c911ffa6f50))
+* **Proton Mail:** add Always show entire message patch ([d42ffba](https://github.com/hxreborn/morphe-patches/commit/d42ffba2347d07d067bca3daea399dc5e51c1719))
+* **Proton VPN, Proton VPN (F-Droid):** add Hide real IP address patch ([ba702e6](https://github.com/hxreborn/morphe-patches/commit/ba702e65703ff3af7b073bf6ab09c3094679e49d))
+* **QR & Barcode Scanner:** add Quick Settings tile patch ([c6aa7c6](https://github.com/hxreborn/morphe-patches/commit/c6aa7c6ce690d5ad324ae3d1b89559abae33ccb6))
+* **ReadEra:** add Open only books and documents patch ([7dc7c9c](https://github.com/hxreborn/morphe-patches/commit/7dc7c9c328a99ace82b95fc3c1f73c79cf248e7b))
+* **Ridmik Keyboard:** add Disable space bar cursor control patch ([0a8d5c2](https://github.com/hxreborn/morphe-patches/commit/0a8d5c21951754153a88c6477fce189d34cd3bc1))
+* **Sygic:** add Remove unit switch prompts patch ([870d6b1](https://github.com/hxreborn/morphe-patches/commit/870d6b1adad189d72562e93c7dcfb4db254ccbd0))
+* **TradingView:** add Hide Buy and Sell bar patch ([8a0ba1c](https://github.com/hxreborn/morphe-patches/commit/8a0ba1c56a466e75b53e4f66109fbbbc9e76bdb8))
+
 ## [1.115.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.114.0...v1.115.0-dev.1) (2026-12-28)
 
 ### Bug Fixes

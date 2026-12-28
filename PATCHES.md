@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.115.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**950 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.115.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**969 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -19,6 +19,7 @@
 | <a id="1weather-hide-news-tab"></a>[**Hide News tab**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/news/HideNewsTabPatch.kt) | Hides the News tab from the bottom bar. News links open the Today screen. |
 | <a id="1weather-hide-shorts"></a>[**Hide Shorts**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/shorts/HideShortsPatch.kt) | Hides the 1Weather Shorts card from the Today screen. |
 | <a id="1weather-hide-skyla"></a>[**Hide Skyla**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/skyla/HideSkylaPatch.kt) | Hides the Skyla AI assistant, its prompts and the Summarize buttons. |
+| <a id="1weather-hide-rating-and-widget-prompts"></a>[**Hide rating and widget prompts**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/prompts/HideRatingAndWidgetPromptsPatch.kt) | Hides the rating dialog and the prompt to add a widget that appear when the app opens. |
 | <a id="1weather-hide-sponsored-stories-and-promos"></a>[**Hide sponsored stories and promos**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/sponsored/HideSponsoredStoriesPatch.kt) | Hides the sponsored stories feed and the promo card carousel from the Today screen. |
 | <a id="1weather-hide-wildfire-cards"></a>[**Hide wildfire cards**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/wildfires/HideWildfireCardsPatch.kt) | Hides the wildfire cards from the Today screen, even when a fire is close to you. Keeps official weather alerts. |
 | <a id="1weather-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/oneweather/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium and removes ads. |
@@ -995,6 +996,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="clip-studio-paint-hide-status-bar"></a>[**Hide status bar**](patches/src/main/kotlin/app/morphe/patches/clipstudiopaint/misc/statusbar/HideStatusBarPatch.kt) | Gives the canvas the space of the status bar. Swipe down from the top to see the bar for a moment. On phones with a camera cutout, only landscape gains space. |
 | <a id="clip-studio-paint-lower-android-requirement"></a>[**Lower Android requirement**](patches/src/main/kotlin/app/morphe/patches/clipstudiopaint/misc/compatibility/Android12SupportPatch.kt) | Lowers the minimum Android version to Android 12. |
 | <a id="clip-studio-paint-open-drawing-on-launch"></a>[**Open drawing on launch**](patches/src/main/kotlin/app/morphe/patches/clipstudiopaint/misc/launch/OpenDrawingOnLaunchPatch.kt) | Opens the selected Studio or Simple Mode workspace on launch. |
 | <a id="clip-studio-paint-skip-plan-selection"></a>[**Skip plan selection**](patches/src/main/kotlin/app/morphe/patches/clipstudiopaint/misc/launch/SkipPlanSelectionPatch.kt) | Opens the app in doodle mode without showing the plan selection screen. Log in from the home screen to use a plan. |
@@ -1348,12 +1350,16 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="duolingo-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="duolingo-disable-dynamic-app-icon"></a>[**Disable dynamic app icon**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/icon/DisableDynamicAppIconPatch.kt) | Keeps the default launcher icon. |
-| <a id="duolingo-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/tracking/DisableTrackingPatch.kt) | Stops Adjust, Sentry, Firebase Analytics and Facebook from collecting usage data and removes the advertising ID and install attribution permissions. |
+| <a id="duolingo-disable-forced-update"></a>[**Disable forced update**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/update/DisableForcedUpdatePatch.kt) | Replaces the screen that blocks an outdated app with a daily reminder. Features Duolingo drops for old versions can still fail. |
+| <a id="duolingo-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/tracking/DisableTrackingPatch.kt) | Stops analytics, crash reports and ad attribution. Covers Adjust, Sentry, Firebase Analytics and Facebook, and removes the advertising ID and install attribution permissions. |
 | <a id="duolingo-enable-debug-mode"></a>[**Enable debug mode**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/debug/EnableDebugModePatch.kt) | Shows the debug menu and debug button. Turn it on in the patches menu. |
-| <a id="duolingo-linear-lesson-progress"></a>[**Linear lesson progress**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/progress/LinearLessonProgressPatch.kt) | The lesson progress bar starts almost empty, and every correct answer moves it by the same amount. A mistake still moves it less, or moves it back. |
-| <a id="duolingo-prevent-screenshot-detection"></a>[**Prevent screenshot detection**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/screenshot/PreventScreenshotDetectionPatch.kt) | Screenshots save to the gallery while the lesson keeps going, with no Share this sentence sheet or detected screenshot notice. |
-| <a id="duolingo-skip-collected-puzzle-pieces"></a>[**Skip collected puzzle pieces**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/puzzle/SkipCollectedPuzzlePiecesPatch.kt) | Lesson rewards in avatar collection events give a puzzle piece you don't own yet. After you finish every puzzle, lessons award duplicates again. Pieces bought in the shop are unchanged. |
-| <a id="duolingo-skip-lesson-widget-promos"></a>[**Skip lesson widget promos**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/sessionend/SkipLessonWidgetPromosPatch.kt) | After a lesson, skips the screens that ask you to add a Duolingo widget to your home screen. XP, streak, streak goal and lesson complete screens are unchanged. |
+| <a id="duolingo-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/navigation/HideNavigationButtonsPatch.kt) | Removes Quests, Leagues, Feed, Shop or Super from the bottom bar. Choose them in the patches menu. |
+| <a id="duolingo-linear-lesson-progress"></a>[**Linear lesson progress**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/progress/LinearLessonProgressPatch.kt) | Moves the lesson progress bar by the same amount for every correct answer. The bar starts almost empty. A mistake still moves it less, or moves it back. |
+| <a id="duolingo-mute-character-voices"></a>[**Mute character voices**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/voice/MuteCharacterVoicesPatch.kt) | Mutes the characters in Math and Chess. Keeps the Math tutor, sound effects and language lesson voices. |
+| <a id="duolingo-prevent-screenshot-detection"></a>[**Prevent screenshot detection**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/screenshot/PreventScreenshotDetectionPatch.kt) | Keeps the lesson going when you take a screenshot. The screenshot saves to the gallery, with no Share this sentence sheet or detected screenshot notice. |
+| <a id="duolingo-show-keyboard-button"></a>[**Show keyboard button**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/keyboard/ShowKeyboardButtonPatch.kt) | Adds the keyboard button to word bank translations. They open with the keyboard or the word bank, whichever you picked last. |
+| <a id="duolingo-skip-after-lesson-prompts"></a>[**Skip after-lesson prompts**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/sessionend/SkipAfterLessonPromptsPatch.kt) | Skips the screens after a lesson that ask for a rating, a survey, friends, notifications, a reminder or a home screen widget, and the promos for other Duolingo features. XP, streak, quest, league and reward screens are unchanged. |
+| <a id="duolingo-skip-collected-puzzle-pieces"></a>[**Skip collected puzzle pieces**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/puzzle/SkipCollectedPuzzlePiecesPatch.kt) | Gives puzzle pieces you don't own yet after lessons. Works in avatar collection events. After you finish every puzzle, lessons award duplicates again. Pieces bought in the shop are unchanged. |
 | <a id="duolingo-unlimited-rampup-time"></a>[**Unlimited RampUp time**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/rampup/UnlimitedRampUpTimePatch.kt) | Holds the RampUp timer at one hour. |
 | <a id="duolingo-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/premium/UnlockPremiumPatch.kt) | Unlocks Super, removes ads and keeps energy full. Video calls do not work. |
 
@@ -1545,6 +1551,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="flipaclip-disable-long-press-eyedropper"></a>[**Disable long press eyedropper**](patches/src/main/kotlin/app/morphe/patches/flipaclip/drawing/DisableLongPressEyedropperPatch.kt) | Keeps drawing in your color when you press and hold or start a line slowly. The eyedropper button still works. |
 | <a id="flipaclip-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/flipaclip/misc/ads/RemoveAdsPatch.kt) | Removes fullscreen ads when opening projects. |
 | <a id="flipaclip-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/flipaclip/misc/premium/UnlockPremiumPatch.kt) | Unlocks paid editing tools and export options. Voice maker and Magic Cut are excluded. |
 
@@ -1782,6 +1789,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="hindu-calendar-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/hinducalendar/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data. |
 | <a id="hindu-calendar-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/hinducalendar/ads/HideAdsPatch.kt) | Removes banner and interstitial ads and the Remove Ads menu item. |
+| <a id="hindu-calendar-show-tithi-names-in-month-widget"></a>[**Show tithi names in month widget**](patches/src/main/kotlin/app/morphe/patches/hinducalendar/widget/ShowTithiNamesPatch.kt) | Shows the name of each tithi in the month widget instead of its number. Keeps the number when the widget is too narrow for the names. |
 
 ---
 
@@ -2539,7 +2547,9 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="moviebox-tv-fix-region-selection"></a>[**Fix region selection**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/region/FixRegionSelectionPatch.kt) | Makes a new Region setting show its titles without a restart, also on devices with a SIM card. |
 | <a id="moviebox-tv-prefer-highest-resolution"></a>[**Prefer highest resolution**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/quality/PreferHighestResolutionPatch.kt) | Starts videos at the highest available quality until you pick one in the player. |
 | <a id="moviebox-tv-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/ads/RemoveAdsPatch.kt) | Removes ads. |
-| <a id="moviebox-tv-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/premium/UnlockPremiumPatch.kt) | Unlocks full-length playback and VIP titles, and removes region blocks. |
+| <a id="moviebox-tv-search-with-system-keyboard"></a>[**Search with system keyboard**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/search/SystemKeyboardSearchPatch.kt) | Opens the device's keyboard when you press OK on the search box. The on-screen letters still work. |
+| <a id="moviebox-tv-skip-sign-in-prompt"></a>[**Skip sign-in prompt**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/signin/SkipSignInPromptPatch.kt) | Opens Settings without the sign-in window. The Log in button still opens it. |
+| <a id="moviebox-tv-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/premium/UnlockPremiumPatch.kt) | Unlocks full-length playback and VIP titles, and removes region blocks and the Premium button, card and promo banner on Home. |
 
 ---
 
@@ -2572,6 +2582,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="musicolet-hide-queues-tab"></a>[**Hide Queues tab**](patches/src/main/kotlin/app/morphe/patches/musicolet/layout/navigation/HideQueuesTabPatch.kt) | Lets you turn off the Queues tab in the app's Arrange tabs setting. You can still open queues from the widget and notification. |
 | <a id="musicolet-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/musicolet/misc/premium/UnlockPremiumPatch.kt) | Unlocks Pro features. |
 
 ---
@@ -3013,6 +3024,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="overpeak-faster-side-quest-progress"></a>[**Faster side quest progress**](patches/src/main/kotlin/app/morphe/patches/overpeak/misc/quests/FasterSideQuestProgressPatch.kt) | Each side quest fills at least 20% of the bar that unlocks the next story mission. Can be set to 35%, 50% or 100%.<br><sub>Options: Gain per side quest</sub> |
 | <a id="overpeak-max-skills"></a>[**Max skills**](patches/src/main/kotlin/app/morphe/patches/overpeak/misc/skills/MaxSkillsPatch.kt) | Unlocks every skill at its highest level. |
 | <a id="overpeak-play-offline"></a>[**Play offline**](patches/src/main/kotlin/app/morphe/patches/overpeak/misc/offline/PlayOfflinePatch.kt) | Starts and plays the game without an internet connection. |
 | <a id="overpeak-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/overpeak/misc/ads/RemoveAdsPatch.kt) | Removes interstitial and rewarded ads and the ad blocker notice. Rewards that need an ad are granted at once. |
@@ -3565,6 +3577,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="proton-mail-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black and can dim menus, bars and buttons. |
+| <a id="proton-mail-always-show-entire-message"></a>[**Always show entire message**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/conversation/AlwaysShowEntireMessagePatch.kt) | Opens long messages in full, without tapping View entire message. |
 | <a id="proton-mail-choose-launcher-icon"></a>[**Choose launcher icon**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/launchericon/ChooseLauncherIconPatch.kt) | Adds Dark, Purple and Black Proton Mail icons to the patches menu. Unavailable while the discreet app icon is on. |
 | <a id="proton-mail-custom-accent-color"></a>[**Custom accent color**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/theme/AccentColorPatch.kt) | Changes the accent color. Choose a color in the patches menu. |
 | <a id="proton-mail-gmscore-support"></a>**GmsCore support** | Receives push notifications through MicroG. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
@@ -3649,6 +3662,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-disable-telemetry"></a>[**Disable telemetry**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/telemetry/DisableTelemetryPatch.kt) | Stops sending usage statistics, crash reports and the install source. |
 | <a id="proton-vpn-enable-guest-mode"></a>[**Enable guest mode**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/guest/EnableGuestModePatch.kt) | Adds Continue as guest to the welcome screen and the Android TV sign-in screen, and moves the human check puzzle piece with remote arrow keys. |
 | <a id="proton-vpn-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="proton-vpn-hide-real-ip-address"></a>[**Hide real IP address**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/ipaddress/HideRealIpAddressPatch.kt) | Shows dots instead of your real IP address while disconnected or connecting. |
 | <a id="proton-vpn-hide-update-and-feedback-prompts"></a>[**Hide update and feedback prompts**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/prompts/HideUpdateAndFeedbackPromptsPatch.kt) | Hides update prompts, review requests, the connection feedback card and What's new. |
 | <a id="proton-vpn-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel, special offers and surveys. |
 | <a id="proton-vpn-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/theme/MaterialSwitchesPatch.kt) | Adds check and close icons to switches. |
@@ -3681,6 +3695,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-f-droid-disable-telemetry"></a>**Disable telemetry** | Stops sending usage statistics, crash reports and the install source. |
 | <a id="proton-vpn-f-droid-enable-guest-mode"></a>**Enable guest mode** | Adds Continue as guest to the welcome screen and the Android TV sign-in screen, and moves the human check puzzle piece with remote arrow keys. |
 | <a id="proton-vpn-f-droid-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
+| <a id="proton-vpn-f-droid-hide-real-ip-address"></a>**Hide real IP address** | Shows dots instead of your real IP address while disconnected or connecting. |
 | <a id="proton-vpn-f-droid-hide-update-and-feedback-prompts"></a>**Hide update and feedback prompts** | Hides update prompts, review requests, the connection feedback card and What's new. |
 | <a id="proton-vpn-f-droid-hide-upgrade-promotions"></a>**Hide upgrade promotions** | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel, special offers and surveys. |
 | <a id="proton-vpn-f-droid-material-3-switches"></a>**Material 3 switches** | Adds check and close icons to switches. |
@@ -3783,6 +3798,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="qr-barcode-scanner-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/gammascan/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data. |
 | <a id="qr-barcode-scanner-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/gammascan/ads/HideAdsPatch.kt) | Disables banner and native ads, and removes the Remove ads row from the side menu. |
+| <a id="qr-barcode-scanner-quick-settings-tile"></a>[**Quick Settings tile**](patches/src/main/kotlin/app/morphe/patches/gammascan/quicksettings/QuickSettingsTilePatch.kt) | Adds a Scan tile to Quick Settings that opens the scanner. |
 | <a id="qr-barcode-scanner-remove-rating-prompt"></a>[**Remove rating prompt**](patches/src/main/kotlin/app/morphe/patches/gammascan/rating/RemoveRatingPromptPatch.kt) | Removes the "How do you like this app?" dialog. |
 
 ---
@@ -3913,6 +3929,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="readera-material-3-controls"></a>[**Material 3 controls**](patches/src/main/kotlin/app/morphe/patches/readera/misc/materialcontrols/MaterialControlsPatch.kt) | Gives switches, checkboxes and radio buttons in Settings and dialogs the Material 3 look. |
 | <a id="readera-more-sleep-timer-choices"></a>[**More sleep timer choices**](patches/src/main/kotlin/app/morphe/patches/readera/misc/sleeptimer/MoreSleepTimerChoicesPatch.kt) | Adds 5 and 10 minute options to the Read aloud sleep timer, plus Own value for any time from 1 to 60 minutes. |
 | <a id="readera-omit-words-and-symbols"></a>[**Omit words and symbols**](patches/src/main/kotlin/app/morphe/patches/readera/misc/speechfilter/OmitWordsAndSymbolsPatch.kt) | Makes Read aloud skip the words and symbols on a list, without changing the book. The list is edited in the patches menu. |
+| <a id="readera-open-only-books-and-documents"></a>**Open only books and documents** | Offers ReadEra only for books and documents when you open a file in another app. ZIP and RAR archives no longer open in ReadEra from other apps. FB2, FB3 and AZW books open only when the other app passes on the file name. |
 | <a id="readera-page-counter-in-long-chapters"></a>[**Page counter in long chapters**](patches/src/main/kotlin/app/morphe/patches/readera/misc/pagecounter/PageCounterInLongChaptersPatch.kt) | Keeps the page counter next to the chapter title in chapters of 1,000 pages or more. |
 | <a id="readera-page-thumbnails"></a>[**Page thumbnails**](patches/src/main/kotlin/app/morphe/patches/readera/misc/minipages/PageThumbnailsPatch.kt) | Adds a button next to the page slider that shows the book's pages as thumbnails. |
 | <a id="readera-pause-read-aloud-for-short-sounds"></a>[**Pause Read aloud for short sounds**](patches/src/main/kotlin/app/morphe/patches/readera/misc/audiofocus/PauseReadAloudForShortSoundsPatch.kt) | Pauses Read aloud while another app plays a short sound, such as a notification, and resumes it afterwards. |
@@ -3921,7 +3938,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="readera-read-aloud-notification-controls"></a>[**Read aloud notification controls**](patches/src/main/kotlin/app/morphe/patches/readera/misc/notification/ReadAloudNotificationControlsPatch.kt) | Adds Stop, Previous and Next buttons to the Read aloud notification. On Android 7 to 10 it also counts down the sleep timer. On Android 13 and later a sleep timer button shows the current timer and switches it between Off, 15, 30, 45 and 60 minutes. |
 | <a id="readera-read-chapter-aloud"></a>[**Read chapter aloud**](patches/src/main/kotlin/app/morphe/patches/readera/misc/chapterspeech/ReadChapterAloudPatch.kt) | Reads one chapter aloud and stops at its end. Long-press the chapter in Contents to start. |
 | <a id="readera-read-footnotes-aloud"></a>[**Read footnotes aloud**](patches/src/main/kotlin/app/morphe/patches/readera/misc/footnotes/ReadFootnotesAloudPatch.kt) | Reads each footnote aloud where the book refers to it, in place of its number. Works in EPUB, FB2 and MOBI books. |
-| <a id="readera-remove-nags"></a>[**Remove nags**](patches/src/main/kotlin/app/morphe/patches/readera/misc/nags/RemoveNagsPatch.kt) | Removes the rate-the-app and promotion pop-ups and the Go to Premium button. |
+| <a id="readera-remove-nags"></a>[**Remove nags**](patches/src/main/kotlin/app/morphe/patches/readera/misc/nags/RemoveNagsPatch.kt) | Removes the rate-the-app and promotion pop-ups, the Go to Premium button and the Premium rows in the Text to speech and Backup &amp; Restore settings. |
 | <a id="readera-search-bookmarks-and-quotes"></a>[**Search bookmarks and quotes**](patches/src/main/kotlin/app/morphe/patches/readera/misc/listsearch/SearchBookmarksAndQuotesPatch.kt) | Adds a search field to the Bookmarks and Quotes tabs inside a book. The tab then lists only rows whose text or note contains what you type. |
 | <a id="readera-search-selection-in-book"></a>[**Search selection in book**](patches/src/main/kotlin/app/morphe/patches/readera/misc/selection/SearchSelectionInBookPatch.kt) | Searches the book for the selected text and lists every match. Found under More in the text selection menu. |
 | <a id="readera-skip-headers-and-footers"></a>[**Skip headers and footers**](patches/src/main/kotlin/app/morphe/patches/readera/misc/skipheaders/SkipHeadersPatch.kt) | Makes Read aloud skip page headers, footers and page numbers in PDF and DjVu files. |
@@ -4007,6 +4024,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="ridmik-keyboard-disable-cut-and-paste-on-long-press"></a>[**Disable cut and paste on long press**](patches/src/main/kotlin/app/morphe/patches/ridmik/misc/longpress/DisableLongPressEditingPatch.kt) | Stops the X, C and V keys from cutting, copying and pasting text when held. |
+| <a id="ridmik-keyboard-disable-space-bar-cursor-control"></a>[**Disable space bar cursor control**](patches/src/main/kotlin/app/morphe/patches/ridmik/misc/spacebar/DisableSpaceBarCursorPatch.kt) | Stops the space bar from vibrating and moving the cursor when held. |
 | <a id="ridmik-keyboard-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/ridmik/ads/RemoveAdsPatch.kt) | Removes banner, full-screen and app-open ads from the keyboard and the app, and sponsored results in GIF search. |
 
 ---
@@ -4296,6 +4314,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="sygic-gmscore-support"></a>**GmsCore support** | Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
+| <a id="sygic-remove-unit-switch-prompts"></a>[**Remove unit switch prompts**](patches/src/main/kotlin/app/morphe/patches/sygic/misc/units/RemoveUnitSwitchPromptsPatch.kt) | Keeps the chosen distance units without asking to switch to the units of the current country. |
 | <a id="sygic-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/sygic/misc/premium/UnlockPremiumPatch.kt) | Unlocks Premium+ features, including live traffic, speed cameras and Motorbike mode. Removes ads, upgrade banners and full-screen promotions. |
 
 ---
@@ -4379,6 +4398,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="tradingview-fix-google-sign-in"></a>[**Fix Google sign-in**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/signin/FixGoogleSignInPatch.kt) | Signs in with Google through a web page. |
 | <a id="tradingview-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. Starts after you turn it on in the Patches menu. |
 | <a id="tradingview-gmscore-support"></a>**GmsCore support** | Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
+| <a id="tradingview-hide-buy-and-sell-bar"></a>[**Hide Buy and Sell bar**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/buysellbar/HideBuySellBarPatch.kt) | Hides the Buy and Sell bar below the chart until you prepare an order. Needs TradingView 1.20.87.2. |
 | <a id="tradingview-hide-community-tab"></a>[**Hide Community tab**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/community/HideCommunityTabPatch.kt) | Hides the Community tab from the bottom bar. Starts after you turn it on in the Patches menu. |
 | <a id="tradingview-hide-minds-and-ideas-tabs"></a>[**Hide Minds and Ideas tabs**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/symbol/HideMindsIdeasTabsPatch.kt) | Hides the Minds and Ideas tabs on symbol pages. Starts after you turn it on in the Patches menu. |
 | <a id="tradingview-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/tradingview/ads/HideAdsPatch.kt) | Hides the ads and upgrade cards in the Ideas and Community feeds. |
