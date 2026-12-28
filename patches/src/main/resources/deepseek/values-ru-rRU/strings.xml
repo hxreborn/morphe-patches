@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hx_deepseek_copy_markdown">Копировать как Markdown</string>
+    <string name="hx_deepseek_message_details">Подробности</string>
+    <string name="hx_deepseek_copy_reasoning">Копировать размышления</string>
+    <string name="hx_deepseek_save_chat">Сохранить чат</string>
+</resources>
