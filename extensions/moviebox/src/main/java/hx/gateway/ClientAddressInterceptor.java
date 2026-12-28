@@ -79,8 +79,6 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
 
     private static final long PEEKED_BYTES = 4L * 1024 * 1024;
 
-    private static final long REGION_BLOCK_PEEKED_BYTES = 1024;
-
     private static final String DEVICE_COUNTRY = "";
 
     private static final String THROTTLE_RETRY_COUNTRY = "BD";
@@ -390,11 +388,7 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
     }
 
     private static boolean isRegionBlock(Object response) throws ReflectiveOperationException {
-        if ((Integer) Reflect.call(response, "code") != FORBIDDEN || Reflect.call(response, "body") == null) {
-            return false;
-        }
-        Object peeked = Reflect.call(response, "peekBody", new Class<?>[] { long.class }, REGION_BLOCK_PEEKED_BYTES);
-        return ((String) Reflect.call(peeked, "string")).contains(REGION_BLOCK_MESSAGE);
+        return isRefusedWith(response, FORBIDDEN, REGION_BLOCK_MESSAGE);
     }
 
     private static Object withForwardedFor(Object request, String address) throws ReflectiveOperationException {
@@ -430,16 +424,11 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         if (profile.viewerAddress() != null) {
             setHeader(builder, VIEWER_ADDRESS_HEADER, profile.viewerAddress());
         }
-        String clientInfo = (String) Reflect.call(request, "header", new Class<?>[] { String.class },
-                CLIENT_INFO_HEADER);
+        String clientInfo = header(request, CLIENT_INFO_HEADER);
         if (clientInfo != null && !Endpoints.isResourcePosition(path)) {
             setHeader(builder, CLIENT_INFO_HEADER, withCarrierWithheld(clientInfo));
         }
         return Reflect.call(builder, "build");
-    }
-
-    private static void setHeader(Object builder, String name, String value) throws ReflectiveOperationException {
-        Reflect.call(builder, "header", new Class<?>[] { String.class, String.class }, name, value);
     }
 
     private static String withCarrierWithheld(String clientInfo) {

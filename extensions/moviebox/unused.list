@@ -42,6 +42,7 @@ hx/downloads/MovieExport
 hx/downloads/SaveDownloads
 hx/downloads/SaveDownloadsConfig
 hx/downloads/SheetOpener
+hx/gateway/BlockedGuestInterceptor
 hx/gateway/BuildTag
 hx/gateway/BuildTagFormat
 hx/gateway/BuildTagFormat$1
@@ -58,6 +59,8 @@ hx/gateway/Digests
 hx/gateway/GatewayClient
 hx/gateway/GatewayHeaders
 hx/gateway/GatewaySignature
+hx/gateway/GuestAccount
+hx/gateway/GuestLogin
 hx/gateway/HostCooldowns
 hx/gateway/LinkProfile
 hx/gateway/LinkProfiles
@@ -97,6 +100,7 @@ hx/okhttp/AppNetwork
 hx/okhttp/ChainInterceptor
 hx/okhttp/ClientInterceptors
 hx/okhttp/ResponseBodies
+hx/platform/AppGuestAccount
 hx/platform/AssetMarker
 hx/platform/HostConfig
 hx/platform/HotPatches

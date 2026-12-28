@@ -34,11 +34,13 @@ import hx.util.Logs;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-final class ClientIdentity {
+public final class ClientIdentity {
+
+    static final String DEVICE_ID = "device_id";
 
     private static final String PREFERENCES = "hx_client_identity";
 
-    private static final String DEVICE_ID = "device_id";
+    private static final String GUEST_LOGIN_TIME = "guest_login_time";
 
     private static final String[] REQUIRED_FIELDS = { "package_name", "version_code", DEVICE_ID, "gaid" };
 
@@ -60,7 +62,7 @@ final class ClientIdentity {
         this.deviceId = (preferences != null) ? preferences.getString(DEVICE_ID, null) : null;
     }
 
-    static ClientIdentity forInstalledApp() {
+    public static ClientIdentity forInstalledApp() {
         return new ClientIdentity(ClientInfo.forInstalledApp(), appPreferences());
     }
 
@@ -81,12 +83,31 @@ final class ClientIdentity {
         if (!Objects.equals(rejected, this.deviceId)) {
             return;
         }
-        this.deviceId = UUID.randomUUID().toString().replace("-", "");
-        if (this.preferences != null) {
-            this.preferences.edit().putString(DEVICE_ID, this.deviceId).apply();
-        }
+        useDeviceId(newDeviceId());
         Log.w(Logs.TAG, "upgrade notice for " + ((rejected != null) ? "the sent device id" : "the app's device id")
                 + ", now sending a new one");
+    }
+
+    synchronized void useDeviceId(String deviceId) {
+        this.deviceId = deviceId;
+        if (this.preferences != null) {
+            this.preferences.edit().putString(DEVICE_ID, deviceId).apply();
+        }
+    }
+
+    synchronized boolean tryRecordGuestLogin(long nowMs, long pauseMs) {
+        if (this.preferences == null) {
+            return false;
+        }
+        long elapsedMs = nowMs - this.preferences.getLong(GUEST_LOGIN_TIME, 0);
+        if (elapsedMs >= 0 && elapsedMs < pauseMs) {
+            return false;
+        }
+        return this.preferences.edit().putLong(GUEST_LOGIN_TIME, nowMs).commit();
+    }
+
+    static String newDeviceId() {
+        return UUID.randomUUID().toString().replace("-", "");
     }
 
     String rewrite(String clientInfo) {

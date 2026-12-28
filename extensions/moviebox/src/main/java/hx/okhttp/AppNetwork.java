@@ -58,7 +58,7 @@ public final class AppNetwork {
     }
 
     public static AppNetwork locate(Class<?> manager) throws ReflectiveOperationException {
-        Object instance = singleton(manager);
+        Object instance = Reflect.lazySingleton(manager);
         if (instance == null) {
             throw new IllegalStateException("no network manager singleton");
         }
@@ -96,17 +96,6 @@ public final class AppNetwork {
             this.clientField.set(this.instance, this.client);
             throw ex;
         }
-    }
-
-    private static Object singleton(Class<?> manager) throws ReflectiveOperationException {
-        for (Field field : manager.getDeclaredFields()) {
-            if ("kotlin.Lazy".equals(field.getType().getName())) {
-                field.setAccessible(true);
-                Object lazy = field.get(null);
-                return (lazy != null) ? Reflect.call(lazy, "getValue") : null;
-            }
-        }
-        return null;
     }
 
     private static Field holderOf(Class<?> owner, Class<?> clientClass) {

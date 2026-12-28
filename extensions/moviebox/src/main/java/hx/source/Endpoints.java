@@ -67,6 +67,8 @@ public final class Endpoints {
 
     static final String TV_PLAY_INFO = "wefeed-tv-bff/subject/play-info/v2";
 
+    private static final String SUBJECT_API = API_PATH_PREFIX + "subject-api/";
+
     private static final String PREVIEW_PATH_PREFIX = "/preview/";
 
     private static final String ESCAPED_UPGRADE_NOTICE_PATH = "aoneroom.com\\/other\\/";
@@ -87,6 +89,10 @@ public final class Endpoints {
 
     public static boolean isApi(String path) {
         return path != null && path.contains(API_PATH_PREFIX);
+    }
+
+    public static boolean isSubjectApi(String path) {
+        return path != null && path.contains(SUBJECT_API);
     }
 
     public static boolean isHomeRows(String path) {

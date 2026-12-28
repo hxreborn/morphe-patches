@@ -37,15 +37,23 @@ public final class HostConfig {
 
     private static final String BUILD_TAG_FORMAT_KEY = "build_tag_format";
 
-    private final String networkManager;
+    private static final String LOGIN_PROVIDER_KEY = "login_provider";
 
-    private final String sharedHeaders;
+    private static final String CURRENT_USER_KEY = "login_current_user";
+
+    private static final String SAVE_USER_KEY = "login_save_user";
+
+    private static final String ACCEPT_RESPONSE_KEY = "login_accept_response";
+
+    private static final String[] REQUIRED_KEYS = { NETWORK_MANAGER_KEY, SHARED_HEADERS_KEY, BUILD_TAG_FORMAT_KEY,
+            LOGIN_PROVIDER_KEY, CURRENT_USER_KEY, SAVE_USER_KEY, ACCEPT_RESPONSE_KEY };
+
+    private final Properties config;
 
     private final BuildTagFormat buildTagFormat;
 
-    private HostConfig(String networkManager, String sharedHeaders, BuildTagFormat buildTagFormat) {
-        this.networkManager = networkManager;
-        this.sharedHeaders = sharedHeaders;
+    private HostConfig(Properties config, BuildTagFormat buildTagFormat) {
+        this.config = config;
         this.buildTagFormat = buildTagFormat;
     }
 
@@ -58,30 +66,40 @@ public final class HostConfig {
     static HostConfig parse(InputStream asset) throws IOException {
         Properties config = new Properties();
         config.load(asset);
-        String networkManager = require(config, NETWORK_MANAGER_KEY);
-        String sharedHeaders = require(config, SHARED_HEADERS_KEY);
-        String buildTagFormat = require(config, BUILD_TAG_FORMAT_KEY);
+        for (String key : REQUIRED_KEYS) {
+            if (config.getProperty(key) == null) {
+                throw new IOException(HOST_CONFIG_ASSET + " lacks " + key);
+            }
+        }
         try {
-            return new HostConfig(networkManager, sharedHeaders, BuildTagFormat.valueOf(buildTagFormat));
+            return new HostConfig(config, BuildTagFormat.valueOf(config.getProperty(BUILD_TAG_FORMAT_KEY)));
         } catch (IllegalArgumentException ex) {
             throw new IOException(HOST_CONFIG_ASSET + " names an unknown build tag format", ex);
         }
     }
 
-    private static String require(Properties config, String key) throws IOException {
-        String value = config.getProperty(key);
-        if (value == null) {
-            throw new IOException(HOST_CONFIG_ASSET + " lacks " + key);
-        }
-        return value;
-    }
-
     public String networkManager() {
-        return this.networkManager;
+        return this.config.getProperty(NETWORK_MANAGER_KEY);
     }
 
     public String sharedHeaders() {
-        return this.sharedHeaders;
+        return this.config.getProperty(SHARED_HEADERS_KEY);
+    }
+
+    public String loginProvider() {
+        return this.config.getProperty(LOGIN_PROVIDER_KEY);
+    }
+
+    public String currentUserMethod() {
+        return this.config.getProperty(CURRENT_USER_KEY);
+    }
+
+    public String saveUserMethod() {
+        return this.config.getProperty(SAVE_USER_KEY);
+    }
+
+    public String acceptResponseMethod() {
+        return this.config.getProperty(ACCEPT_RESPONSE_KEY);
     }
 
     public BuildTagFormat buildTagFormat() {

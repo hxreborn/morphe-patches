@@ -22,6 +22,7 @@ package hx.okhttp;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Proxy;
+import java.util.List;
 
 import hx.util.Reflect;
 
@@ -48,6 +49,14 @@ public final class ClientInterceptors {
         Object interceptors = Reflect.call(builder, "interceptors");
         int terminal = (Integer) Reflect.call(interceptors, "size") - 1;
         insert(interceptors, Math.max(terminal, 0), interceptor);
+        return Reflect.call(builder, "build");
+    }
+
+    public static Object onlyBeforeTerminal(Object client, Object interceptor) throws ReflectiveOperationException {
+        Object builder = Reflect.call(client, "newBuilder");
+        List<?> interceptors = (List<?>) Reflect.call(builder, "interceptors");
+        interceptors.subList(0, Math.max(interceptors.size() - 1, 0)).clear();
+        insert(interceptors, 0, interceptor);
         return Reflect.call(builder, "build");
     }
 

@@ -30,6 +30,8 @@ import hx.util.Reflect;
 
 public abstract class ChainInterceptor implements InvocationHandler {
 
+    private static final long REFUSAL_PEEKED_BYTES = 1024;
+
     private final String description;
 
     private final String failureMessage;
@@ -76,8 +78,25 @@ public abstract class ChainInterceptor implements InvocationHandler {
         return Reflect.call(chain, "proceed", new Class<?>[] { request.getClass() }, request);
     }
 
+    protected static String header(Object request, String name) throws ReflectiveOperationException {
+        return (String) Reflect.call(request, "header", new Class<?>[] { String.class }, name);
+    }
+
+    protected static void setHeader(Object builder, String name, String value) throws ReflectiveOperationException {
+        Reflect.call(builder, "header", new Class<?>[] { String.class, String.class }, name, value);
+    }
+
     protected static boolean isSuccessful(Object response) throws ReflectiveOperationException {
         return (Boolean) Reflect.call(response, "isSuccessful");
+    }
+
+    protected static boolean isRefusedWith(Object response, int code, String message)
+            throws ReflectiveOperationException {
+        if ((Integer) Reflect.call(response, "code") != code || Reflect.call(response, "body") == null) {
+            return false;
+        }
+        Object peeked = Reflect.call(response, "peekBody", new Class<?>[] { long.class }, REFUSAL_PEEKED_BYTES);
+        return ((String) Reflect.call(peeked, "string")).contains(message);
     }
 
     private Object interceptAsIoFailure(Object chain) throws IOException {
