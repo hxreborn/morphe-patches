@@ -25,6 +25,8 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 
 enum SettingSection implements SettingsSection {
 
+    NAVIGATION("Navigation", "Tabs in the bottom bar", "hx_botim_ic_navigation"),
+
     HOME("Home and chats", "Home sections and botim AI", "hx_botim_ic_home_sections");
 
     private final SectionInfo info;

@@ -28,6 +28,9 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 enum PatchToggle implements PatchSwitch {
 
+    HIDE_ALL_TAB(SettingSection.NAVIGATION, AppliedPatches.HIDE_ALL_TAB, PatchSettings.HIDE_ALL_TAB,
+            "hx_botim_ic_all_tab", "Hides All from the bottom bar"),
+
     REMOVE_HOME_SECTIONS(SettingSection.HOME, AppliedPatches.REMOVE_HOME_SECTIONS, PatchSettings.REMOVE_HOME_SECTIONS,
             "hx_botim_ic_home_sections", "Removes Services, Discover more and search"),
 

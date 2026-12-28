@@ -69,9 +69,10 @@ public final class PatchesSettingsDialogTest {
     }
 
     @Test
-    public void switchesStartOn() {
+    public void onlyTheTabSwitchStartsOff() {
         PatchesSettingsDialog dialog = show();
 
+        assertEquals(SwitchState.OFF, state(dialog, PatchToggle.HIDE_ALL_TAB));
         assertEquals(SwitchState.ON, state(dialog, PatchToggle.REMOVE_HOME_SECTIONS));
         assertEquals(SwitchState.ON, state(dialog, PatchToggle.REMOVE_BOTIM_AI));
     }
@@ -116,6 +117,7 @@ public final class PatchesSettingsDialogTest {
         Shadows.shadowOf(Looper.getMainLooper()).idle();
 
         // then
+        assertFalse(PatchSettings.isAllTabHidden());
         assertTrue(PatchSettings.areHomeSectionsRemoved());
         assertTrue(PatchSettings.isBotimAiRemoved());
         assertTrue(PatchSettings.preferences(this.activity).getAll().isEmpty());

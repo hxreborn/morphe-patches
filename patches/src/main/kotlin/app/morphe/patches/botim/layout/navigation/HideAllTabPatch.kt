@@ -16,19 +16,18 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patches.botim.misc.settings.markPatchApplied
 import app.morphe.patches.botim.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.botimMainTabsExtensionPatch
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
-import app.morphe.patches.shared.misc.extension.botimMainTabsExtensionPatch
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/botim/navigation/MainTabs;"
 
 @Suppress("unused")
 val hideAllTabPatch: Patch = patch(
     name = "Hide All tab",
-    description = "Hides the All tab from the bottom bar.",
-    default = false,
+    description = "Hides the All tab from the bottom bar. Turn it on in the patches menu.",
 ) {
     dependsOn(botimMainTabsExtensionPatch, patchesSettingsPatch)
     compatibleWith(AppCompatibilities.BOTIM)
