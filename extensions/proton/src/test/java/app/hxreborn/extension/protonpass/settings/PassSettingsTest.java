@@ -25,6 +25,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -34,6 +35,7 @@ import org.robolectric.annotation.Config;
 import app.hxreborn.extension.proton.PatchedBuild;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.RecordingSettingsScreen;
+import app.hxreborn.extension.protonpass.autofill.SaveExclusions;
 import app.hxreborn.extension.protonpass.layout.LayoutComponents;
 
 @RunWith(RobolectricTestRunner.class)
@@ -66,6 +68,25 @@ public final class PassSettingsTest {
         assertEquals(Arrays.asList("Hide Help center", "Hide Spread the word", "Hide About"), this.screen.titles());
         assertEquals(Arrays.asList(PatchesIcons.HELP, PatchesIcons.SHARE, PatchesIcons.POLICY), this.screen.icons());
         assertTrue(settings.hasLayoutComponents());
+    }
+
+    @Test
+    @Config(shadows = { SaveExclusionsShadow.class })
+    public void patchedBuildAddsTheNeverSaveRow() {
+        this.screen.rowsFrom(new PassSettings(), "general");
+
+        assertEquals(Collections.singletonList(PatchesIcons.KEY_OFF), this.screen.icons());
+    }
+
+    @org.robolectric.annotation.Implements(SaveExclusions.class)
+    @SuppressWarnings("unused")
+    public static final class SaveExclusionsShadow {
+
+        @org.robolectric.annotation.Implementation
+        public static boolean isPatched() {
+            return true;
+        }
+
     }
 
     @org.robolectric.annotation.Implements(LayoutComponents.class)
