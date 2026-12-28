@@ -29,7 +29,9 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 enum PatchToggle implements PatchSwitch {
 
     DISABLE_LONG_PRESS_EDITING(AppliedPatches.DISABLE_LONG_PRESS_EDITING, PatchSettings.DISABLE_LONG_PRESS_EDITING,
-            "hx_ridmik_ic_cut", "Types X, C and V when held");
+            "hx_ridmik_ic_cut", "Types X, C and V when held"),
+    DISABLE_SPACE_BAR_CURSOR(AppliedPatches.DISABLE_SPACE_BAR_CURSOR, PatchSettings.DISABLE_SPACE_BAR_CURSOR,
+            "hx_ridmik_ic_space_bar", "Types a space when held");
 
     private final String patchKey;
 

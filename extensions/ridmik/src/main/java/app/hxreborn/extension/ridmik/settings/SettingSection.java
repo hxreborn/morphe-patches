@@ -25,7 +25,7 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 
 enum SettingSection implements SettingsSection {
 
-    HELD_KEYS(new SectionInfo("Held keys", "X, C and V", "hx_ridmik_ic_cut"));
+    HELD_KEYS(new SectionInfo("Held keys", "X, C, V and space bar", "hx_ridmik_ic_space_bar"));
 
     private final SectionInfo info;
 

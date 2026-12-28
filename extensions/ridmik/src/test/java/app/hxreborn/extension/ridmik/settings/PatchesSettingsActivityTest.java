@@ -50,13 +50,14 @@ public final class PatchesSettingsActivityTest {
     }
 
     @Test
-    public void listsTheSwitchUnderItsHeader() {
+    public void listsBothSwitchesUnderOneHeader() {
         List<String> texts = ViewTexts.texts(activity());
 
         int header = texts.indexOf("Held keys");
         int letters = texts.indexOf(AppliedPatches.DISABLE_LONG_PRESS_EDITING);
+        int spaceBar = texts.indexOf(AppliedPatches.DISABLE_SPACE_BAR_CURSOR);
 
-        Assert.assertTrue(header >= 0 && header < letters);
+        Assert.assertTrue(header >= 0 && header < letters && letters < spaceBar);
         Assert.assertFalse(texts.contains("removeAds"));
     }
 

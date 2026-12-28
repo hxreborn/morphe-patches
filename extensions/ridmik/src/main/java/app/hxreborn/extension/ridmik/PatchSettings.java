@@ -32,6 +32,8 @@ public final class PatchSettings {
 
     public static final String DISABLE_LONG_PRESS_EDITING = "disable_long_press_editing";
 
+    public static final String DISABLE_SPACE_BAR_CURSOR = "disable_space_bar_cursor";
+
     static final String PREFERENCES_NAME = "hx_ridmik_patches";
 
     private PatchSettings() {
@@ -41,12 +43,16 @@ public final class PatchSettings {
         return isEnabled(DISABLE_LONG_PRESS_EDITING);
     }
 
+    public static boolean isSpaceBarCursorDisabled() {
+        return isEnabled(DISABLE_SPACE_BAR_CURSOR);
+    }
+
     public static SharedPreferences preferences(Context context) {
         return context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
     public static boolean isEnabled(Context context, String key) {
-        return preferences(context).getBoolean(key, true);
+        return preferences(context).getBoolean(key, isOnByDefault(key));
     }
 
     @SuppressLint("ApplySharedPref")
@@ -61,7 +67,11 @@ public final class PatchSettings {
 
     private static boolean isEnabled(String key) {
         Context context = application();
-        return context == null || isEnabled(context, key);
+        return (context != null) ? isEnabled(context, key) : isOnByDefault(key);
+    }
+
+    private static boolean isOnByDefault(String key) {
+        return !DISABLE_SPACE_BAR_CURSOR.equals(key);
     }
 
     @SuppressLint({ "PrivateApi", "DiscouragedPrivateApi" })

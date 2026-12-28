@@ -39,25 +39,30 @@ public class PatchSettingsTest {
     }
 
     @Test
-    public void heldLettersTypeByDefault() {
+    public void heldLettersTypeAndTheSpaceBarStaysStockByDefault() {
         Assert.assertTrue(PatchSettings.isLongPressEditingDisabled());
+        Assert.assertFalse(PatchSettings.isSpaceBarCursorDisabled());
     }
 
     @Test
     public void keyboardReadsASwitchRightAfterItIsSaved() {
         PatchSettings.setEnabled(this.context, PatchSettings.DISABLE_LONG_PRESS_EDITING, false);
+        PatchSettings.setEnabled(this.context, PatchSettings.DISABLE_SPACE_BAR_CURSOR, true);
 
         Assert.assertFalse(PatchSettings.isLongPressEditingDisabled());
+        Assert.assertTrue(PatchSettings.isSpaceBarCursorDisabled());
     }
 
     @Test
-    public void resetRestoresTheDefaultAndLeavesNoKey() {
+    public void resetRestoresBothDefaultsAndLeavesNoKey() {
         PatchSettings.setEnabled(this.context, PatchSettings.DISABLE_LONG_PRESS_EDITING, false);
+        PatchSettings.setEnabled(this.context, PatchSettings.DISABLE_SPACE_BAR_CURSOR, true);
 
         PatchSettings.resetToDefaults(this.context);
 
         Assert.assertTrue(PatchSettings.preferences(this.context).getAll().isEmpty());
         Assert.assertTrue(PatchSettings.isLongPressEditingDisabled());
+        Assert.assertFalse(PatchSettings.isSpaceBarCursorDisabled());
     }
 
 }

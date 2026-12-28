@@ -28,8 +28,10 @@ final class AppliedPatches {
 
     static final String DISABLE_LONG_PRESS_EDITING = "disableLongPressEditing";
 
+    static final String DISABLE_SPACE_BAR_CURSOR = "disableSpaceBarCursor";
+
     private static final List<String> KEYS = Collections
-        .unmodifiableList(Arrays.asList(DISABLE_LONG_PRESS_EDITING, "removeAds"));
+        .unmodifiableList(Arrays.asList(DISABLE_LONG_PRESS_EDITING, DISABLE_SPACE_BAR_CURSOR, "removeAds"));
 
     private AppliedPatches() {
     }

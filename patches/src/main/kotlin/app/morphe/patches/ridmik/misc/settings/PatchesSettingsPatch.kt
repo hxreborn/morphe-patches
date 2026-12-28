@@ -86,7 +86,7 @@ internal val patchesSettingsPatch = patch {
         hostedComponents.host(SETTINGS_ACTIVITY, settingsHostActivity)
         hostedComponents.routeLaunchesFrom(HOST_SETTINGS_ACTIVITY)
         addAboutRow(AppCompatibilities.RIDMIK_KEYBOARD)
-        copyResources("ridmik", ResourceGroup("drawable", "hx_ridmik_ic_cut.xml"))
+        copyResources("ridmik", ResourceGroup("drawable", "hx_ridmik_ic_cut.xml", "hx_ridmik_ic_space_bar.xml"))
         mutableClassDefBy(SETTINGS_STYLE_CLASS)
             .replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("backIconDrawable" to "ic_back_in_app"))
         document("AndroidManifest.xml").use { it.addPrivateActivity(SETTINGS_ACTIVITY, "@style/AppTheme") }
