@@ -79,7 +79,7 @@
   <string name="hx_patch_description_hide_viber_out_and_channel_promotions">Скрывает баннеры и вводный экран Viber Out на вкладке «Вызовы» и в номеронабирателе, а также предложения каналов и ботов в списке чатов.</string>
   <string name="hx_patch_description_floating_navigation_bar">Показывает нижние вкладки на плавающей панели поверх страницы в стиле Liquid glass или Material 3. Размытие стекла работает на Android 12 и новее, стеклянная линза на Android 13 и новее.</string>
   <string name="hx_patch_description_hide_ads">Скрывает рекламу в списке чатов, на экране «Ещё», в разделе «Интересное», в поиске и после звонков.</string>
-  <string name="hx_patch_description_hide_foldered_groups">Скрывает группы и сообщества из ваших папок на вкладке «Все»</string>
+  <string name="hx_patch_description_hide_foldered_groups">Скрывает группы и сообщества из ваших папок на вкладке «Все». Включается в меню патчей.</string>
   <string name="hx_patch_description_hide_image_remix">Скрывает действия «Создать ремикс» и всплывающую подсказку о ремиксе на изображениях.</string>
   <string name="hx_patch_description_hide_navigation_buttons">Убирает выбранные вкладки с нижней панели.</string>
   <string name="hx_patch_description_change_header">Заменяет логотип Rakuten Viber на верхней панели словом Viber. В меню патчей можно также выбрать значок Viber со словом или без него и исходный логотип.</string>
@@ -168,6 +168,7 @@
   <string name="hx_patch_summary_compact_chatgpt_replies">Показывает ответы одной строкой, которую можно развернуть</string>
   <string name="hx_patch_summary_filter_business_chats">Скрывает выбранные чаты после прочтения</string>
   <string name="hx_patch_summary_mute_business_chats">Добавляет «Без звука» в бизнес-чаты</string>
+  <string name="hx_patch_summary_hide_foldered_groups">Скрывает группы и сообщества из ваших папок на вкладке «Все»</string>
   <string name="hx_patch_summary_hide_viber_dating">Скрывает пункт настроек, баннер в чатах и значок сверху</string>
   <string name="hx_patch_summary_remove_locked_plus_items">Убирает заблокированные пункты Plus, метку и «Невидимость»</string>
   <string name="hx_patch_summary_send_any_file_type">Отправляет файлы, которые Viber блокирует, например APK</string>

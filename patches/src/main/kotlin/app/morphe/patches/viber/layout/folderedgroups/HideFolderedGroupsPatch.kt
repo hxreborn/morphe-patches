@@ -37,8 +37,8 @@ private const val FOLDER_TYPE_PARAMETER_INDEX = 2
 @Suppress("unused")
 val hideFolderedGroupsPatch: Patch = patch(
     name = "Hide foldered groups",
-    description = "Hides groups and communities in your folders from the All tab",
-    default = false,
+    description = "Hides groups and communities in your folders from the All tab. " +
+        "Turn it on in the patches menu.",
 ) {
     dependsOn(viberHideFolderedGroupsExtensionPatch)
     compatibleWith(AppCompatibilities.VIBER)

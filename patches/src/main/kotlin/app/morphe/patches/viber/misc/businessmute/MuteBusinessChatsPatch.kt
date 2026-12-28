@@ -33,7 +33,6 @@ val muteBusinessChatsPatch: Patch = patch(
     description = "Adds Viber's own Mute item to the chat list menus of business chats and shows its full " +
         "chat info page with the Mute chat switch. Blocking the business replaces the Receive messages " +
         "switch there.",
-    default = false,
 ) {
     dependsOn(viberMuteBusinessChatsExtensionPatch)
     compatibleWith(AppCompatibilities.VIBER)

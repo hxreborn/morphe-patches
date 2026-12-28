@@ -79,7 +79,7 @@
   <string name="hx_patch_description_hide_viber_out_and_channel_promotions">Hides the Viber Out banners and intro on the Calls tab and keypad, and the channel and bot suggestions in the chat list.</string>
   <string name="hx_patch_description_floating_navigation_bar">Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.</string>
   <string name="hx_patch_description_hide_ads">Hides ads in the chat list, the More screen, Explore, search and after calls.</string>
-  <string name="hx_patch_description_hide_foldered_groups">Hides groups and communities in your folders from the All tab</string>
+  <string name="hx_patch_description_hide_foldered_groups">Hides groups and communities in your folders from the All tab. Turn it on in the patches menu.</string>
   <string name="hx_patch_description_hide_image_remix">Hides Remix actions and the Remix introduction popup on images.</string>
   <string name="hx_patch_description_hide_navigation_buttons">Hides the chosen tabs from the bottom bar.</string>
   <string name="hx_patch_description_change_header">Replaces the Rakuten Viber logo in the top bar with the word Viber. The patches menu also offers the Viber icon with or without the word, and the original logo.</string>
@@ -168,6 +168,7 @@
   <string name="hx_patch_summary_compact_chatgpt_replies">Shows replies as one line you can expand</string>
   <string name="hx_patch_summary_filter_business_chats">Filters the chats you choose after you read them</string>
   <string name="hx_patch_summary_mute_business_chats">Adds Mute to business chats</string>
+  <string name="hx_patch_summary_hide_foldered_groups">Hides groups and communities in your folders from the All tab</string>
   <string name="hx_patch_summary_hide_viber_dating">Hides the Settings entry, Chats banner and top bar icon</string>
   <string name="hx_patch_summary_remove_locked_plus_items">Removes locked Plus rows, badge and Invisible options</string>
   <string name="hx_patch_summary_send_any_file_type">Sends files Viber blocks, such as APK files</string>
