@@ -16,6 +16,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.PublicXmlManager
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -58,6 +59,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_tradingview_ic_badge.xml",
     "hx_tradingview_ic_refresh.xml",
     "hx_tradingview_ic_start_tab.xml",
+    "hx_tradingview_ic_promotions.xml",
 )
 
 private val logger = Logger.getLogger("app.morphe.patches.tradingview.misc.settings")
@@ -70,6 +72,16 @@ internal fun isSwitchOn(register: String, settingKey: String) =
         invoke-static { $register }, Lapp/hxreborn/extension/tradingview/settings/PatchSwitch;->isOn(Ljava/lang/String;)Z
         move-result $register
     """
+
+internal fun MutableMethod.addInstructionsWhenSwitchOn(settingKey: String, instructions: String) = addInstructions(
+    0,
+    """
+        ${isSwitchOn("t0", settingKey)}
+        if-eqz t0, :host
+        $instructions
+    """,
+    ExternalLabel("host", getInstruction(0)),
+)
 
 internal val patchesSettingsPatch = patch {
     dependsOn(tradingviewSettingsExtensionPatch, sharedPatchesAboutExtensionPatch)

@@ -46,7 +46,10 @@ enum TradingViewSwitch implements app.hxreborn.extension.shared.patchesmenu.Patc
             PatchSettings.FLOATING_NAVIGATION_BAR, "hx_tradingview_ic_navigation", RestartPolicy.ON_LEAVE),
 
     SHOW_ULTIMATE_BADGE(TradingViewSection.MENU_TAB, AppliedPatches.SHOW_ULTIMATE_BADGE,
-            PatchSettings.SHOW_ULTIMATE_BADGE, "hx_tradingview_ic_badge", RestartPolicy.REQUIRED);
+            PatchSettings.SHOW_ULTIMATE_BADGE, "hx_tradingview_ic_badge", RestartPolicy.REQUIRED),
+
+    HIDE_UPGRADE_PROMOTIONS(TradingViewSection.PROMPTS, AppliedPatches.HIDE_UPGRADE_PROMOTIONS,
+            PatchSettings.HIDE_UPGRADE_PROMOTIONS, "hx_tradingview_ic_promotions", RestartPolicy.REQUIRED);
 
     final TradingViewSection section;
 

@@ -53,6 +53,8 @@ public final class PatchSettings {
 
     public static final String SHOW_ULTIMATE_BADGE = "show_ultimate_badge";
 
+    public static final String HIDE_UPGRADE_PROMOTIONS = "hide_upgrade_promotions";
+
     public static final String MATERIAL_YOU_COLORS = "material_you_colors";
 
     public static final String CHART_REFRESH_RATE = "chart_refresh_rate";

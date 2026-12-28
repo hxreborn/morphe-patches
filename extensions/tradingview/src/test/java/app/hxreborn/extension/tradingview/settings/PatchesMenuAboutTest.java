@@ -131,7 +131,7 @@ public final class PatchesMenuAboutTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void fullMenuListsSectionsAsRows() {
-        List<String> expected = List.of("materialYouColors", "Chart", "Interface", "Menu tab");
+        List<String> expected = List.of("materialYouColors", "Chart", "Interface", "Menu tab", "hideUpgradePromotions");
         this.menu.show();
         List<String> texts = ViewTexts.latestDialogTexts();
 
@@ -170,7 +170,7 @@ public final class PatchesMenuAboutTest {
     public static final class ShortMenuApplied {
 
         private static final List<String> LEFT_OUT = List.of(AppliedPatches.MATERIAL_YOU_COLORS,
-                AppliedPatches.SHOW_ULTIMATE_BADGE);
+                AppliedPatches.SHOW_ULTIMATE_BADGE, AppliedPatches.HIDE_UPGRADE_PROMOTIONS);
 
         @Implementation
         protected static String metadata(String key, boolean description) {
