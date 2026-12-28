@@ -69,3 +69,8 @@ internal val aliexpressSanitizeSharingLinksExtensionPatch = patch {
     dependsOn(aliexpressSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/aliexpress-sanitize-sharing-links.mpe")
 }
+
+internal val aliexpressRemovePromotionalNotificationsExtensionPatch = patch {
+    dependsOn(aliexpressSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/aliexpress-remove-promotional-notifications.mpe")
+}

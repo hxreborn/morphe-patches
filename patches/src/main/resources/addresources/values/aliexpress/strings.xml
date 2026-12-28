@@ -6,7 +6,7 @@
   <string name="hx_aliexpress_section_checkout">Checkout</string>
   <string name="hx_aliexpress_section_launch">Launch</string>
   <string name="hx_aliexpress_section_privacy">Privacy</string>
-  <string name="hx_aliexpress_section_summary_browsing">Ads, deals, popups, image saving</string>
+  <string name="hx_aliexpress_section_summary_browsing">Ads, popups, notifications, images</string>
   <string name="hx_aliexpress_section_summary_navigation">Floating bar and bottom buttons</string>
   <string name="hx_aliexpress_section_summary_rewards">Daily coins, spin, GoGo Match</string>
   <string name="hx_aliexpress_section_summary_checkout">Currency used for payment</string>

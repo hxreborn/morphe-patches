@@ -43,6 +43,8 @@ public final class AppliedPatches {
 
     public static final String REMOVE_PROMOTIONAL_POPUPS = "Remove promotional popups";
 
+    public static final String REMOVE_PROMOTIONAL_NOTIFICATIONS = "Remove promotional notifications";
+
     public static final String REMOVE_BUNDLE_DEALS = "Remove bundle deals";
 
     public static final String HIDE_SUPER_DEALS = "Hide SuperDeals";
@@ -57,16 +59,17 @@ public final class AppliedPatches {
 
     public static final String CLAIM_GOGO_MATCH_CHECK_IN = "Claim GoGo Match check-in";
 
-    public static final List<String> SWITCH_KEYS = Collections.unmodifiableList(Arrays.asList(REMOVE_SPONSORED_ITEMS,
-            REMOVE_BUNDLE_DEALS, HIDE_SUPER_DEALS, DISABLE_ANALYTICS, DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING,
-            REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS, COLLECT_DAILY_COINS, USE_DAILY_SPIN,
-            CLAIM_GOGO_MATCH_CHECK_IN, FLOATING_NAVIGATION_BAR, SANITIZE_SHARING_LINKS));
+    public static final List<String> SWITCH_KEYS = Collections
+        .unmodifiableList(Arrays.asList(REMOVE_SPONSORED_ITEMS, REMOVE_BUNDLE_DEALS, HIDE_SUPER_DEALS,
+                DISABLE_ANALYTICS, DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING, REMOVE_PROMOTIONAL_POPUPS,
+                SKIP_SPLASH_PROMOTIONS, COLLECT_DAILY_COINS, USE_DAILY_SPIN, CLAIM_GOGO_MATCH_CHECK_IN,
+                FLOATING_NAVIGATION_BAR, SANITIZE_SHARING_LINKS, REMOVE_PROMOTIONAL_NOTIFICATIONS));
 
     private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList("collectDailyCoins",
             "disableAnalytics", "disableUpdatePrompts", "enableImageSaving", "darkTheme", "floatingNavigationBar",
-            "gmsCoreSupport", "hideNavigationButtons", "removePromotionalPopups", "removeBundleDeals",
-            "removeSponsoredItems", "sanitizeSharingLinks", "skipSplashPromotions", "spoofSignature", "useDailySpin",
-            "claimGoGoMatchCheckIn", "chooseCheckoutCurrency", "cloneApp"));
+            "gmsCoreSupport", "hideNavigationButtons", "removePromotionalNotifications", "removePromotionalPopups",
+            "removeBundleDeals", "removeSponsoredItems", "sanitizeSharingLinks", "skipSplashPromotions",
+            "spoofSignature", "useDailySpin", "claimGoGoMatchCheckIn", "chooseCheckoutCurrency", "cloneApp"));
 
     private AppliedPatches() {
     }

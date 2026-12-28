@@ -34,6 +34,8 @@ enum PatchToggle implements PatchSwitch {
             "hx_aliexpress_ic_bundles", RestartPolicy.LIVE),
     REMOVE_PROMOTIONAL_POPUPS(SettingSection.BROWSING, "removePromotionalPopups",
             AppliedPatches.REMOVE_PROMOTIONAL_POPUPS, "hx_aliexpress_ic_promotions", RestartPolicy.LIVE),
+    REMOVE_PROMOTIONAL_NOTIFICATIONS(SettingSection.BROWSING, "removePromotionalNotifications",
+            AppliedPatches.REMOVE_PROMOTIONAL_NOTIFICATIONS, "hx_aliexpress_ic_notifications", RestartPolicy.LIVE),
     ENABLE_IMAGE_SAVING(SettingSection.BROWSING, "enableImageSaving", AppliedPatches.ENABLE_IMAGE_SAVING,
             "hx_aliexpress_ic_images", RestartPolicy.LIVE),
     FLOATING_NAVIGATION_BAR(SettingSection.NAVIGATION, "floatingNavigationBar", AppliedPatches.FLOATING_NAVIGATION_BAR,
