@@ -35,7 +35,7 @@ private const val PATCHES_MENU_CLASS = "${SETTINGS_PACKAGE}PatchesMenu;"
 private const val SETTINGS_STYLE_CLASS = "${SETTINGS_PACKAGE}SettingsStyle;"
 private const val APPLICATION_CLASS = "Lim/thebot/messenger/bot/BotApplication;"
 private const val SETTINGS_PAGE = "assets/profile_main_page.json"
-private val ICONS = listOf("ai", "all_tab", "home_sections", "home_tab", "navigation")
+private val ICONS = listOf("ai", "all_tab", "home_sections", "home_tab", "logging", "navigation")
     .map { "hx_botim_ic_$it.xml" }
 
 internal fun markPatchApplied(key: String, patch: Patch) = addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch, withDescription = false)

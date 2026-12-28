@@ -33,6 +33,7 @@ import android.view.WindowManager;
 import android.widget.ScrollView;
 
 import app.hxreborn.extension.botim.PatchSettings;
+import app.hxreborn.extension.botim.logging.LoggingServices;
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
@@ -82,8 +83,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         for (PatchToggle toggle : PatchToggle.values()) {
             cards.addSwitch(toggle.section, toggle);
         }
-        return createSectionedContent(cards.sections(),
-                () -> confirmReset(() -> PatchSettings.resetToDefaults(this.activity)));
+        return createSectionedContent(cards.sections(), () -> confirmReset(this::resetToDefaults));
+    }
+
+    private void resetToDefaults() {
+        PatchSettings.resetToDefaults(this.activity);
+        LoggingServices.setDisabled(this.activity, true);
     }
 
     @Override

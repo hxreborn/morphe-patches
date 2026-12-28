@@ -76,6 +76,7 @@ public final class PatchesSettingsDialogTest {
         assertEquals(SwitchState.OFF, state(dialog, PatchToggle.HIDE_ALL_TAB));
         assertEquals(SwitchState.ON, state(dialog, PatchToggle.REMOVE_HOME_SECTIONS));
         assertEquals(SwitchState.ON, state(dialog, PatchToggle.REMOVE_BOTIM_AI));
+        assertEquals(SwitchState.ON, state(dialog, PatchToggle.DISABLE_BACKGROUND_LOGGING));
     }
 
     @Test

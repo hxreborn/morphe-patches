@@ -23,6 +23,7 @@ package app.hxreborn.extension.botim.settings;
 import android.content.Context;
 
 import app.hxreborn.extension.botim.PatchSettings;
+import app.hxreborn.extension.botim.logging.LoggingServices;
 import app.hxreborn.extension.shared.patchesmenu.PatchSwitch;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
@@ -38,7 +39,22 @@ enum PatchToggle implements PatchSwitch {
             "hx_botim_ic_home_sections", "Removes Services, Discover more and search"),
 
     REMOVE_BOTIM_AI(SettingSection.HOME, AppliedPatches.REMOVE_BOTIM_AI, PatchSettings.REMOVE_BOTIM_AI,
-            "hx_botim_ic_ai", "Removes botim AI from New chat and New call");
+            "hx_botim_ic_ai", "Removes botim AI from New chat and New call"),
+
+    DISABLE_BACKGROUND_LOGGING(SettingSection.BACKGROUND, AppliedPatches.DISABLE_BACKGROUND_LOGGING,
+            "disable_background_logging", "hx_botim_ic_logging", "Stops the logging service and its process") {
+
+        @Override
+        public boolean isEnabled(Context context) {
+            return LoggingServices.areDisabled(context);
+        }
+
+        @Override
+        public boolean save(Context context, boolean enabled) {
+            return LoggingServices.setDisabled(context, enabled);
+        }
+
+    };
 
     final SettingSection section;
 
