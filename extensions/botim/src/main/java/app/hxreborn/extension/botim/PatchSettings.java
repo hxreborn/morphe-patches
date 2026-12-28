@@ -32,6 +32,8 @@ public final class PatchSettings {
 
     public static final String LOG_TAG = "hxBotim";
 
+    public static final String REMOVE_BOTIM_AI = "remove_botim_ai";
+
     public static final String REMOVE_HOME_SECTIONS = "remove_home_sections";
 
     public static final String PREFERENCES_NAME = "hx_botim_patches";
@@ -41,6 +43,10 @@ public final class PatchSettings {
 
     public static void attach(Application application) {
         Utils.setContext(application);
+    }
+
+    public static boolean isBotimAiRemoved() {
+        return isEnabled(REMOVE_BOTIM_AI);
     }
 
     public static boolean areHomeSectionsRemoved() {

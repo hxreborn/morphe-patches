@@ -73,6 +73,7 @@ public final class PatchesSettingsDialogTest {
         PatchesSettingsDialog dialog = show();
 
         assertEquals(SwitchState.ON, state(dialog, PatchToggle.REMOVE_HOME_SECTIONS));
+        assertEquals(SwitchState.ON, state(dialog, PatchToggle.REMOVE_BOTIM_AI));
     }
 
     @Test
@@ -116,6 +117,7 @@ public final class PatchesSettingsDialogTest {
 
         // then
         assertTrue(PatchSettings.areHomeSectionsRemoved());
+        assertTrue(PatchSettings.isBotimAiRemoved());
         assertTrue(PatchSettings.preferences(this.activity).getAll().isEmpty());
     }
 

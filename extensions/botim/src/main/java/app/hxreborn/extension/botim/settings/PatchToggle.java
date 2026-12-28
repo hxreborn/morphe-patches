@@ -29,7 +29,10 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 enum PatchToggle implements PatchSwitch {
 
     REMOVE_HOME_SECTIONS(SettingSection.HOME, AppliedPatches.REMOVE_HOME_SECTIONS, PatchSettings.REMOVE_HOME_SECTIONS,
-            "hx_botim_ic_home_sections", "Removes Services, Discover more and search");
+            "hx_botim_ic_home_sections", "Removes Services, Discover more and search"),
+
+    REMOVE_BOTIM_AI(SettingSection.HOME, AppliedPatches.REMOVE_BOTIM_AI, PatchSettings.REMOVE_BOTIM_AI,
+            "hx_botim_ic_ai", "Removes botim AI from New chat and New call");
 
     final SettingSection section;
 
