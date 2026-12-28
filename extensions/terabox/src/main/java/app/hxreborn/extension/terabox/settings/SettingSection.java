@@ -29,7 +29,7 @@ enum SettingSection implements SettingsSection {
 
     HOME("Home", "Home shortcuts and recent panel", "hx_terabox_ic_shortcuts"),
 
-    BACKUP("Backup", "Remaining backup files", "hx_terabox_ic_backup"),
+    BACKUP("Backup", "Remaining files and pending backup card", "hx_terabox_ic_backup"),
 
     FILES("Files", "Long file names and original dates", "hx_terabox_ic_sort"),
 

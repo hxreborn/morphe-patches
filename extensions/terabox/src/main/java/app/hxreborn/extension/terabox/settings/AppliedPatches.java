@@ -31,6 +31,8 @@ public final class AppliedPatches {
 
     public static final String HIDE_HOME_SHORTCUTS = "Hide home shortcuts";
 
+    public static final String HIDE_PENDING_BACKUP_CARD = "Hide pending backup card";
+
     public static final String HIDE_PROMOTIONS = "Hide promotions";
 
     public static final String HIDE_VIDEO_RECOMMENDATIONS = "Hide video recommendations";

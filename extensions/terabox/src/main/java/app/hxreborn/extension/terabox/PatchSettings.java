@@ -71,6 +71,11 @@ public final class PatchSettings {
         return isFeatureEnabled(AppliedPatches.isApplied("sortByOriginalDate"), AppliedPatches.SORT_BY_ORIGINAL_DATE);
     }
 
+    public static boolean isPendingBackupCardHidden() {
+        return isFeatureEnabled(AppliedPatches.isApplied("hidePendingBackupCard"),
+                AppliedPatches.HIDE_PENDING_BACKUP_CARD);
+    }
+
     public static boolean isFileNamesMultiLine() {
         return isFeatureEnabled(AppliedPatches.isApplied("multiLineFileNames"), AppliedPatches.MULTI_LINE_FILE_NAMES);
     }

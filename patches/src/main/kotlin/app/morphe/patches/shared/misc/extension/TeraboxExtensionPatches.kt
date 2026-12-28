@@ -61,3 +61,8 @@ internal val teraboxMultiLineFileNamesExtensionPatch = patch {
     dependsOn(teraboxSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/terabox-multi-line-file-names.mpe")
 }
+
+internal val teraboxHidePendingBackupCardExtensionPatch = patch {
+    dependsOn(teraboxSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/terabox-hide-pending-backup-card.mpe")
+}

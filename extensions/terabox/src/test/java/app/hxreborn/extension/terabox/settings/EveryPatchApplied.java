@@ -41,7 +41,7 @@ public final class EveryPatchApplied {
         PATCHES.put("hideConsentForm", new String[] { "Hide consent form", null });
         PATCHES.put("hideHomeShortcuts", new String[] { "Hide home shortcuts", "Removes shortcuts." });
         PATCHES.put("hideNavigationButtons", new String[] { "Hide navigation buttons", null });
-        PATCHES.put("hidePendingBackupCard", new String[] { "Hide pending backup card", null });
+        PATCHES.put("hidePendingBackupCard", new String[] { "Hide pending backup card", "Removes the card." });
         PATCHES.put("hidePromotions", new String[] { "Hide promotions", "Removes offers." });
         PATCHES.put("hideVideoRecommendations",
                 new String[] { "Hide video recommendations", "Removes recommendations." });
