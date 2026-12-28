@@ -126,7 +126,7 @@ internal val patchesSettingsPatch = patch {
                 "select_business_chats" to "business_messages",
                 "remove_online_status_limit" to "visibility",
                 "hide_promotions" to "campaign",
-                "link_as_secondary_device" to "devices",
+                "link_as_secondary_device" to "devices", "remove_locked_plus_items" to "lock",
                 "raise_folder_limit" to "create_new_folder",
                 "start_folder" to "drive_file_move",
                 "save_disappearing_media" to "timer_off",

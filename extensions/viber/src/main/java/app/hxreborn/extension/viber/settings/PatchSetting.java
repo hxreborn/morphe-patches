@@ -63,6 +63,7 @@ public enum PatchSetting implements PatchSwitch {
     DISAPPEARING_MEDIA_PRIVACY(SettingSection.PRIVACY, "disappearingMediaPrivacy", RestartPolicy.LIVE),
     DISABLE_ANALYTICS(SettingSection.PRIVACY, "disableAnalytics", "Disable analytics", RestartPolicy.REQUIRED),
     LINK_AS_SECONDARY_DEVICE(SettingSection.APP, "linkAsSecondaryDevice", RestartPolicy.REQUIRED),
+    REMOVE_LOCKED_PLUS_ITEMS(SettingSection.APP, "removeLockedPlusItems", RestartPolicy.LIVE),
     UNLOCK_VIBER_PLUS(SettingSection.APP, "unlockViberPlus", "Unlock Viber Plus", RestartPolicy.REQUIRED);
 
     private static final String ICON_PREFIX = "hx_viber_ic_";

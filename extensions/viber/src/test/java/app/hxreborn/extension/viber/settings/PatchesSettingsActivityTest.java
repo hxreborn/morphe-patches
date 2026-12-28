@@ -125,7 +125,7 @@ public final class PatchesSettingsActivityTest {
                 "Injected folder limit title", "Hide ads", "Injected promotions title", "Change header",
                 "Hide navigation buttons", "Floating navigation bar", "Hide More screen items",
                 "Injected online status title", "Injected media privacy title", "Disable analytics",
-                "Injected secondary device title", PLUS_TITLE), titles);
+                "Injected secondary device title", "Remove locked Plus items", PLUS_TITLE), titles);
     }
 
     @Test
@@ -801,6 +801,8 @@ public final class PatchesSettingsActivityTest {
                             : "Injected disappearing media title";
                 case "linkAsSecondaryDevice":
                     return description ? "Injected secondary device description." : "Injected secondary device title";
+                case "removeLockedPlusItems":
+                    return description ? "Injected removeLockedPlusItems description." : "Remove locked Plus items";
                 case "unlockViberPlus":
                     return description ? "Injected unlockViberPlus description." : PLUS_TITLE;
                 default:

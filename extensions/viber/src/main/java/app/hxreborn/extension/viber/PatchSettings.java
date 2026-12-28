@@ -165,6 +165,10 @@ public final class PatchSettings {
         return shown && !hidePromotions();
     }
 
+    public static boolean removeLockedPlusItems() {
+        return isActive(PatchSetting.REMOVE_LOCKED_PLUS_ITEMS);
+    }
+
     public static boolean unlockViberPlus() {
         return isActive(PatchSetting.UNLOCK_VIBER_PLUS);
     }
