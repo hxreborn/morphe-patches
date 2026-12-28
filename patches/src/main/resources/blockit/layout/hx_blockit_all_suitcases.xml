@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<it.mirko.widget.HapticCard xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/hx_blockit_all_suitcases_card"
+    style="@style/Widget.Material3.CardView.Filled"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="2dp"
+    app:cardBackgroundColor="@color/colorSurfaceVariant"
+    app:cardCornerRadius="@dimen/small_corner">
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/hx_blockit_all_suitcases_title"
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                android:textColor="@color/colorOnSurface"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:breakStrategy="balanced"
+                android:text="@string/hx_blockit_all_suitcases_desc"
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                android:textColor="@color/colorOnSurface" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+        <it.mirko.widget.SledSwitch
+            android:id="@+id/hx_blockit_all_suitcases_switch"
+            style="@style/Widget.Material3.CardView.Filled"
+            android:layout_width="46dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="@string/hx_blockit_all_suitcases_title"
+            app:cardBackgroundColor="@color/colorSurface"
+            app:cardCornerRadius="@dimen/small_corner" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+</it.mirko.widget.HapticCard>

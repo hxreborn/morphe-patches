@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="hx_blockit_all_suitcases_title">All bags at once</string>
+  <string name="hx_blockit_all_suitcases_desc">Use the apps of all three bags during a block. When off, only the bag in hand counts.</string>
+  <string name="hx_blockit_next_suitcase">Next bag</string>
+</resources>

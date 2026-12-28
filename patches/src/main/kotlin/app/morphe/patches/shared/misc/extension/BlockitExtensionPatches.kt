@@ -13,3 +13,7 @@ import app.morphe.patcher.patch.patch
 internal val blockitFreeParachutesExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/blockit-free-parachutes.mpe")
 }
+
+internal val blockitAllSuitcasesExtensionPatch = patch {
+    extendWithLicensed("extensions/hxreborn/blockit-all-suitcases.mpe")
+}
