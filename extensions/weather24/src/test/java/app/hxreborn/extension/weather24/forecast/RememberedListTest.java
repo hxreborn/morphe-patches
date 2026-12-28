@@ -30,6 +30,8 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 
+import app.hxreborn.extension.weather24.PatchSettings;
+
 @RunWith(RobolectricTestRunner.class)
 public class RememberedListTest {
 
@@ -51,6 +53,7 @@ public class RememberedListTest {
     @After
     public void clearPreferences() {
         this.preferences.edit().clear().commit();
+        PatchSettings.resetToDefaults(RuntimeEnvironment.getApplication());
     }
 
     @Test
@@ -63,6 +66,14 @@ public class RememberedListTest {
         RememberedList.save(HostList.DAYS);
 
         Assert.assertSame(HostList.DAYS, RememberedList.listToOpen(HostList.HOURS, UNSET_TIMESTAMP_MILLIS));
+    }
+
+    @Test
+    public void opensTheHostListWithTheSwitchOff() {
+        RememberedList.save(HostList.DAYS);
+        PatchSettings.setEnabled(RuntimeEnvironment.getApplication(), PatchSettings.REMEMBER_FORECAST_LIST, false);
+
+        Assert.assertSame(HostList.HOURS, RememberedList.listToOpen(HostList.HOURS, UNSET_TIMESTAMP_MILLIS));
     }
 
     @Test

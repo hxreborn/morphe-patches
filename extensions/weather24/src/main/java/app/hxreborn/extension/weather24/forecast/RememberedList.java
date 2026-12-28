@@ -22,6 +22,8 @@ package app.hxreborn.extension.weather24.forecast;
 
 import android.content.SharedPreferences;
 
+import app.hxreborn.extension.weather24.PatchSettings;
+
 @SuppressWarnings("unused")
 public final class RememberedList {
 
@@ -43,7 +45,8 @@ public final class RememberedList {
     }
 
     public static Enum<?> listToOpen(Enum<?> hostList, long timestampMillis) {
-        if (timestampMillis != UNSET_TIMESTAMP_MILLIS) {
+        if (timestampMillis != UNSET_TIMESTAMP_MILLIS
+                || !PatchSettings.isEnabled(PatchSettings.REMEMBER_FORECAST_LIST)) {
             return hostList;
         }
         String savedName = preferences.getString(LIST_KEY, null);

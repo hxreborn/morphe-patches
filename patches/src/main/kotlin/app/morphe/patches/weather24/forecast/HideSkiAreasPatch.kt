@@ -7,21 +7,25 @@
  */
 package app.morphe.patches.weather24.forecast
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
+import app.morphe.patches.weather24.misc.settings.HIDE_SKI_AREAS
+import app.morphe.patches.weather24.misc.settings.clearArgument
+import app.morphe.patches.weather24.misc.settings.markPatchApplied
+import app.morphe.patches.weather24.misc.settings.patchesSettingsPatch
 
 @Suppress("unused")
-val hideSkiAreasPatch = patch(
+val hideSkiAreasPatch: Patch = patch(
     name = "Hide ski areas",
     description = "Hides the ski areas and the ski button on the forecast page.",
-    default = false,
 ) {
-    dependsOn(spoofCertificateHeaderPatch)
+    dependsOn(spoofCertificateHeaderPatch, patchesSettingsPatch)
     compatibleWith(AppCompatibilities.WEATHER24)
 
     execute {
-        StoreSkiAreasFingerprint.method.addInstruction(0, "const/4 p1, 0x0")
+        markPatchApplied("hideSkiAreas", hideSkiAreasPatch)
+        StoreSkiAreasFingerprint.method.clearArgument("p1", HIDE_SKI_AREAS)
     }
 }

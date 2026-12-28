@@ -9,11 +9,14 @@ package app.morphe.patches.weather24.forecast
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.weather24RememberForecastListExtensionPatch
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.argumentRegister
+import app.morphe.patches.weather24.misc.settings.markPatchApplied
+import app.morphe.patches.weather24.misc.settings.patchesSettingsPatch
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val REMEMBERED_LIST_CLASS = "Lapp/hxreborn/extension/weather24/forecast/RememberedList;"
@@ -62,16 +65,16 @@ private fun keepListOfLinks() {
 }
 
 @Suppress("unused")
-val rememberForecastListPatch = patch(
+val rememberForecastListPatch: Patch = patch(
     name = "Remember forecast list",
     description = "Opens the forecast details on the list you chose last: 48 hours, 7 days or 16 days. " +
         "A tapped hour or day opens as usual, and links open 48 hours.",
-    default = false,
 ) {
-    dependsOn(weather24RememberForecastListExtensionPatch, spoofCertificateHeaderPatch)
+    dependsOn(weather24RememberForecastListExtensionPatch, spoofCertificateHeaderPatch, patchesSettingsPatch)
     compatibleWith(AppCompatibilities.WEATHER24)
 
     execute {
+        markPatchApplied("rememberForecastList", rememberForecastListPatch)
         saveChosenList()
         openSavedList()
         keepListOfLinks()
