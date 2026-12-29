@@ -20,6 +20,9 @@
  */
 package app.hxreborn.extension.shared.patchesmenu.about;
 
+import java.util.Arrays;
+import java.util.Collections;
+
 import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.view.Gravity;
@@ -27,10 +30,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
+import app.hxreborn.extension.shared.patchesmenu.motion.letters.RowTransition;
+import app.hxreborn.extension.shared.patchesmenu.motion.letters.TextReplacement;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeType;
 
@@ -82,20 +86,13 @@ final class ChangeChip {
         return row;
     }
 
-    static void setTexts(LinearLayout row, ChangeEntry change, int accent) {
-        LinearLayout block = (LinearLayout) row.getChildAt(1);
-        TextView text = (TextView) block.getChildAt(block.getChildCount() - 1);
-        TextView scope = (change.scope != null) ? (TextView) block.getChildAt(0) : null;
-        if (change.text.contentEquals(text.getText())
-                && (scope == null || change.scope.contentEquals(scope.getText()))) {
-            return;
-        }
-        TextWave.change(row, block, accent, () -> {
-            text.setText(change.text);
-            if (scope != null) {
-                scope.setText(change.scope);
-            }
-        });
+    static void setTexts(LinearLayout row, ChangeEntry change, TextReplacement texts) {
+        texts.replace((LinearLayout) row.getChildAt(1), (change.scope != null)
+                ? Arrays.asList(change.scope, change.text) : Collections.singletonList(change.text));
+    }
+
+    static void finishTexts(LinearLayout row) {
+        RowTransition.finish((LinearLayout) row.getChildAt(1));
     }
 
     private static View create(Context context, SettingsStyle style, int chipColor, ChangeType type) {

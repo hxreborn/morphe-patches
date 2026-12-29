@@ -29,6 +29,7 @@ import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.about.translation.EntryTranslation;
+import app.hxreborn.extension.shared.patchesmenu.motion.letters.TextReplacement;
 import app.hxreborn.extension.shared.patchesmenu.translation.ChangelogTranslation;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangelogRelease;
@@ -48,9 +49,9 @@ final class NewChangeList extends LinearLayout {
 
     private final Runnable textsShown;
 
-    private final int accent;
-
     private boolean unfolded;
+
+    private boolean fullyShown;
 
     NewChangeList(AboutContent content, ChangelogTranslation translation, CheckResult result, Runnable textsShown) {
         super(content.host.activity());
@@ -61,13 +62,21 @@ final class NewChangeList extends LinearLayout {
         this.translateButton = this.entryTranslation.control.action;
         setOrientation(VERTICAL);
         SettingsStyle style = content.host.style();
-        this.accent = style.accent;
         for (ChangeEntry change : result.changes) {
             LayoutParams params = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);
             params.topMargin = style.dp((getChildCount() == 0) ? TOP_MARGIN_DP : GAP_DP);
             addView(ChangeChip.row(getContext(), style, style.cardSurface, change), params);
         }
+    }
+
+    void setFullyShown(boolean fullyShown) {
+        if (this.fullyShown && !fullyShown) {
+            for (int index = 0; index < getChildCount(); index++) {
+                ChangeChip.finishTexts((LinearLayout) getChildAt(index));
+            }
+        }
+        this.fullyShown = fullyShown;
     }
 
     void setUnfolded(boolean unfolded) {
@@ -101,9 +110,10 @@ final class NewChangeList extends LinearLayout {
     }
 
     private void showTexts(List<ChangelogRelease> shown) {
+        TextReplacement texts = this.fullyShown ? TextReplacement.animated(this) : TextReplacement.atOnce();
         List<ChangeEntry> changes = shown.get(0).changes;
         for (int index = 0; index < changes.size(); index++) {
-            ChangeChip.setTexts((LinearLayout) getChildAt(index), changes.get(index), this.accent);
+            ChangeChip.setTexts((LinearLayout) getChildAt(index), changes.get(index), texts);
         }
         this.textsShown.run();
     }

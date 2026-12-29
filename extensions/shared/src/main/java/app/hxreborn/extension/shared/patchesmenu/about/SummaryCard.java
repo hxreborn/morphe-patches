@@ -317,6 +317,7 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         NewChangeList changes = new NewChangeList(this.content, this.translation, result, () -> this.textsShown.run());
         FoldingView fold = new FoldingView(changes, (size, opacity) -> {
             changes.translateButton.setAlpha(opacity);
+            changes.setFullyShown(this.unfolded && size == 1f);
             if (size == 0f && !this.unfolded) {
                 changes.setUnfolded(false);
             }

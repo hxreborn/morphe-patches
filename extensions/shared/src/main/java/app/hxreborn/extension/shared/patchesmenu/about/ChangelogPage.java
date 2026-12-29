@@ -42,6 +42,7 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.about.translation.EntryTranslation;
 import app.hxreborn.extension.shared.patchesmenu.motion.ScrollPlace;
+import app.hxreborn.extension.shared.patchesmenu.motion.letters.TextReplacement;
 import app.hxreborn.extension.shared.patchesmenu.translation.ChangelogTranslation;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeType;
@@ -254,10 +255,11 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
     }
 
     private void showTexts(List<ChangelogRelease> releases) {
+        TextReplacement texts = TextReplacement.animated(this);
         int index = 0;
         for (ChangelogRelease release : releases) {
             for (ChangeEntry change : inDisplayOrder(release.changes)) {
-                ChangeChip.setTexts(this.entryRows.get(index), change, this.style.accent);
+                ChangeChip.setTexts(this.entryRows.get(index), change, texts);
                 index++;
             }
         }

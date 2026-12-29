@@ -52,7 +52,6 @@ app/hxreborn/extension/shared/patchesmenu/about/SummaryCard$1
 app/hxreborn/extension/shared/patchesmenu/about/SupportState
 app/hxreborn/extension/shared/patchesmenu/about/SwitchState
 app/hxreborn/extension/shared/patchesmenu/about/TextParagraph
-app/hxreborn/extension/shared/patchesmenu/about/TextWave
 app/hxreborn/extension/shared/patchesmenu/about/WrappingRow
 app/hxreborn/extension/shared/patchesmenu/about/translation/ChangelogLanguagePicker
 app/hxreborn/extension/shared/patchesmenu/about/translation/ChangelogLanguageRow
@@ -69,6 +68,12 @@ app/hxreborn/extension/shared/patchesmenu/motion/FoldSpring
 app/hxreborn/extension/shared/patchesmenu/motion/FoldingView
 app/hxreborn/extension/shared/patchesmenu/motion/OpenRowShapes
 app/hxreborn/extension/shared/patchesmenu/motion/ScrollPlace
+app/hxreborn/extension/shared/patchesmenu/motion/letters/Letter
+app/hxreborn/extension/shared/patchesmenu/motion/letters/LetterTravel
+app/hxreborn/extension/shared/patchesmenu/motion/letters/RowTransition
+app/hxreborn/extension/shared/patchesmenu/motion/letters/TextFade
+app/hxreborn/extension/shared/patchesmenu/motion/letters/TextMotion
+app/hxreborn/extension/shared/patchesmenu/motion/letters/TextReplacement
 app/hxreborn/extension/shared/patchesmenu/translation/ChangelogTranslation
 app/hxreborn/extension/shared/patchesmenu/translation/ChangelogTranslation$1
 app/hxreborn/extension/shared/patchesmenu/translation/FallbackTranslator
