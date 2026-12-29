@@ -2219,9 +2219,18 @@ internal object AppCompatibilities {
             "a0b8e729cd652bbc754474e7e48b884704c5a3215e964e0900b6399a23b79e55",
         ),
         targets = listOf(
-            AppTarget(version = "3.9.3", versionCode = 39300, minSdk = 28),
             AppTarget(version = "3.9.4", versionCode = 39400, minSdk = 29),
+            AppTarget(version = "3.9.5", versionCode = 39500, minSdk = 28),
         ),
+    )
+
+    val PIXLR_DROPPING_DOODLE_DOTS = Compatibility(
+        name = PIXLR.name!!,
+        packageName = PIXLR.packageName!!,
+        apkFileType = PIXLR.apkFileType,
+        appIconColor = PIXLR.appIconColor,
+        signatures = PIXLR.signatures,
+        targets = PIXLR.targets.filterNot { it.version == "3.9.5" },
     )
 
     val PLECO = Compatibility(
