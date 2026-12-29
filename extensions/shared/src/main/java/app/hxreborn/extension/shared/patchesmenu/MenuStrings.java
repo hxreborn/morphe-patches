@@ -38,6 +38,8 @@ public final class MenuStrings {
 
     private static final String PATCH_SUMMARY_PREFIX = "hx_patch_summary_";
 
+    private static final String PATCH_RISK_PREFIX = "hx_patch_risk_";
+
     private static final Pattern NAME_SEPARATORS = Pattern.compile("[^a-z0-9]+");
 
     private static final String NAME_SEPARATOR = "_";
@@ -55,6 +57,10 @@ public final class MenuStrings {
 
     static String patchSummary(Context context, String patchName, String fallback) {
         return text(context, resourceName(PATCH_SUMMARY_PREFIX, patchName), fallback);
+    }
+
+    static String patchRisk(Context context, String patchName) {
+        return text(context, resourceName(PATCH_RISK_PREFIX, patchName), null);
     }
 
     static String patchDescriptionName(String patchName) {

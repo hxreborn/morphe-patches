@@ -178,4 +178,6 @@
   <string name="hx_menu_changelog_summary">Notes for every release</string>
   <string name="hx_menu_report_bug_summary">Open an issue on GitHub</string>
   <string name="hx_menu_general">General</string>
+  <string name="hx_menu_risk_of">Risk of %1$s</string>
+  <string name="hx_menu_show_risk">Show risk</string>
 </resources>

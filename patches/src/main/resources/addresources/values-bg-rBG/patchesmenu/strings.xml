@@ -178,4 +178,6 @@
   <string name="hx_menu_changelog_summary">Бележки за всяка версия</string>
   <string name="hx_menu_report_bug_summary">Подайте сигнал в GitHub</string>
   <string name="hx_menu_general">Общи</string>
+  <string name="hx_menu_risk_of">Риск при \"%1$s\"</string>
+  <string name="hx_menu_show_risk">Показване на риска</string>
 </resources>

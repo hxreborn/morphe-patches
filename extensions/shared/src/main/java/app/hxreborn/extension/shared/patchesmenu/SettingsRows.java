@@ -290,7 +290,15 @@ public class SettingsRows {
     private LinearLayout summarized(LinearLayout row, String patchName, String description) {
         RowLabels.of(row)
             .describe(description, MenuStrings.patchSummary(this.context, patchName, RowSummary.of(description)));
+        markRisk(row, patchName);
         return row;
+    }
+
+    private void markRisk(LinearLayout row, String patchName) {
+        String risk = MenuStrings.patchRisk(this.context, patchName);
+        if (risk != null && row.getChildAt(0) instanceof ImageView) {
+            new RiskMark(this.context, this.style, risk).addTo(row);
+        }
     }
 
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String description,
@@ -432,6 +440,13 @@ public class SettingsRows {
 
     public LinearLayout pageRow(LinearLayout card, String iconName, String title, String description, Runnable open) {
         return valuePageRow(card, iconName, title, description, null, open);
+    }
+
+    public LinearLayout patchPageRow(LinearLayout card, String iconName, String patchName, String title,
+            String description, Runnable open) {
+        LinearLayout row = pageRow(card, iconName, title, description, open);
+        markRisk(row, patchName);
+        return row;
     }
 
     LinearLayout valuePageRow(LinearLayout card, String iconName, String title, String description, String value,

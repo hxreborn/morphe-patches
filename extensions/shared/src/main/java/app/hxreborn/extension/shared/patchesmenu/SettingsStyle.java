@@ -446,8 +446,12 @@ public abstract class SettingsStyle {
     }
 
     static int actionCircleColor(boolean dark, int screenBackground, int cardSurface, int primaryText) {
-        boolean raisedCard = relativeLuminance(cardSurface) > relativeLuminance(screenBackground);
+        boolean raisedCard = isLighter(cardSurface, screenBackground);
         return blend((dark && raisedCard) ? cardSurface : screenBackground, primaryText, ACTION_CIRCLE_TONE);
+    }
+
+    static boolean isLighter(int color, int other) {
+        return relativeLuminance(color) > relativeLuminance(other);
     }
 
     public static boolean isDarkColor(int color) {

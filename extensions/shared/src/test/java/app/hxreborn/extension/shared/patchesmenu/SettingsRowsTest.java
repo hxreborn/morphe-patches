@@ -227,7 +227,7 @@ public final class SettingsRowsTest {
         };
     }
 
-    private static SettingsStyle style(Context context) {
+    static SettingsStyle style(Context context) {
         return new SettingsStyle(context, false, TEXT_COLOR, TEXT_COLOR, TEXT_COLOR, TEXT_COLOR, TEXT_COLOR) {
             @Override
             protected int backIconResource() {

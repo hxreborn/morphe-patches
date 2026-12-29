@@ -62,6 +62,11 @@ app/hxreborn/extension/shared/patchesmenu/SearchResults
 app/hxreborn/extension/shared/patchesmenu/SearchTarget
 app/hxreborn/extension/shared/patchesmenu/SectionedMenu
 app/hxreborn/extension/shared/patchesmenu/SectionedMenu$1
+app/hxreborn/extension/shared/patchesmenu/BubbleDrawable
+app/hxreborn/extension/shared/patchesmenu/RiskBubble
+app/hxreborn/extension/shared/patchesmenu/RiskIcon
+app/hxreborn/extension/shared/patchesmenu/RiskMark
+app/hxreborn/extension/shared/patchesmenu/RiskRowAccessibility
 app/hxreborn/extension/shared/patchesmenu/RowLabels
 app/hxreborn/extension/shared/patchesmenu/RowSummary
 app/hxreborn/extension/shared/patchesmenu/SearchText$1
