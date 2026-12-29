@@ -381,7 +381,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "c0abc2f073e88566d4a6e2fb40640b5b62b4104b70b4fb1042d7370c43e1063b",
         ),
-        targets = listOf(AppTarget(version = "3.5.3", versionCode = 3050301, minSdk = 23)),
+        targets = listOf(
+            AppTarget(version = "3.5.3", versionCode = 3050301, minSdk = 23),
+            AppTarget(version = "3.5.5", versionCode = 3050501, minSdk = 24),
+        ),
     )
 
     val BIOBIRD = Compatibility(
