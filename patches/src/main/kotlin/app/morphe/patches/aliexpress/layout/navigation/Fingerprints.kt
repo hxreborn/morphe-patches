@@ -8,15 +8,21 @@
 package app.morphe.patches.aliexpress.layout.navigation
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchFirst
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
+import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val MAIN_ACTIVITY = "Lcom/alibaba/aliexpresshd/home/ui/MainActivity;"
+private const val PRODUCT_ACTIVITY = "Lcom/aliexpress/android/moduleaidetail/ui/AIProductDetailActivity;"
+private const val DEVICE_STRATEGY = "Lcom/aliexpress/turtle/base/pojo/MemoryStrategy\$DeviceStrategy;"
+internal const val SERVER_PAGE_LIMIT = "Lcom/aliexpress/turtle/base/pojo/ActivityStackStrategy\$ActivityItem;"
 private const val WINDOW_INSETS = "Landroidx/core/view/WindowInsetsCompat;"
 internal const val BOTTOM_NAVIGATION_VIEW = "Lcom/alibaba/aliexpresshd/home/manager/AEBottomNavigationView;"
 internal const val NAVIGATION_BAR_VIEW = "Lcom/aliexpress/global/arch/material/enhanced/navigation/NavigationBarView;"
@@ -71,4 +77,54 @@ internal object BuildMenuViewFingerprint : Fingerprint(
     name = "buildMenuView",
     returnType = "V",
     parameters = listOf(),
+)
+
+private val openPageCount = listOf(
+    methodCall(definingClass = "Lcom/aliexpress/service/app/BaseApplication;", name = "getActivities"),
+    methodCall(definingClass = "Ljava/util/List;", name = "size"),
+    opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+)
+
+internal object ProductBackFingerprint : Fingerprint(
+    definingClass = PRODUCT_ACTIVITY,
+    name = "onBackPressed",
+    filters = openPageCount,
+)
+
+internal object OnlyPageFingerprint : Fingerprint(
+    definingClass = "Lcom/aliexpress/framework/base/AEBasicActivity;",
+    name = "isTheOnlyOneInBackStack",
+    filters = openPageCount,
+)
+
+internal object SearchPageLimitFingerprint : Fingerprint(
+    definingClass = "Lcom/alibaba/aliexpress/android/search/ProductListActivity;",
+    name = "getMaxStackSize",
+)
+
+internal object ProductPageLimitFingerprint : Fingerprint(
+    definingClass = PRODUCT_ACTIVITY,
+    name = "getMaxStackSize",
+)
+
+internal object StorePageLimitFingerprint : Fingerprint(
+    definingClass = "Lcom/aliexpress/module/module_store/SellerStoreActivity;",
+    name = "getMaxStackSize",
+)
+
+internal object ServerPageLimitFingerprint : Fingerprint(
+    definingClass = SERVER_PAGE_LIMIT,
+    name = "getSize",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET, definingClass = SERVER_PAGE_LIMIT, name = "size", location = MatchFirst()),
+    ),
+)
+
+internal object TotalPageLimitFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", DEVICE_STRATEGY, "Ljava/util/ArrayList;", "Ljava/lang/String;"),
+    filters = listOf(
+        methodCall(definingClass = DEVICE_STRATEGY, name = "getSize"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+    ),
 )

@@ -37,6 +37,8 @@ public final class AppliedPatches {
 
     public static final String ENABLE_IMAGE_SAVING = "Enable image saving";
 
+    public static final String FIX_BACK_NAVIGATION = "Fix back navigation";
+
     public static final String FLOATING_NAVIGATION_BAR = "Floating navigation bar";
 
     public static final String HIDE_NAVIGATION_BUTTONS = "Hide navigation buttons";
@@ -59,17 +61,18 @@ public final class AppliedPatches {
 
     public static final String CLAIM_GOGO_MATCH_CHECK_IN = "Claim GoGo Match check-in";
 
-    public static final List<String> SWITCH_KEYS = Collections
-        .unmodifiableList(Arrays.asList(REMOVE_SPONSORED_ITEMS, REMOVE_BUNDLE_DEALS, HIDE_SUPER_DEALS,
-                DISABLE_ANALYTICS, DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING, REMOVE_PROMOTIONAL_POPUPS,
-                SKIP_SPLASH_PROMOTIONS, COLLECT_DAILY_COINS, USE_DAILY_SPIN, CLAIM_GOGO_MATCH_CHECK_IN,
-                FLOATING_NAVIGATION_BAR, SANITIZE_SHARING_LINKS, REMOVE_PROMOTIONAL_NOTIFICATIONS));
+    public static final List<String> SWITCH_KEYS = Collections.unmodifiableList(
+            Arrays.asList(REMOVE_SPONSORED_ITEMS, REMOVE_BUNDLE_DEALS, HIDE_SUPER_DEALS, DISABLE_ANALYTICS,
+                    DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING, REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS,
+                    COLLECT_DAILY_COINS, USE_DAILY_SPIN, CLAIM_GOGO_MATCH_CHECK_IN, FLOATING_NAVIGATION_BAR,
+                    SANITIZE_SHARING_LINKS, REMOVE_PROMOTIONAL_NOTIFICATIONS, FIX_BACK_NAVIGATION));
 
-    private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList("collectDailyCoins",
-            "disableAnalytics", "disableUpdatePrompts", "enableImageSaving", "darkTheme", "floatingNavigationBar",
-            "gmsCoreSupport", "hideNavigationButtons", "removePromotionalNotifications", "removePromotionalPopups",
-            "removeBundleDeals", "removeSponsoredItems", "sanitizeSharingLinks", "skipSplashPromotions",
-            "spoofSignature", "useDailySpin", "claimGoGoMatchCheckIn", "chooseCheckoutCurrency", "cloneApp"));
+    private static final List<String> KEYS = Collections
+        .unmodifiableList(Arrays.asList("collectDailyCoins", "disableAnalytics", "disableUpdatePrompts",
+                "enableImageSaving", "darkTheme", "fixBackNavigation", "floatingNavigationBar", "gmsCoreSupport",
+                "hideNavigationButtons", "removePromotionalNotifications", "removePromotionalPopups",
+                "removeBundleDeals", "removeSponsoredItems", "sanitizeSharingLinks", "skipSplashPromotions",
+                "spoofSignature", "useDailySpin", "claimGoGoMatchCheckIn", "chooseCheckoutCurrency", "cloneApp"));
 
     private AppliedPatches() {
     }

@@ -146,6 +146,10 @@ public final class PatchSettings {
                 AppliedPatches.FLOATING_NAVIGATION_BAR);
     }
 
+    public static boolean fixBackNavigation() {
+        return isFeatureEnabled(AppliedPatches.isApplied("fixBackNavigation"), AppliedPatches.FIX_BACK_NAVIGATION);
+    }
+
     public static boolean removeSponsoredItems() {
         return isFeatureEnabled(AppliedPatches.isApplied("removeSponsoredItems"),
                 AppliedPatches.REMOVE_SPONSORED_ITEMS);

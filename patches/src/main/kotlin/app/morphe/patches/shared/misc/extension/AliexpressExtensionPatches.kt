@@ -74,3 +74,8 @@ internal val aliexpressRemovePromotionalNotificationsExtensionPatch = patch {
     dependsOn(aliexpressSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/aliexpress-remove-promotional-notifications.mpe")
 }
+
+internal val aliexpressFixBackNavigationExtensionPatch = patch {
+    dependsOn(aliexpressSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/aliexpress-fix-back-navigation.mpe")
+}
