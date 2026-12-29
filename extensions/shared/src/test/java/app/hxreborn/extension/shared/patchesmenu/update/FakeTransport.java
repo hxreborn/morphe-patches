@@ -57,7 +57,16 @@ final class FakeTransport implements Transport {
 
     @Override
     public TransportResponse get(String url, String etag) throws IOException {
-        this.requests.add(url + " " + etag);
+        return answer(url, etag);
+    }
+
+    @Override
+    public TransportResponse post(String url, String form) throws IOException {
+        return answer(url, form);
+    }
+
+    private TransportResponse answer(String url, String sent) throws IOException {
+        this.requests.add(url + " " + sent);
         Object next = queue(url).poll();
         if (next == null) {
             throw new AssertionError("Unexpected request " + url);

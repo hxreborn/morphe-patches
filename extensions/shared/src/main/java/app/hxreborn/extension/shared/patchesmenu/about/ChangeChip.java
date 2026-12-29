@@ -27,6 +27,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
@@ -79,6 +80,22 @@ final class ChangeChip {
         blockParams.setMarginStart(style.dp(TEXT_GAP_DP));
         row.addView(block, blockParams);
         return row;
+    }
+
+    static void setTexts(LinearLayout row, ChangeEntry change, int accent) {
+        LinearLayout block = (LinearLayout) row.getChildAt(1);
+        TextView text = (TextView) block.getChildAt(block.getChildCount() - 1);
+        TextView scope = (change.scope != null) ? (TextView) block.getChildAt(0) : null;
+        if (change.text.contentEquals(text.getText())
+                && (scope == null || change.scope.contentEquals(scope.getText()))) {
+            return;
+        }
+        TextWave.change(row, block, accent, () -> {
+            text.setText(change.text);
+            if (scope != null) {
+                scope.setText(change.scope);
+            }
+        });
     }
 
     private static View create(Context context, SettingsStyle style, int chipColor, ChangeType type) {

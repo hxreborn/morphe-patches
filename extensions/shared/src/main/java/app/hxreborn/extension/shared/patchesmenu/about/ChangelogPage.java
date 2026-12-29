@@ -22,17 +22,24 @@ package app.hxreborn.extension.shared.patchesmenu.about;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
+import android.app.Activity;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import app.hxreborn.extension.shared.loading.LoadingIndicatorView;
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PageRoutes;
+import app.hxreborn.extension.shared.patchesmenu.PatchNameLookup;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
@@ -40,6 +47,7 @@ import app.hxreborn.extension.shared.patchesmenu.update.ChangeType;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangelogRelease;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangelogResult;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangelogStatus;
+import app.hxreborn.extension.shared.patchesmenu.update.ChangelogTranslation;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckListener;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckTrigger;
 import app.hxreborn.extension.shared.patchesmenu.update.UpdateCheck;
@@ -85,6 +93,8 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
 
     private static final int MESSAGE_RADIUS_DP = 16;
 
+    final EntryTranslation entryTranslation;
+
     private final AboutContent content;
 
     private final SettingsStyle style;
@@ -95,16 +105,19 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
 
     private final ManualResultDelay<ChangelogResult> manualRetry = new ManualResultDelay<>(this, this::show);
 
+    private final List<LinearLayout> entryRows = new ArrayList<>();
+
     private boolean contentShown;
 
     private ChangelogResult shown;
 
-    ChangelogPage(AboutContent content, UpdateCheck check) {
+    ChangelogPage(AboutContent content, UpdateCheck check, ChangelogTranslation translation) {
         super(content.host.activity());
         this.content = content;
         this.style = content.host.style();
         this.rows = content.host.rows();
         this.check = check;
+        this.entryTranslation = new EntryTranslation(content, translation, this::showTexts);
         setOrientation(VERTICAL);
         int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
         setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
@@ -123,8 +136,25 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
     }
 
     static View create(AboutContent content, UpdateCheck check) {
-        return PageFrame.create(content.host, content.text("hx_menu_changelog", TITLE), null,
-                new ChangelogPage(content, check));
+        ChangelogPage page = new ChangelogPage(content, check, translation(content));
+        return PageFrame.create(content.host, content.text("hx_menu_changelog", TITLE),
+                page.entryTranslation.control.action, page);
+    }
+
+    static ChangelogTranslation translation(AboutContent content) {
+        return ChangelogTranslation.of(content.host.activity(), patchNames(content));
+    }
+
+    private static PatchNameLookup patchNames(AboutContent content) {
+        Activity activity = content.host.activity();
+        Set<String> known = new HashSet<>(content.checkScope.patchNames);
+        for (CatalogEntry entry : content.catalog.applied()) {
+            known.add(entry.name);
+        }
+        for (CatalogEntry entry : content.catalog.notApplied()) {
+            known.add(entry.name);
+        }
+        return (name) -> known.contains(name) ? MenuStrings.patchName(activity, name) : null;
     }
 
     void show(ChangelogResult result) {
@@ -141,10 +171,9 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
                 break;
             case LOADED:
                 this.shown = result;
-                removeAllViews();
                 this.contentShown = true;
-                showReleases(result);
-                addView(footer(), footerParams());
+                showReleases(result.releases);
+                this.entryTranslation.show(result.releases);
                 break;
             default:
                 if (!this.contentShown) {
@@ -176,22 +205,76 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
     @Override
     protected void onDetachedFromWindow() {
         this.manualRetry.cancel();
+        this.entryTranslation.closePage();
         this.check.clearChangelogListener(this);
         super.onDetachedFromWindow();
     }
 
-    private void showReleases(ChangelogResult result) {
-        if (result.releases.isEmpty()) {
-            addView(emptyMessage());
-            return;
+    @Override
+    protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
+        ScrollView scroll = enclosingScroll();
+        LinearLayout topRow = (scroll != null) ? firstRowBelow(scroll.getScrollY() - offsetTop(this, scroll)) : null;
+        int topRowOffset = (topRow != null) ? offsetTop(topRow, this) : 0;
+        super.onLayout(changed, left, top, right, bottom);
+        if (topRow != null) {
+            scroll.scrollBy(0, offsetTop(topRow, this) - topRowOffset);
         }
-        for (ChangelogRelease release : result.releases) {
+    }
+
+    private ScrollView enclosingScroll() {
+        ViewParent parent = getParent();
+        while (parent != null && !(parent instanceof ScrollView)) {
+            parent = parent.getParent();
+        }
+        return (ScrollView) parent;
+    }
+
+    private LinearLayout firstRowBelow(int hiddenHeight) {
+        if (hiddenHeight <= 0) {
+            return null;
+        }
+        for (LinearLayout row : this.entryRows) {
+            if (offsetTop(row, this) + row.getHeight() > hiddenHeight) {
+                return row;
+            }
+        }
+        return null;
+    }
+
+    private static int offsetTop(View view, View ancestor) {
+        int offset = 0;
+        for (View current = view; current != ancestor; current = (View) current.getParent()) {
+            offset += current.getTop();
+        }
+        return offset;
+    }
+
+    private void showReleases(List<ChangelogRelease> releases) {
+        removeAllViews();
+        this.entryRows.clear();
+        if (releases.isEmpty()) {
+            addView(emptyMessage());
+        }
+        for (ChangelogRelease release : releases) {
             addView(releaseHeader(release));
             LinearLayout group = this.rows.card();
             for (ChangeEntry change : inDisplayOrder(release.changes)) {
-                this.rows.addRow(group, changeRow(change));
+                LinearLayout row = changeRow(change);
+                this.entryRows.add(row);
+                this.rows.addRow(group, row);
             }
             addView(group);
+        }
+        addView(footer(), footerParams());
+    }
+
+    private void showTexts(List<ChangelogRelease> releases) {
+        int index = 0;
+        for (ChangelogRelease release : releases) {
+            for (ChangeEntry change : inDisplayOrder(release.changes)) {
+                ChangeChip.setTexts(this.entryRows.get(index), change, this.style.accent);
+                index++;
+            }
         }
     }
 
@@ -220,7 +303,7 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
         return header;
     }
 
-    private View changeRow(ChangeEntry change) {
+    private LinearLayout changeRow(ChangeEntry change) {
         LinearLayout row = ChangeChip.row(getContext(), this.style, this.style.tonalContainer, change);
         row.setMinimumHeight(this.style.dp(ROW_MIN_HEIGHT_DP));
         row.setPadding(this.style.dp(ROW_HORIZONTAL_PADDING_DP), this.style.dp(ROW_VERTICAL_PADDING_DP),

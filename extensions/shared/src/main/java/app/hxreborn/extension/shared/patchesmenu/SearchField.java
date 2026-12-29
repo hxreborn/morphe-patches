@@ -37,7 +37,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 @SuppressLint("ViewConstructor")
-final class SearchField extends LinearLayout {
+public final class SearchField extends LinearLayout {
 
     static final int HEIGHT_DP = 48;
 
@@ -62,7 +62,7 @@ final class SearchField extends LinearLayout {
 
     private final ImageView clear;
 
-    SearchField(Context context, SettingsStyle style, String query, QueryListener listener) {
+    public SearchField(Context context, SettingsStyle style, String hint, String query, QueryListener listener) {
         super(context);
         setGravity(Gravity.CENTER_VERTICAL);
         setMinimumHeight(style.dp(HEIGHT_DP));
@@ -77,7 +77,7 @@ final class SearchField extends LinearLayout {
         this.input.setTextSize(TypedValue.COMPLEX_UNIT_SP, TEXT_SP);
         this.input.setTextColor(style.primaryText);
         this.input.setHintTextColor(style.secondaryText);
-        this.input.setHint(hint(context));
+        this.input.setHint(hint);
         this.input.setText(query);
         this.input.setSelection(query.length());
         addView(this.input, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));

@@ -200,7 +200,8 @@ final class SectionedMenu {
             return;
         }
         this.scrollBeforeSearch = this.scroll.getScrollY();
-        this.searchField = new SearchField(this.menu.activity(), this.style, query, this::showQuery);
+        this.searchField = new SearchField(this.menu.activity(), this.style, SearchField.hint(this.menu.activity()),
+                query, this::showQuery);
         this.appBar.showSearchField(this.searchField);
         this.searchEntry.setVisibility(View.GONE);
         this.scroll.scrollTo(0, 0);

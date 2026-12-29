@@ -57,6 +57,10 @@
   <string name="hx_menu_all_releases">Все выпуски на GitHub</string>
   <string name="hx_menu_installed">Установлено</string>
   <string name="hx_menu_open_commit">Открыть коммит на GitHub</string>
+  <string name="hx_menu_translate">Перевести</string>
+  <string name="hx_menu_translating">Выполняется перевод</string>
+  <string name="hx_menu_show_original">Показать оригинал</string>
+  <string name="hx_menu_translation_failed">Не удалось перевести</string>
   <string name="hx_menu_change_new">Новое</string>
   <string name="hx_menu_change_fix">Исправление</string>
   <string name="hx_menu_change_bump">Обновление</string>
@@ -68,8 +72,12 @@
   <string name="hx_menu_field_architecture">Архитектура</string>
   <string name="hx_menu_language">Язык</string>
   <string name="hx_menu_language_system">Как в системе</string>
-  <string name="hx_menu_translation_feedback">Что-то звучит странно? %1$s</string>
-  <string name="hx_menu_translation_fix">Исправьте на GitHub</string>
+  <string name="hx_menu_changelog_language">Язык перевода изменений</string>
+  <string name="hx_menu_automatic">Автоматически</string>
+  <string name="hx_menu_search_languages">Поиск языка</string>
+  <string name="hx_menu_translation_service">Переводчик</string>
+  <string name="hx_menu_translation_feedback">Нет вашего языка или нашли ошибку? %1$s</string>
+  <string name="hx_menu_translation_fix">Помогите на GitHub</string>
   <string name="hx_menu_license">Лицензия</string>
   <string name="hx_menu_read_license">Читать лицензию</string>
   <string name="hx_menu_terms">Условия</string>

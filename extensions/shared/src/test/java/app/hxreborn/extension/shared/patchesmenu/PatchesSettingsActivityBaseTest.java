@@ -46,6 +46,8 @@ import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowToast;
 import org.robolectric.util.ReflectionHelpers;
 
+import app.hxreborn.extension.shared.patchesmenu.update.TranslationService;
+
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 28, 30 })
 public class PatchesSettingsActivityBaseTest {
@@ -162,6 +164,22 @@ public class PatchesSettingsActivityBaseTest {
 
         Assertions.assertThat(MenuLanguage.selected()).isEqualTo(Locale.ROOT);
         Assertions.assertThat(ShadowAlertDialog.getLatestAlertDialog()).isNotSameAs(reset);
+    }
+
+    @Test
+    public void resetTurnsChangelogTranslationOff() {
+        TestPatchesSettingsActivity activity = Robolectric.buildActivity(TestPatchesSettingsActivity.class)
+            .setup()
+            .get();
+        MenuLanguage.setTranslatesChangelog(activity, true);
+        MenuLanguage.setChangelogLanguage(activity, Locale.FRENCH);
+        MenuLanguage.setTranslationService(activity, TranslationService.YANDEX);
+
+        confirmReset(activity);
+
+        Assertions.assertThat(MenuLanguage.translatesChangelog(activity)).isFalse();
+        Assertions.assertThat(MenuLanguage.changelogLanguage(activity)).isEqualTo(Locale.ROOT);
+        Assertions.assertThat(MenuLanguage.translationService(activity)).isEqualTo(TranslationService.AUTOMATIC);
     }
 
     @Test

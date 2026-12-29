@@ -26,4 +26,6 @@ interface Transport {
 
     TransportResponse get(String url, String etag) throws IOException;
 
+    TransportResponse post(String url, String form) throws IOException;
+
 }

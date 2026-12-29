@@ -8,6 +8,9 @@ extensions/proton/src/main/java/app/hxreborn/extension/protonvpn/freeservers/Fre
 extensions/shared/src/main/java/app/hxreborn/extension/shared/loading/LoadingIndicatorShape.java
 extensions/shared/src/main/java/app/hxreborn/extension/shared/loading/LoadingIndicatorShapes.java
 extensions/shared/src/main/java/app/hxreborn/extension/shared/loading/LoadingIndicatorView.java
+extensions/shared/src/main/java/app/hxreborn/extension/shared/patchesmenu/update/GoogleService.java
+extensions/shared/src/main/java/app/hxreborn/extension/shared/patchesmenu/update/GoogleTranslator.java
+extensions/shared/src/main/java/app/hxreborn/extension/shared/patchesmenu/update/TranslatableText.java
 extensions/shared/src/main/java/app/hxreborn/extension/shared/signature/SpoofSignature.java
 patches/src/main/kotlin/app/morphe/patches/aliexpress/ads/Fingerprints.kt
 patches/src/main/kotlin/app/morphe/patches/aliexpress/ads/RemoveSponsoredItemsPatch.kt

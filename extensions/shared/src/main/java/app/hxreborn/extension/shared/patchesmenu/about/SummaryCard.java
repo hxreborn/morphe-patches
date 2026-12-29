@@ -31,6 +31,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -39,7 +40,7 @@ import app.hxreborn.extension.shared.loading.LoadingIndicatorView;
 import app.hxreborn.extension.shared.patchesmenu.MenuMotion;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
-import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
+import app.hxreborn.extension.shared.patchesmenu.update.ChangelogTranslation;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckListener;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckResult;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckTrigger;
@@ -107,10 +108,6 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
 
     private static final int ROW_RADIUS_DP = 16;
 
-    private static final int CHANGE_LIST_TOP_MARGIN_DP = 12;
-
-    private static final int CHANGE_GAP_DP = 8;
-
     private static final int BUTTON_TOP_MARGIN_DP = 12;
 
     private static final int DIVIDER_ALPHA = 0x59;
@@ -120,6 +117,8 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
     private final AboutContent content;
 
     private final SettingsStyle style;
+
+    private final ChangelogTranslation translation;
 
     private final View divider;
 
@@ -131,10 +130,16 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
 
     private CheckResult shownResult;
 
-    SummaryCard(AboutContent content) {
+    private NewChangeList newChanges;
+
+    private Runnable textsShown = () -> {
+    };
+
+    SummaryCard(AboutContent content, ChangelogTranslation translation) {
         super(content.host.activity());
         this.content = content;
         this.style = content.host.style();
+        this.translation = translation;
         setOrientation(VERTICAL);
         setBackground(this.style.rounded(this.style.tonalContainer, RADIUS_DP));
         setClipToOutline(true);
@@ -201,6 +206,16 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
                 break;
             default:
                 break;
+        }
+    }
+
+    void setTextsShownListener(Runnable textsShown) {
+        this.textsShown = textsShown;
+    }
+
+    void showChosenLanguage() {
+        if (this.newChanges != null) {
+            this.newChanges.showChosenLanguage();
         }
     }
 
@@ -310,7 +325,7 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         String summary = (count == 1)
                 ? this.content.text("hx_menu_one_change_for", "%1$d change for %2$s", count, this.content.appName)
                 : this.content.text("hx_menu_changes_for", "%1$d changes for %2$s", count, this.content.appName);
-        LinearLayout changes = changeList(result);
+        NewChangeList changes = new NewChangeList(this.content, this.translation, result, () -> this.textsShown.run());
         LinearLayout header = row(null);
         header.setBackground(this.style.ripple(ROW_RADIUS_DP));
         addIcon(header, AboutIcons.history(this.style.primaryText));
@@ -325,7 +340,8 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         applyFold(header, expand, changes, title, summary, false);
         this.updateSection.addView(header);
         this.updateSection.addView(changes);
-        this.updateSection.addView(managerButton());
+        this.newChanges = changes;
+        this.updateSection.addView(footer(changes.translateButton));
     }
 
     private void animateFold() {
@@ -339,9 +355,9 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         TransitionManager.beginDelayedTransition(sceneRoot, transition);
     }
 
-    private void applyFold(View header, ImageView expand, View changes, String title, String summary,
+    private void applyFold(View header, ImageView expand, NewChangeList changes, String title, String summary,
             boolean animated) {
-        changes.setVisibility(this.unfolded ? View.VISIBLE : View.GONE);
+        changes.setUnfolded(this.unfolded);
         float rotation = this.unfolded ? UNFOLDED_ROTATION : 0f;
         if (animated) {
             expand.animate()
@@ -356,25 +372,27 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
                         : this.content.text("hx_menu_collapsed", "Collapsed.")));
     }
 
-    private LinearLayout changeList(CheckResult result) {
-        LinearLayout list = new LinearLayout(getContext());
-        list.setOrientation(VERTICAL);
-        boolean first = true;
-        for (ChangeEntry change : result.changes) {
-            list.addView(ChangeChip.row(getContext(), this.style, this.style.cardSurface, change),
-                    wrapWidthWithTopMargin(first ? CHANGE_LIST_TOP_MARGIN_DP : CHANGE_GAP_DP));
-            first = false;
-        }
-        return list;
+    private View footer(View translateButton) {
+        LinearLayout footer = new LinearLayout(getContext());
+        footer.setGravity(Gravity.CENTER_VERTICAL);
+        FrameLayout remainingWidth = new FrameLayout(getContext());
+        remainingWidth.addView(managerButton());
+        footer.addView(remainingWidth, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        int buttonSize = this.style.dp(SettingsStyle.BACK_TOUCH_TARGET_DP);
+        footer.addView(translateButton, new LayoutParams(buttonSize, buttonSize));
+        LayoutParams params = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = this.style.dp(BUTTON_TOP_MARGIN_DP);
+        footer.setLayoutParams(params);
+        return footer;
     }
 
     private View managerButton() {
         ActionButton button = ActionButton.create(this.style, getContext(),
                 this.content.text("hx_menu_manager_button", MANAGER_BUTTON), null,
                 () -> AboutLinks.openManager(getContext()));
-        LayoutParams params = wrapWidthWithTopMargin(BUTTON_TOP_MARGIN_DP);
-        params.gravity = Gravity.START;
-        button.setLayoutParams(params);
+        button.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.START));
         return button;
     }
 
