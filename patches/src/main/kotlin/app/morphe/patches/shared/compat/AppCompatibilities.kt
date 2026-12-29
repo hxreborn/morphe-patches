@@ -188,19 +188,9 @@ internal object AppCompatibilities {
             "51b6ef995b6ccd1a3fff12872d04fc7b69f01bf5ff523a3ea016c9beca1d70a3",
         ),
         targets = listOf(
-            AppTarget(version = "1.4.2.141", versionCode = 141, minSdk = 23),
-            AppTarget(version = "1.5.0.145", versionCode = 145, minSdk = 32),
             AppTarget(version = "1.5.1.147", versionCode = 147, minSdk = 29),
+            AppTarget(version = "1.5.2.149", versionCode = 149, minSdk = 29),
         ),
-    )
-
-    val ARC_PLAYER_READING_SYSTEM_BRIGHTNESS = Compatibility(
-        name = ARC_PLAYER.name!!,
-        packageName = ARC_PLAYER.packageName!!,
-        apkFileType = ARC_PLAYER.apkFileType,
-        appIconColor = ARC_PLAYER.appIconColor,
-        signatures = ARC_PLAYER.signatures,
-        targets = ARC_PLAYER.targets.filterNot { it.version == "1.4.2.141" },
     )
 
     val ARDUINODROID = Compatibility(

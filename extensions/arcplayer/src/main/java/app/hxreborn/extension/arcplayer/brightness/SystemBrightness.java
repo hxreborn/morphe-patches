@@ -24,17 +24,35 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.Resources;
 import android.os.PowerManager;
+import android.provider.Settings;
 
 @SuppressWarnings("unused")
 public final class SystemBrightness {
 
     private static final int HOST_MAXIMUM = 255;
 
+    private static final int UNKNOWN_BRIGHTNESS = -1;
+
+    private static final float DEFAULT_WINDOW_BRIGHTNESS = 0.5f;
+
     private static final String SETTING_MAXIMUM_RESOURCE = "config_screenBrightnessSettingMaximum";
 
     private static final String FULL_BRIGHTNESS_FIELD = "BRIGHTNESS_ON";
 
     private SystemBrightness() {
+    }
+
+    public static float toWindowBrightness(Context context) {
+        final int brightness = Settings.System.getInt(context.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS,
+                UNKNOWN_BRIGHTNESS);
+        return toWindowBrightness(toHostScale(context, brightness));
+    }
+
+    static float toWindowBrightness(int hostBrightness) {
+        if (hostBrightness < 0 || hostBrightness > HOST_MAXIMUM) {
+            return DEFAULT_WINDOW_BRIGHTNESS;
+        }
+        return Math.max(0, hostBrightness - 1) / (HOST_MAXIMUM - 1f);
     }
 
     public static int toHostScale(Context context, int brightness) {
