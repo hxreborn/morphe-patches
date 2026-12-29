@@ -25,10 +25,10 @@ import java.util.List;
 
 import android.content.Context;
 
+import app.hxreborn.extension.kick.PatchSettings;
+
 @SuppressWarnings("unused")
 public final class VideoQuality {
-
-    private static final String PREFERENCES_NAME = "hx_kick_patches";
 
     private static ChosenQuality chosenQuality;
 
@@ -54,7 +54,7 @@ public final class VideoQuality {
 
     private static ChosenQuality chosenQuality(Context context) {
         if (chosenQuality == null) {
-            chosenQuality = new ChosenQuality(context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE));
+            chosenQuality = new ChosenQuality(PatchSettings.preferences(context));
         }
         return chosenQuality;
     }

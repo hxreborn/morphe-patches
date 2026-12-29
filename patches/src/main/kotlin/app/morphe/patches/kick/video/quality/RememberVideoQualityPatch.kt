@@ -8,26 +8,30 @@
 package app.morphe.patches.kick.video.quality
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.kick.misc.settings.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.expo.disableOtaUpdatesPatch
 import app.morphe.patches.shared.misc.extension.kickRememberVideoQualityExtensionPatch
+import app.morphe.patches.shared.misc.extension.kickSettingsExtensionPatch
 import app.morphe.patches.shared.misc.hermes.editHermesBundle
 import app.morphe.patches.shared.misc.smali.replaceStub
 
 private const val VIDEO_QUALITY_CLASS = "Lapp/hxreborn/extension/kick/quality/VideoQuality;"
 
 @Suppress("unused")
-val rememberVideoQualityPatch = patch(
+val rememberVideoQualityPatch: Patch = patch(
     name = "Remember video quality",
     description = "Keeps the chosen video quality in new streams and after a restart. " +
         "Disables over-the-air updates that would remove the change.",
 ) {
     compatibleWith(AppCompatibilities.KICK)
-    dependsOn(kickRememberVideoQualityExtensionPatch, disableOtaUpdatesPatch)
+    dependsOn(kickSettingsExtensionPatch, kickRememberVideoQualityExtensionPatch, disableOtaUpdatesPatch)
 
     execute {
+        markPatchApplied("rememberVideoQuality", rememberVideoQualityPatch)
         editHermesBundle(::restoreQualityOnSourceLoad)
 
         GetMaxResolutionFingerprint.method.addInstructions(

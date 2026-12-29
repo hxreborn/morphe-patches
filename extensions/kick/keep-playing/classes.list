@@ -1,0 +1,4 @@
+app/hxreborn/extension/kick/audio/CallPause
+app/hxreborn/extension/kick/audio/HostPlayer
+app/hxreborn/extension/kick/audio/LoweredVolume
+app/hxreborn/extension/kick/audio/StreamSound

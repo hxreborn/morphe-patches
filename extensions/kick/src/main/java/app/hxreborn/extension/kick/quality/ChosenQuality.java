@@ -25,11 +25,11 @@ import java.util.TreeSet;
 
 import android.content.SharedPreferences;
 
+import app.hxreborn.extension.kick.PatchSettings;
+
 final class ChosenQuality {
 
     static final int AUTOMATIC = 0;
-
-    static final String QUALITY_KEY = "video_quality";
 
     private final SharedPreferences preferences;
 
@@ -40,7 +40,7 @@ final class ChosenQuality {
     }
 
     int restore(List<Integer> available) {
-        int chosen = this.preferences.getInt(QUALITY_KEY, AUTOMATIC);
+        int chosen = this.preferences.getInt(PatchSettings.VIDEO_QUALITY, AUTOMATIC);
         int restored = (chosen != AUTOMATIC) ? closest(available, chosen) : AUTOMATIC;
         this.ignoreNextSave = restored != AUTOMATIC;
         return restored;
@@ -49,14 +49,14 @@ final class ChosenQuality {
     void save(int quality) {
         if (quality == AUTOMATIC) {
             this.ignoreNextSave = true;
-            this.preferences.edit().remove(QUALITY_KEY).apply();
+            this.preferences.edit().remove(PatchSettings.VIDEO_QUALITY).apply();
             return;
         }
         if (this.ignoreNextSave) {
             this.ignoreNextSave = false;
             return;
         }
-        this.preferences.edit().putInt(QUALITY_KEY, quality).apply();
+        this.preferences.edit().putInt(PatchSettings.VIDEO_QUALITY, quality).apply();
     }
 
     private static int closest(List<Integer> available, int chosen) {

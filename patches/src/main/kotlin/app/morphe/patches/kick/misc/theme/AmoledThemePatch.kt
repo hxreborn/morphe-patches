@@ -9,12 +9,15 @@ package app.morphe.patches.kick.misc.theme
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.decode
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
+import app.morphe.patches.kick.misc.settings.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.kickSettingsExtensionPatch
 import app.morphe.patches.shared.replaceAsciiInPlace
 import app.morphe.util.findElementByAttributeValueOrThrow
 import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
@@ -85,15 +88,16 @@ private val bundledAssetsThemePatch = patch {
 }
 
 @Suppress("unused")
-val amoledThemePatch = patch(
+val amoledThemePatch: Patch = patch(
     name = "AMOLED dark theme",
     description = "Replaces the dark theme background with pure black. " +
         "Disables over-the-air updates that would restore the original background.",
 ) {
     compatibleWith(AppCompatibilities.KICK_ANY_VERSION)
-    dependsOn(bundledAssetsThemePatch)
+    dependsOn(bundledAssetsThemePatch, kickSettingsExtensionPatch)
 
     execute {
+        markPatchApplied("amoledTheme", amoledThemePatch)
         val palette = TvPaletteFingerprint.matchAll(0..1).singleOrNull()
 
         if (palette == null) {
