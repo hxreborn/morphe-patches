@@ -20,7 +20,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private val PRODUCT_READER_RANGE = 2..2
-private val PRO_READER_RANGE = 4..5
+private val PRO_READER_RANGE = 5..10
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
