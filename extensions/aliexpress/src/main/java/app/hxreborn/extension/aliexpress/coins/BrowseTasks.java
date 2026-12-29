@@ -125,10 +125,10 @@ final class BrowseTasks {
         this.ttid = ttid;
     }
 
-    static RequestFailure completeAll() {
+    static Result completeAll() {
         String ttid = ttid();
         if (ttid == null) {
-            return null;
+            return new Result(null, false);
         }
         BrowseTasks tasks = new BrowseTasks(ttid);
         tasks.completeRounds();
@@ -139,9 +139,11 @@ final class BrowseTasks {
             PatchSettings.saveLastResult(AppliedPatches.BROWSE_TASKS, summary, tasks.failure == null);
         }
         if (tasks.failure != null && tasks.stop == null) {
-            RewardToast.show(tasks.failure);
+            RewardToast.showIfChanged(AppliedPatches.BROWSE_TASKS, tasks.failure);
+        } else if (tasks.failure == null) {
+            RewardToast.clear(AppliedPatches.BROWSE_TASKS);
         }
-        return tasks.stop;
+        return new Result(tasks.stop, tasks.failure == null && tasks.stop == null);
     }
 
     private void completeRounds() {
@@ -482,6 +484,19 @@ final class BrowseTasks {
             Log.w(PatchSettings.LOG_TAG, "Package info lookup failed for the browse task list", ex);
             return null;
         }
+    }
+
+    static final class Result {
+
+        final RequestFailure stop;
+
+        final boolean successful;
+
+        Result(RequestFailure stop, boolean successful) {
+            this.stop = stop;
+            this.successful = successful;
+        }
+
     }
 
 }

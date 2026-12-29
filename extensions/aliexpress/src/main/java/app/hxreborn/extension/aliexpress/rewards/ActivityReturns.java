@@ -26,9 +26,20 @@ import app.hxreborn.extension.shared.activitycallbacks.ActivityCallbacksAdapter;
 
 final class ActivityReturns extends ActivityCallbacksAdapter {
 
+    private int resumedActivities;
+
     @Override
     public void onActivityResumed(Activity activity) {
-        LaunchRewards.runOnLaunch();
+        if (this.resumedActivities++ == 0) {
+            LaunchRewards.onForeground();
+        }
+    }
+
+    @Override
+    public void onActivityPaused(Activity activity) {
+        if (this.resumedActivities > 0 && --this.resumedActivities == 0) {
+            LaunchRewards.onBackground();
+        }
     }
 
 }

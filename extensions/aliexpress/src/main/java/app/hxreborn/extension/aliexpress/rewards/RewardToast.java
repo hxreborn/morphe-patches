@@ -20,6 +20,9 @@
  */
 package app.hxreborn.extension.aliexpress.rewards;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
@@ -29,7 +32,24 @@ import app.hxreborn.extension.aliexpress.PatchSettings;
 
 public final class RewardToast {
 
+    private static final Map<String, String> lastMessages = new HashMap<>();
+
     private RewardToast() {
+    }
+
+    public static void showIfChanged(String key, String text) {
+        synchronized (lastMessages) {
+            if (text.equals(lastMessages.put(key, text))) {
+                return;
+            }
+        }
+        show(text);
+    }
+
+    public static void clear(String key) {
+        synchronized (lastMessages) {
+            lastMessages.remove(key);
+        }
     }
 
     public static void show(String text) {

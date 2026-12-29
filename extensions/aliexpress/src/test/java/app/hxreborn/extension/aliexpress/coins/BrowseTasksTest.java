@@ -75,9 +75,10 @@ public class BrowseTasksTest {
         PatchSettings.initialize(application);
         PatchSettings.setEnabled(AppliedPatches.COLLECT_DAILY_COINS, true);
 
-        RequestFailure stop = BrowseTasks.completeAll();
+        BrowseTasks.Result result = BrowseTasks.completeAll();
 
-        Assert.assertEquals(RequestFailure.PAUSED, stop);
+        Assert.assertEquals(RequestFailure.PAUSED, result.stop);
+        Assert.assertFalse(result.successful);
         Assert.assertNull(PatchSettings.lastResult(AppliedPatches.BROWSE_TASKS));
     }
 

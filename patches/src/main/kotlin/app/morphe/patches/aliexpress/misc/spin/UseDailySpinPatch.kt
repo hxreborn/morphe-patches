@@ -18,7 +18,8 @@ import app.morphe.patches.shared.misc.extension.aliexpressUseDailySpinExtensionP
 @Suppress("unused")
 val useDailySpinPatch: Patch = patch(
     name = "Use daily spin",
-    description = "Uses the free daily spin in Play & Earn when the app opens. " +
+    description = "Uses the free daily spin in Play & Earn on launch " +
+        "and periodically while the app is in the foreground. " +
         "Starts after you turn it on in the Patches menu.",
 ) {
     dependsOn(aliexpressUseDailySpinExtensionPatch)

@@ -18,7 +18,8 @@ import app.morphe.patches.shared.misc.extension.aliexpressClaimGoGoMatchCheckInE
 @Suppress("unused")
 val claimGoGoMatchCheckInPatch: Patch = patch(
     name = "Claim GoGo Match check-in",
-    description = "Claims the GoGo Match daily check-in reward when the app opens. " +
+    description = "Claims the GoGo Match daily check-in reward on launch " +
+        "and periodically while the app is in the foreground. " +
         "Starts after you turn it on in the Patches menu.",
 ) {
     dependsOn(aliexpressClaimGoGoMatchCheckInExtensionPatch)
