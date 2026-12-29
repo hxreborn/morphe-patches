@@ -45,6 +45,8 @@ public final class MaterialDialogStyleTest {
 
     private static final int SECONDARY_TEXT = Color.GRAY;
 
+    private static final int DISABLED_ALPHA = 97;
+
     private static final String[] CHOICES = { "Top", "Middle", "Bottom" };
 
     private static final int[] CHECKED_STATE = { android.R.attr.state_checked };
@@ -83,6 +85,21 @@ public final class MaterialDialogStyleTest {
 
         Assert.assertNull(neutral.getTransformationMethod());
         Assert.assertEquals(style.accentText, neutral.getCurrentTextColor());
+    }
+
+    @Test
+    public void disabledActionIsDimmedUntilItIsEnabled() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        AlertDialog dialog = new AlertDialog.Builder(activity).setPositiveButton("Save", null).show();
+
+        SettingsStyle style = style(activity);
+        MaterialDialogStyle.apply(dialog, style);
+        Button save = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+
+        save.setEnabled(false);
+        Assert.assertEquals(DISABLED_ALPHA, Color.alpha(save.getCurrentTextColor()));
+        save.setEnabled(true);
+        Assert.assertEquals(style.accentText, save.getCurrentTextColor());
     }
 
     private static SettingsStyle style(Activity activity) {

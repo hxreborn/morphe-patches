@@ -35,8 +35,6 @@ final class InstructionsLength implements TextWatcher {
 
     private static final int FULL_PERCENT = 100;
 
-    private static final float DISABLED_ALPHA = 0.38f;
-
     private final SettingsStyle style;
 
     private final TextView line;
@@ -66,7 +64,6 @@ final class InstructionsLength implements TextWatcher {
                         "%1$d%% of the maximum. Shorten the text to save it", percent));
         this.line.setTextColor(fits ? this.style.secondaryText : this.style.primaryText);
         this.save.setEnabled(fits);
-        this.save.setAlpha(fits ? 1 : DISABLED_ALPHA);
     }
 
     @Override
