@@ -63,9 +63,9 @@ internal object BlockedAppRowFingerprint : Fingerprint(
     ),
 )
 
-internal object SettingsFingerprint : Fingerprint(
+internal object RoutineSuitcaseCardFingerprint : Fingerprint(
     definingClass = SETTINGS_ACTIVITY,
-    name = "onCreate",
+    returnType = "V",
     filters = listOf(
         fieldAccess(definingClass = SETTINGS_ACTIVITY, opcode = Opcode.IGET_OBJECT),
         fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
@@ -79,6 +79,13 @@ internal object SettingsFingerprint : Fingerprint(
             parameters = listOf("Landroid/view/View;"),
             opcodes = listOf(Opcode.INVOKE_STATIC),
         ),
+    ),
+)
+
+internal object SettingsCardGroupFingerprint : Fingerprint(
+    definingClass = SETTINGS_ACTIVITY,
+    name = "onCreate",
+    filters = listOf(
         methodCall(name = "<init>", returnType = "V", parameters = listOf("[Landroid/view/View;")),
     ),
 )
