@@ -46,6 +46,10 @@ public final class PatchSettings {
         return isFeatureEnabled(AppliedPatches.isApplied("hidePromotions"), AppliedPatches.HIDE_PROMOTIONS);
     }
 
+    public static boolean isHomeFeedHidden() {
+        return isFeatureEnabled(AppliedPatches.isApplied("hideHomeFeed"), AppliedPatches.HIDE_HOME_FEED);
+    }
+
     public static boolean isHomeShortcutsHidden() {
         return isFeatureEnabled(AppliedPatches.isApplied("hideHomeShortcuts"), AppliedPatches.HIDE_HOME_SHORTCUTS);
     }

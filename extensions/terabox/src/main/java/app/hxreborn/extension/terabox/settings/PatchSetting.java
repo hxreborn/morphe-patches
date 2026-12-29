@@ -31,6 +31,9 @@ enum PatchSetting implements PatchSwitch {
     HIDE_HOME_SHORTCUTS(SettingSection.HOME, "hideHomeShortcuts", AppliedPatches.HIDE_HOME_SHORTCUTS,
             "hx_terabox_ic_shortcuts", RestartPolicy.REQUIRED),
 
+    HIDE_HOME_FEED(SettingSection.HOME, "hideHomeFeed", AppliedPatches.HIDE_HOME_FEED, "hx_terabox_ic_home_feed",
+            RestartPolicy.REQUIRED),
+
     REMOVE_RECENT_PANEL(SettingSection.HOME, "removeRecentPanel", AppliedPatches.REMOVE_RECENT_PANEL,
             "hx_terabox_ic_recent", RestartPolicy.LIVE),
 

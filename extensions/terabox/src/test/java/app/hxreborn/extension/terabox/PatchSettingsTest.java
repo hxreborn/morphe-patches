@@ -59,6 +59,7 @@ public final class PatchSettingsTest {
     public void keepsUnappliedFeaturesOff() {
         Assert.assertFalse(PatchSettings.isAdsHidden());
         Assert.assertFalse(PatchSettings.isPromotionsHidden());
+        Assert.assertFalse(PatchSettings.isHomeFeedHidden());
         Assert.assertFalse(PatchSettings.isHomeShortcutsHidden());
         Assert.assertFalse(PatchSettings.isVideoRecommendationsHidden());
         Assert.assertFalse(PatchSettings.isPremiumUnlocked());
@@ -75,6 +76,7 @@ public final class PatchSettingsTest {
     public void enablesAppliedFeaturesByDefault() {
         Assert.assertTrue(PatchSettings.isAdsHidden());
         Assert.assertTrue(PatchSettings.isPromotionsHidden());
+        Assert.assertTrue(PatchSettings.isHomeFeedHidden());
         Assert.assertTrue(PatchSettings.isHomeShortcutsHidden());
         Assert.assertTrue(PatchSettings.isVideoRecommendationsHidden());
         Assert.assertTrue(PatchSettings.isPremiumUnlocked());
