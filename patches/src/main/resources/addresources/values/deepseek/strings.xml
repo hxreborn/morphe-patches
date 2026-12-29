@@ -149,6 +149,11 @@
   <string name="hx_deepseek_save_chat_too_large">Too large to copy. Save it as a file</string>
   <string name="hx_patch_name_save_chat_as_markdown_file">Save chat as Markdown file</string>
   <string name="hx_patch_description_save_chat_as_markdown_file">Adds Save chat to the message menu</string>
+  <string name="hx_deepseek_continue_chat">Continue in new chat</string>
+  <string name="hx_deepseek_continue_chat_empty">No text to continue from</string>
+  <string name="hx_deepseek_continue_chat_failed">Couldn\'t continue in a new chat</string>
+  <string name="hx_patch_name_continue_in_new_chat">Continue in new chat</string>
+  <string name="hx_patch_description_continue_in_new_chat">Attaches the old chat to a new one as a file</string>
   <string name="hx_deepseek_backup_saved">Chat backup saved</string>
   <string name="hx_deepseek_backup_none">No chat database found</string>
   <string name="hx_deepseek_backup_failed">Chat backup failed</string>
@@ -218,6 +223,9 @@
   <string name="hx_patch_name_emoji_rain_on_keywords">Emoji rain on keywords</string>
   <string name="hx_patch_description_emoji_rain_on_keywords">Rains emoji when you send a keyword</string>
   <string name="hx_deepseek_instructions_hint">Enter your instructions</string>
+  <string name="hx_deepseek_instructions_left_out">Sent without your custom instructions. Together with this message they are too long</string>
+  <string name="hx_deepseek_instructions_length">%1$d%% of the maximum. Leaves less room for your first message and its files</string>
+  <string name="hx_deepseek_instructions_too_long">%1$d%% of the maximum. Shorten the text to save it</string>
   <string name="hx_deepseek_instructions_unset">Not set</string>
   <string name="hx_patch_name_custom_instructions">Custom instructions</string>
   <string name="hx_patch_description_custom_instructions">Adds your text to new chats</string>
@@ -310,4 +318,10 @@
   <string name="hx_deepseek_section_summary_storage">Statistics, backup, image cache</string>
   <string name="hx_deepseek_section_summary_accounts">Saved sign-ins, local API</string>
   <string name="hx_deepseek_section_summary_updates">Block the app\'s update prompts</string>
+  <string name="hx_patch_risk_lift_attachment_limits">DeepSeek sets these limits. It may refuse files that go far over them</string>
+  <string name="hx_patch_risk_lift_edit_and_regenerate_limits">Lets you edit and regenerate more often than usual. DeepSeek may still stop you at some point</string>
+  <string name="hx_patch_risk_show_expert_and_vision_models">These models may not be released for your account yet. DeepSeek may switch them off again</string>
+  <string name="hx_patch_risk_continue_paused_replies_automatically">Taps Continue for you, up to five times per reply. That sends more requests than usual</string>
+  <string name="hx_patch_risk_local_api">Other apps can chat through your account. Only give the key to apps you trust</string>
+  <string name="hx_patch_risk_disable_root_checks">DeepSeek checks phones for root. It may still recognize a rooted phone</string>
 </resources>

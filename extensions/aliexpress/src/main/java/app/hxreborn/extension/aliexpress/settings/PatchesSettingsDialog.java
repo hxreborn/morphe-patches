@@ -76,7 +76,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     PatchesSettingsDialog(Activity activity, TextView nativeTitle) {
         super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
-        configureRestart("AliExpress must restart to apply the change", PatchSettings.LOG_TAG, this::restartApp);
+        configureRestart(MenuStrings.text(activity, "hx_aliexpress_restart_message",
+                "AliExpress must restart to apply the change"), PatchSettings.LOG_TAG, this::restartApp);
         this.style = new SettingsStyle(activity, nativeTitle);
         this.rows = new SettingsRows(activity, this.style);
         this.dialog = dialog();
@@ -170,8 +171,10 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     }
 
     private void addHiddenTabsRow(LinearLayout card) {
-        this.rows.choiceRow(card, HIDE_NAVIGATION_BUTTONS_ICON, AppliedPatches.name(HIDE_NAVIGATION_BUTTONS_PATCH),
-                AppliedPatches.description(HIDE_NAVIGATION_BUTTONS_PATCH),
+        String name = AppliedPatches.name(HIDE_NAVIGATION_BUTTONS_PATCH);
+        this.rows.choiceRow(card, HIDE_NAVIGATION_BUTTONS_ICON, MenuStrings.patchName(this.activity, name),
+                MenuStrings.patchDescription(this.activity, name,
+                        AppliedPatches.description(HIDE_NAVIGATION_BUTTONS_PATCH)),
                 setting(AppliedPatches.HIDE_NAVIGATION_BUTTONS, RestartPolicy.REQUIRED, PatchSettings::hiddenTabs),
                 this::showHiddenTabSelection);
     }
@@ -225,7 +228,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             checked[index] = saved.contains(tabs.get(index));
         }
         AlertDialog selection = new AlertDialog.Builder(this.activity)
-            .setTitle(AppliedPatches.name(HIDE_NAVIGATION_BUTTONS_PATCH))
+            .setTitle(MenuStrings.patchName(this.activity, AppliedPatches.name(HIDE_NAVIGATION_BUTTONS_PATCH)))
             .setMultiChoiceItems(labels, checked, (shown, index, enabled) -> {
                 if (enabled) {
                     hidden.add(tabs.get(index));

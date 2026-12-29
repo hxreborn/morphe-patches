@@ -418,6 +418,36 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean hideCountry() {
+            return true;
+        }
+
+        @Implementation
+        public static boolean warnWhenVpnDisconnects() {
+            return true;
+        }
+
+        @Implementation
+        public static String hideCountryName() {
+            return "Hide country";
+        }
+
+        @Implementation
+        public static String warnWhenVpnDisconnectsName() {
+            return "Warn when VPN disconnects";
+        }
+
+        @Implementation
+        public static boolean connectOnWifi() {
+            return true;
+        }
+
+        @Implementation
+        public static String connectOnWifiName() {
+            return "Connect on Wi-Fi";
+        }
+
+        @Implementation
         public static boolean unlockLanConnections() {
             return true;
         }

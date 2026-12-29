@@ -20,7 +20,7 @@
  */
 package app.hxreborn.extension.deepseek.chat.exportmarkdown;
 
-enum MessageState {
+public enum MessageState {
 
     COMPLETE, UNFINISHED, FILTERED;
 

@@ -76,6 +76,7 @@ public final class PatchSettingsTest {
     @Before
     public void forgetMutedVoices() {
         ReflectionHelpers.setStaticField(PatchSettings.class, "voiceVolumeChanged", false);
+        PatchSettings.onExerciseOpened(false);
     }
 
     private static void storeEnabled(String key, boolean enabled) {
@@ -151,6 +152,13 @@ public final class PatchSettingsTest {
         Utils.setContext(null);
 
         assertTrue(PatchSettings.isKeyboardButtonShown());
+    }
+
+    @Test
+    public void showsSuggestedFeedPostsWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.HIDE_SUGGESTED_FEED_POSTS, true);
+
+        assertFalse(PatchSettings.areSuggestedFeedPostsHidden());
     }
 
     private static void assertReminderReplacesWall() {
@@ -250,6 +258,19 @@ public final class PatchSettingsTest {
         Utils.setContext(null);
 
         assertTrue(PatchSettings.areAfterLessonPromptsSkipped());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsStreakAndLeagueScreensByDefault() {
+        assertFalse(PatchSettings.areStreakAndLeagueScreensSkipped());
+    }
+
+    @Test
+    public void keepsStreakAndLeagueScreensWhenPatchIsNotApplied() {
+        storeEnabled(PatchSettings.SKIP_STREAK_AND_LEAGUE_KEY, true);
+
+        assertFalse(PatchSettings.areStreakAndLeagueScreensSkipped());
     }
 
     @Test
@@ -367,7 +388,7 @@ public final class PatchSettingsTest {
     }
 
     private static void playCharacterVoice() {
-        PatchSettings.onCharacterVoice();
+        PatchSettings.onMathVoice();
         PatchSettings.onVoiceStart();
     }
 
@@ -401,6 +422,51 @@ public final class PatchSettingsTest {
 
         // then
         assertVoiceVolume(FULL_VOLUME);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsMathVoiceInStepByStepLevel() {
+        // given
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
+        PatchSettings.onExerciseOpened(true);
+
+        // when
+        playCharacterVoice();
+
+        // then
+        assertFalse(PatchSettings.isVoiceVolumeChanged());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void mutesMathVoiceInLessonAfterStepByStepLevel() {
+        // given
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
+        PatchSettings.onExerciseOpened(true);
+        playCharacterVoice();
+
+        // when
+        PatchSettings.onExerciseOpened(false);
+        playCharacterVoice();
+
+        // then
+        assertVoiceVolume(SILENT);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void mutesChessVoiceAfterStepByStepLevel() {
+        // given
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
+        PatchSettings.onExerciseOpened(true);
+
+        // when
+        PatchSettings.onChessVoice();
+        PatchSettings.onVoiceStart();
+
+        // then
+        assertVoiceVolume(SILENT);
     }
 
     @Test
@@ -485,6 +551,7 @@ public final class PatchSettingsTest {
         storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
         storeEnabled(AppliedPatches.UNLIMITED_RAMPUP_TIME, true);
+        storeEnabled(AppliedPatches.HIDE_SUGGESTED_FEED_POSTS, true);
         storeEnabled(AppliedPatches.DISABLE_TRACKING, false);
         storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, false);
         storeEnabled(PatchSettings.AMOLED_DARK_THEME_KEY, false);
@@ -503,6 +570,7 @@ public final class PatchSettingsTest {
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));
         assertFalse(PatchSettings.isEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true));
         assertFalse(PatchSettings.isEnabled(AppliedPatches.UNLIMITED_RAMPUP_TIME, true));
+        assertFalse(PatchSettings.isEnabled(AppliedPatches.HIDE_SUGGESTED_FEED_POSTS, true));
     }
 
 }

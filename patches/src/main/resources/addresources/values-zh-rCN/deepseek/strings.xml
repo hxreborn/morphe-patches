@@ -145,6 +145,10 @@
   <string name="hx_deepseek_save_chat_too_large">内容太大无法复制，请保存为文件</string>
   <string name="hx_patch_name_save_chat_as_markdown_file">对话存为 Markdown 文件</string>
   <string name="hx_patch_description_save_chat_as_markdown_file">在消息菜单添加保存对话选项</string>
+  <string name="hx_deepseek_continue_chat_empty">没有可继续的文字</string>
+  <string name="hx_deepseek_continue_chat_failed">无法在新对话中继续</string>
+  <string name="hx_patch_name_continue_in_new_chat">在新对话中继续</string>
+  <string name="hx_patch_description_continue_in_new_chat">将旧对话作为文件附加到新对话</string>
   <string name="hx_deepseek_backup_saved">对话备份已保存</string>
   <string name="hx_deepseek_backup_none">未找到对话数据库</string>
   <string name="hx_deepseek_backup_failed">对话备份失败</string>
@@ -214,6 +218,9 @@
   <string name="hx_patch_name_emoji_rain_on_keywords">关键词表情雨</string>
   <string name="hx_patch_description_emoji_rain_on_keywords">发送关键词时下表情雨</string>
   <string name="hx_deepseek_instructions_hint">输入你的指令</string>
+  <string name="hx_deepseek_instructions_left_out">发送时未加入自定义指令，因为与这条消息合在一起过长</string>
+  <string name="hx_deepseek_instructions_length">已用上限的 %1$d%%。第一条消息及其文件的可用空间会变少</string>
+  <string name="hx_deepseek_instructions_too_long">已达上限的 %1$d%%。请缩短文字后再保存</string>
   <string name="hx_deepseek_instructions_unset">未设置</string>
   <string name="hx_patch_name_custom_instructions">自定义指令</string>
   <string name="hx_patch_description_custom_instructions">在新对话中加入你的文字</string>
@@ -306,4 +313,10 @@
   <string name="hx_deepseek_section_summary_storage">统计、备份、图片缓存</string>
   <string name="hx_deepseek_section_summary_accounts">已保存的账号、本地 API</string>
   <string name="hx_deepseek_section_summary_updates">屏蔽应用更新提示</string>
+  <string name="hx_patch_risk_lift_attachment_limits">这些限制由 DeepSeek 设定。它可能会拒收远超限制的文件</string>
+  <string name="hx_patch_risk_lift_edit_and_regenerate_limits">让你比平时更多次地修改和重新生成。到一定次数后，DeepSeek 仍可能会让你停下</string>
+  <string name="hx_patch_risk_show_expert_and_vision_models">这些模型可能还没有向你的账号开放。DeepSeek 可能会再次关闭它们</string>
+  <string name="hx_patch_risk_continue_paused_replies_automatically">自动替你点按「继续生成」，每条回复最多五次。发出的请求会比平时多</string>
+  <string name="hx_patch_risk_local_api">其他应用可以通过你的账号聊天。只把密钥交给你信任的应用</string>
+  <string name="hx_patch_risk_disable_root_checks">DeepSeek 会检测手机是否 Root。它仍可能识别出已 Root 的手机</string>
 </resources>

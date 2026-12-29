@@ -73,6 +73,10 @@ public final class CdnFileTest {
 
     private static final long STALLED_WRITE_LIMIT_MS = 15_000L;
 
+    private static final int READS_ACROSS_PARTS = 128;
+
+    private static final long EXTRA_READ_WAIT_MS = 2000L;
+
     private static final String SIGNATURE = "private-signature-marker";
 
     private static final CdnCookies FIXED_COOKIES = new CdnCookies() {
@@ -159,14 +163,14 @@ public final class CdnFileTest {
     @Test
     public void readsChunksInParallel() throws IOException {
         // given
-        this.cdn.delayRanges(50);
+        this.cdn.holdRangesUntilOverlap(2, 0);
 
         // when
         CdnFile file = CdnFile.open(this.cdn.url(SEGMENT), 0, FIXED_COOKIES, null);
         write(file, file.length - 1);
 
         // then
-        Assertions.assertThat(this.cdn.peakConcurrentRanges()).isGreaterThan(1);
+        Assertions.assertThat(this.cdn.peakConcurrentRanges()).as("reads open at once").isGreaterThan(1);
     }
 
     @Test
@@ -223,7 +227,7 @@ public final class CdnFileTest {
     @Test
     public void aHigherChoiceReadsMorePartsAtOnceInTheSameWindow() throws IOException {
         // given
-        this.cdn.delayRanges(200);
+        this.cdn.holdRangesUntilOverlap(9, 0);
         saveConnections(16);
 
         // when
@@ -233,7 +237,7 @@ public final class CdnFileTest {
         Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
         Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE))
             .contains(FIRST_READ_BYTES + "-" + (FIRST_READ_BYTES + WEBSITE_READ_BYTES / 2 - 1));
-        Assertions.assertThat(this.cdn.peakConcurrentRanges()).isGreaterThan(8);
+        Assertions.assertThat(this.cdn.peakConcurrentRanges()).as("reads open at once").isGreaterThan(8);
     }
 
     @Test
@@ -268,7 +272,7 @@ public final class CdnFileTest {
     @Test
     public void partsAtTheHighestNumberShareOneLimit() throws Exception {
         // given
-        this.cdn.delayRanges(1000);
+        this.cdn.holdRangesUntilOverlap(READS_ACROSS_PARTS, EXTRA_READ_WAIT_MS);
         saveConnections(100);
         ConnectionLimit limit = new ConnectionLimit(DownloadConnections::read);
         ExecutorService parts = Executors.newFixedThreadPool(4);
@@ -281,7 +285,9 @@ public final class CdnFileTest {
         for (Future<byte[]> part : written) {
             Assertions.assertThat(part.get()).isEqualTo(WEBSITE_BODY);
         }
-        Assertions.assertThat(this.cdn.peakConcurrentRanges()).isBetween(65, 128);
+        Assertions.assertThat(this.cdn.peakConcurrentRanges())
+            .as("reads open at once across 4 parts")
+            .isEqualTo(READS_ACROSS_PARTS);
     }
 
     @Test
@@ -324,18 +330,21 @@ public final class CdnFileTest {
     public void keepsTheDefaultForTheNextPartAfterARefusal() throws IOException {
         // given
         ConnectionLimit limit = new ConnectionLimit(DownloadConnections::read);
-        this.cdn.delayRanges(200);
+        this.cdn.holdRangesUntilOverlap(9, 0);
         this.cdn.refuseRangesAbove(8, "429 Too Many Requests");
         saveConnections(16);
         download(limit);
         int refused = this.cdn.refusedRanges();
+        this.cdn.forgetRanges();
 
         // when
         byte[] written = download(limit);
 
         // then
         Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
+        Assertions.assertThat(refused).isPositive();
         Assertions.assertThat(this.cdn.refusedRanges()).isEqualTo(refused);
+        Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE)).hasSize(6);
     }
 
     @Test
@@ -355,7 +364,7 @@ public final class CdnFileTest {
 
     private void assertFinishesWhenRefused(String status) throws IOException {
         // given
-        this.cdn.delayRanges(200);
+        this.cdn.holdRangesUntilOverlap(9, 0);
         this.cdn.refuseRangesAbove(8, status);
         saveConnections(16);
 

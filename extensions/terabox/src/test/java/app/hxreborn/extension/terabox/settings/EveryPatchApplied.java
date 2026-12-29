@@ -39,6 +39,7 @@ public final class EveryPatchApplied {
         PATCHES.put("fixTransfersOverVpn", new String[] { "Fix transfers over VPN", null });
         PATCHES.put("hideAds", new String[] { "Hide ads", "Removes ads." });
         PATCHES.put("hideConsentForm", new String[] { "Hide consent form", null });
+        PATCHES.put("hideHomeFeed", new String[] { "Hide home feed", "Removes the feed." });
         PATCHES.put("hideHomeShortcuts", new String[] { "Hide home shortcuts", "Removes shortcuts." });
         PATCHES.put("hideNavigationButtons", new String[] { "Hide navigation buttons", null });
         PATCHES.put("hidePendingBackupCard", new String[] { "Hide pending backup card", "Removes the card." });

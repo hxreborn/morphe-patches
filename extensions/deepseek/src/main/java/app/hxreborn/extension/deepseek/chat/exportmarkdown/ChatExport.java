@@ -29,7 +29,7 @@ import app.hxreborn.extension.deepseek.host.ForegroundActivity;
 import app.hxreborn.extension.deepseek.settings.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 
-final class ChatExport {
+public final class ChatExport {
 
     private ChatExport() {
     }
@@ -48,7 +48,7 @@ final class ChatExport {
         new ChatExportDialog(activity, new SettingsStyle(activity), messages).show();
     }
 
-    static boolean hasContent(List<ExportedMessage> messages) {
+    public static boolean hasContent(List<ExportedMessage> messages) {
         for (ExportedMessage message : messages) {
             if (message.state == MessageState.FILTERED || !message.text.trim().isEmpty()) {
                 return true;

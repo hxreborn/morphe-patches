@@ -21,7 +21,6 @@
 package app.hxreborn.extension.deepseek.greeting;
 
 import android.app.Activity;
-import android.text.TextUtils;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -56,8 +55,6 @@ public final class GreetingRow {
                         setting.changed();
                     }));
         value.setText(saved.isEmpty() ? MenuStrings.text(activity, "hx_deepseek_greeting_unset", "Not set") : saved);
-        value.setSingleLine(true);
-        value.setEllipsize(TextUtils.TruncateAt.END);
         menu.rows().showAsDefault(value, saved.isEmpty());
     }
 

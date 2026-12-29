@@ -103,7 +103,9 @@ val removeSentFromSignaturePatch: Patch = patch(
         for ((architecture, callSites) in architectures) {
             val library = resourceFile("lib/$architecture/$MAIL_UNIFFI_LIBRARY")
 
-            if (!library.replaceAsciiInPlace(DEFAULT_MOBILE_SIGNATURE, " ".repeat(DEFAULT_MOBILE_SIGNATURE.length))) {
+            val replacedSignatures =
+                library.replaceAsciiInPlace(DEFAULT_MOBILE_SIGNATURE, " ".repeat(DEFAULT_MOBILE_SIGNATURE.length))
+            if (replacedSignatures.isEmpty()) {
                 throw PatchException("Could not find the default mobile signature in $architecture")
             }
 

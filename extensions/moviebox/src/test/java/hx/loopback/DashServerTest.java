@@ -23,15 +23,20 @@ package hx.loopback;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InterruptedIOException;
 import java.io.OutputStream;
 import java.net.InetAddress;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
 
 import android.net.Uri;
 import hx.dash.CdnCookies;
 import hx.dash.CdnFile;
+import hx.dash.CdnRelay;
 import hx.dash.DashFile;
 import hx.testing.DashFixture;
 import hx.testing.Mp4Fixtures;
@@ -53,6 +58,20 @@ public final class DashServerTest {
 
     private static final byte[] CDN_FILE = Mp4Fixtures.bytes(100_000, 5);
 
+    private static final CdnCookies FRESH_COOKIE = new CdnCookies() {
+        @Override
+        public String current() {
+            return "fresh=1";
+        }
+
+        @Override
+        public String refresh(String rejected) {
+            return "fresh=1";
+        }
+    };
+
+    private static final int PARTS_OF_FIVE_VIDEOS = 30;
+
     private static final byte[] HEAD_END = "\r\n\r\n".getBytes(StandardCharsets.ISO_8859_1);
 
     private DashFixture fixture;
@@ -60,6 +79,10 @@ public final class DashServerTest {
     private DashFile file;
 
     private DashServer server;
+
+    private volatile boolean relaysDownloads;
+
+    private volatile CountDownLatch cdnFilesOpen = new CountDownLatch(0);
 
     @Before
     public void startServer() throws IOException {
@@ -166,6 +189,70 @@ public final class DashServerTest {
         Assertions.assertThat(body(response)).isEqualTo(Arrays.copyOfRange(CDN_FILE, 60_000, 100_000));
     }
 
+    @Test
+    public void answersEveryPartOfFiveVideosRequestedAtOnce() throws IOException {
+        // given
+        this.cdnFilesOpen = new CountDownLatch(1);
+        List<Socket> parts = new ArrayList<>();
+        for (int i = 0; i < PARTS_OF_FIVE_VIDEOS; i++) {
+            parts.add(request("GET", cdnTarget(), "Range: bytes=60000-\r\n"));
+        }
+
+        // when
+        this.cdnFilesOpen.countDown();
+
+        // then
+        for (Socket part : parts) {
+            try (Socket socket = part) {
+                Assertions.assertThat(body(readAll(socket.getInputStream())))
+                    .isEqualTo(Arrays.copyOfRange(CDN_FILE, 60_000, 100_000));
+            }
+        }
+    }
+
+    @Test
+    public void relaysADownloadPartAsOneRequest() throws IOException {
+        // given
+        this.relaysDownloads = true;
+
+        // when
+        byte[] response = send("GET", cdnTarget() + "?download=1", "Range: bytes=60000-69999\r\n");
+
+        // then
+        Assertions.assertThat(head(response).startsWith("HTTP/1.1 206")).as(head(response)).isTrue();
+        Assertions.assertThat(head(response).contains("Content-Range: bytes 60000-69999/100000"))
+            .as(head(response))
+            .isTrue();
+        Assertions.assertThat(body(response)).isEqualTo(Arrays.copyOfRange(CDN_FILE, 60_000, 70_000));
+        Assertions.assertThat(this.fixture.cdn.rangesOn("/" + CDN_FILE_NAME)).containsExactly("60000-69999");
+    }
+
+    @Test
+    public void answersARefusedRelayAsUnavailable() throws IOException {
+        // given
+        this.relaysDownloads = true;
+        this.fixture.cdn.refuseRangesAbove(0, "429 Too Many Requests");
+
+        // when
+        byte[] response = send("GET", cdnTarget() + "?download=1", "Range: bytes=60000-69999\r\n");
+
+        // then
+        Assertions.assertThat(head(response).startsWith("HTTP/1.1 503")).as(head(response)).isTrue();
+    }
+
+    @Test
+    public void streamsAsBeforeWhileDownloadsAreRelayed() throws IOException {
+        // given
+        this.relaysDownloads = true;
+
+        // when
+        byte[] response = send("GET", cdnTarget(), "Range: bytes=0-\r\n");
+
+        // then
+        Assertions.assertThat(body(response)).isEqualTo(CDN_FILE);
+        Assertions.assertThat(this.fixture.cdn.hitsOn("/" + CDN_FILE_NAME)).isGreaterThan(1);
+    }
+
     private static String cdnTarget() {
         String url = DashServer.buildCdnUrl("77", 0, 0, CDN_FILE_NAME);
         return url.substring(url.indexOf('/', "http://".length()));
@@ -184,13 +271,18 @@ public final class DashServerTest {
     }
 
     private byte[] send(String method, String target, String headers) throws IOException {
-        try (Socket socket = new Socket(InetAddress.getLoopbackAddress(), linkPort())) {
-            OutputStream out = socket.getOutputStream();
-            out.write((method + " " + target + " HTTP/1.1\r\nHost: x\r\n" + headers + "Connection: close\r\n\r\n")
-                .getBytes(StandardCharsets.ISO_8859_1));
-            out.flush();
+        try (Socket socket = request(method, target, headers)) {
             return readAll(socket.getInputStream());
         }
+    }
+
+    private static Socket request(String method, String target, String headers) throws IOException {
+        Socket socket = new Socket(InetAddress.getLoopbackAddress(), linkPort());
+        OutputStream out = socket.getOutputStream();
+        out.write((method + " " + target + " HTTP/1.1\r\nHost: x\r\n" + headers + "Connection: close\r\n\r\n")
+            .getBytes(StandardCharsets.ISO_8859_1));
+        out.flush();
+        return socket;
     }
 
     private static byte[] readAll(InputStream in) throws IOException {
@@ -235,17 +327,27 @@ public final class DashServerTest {
         @Override
         public CdnFile openCdnFile(String subjectId, int season, int episode, String fileName, long start,
                 boolean download) throws IOException {
-            return CdnFile.open(DashServerTest.this.fixture.cdn.url("/" + fileName), start, new CdnCookies() {
-                @Override
-                public String current() {
-                    return "fresh=1";
-                }
+            awaitCdnFiles();
+            return CdnFile.open(DashServerTest.this.fixture.cdn.url("/" + fileName), start, FRESH_COOKIE, null);
+        }
 
-                @Override
-                public String refresh(String rejected) {
-                    return "fresh=1";
-                }
-            }, null);
+        @Override
+        public boolean relaysDownloads() {
+            return DashServerTest.this.relaysDownloads;
+        }
+
+        @Override
+        public CdnRelay openCdnRelay(String subjectId, int season, int episode, String fileName, String range,
+                boolean fromStart) throws IOException {
+            return CdnRelay.open(DashServerTest.this.fixture.cdn.url("/" + fileName), range, FRESH_COOKIE, null);
+        }
+
+        private void awaitCdnFiles() throws InterruptedIOException {
+            try {
+                DashServerTest.this.cdnFilesOpen.await();
+            } catch (InterruptedException ex) {
+                throw new InterruptedIOException("closed while waiting for the CDN files");
+            }
         }
 
     }

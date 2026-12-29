@@ -1,0 +1,12 @@
+app/hxreborn/extension/protonvpn/wifi/DefaultConnection
+app/hxreborn/extension/protonvpn/wifi/WifiCallback
+app/hxreborn/extension/protonvpn/wifi/WifiConnect
+app/hxreborn/extension/protonvpn/wifi/WifiConnectDialog
+app/hxreborn/extension/protonvpn/wifi/WifiConnectMode
+app/hxreborn/extension/protonvpn/wifi/WifiConnectRows
+app/hxreborn/extension/protonvpn/wifi/WifiConnectStrings
+app/hxreborn/extension/protonvpn/wifi/WifiNetwork
+app/hxreborn/extension/protonvpn/wifi/WifiSignal
+app/hxreborn/extension/protonvpn/wifi/WifiSignals
+app/hxreborn/extension/protonvpn/wifi/WifiVisit
+app/hxreborn/extension/protonvpn/wifi/WifiWatch

@@ -88,6 +88,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_proton_ic_unfold_more.xml",
     "hx_proton_ic_vertical_align_top.xml",
     "hx_proton_ic_visibility_off.xml",
+    "hx_proton_ic_wifi.xml",
 )
 
 private fun coreNightModeFingerprint(appCompatDelegate: String) = Fingerprint(

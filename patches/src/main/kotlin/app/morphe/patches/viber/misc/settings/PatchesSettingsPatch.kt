@@ -27,7 +27,6 @@ import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.viber.shared.VIBER_SETTINGS_CLASS
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.extension.viberSettingsExtensionPatch
@@ -41,6 +40,10 @@ import app.morphe.patches.all.misc.resources.setAddResourceLocale
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
 
 private const val PATCHES_MENU = "Lapp/hxreborn/extension/viber/settings/PatchesMenu;"
+
+private const val MORE_VIEW = "Lcom/viber/voip/user/more/MoreViewImpl;"
+
+private const val MORE_FRAGMENT = "Lcom/viber/voip/user/more/MoreFragment;"
 
 private const val PLUS_AD_ROW = "Lapp/hxreborn/extension/viber/settings/PlusAdRow;"
 
@@ -238,11 +241,13 @@ private fun addMoreEntry() {
         invoke-virtual {v${add.registerC}, v$creatorRegister}, ${descriptor(addCall.instruction.getReference<MethodReference>()!!)}
     """)
     val click = MoreClickFingerprint.match()
-    val (_, activityResult) = click.instructionMatches
-    val activity = (activityResult.instruction as OneRegisterInstruction).registerA
-    val index = activityResult.index + 1
+    val (adapterRead) = click.instructionMatches
+    val index = adapterRead.index
     click.method.addInstructions(index, """
-        invoke-static {v$activity, p1}, $PATCHES_MENU->openSettings(Landroid/app/Activity;I)Z
+        iget-object t0, p0, $MORE_VIEW->mFragment:$MORE_FRAGMENT
+        invoke-virtual {t0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+        move-result-object t0
+        invoke-static {t0, p1}, $PATCHES_MENU->openSettings(Landroid/app/Activity;I)Z
         move-result t0
         if-eqz t0, :native_click
         return-void

@@ -47,6 +47,8 @@ public final class MaterialDialogStyle {
 
     private static final float LABEL_LETTER_SPACING = 0.00714f;
 
+    private static final int DISABLED_ALPHA = 97;
+
     private MaterialDialogStyle() {
     }
 
@@ -118,10 +120,15 @@ public final class MaterialDialogStyle {
             return;
         }
         action.setAllCaps(false);
-        action.setTextColor(style.accentText);
+        action.setTextColor(actionColors(style.accentText));
         action.setTextSize(TypedValue.COMPLEX_UNIT_SP, LABEL_SP);
         action.setLetterSpacing(LABEL_LETTER_SPACING);
         action.setTypeface(style.medium);
+    }
+
+    private static ColorStateList actionColors(int enabled) {
+        return new ColorStateList(new int[][] { { -android.R.attr.state_enabled }, {} },
+                new int[] { SettingsStyle.colorWithAlpha(enabled, DISABLED_ALPHA), enabled });
     }
 
     @SuppressLint("DiscouragedApi")

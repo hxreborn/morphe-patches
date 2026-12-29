@@ -134,10 +134,6 @@ internal object SmartRecapPreferenceFingerprint : Fingerprint(
 )
 
 internal object AiFeaturesBannerPreferenceFingerprint : Fingerprint(
-    filters = preferenceFilters("general_ai_features_banner_dismissed_key"),
-)
-
-internal object SharedKeyAiFeaturesBannerPreferenceFingerprint : Fingerprint(
     filters = sharedKeyPreferenceFilters("general_ai_features_banner_dismissed_key"),
 )
 

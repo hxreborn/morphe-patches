@@ -42,6 +42,8 @@
   <string name="hx_menu_on">已開啟</string>
   <string name="hx_menu_off">已關閉</string>
   <string name="hx_menu_copy_patch_status">複製修補程式狀態</string>
+  <string name="hx_menu_expand_all">全部展開</string>
+  <string name="hx_menu_collapse_all">全部收合</string>
   <string name="hx_menu_copied">已複製</string>
   <string name="hx_menu_changelog">更新紀錄</string>
   <string name="hx_menu_report_bug">回報問題</string>
@@ -178,4 +180,6 @@
   <string name="hx_menu_changelog_summary">每個版本的說明</string>
   <string name="hx_menu_report_bug_summary">在 GitHub 上提交 issue</string>
   <string name="hx_menu_general">一般</string>
+  <string name="hx_menu_risk_of">「%1$s」的風險</string>
+  <string name="hx_menu_show_risk">查看風險</string>
 </resources>

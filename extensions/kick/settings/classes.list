@@ -1,0 +1,7 @@
+app/hxreborn/extension/kick/PatchSettings
+app/hxreborn/extension/kick/settings/AppliedPatches
+app/hxreborn/extension/kick/settings/PatchToggle
+app/hxreborn/extension/kick/settings/PatchesMenu
+app/hxreborn/extension/kick/settings/PatchesSettingsDialog
+app/hxreborn/extension/kick/settings/SettingSection
+app/hxreborn/extension/kick/settings/SettingsStyle

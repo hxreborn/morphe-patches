@@ -7,6 +7,7 @@
  */
 package app.morphe.patches.imo.misc.privacy
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -14,11 +15,15 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.imo.shared.enumConstantField
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+
+private const val GALLERY_SCREEN =
+    "Lcom/imo/android/imoim/im/component/list/plugins/imkit/delegate/gallery/IMGalleryDetailActivity;"
 
 @Suppress("unused")
 val removeChatProtectionPatch = patch(
@@ -43,10 +48,25 @@ val removeChatProtectionPatch = patch(
             method.addInstruction(copyCheckResult.index + 1, "const/4 v$register, 0x0")
         }
 
-        privacyChatSettingReadFingerprint(copyAvailability.method.definingClass).matchAllMethodIndicesForEach { index ->
-            val resultIndex = index + 1
-            val register = getInstruction<OneRegisterInstruction>(resultIndex).registerA
-            replaceInstruction(resultIndex, "const/4 v$register, 0x0")
+        privacyChatSettingReadFingerprint(copyAvailability.method.definingClass).ignorePrivacyChatSetting()
+        privacyChatSettingReadFingerprint(GALLERY_SCREEN).ignorePrivacyChatSetting(requireMatches = false)
+
+        val privacyMessageCheck = FilePrivacyCheckFingerprint.instructionMatches.last().methodReference
+        val saveRestrictions = privacyMessageCheckFingerprint(privacyMessageCheck).matchAll() +
+            VideoPrivacyCheckFingerprint.matchAll() +
+            MediaViewerConfigFingerprint.match()
+
+        saveRestrictions.forEach { restriction ->
+            restriction.method.ignorePrivacyChatSetting(restriction.instructionMatches.first().index)
         }
     }
+}
+
+private fun Fingerprint.ignorePrivacyChatSetting(requireMatches: Boolean = true) =
+    matchAllMethodIndicesForEach(requireMatches) { index -> ignorePrivacyChatSetting(index) }
+
+private fun MutableMethod.ignorePrivacyChatSetting(settingReadIndex: Int) {
+    val resultIndex = settingReadIndex + 1
+    val register = getInstruction<OneRegisterInstruction>(resultIndex).registerA
+    replaceInstruction(resultIndex, "const/4 v$register, 0x0")
 }

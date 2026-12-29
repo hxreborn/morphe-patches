@@ -26,12 +26,12 @@ import android.app.Notification;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
-import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.util.Log;
 
+import app.hxreborn.extension.protonvpn.connection.PendingIntents;
 import app.hxreborn.extension.protonvpn.settings.VpnSettings;
 
 final class PauseNotification {
@@ -63,7 +63,7 @@ final class PauseNotification {
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setCategory(Notification.CATEGORY_STATUS)
-            .setContentIntent(openApp())
+            .setContentIntent(PendingIntents.openApp(this.context, NOTIFICATION_ID))
             .addAction(new Notification.Action.Builder(Icon.createWithResource(this.context, icon),
                     strings.resume(), resume)
                 .build())
@@ -86,12 +86,6 @@ final class PauseNotification {
             return false;
         }
         return true;
-    }
-
-    private PendingIntent openApp() {
-        final Intent launch = this.context.getPackageManager().getLaunchIntentForPackage(this.context.getPackageName());
-        return (launch != null)
-                ? PendingIntent.getActivity(this.context, NOTIFICATION_ID, launch, PendingIntent.FLAG_IMMUTABLE) : null;
     }
 
     private NotificationManager notificationManager() {

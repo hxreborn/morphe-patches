@@ -69,10 +69,7 @@ internal object MoreClickFingerprint : Fingerprint(
     name = "onPrefItemClick",
     parameters = listOf("I"),
     returnType = "V",
-    filters = listOf(
-        methodCall(name = "getActivity", parameters = emptyList()),
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-    ),
+    filters = listOf(fieldAccess(definingClass = "this", name = "mPreferenceAdapter", opcode = Opcode.IGET_OBJECT)),
 )
 
 internal object DarknightThemeFingerprint : Fingerprint(

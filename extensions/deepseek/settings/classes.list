@@ -1,4 +1,5 @@
 app/hxreborn/extension/deepseek/PatchSettings
+app/hxreborn/extension/deepseek/chat/TokenEstimate
 app/hxreborn/extension/deepseek/settings/AppliedPatches
 app/hxreborn/extension/deepseek/settings/ChoiceListAdapter
 app/hxreborn/extension/deepseek/settings/ChoiceOption
@@ -16,7 +17,6 @@ app/hxreborn/extension/deepseek/settings/PatchesRowClick
 app/hxreborn/extension/deepseek/settings/PatchesRowIcon
 app/hxreborn/extension/deepseek/settings/PatchesRowTitle
 app/hxreborn/extension/deepseek/settings/PatchesSettingsActivity
-app/hxreborn/extension/deepseek/settings/SettingsRows
 app/hxreborn/extension/deepseek/settings/SettingsStyle
 app/hxreborn/extension/deepseek/settings/SpeedChoiceDialog
 app/hxreborn/extension/deepseek/settings/SpeedSaver

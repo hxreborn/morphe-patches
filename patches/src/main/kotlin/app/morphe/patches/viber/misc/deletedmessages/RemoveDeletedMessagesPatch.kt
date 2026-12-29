@@ -17,7 +17,6 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
-import app.morphe.patches.shared.misc.smali.parameterPosition
 import app.morphe.patches.viber.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.viber.misc.settings.patchesSettingsPatch
 import app.morphe.patches.viber.shared.MESSAGE_ENTITY
@@ -34,25 +33,13 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 private const val DELETE_SILENTLY_REGISTERS = 6
 private const val SILENT_EVENT_REGISTERS = 12
 private const val NOTICE_FILTER_COUNT = 3
+private const val TOKEN_ARGUMENT = 1
+private const val GROUP_ARGUMENT = 4
 private const val REMOVING_NOTICES = "$VIBER_SETTINGS_CLASS->removeDeletedMessageNotices()Z"
 private const val STATUS_UNLESS_REMOVING = "$VIBER_SETTINGS_CLASS->hasStatusUnlessRemovingNotices(Z)Z"
 private const val MIME_UNLESS_REMOVING = "$VIBER_SETTINGS_CLASS->deletedMessageMime(I)I"
 private const val BODY_UNLESS_REMOVING = "$VIBER_SETTINGS_CLASS->deletedMessageBody(Ljava/lang/String;)Ljava/lang/String;"
 private const val SHOW_DELETE_WITHOUT_TRACE_OPTION = "$VIBER_SETTINGS_CLASS->showDeleteWithoutTraceOption(Z)Z"
-
-private val DELETED_MESSAGE_LONG_FIELDS = listOf("messageToken", "groupID")
-
-private fun deletedMessageArgumentLoads(arguments: List<Pair<String, Int>>): String {
-    val eventLongs = DELETED_MESSAGE_LONG_FIELDS.iterator()
-    return arguments.joinToString("\n") { (type, register) ->
-        when (type) {
-            "J" -> "iget-wide v$register, p1, $DELETED_MESSAGE_EVENT->${eventLongs.next()}:J"
-            "Ljava/lang/String;" -> "iget-object v$register, p1, $DELETED_MESSAGE_EVENT->peerPhone:Ljava/lang/String;"
-            "Z" -> "const/4 v$register, 0x0"
-            else -> error("Unexpected deleted message handler parameter $type")
-        }
-    }
-}
 
 @Suppress("unused")
 val removeDeletedMessagesPatch: Patch = patch(
@@ -104,13 +91,10 @@ val removeDeletedMessagesPatch: Patch = patch(
         check(normalCall.instruction.getReference<MethodReference>() == deleted.originalMethod) {
             "Normal event handler calls a different method"
         }
-        val handlerArguments = deleted.originalMethod.parameterTypes.mapIndexed { index, type ->
-            type.toString() to deleted.originalMethod.parameterPosition(index)
-        }
         val normalCallStart = (normalCall.instruction as RegisterRangeInstruction).startRegister
         check(
-            handlerArguments.filter { (type) -> type == "J" }.map { (_, register) -> normalCallStart + register } ==
-                listOf(tokenRead, groupRead).map { (it.instruction as OneRegisterInstruction).registerA },
+            listOf(tokenRead, groupRead).map { (it.instruction as OneRegisterInstruction).registerA } ==
+                listOf(normalCallStart + TOKEN_ARGUMENT, normalCallStart + GROUP_ARGUMENT),
         ) {
             "Normal event handler does not pass messageToken and groupID as the first and second long arguments"
         }
@@ -157,12 +141,14 @@ val removeDeletedMessagesPatch: Patch = patch(
                 invoke-virtual {p0, v0, v1, v2}, $silentDelete
                 return-void
                 :missing
-                iget-object v1, p1, $DELETED_MESSAGE_EVENT->peerPhone:Ljava/lang/String;
-                invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+                iget-object v3, p1, $DELETED_MESSAGE_EVENT->peerPhone:Ljava/lang/String;
+                invoke-static {v3}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
                 move-result v1
                 if-nez v1, :done
                 move-object v0, p0
-                ${deletedMessageArgumentLoads(handlerArguments)}
+                iget-wide v1, p1, $DELETED_MESSAGE_EVENT->messageToken:J
+                iget-wide v4, p1, $DELETED_MESSAGE_EVENT->groupID:J
+                const/4 v6, 0x0
                 invoke-virtual/range {v0 .. v6}, ${descriptor(deleted.originalMethod)}
                 :done
                 return-void

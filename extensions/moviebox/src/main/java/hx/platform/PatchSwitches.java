@@ -30,6 +30,8 @@ public final class PatchSwitches {
 
     public static final String SAVE_DOWNLOADS = "save_downloads";
 
+    public static final String FASTER_DOWNLOADS = "faster_downloads";
+
     private PatchSwitches() {
     }
 

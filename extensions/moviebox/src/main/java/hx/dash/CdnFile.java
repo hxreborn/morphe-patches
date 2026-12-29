@@ -172,7 +172,7 @@ public final class CdnFile {
         }
     }
 
-    private static long totalLength(HttpURLConnection connection, String url) throws IOException {
+    static long totalLength(HttpURLConnection connection, String url) throws IOException {
         String contentRange = connection.getHeaderField("Content-Range");
         int slash = (contentRange != null) ? contentRange.lastIndexOf('/') : -1;
         if (connection.getResponseCode() != HttpURLConnection.HTTP_PARTIAL || slash < 0) {

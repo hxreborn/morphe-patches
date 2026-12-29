@@ -16,8 +16,8 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patches.viber.shared.DELETED_MESSAGE_HANDLER_PARAMETERS
 import app.morphe.patches.viber.shared.MESSAGE_ENTITY
-import app.morphe.patches.viber.shared.hasDeletedMessageHandlerParameters
 import com.android.tools.smali.dexlib2.Opcode
 
 internal const val DELETED_MESSAGE_EVENT = "Lcom/viber/jni/im2/CDeletedMessageMsg;"
@@ -26,7 +26,7 @@ private const val DELETED_NOTICE_MIME = 1008
 
 internal object DeletedMessageFingerprint : Fingerprint(
     returnType = "V",
-    custom = { method, _ -> hasDeletedMessageHandlerParameters(method) },
+    parameters = DELETED_MESSAGE_HANDLER_PARAMETERS,
     filters = listOf(
         methodCall(parameters = listOf("J"), returnType = MESSAGE_ENTITY),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),

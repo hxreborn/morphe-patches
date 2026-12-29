@@ -23,6 +23,7 @@ package hx.loopback;
 import java.io.IOException;
 
 import hx.dash.CdnFile;
+import hx.dash.CdnRelay;
 import hx.dash.DashFile;
 
 public interface DashFileSource {
@@ -31,6 +32,11 @@ public interface DashFileSource {
             String resourceId, boolean fromStart) throws IOException;
 
     CdnFile openCdnFile(String subjectId, int season, int episode, String fileName, long start, boolean download)
+            throws IOException;
+
+    boolean relaysDownloads();
+
+    CdnRelay openCdnRelay(String subjectId, int season, int episode, String fileName, String range, boolean fromStart)
             throws IOException;
 
 }

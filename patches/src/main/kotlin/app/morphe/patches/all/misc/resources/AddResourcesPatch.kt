@@ -49,6 +49,8 @@ internal val localesBulgarianRussian = localesEnglish + AppLocale("bg-rBG", "bg"
 internal val localesDeepSeek =
     localesEnglish + AppLocale("zh-rCN", "zh-rCN", false) + AppLocale("zh-rTW", "zh-rTW", false)
 
+internal val localesAliExpress = localesEnglish
+
 internal class AppLocale(
     private val srcLocale: String,
     private val destLocale: String,

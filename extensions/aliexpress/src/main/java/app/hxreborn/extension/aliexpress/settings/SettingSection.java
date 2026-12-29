@@ -26,7 +26,7 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 enum SettingSection implements SettingsSection {
 
     BROWSING("Browsing", "sponsored", "Ads, popups, notifications, images"),
-    NAVIGATION("Navigation", "bottom_navigation", "Floating bar and bottom buttons"),
+    NAVIGATION("Navigation", "bottom_navigation", "Back button, floating bar, bottom buttons"),
     REWARDS("Rewards", "coins", "Daily coins, spin, GoGo Match"),
     CHECKOUT("Checkout", "currency", "Currency used for payment"),
     LAUNCH("Launch", "splash", "Splash promotions and update prompts"),

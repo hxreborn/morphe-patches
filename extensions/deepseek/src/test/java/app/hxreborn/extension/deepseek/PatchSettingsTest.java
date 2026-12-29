@@ -485,6 +485,23 @@ public final class PatchSettingsTest {
     }
 
     @Test
+    public void keepContinueInNewChatOffWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.continueInNewChat());
+    }
+
+    @Test
+    @Config(shadows = AppliedContinueInNewChat.class)
+    public void continueInNewChatUntilTheSwitchIsTurnedOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertTrue(PatchSettings.continueInNewChat());
+        PatchSettings.setEnabled(PatchSettings.CONTINUE_IN_NEW_CHAT, false);
+        Assert.assertFalse(PatchSettings.continueInNewChat());
+    }
+
+    @Test
     public void keepTextWaveOffWhenThePatchIsNotApplied() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
 
@@ -577,6 +594,17 @@ public final class PatchSettingsTest {
 
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
+    public static final class AppliedContinueInNewChat {
+
+        @Implementation
+        protected static String metadata(String key, boolean description) {
+            return (AppliedPatches.CONTINUE_IN_NEW_CHAT.equals(key)) ? key : null;
+        }
+
+    }
+
+    @Implements(AppliedPatches.class)
+    @SuppressWarnings("unused")
     public static final class AppliedSaveChatAsMarkdown {
 
         @Implementation
@@ -639,6 +667,14 @@ public final class PatchSettingsTest {
             return (AppliedPatches.AMOLED_THEME.equals(key)) ? key : null;
         }
 
+    }
+
+    @Test
+    public void ignoreSavedInstructionsWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setText(PatchSettings.CUSTOM_INSTRUCTIONS, "Answer in three bullet points.");
+
+        Assert.assertEquals("", PatchSettings.customInstructions());
     }
 
     @Test

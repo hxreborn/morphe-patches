@@ -51,8 +51,8 @@ private enum class Shortcut(
 @Suppress("unused")
 val hideHomeShortcutsPatch: Patch = patch(
     name = "Hide home shortcuts",
-    description = "Removes Trending and Short Drama from Home and More, and Translate where it appears. " +
-        "Options hide the Creative Generation tools, Signature, PDF Encryption and Add Watermark too.",
+    description = "Removes the Trending and Short Drama icons from Home and More, and Translate where it appears. " +
+        "Options hide the Creative Generation, Signature, PDF Encryption and Add Watermark icons too.",
 ) {
     dependsOn(teraboxHideHomeShortcutsExtensionPatch)
     compatibleWith(AppCompatibilities.TERABOX)

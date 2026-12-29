@@ -45,8 +45,6 @@ final class CustomConnectionsDialog implements TextWatcher {
 
     private static final float RANGE_SP = 12f;
 
-    private static final float DISABLED_ALPHA = 0.38f;
-
     private static final int REJECTED = 0;
 
     private final Activity activity;
@@ -114,7 +112,6 @@ final class CustomConnectionsDialog implements TextWatcher {
     private void showValidity(boolean valid) {
         Button save = this.dialog.getButton(AlertDialog.BUTTON_POSITIVE);
         save.setEnabled(valid);
-        save.setAlpha(valid ? 1f : DISABLED_ALPHA);
         this.range.setTextColor(valid ? this.style.secondaryText : SettingsStyle.ERROR_TEXT);
         this.input.setBackgroundTintList(ColorStateList.valueOf(valid ? this.style.accent : SettingsStyle.ERROR_TEXT));
     }

@@ -12,3 +12,18 @@ import app.morphe.patcher.patch.patch
 internal val kickRememberVideoQualityExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/kick-remember-video-quality.mpe")
 }
+
+internal val kickSettingsExtensionPatch = patch {
+    dependsOn(sharedPatchesMenuExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/kick-settings.mpe")
+}
+
+internal val kickKeepPlayingExtensionPatch = patch {
+    dependsOn(kickSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/kick-keep-playing.mpe")
+}
+
+internal val kickAmoledThemeExtensionPatch = patch {
+    dependsOn(kickSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/kick-amoled-theme.mpe")
+}

@@ -21,7 +21,6 @@
 package app.hxreborn.extension.deepseek.bubble;
 
 import android.app.Activity;
-import android.text.TextUtils;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -62,8 +61,6 @@ public final class BubbleColorRow {
                 MenuStrings.text(activity, "hx_deepseek_bubble_dark", "Dark"));
         String unset = MenuStrings.text(activity, "hx_deepseek_bubble_default", "Default");
         value.setText(summary.isEmpty() ? unset : summary);
-        value.setSingleLine(true);
-        value.setEllipsize(TextUtils.TruncateAt.END);
         menu.rows().showAsDefault(value, summary.isEmpty());
     }
 

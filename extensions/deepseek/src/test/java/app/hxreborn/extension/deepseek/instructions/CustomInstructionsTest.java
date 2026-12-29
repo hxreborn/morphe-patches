@@ -28,6 +28,8 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowLooper;
+import org.robolectric.shadows.ShadowToast;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
 
@@ -43,6 +45,7 @@ public final class CustomInstructionsTest {
     public void initializePreferences() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
         PatchSettings.resetToDefaults();
+        ShadowToast.reset();
     }
 
     @After
@@ -107,10 +110,43 @@ public final class CustomInstructionsTest {
     }
 
     @Test
-    public void cutTextAtTheLengthLimit() {
-        String typed = new String(new char[CustomInstructions.MAX_LENGTH + 1]).replace('\0', 'a');
+    public void sendALongTextWhole() {
+        String instructions = "a".repeat(100_000);
+        CustomInstructions.save(instructions);
 
-        Assert.assertEquals(CustomInstructions.MAX_LENGTH, CustomInstructions.normalize(typed).length());
+        Assert.assertEquals(instructions + "\n\n" + MESSAGE, CustomInstructions.prefix(MESSAGE, null, null));
+        ShadowLooper.idleMainLooper();
+        Assert.assertNull(ShadowToast.getLatestToast());
+    }
+
+    @Test
+    public void sendTheMessageAloneAndSaySoWhenBothAreTooLong() {
+        CustomInstructions.save("a".repeat(100_000));
+        String message = "a".repeat(60_000);
+
+        Assert.assertEquals(message, CustomInstructions.prefix(message, null, null));
+        ShadowLooper.idleMainLooper();
+        Assert.assertEquals("Sent without your custom instructions. Together with this message they are too long",
+                ShadowToast.getTextOfLatestToast());
+    }
+
+    @Test
+    public void leaveRoomForAMessageAtTheMaximum() {
+        String longest = "a".repeat(127_000);
+        CustomInstructions.save(longest);
+
+        Assert.assertEquals(100, CustomInstructions.percentOfMaximum(longest));
+        Assert.assertTrue(CustomInstructions.prefix("a".repeat(15_000), null, null).startsWith(longest));
+    }
+
+    @Test
+    public void countOneCharacterOverTheMaximumAsTooLong() {
+        Assert.assertEquals(101, CustomInstructions.percentOfMaximum("a".repeat(127_274)));
+    }
+
+    @Test
+    public void keepTheMenuSummaryShort() {
+        Assert.assertEquals(200, CustomInstructions.summary("a".repeat(100_000)).length());
     }
 
     @Test

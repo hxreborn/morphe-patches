@@ -36,6 +36,7 @@ internal class AppliedPatchMarkerTest {
         AppCompatibilities.DUOLINGO,
         AppCompatibilities.HIDDEN_SETTINGS,
         AppCompatibilities.KEEPA,
+        AppCompatibilities.KICK,
         AppCompatibilities.LIFTOFF,
         AppCompatibilities.NETWORK_ANALYZER,
         AppCompatibilities.ONE_WEATHER,

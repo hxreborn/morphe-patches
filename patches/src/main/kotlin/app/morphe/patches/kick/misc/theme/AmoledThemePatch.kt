@@ -7,20 +7,29 @@
  */
 package app.morphe.patches.kick.misc.theme
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.decode
 import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.kick.misc.settings.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.kickAmoledThemeExtensionPatch
+import app.morphe.patches.shared.misc.smali.replaceArrayStub
 import app.morphe.patches.shared.replaceAsciiInPlace
 import app.morphe.util.findElementByAttributeValueOrThrow
 import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val JAVASCRIPT_BUNDLE = "assets/index.android.bundle"
+private const val JAVASCRIPT_BUNDLE_URL = "assets://index.android.bundle"
 private const val WEB_ASSETS = "assets/public"
 private const val CAPACITOR_CONFIG = "assets/capacitor.config.json"
 private const val DARK_BACKGROUND = "#090A0B"
@@ -34,16 +43,23 @@ private const val AUTO_UPDATE_ENABLED = "\"autoUpdate\": true"
 private const val AUTO_UPDATE_DISABLED = "\"autoUpdate\": false"
 private val WEB_ASSET_EXTENSIONS = setOf("css", "js")
 
+private const val STOCK_BACKGROUND_CLASS = "Lapp/hxreborn/extension/kick/theme/StockBackground;"
+private const val JS_BUNDLE_LOADER_COMPANION_CLASS = "Lcom/facebook/react/bridge/JSBundleLoader\$Companion;"
+
 private var replacedBackground = false
+private var replacedColorOffsets = emptyList<Int>()
 
 private val bundledAssetsThemePatch = patch {
     execute {
         replacedBackground = false
+        replacedColorOffsets = emptyList()
 
         val javascriptBundle = resourceFile(JAVASCRIPT_BUNDLE)
 
         if (javascriptBundle.exists()) {
-            if (!javascriptBundle.replaceAsciiInPlace(DARK_BACKGROUND, BLACK)) {
+            replacedColorOffsets = javascriptBundle.replaceAsciiInPlace(DARK_BACKGROUND, BLACK)
+
+            if (replacedColorOffsets.isEmpty()) {
                 throw PatchException("Could not find the dark theme background in the JavaScript bundle")
             }
 
@@ -66,8 +82,8 @@ private val bundledAssetsThemePatch = patch {
         val replaced = webAssets.walkTopDown()
             .filter { it.isFile && it.extension in WEB_ASSET_EXTENSIONS }
             .fold(false) { patched, file ->
-                val background = file.replaceAsciiInPlace(WEB_DARK_BACKGROUND, BLACK)
-                val backgroundRgb = file.replaceAsciiInPlace(WEB_DARK_BACKGROUND_RGB, BLACK_RGB)
+                val background = file.replaceAsciiInPlace(WEB_DARK_BACKGROUND, BLACK).isNotEmpty()
+                val backgroundRgb = file.replaceAsciiInPlace(WEB_DARK_BACKGROUND_RGB, BLACK_RGB).isNotEmpty()
 
                 patched || background || backgroundRgb
             }
@@ -84,16 +100,44 @@ private val bundledAssetsThemePatch = patch {
     }
 }
 
+private fun MutableMethod.loadStockBackgroundWhenSwitchedOff() {
+    mutableClassDefBy(STOCK_BACKGROUND_CLASS)
+        .replaceArrayStub("colorOffsets", "I", Int.SIZE_BYTES, replacedColorOffsets.map(Int::toString))
+
+    addInstructions(
+        0,
+        """
+            iget-object t0, p0, $REACT_HOST_DELEGATE_CLASS->weakContext:Ljava/lang/ref/WeakReference;
+            invoke-virtual { t0 }, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+            move-result-object t0
+            check-cast t0, Landroid/content/Context;
+            invoke-static { t0 }, $STOCK_BACKGROUND_CLASS->prepareBundle(Landroid/content/Context;)Ljava/lang/String;
+            move-result-object t0
+            if-eqz t0, :stock
+            sget-object t1, $JS_BUNDLE_LOADER_CLASS->Companion:$JS_BUNDLE_LOADER_COMPANION_CLASS
+            const-string t2, "$JAVASCRIPT_BUNDLE_URL"
+            const/4 t3, 0x1
+            invoke-virtual { t1, t0, t2, t3 }, $JS_BUNDLE_LOADER_COMPANION_CLASS->createFileLoader(Ljava/lang/String;Ljava/lang/String;Z)$JS_BUNDLE_LOADER_CLASS
+            move-result-object t0
+            return-object t0
+        """,
+        ExternalLabel("stock", getInstruction(0)),
+    )
+}
+
 @Suppress("unused")
-val amoledThemePatch = patch(
+val amoledThemePatch: Patch = patch(
     name = "AMOLED dark theme",
     description = "Replaces the dark theme background with pure black. " +
         "Disables over-the-air updates that would restore the original background.",
 ) {
     compatibleWith(AppCompatibilities.KICK_ANY_VERSION)
-    dependsOn(bundledAssetsThemePatch)
+    dependsOn(bundledAssetsThemePatch, kickAmoledThemeExtensionPatch)
 
     execute {
+        markPatchApplied("amoledTheme", amoledThemePatch)
+        GetJsBundleLoaderFingerprint.matchAll(0..1).singleOrNull()?.method?.loadStockBackgroundWhenSwitchedOff()
+
         val palette = TvPaletteFingerprint.matchAll(0..1).singleOrNull()
 
         if (palette == null) {

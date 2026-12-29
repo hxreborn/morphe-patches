@@ -163,7 +163,7 @@ private fun captureEdits() {
         """,
     )
 
-    EditApplyFingerprint.matchAll(1..2).forEach { match ->
+    EditApplyFingerprint.matchAll(2..2).forEach { match ->
         val matches = match.instructionMatches
         val editCheck = matches.first()
         val messageLookup = matches[MESSAGE_LOOKUP_FILTER]

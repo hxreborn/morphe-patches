@@ -45,6 +45,7 @@ import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 import app.hxreborn.extension.shared.patchesmenu.SettingValue;
+import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
@@ -64,8 +65,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     private final ConfirmationTouchGuard touchGuard = new ConfirmationTouchGuard();
 
     private SettingsStyle style;
-
-    private SettingsRows rows;
 
     private Configuration builtConfiguration;
 
@@ -192,8 +191,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
         LinearLayout replies = cards.card(SettingSection.REPLIES);
         addSwitches(cards, SwitchSetting.COPY_REPLY_AS_MARKDOWN, SwitchSetting.COPY_REPLY_REASONING,
-                SwitchSetting.MESSAGE_DETAILS, SwitchSetting.SAVE_CHAT_AS_MARKDOWN, SwitchSetting.THINKING_CODE_COPY,
-                SwitchSetting.AUTO_CONTINUE);
+                SwitchSetting.MESSAGE_DETAILS, SwitchSetting.SAVE_CHAT_AS_MARKDOWN, SwitchSetting.CONTINUE_IN_NEW_CHAT,
+                SwitchSetting.THINKING_CODE_COPY, SwitchSetting.AUTO_CONTINUE);
         if (AppliedPatches.isApplied(AppliedPatches.BACKGROUND_REPLIES)) {
             addBackgroundRepliesRow(replies, this);
         }
@@ -217,7 +216,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         LinearLayout home = cards.card(SettingSection.HOME);
         LinearLayout standardGreeting = cards.addSwitch(SettingSection.HOME, SwitchSetting.STANDARD_HOME_GREETING);
         if (standardGreeting != null && AppliedPatches.isApplied(AppliedPatches.CUSTOM_GREETING)) {
-            this.rows.replacedBy(standardGreeting,
+            rows().replacedBy(standardGreeting,
                     MenuStrings.patchName(this, AppliedPatches.name(AppliedPatches.CUSTOM_GREETING)),
                     StandardGreetingOverride.isActive(AppliedPatches.isApplied(AppliedPatches.CUSTOM_GREETING),
                             PatchSettings.text(PatchSettings.CUSTOM_GREETING)));
@@ -250,7 +249,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         LinearLayout textWave = cards.addSwitch(SettingSection.APPEARANCE, SwitchSetting.ANIMATED_REPLY_TEXT_WAVE);
         if (textWave != null) {
             addWaveSpeedRow(appearance, this, this::refreshContent);
-            this.rows.requires(SettingsRows.lastRow(appearance), textWave);
+            rows().requires(SettingsRows.lastRow(appearance), textWave);
         }
         if (AppliedPatches.isApplied(AppliedPatches.VOICE_RECORDING_TIMING)) {
             addVoiceRows(cards.card(SettingSection.VOICE_INPUT), this, this::refreshContent);
@@ -375,12 +374,6 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     protected SettingsStyle createStyle() {
         this.style = new SettingsStyle(this);
         return this.style;
-    }
-
-    @Override
-    protected SettingsRows createRows(app.hxreborn.extension.shared.patchesmenu.SettingsStyle style) {
-        this.rows = new SettingsRows(this, this.style);
-        return this.rows;
     }
 
     @Override

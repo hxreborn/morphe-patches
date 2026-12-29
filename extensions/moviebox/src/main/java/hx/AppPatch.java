@@ -31,6 +31,7 @@ import android.util.Log;
 import hx.background.StoppedWorkers;
 import hx.debuginfo.DebugInfo;
 import hx.downloads.SaveDownloads;
+import hx.downloads.VideosAtOnceKeeper;
 import hx.gateway.BlockedGuestInterceptor;
 import hx.gateway.BuildTag;
 import hx.gateway.BuildTagInterceptor;
@@ -312,6 +313,7 @@ public final class AppPatch {
                     return false;
                 }
                 SaveDownloads.installIfEnabled(context);
+                VideosAtOnceKeeper.installIfEnabled(context);
                 DebugInfo.installIfEnabled(context);
                 SubtitleSync.installIfEnabled(context);
                 SettingsEntry.installIfEnabled(context);

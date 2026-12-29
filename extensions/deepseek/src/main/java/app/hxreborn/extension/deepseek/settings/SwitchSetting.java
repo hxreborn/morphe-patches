@@ -38,6 +38,8 @@ enum SwitchSetting implements PatchSwitch {
             "message_details", RestartPolicy.REQUIRED),
     SAVE_CHAT_AS_MARKDOWN(SettingSection.REPLIES, AppliedPatches.SAVE_CHAT_AS_MARKDOWN,
             PatchSettings.SAVE_CHAT_AS_MARKDOWN, "save_markdown", RestartPolicy.REQUIRED),
+    CONTINUE_IN_NEW_CHAT(SettingSection.REPLIES, AppliedPatches.CONTINUE_IN_NEW_CHAT,
+            PatchSettings.CONTINUE_IN_NEW_CHAT, "continue_chat", RestartPolicy.REQUIRED),
     THINKING_CODE_COPY(SettingSection.REPLIES, AppliedPatches.THINKING_CODE_COPY, PatchSettings.THINKING_CODE_COPY,
             "code", RestartPolicy.REQUIRED),
     AUTO_CONTINUE(SettingSection.REPLIES, AppliedPatches.AUTO_CONTINUE, PatchSettings.AUTO_CONTINUE, "continue",

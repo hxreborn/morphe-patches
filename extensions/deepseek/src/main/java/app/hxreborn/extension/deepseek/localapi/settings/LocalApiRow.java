@@ -49,7 +49,7 @@ public final class LocalApiRow {
             .patchStates()
             .trackSwitch(name, menu.setting(PatchSettings.LOCAL_API, RestartPolicy.LIVE, switchedOn));
         LinearLayout row = menu.rows()
-            .pageRow(card, ICON, MenuStrings.patchName(activity, name),
+            .patchPageRow(card, ICON, name, MenuStrings.patchName(activity, name),
                     MenuStrings.patchDescription(activity, name, AppliedPatches.description(AppliedPatches.LOCAL_API)),
                     () -> openPage(menu));
         PageRoutes.opener(row, ROUTE);

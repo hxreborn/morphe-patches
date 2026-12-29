@@ -34,6 +34,21 @@ enum PatchSetting implements PatchSwitch {
     SKIP_AFTER_LESSON_PROMPTS(SettingSection.LEARNING, "skipAfterLessonPrompts",
             AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, "hx_duolingo_ic_after_lesson", RestartPolicy.LIVE),
 
+    SKIP_STREAK_AND_LEAGUE_SCREENS(SettingSection.LEARNING, "skipAfterLessonPrompts",
+            PatchSettings.SKIP_STREAK_AND_LEAGUE_KEY, "hx_duolingo_ic_streak", RestartPolicy.LIVE) {
+
+        @Override
+        public String patchName() {
+            return "Skip streak and league screens";
+        }
+
+        @Override
+        public String description(Context context) {
+            return "Goes straight on after a lesson and keeps reward screens";
+        }
+
+    },
+
     LINEAR_LESSON_PROGRESS(SettingSection.LEARNING, "linearLessonProgress", AppliedPatches.LINEAR_LESSON_PROGRESS,
             "hx_duolingo_ic_progress", RestartPolicy.LIVE),
 
@@ -51,6 +66,9 @@ enum PatchSetting implements PatchSwitch {
 
     UNLIMITED_RAMPUP_TIME(SettingSection.LEARNING, "unlimitedRampUpTime", AppliedPatches.UNLIMITED_RAMPUP_TIME,
             "hx_duolingo_ic_rampup", RestartPolicy.LIVE),
+
+    HIDE_SUGGESTED_FEED_POSTS(SettingSection.APP, "hideSuggestedFeedPosts", AppliedPatches.HIDE_SUGGESTED_FEED_POSTS,
+            "hx_duolingo_ic_feed", RestartPolicy.REQUIRED),
 
     DISABLE_DYNAMIC_APP_ICON(SettingSection.APP, "disableDynamicAppIcon", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
             "hx_duolingo_ic_dynamic_icon", RestartPolicy.LIVE),

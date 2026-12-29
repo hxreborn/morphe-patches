@@ -30,6 +30,7 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -120,7 +121,7 @@ public class SettingsRows {
 
     private static final int ABOUT_CARD_TOP_MARGIN_DP = 24;
 
-    private static final float VALUE_MAX_WIDTH_FRACTION = 0.3f;
+    private static final float VALUE_MAX_WIDTH_FRACTION = 0.35f;
 
     private static final int DISABLED_ICON_ALPHA = 97;
 
@@ -289,7 +290,15 @@ public class SettingsRows {
     private LinearLayout summarized(LinearLayout row, String patchName, String description) {
         RowLabels.of(row)
             .describe(description, MenuStrings.patchSummary(this.context, patchName, RowSummary.of(description)));
+        markRisk(row, patchName);
         return row;
+    }
+
+    private void markRisk(LinearLayout row, String patchName) {
+        String risk = MenuStrings.patchRisk(this.context, patchName);
+        if (risk != null && row.getChildAt(0) instanceof ImageView) {
+            new RiskMark(this.context, this.style, risk).addTo(row);
+        }
     }
 
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String description,
@@ -431,6 +440,13 @@ public class SettingsRows {
 
     public LinearLayout pageRow(LinearLayout card, String iconName, String title, String description, Runnable open) {
         return valuePageRow(card, iconName, title, description, null, open);
+    }
+
+    public LinearLayout patchPageRow(LinearLayout card, String iconName, String patchName, String title,
+            String description, Runnable open) {
+        LinearLayout row = pageRow(card, iconName, title, description, open);
+        markRisk(row, patchName);
+        return row;
     }
 
     LinearLayout valuePageRow(LinearLayout card, String iconName, String title, String description, String value,
@@ -708,12 +724,14 @@ public class SettingsRows {
         value.setTypeface(unchanged ? Typeface.DEFAULT : this.style.medium);
     }
 
-    protected final boolean stacksValues() {
+    private boolean stacksValues() {
         return this.context.getResources().getConfiguration().fontScale >= STACKED_VALUE_FONT_SCALE;
     }
 
     protected TextView addTrailingValue(LinearLayout row) {
         TextView value = this.style.text("", LABEL_SP, this.style.accentText, this.style.medium);
+        value.setSingleLine(true);
+        value.setEllipsize(TextUtils.TruncateAt.END);
         RowLabels labels = RowLabels.of(row);
         labels.setValue(value);
         if (stacksValues()) {

@@ -23,6 +23,7 @@ package app.hxreborn.extension.aliexpress.settings;
 import android.content.Context;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchSwitch;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
@@ -38,6 +39,8 @@ enum PatchToggle implements PatchSwitch {
             AppliedPatches.REMOVE_PROMOTIONAL_NOTIFICATIONS, "hx_aliexpress_ic_notifications", RestartPolicy.LIVE),
     ENABLE_IMAGE_SAVING(SettingSection.BROWSING, "enableImageSaving", AppliedPatches.ENABLE_IMAGE_SAVING,
             "hx_aliexpress_ic_images", RestartPolicy.LIVE),
+    FIX_BACK_NAVIGATION(SettingSection.NAVIGATION, "fixBackNavigation", AppliedPatches.FIX_BACK_NAVIGATION,
+            "hx_aliexpress_ic_back_navigation", RestartPolicy.LIVE),
     FLOATING_NAVIGATION_BAR(SettingSection.NAVIGATION, "floatingNavigationBar", AppliedPatches.FLOATING_NAVIGATION_BAR,
             "hx_aliexpress_ic_floating_navigation", RestartPolicy.REQUIRED),
     COLLECT_DAILY_COINS(SettingSection.REWARDS, "collectDailyCoins", AppliedPatches.COLLECT_DAILY_COINS,
@@ -90,7 +93,8 @@ enum PatchToggle implements PatchSwitch {
 
     @Override
     public String description(Context context) {
-        StringBuilder description = new StringBuilder(AppliedPatches.description(this.patchKey));
+        StringBuilder description = new StringBuilder(
+                MenuStrings.patchDescription(context, patchName(), AppliedPatches.description(this.patchKey)));
         for (String resultKey : this.resultKeys) {
             String result = PatchSettings.lastResult(resultKey);
             if (result != null) {

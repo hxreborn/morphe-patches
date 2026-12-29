@@ -42,6 +42,8 @@
   <string name="hx_menu_on">Вкл.</string>
   <string name="hx_menu_off">Выкл.</string>
   <string name="hx_menu_copy_patch_status">Копировать статус патчей</string>
+  <string name="hx_menu_expand_all">Развернуть все</string>
+  <string name="hx_menu_collapse_all">Свернуть все</string>
   <string name="hx_menu_copied">Скопировано</string>
   <string name="hx_menu_changelog">Изменения</string>
   <string name="hx_menu_report_bug">Сообщить об ошибке</string>
@@ -178,4 +180,6 @@
   <string name="hx_menu_changelog_summary">Заметки к каждому выпуску</string>
   <string name="hx_menu_report_bug_summary">Создать обращение на GitHub</string>
   <string name="hx_menu_general">Общие</string>
+  <string name="hx_menu_risk_of">Риск: «%1$s»</string>
+  <string name="hx_menu_show_risk">Показать риск</string>
 </resources>

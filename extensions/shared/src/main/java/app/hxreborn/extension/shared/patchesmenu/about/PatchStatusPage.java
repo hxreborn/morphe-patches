@@ -21,16 +21,22 @@
 package app.hxreborn.extension.shared.patchesmenu.about;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.graphics.Rect;
 import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.ViewTreeObserver;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -47,6 +53,10 @@ final class PatchStatusPage {
     static final String COPY_DESCRIPTION = "Copy patch status";
 
     static final String COPIED = "Copied";
+
+    static final String EXPAND_ALL = "Expand all";
+
+    static final String COLLAPSE_ALL = "Collapse all";
 
     static final String ON = "On";
 
@@ -76,10 +86,16 @@ final class PatchStatusPage {
 
     private final SettingsRows rows;
 
+    private final Map<View, View> descriptions = new LinkedHashMap<>();
+
+    private final ImageView toggleAll;
+
     private PatchStatusPage(AboutContent content) {
         this.content = content;
         this.style = content.host.style();
         this.rows = content.host.rows();
+        this.toggleAll = this.style.appBarAction(null, null, this::toggleAll);
+        this.toggleAll.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
     }
 
     static void open(AboutContent content) {
@@ -101,7 +117,76 @@ final class PatchStatusPage {
         addSection(column, this.content.text("hx_menu_not_applied", "Not applied"), this.content.catalog.notApplied());
         View copy = this.style.appBarAction(AboutIcons.copy(this.style.primaryText),
                 this.content.text("hx_menu_copy_patch_status", COPY_DESCRIPTION), this::copy);
-        return PageFrame.create(this.content.host, this.content.text("hx_menu_patch_status", TITLE), copy, column);
+        return PageFrame.create(this.content.host, this.content.text("hx_menu_patch_status", TITLE),
+                this.descriptions.isEmpty() ? copy : toggleAllBeside(copy), column);
+    }
+
+    private View toggleAllBeside(View copy) {
+        int size = this.style.dp(SettingsStyle.BACK_TOUCH_TARGET_DP);
+        LinearLayout actions = new LinearLayout(this.content.host.activity());
+        actions.addView(this.toggleAll, new LinearLayout.LayoutParams(size, size));
+        actions.addView(copy, new LinearLayout.LayoutParams(size, size));
+        actions.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, size));
+        showToggleAllAction();
+        return actions;
+    }
+
+    private boolean allExpanded() {
+        for (View description : this.descriptions.values()) {
+            if (description.getVisibility() == View.GONE) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void showToggleAllAction() {
+        boolean collapses = allExpanded();
+        this.toggleAll.setImageDrawable(collapses ? AboutIcons.collapseAll(this.style.primaryText)
+                : AboutIcons.expandAll(this.style.primaryText));
+        this.toggleAll.setContentDescription(collapses ? this.content.text("hx_menu_collapse_all", COLLAPSE_ALL)
+                : this.content.text("hx_menu_expand_all", EXPAND_ALL));
+    }
+
+    private void toggleAll() {
+        keepPlace();
+        int target = allExpanded() ? View.GONE : View.VISIBLE;
+        for (Map.Entry<View, View> row : this.descriptions.entrySet()) {
+            if (row.getValue().getVisibility() != target) {
+                row.getKey().callOnClick();
+            }
+        }
+    }
+
+    private void keepPlace() {
+        ViewParent parent = this.descriptions.keySet().iterator().next().getParent();
+        while (parent != null && !(parent instanceof ScrollView)) {
+            parent = parent.getParent();
+        }
+        if (parent == null) {
+            return;
+        }
+        ScrollView scroll = (ScrollView) parent;
+        for (View row : this.descriptions.keySet()) {
+            int distance = topIn(scroll, row) - scroll.getScrollY();
+            if (distance >= 0) {
+                scroll.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+                    @Override
+                    public boolean onPreDraw() {
+                        scroll.getViewTreeObserver().removeOnPreDrawListener(this);
+                        scroll.scrollTo(0, topIn(scroll, row) - distance);
+                        return true;
+                    }
+                });
+                return;
+            }
+        }
+    }
+
+    private static int topIn(ScrollView scroll, View row) {
+        Rect bounds = new Rect();
+        scroll.offsetDescendantRectToMyCoords(row, bounds);
+        return bounds.top;
     }
 
     private void addSection(LinearLayout column, String title, List<CatalogEntry> entries) {
@@ -140,11 +225,13 @@ final class PatchStatusPage {
         }
         describe(row, entry, name, detail, state, false);
         if (!entry.description.isEmpty()) {
+            this.descriptions.put(row, description);
             row.setOnClickListener((view) -> {
                 boolean expanding = description.getVisibility() == View.GONE;
                 description.setVisibility(expanding ? View.VISIBLE : View.GONE);
                 setRowPadding(row, expanding ? EXPANDED_VERTICAL_PADDING_DP : ROW_VERTICAL_PADDING_DP);
                 describe(row, entry, name, detail, state, expanding);
+                showToggleAllAction();
             });
         }
         return row;

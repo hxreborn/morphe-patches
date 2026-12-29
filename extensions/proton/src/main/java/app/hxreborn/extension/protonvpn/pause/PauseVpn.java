@@ -32,6 +32,7 @@ import android.view.HapticFeedbackConstants;
 import app.morphe.extension.shared.Utils;
 
 import app.hxreborn.extension.proton.settings.PatchContext;
+import app.hxreborn.extension.protonvpn.connection.VpnConnection;
 import app.hxreborn.extension.protonvpn.settings.VpnSettings;
 import app.hxreborn.extension.shared.proxy.ProxyHandler;
 
@@ -39,6 +40,8 @@ import app.hxreborn.extension.shared.proxy.ProxyHandler;
 public final class PauseVpn {
 
     static final String NO_OPTIONS_HOST = "No screen or connection manager for the pause options";
+
+    private static final String RESUME_REASON = "Reconnect after pause";
 
     private static volatile Object connectionManager;
 
@@ -51,8 +54,8 @@ public final class PauseVpn {
     public static void onConnect(Object manager, Object connectIntent) {
         connectionManager = manager;
         final Context context = Utils.getContext();
-        if (context != null && !isGuestHole(connectIntent)) {
-            new PauseSchedule(context, receiverClass()).cancel();
+        if (context != null && !VpnConnection.isGuestHole(connectIntent)) {
+            new PauseSchedule(context, VpnConnection.receiverClass()).cancel();
         }
     }
 
@@ -71,7 +74,7 @@ public final class PauseVpn {
         if (context == null) {
             return original;
         }
-        final long resumeAt = new PauseSchedule(context, receiverClass()).resumeAt();
+        final long resumeAt = new PauseSchedule(context, VpnConnection.receiverClass()).resumeAt();
         PauseCountdown.subscribe(resumeAt);
         return (resumeAt == 0L) ? original
                 : new PauseStrings(context).resumeCountdown(resumeAt - System.currentTimeMillis());
@@ -91,24 +94,24 @@ public final class PauseVpn {
         if (intent == null || !PauseSchedule.ACTION_RESUME.equals(intent.getAction())) {
             return;
         }
-        new PauseSchedule(context, receiverClass()).cancel();
-        final Object manager = receiverConnectionManager(receiver);
+        new PauseSchedule(context, VpnConnection.receiverClass()).cancel();
+        final Object manager = VpnConnection.receiverConnectionManager(receiver);
         final Object connectIntent = intent.getSerializableExtra(PauseSchedule.EXTRA_CONNECT_INTENT);
         if (manager == null || connectIntent == null) {
             Log.w(VpnSettings.LOG_TAG, "Pause ended without a connection to restore");
             return;
         }
-        connect(manager, connectIntent);
+        VpnConnection.connect(manager, connectIntent, RESUME_REASON);
         Log.i(VpnSettings.LOG_TAG, "Pause ended, reconnecting");
     }
 
     static void pause(Context context, Object manager, int minutes) {
-        final Object connectIntent = lastConnectIntent(manager);
-        if (connectIntent == null || isGuestHole(connectIntent)) {
+        final Serializable connectIntent = VpnConnection.restorableConnection(manager);
+        if (connectIntent == null) {
             Log.w(VpnSettings.LOG_TAG, "No connection to pause");
             return;
         }
-        new PauseSchedule(context, receiverClass()).schedule(minutes, connectIntentData(connectIntent));
+        new PauseSchedule(context, VpnConnection.receiverClass()).schedule(minutes, connectIntent);
         disconnect(manager);
         Utils.showToastLong(new PauseStrings(context).pausedFor(minutes));
     }
@@ -138,32 +141,8 @@ public final class PauseVpn {
         pause(context, manager, new PausePreferences(context).defaultMinutes());
     }
 
-    static Class<?> receiverClass() {
-        return null;
-    }
-
-    static boolean isGuestHole(Object connectIntent) {
-        return false;
-    }
-
-    static Object lastConnectIntent(Object manager) {
-        return null;
-    }
-
-    static Serializable connectIntentData(Object connectIntent) {
-        return null;
-    }
-
     static void disconnect(Object manager) {
 
-    }
-
-    static void connect(Object manager, Object connectIntentData) {
-
-    }
-
-    static Object receiverConnectionManager(Object receiver) {
-        return null;
     }
 
     private static final class ClickHandler extends ProxyHandler {

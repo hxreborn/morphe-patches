@@ -30,9 +30,11 @@ import android.os.SystemClock;
 import android.util.Log;
 import hx.dash.CdnCookies;
 import hx.dash.CdnFile;
+import hx.dash.CdnRelay;
 import hx.dash.ConnectionLimit;
 import hx.dash.DashFile;
 import hx.downloads.DownloadConnections;
+import hx.downloads.FasterDownloads;
 import hx.gateway.PlayInfoLookup;
 import hx.loopback.DashFileSource;
 import hx.loopback.DashServer;
@@ -135,27 +137,52 @@ public final class MovieBoxSource implements DashFileSource {
     @Override
     public CdnFile openCdnFile(String subjectId, int season, int episode, String fileName, long start, boolean download)
             throws IOException {
+        Mp4Link file = findMp4File(subjectId, season, episode, fileName, start == 0);
+        if (file != null) {
+            return CdnFile.openMp4File(file.url, start, WithoutCookies.INSTANCE, file.referer,
+                    download ? this.downloadLimit : null);
+        }
+        if (fileName.endsWith(".mp4")) {
+            throw noMp4File(subjectId, season, episode, fileName);
+        }
+        SignedResource signed = resource(subjectId, season, episode, null);
+        String directory = signed.manifestUrl.substring(0, signed.manifestUrl.lastIndexOf('/') + 1);
+        return CdnFile.open(directory + fileName, start, new PinnedCookies(signed, subjectId, season, episode), null);
+    }
+
+    @Override
+    public boolean relaysDownloads() {
+        return !FasterDownloads.isEnabled();
+    }
+
+    @Override
+    public CdnRelay openCdnRelay(String subjectId, int season, int episode, String fileName, String range,
+            boolean fromStart) throws IOException {
+        Mp4Link file = findMp4File(subjectId, season, episode, fileName, fromStart);
+        if (file == null) {
+            throw noMp4File(subjectId, season, episode, fileName);
+        }
+        return CdnRelay.open(file.url, range, WithoutCookies.INSTANCE, file.referer);
+    }
+
+    private Mp4Link findMp4File(String subjectId, int season, int episode, String fileName, boolean fromStart)
+            throws IOException {
         String linkSource = "website";
         Mp4Link file = this.directFiles.lookUpWebsiteFile(subjectId, season, episode, fileName);
         if (file == null) {
             linkSource = "TV";
             file = this.tvFiles.lookUpFile(subjectId, season, episode, fileName);
         }
-        if (file != null) {
-            if (start == 0) {
-                Log.i(Logs.TAG, linkSource + " CDN " + SignedResource.key(subjectId, season, episode) + " " + fileName
-                        + " on " + Uri.parse(file.url).getHost());
-            }
-            return CdnFile.openMp4File(file.url, start, WithoutCookies.INSTANCE, file.referer,
-                    download ? this.downloadLimit : null);
+        if (file != null && fromStart) {
+            Log.i(Logs.TAG, linkSource + " CDN " + SignedResource.key(subjectId, season, episode) + " " + fileName
+                    + " on " + Uri.parse(file.url).getHost());
         }
-        if (fileName.endsWith(".mp4")) {
-            throw new IOException(
-                    "no website or TV file " + fileName + " for " + SignedResource.key(subjectId, season, episode));
-        }
-        SignedResource signed = resource(subjectId, season, episode, null);
-        String directory = signed.manifestUrl.substring(0, signed.manifestUrl.lastIndexOf('/') + 1);
-        return CdnFile.open(directory + fileName, start, new PinnedCookies(signed, subjectId, season, episode), null);
+        return file;
+    }
+
+    private static IOException noMp4File(String subjectId, int season, int episode, String fileName) {
+        return new IOException(
+                "no website or TV file " + fileName + " for " + SignedResource.key(subjectId, season, episode));
     }
 
     public SignedResource observePlayInfo(String requestUrl, String body, String apiHost) {

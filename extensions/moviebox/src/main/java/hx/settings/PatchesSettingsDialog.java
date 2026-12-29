@@ -30,16 +30,20 @@ import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
+import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.TextView;
 import hx.debuginfo.DebugInfo;
 import hx.debuginfo.DebugReport;
 import hx.downloads.DownloadConnections;
+import hx.downloads.VideosAtOnce;
 import hx.laboratory.LaboratoryCountry;
 import hx.menu.SettingsEntry;
+import hx.platform.PatchSwitches;
 import hx.tabs.HiddenHomeItems;
 import hx.tabs.HomeCache;
 
@@ -72,6 +76,10 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final String COUNTRY_ICON = "hx_moviebox_ic_language";
 
     private static final String CONNECTIONS_ICON = "hx_moviebox_ic_tune";
+
+    private static final String DOWNLOAD_ICON = "hx_moviebox_ic_download";
+
+    private static final String SPEED_ICON = "hx_moviebox_ic_speed";
 
     private final Activity activity;
 
@@ -123,7 +131,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
         cards.addSwitch(SettingSection.PATCHES, MenuSwitch.SAVE_DOWNLOADS);
         if (applied.contains(PREMIUM_PATCH)) {
-            addDownloadConnectionsRow(patches);
+            addVideosAtOnceRow(patches);
+            addDownloadConnectionsRow(patches, addFasterDownloadsRow(patches));
         }
 
         if (applied.contains(PREMIUM_PATCH)) {
@@ -152,8 +161,18 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         if (!contentCountry().isEmpty()) {
             this.country.save(LaboratoryCountry.NO_COUNTRY);
         }
+        resetVideosAtOnce();
         if (PatchSettings.resetToDefaults() && AppliedPatches.names().contains(HOME_ITEMS_PATCH)) {
             HomeCache.applyHiddenItems(this.activity);
+        }
+    }
+
+    private void resetVideosAtOnce() {
+        try {
+            VideosAtOnce videos = VideosAtOnce.open(this.activity, this.activity.getClassLoader());
+            videos.save(videos.appNumber());
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            Log.e(PatchSettings.LOG_TAG, "cannot reset how many videos download at once", ex);
         }
     }
 
@@ -174,7 +193,62 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 picker::showRowCategories);
     }
 
-    private void addDownloadConnectionsRow(LinearLayout card) {
+    private void addVideosAtOnceRow(LinearLayout card) {
+        VideosAtOnce videos;
+        try {
+            videos = VideosAtOnce.open(this.activity, this.activity.getClassLoader());
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            Log.e(PatchSettings.LOG_TAG, "cannot read how many videos download at once", ex);
+            return;
+        }
+        int current = videos.current();
+        TextView value = this.rows.choiceRow(card, DOWNLOAD_ICON, videosTitle(),
+                MenuStrings.text(this.activity, "hx_moviebox_videos_at_once_description",
+                        "How many MovieBox downloads together"),
+                String.valueOf(current), setting(VideosAtOnce.KEY, RestartPolicy.LIVE, videos::current),
+                (setting) -> showVideosPicker(videos, setting));
+        this.rows.showAsDefault(value, current == videos.appNumber());
+    }
+
+    private String videosTitle() {
+        return MenuStrings.text(this.activity, "hx_moviebox_videos_at_once", "Videos at once");
+    }
+
+    private void showVideosPicker(VideosAtOnce videos, RestartSetting setting) {
+        List<Integer> choices = videos.choices();
+        String[] labels = new String[choices.size()];
+        for (int index = 0; index < labels.length; index++) {
+            int choice = choices.get(index);
+            labels[index] = (choice == videos.appNumber())
+                    ? MenuStrings.text(this.activity, "hx_moviebox_videos_at_once_default", "%1$d (default)", choice)
+                    : String.valueOf(choice);
+        }
+        AlertDialog picker = new AlertDialog.Builder(this.activity, this.style.dialogTheme()).setTitle(videosTitle())
+            .setSingleChoiceItems(labels, choices.indexOf(videos.current()), (dialog, index) -> {
+                dialog.dismiss();
+                if (videos.save(choices.get(index))) {
+                    refreshContent(this.scroll);
+                    setting.changed();
+                }
+            })
+            .setNegativeButton(MenuStrings.text(this.activity, "hx_menu_cancel", "Cancel"), null)
+            .create();
+        picker.show();
+        styleConfirmation(picker);
+    }
+
+    private View addFasterDownloadsRow(LinearLayout card) {
+        return this.rows.switchRow(card, SPEED_ICON,
+                MenuStrings.text(this.activity, "hx_moviebox_faster_downloads", "Faster downloads"),
+                MenuStrings.text(this.activity, "hx_moviebox_faster_downloads_description",
+                        "Off uses MovieBox's own downloader"),
+                PatchSwitches.isEnabled(this.activity, PatchSwitches.FASTER_DOWNLOADS),
+                setting(PatchSwitches.FASTER_DOWNLOADS, RestartPolicy.LIVE,
+                        () -> PatchSwitches.isEnabled(this.activity, PatchSwitches.FASTER_DOWNLOADS)),
+                (enabled) -> PatchSettings.setEnabled(this.activity, PatchSwitches.FASTER_DOWNLOADS, enabled));
+    }
+
+    private void addDownloadConnectionsRow(LinearLayout card, View fasterDownloadsRow) {
         int connections = DownloadConnections.read(this.activity);
         this.rows.choiceRow(card, CONNECTIONS_ICON, connectionsTitle(),
                 MenuStrings.text(this.activity, "hx_moviebox_download_connections_description",
@@ -182,6 +256,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 connectionsLabel(connections),
                 setting(DownloadConnections.KEY, RestartPolicy.LIVE, () -> DownloadConnections.read(this.activity)),
                 this::showConnectionsPicker);
+        this.rows.requires(SettingsRows.lastRow(card), fasterDownloadsRow);
     }
 
     private void addCountryRow(LinearLayout card) {

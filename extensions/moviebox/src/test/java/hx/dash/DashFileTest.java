@@ -149,7 +149,7 @@ public final class DashFileTest {
     public void readsPacedHostsInSmallParallelChunks() throws IOException {
         // given
         DashFile file = open();
-        this.fixture.cdn.delayRanges(100);
+        this.fixture.cdn.holdRangesUntilOverlap(2, 0);
         this.fixture.cdn.forgetRanges();
 
         // when
@@ -159,7 +159,7 @@ public final class DashFileTest {
         Assertions.assertThat(this.fixture.cdn.rangesOn("/v/1.m4s")).hasSize(3);
         Assertions.assertThat(largestRange("/v/1.m4s") <= PACED_CHUNK_BYTES).isTrue();
         Assertions.assertThat(largestRange("/a/2.m4s") <= PACED_CHUNK_BYTES).isTrue();
-        Assertions.assertThat(this.fixture.cdn.peakConcurrentRanges() > 1).isTrue();
+        Assertions.assertThat(this.fixture.cdn.peakConcurrentRanges()).as("reads open at once").isGreaterThan(1);
         Assertions.assertThat(Arrays.copyOfRange(bytes, headLength(bytes), bytes.length))
             .isEqualTo(this.fixture.expectedBody());
     }

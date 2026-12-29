@@ -20,7 +20,8 @@ private const val SIDEBAR_ENTRIES_CLASS = "Lapp/hxreborn/extension/protonmail/la
 @Suppress("unused")
 val hideLayoutComponentsPatch: Patch = patch(
     name = "Hide layout components",
-    description = "Adds settings to hide the Subscription and Report a problem sidebar entries.",
+    description = "Adds settings to hide the Subscription and Report a problem sidebar entries, the Unread button " +
+        "and the sender pictures in the message list.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_MAIL)
     dependsOn(patchesSettingsPatch)
@@ -33,5 +34,8 @@ val hideLayoutComponentsPatch: Patch = patch(
             .returnVoidWhen("$SIDEBAR_ENTRIES_CLASS->isSubscriptionHidden()Z")
         ReportAProblemEntryFingerprint.method
             .returnVoidWhen("$SIDEBAR_ENTRIES_CLASS->isReportAProblemHidden()Z")
+
+        hideUnreadButton()
+        hideSenderPictures()
     }
 }

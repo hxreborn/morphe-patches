@@ -20,15 +20,15 @@
  */
 package app.hxreborn.extension.deepseek.chat.exportmarkdown;
 
-final class ExportedMessage {
+public final class ExportedMessage {
 
-    final boolean fromUser;
+    public final boolean fromUser;
 
-    final MessageState state;
+    public final MessageState state;
 
-    final String text;
+    public final String text;
 
-    ExportedMessage(boolean fromUser, MessageState state, String text) {
+    public ExportedMessage(boolean fromUser, MessageState state, String text) {
         this.fromUser = fromUser;
         this.state = state;
         this.text = text;

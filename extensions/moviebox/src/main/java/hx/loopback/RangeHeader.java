@@ -27,11 +27,14 @@ final class RangeHeader {
 
     private static final Pattern PATTERN = Pattern.compile("^bytes=(\\d{1,18})-(\\d{0,18})$");
 
+    final String value;
+
     final long first;
 
     private final String last;
 
-    private RangeHeader(long first, String last) {
+    private RangeHeader(String value, long first, String last) {
+        this.value = value;
         this.first = first;
         this.last = last;
     }
@@ -42,7 +45,7 @@ final class RangeHeader {
         if (matcher == null || !matcher.matches()) {
             return null;
         }
-        return new RangeHeader(Long.parseLong(matcher.group(1)), matcher.group(2));
+        return new RangeHeader(header, Long.parseLong(matcher.group(1)), matcher.group(2));
     }
 
     ByteRange within(long length) {

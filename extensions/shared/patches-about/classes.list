@@ -41,6 +41,7 @@ app/hxreborn/extension/shared/patchesmenu/about/ParagraphCard$1
 app/hxreborn/extension/shared/patchesmenu/about/ParagraphStyle
 app/hxreborn/extension/shared/patchesmenu/about/PatchCatalog
 app/hxreborn/extension/shared/patchesmenu/about/PatchStatusPage
+app/hxreborn/extension/shared/patchesmenu/about/PatchStatusPage$1
 app/hxreborn/extension/shared/patchesmenu/about/PressFeedback
 app/hxreborn/extension/shared/patchesmenu/about/SantaHatDrawable
 app/hxreborn/extension/shared/patchesmenu/about/SnowDrawable

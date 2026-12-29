@@ -167,9 +167,33 @@ internal val protonSplitTunnelingRulesExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/proton-split-tunneling-rules.mpe")
 }
 
+internal val protonVpnConnectionExtensionPatch = patch {
+    extendWithLicensed("extensions/hxreborn/proton-vpn-connection.mpe")
+}
+
 internal val protonPauseVpnExtensionPatch = patch {
-    dependsOn(protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch, sharedProxyHandlerExtensionPatch)
+    dependsOn(
+        protonSettingsExtensionPatch,
+        protonVpnSettingsExtensionPatch,
+        protonVpnConnectionExtensionPatch,
+        sharedProxyHandlerExtensionPatch,
+    )
     extendWithLicensed("extensions/hxreborn/proton-pause-vpn.mpe")
+}
+
+internal val protonVpnDisconnectWarningExtensionPatch = patch {
+    dependsOn(protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch, protonVpnConnectionExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/proton-vpn-disconnect-warning.mpe")
+}
+
+internal val protonVpnWifiConnectExtensionPatch = patch {
+    dependsOn(
+        protonSettingsExtensionPatch,
+        protonVpnSettingsExtensionPatch,
+        protonVpnConnectionExtensionPatch,
+        sharedStreamsExtensionPatch,
+    )
+    extendWithLicensed("extensions/hxreborn/proton-vpn-wifi-connect.mpe")
 }
 
 internal val protonVpnPromptsExtensionPatch = patch {
@@ -180,6 +204,11 @@ internal val protonVpnPromptsExtensionPatch = patch {
 internal val protonVpnIpAddressExtensionPatch = patch {
     dependsOn(protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/proton-vpn-ip-address.mpe")
+}
+
+internal val protonVpnCountryExtensionPatch = patch {
+    dependsOn(protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/proton-vpn-country.mpe")
 }
 
 internal val protonVpnGuestModeExtensionPatch = patch {

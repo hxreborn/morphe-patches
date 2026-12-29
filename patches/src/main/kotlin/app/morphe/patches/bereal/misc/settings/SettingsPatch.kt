@@ -18,6 +18,8 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.all.misc.resources.addAppResources
+import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.bereal.misc.base.beRealBasePatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.fillPatchDetails
@@ -107,6 +109,7 @@ internal val settingsPatch = patch {
     dependsOn(
         beRealBasePatch,
         berealHostedComponents.patch,
+        addResourcesPatch,
         patch {
             finalize {
                 document("AndroidManifest.xml").use { document ->
@@ -120,6 +123,7 @@ internal val settingsPatch = patch {
     )
 
     execute {
+        addAppResources("bereal")
         berealHostedComponents.host(SETTINGS_ACTIVITY_CLASS, licenseCheckActivityHost)
         berealHostedComponents.host(GALLERY_PICKER_ACTIVITY_CLASS, googleSignInActivityHost)
         berealHostedComponents.host(RETAKE_COUNT_ACTIVITY_CLASS, googleSignInActivityHost)

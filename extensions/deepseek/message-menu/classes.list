@@ -1,3 +1,10 @@
+app/hxreborn/extension/deepseek/chat/continuechat/AttachedChat
+app/hxreborn/extension/deepseek/chat/continuechat/ContinueChat
+app/hxreborn/extension/deepseek/chat/continuechat/ContinueChatRow
+app/hxreborn/extension/deepseek/chat/continuechat/ContinuedChatFiles
+app/hxreborn/extension/deepseek/chat/continuechat/ContinuedChatText
+app/hxreborn/extension/deepseek/chat/continuechat/NewChatButton
+app/hxreborn/extension/deepseek/chat/continuechat/NewestMessages
 app/hxreborn/extension/deepseek/chat/exportmarkdown/ChatExport
 app/hxreborn/extension/deepseek/chat/exportmarkdown/ChatExportAction
 app/hxreborn/extension/deepseek/chat/exportmarkdown/ChatExportDialog

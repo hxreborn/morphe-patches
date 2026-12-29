@@ -105,8 +105,10 @@ public final class MailSettingsTest {
 
         this.screen.rowsFrom(settings, "layout");
 
-        assertEquals(Arrays.asList("Hide Subscription", "Hide Report a problem"), this.screen.titles());
-        assertEquals(Arrays.asList(PatchesIcons.CREDIT_CARD_OFF, PatchesIcons.BUG_REPORT), this.screen.icons());
+        assertEquals(Arrays.asList("Hide Subscription", "Hide Report a problem", "Hide Unread button",
+                "Hide sender pictures"), this.screen.titles());
+        assertEquals(Arrays.asList(PatchesIcons.CREDIT_CARD_OFF, PatchesIcons.BUG_REPORT,
+                PatchesIcons.VISIBILITY_OFF, PatchesIcons.ACCOUNT_CIRCLE), this.screen.icons());
         assertTrue(settings.hasLayoutComponents());
     }
 

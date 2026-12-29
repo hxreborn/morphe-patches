@@ -2,9 +2,13 @@ app/hxreborn/extension/duolingo/settings/AppliedPatches
 app/hxreborn/extension/duolingo/settings/PatchContext
 app/hxreborn/extension/duolingo/settings/PatchContext$1
 app/hxreborn/extension/duolingo/PatchSettings
+app/hxreborn/extension/duolingo/feed/FeedFilter
+app/hxreborn/extension/duolingo/feed/HostFeed
 app/hxreborn/extension/duolingo/navigation/HostTabs
 app/hxreborn/extension/duolingo/navigation/NavigationTab
 app/hxreborn/extension/duolingo/navigation/NavigationTabs
+app/hxreborn/extension/duolingo/sessionend/HostScreens
+app/hxreborn/extension/duolingo/sessionend/SessionEndScreens
 app/hxreborn/extension/duolingo/settings/PatchesMenu
 app/hxreborn/extension/duolingo/settings/PatchesSettingsDialog
 app/hxreborn/extension/duolingo/settings/SettingsRows
@@ -13,6 +17,7 @@ app/hxreborn/extension/duolingo/settings/SettingsStyle
 app/hxreborn/extension/duolingo/settings/SettingsStyle$Toggle
 app/hxreborn/extension/duolingo/settings/SettingsStyle$Toggle$1
 app/hxreborn/extension/duolingo/settings/PatchSetting
+app/hxreborn/extension/duolingo/settings/PatchSetting$1
 app/hxreborn/extension/duolingo/settings/SettingSection
 app/hxreborn/extension/duolingo/theme/AmoledTheme
 app/hxreborn/extension/duolingo/theme/StockNightColors

@@ -37,9 +37,9 @@ public final class AppliedPatches {
 
     public static final String DISABLE_BACKGROUND_LOGGING = "disableBackgroundLogging";
 
-    private static final List<String> KEYS = Collections
-        .unmodifiableList(Arrays.asList(REMOVE_BOTIM_AI, REMOVE_HOME_SECTIONS, HIDE_ALL_TAB, HIDE_HOME_TAB,
-                DISABLE_BACKGROUND_LOGGING, "disableTracking", "fixSignIn", "spoofSignature", "unlockVip"));
+    private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList(REMOVE_BOTIM_AI,
+            REMOVE_HOME_SECTIONS, HIDE_ALL_TAB, HIDE_HOME_TAB, DISABLE_BACKGROUND_LOGGING, "disableTracking",
+            "fixSignIn", "removeUnusedPermissions", "spoofSignature", "unlockVip"));
 
     private AppliedPatches() {
     }

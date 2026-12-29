@@ -7,11 +7,11 @@
  */
 package app.morphe.patches.all.misc.resources
 
+import app.morphe.patches.ADDRESOURCES
 import app.morphe.patches.BundlePatches
-import app.morphe.patches.elements
-import app.morphe.patches.parseManifest
+import app.morphe.patches.parseStrings
+import app.morphe.patches.patchStringName
 import app.morphe.patches.shared.compat.AppCompatibilities
-import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -19,13 +19,13 @@ import kotlin.test.assertTrue
 
 private const val VIBER_PACKAGE = "com.viber.voip"
 
+private const val ALIEXPRESS_PACKAGE = "com.alibaba.aliexpresshd"
+
 private val DEEPSEEK_PACKAGES = AppCompatibilities.DEEPSEEK_APPS.mapNotNull { it.packageName }.toSet()
 
 private const val PATCH_DESCRIPTION_PREFIX = "hx_patch_description_"
 
 private const val PATCH_NAME_PREFIX = "hx_patch_name_"
-
-private val ADDRESOURCES = File("src/main/resources/addresources")
 
 private val APP_IDS = ADDRESOURCES.resolve("values").list().orEmpty().sorted()
 
@@ -33,9 +33,7 @@ private val FORMAT_SPECIFIER = Regex("%(\\d+\\$)?[sd]")
 
 private val UNESCAPED_QUOTE = Regex("(?<!\\\\)['\"]")
 
-private val NAME_SEPARATORS = Regex("[^a-z0-9]+")
-
-private val ALL_LOCALES = (localesBulgarianRussian + localesDeepSeek).distinct()
+private val ALL_LOCALES = (localesBulgarianRussian + localesDeepSeek + localesAliExpress).distinct()
 
 private val TRANSLATED_LOCALES = ALL_LOCALES.filterNot { it.isDefaultLocale() }
 
@@ -45,9 +43,6 @@ internal class AddResourcesTest {
         if (!file.isFile) return null
         return parseStrings(file.readText())
     }
-
-    private fun parseStrings(xml: String) =
-        parseManifest(xml).elements("string").associate { it.getAttribute("name") to it.textContent }
 
     private fun defaultStrings(appId: String) = checkNotNull(strings(localesEnglish.single(), appId)) { appId }
 
@@ -125,36 +120,45 @@ internal class AddResourcesTest {
 
     private val deepSeekPatches = namedPatches(DEEPSEEK_PACKAGES)
 
-    private fun resourceName(prefix: String, patchName: String) =
-        prefix + NAME_SEPARATORS.replace(patchName.lowercase(), "_").trim('_')
+    private val aliExpressPatches = namedPatches(setOf(ALIEXPRESS_PACKAGE))
 
     private fun bundledStrings(appId: String, prefix: String) =
         defaultStrings(appId).filterKeys { it.startsWith(prefix) }.mapValues { unescaped(it.value) }
 
     @Test
     fun `keep Viber patch descriptions in step with the patches`() {
-        val expected = viberPatches.associate { resourceName(PATCH_DESCRIPTION_PREFIX, it.name!!) to it.description.orEmpty() }
+        val expected = viberPatches.associate { patchStringName(PATCH_DESCRIPTION_PREFIX, it.name!!) to it.description.orEmpty() }
 
         assertEquals(expected, bundledStrings("viber", PATCH_DESCRIPTION_PREFIX))
     }
 
     @Test
     fun `keep Viber patch names in step with the patches`() {
-        val expected = viberPatches.associate { resourceName(PATCH_NAME_PREFIX, it.name!!) to it.name!! }
+        val expected = viberPatches.associate { patchStringName(PATCH_NAME_PREFIX, it.name!!) to it.name!! }
 
         assertEquals(expected, bundledStrings("viber", PATCH_NAME_PREFIX))
     }
 
     @Test
+    fun `keep AliExpress patch names and descriptions in step with the patches`() {
+        val names = aliExpressPatches.associate { patchStringName(PATCH_NAME_PREFIX, it.name!!) to it.name!! }
+        val descriptions =
+            aliExpressPatches.associate { patchStringName(PATCH_DESCRIPTION_PREFIX, it.name!!) to it.description.orEmpty() }
+
+        assertEquals(names, bundledStrings("aliexpress", PATCH_NAME_PREFIX))
+        assertEquals(descriptions, bundledStrings("aliexpress", PATCH_DESCRIPTION_PREFIX))
+    }
+
+    @Test
     fun `keep DeepSeek patch names in step with the patches`() {
-        val expected = deepSeekPatches.associate { resourceName(PATCH_NAME_PREFIX, it.name!!) to it.name!! }
+        val expected = deepSeekPatches.associate { patchStringName(PATCH_NAME_PREFIX, it.name!!) to it.name!! }
 
         assertEquals(expected, bundledStrings("deepseek", PATCH_NAME_PREFIX))
     }
 
     @Test
     fun `describe every DeepSeek patch in the menu`() {
-        val expected = deepSeekPatches.map { resourceName(PATCH_DESCRIPTION_PREFIX, it.name!!) }.toSet()
+        val expected = deepSeekPatches.map { patchStringName(PATCH_DESCRIPTION_PREFIX, it.name!!) }.toSet()
 
         assertEquals(expected, bundledStrings("deepseek", PATCH_DESCRIPTION_PREFIX).keys)
     }

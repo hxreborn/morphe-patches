@@ -26,6 +26,7 @@ import java.util.Collections;
 import android.app.Activity;
 import android.content.Context;
 import android.os.Looper;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.LinearLayout;
@@ -45,6 +46,8 @@ import org.robolectric.annotation.Config;
 public final class SettingsRowsTest {
 
     private static final int TEXT_COLOR = android.R.color.black;
+
+    private static final String LONG_VALUE = "Answer in short sentences. ".repeat(40);
 
     @Test
     public void addAboutSectionGroupsTheAboutRowsInOneCard() {
@@ -178,13 +181,53 @@ public final class SettingsRowsTest {
         Assert.assertSame(RowLabels.of(card), value.getParent());
     }
 
+    @Test
+    @Config(qualifiers = "w360dp-h640dp")
+    public void longValueKeepsOneLineAndLeavesRoomForTheTitle() {
+        TextView value = laidOutValue(LONG_VALUE);
+
+        int screenWidth = value.getResources().getDisplayMetrics().widthPixels;
+        Assert.assertEquals(1, value.getLineCount());
+        Assert.assertEquals(TextUtils.TruncateAt.END, value.getEllipsize());
+        Assert.assertTrue(value.getWidth() < screenWidth * 0.4f);
+        Assert.assertTrue(RowLabels.of((View) value.getParent()).getWidth() > screenWidth * 0.4f);
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp")
+    public void shortValueTakesOnlyItsOwnWidth() {
+        Assert.assertTrue(laidOutValue("Off").getWidth() < laidOutValue(LONG_VALUE).getWidth());
+    }
+
+    @Test
+    @Config(fontScale = 2f, qualifiers = "w360dp-h640dp")
+    public void longValueKeepsOneLineBelowTheDescriptionAtLargeText() {
+        TextView value = laidOutValue(LONG_VALUE);
+
+        Assert.assertEquals(1, value.getLineCount());
+        Assert.assertEquals(((View) value.getParent()).getWidth(), value.getWidth());
+    }
+
+    private static TextView laidOutValue(String text) {
+        SettingsRows rows = rows();
+        LinearLayout card = rows.card();
+        TextView value = rows.valueActionRow(card, 0, "Custom instructions", "Adds your text to new chats", () -> {
+        });
+        value.setText(text);
+        int width = card.getResources().getDisplayMetrics().widthPixels;
+        card.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        card.layout(0, 0, width, card.getMeasuredHeight());
+        return value;
+    }
+
     private static SettingsRows rows() {
         Context context = RuntimeEnvironment.getApplication();
         return new SettingsRows(context, style(context)) {
         };
     }
 
-    private static SettingsStyle style(Context context) {
+    static SettingsStyle style(Context context) {
         return new SettingsStyle(context, false, TEXT_COLOR, TEXT_COLOR, TEXT_COLOR, TEXT_COLOR, TEXT_COLOR) {
             @Override
             protected int backIconResource() {
