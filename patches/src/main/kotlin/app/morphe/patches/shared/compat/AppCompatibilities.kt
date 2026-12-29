@@ -1304,7 +1304,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "fdaf2ec17cc396741db77420db9e68ca14e63f47138b0ee40701e0a93272eb4f",
         ),
-        targets = listOf(AppTarget(version = "1.8.5", versionCode = 32, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "1.8.5", versionCode = 32, minSdk = 24),
+            AppTarget(version = "1.10.0", versionCode = 36, minSdk = 24),
+        ),
     )
 
     val INTERNET_SPEED_METER_LITE = Compatibility(
