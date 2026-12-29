@@ -146,9 +146,9 @@ public final class PatchesSettingsDialogTest {
                 AppliedPatches.UNLIMITED_RAMPUP_TIME);
         assertInOrder(sectionTexts(SettingSection.NAVIGATION), "Hide Quests", "Hide Leagues", "Hide Feed", "Hide Shop",
                 "Hide Super");
-        assertInOrder(sectionTexts(SettingSection.APP), AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
-                AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.DISABLE_TRACKING,
-                AMOLED_PATCH);
+        assertInOrder(sectionTexts(SettingSection.APP), AppliedPatches.HIDE_SUGGESTED_FEED_POSTS,
+                AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.DISABLE_FORCED_UPDATE,
+                AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.DISABLE_TRACKING, AMOLED_PATCH);
     }
 
     @Test
@@ -233,6 +233,20 @@ public final class PatchesSettingsDialogTest {
         // then
         assertTrue(PatchSettings.areCharacterVoicesMuted());
         assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void asksToRestartWhenSuggestedFeedPostsSwitchChanges() {
+        // given
+        openSection(SettingSection.APP);
+
+        // when
+        clickText(AppliedPatches.HIDE_SUGGESTED_FEED_POSTS);
+
+        // then
+        assertTrue(PatchSettings.areSuggestedFeedPostsHidden());
+        assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
     @Test

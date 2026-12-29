@@ -52,6 +52,9 @@ enum PatchSetting implements PatchSwitch {
     UNLIMITED_RAMPUP_TIME(SettingSection.LEARNING, "unlimitedRampUpTime", AppliedPatches.UNLIMITED_RAMPUP_TIME,
             "hx_duolingo_ic_rampup", RestartPolicy.LIVE),
 
+    HIDE_SUGGESTED_FEED_POSTS(SettingSection.APP, "hideSuggestedFeedPosts", AppliedPatches.HIDE_SUGGESTED_FEED_POSTS,
+            "hx_duolingo_ic_feed", RestartPolicy.REQUIRED),
+
     DISABLE_DYNAMIC_APP_ICON(SettingSection.APP, "disableDynamicAppIcon", AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
             "hx_duolingo_ic_dynamic_icon", RestartPolicy.LIVE),
 

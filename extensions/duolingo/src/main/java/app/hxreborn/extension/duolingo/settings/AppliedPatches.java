@@ -37,6 +37,8 @@ public final class AppliedPatches {
 
     public static final String ENABLE_DEBUG_MODE = "Enable debug mode";
 
+    public static final String HIDE_SUGGESTED_FEED_POSTS = "Hide suggested feed posts";
+
     public static final String LINEAR_LESSON_PROGRESS = "Linear lesson progress";
 
     public static final String MUTE_CHARACTER_VOICES = "Mute character voices";
@@ -53,9 +55,9 @@ public final class AppliedPatches {
 
     private static final List<String> KEYS = Collections
         .unmodifiableList(Arrays.asList("amoledDarkTheme", "disableDynamicAppIcon", "disableForcedUpdate",
-                "disableTracking", "enableDebugMode", "hideNavigationButtons", "linearLessonProgress",
-                "muteCharacterVoices", "preventScreenshotDetection", "showKeyboardButton", "skipAfterLessonPrompts",
-                "skipCollectedPuzzlePieces", "unlimitedRampUpTime", "unlockPremium"));
+                "disableTracking", "enableDebugMode", "hideNavigationButtons", "hideSuggestedFeedPosts",
+                "linearLessonProgress", "muteCharacterVoices", "preventScreenshotDetection", "showKeyboardButton",
+                "skipAfterLessonPrompts", "skipCollectedPuzzlePieces", "unlimitedRampUpTime", "unlockPremium"));
 
     private AppliedPatches() {
     }

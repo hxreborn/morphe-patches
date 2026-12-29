@@ -49,6 +49,8 @@ public final class EveryPatchApplied {
         PATCHES.put("enableDebugMode", new String[] { "Enable debug mode", "Injected enableDebugMode description." });
         PATCHES.put("hideNavigationButtons",
                 new String[] { "Hide navigation buttons", "Injected hideNavigationButtons description." });
+        PATCHES.put("hideSuggestedFeedPosts",
+                new String[] { "Hide suggested feed posts", "Injected hideSuggestedFeedPosts description." });
         PATCHES.put("linearLessonProgress",
                 new String[] { "Linear lesson progress", "Injected linearLessonProgress description." });
         PATCHES.put("muteCharacterVoices",

@@ -154,6 +154,13 @@ public final class PatchSettingsTest {
         assertTrue(PatchSettings.isKeyboardButtonShown());
     }
 
+    @Test
+    public void showsSuggestedFeedPostsWhenPatchIsNotApplied() {
+        storeEnabled(AppliedPatches.HIDE_SUGGESTED_FEED_POSTS, true);
+
+        assertFalse(PatchSettings.areSuggestedFeedPostsHidden());
+    }
+
     private static void assertReminderReplacesWall() {
         assertNull(PatchSettings.minimumVersionOrNull(NEWER_VERSION));
         assertEquals(NEWER_VERSION.intValue(), PatchSettings.requiredVersion(NEWER_VERSION, INSTALLED_VERSION));
@@ -531,6 +538,7 @@ public final class PatchSettingsTest {
         storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
         storeEnabled(AppliedPatches.UNLIMITED_RAMPUP_TIME, true);
+        storeEnabled(AppliedPatches.HIDE_SUGGESTED_FEED_POSTS, true);
         storeEnabled(AppliedPatches.DISABLE_TRACKING, false);
         storeEnabled(AppliedPatches.SHOW_KEYBOARD_BUTTON, false);
         storeEnabled(PatchSettings.AMOLED_DARK_THEME_KEY, false);
@@ -549,6 +557,7 @@ public final class PatchSettingsTest {
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));
         assertFalse(PatchSettings.isEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true));
         assertFalse(PatchSettings.isEnabled(AppliedPatches.UNLIMITED_RAMPUP_TIME, true));
+        assertFalse(PatchSettings.isEnabled(AppliedPatches.HIDE_SUGGESTED_FEED_POSTS, true));
     }
 
 }
