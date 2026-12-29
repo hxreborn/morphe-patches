@@ -266,6 +266,7 @@ internal object AppCompatibilities {
         ),
         targets = listOf(
             AppTarget(version = "0.1.43-sideload", versionCode = 30003536, minSdk = 23),
+            AppTarget(version = "0.1.44-sideload", versionCode = 30004134, minSdk = 23),
         ),
     )
 
