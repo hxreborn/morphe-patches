@@ -909,17 +909,8 @@ internal object AppCompatibilities {
         ),
         targets = listOf(
             AppTarget(version = "10.3", versionCode = 97, minSdk = 24),
-            AppTarget(version = "10.4", versionCode = 98, minSdk = 32),
+            AppTarget(version = "10.8", versionCode = 102, minSdk = 24),
         ),
-    )
-
-    val ECHO_EQUALIZER_RUN_WITHOUT_NOTIFICATIONS = Compatibility(
-        name = ECHO_EQUALIZER.name!!,
-        packageName = ECHO_EQUALIZER.packageName!!,
-        apkFileType = ECHO_EQUALIZER.apkFileType,
-        appIconColor = ECHO_EQUALIZER.appIconColor,
-        signatures = ECHO_EQUALIZER.signatures,
-        targets = ECHO_EQUALIZER.targets.filterNot { it.version == "10.4" },
     )
 
     val ECHOGRAM = Compatibility(
