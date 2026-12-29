@@ -15,9 +15,9 @@ import kotlin.test.assertTrue
 internal class ExtensionDescriptorsTest {
     private val classPrefix = "Lapp/hxreborn/extension/"
 
-    private val classConstant = Regex("""(?:const\s+)?val\s+(\w+)\s*=\s*"(L[\w/$]+;)"""")
+    private val classConstant = Regex("""(?:const\s+)?val\s+(\w+)\s*=\s*"(L[\w/$\\]+;)"""")
 
-    private val privateClassConstant = Regex("""private\s+(?:const\s+)?val\s+(\w+)\s*=\s*"L[\w/$]+;"""")
+    private val privateClassConstant = Regex("""private\s+(?:const\s+)?val\s+(\w+)\s*=\s*"L[\w/$\\]+;"""")
 
     private val constantReference = Regex("""[$]\{?(\w+)\}?""")
 
@@ -40,18 +40,21 @@ internal class ExtensionDescriptorsTest {
             .mapValues { it.value.single() }
     }
 
+    private fun nameAndDescriptor(constant: MatchResult) =
+        constant.groupValues[1] to constant.groupValues[2].replace("\\$", "$")
+
     private fun exportedClassConstants(text: String): List<Pair<String, String>> {
         val privateNames = privateClassConstant.findAll(text).map { it.groupValues[1] }.toSet()
         return classConstant.findAll(text)
             .filter { it.groupValues[1] !in privateNames }
-            .map { it.groupValues[1] to it.groupValues[2] }
+            .map(::nameAndDescriptor)
             .toList()
     }
 
     private data class ScanResult(val calls: Int, val problems: List<String>)
 
     private fun scan(text: String): ScanResult {
-        val local = classConstant.findAll(text).associate { it.groupValues[1] to it.groupValues[2] }
+        val local = classConstant.findAll(text).associate(::nameAndDescriptor)
         var calls = 0
         val problems = mutableListOf<String>()
 
