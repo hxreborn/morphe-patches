@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="hx_patch_risk_remove_late_flag">A late post goes out with a time inside the window. BeReal may still mark it late</string>
+  <string name="hx_patch_risk_post_from_gallery">BeReal is made for camera shots, and this sends pictures you picked. It may remove some of them</string>
+  <string name="hx_patch_risk_custom_location">Your post carries the place you chose instead of the real one. BeReal may not accept every place</string>
+</resources>
