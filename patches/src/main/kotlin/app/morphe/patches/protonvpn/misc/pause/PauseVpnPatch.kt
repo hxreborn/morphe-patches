@@ -20,6 +20,7 @@ import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.protonvpn.misc.connection.ConnectionManagerConnectFingerprint
 import app.morphe.patches.protonvpn.misc.connection.connectionDisconnectFingerprint
+import app.morphe.patches.protonvpn.misc.connection.disconnectTriggerType
 import app.morphe.patches.protonvpn.misc.connection.hookNotificationReceiver
 import app.morphe.patches.protonvpn.misc.connection.vpnConnectionPatch
 import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
@@ -193,9 +194,7 @@ private fun addConnectionHooks() {
 
     val trigger = ConnectionCardTriggerFingerprint.match()
     val (_, _, triggerStore) = trigger.instructionMatches
-    val triggerBase = trigger.classDef.superclass
-        ?: throw PatchException("The connection card trigger ${trigger.classDef.type} has no superclass")
-    val disconnect = connectionDisconnectFingerprint(triggerBase).match()
+    val disconnect = connectionDisconnectFingerprint(disconnectTriggerType()).match()
     mutableClassDefBy(PAUSE_VPN).replaceStub(
         "disconnect",
         2,

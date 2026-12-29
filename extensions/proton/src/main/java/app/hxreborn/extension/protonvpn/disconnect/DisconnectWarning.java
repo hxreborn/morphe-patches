@@ -22,20 +22,15 @@ package app.hxreborn.extension.protonvpn.disconnect;
 
 import java.io.Serializable;
 
-import android.annotation.SuppressLint;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.net.ConnectivityManager;
-import android.net.Network;
-import android.net.NetworkCapabilities;
-import android.os.Build;
-import android.os.Process;
 import android.util.Log;
 import app.morphe.extension.shared.Utils;
 
 import app.hxreborn.extension.proton.PatchSettings;
 import app.hxreborn.extension.protonvpn.connection.VpnConnection;
+import app.hxreborn.extension.protonvpn.connection.VpnNetworks;
 import app.hxreborn.extension.protonvpn.settings.VpnSettings;
 
 @SuppressWarnings("unused")
@@ -119,14 +114,12 @@ public final class DisconnectWarning {
         if (isConnected(current)) {
             return true;
         }
-        return !isDisabled(current) && hasOwnVpnNetwork(context);
+        return !isDisabled(current) && VpnNetworks.isOwnPresent(context);
     }
 
     static Serializable lastConnection() {
         final Object manager = connectionManager;
-        final Object connectIntent = (manager != null) ? VpnConnection.lastConnectIntent(manager) : null;
-        return (connectIntent != null && !VpnConnection.isGuestHole(connectIntent))
-                ? VpnConnection.connectIntentData(connectIntent) : null;
+        return (manager != null) ? VpnConnection.restorableConnection(manager) : null;
     }
 
     private static void startIfConnected(Context context) {
@@ -149,24 +142,6 @@ public final class DisconnectWarning {
 
     private static Serializable connectIntent(Intent intent) {
         return intent.getSerializableExtra(EXTRA_CONNECT_INTENT);
-    }
-
-    @SuppressLint("MissingPermission")
-    private static boolean hasOwnVpnNetwork(Context context) {
-        final ConnectivityManager connectivity = (ConnectivityManager) context
-            .getSystemService(Context.CONNECTIVITY_SERVICE);
-        for (Network network : connectivity.getAllNetworks()) {
-            final NetworkCapabilities capabilities = connectivity.getNetworkCapabilities(network);
-            if (capabilities != null && capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
-                    && isOwn(capabilities)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static boolean isOwn(NetworkCapabilities capabilities) {
-        return Build.VERSION.SDK_INT < Build.VERSION_CODES.R || capabilities.getOwnerUid() == Process.myUid();
     }
 
     private static synchronized ConnectionWatch watch(Context context) {

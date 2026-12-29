@@ -34,6 +34,7 @@ import android.os.Build;
 import android.os.SystemClock;
 import android.util.Log;
 
+import app.hxreborn.extension.protonvpn.connection.PendingIntents;
 import app.hxreborn.extension.protonvpn.connection.VpnConnection;
 import app.hxreborn.extension.protonvpn.settings.VpnSettings;
 
@@ -59,10 +60,7 @@ final class WifiSignals {
     }
 
     void awaitJoining() {
-        register(WifiSignal.JOINED,
-                internetRequest(NetworkCapabilities.TRANSPORT_WIFI)
-                    .addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
-                    .build());
+        register(WifiSignal.JOINED, validatedWifiRequest());
     }
 
     void awaitMobileData() {
@@ -87,11 +85,7 @@ final class WifiSignals {
     }
 
     void cancelCheck() {
-        final PendingIntent check = existing(intent(WifiSignal.CHECK));
-        if (check != null) {
-            alarmManager().cancel(check);
-            check.cancel();
-        }
+        PendingIntents.cancelAlarm(this.context, REQUEST_CODE, intent(WifiSignal.CHECK));
     }
 
     @SuppressLint("MissingPermission")
@@ -130,6 +124,12 @@ final class WifiSignals {
 
     private Intent intent(WifiSignal signal) {
         return new Intent(this.context, VpnConnection.receiverClass()).setAction(signal.action());
+    }
+
+    static NetworkRequest validatedWifiRequest() {
+        return internetRequest(NetworkCapabilities.TRANSPORT_WIFI)
+            .addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+            .build();
     }
 
     private static NetworkRequest.Builder internetRequest(int transport) {

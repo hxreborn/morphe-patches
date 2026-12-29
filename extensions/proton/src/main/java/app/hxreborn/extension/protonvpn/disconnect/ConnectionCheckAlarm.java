@@ -28,6 +28,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.SystemClock;
 
+import app.hxreborn.extension.protonvpn.connection.PendingIntents;
 import app.hxreborn.extension.protonvpn.connection.VpnConnection;
 
 final class ConnectionCheckAlarm {
@@ -52,12 +53,7 @@ final class ConnectionCheckAlarm {
     }
 
     void cancel() {
-        final PendingIntent check = PendingIntent.getBroadcast(this.context, REQUEST_CODE, intent(),
-                PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE);
-        if (check != null) {
-            alarmManager().cancel(check);
-            check.cancel();
-        }
+        PendingIntents.cancelAlarm(this.context, REQUEST_CODE, intent());
     }
 
     private Intent intent() {

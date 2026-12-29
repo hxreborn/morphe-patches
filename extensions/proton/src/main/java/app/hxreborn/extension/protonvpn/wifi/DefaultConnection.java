@@ -34,6 +34,7 @@ import android.util.Log;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import app.hxreborn.extension.protonvpn.connection.VpnNetworks;
 import app.hxreborn.extension.protonvpn.settings.VpnSettings;
 import app.hxreborn.extension.shared.streams.Streams;
 
@@ -64,7 +65,7 @@ final class DefaultConnection {
             Log.i(VpnSettings.LOG_TAG, "Wi-Fi joined, VPN permission missing");
             return false;
         }
-        if (WifiNetwork.isVpnPresent(this.context)) {
+        if (VpnNetworks.isAnyPresent(this.context)) {
             Log.i(VpnSettings.LOG_TAG, "Wi-Fi joined, a VPN is already running");
             return false;
         }

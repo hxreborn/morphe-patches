@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.protonvpn.pause;
 
+import java.io.Serializable;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 
@@ -105,13 +106,12 @@ public final class PauseVpn {
     }
 
     static void pause(Context context, Object manager, int minutes) {
-        final Object connectIntent = VpnConnection.lastConnectIntent(manager);
-        if (connectIntent == null || VpnConnection.isGuestHole(connectIntent)) {
+        final Serializable connectIntent = VpnConnection.restorableConnection(manager);
+        if (connectIntent == null) {
             Log.w(VpnSettings.LOG_TAG, "No connection to pause");
             return;
         }
-        new PauseSchedule(context, VpnConnection.receiverClass()).schedule(minutes,
-                VpnConnection.connectIntentData(connectIntent));
+        new PauseSchedule(context, VpnConnection.receiverClass()).schedule(minutes, connectIntent);
         disconnect(manager);
         Utils.showToastLong(new PauseStrings(context).pausedFor(minutes));
     }

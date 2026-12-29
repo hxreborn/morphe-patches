@@ -1,1 +1,3 @@
+app/hxreborn/extension/protonvpn/connection/PendingIntents
 app/hxreborn/extension/protonvpn/connection/VpnConnection
+app/hxreborn/extension/protonvpn/connection/VpnNetworks

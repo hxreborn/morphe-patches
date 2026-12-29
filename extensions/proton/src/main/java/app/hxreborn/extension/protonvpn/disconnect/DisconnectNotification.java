@@ -32,6 +32,7 @@ import android.content.Intent;
 import android.graphics.drawable.Icon;
 import android.os.Build;
 
+import app.hxreborn.extension.protonvpn.connection.PendingIntents;
 import app.hxreborn.extension.protonvpn.connection.VpnConnection;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 
@@ -83,7 +84,7 @@ final class DisconnectNotification {
             .setCategory(Notification.CATEGORY_STATUS)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setAutoCancel(true)
-            .setContentIntent(openApp());
+            .setContentIntent(PendingIntents.openApp(this.context, NOTIFICATION_ID));
         if (connectIntent != null) {
             builder.addAction(new Notification.Action.Builder(Icon.createWithResource(this.context, icon),
                     text("hx_protonvpn_disconnected_reconnect", "Reconnect"), reconnect(connectIntent))
@@ -97,12 +98,6 @@ final class DisconnectNotification {
             .putExtra(DisconnectWarning.EXTRA_CONNECT_INTENT, connectIntent);
         return PendingIntent.getBroadcast(this.context, NOTIFICATION_ID, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-    }
-
-    private PendingIntent openApp() {
-        final Intent launch = this.context.getPackageManager().getLaunchIntentForPackage(this.context.getPackageName());
-        return (launch != null)
-                ? PendingIntent.getActivity(this.context, NOTIFICATION_ID, launch, PendingIntent.FLAG_IMMUTABLE) : null;
     }
 
     private String title() {

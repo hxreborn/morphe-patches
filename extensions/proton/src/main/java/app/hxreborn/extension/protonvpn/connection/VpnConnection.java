@@ -45,6 +45,11 @@ public final class VpnConnection {
         return null;
     }
 
+    public static Serializable restorableConnection(Object manager) {
+        final Object connectIntent = lastConnectIntent(manager);
+        return (connectIntent != null && !isGuestHole(connectIntent)) ? connectIntentData(connectIntent) : null;
+    }
+
     public static void connect(Object manager, Object connectIntentData, String reason) {
 
     }

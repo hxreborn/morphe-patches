@@ -73,18 +73,6 @@ final class WifiNetwork {
         return best;
     }
 
-    @SuppressLint("MissingPermission")
-    static boolean isVpnPresent(Context context) {
-        final ConnectivityManager connectivity = connectivity(context);
-        for (Network network : connectivity.getAllNetworks()) {
-            final NetworkCapabilities capabilities = connectivity.getNetworkCapabilities(network);
-            if (capabilities != null && capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     long getHandle() {
         return this.handle;
     }

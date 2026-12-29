@@ -36,7 +36,7 @@ final class ConnectionRecord {
 
     private static final String INSTALL_TIME_KEY = "connected_install_time";
 
-    private static final int NO_BOOT = -1;
+    private static final int UNKNOWN_BOOT_COUNT = -1;
 
     private final Context context;
 
@@ -54,7 +54,7 @@ final class ConnectionRecord {
 
     boolean isCurrent() {
         final SharedPreferences preferences = preferences();
-        return preferences.getInt(BOOT_COUNT_KEY, NO_BOOT) == bootCount()
+        return preferences.getInt(BOOT_COUNT_KEY, UNKNOWN_BOOT_COUNT) == bootCount()
                 && preferences.getLong(INSTALL_TIME_KEY, 0L) == installTime();
     }
 

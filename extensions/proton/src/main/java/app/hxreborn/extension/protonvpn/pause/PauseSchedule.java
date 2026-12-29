@@ -30,6 +30,8 @@ import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.SystemClock;
 
+import app.hxreborn.extension.protonvpn.connection.PendingIntents;
+
 final class PauseSchedule {
 
     static final String ACTION_RESUME = "app.hxreborn.extension.protonvpn.pause.RESUME";
@@ -68,12 +70,7 @@ final class PauseSchedule {
 
     void cancel() {
         final Intent intent = new Intent(this.context, this.receiver).setAction(ACTION_RESUME);
-        final PendingIntent pending = PendingIntent.getBroadcast(this.context, REQUEST_CODE, intent,
-                PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE);
-        if (pending != null) {
-            alarmManager().cancel(pending);
-            pending.cancel();
-        }
+        PendingIntents.cancelAlarm(this.context, REQUEST_CODE, intent);
         preferences().edit().remove(RESUME_AT_KEY).commit();
         new PauseNotification(this.context).cancel();
     }

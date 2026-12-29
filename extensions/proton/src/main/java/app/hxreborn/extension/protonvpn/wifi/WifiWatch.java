@@ -25,8 +25,6 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
-import android.net.NetworkCapabilities;
-import android.net.NetworkRequest;
 import android.os.SystemClock;
 import android.util.Log;
 
@@ -173,11 +171,7 @@ final class WifiWatch {
             return;
         }
         this.callback = new WifiCallback(() -> refresh(null));
-        connectivityManager()
-            .registerNetworkCallback(new NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
-                .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-                .addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
-                .build(), this.callback);
+        connectivityManager().registerNetworkCallback(WifiSignals.validatedWifiRequest(), this.callback);
     }
 
     private void enableBootReceiver() {
