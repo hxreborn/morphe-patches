@@ -57,12 +57,9 @@ private val bundledAssetsThemePatch = patch {
         val javascriptBundle = resourceFile(JAVASCRIPT_BUNDLE)
 
         if (javascriptBundle.exists()) {
-            replacedColorOffsets = Regex.fromLiteral(DARK_BACKGROUND)
-                .findAll(javascriptBundle.readBytes().toString(Charsets.ISO_8859_1))
-                .map { it.range.first }
-                .toList()
+            replacedColorOffsets = javascriptBundle.replaceAsciiInPlace(DARK_BACKGROUND, BLACK)
 
-            if (!javascriptBundle.replaceAsciiInPlace(DARK_BACKGROUND, BLACK)) {
+            if (replacedColorOffsets.isEmpty()) {
                 throw PatchException("Could not find the dark theme background in the JavaScript bundle")
             }
 
@@ -85,8 +82,8 @@ private val bundledAssetsThemePatch = patch {
         val replaced = webAssets.walkTopDown()
             .filter { it.isFile && it.extension in WEB_ASSET_EXTENSIONS }
             .fold(false) { patched, file ->
-                val background = file.replaceAsciiInPlace(WEB_DARK_BACKGROUND, BLACK)
-                val backgroundRgb = file.replaceAsciiInPlace(WEB_DARK_BACKGROUND_RGB, BLACK_RGB)
+                val background = file.replaceAsciiInPlace(WEB_DARK_BACKGROUND, BLACK).isNotEmpty()
+                val backgroundRgb = file.replaceAsciiInPlace(WEB_DARK_BACKGROUND_RGB, BLACK_RGB).isNotEmpty()
 
                 patched || background || backgroundRgb
             }

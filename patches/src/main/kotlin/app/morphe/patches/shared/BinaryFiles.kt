@@ -43,16 +43,15 @@ internal fun ByteArray.writeShort(offset: Int, value: Int) {
 internal fun ByteArray.readShort(offset: Int) =
     (this[offset].toInt() and 0xFF) or ((this[offset + 1].toInt() and 0xFF) shl 8)
 
-internal fun File.replaceAsciiInPlace(old: String, new: String): Boolean {
+internal fun File.replaceAsciiInPlace(old: String, new: String): List<Int> {
     require(old.length == new.length) { "Replacement must keep the byte length" }
 
     val original = readBytes().toString(Charsets.ISO_8859_1)
-    val patched = original.replace(old, new)
+    val offsets = Regex.fromLiteral(old).findAll(original).map { it.range.first }.toList()
 
-    if (patched == original) return false
+    if (offsets.isNotEmpty()) writeBytes(original.replace(old, new).toByteArray(Charsets.ISO_8859_1))
 
-    writeBytes(patched.toByteArray(Charsets.ISO_8859_1))
-    return true
+    return offsets
 }
 
 internal fun File.replaceTrailingMasked(pattern: ByteArray, mask: ByteArray, replacement: ByteArray) =
