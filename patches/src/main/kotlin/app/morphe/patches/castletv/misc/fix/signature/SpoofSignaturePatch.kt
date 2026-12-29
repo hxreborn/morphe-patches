@@ -40,6 +40,8 @@ private const val USE_SWITCHED_GUID = """
     nop
 """
 
+private class SwitchCase(val key: Int, val range: IntRange)
+
 private fun MutableMethod.switchCaseStartIndices(): Map<Int, Int> {
     val instructions = instructions.toList()
     val addresses = instructions.runningFold(0) { address, instruction -> address + instruction.codeUnits }
@@ -56,26 +58,44 @@ private fun MutableMethod.switchCaseStartIndices(): Map<Int, Int> {
     }
 }
 
-private fun MutableMethod.addResponseObserver() {
-    val (_, _, createResponseBody) = ResponseBodyCreationFingerprint.match(this).instructionMatches
-    val json = createResponseBody.getInstruction<FiveRegisterInstruction>().registerC
-    addInstruction(createResponseBody.index, "invoke-static { v$json }, $DEVICE_GUID_CLASS->observeResponse($STRING_CLASS)V")
-}
-
-private fun MutableMethod.addSignedRequestRetry() {
+private fun MutableMethod.signerSwitchCase(): SwitchCase? {
+    if (instructions.none { it.opcode == Opcode.PACKED_SWITCH }) return null
     val signingLogIndex = indexOfFirstStringInstructionOrThrow(REQUEST_SIGNING_LOG)
     val caseStarts = switchCaseStartIndices()
     val (signerKey, signerStart) = caseStarts.entries.filter { it.value <= signingLogIndex }.maxByOrNull { it.value }
         ?: throw PatchException("No switch case of $definingClass->$name contains \"$REQUEST_SIGNING_LOG\"")
     val signerEnd = caseStarts.values.filter { it > signerStart }.minOrNull() ?: instructions.size
+    return SwitchCase(signerKey, signerStart until signerEnd)
+}
+
+private fun observeDecryptedResponses() {
+    ResponseBodyCreationFingerprint.match().apply {
+        val (_, _, createResponseBody) = instructionMatches
+        val json = createResponseBody.getInstruction<FiveRegisterInstruction>().registerC
+        method.addInstruction(
+            createResponseBody.index,
+            "invoke-static { v$json }, $DEVICE_GUID_CLASS->observeResponse($STRING_CLASS)V",
+        )
+    }
+}
+
+private fun MutableMethod.addSignedRequestRetry() {
+    val signerCase = signerSwitchCase()
+    val signerRange = signerCase?.range ?: instructions.indices
+    val constructSigner = signerCase?.let {
+        """
+            const t1, ${it.key}
+            invoke-direct { t0, t1 }, $definingClass-><init>(I)V
+        """
+    } ?: "invoke-direct { t0 }, $definingClass-><init>()V"
     val chainType = parameterTypes.single().toString()
 
     val proceedCalls = findInstructionIndicesReversed {
         getReference<MethodReference>()?.let {
             it.definingClass != definingClass && it.parameterTypes.size == 1 && it.returnType == returnType
         } == true
-    }.filter { it in signerStart until signerEnd }
-    if (proceedCalls.isEmpty()) throw PatchException("No proceed call in switch case $signerKey of $definingClass->$name")
+    }.filter { it in signerRange }
+    if (proceedCalls.isEmpty()) throw PatchException("No proceed call in the request signer $definingClass->$name")
 
     proceedCalls.forEach { index ->
         val call = getInstruction<FiveRegisterInstruction>(index)
@@ -92,8 +112,7 @@ private fun MutableMethod.addSignedRequestRetry() {
                 if-eqz t0, :signed_once_$index
                 invoke-interface { v$response }, Ljava/io/Closeable;->close()V
                 new-instance t0, $definingClass
-                const t1, $signerKey
-                invoke-direct { t0, t1 }, $definingClass-><init>(I)V
+                $constructSigner
                 invoke-virtual { t0, v$savedChain }, $definingClass->$name($chainType)$returnType
                 move-result-object v$response
                 :signed_once_$index
@@ -128,10 +147,7 @@ val spoofSignaturePatch = patch(
             it.method.addInstructions(0, USE_SWITCHED_GUID)
         }
 
-        HttpInterceptorFingerprint.method.apply {
-            addSignedRequestRetry()
-            ResponseBodyCreationFingerprint.clearMatch()
-            addResponseObserver()
-        }
+        observeDecryptedResponses()
+        RequestSigningFingerprint.method.addSignedRequestRetry()
     }
 }
