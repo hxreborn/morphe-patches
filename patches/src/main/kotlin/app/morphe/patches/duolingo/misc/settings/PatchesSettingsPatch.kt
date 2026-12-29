@@ -19,6 +19,8 @@ import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patches.all.misc.resources.addAppResources
+import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
@@ -196,6 +198,7 @@ internal val patchesSettingsPatch = patch {
         morpheLibraryCoreExtensionPatch,
         sharedActivityCallbacksAdapterExtensionPatch,
         sharedPatchesAboutExtensionPatch,
+        addResourcesPatch,
     )
     dependsOn(
         patch {
@@ -210,6 +213,7 @@ internal val patchesSettingsPatch = patch {
     )
     execute {
         attachPatchContext()
+        addAppResources("duolingo")
         addAboutRow(AppCompatibilities.DUOLINGO)
         try {
             replaceSettingsStyleStubs()

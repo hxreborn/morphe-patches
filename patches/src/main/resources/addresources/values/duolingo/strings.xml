@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="hx_patch_risk_skip_collected_puzzle_pieces">The phone chooses a piece you\'re missing and Duolingo saves it. It may not accept every piece</string>
+</resources>
