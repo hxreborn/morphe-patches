@@ -22,12 +22,8 @@ private const val DISCONNECT_BUTTON_WINDOW = 15
 private const val CONNECT_BUTTON_WINDOW = 30
 private const val CHANGE_SERVER_SPACER_WINDOW = 30
 private const val SPACER_CALL_WINDOW = 4
-private const val SMART_PROTOCOL_WINDOW = 8
 private const val CONNECTION_CARD_TRIGGER = "connection card"
-private const val SMART_PROTOCOL_CONNECT = "Enable Smart protocol from notification"
-private const val SMART_PROTOCOL_ACTION = "SMART_PROTOCOL_ACTION"
 private const val UNKNOWN_STATE_POLICY = "Only known types of MutableState's SnapshotMutationPolicy are supported"
-internal const val CONNECT_INTENT_DATA = "Lcom/protonvpn/android/redesign/recents/data/ConnectIntentData;"
 internal const val POINTER_INPUT_HANDLER = "Landroidx/compose/ui/input/pointer/PointerInputEventHandler;"
 
 internal object ConnectionCardButtonsFingerprint : Fingerprint(
@@ -67,23 +63,6 @@ internal object ConnectionCardButtonsFingerprint : Fingerprint(
     ),
 )
 
-internal object ConnectionManagerConnectFingerprint : Fingerprint(
-    returnType = "V",
-    parameters = listOf("L", "L", "L"),
-    filters = listOf(
-        methodCall(definingClass = "Landroid/net/VpnService;", name = "prepare"),
-        opcode(Opcode.INSTANCE_OF),
-        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this"),
-    ),
-)
-
-internal fun connectionDisconnectFingerprint(triggerType: String) = Fingerprint(
-    classFingerprint = ConnectionManagerConnectFingerprint,
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "V",
-    parameters = listOf(triggerType),
-)
-
 internal object ConnectionCardTriggerFingerprint : Fingerprint(
     name = "<clinit>",
     filters = listOf(
@@ -95,51 +74,6 @@ internal object ConnectionCardTriggerFingerprint : Fingerprint(
             location = MatchAfterWithin(SPACER_CALL_WINDOW),
         ),
         fieldAccess(opcode = Opcode.SPUT_OBJECT, definingClass = "this", location = MatchAfterWithin(SPACER_CALL_WINDOW)),
-    ),
-)
-
-internal object SmartProtocolConnectFingerprint : Fingerprint(
-    returnType = "Ljava/lang/Object;",
-    filters = listOf(
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC,
-            parameters = listOf(CONNECT_INTENT_DATA),
-            returnType = "L",
-        ),
-        opcode(Opcode.NEW_INSTANCE, MatchAfterWithin(SMART_PROTOCOL_WINDOW)),
-        string(SMART_PROTOCOL_CONNECT, location = MatchAfterWithin(SMART_PROTOCOL_WINDOW)),
-        fieldAccess(opcode = Opcode.SGET_OBJECT, location = MatchAfterWithin(SMART_PROTOCOL_WINDOW)),
-        methodCall(
-            opcode = Opcode.INVOKE_DIRECT,
-            name = "<init>",
-            location = MatchAfterWithin(SMART_PROTOCOL_WINDOW),
-        ),
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            returnType = "V",
-            location = MatchAfterWithin(SMART_PROTOCOL_WINDOW),
-        ),
-    ),
-)
-
-internal fun connectIntentToDataFingerprint(connectIntentType: String) = Fingerprint(
-    returnType = CONNECT_INTENT_DATA,
-    parameters = listOf(connectIntentType),
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-)
-
-internal object NotificationReceiverFingerprint : Fingerprint(
-    name = "onReceive",
-    returnType = "V",
-    parameters = listOf("Landroid/content/Context;", "Landroid/content/Intent;"),
-    filters = listOf(
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
-            parameters = listOf("Landroid/content/Context;", "Landroid/content/Intent;"),
-            returnType = "V",
-        ),
-        string(SMART_PROTOCOL_ACTION),
     ),
 )
 
