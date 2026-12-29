@@ -29,24 +29,37 @@ private const val PICKER_MAXIMUM_ARGUMENT = 3
 @Suppress("unused")
 val increaseCardLimitPatch = patch(
     name = "Increase displayed cards limit",
-    description = "Raises the Displayed cards maximum of media rows from 20 to 100.",
+    description = "Raises the maximum number of cards in media rows from 20 to 100.",
 ) {
     compatibleWith(AppCompatibilities.MONET)
 
     execute {
-        CardLimitClampFingerprint.let { fingerprint ->
-            val (_, maximumLoad, _) = fingerprint.instructionMatches
-            val register = maximumLoad.getInstruction<OneRegisterInstruction>().registerA
-            fingerprint.method.replaceInstruction(maximumLoad.index, "const/16 v$register, $RAISED_MAXIMUM_CARDS")
+        CardLimitClampFingerprint.match().let { clamp ->
+            val (_, maximumLoad, _) = clamp.instructionMatches
+            clamp.method.raiseMaximumLoad(maximumLoad.index)
         }
 
-        val picker = NumberPickerFingerprint.method
-        val raisedPickerCalls = cardPickerCallerFingerprint(picker).matchAll().sumOf { match ->
-            match.method.raiseCardPickerMaximum(picker)
+        val choices = CardLimitChoicesFingerprint.matchOrNull()
+        if (choices != null) {
+            choices.method.raiseMaximumLoad(choices.instructionMatches.first().index)
+        } else {
+            raiseCardPickerMaximums()
         }
-        if (raisedPickerCalls == 0) {
-            throw PatchException("No Displayed cards picker call with range $MINIMUM_CARDS..$NATIVE_MAXIMUM_CARDS")
-        }
+    }
+}
+
+private fun MutableMethod.raiseMaximumLoad(index: Int) {
+    val register = getInstruction<OneRegisterInstruction>(index).registerA
+    replaceInstruction(index, "const/16 v$register, $RAISED_MAXIMUM_CARDS")
+}
+
+private fun raiseCardPickerMaximums() {
+    val picker = NumberPickerFingerprint.method
+    val raisedPickerCalls = cardPickerCallerFingerprint(picker).matchAll().sumOf { match ->
+        match.method.raiseCardPickerMaximum(picker)
+    }
+    if (raisedPickerCalls == 0) {
+        throw PatchException("No Displayed cards picker call with range $MINIMUM_CARDS..$NATIVE_MAXIMUM_CARDS")
     }
 }
 
