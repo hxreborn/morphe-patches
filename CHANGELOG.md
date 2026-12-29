@@ -1,3 +1,22 @@
+## [1.118.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.1...v1.118.0-dev.2) (2026-12-29)
+
+### New Features
+
+* **BeReal - Fix camera from notification:** open camera on tap ([9af8e63](https://github.com/hxreborn/morphe-patches/commit/9af8e63b6725e2b87f47028509da0c528b0a7974))
+* **Outlook:** add Keep notifications dismissed patch ([88af875](https://github.com/hxreborn/morphe-patches/commit/88af875544a0e3fe62248d98dc9e333c74b3b1d3))
+* **Proton Mail:** add Keep text size while writing patch ([29f71c1](https://github.com/hxreborn/morphe-patches/commit/29f71c116b825b45d8a1a0961cb007795e88fa45))
+* **TeraBox:** add Hide reminders and toolbar patch ([f30f632](https://github.com/hxreborn/morphe-patches/commit/f30f632ee58dc68deab2904c72212622c0df8ab4))
+
+### Updated App Support
+
+* **Albo:** add support for `1.29.1` ([a4a9793](https://github.com/hxreborn/morphe-patches/commit/a4a9793a67caf718139c0c06cc431a6f7c349d46)), closes [#1714](https://github.com/hxreborn/morphe-patches/issues/1714)
+* **AliExpress:** add support for `8.182.2` ([6090838](https://github.com/hxreborn/morphe-patches/commit/6090838bc1e4db07a51f4218d85eaa869f0dff0f))
+* **Castle for TV:** add support for `1.1.7` ([0d0a250](https://github.com/hxreborn/morphe-patches/commit/0d0a2501fe762ee8ed788d97a91739e296333f84)), closes [#1753](https://github.com/hxreborn/morphe-patches/issues/1753)
+* **Castle:** add support for `2.1.5` ([9ad3fd2](https://github.com/hxreborn/morphe-patches/commit/9ad3fd20b48565404354cb866574c6c47d5904ca)), closes [#1752](https://github.com/hxreborn/morphe-patches/issues/1752)
+* **Etsy:** add support for `8.8.0` ([f407037](https://github.com/hxreborn/morphe-patches/commit/f4070379eb0f980792c4c89e9c1419a1cb9a8811))
+* **Outlook:** add support for `5.2649.2` ([aa2b512](https://github.com/hxreborn/morphe-patches/commit/aa2b512626e2f7d1068ae8e1acdce17fe57af03b))
+* **X-plore File Manager:** add support for `4.56.06` ([3e0c83f](https://github.com/hxreborn/morphe-patches/commit/3e0c83f1ebd0d364590955f5b0a79e8d51ba1ea2)), closes [#1755](https://github.com/hxreborn/morphe-patches/issues/1755)
+
 ## [1.118.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.117.0...v1.118.0-dev.1) (2026-12-29)
 
 ### Bug Fixes

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.118.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1004 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.118.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1008 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -112,8 +112,8 @@
 
 **Supported versions:**
 
-| 1.28.2 |
-| :---: |
+| 1.28.2 | 1.29.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -130,7 +130,7 @@
 
 **Supported versions:**
 
-| 8.180.1 | 8.180.6 |
+| 8.180.6 | 8.182.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -525,6 +525,7 @@
 | <a id="bereal-disable-data-collection"></a>[**Disable data collection**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/privacy/DisableDataCollectionPatch.kt) | Turns off ad tracking, Firebase crash reports and sessions, Amplitude and Datadog analytics, Adjust attribution and the Shake bug reporter. |
 | <a id="bereal-disable-typing-indicator"></a>[**Disable typing indicator**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/typing/DisableTypingIndicatorPatch.kt) | Stops showing friends that you're typing in a chat. You still see when they type. |
 | <a id="bereal-disable-view-receipts"></a>[**Disable view receipts**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/seen/DisableViewReceiptsPatch.kt) | Stops sending which BeReals you viewed and which chats you opened. |
+| <a id="bereal-fix-camera-from-notification"></a>[**Fix camera from notification**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/camera/FixCameraFromNotificationPatch.kt) | Opens the camera when you tap the Time to BeReal notification, even if BeReal was closed. |
 | <a id="bereal-post-from-gallery"></a>[**Post from gallery**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/gallery/GalleryPhotosPatch.kt) | Adds a gallery button to the camera for picking the back and front photo of your BeReal. |
 | <a id="bereal-remove-friends-of-friends-prompts"></a>[**Remove Friends of Friends prompts**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/fof/RemoveFriendsOfFriendsPromptsPatch.kt) | Removes the "Share with Friends of Friends" card and the end-of-feed messages. |
 | <a id="bereal-remove-friends-of-friends-tab"></a>[**Remove Friends of Friends tab**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/fof/RemoveFriendsOfFriendsTabPatch.kt) | Removes the Friends of Friends tab from the home screen. |
@@ -807,7 +808,7 @@
 
 **Supported versions:**
 
-| 2.1.3 | 2.1.4 |
+| 2.1.4 | 2.1.5 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -825,10 +826,8 @@
 
 **Supported versions:**
 
-| [1.1.5](https://download.sxwon.com/CastleTV_v1.1.5_0929_19_30_official.apk "Download stock APK") | 1.1.6 |
+| 1.1.6 | 1.1.7 |
 | :---: | :---: |
-
-Always verify the downloaded APK's SHA-256 against a trusted checksum before patching.
 
 | Patch | Details |
 |---|---|
@@ -1446,7 +1445,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.4.0 | 8.6.0 |
+| 8.6.0 | 8.8.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3010,7 +3009,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.2645.1 | 5.2647.1 |
+| 5.2647.1 | 5.2649.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3024,6 +3023,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="outlook-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/outlook/layout/navigation/HideNavigationButtonsPatch.kt) | Hides Calendar, Apps or the whole bottom bar. Choose which in the patches menu. |
 | <a id="outlook-improve-email-printing"></a>[**Improve email printing**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/printing/ImproveEmailPrintingPatch.kt) | Moves Print to the top of an email's three-dot menu and prints across the full page, with dark text in dark mode too. |
 | <a id="outlook-keep-messages-unread"></a>[**Keep messages unread**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/unread/KeepMessagesUnreadPatch.kt) | Leaves messages unread after opening them, or flagging or moving them from the reading pane. |
+| <a id="outlook-keep-notifications-dismissed"></a>[**Keep notifications dismissed**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/notifications/KeepNotificationsDismissedPatch.kt) | Stops new mail notifications from coming back after you swipe them away. |
 | <a id="outlook-material-3-loading-indicator"></a>[**Material 3 loading indicator**](patches/src/main/kotlin/app/morphe/patches/outlook/layout/loading/LoadingIndicatorPatch.kt) | Shows morphing Material 3 Expressive shapes in place of loading spinners and the pull to refresh ring. |
 | <a id="outlook-move-action-buttons-to-top"></a>[**Move action buttons to top**](patches/src/main/kotlin/app/morphe/patches/outlook/layout/actionbar/MoveActionButtonsToTopPatch.kt) | Moves Delete, Archive and the other action buttons from the bottom to the top when reading or selecting emails. |
 | <a id="outlook-open-email-templates"></a>[**Open email templates**](patches/src/main/kotlin/app/morphe/patches/outlook/misc/templates/OpenEmailTemplatesPatch.kt) | Opens .oft template attachments as new drafts without a Microsoft 365 subscription. |
@@ -3607,6 +3607,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-mail-hide-layout-components"></a>[**Hide layout components**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/layout/HideLayoutComponentsPatch.kt) | Adds settings to hide the Subscription and Report a problem sidebar entries, the Unread button and the sender pictures in the message list. |
 | <a id="proton-mail-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides upgrade buttons, sidebar promotions, upgrade banners and promotional screens. |
 | <a id="proton-mail-keep-list-position"></a>[**Keep list position**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/listposition/KeepListPositionPatch.kt) | Keeps the message list in place when selecting emails and shows Select All in the toolbar. |
+| <a id="proton-mail-keep-text-size-while-writing"></a>[**Keep text size while writing**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/composer/KeepTextSizeWhileWritingPatch.kt) | Keeps one text size when you join two lines in an email you are writing. |
 | <a id="proton-mail-m3e-loading-indicator"></a>[**M3E loading indicator**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/loadingindicator/LoadingIndicatorPatch.kt) | Shows pull to refresh and loading spinners as the Material 3 Expressive shape-morphing loading indicator. |
 | <a id="proton-mail-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/materialswitch/MaterialSwitchesPatch.kt) | Shows switches in the Material 3 style with check and close icons. |
 | <a id="proton-mail-per-account-notifications"></a>[**Per-account notifications**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/notifications/AccountNotificationsPatch.kt) | Turns off new mail notifications for chosen signed-in accounts, with a switch for each account in the patches menu. |
@@ -4395,6 +4396,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="terabox-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/navigation/HideNavigationButtonsPatch.kt) | Removes Home, Tera AI or Discover from the bottom bar. Without Home, TeraBox opens on Files.<br><sub>Options: Hide Home, Hide Tera AI, Hide Discover</sub> |
 | <a id="terabox-hide-pending-backup-card"></a>[**Hide pending backup card**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/backup/HidePendingBackupCardPatch.kt) | Removes the pending backup card and the camera upload prompt from the top of the Transfer List. |
 | <a id="terabox-hide-promotions"></a>[**Hide promotions**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/promotions/HidePromotionsPatch.kt) | Removes Premium and sale offers, plus prize and campaign cards, speed-up prompts, floating invites, coupon popups, rating prompts and the import banner on Files. |
+| <a id="terabox-hide-reminders-and-toolbar"></a>[**Hide reminders and toolbar**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/notifications/HideRemindersPatch.kt) | Removes the permanent toolbar and the photo, video, storage and widget reminders from notifications. Android 11 and older keep a plain silent notification. |
 | <a id="terabox-hide-video-recommendations"></a>[**Hide video recommendations**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/recommendations/HideVideoRecommendationsPatch.kt) | Removes recommendations below the player. |
 | <a id="terabox-multi-line-file-names"></a>[**Multi-line file names**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/filenames/MultiLineFileNamesPatch.kt) | Shows long file names on up to three lines in Files and search results. |
 | <a id="terabox-remove-recent-panel"></a>[**Remove recent panel**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/recent/RemoveRecentPanelPatch.kt) | Removes Recent, Starred and Offline from Home. |
@@ -4953,8 +4955,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 4.54.00 |
-| :---: |
+| 4.56.06 | 4.54.00 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
