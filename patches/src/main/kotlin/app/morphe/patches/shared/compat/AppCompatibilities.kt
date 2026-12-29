@@ -1906,7 +1906,10 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.APKS_REQUIRED,
         appIconColor = 0xEE8208,
         signatures = setOf("0bc473ae8f9488d0d610a3434880d11c198a81b91867a456ab373150e62d807e"),
-        targets = listOf(AppTarget(version = "26.10.15", versionCode = 26101501, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "26.10.15", versionCode = 26101501, minSdk = 24),
+            AppTarget(version = "26.12.17", versionCode = 26121702, minSdk = 24),
+        ),
     )
 
     val OLDROLL = Compatibility(
