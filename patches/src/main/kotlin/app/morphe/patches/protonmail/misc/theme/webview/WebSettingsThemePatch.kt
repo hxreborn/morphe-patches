@@ -19,10 +19,13 @@ internal val webSettingsThemePatch = patch {
     dependsOn(patchesSettingsPatch)
 
     execute {
-        WebSettingsCreatedFingerprint.method.addInstructions(
-            0,
-            "invoke-static { p2 }, $EXTENSION_CLASS->hideBeforeStyling(Landroid/webkit/WebView;)V",
-        )
+        WebSettingsCreatedFingerprint.method.apply {
+            val webViewParameter = parameterTypes.lastIndex
+            addInstructions(
+                0,
+                "invoke-static { p$webViewParameter }, $EXTENSION_CLASS->hideBeforeStyling(Landroid/webkit/WebView;)V",
+            )
+        }
 
         WebSettingsPageFinishedFingerprint.method.addInstructions(
             0,

@@ -50,11 +50,15 @@ internal object WebSettingsPageFinishedFingerprint : Fingerprint(
     isStatic = false,
 )
 
+private val WEB_SETTINGS_CREATED_PARAMETERS = listOf(
+    "Lch/protonmail/android/mailsettings/presentation/websettings/WebSettingsJavaScriptInterface;",
+    "Landroid/webkit/WebView;",
+)
+
 internal object WebSettingsCreatedFingerprint : Fingerprint(
     returnType = "V",
-    parameters = listOf(
-        "Z",
-        "Lch/protonmail/android/mailsettings/presentation/websettings/WebSettingsJavaScriptInterface;",
-        "Landroid/webkit/WebView;",
-    ),
+    isStatic = true,
+    custom = { method, _ ->
+        method.parameterTypes.takeLast(WEB_SETTINGS_CREATED_PARAMETERS.size) == WEB_SETTINGS_CREATED_PARAMETERS
+    },
 )
