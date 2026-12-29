@@ -148,7 +148,7 @@ public final class PatchStatusPageTest {
     public void rowWithoutDescriptionKeepsItsPlaceWhenAllRowsAboveOpen() {
         View page = page(host("AMOLED dark theme", "Material You accent", "Show event icons"));
         View row = (View) AboutFixtures.findText(page, "Disable analytics").getParent().getParent();
-        ScrollView scroll = scrollAround(row);
+        ScrollView scroll = enclosingScroll(row);
         layOut(scroll);
         scroll.scrollTo(0, topIn(scroll, row));
         int before = topIn(scroll, row);
@@ -162,7 +162,7 @@ public final class PatchStatusPageTest {
         Assertions.assertThat(scroll.getScrollY()).isEqualTo(topIn(scroll, row));
     }
 
-    private static ScrollView scrollAround(View row) {
+    private static ScrollView enclosingScroll(View row) {
         ViewParent parent = row.getParent();
         while (!(parent instanceof ScrollView)) {
             parent = parent.getParent();

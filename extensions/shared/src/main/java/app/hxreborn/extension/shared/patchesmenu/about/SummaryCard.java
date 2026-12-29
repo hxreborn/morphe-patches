@@ -23,14 +23,9 @@ package app.hxreborn.extension.shared.patchesmenu.about;
 import java.util.Collections;
 
 import android.graphics.drawable.Drawable;
-import android.transition.ChangeBounds;
-import android.transition.Fade;
-import android.transition.TransitionManager;
-import android.transition.TransitionSet;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -39,6 +34,8 @@ import android.widget.TextView;
 import app.hxreborn.extension.shared.patchesmenu.MenuMotion;
 import app.hxreborn.extension.shared.patchesmenu.PatchesMenuText;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
+import app.hxreborn.extension.shared.patchesmenu.motion.FoldSpring;
+import app.hxreborn.extension.shared.patchesmenu.motion.FoldingView;
 import app.hxreborn.extension.shared.patchesmenu.translation.ChangelogTranslation;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckListener;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckResult;
@@ -318,6 +315,12 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
                 ? this.content.text("hx_menu_one_change_for", "%1$d change for %2$s", count, this.content.appName)
                 : this.content.text("hx_menu_changes_for", "%1$d changes for %2$s", count, this.content.appName);
         NewChangeList changes = new NewChangeList(this.content, this.translation, result, () -> this.textsShown.run());
+        FoldingView fold = new FoldingView(changes, (size, opacity) -> {
+            changes.translateButton.setAlpha(opacity);
+            if (size == 0f && !this.unfolded) {
+                changes.setUnfolded(false);
+            }
+        });
         LinearLayout header = row(null);
         header.setBackground(this.style.ripple(ROW_RADIUS_DP));
         addIcon(header, AboutIcons.history(this.style.primaryText));
@@ -326,37 +329,30 @@ final class SummaryCard extends LinearLayout implements CheckListener<CheckResul
         header.addView(expand, new LayoutParams(this.style.dp(ICON_DP), this.style.dp(ICON_DP)));
         header.setOnClickListener((view) -> {
             this.unfolded = !this.unfolded;
-            animateFold();
-            applyFold(header, expand, changes, title, summary, true);
+            if (this.unfolded) {
+                changes.setUnfolded(true);
+            }
+            applyFold(header, expand, fold, title, summary, true);
         });
-        applyFold(header, expand, changes, title, summary, false);
+        changes.setUnfolded(this.unfolded);
+        applyFold(header, expand, fold, title, summary, false);
         this.updateSection.addView(header);
-        this.updateSection.addView(changes);
+        this.updateSection.addView(fold);
         this.newChanges = changes;
         this.updateSection.addView(footer(changes.translateButton));
     }
 
-    private void animateFold() {
-        TransitionSet transition = new TransitionSet().setOrdering(TransitionSet.ORDERING_TOGETHER)
-            .addTransition(new ChangeBounds())
-            .addTransition(new Fade())
-            .setDuration(MenuMotion.STANDARD_DURATION_MS)
-            .setInterpolator(MenuMotion.standardEasing());
-        ViewParent parent = getParent();
-        ViewGroup sceneRoot = (parent instanceof ViewGroup) ? (ViewGroup) parent : this;
-        TransitionManager.beginDelayedTransition(sceneRoot, transition);
-    }
-
-    private void applyFold(View header, ImageView expand, NewChangeList changes, String title, String summary,
+    private void applyFold(View header, ImageView expand, FoldingView fold, String title, String summary,
             boolean animated) {
-        changes.setUnfolded(this.unfolded);
         float rotation = this.unfolded ? UNFOLDED_ROTATION : 0f;
         if (animated) {
+            fold.springTo(this.unfolded, 0L);
             expand.animate()
                 .rotation(rotation)
-                .setDuration(MenuMotion.STANDARD_DURATION_MS)
-                .setInterpolator(MenuMotion.standardEasing());
+                .setDuration(FoldSpring.DURATION_MS)
+                .setInterpolator(MenuMotion.DEFAULT_SPATIAL_SPRING);
         } else {
+            fold.jumpTo(this.unfolded);
             expand.setRotation(rotation);
         }
         header.setContentDescription(

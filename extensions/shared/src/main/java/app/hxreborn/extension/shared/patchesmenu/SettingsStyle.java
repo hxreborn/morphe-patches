@@ -238,6 +238,10 @@ public abstract class SettingsStyle {
         scroll.setVerticalScrollbarThumbDrawable(new InsetDrawable(thumb, 0, 0, dp(SCROLLBAR_END_INSET_DP), 0));
     }
 
+    public int groupRadius(boolean atGroupEnd) {
+        return dp(atGroupEnd ? GROUP_OUTER_RADIUS_DP : GROUP_INNER_RADIUS_DP);
+    }
+
     public TextView text(String value, float sizeSp, int color, Typeface typeface) {
         TextView view = new TextView(this.context);
         view.setText(value);

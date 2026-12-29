@@ -50,6 +50,8 @@ final class NewChangeList extends LinearLayout {
 
     private final int accent;
 
+    private boolean unfolded;
+
     NewChangeList(AboutContent content, ChangelogTranslation translation, CheckResult result, Runnable textsShown) {
         super(content.host.activity());
         this.textsShown = textsShown;
@@ -69,8 +71,14 @@ final class NewChangeList extends LinearLayout {
     }
 
     void setUnfolded(boolean unfolded) {
-        setVisibility(unfolded ? View.VISIBLE : View.GONE);
-        showChosenLanguage();
+        if (this.unfolded != unfolded) {
+            this.unfolded = unfolded;
+            showReleases();
+        }
+    }
+
+    private void showReleases() {
+        this.entryTranslation.show(this.unfolded ? this.original : Collections.<ChangelogRelease>emptyList());
     }
 
     @Override
@@ -86,9 +94,10 @@ final class NewChangeList extends LinearLayout {
     }
 
     void showChosenLanguage() {
-        showTexts(this.original);
-        this.entryTranslation
-            .show((getVisibility() == View.VISIBLE) ? this.original : Collections.<ChangelogRelease>emptyList());
+        if (!this.unfolded) {
+            showTexts(this.original);
+        }
+        showReleases();
     }
 
     private void showTexts(List<ChangelogRelease> shown) {

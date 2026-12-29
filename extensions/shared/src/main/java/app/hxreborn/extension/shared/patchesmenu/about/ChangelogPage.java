@@ -30,7 +30,6 @@ import android.app.Activity;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -42,6 +41,7 @@ import app.hxreborn.extension.shared.patchesmenu.PatchNameLookup;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 import app.hxreborn.extension.shared.patchesmenu.about.translation.EntryTranslation;
+import app.hxreborn.extension.shared.patchesmenu.motion.ScrollPlace;
 import app.hxreborn.extension.shared.patchesmenu.translation.ChangelogTranslation;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeType;
@@ -212,21 +212,14 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
 
     @Override
     protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
-        ScrollView scroll = enclosingScroll();
-        LinearLayout topRow = (scroll != null) ? firstRowBelow(scroll.getScrollY() - offsetTop(this, scroll)) : null;
-        int topRowOffset = (topRow != null) ? offsetTop(topRow, this) : 0;
+        ScrollView scroll = ScrollPlace.enclosingScroll(this);
+        LinearLayout topRow = (scroll != null) ? firstRowBelow(scroll.getScrollY() - ScrollPlace.topIn(scroll, this))
+                : null;
+        int topRowOffset = (topRow != null) ? ScrollPlace.topIn(this, topRow) : 0;
         super.onLayout(changed, left, top, right, bottom);
         if (topRow != null) {
-            scroll.scrollBy(0, offsetTop(topRow, this) - topRowOffset);
+            scroll.scrollBy(0, ScrollPlace.topIn(this, topRow) - topRowOffset);
         }
-    }
-
-    private ScrollView enclosingScroll() {
-        ViewParent parent = getParent();
-        while (parent != null && !(parent instanceof ScrollView)) {
-            parent = parent.getParent();
-        }
-        return (ScrollView) parent;
     }
 
     private LinearLayout firstRowBelow(int hiddenHeight) {
@@ -234,19 +227,11 @@ final class ChangelogPage extends LinearLayout implements CheckListener<Changelo
             return null;
         }
         for (LinearLayout row : this.entryRows) {
-            if (offsetTop(row, this) + row.getHeight() > hiddenHeight) {
+            if (ScrollPlace.topIn(this, row) + row.getHeight() > hiddenHeight) {
                 return row;
             }
         }
         return null;
-    }
-
-    private static int offsetTop(View view, View ancestor) {
-        int offset = 0;
-        for (View current = view; current != ancestor; current = (View) current.getParent()) {
-            offset += current.getTop();
-        }
-        return offset;
     }
 
     private void showReleases(List<ChangelogRelease> releases) {

@@ -42,7 +42,7 @@ app/hxreborn/extension/shared/patchesmenu/about/ParagraphCard$1
 app/hxreborn/extension/shared/patchesmenu/about/ParagraphStyle
 app/hxreborn/extension/shared/patchesmenu/about/PatchCatalog
 app/hxreborn/extension/shared/patchesmenu/about/PatchStatusPage
-app/hxreborn/extension/shared/patchesmenu/about/PatchStatusPage$1
+app/hxreborn/extension/shared/patchesmenu/about/PatchStatusRow
 app/hxreborn/extension/shared/patchesmenu/about/PressFeedback
 app/hxreborn/extension/shared/patchesmenu/about/SantaHatDrawable
 app/hxreborn/extension/shared/patchesmenu/about/SnowDrawable
@@ -63,6 +63,12 @@ app/hxreborn/extension/shared/patchesmenu/about/translation/TranslateControl$1
 app/hxreborn/extension/shared/patchesmenu/about/translation/TranslationServiceRow
 app/hxreborn/extension/shared/patchesmenu/about/translation/TranslationServiceRow$1
 app/hxreborn/extension/shared/patchesmenu/about/translation/TranslationState
+app/hxreborn/extension/shared/patchesmenu/motion/FoldAllIcon
+app/hxreborn/extension/shared/patchesmenu/motion/FoldListener
+app/hxreborn/extension/shared/patchesmenu/motion/FoldSpring
+app/hxreborn/extension/shared/patchesmenu/motion/FoldingView
+app/hxreborn/extension/shared/patchesmenu/motion/OpenRowShapes
+app/hxreborn/extension/shared/patchesmenu/motion/ScrollPlace
 app/hxreborn/extension/shared/patchesmenu/translation/ChangelogTranslation
 app/hxreborn/extension/shared/patchesmenu/translation/ChangelogTranslation$1
 app/hxreborn/extension/shared/patchesmenu/translation/FallbackTranslator

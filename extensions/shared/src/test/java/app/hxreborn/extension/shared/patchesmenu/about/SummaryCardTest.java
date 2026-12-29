@@ -446,6 +446,7 @@ public final class SummaryCardTest {
         NewChangeList changes = new NewChangeList(content, russian.translation,
                 new CheckResult(UpdateStatus.AVAILABLE, "1.94.0-dev.11", CHANGES, false), () -> {
                 });
+        changes.setUnfolded(true);
         FrameLayout root = new FrameLayout(activity);
         activity.setContentView(root);
         root.addView(changes);

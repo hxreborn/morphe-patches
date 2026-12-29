@@ -93,10 +93,6 @@ public final class AboutIcons {
 
     private static final String EXPAND_FILL = null;
 
-    private static final String EXPAND_ALL_STROKE = "M 7 9 L 12 4 L 17 9 M 7 15 L 12 20 L 17 15";
-
-    private static final String COLLAPSE_ALL_STROKE = "M 7 4 L 12 9 L 17 4 M 7 20 L 12 15 L 17 20";
-
     private static final String COPY_STROKE = "M 9 9 L 18 9 Q 19 9 19 10 L 19 19 Q 19 20 18 20 L 9 20 Q 8 20 8 19 L 8 "
             + "10 Q 8 9 9 9 Z M 16 6 L 16 5 Q 16 4 15 4 L 6 4 Q 5 4 5 5 L 5 15 Q 5 16 6 16 L 8 16";
 
@@ -198,14 +194,6 @@ public final class AboutIcons {
 
     static Drawable expand(int color) {
         return new PathIcon(color, EXPAND_STROKE, EXPAND_FILL, false);
-    }
-
-    static Drawable expandAll(int color) {
-        return new PathIcon(color, EXPAND_ALL_STROKE, null, false);
-    }
-
-    static Drawable collapseAll(int color) {
-        return new PathIcon(color, COLLAPSE_ALL_STROKE, null, false);
     }
 
     static Drawable copy(int color) {
