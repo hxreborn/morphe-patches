@@ -74,4 +74,5 @@
   <string name="hx_patch_description_show_offer_counts">Shows the new and used offer counts in the product overview.</string>
   <string name="hx_patch_name_unlock_price_increase_tracking">Unlock price increase tracking</string>
   <string name="hx_patch_description_unlock_price_increase_tracking">Adds the rise option when creating or editing a price watch.</string>
+  <string name="hx_patch_risk_multiple_accounts">Several logins together track more products than one free account may. Keepa may set a limit</string>
 </resources>

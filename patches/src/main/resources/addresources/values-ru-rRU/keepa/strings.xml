@@ -74,4 +74,5 @@
   <string name="hx_patch_description_show_offer_counts">Показывает число новых и б/у предложений в обзоре товара.</string>
   <string name="hx_patch_name_unlock_price_increase_tracking">Отслеживание роста цены</string>
   <string name="hx_patch_description_unlock_price_increase_tracking">Добавляет вариант роста цены при создании и изменении отслеживания.</string>
+  <string name="hx_patch_risk_multiple_accounts">Несколько аккаунтов вместе отслеживают больше товаров, чем разрешено одному бесплатному. Keepa может ввести ограничение</string>
 </resources>

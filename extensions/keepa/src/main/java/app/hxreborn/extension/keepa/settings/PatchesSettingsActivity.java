@@ -91,11 +91,13 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
         LinearLayout tracking = cards.card(SettingSection.TRACKING);
         if (AppliedPatches.isApplied(AppliedPatches.MULTIPLE_ACCOUNTS)) {
-            addScreenRow(tracking, "hx_keepa_ic_accounts", text("hx_keepa_menu_accounts", "Accounts"),
+            addScreenRow(tracking, "hx_keepa_ic_accounts", AppliedPatches.MULTIPLE_ACCOUNTS,
+                    text("hx_keepa_menu_accounts", "Accounts"),
                     text("hx_keepa_menu_accounts_description", "Manages Keepa accounts"), ACCOUNTS_ACTIVITY);
         }
         if (AppliedPatches.isApplied(AppliedPatches.WISHLIST_SYNC)) {
-            addScreenRow(tracking, "hx_keepa_ic_wishlist", text("hx_keepa_menu_wishlist", "Amazon wishlist"),
+            addScreenRow(tracking, "hx_keepa_ic_wishlist", AppliedPatches.WISHLIST_SYNC,
+                    text("hx_keepa_menu_wishlist", "Amazon wishlist"),
                     text("hx_keepa_menu_wishlist_description", "Tracks the products on a wishlist"), WISHLIST_ACTIVITY);
         }
         for (PatchToggle toggle : PatchToggle.values()) {
@@ -104,8 +106,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         return createSectionedContent(cards.sections(), this::confirmReset);
     }
 
-    private void addScreenRow(LinearLayout card, String icon, String title, String description, String activity) {
-        rows().pageRow(card, icon, title, description, () -> openScreen(activity));
+    private void addScreenRow(LinearLayout card, String icon, String patchKey, String title, String description,
+            String activity) {
+        rows().patchPageRow(card, icon, AppliedPatches.name(patchKey), title, description, () -> openScreen(activity));
     }
 
     private void openScreen(String activity) {

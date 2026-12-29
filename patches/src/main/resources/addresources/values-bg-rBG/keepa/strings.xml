@@ -74,4 +74,5 @@
   <string name="hx_patch_description_show_offer_counts">Показва броя на новите и използваните оферти в прегледа на продукта.</string>
   <string name="hx_patch_name_unlock_price_increase_tracking">Известия за поскъпване</string>
   <string name="hx_patch_description_unlock_price_increase_tracking">Добавя опция за поскъпване при създаване или редактиране на ценово известие.</string>
+  <string name="hx_patch_risk_multiple_accounts">Няколко акаунта заедно следят повече продукти, отколкото позволява един безплатен. Keepa може да постави ограничение</string>
 </resources>
