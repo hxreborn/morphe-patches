@@ -59,9 +59,9 @@ public final class PatchSettings {
             AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.UNLIMITED_RAMPUP_TIME, AMOLED_DARK_THEME_KEY,
             HIDE_QUESTS_KEY, HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY);
 
-    private static final Set<String> OFF_BY_DEFAULT = new HashSet<>(
-            Arrays.asList(AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.UNLIMITED_RAMPUP_TIME, HIDE_QUESTS_KEY,
-                    HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY));
+    private static final Set<String> OFF_BY_DEFAULT = new HashSet<>(Arrays.asList(AppliedPatches.ENABLE_DEBUG_MODE,
+            AppliedPatches.MUTE_CHARACTER_VOICES, AppliedPatches.UNLIMITED_RAMPUP_TIME, HIDE_QUESTS_KEY,
+            HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY));
 
     private static final int UNLIMITED_RAMPUP_SECONDS = 3600;
 

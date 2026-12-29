@@ -378,7 +378,12 @@ public final class PatchSettingsTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
-    public void mutesCharacterVoiceByDefault() {
+    public void keepsCharacterVoiceUntilSwitchIsTurnedOn() {
+        playCharacterVoice();
+
+        assertFalse(PatchSettings.isVoiceVolumeChanged());
+
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
         playCharacterVoice();
 
         assertVoiceVolume(SILENT);
@@ -388,6 +393,7 @@ public final class PatchSettingsTest {
     @Config(shadows = EveryPatchApplied.class)
     public void restoresVolumeForLanguageVoiceAfterMutedOne() {
         // given
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
         playCharacterVoice();
 
         // when
@@ -401,6 +407,7 @@ public final class PatchSettingsTest {
     @Config(shadows = EveryPatchApplied.class)
     public void restoresVolumeForCharacterVoiceOnceSwitchIsOff() {
         // given
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
         playCharacterVoice();
         storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, false);
 
@@ -414,6 +421,8 @@ public final class PatchSettingsTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void leavesVolumeAloneBeforeFirstMutedVoice() {
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
+
         PatchSettings.onVoiceStart();
 
         assertFalse(PatchSettings.isVoiceVolumeChanged());
@@ -473,7 +482,7 @@ public final class PatchSettingsTest {
         storeEnabled(AppliedPatches.PREVENT_SCREENSHOT_DETECTION, false);
         storeEnabled(AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, false);
         storeEnabled(AppliedPatches.LINEAR_LESSON_PROGRESS, false);
-        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, false);
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
         storeEnabled(AppliedPatches.UNLIMITED_RAMPUP_TIME, true);
         storeEnabled(AppliedPatches.DISABLE_TRACKING, false);
@@ -486,13 +495,13 @@ public final class PatchSettingsTest {
         // then
         for (String key : new String[] { AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
                 AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.DISABLE_TRACKING,
-                AppliedPatches.LINEAR_LESSON_PROGRESS, AppliedPatches.MUTE_CHARACTER_VOICES,
-                AppliedPatches.PREVENT_SCREENSHOT_DETECTION, AppliedPatches.SHOW_KEYBOARD_BUTTON,
-                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES,
-                PatchSettings.AMOLED_DARK_THEME_KEY }) {
+                AppliedPatches.LINEAR_LESSON_PROGRESS, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
+                AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
+                AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, PatchSettings.AMOLED_DARK_THEME_KEY }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));
         }
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));
+        assertFalse(PatchSettings.isEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true));
         assertFalse(PatchSettings.isEnabled(AppliedPatches.UNLIMITED_RAMPUP_TIME, true));
     }
 
