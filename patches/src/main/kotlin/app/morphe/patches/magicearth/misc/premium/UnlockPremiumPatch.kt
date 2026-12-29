@@ -23,13 +23,25 @@ internal val STORE_SUBSCRIPTION_COPY_WITH_MASK =
     ("ffffffffffffffffffffffffffffffff1f0000ffffffffffffffffffffffffff" +
         "000000fcffffffffffffffffffffffff").hexToByteArray()
 
+internal val STORE_SUBSCRIPTION_COPY_WITH_DART_3_14 =
+    ("a30f40f9a7831ef87f00166b61000054233042b863801c8ba3031ff8" +
+        "bf00166ba1000054257040b8a5801c8be10305aa02000014e10305aaa1831ff8").hexToByteArray()
+
+internal val STORE_SUBSCRIPTION_COPY_WITH_DART_3_14_MASK = ByteArray(STORE_SUBSCRIPTION_COPY_WITH_DART_3_14.size) { -1 }
+
 internal val LOAD_TRUE = "c4820091".hexToByteArray()
+
+internal val LOAD_TRUE_DART_3_14 = "c1820091".hexToByteArray()
 
 internal val BRANCH_PAST_DEFAULT = "06000014".hexToByteArray()
 
 private const val IS_ACTIVE_NULL_CHECK_OFFSET = 12
 
 private const val IS_ACTIVE_BRANCH_OFFSET = 16
+
+private const val IS_ACTIVE_NULL_CHECK_OFFSET_DART_3_14 = 28
+
+private const val IS_ACTIVE_BRANCH_OFFSET_DART_3_14 = 32
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -43,15 +55,22 @@ val unlockPremiumPatch = patch(
     execute {
         val library = dartAotLibrary()
 
-        if (!library.replaceMasked(
-                STORE_SUBSCRIPTION_COPY_WITH,
-                STORE_SUBSCRIPTION_COPY_WITH_MASK,
-                mapOf(
-                    IS_ACTIVE_NULL_CHECK_OFFSET to LOAD_TRUE,
-                    IS_ACTIVE_BRANCH_OFFSET to BRANCH_PAST_DEFAULT,
-                ),
-            )
-        ) {
+        val replaced = library.replaceMasked(
+            STORE_SUBSCRIPTION_COPY_WITH,
+            STORE_SUBSCRIPTION_COPY_WITH_MASK,
+            mapOf(
+                IS_ACTIVE_NULL_CHECK_OFFSET to LOAD_TRUE,
+                IS_ACTIVE_BRANCH_OFFSET to BRANCH_PAST_DEFAULT,
+            ),
+        ) || library.replaceMasked(
+            STORE_SUBSCRIPTION_COPY_WITH_DART_3_14,
+            STORE_SUBSCRIPTION_COPY_WITH_DART_3_14_MASK,
+            mapOf(
+                IS_ACTIVE_NULL_CHECK_OFFSET_DART_3_14 to LOAD_TRUE_DART_3_14,
+                IS_ACTIVE_BRANCH_OFFSET_DART_3_14 to BRANCH_PAST_DEFAULT,
+            ),
+        )
+        if (!replaced) {
             throw PatchException("Could not find the store subscription state in $DART_AOT_LIBRARY")
         }
     }
