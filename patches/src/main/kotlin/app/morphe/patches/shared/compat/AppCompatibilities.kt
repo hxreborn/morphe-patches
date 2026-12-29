@@ -74,7 +74,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "ae23b6062bfe3fea5e0372c58ee809e0ee3eb3b356350cfaa2734dd6742c15b9",
         ),
-        targets = listOf(AppTarget(version = "1.28.2", versionCode = 1140, minSdk = 26)),
+        targets = listOf(
+            AppTarget(version = "1.28.2", versionCode = 1140, minSdk = 26),
+            AppTarget(version = "1.29.1", versionCode = 1177, minSdk = 26),
+        ),
     )
 
     val ALIEXPRESS = Compatibility(
