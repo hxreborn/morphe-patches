@@ -52,7 +52,7 @@ public final class DashServer implements Runnable {
 
     private static final int WORKERS = 8;
 
-    private static final int QUEUED_REQUESTS = 16;
+    private static final int QUEUED_REQUESTS = 64;
 
     private static final int SOCKET_TIMEOUT_MS = 30000;
 
