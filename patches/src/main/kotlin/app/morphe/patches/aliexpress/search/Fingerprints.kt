@@ -11,11 +11,21 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
+private object HomeFloorParserFingerprint : Fingerprint(
+    name = "<init>",
+    parameters = listOf("Landroid/", "["),
+    filters = listOf(
+        string("default"),
+        opcode(Opcode.MONITOR_ENTER),
+    ),
+)
+
 internal object HomeFloorListFingerprint : Fingerprint(
-    parameters = listOf(),
+    classFingerprint = HomeFloorParserFingerprint,
     filters = listOf(
         methodCall(
             smali = "Lcom/taobao/android/ultron/datamodel/imp/ParseModule;->" +
