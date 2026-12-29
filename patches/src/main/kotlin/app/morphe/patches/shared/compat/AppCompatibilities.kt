@@ -1866,7 +1866,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "58d881e0c06db0d715cee5c281c84ccb571fc3a109ce5f05b796154c76c0748a",
         ),
-        targets = listOf(AppTarget(version = "3.1.0", versionCode = 118, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "3.1.0", versionCode = 118, minSdk = 24),
+            AppTarget(version = "3.2.0", versionCode = 120, minSdk = 24),
+        ),
     )
 
     val NOTEIN = Compatibility(
