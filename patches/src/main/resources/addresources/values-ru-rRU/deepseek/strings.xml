@@ -304,4 +304,10 @@
   <string name="hx_deepseek_section_summary_storage">Статистика, копии, кэш картинок</string>
   <string name="hx_deepseek_section_summary_accounts">Сохранённые входы, локальный API</string>
   <string name="hx_deepseek_section_summary_updates">Блокировка запросов обновления</string>
+    <string name="hx_deepseek_copy_markdown">Копировать как Markdown</string>
+    <string name="hx_deepseek_message_details">Подробности</string>
+    <string name="hx_deepseek_copy_reasoning">Копировать размышления</string>
+    <string name="hx_deepseek_save_chat">Сохранить чат</string>
+    <string name="hx_deepseek_section_root_checks_privacy">Приватность</string>
+    <string name="hx_deepseek_section_root_checks_summary_privacy">Проверка root, трекинг и обучение</string>
 </resources>
