@@ -127,13 +127,27 @@ public final class MenuLanguage {
         if (libraryLanguage != AppLanguage.DEFAULT) {
             select(libraryLanguage.getLocale());
         }
+        dropLoadedTranslations(application);
         Locale language = selected();
         if (!Locale.ROOT.equals(language)) {
-            Configuration configuration = new Configuration(application.getResources().getConfiguration());
-            configuration.setLocale(language);
-            Utils.setContext(application.createConfigurationContext(configuration));
+            Utils.setContext(contextIn(application, language));
             ResourceUtils.useActivityContextIfAvailable = false;
         }
+    }
+
+    private static void dropLoadedTranslations(Context application) {
+        boolean usesActivityContext = ResourceUtils.useActivityContextIfAvailable;
+        ResourceUtils.useActivityContextIfAvailable = false;
+        Utils.setContext(contextIn(application, Locale.ROOT));
+        ResourceUtils.hasTranslations();
+        Utils.setContext(application);
+        ResourceUtils.useActivityContextIfAvailable = usesActivityContext;
+    }
+
+    private static Context contextIn(Context application, Locale language) {
+        Configuration configuration = new Configuration(application.getResources().getConfiguration());
+        configuration.setLocale(language);
+        return application.createConfigurationContext(configuration);
     }
 
     public static RestartSetting restartSetting(Context context, SettingsMenu menu) {
