@@ -345,16 +345,6 @@ Click the button below, or manually add this repo URL to Morphe Manager: https:/
 
 Manager needs Android 8.0 or later. Turn on **Pre-release patches** for this source to get early builds.
 
-### Check a download
-
-GitHub builds every release from the public source and signs a record of it. To check a bundle:
-
-```bash
-gh attestation verify patches-<version>.mpp --repo hxreborn/morphe-patches
-```
-
-This proves that this repository's release workflow made the file. It doesn't prove that the code is harmless, but the source is public for anyone to read.
-
 &nbsp;
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/building.png" height="48" align="absmiddle" alt="Building"> Building
 
