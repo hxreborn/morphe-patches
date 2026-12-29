@@ -8,6 +8,7 @@
 package app.morphe.patches.protonvpn.misc.connection
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
@@ -82,4 +83,22 @@ internal object NotificationReceiverFingerprint : Fingerprint(
         ),
         string(SMART_PROTOCOL_ACTION),
     ),
+)
+
+internal object SaveVpnStateFingerprint : Fingerprint(
+    filters = listOf(
+        string("VpnStateMonitor.VPN_STATE_NAME"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/String;", location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;"),
+            returnType = "V",
+            location = MatchAfterImmediately(),
+        ),
+    ),
+)
+
+internal object LogoutTriggerFingerprint : Fingerprint(
+    name = "<clinit>",
+    filters = listOf(string("log out")),
 )

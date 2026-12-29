@@ -19,10 +19,12 @@ import app.morphe.patches.shared.misc.extension.protonVpnConnectionExtensionPatc
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val VPN_CONNECTION = "Lapp/hxreborn/extension/protonvpn/connection/VpnConnection;"
+internal const val VPN_STATE = "Lcom/protonvpn/android/vpn/VpnState\$"
 private const val CONNECT_WITHOUT_DELEGATE_PARAMETERS = 2
 
 private fun backgroundDelegateRead(method: MutableMethod, call: InstructionMatch, managerType: String): String? {
@@ -49,6 +51,20 @@ internal fun hookNotificationReceiver(onReceive: String) {
     val afterInjection = receiver.instructionMatches.first().index + 1
     receiver.method.addInstructions(afterInjection, "invoke-static { p0, p1, p2 }, $onReceive")
 }
+
+internal fun hookVpnState(onState: String) = SaveVpnStateFingerprint.match().run {
+    val (_, nameRead, saveCall) = instructionMatches
+    val state = nameRead.getInstruction<TwoRegisterInstruction>().registerB
+    method.addInstructions(saveCall.index + 1, "invoke-static { v$state }, $onState")
+}
+
+internal fun disconnectTriggerType() = LogoutTriggerFingerprint.classDef.run {
+    superclass ?: throw PatchException("The logout trigger $type has no superclass")
+}
+
+internal fun hookUserDisconnect(onUserDisconnect: String) =
+    connectionDisconnectFingerprint(disconnectTriggerType()).method
+        .addInstructions(0, "invoke-static { }, $onUserDisconnect")
 
 internal val vpnConnectionPatch = patch {
     dependsOn(protonVpnConnectionExtensionPatch)
