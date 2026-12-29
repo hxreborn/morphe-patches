@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.118.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1008 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.118.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1008 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -234,7 +234,7 @@
 
 **Supported versions:**
 
-| 7.5.4 | 7.5.6 |
+| 7.5.6 | 7.5.10 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -416,7 +416,7 @@
 
 **Supported versions:**
 
-| 26.45.08 | 26.49.03 |
+| 26.49.03 | 26.51.02 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -463,7 +463,7 @@
 
 **Supported versions:**
 
-| 8.12.1 | 8.13.0 |
+| 8.13.0 | 8.14.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -950,7 +950,7 @@
 
 **Supported versions:**
 
-| 9.18.0 | 9.20.0 |
+| 9.20.0 | 9.24.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1496,7 +1496,7 @@
 
 **Supported versions:**
 
-| 2.95 | 3.01 |
+| 3.01 | 3.06 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1576,7 +1576,7 @@
 
 **Supported versions:**
 
-| 4.3.68 | 4.3.69 |
+| 4.3.69 | 4.3.70 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1643,7 +1643,7 @@
 
 **Supported versions:**
 
-| 7.20.0 | 7.21.0 |
+| 7.21.0 | 7.21.1 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2109,7 +2109,7 @@
 
 **Supported versions:**
 
-| 1.2.6 | 1.3.0 |
+| 1.3.0 | 1.3.1 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2316,7 +2316,7 @@
 
 **Supported versions:**
 
-| 7.1.26.42.F9918E5E.7B9203C7B | 7.1.26.47.015A35DD.EB1E568B5 |
+| 7.1.26.47.015A35DD.EB1E568B5 | 7.1.26.51.D5F62698.A7C6B3389 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2494,7 +2494,7 @@
 
 **Supported versions:**
 
-| 10.7 | 10.8 |
+| 10.8 | 🧪&nbsp;11.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2502,7 +2502,7 @@
 | <a id="moon-reader-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/moonreader/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data and the Google Mobile Ads SDK from starting at launch. |
 | <a id="moon-reader-fix-transparent-menu-bars"></a>[**Fix transparent menu bars**](patches/src/main/kotlin/app/morphe/patches/moonreader/misc/menubars/FixTransparentMenuBarsPatch.kt) | Keeps the menu bars and their icons visible when you return to an open book after Android ended the app in the background. |
 | <a id="moon-reader-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/moonreader/ads/HideAdsPatch.kt) | Hides full-screen ads and the Remove ads button in the side menu. |
-| <a id="moon-reader-unlock-pro"></a>[**Unlock pro**](patches/src/main/kotlin/app/morphe/patches/moonreader/misc/premium/UnlockProPatch.kt) | Unlocks Pro features, including PDF annotations and form filling, WebDAV and FTP sync, text-to-speech controls, the home screen widget and extra toolbar and shelf options. On a mount install, the home screen widget is not available. |
+| <a id="moon-reader-unlock-pro"></a>[**Unlock pro**](patches/src/main/kotlin/app/morphe/patches/moonreader/misc/premium/UnlockProPatch.kt) | Unlocks Pro features, including PDF annotations and form filling, WebDAV and FTP sync, text-to-speech controls, the home screen widget and extra toolbar and shelf options. The home screen widget needs version 10.8 and is not available on a mount install. |
 
 ---
 
@@ -2578,7 +2578,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.2.7 | 3.2.8 |
+| 3.2.8 | 3.2.9 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2850,8 +2850,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.1.0 |
-| :---: |
+| 3.1.0 | 3.2.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2948,7 +2948,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.0.1 | 3.1.0 |
+| 3.1.0 | 3.2.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3270,7 +3270,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 13.6.0 | 13.7.0 |
+| 13.7.0 | 13.8.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3307,7 +3307,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.811.267 | 1.823.268 |
+| 1.823.268 | 1.842.271 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3343,14 +3343,14 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.9.3 | 3.9.4 |
+| 3.9.4 | 3.9.5 |
 | :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="pixlr-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/pixlr/misc/tracking/DisableTrackingPatch.kt) | Disables Firebase Analytics, Singular, Facebook App Events, Crashlytics and the app's own usage events. |
 | <a id="pixlr-hide-home-sections"></a>[**Hide home sections**](patches/src/main/kotlin/app/morphe/patches/pixlr/layout/home/HideHomeSectionsPatch.kt) | Hides the selected sections from the home screen.<br><sub>Options: Hide featured carousel, Hide AI Create, Hide AI Tools, +1 more</sub> |
-| <a id="pixlr-keep-doodle-dots"></a>[**Keep Doodle dots**](patches/src/main/kotlin/app/morphe/patches/pixlr/misc/doodle/KeepDoodleDotsPatch.kt) | Keeps dots and short taps made with the Doodle brush in the picture. |
+| <a id="pixlr-keep-doodle-dots"></a>**Keep Doodle dots** | Keeps dots and short taps made with the Doodle brush in the picture. |
 | <a id="pixlr-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/pixlr/ads/RemoveAdsPatch.kt) | Removes ads and the advertising consent prompt. |
 | <a id="pixlr-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/pixlr/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium stickers and effects. Removes ads, subscription screens, the daily save limit and the video watermark. AI tools need account credits. |
 
@@ -3594,7 +3594,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.12.13 | 7.12.14 |
+| 7.12.14 | 7.12.16 |
 | :---: | :---: |
 
 | Patch | Details |

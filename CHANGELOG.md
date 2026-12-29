@@ -1,3 +1,25 @@
+## [1.118.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.2...v1.118.0-dev.3) (2026-12-29)
+
+### Updated App Support
+
+* **AnyTracker:** add support for `7.5.10` ([033b91c](https://github.com/hxreborn/morphe-patches/commit/033b91c2b3e3d8c634cf9807d372f0b70c270b75))
+* **Audible:** add support for `26.51.02` ([35dcd3d](https://github.com/hxreborn/morphe-patches/commit/35dcd3d08d9273be90fdda7bee403983780a135b))
+* **Audiomack:** add support for `8.14.0` ([5bf9373](https://github.com/hxreborn/morphe-patches/commit/5bf9373eae59aa201f7337675f0accb53fe5a678))
+* **ClassDojo:** add support for `9.24.0` ([51e94e1](https://github.com/hxreborn/morphe-patches/commit/51e94e1dc5a2e944e0a5add887e09d78a4fd0f81))
+* **Fast STL Viewer:** add support for `3.06` ([720e7f4](https://github.com/hxreborn/morphe-patches/commit/720e7f411ad5ab5f7afdc62145599f9745fd471d))
+* **Flipboard:** add support for `4.3.70` ([b14af17](https://github.com/hxreborn/morphe-patches/commit/b14af17d553ea0deadd55049bac32099d8fae60d))
+* **Freedom:** add support for `7.21.1` ([ce19c93](https://github.com/hxreborn/morphe-patches/commit/ce19c9327b73cad1028f3fea0bb6f1f946ac39c4))
+* **Jujo:** add support for `1.3.1` ([332c604](https://github.com/hxreborn/morphe-patches/commit/332c604cc7f02697076ee3bc21cc6e6d7e989ec3))
+* **Magic Earth:** add support for `7.1.26.51.D5F62698.A7C6B3389` ([6ed5548](https://github.com/hxreborn/morphe-patches/commit/6ed5548461add8074c2cce8be73558e12b18e39c))
+* **Moon+ Reader:** add support for `11.0` ([d25fe3b](https://github.com/hxreborn/morphe-patches/commit/d25fe3b8cdf2607c45c80f4182ff455076c244b4))
+* **MuscleWiki:** add support for `3.2.9` ([f4d8546](https://github.com/hxreborn/morphe-patches/commit/f4d8546e3522f132c4ebede1be8eeea7264ae18d))
+* **NetworkFlow:** add support for `3.2.0` ([e6d0ebc](https://github.com/hxreborn/morphe-patches/commit/e6d0ebc5d3c6b595a14ae38c0c007a3880ee400f))
+* **one sec:** add support for `3.2.0` ([d954a11](https://github.com/hxreborn/morphe-patches/commit/d954a1168136cc4f2c5c7a2cf4b86a1a6488b036))
+* **Period Tracker and Calendar:** add support for `13.8.0` ([8a683da](https://github.com/hxreborn/morphe-patches/commit/8a683da96f68a1ffbc281da1144aedbaa6fc6706))
+* **Photo Editor Pro:** add support for `1.842.271` ([31b9238](https://github.com/hxreborn/morphe-patches/commit/31b9238fa66a6a75d198c749925bfc2250681cfc))
+* **Pixlr:** add support for `3.9.5` ([2659fcf](https://github.com/hxreborn/morphe-patches/commit/2659fcf462d82add9ab7c41622b2cb404071c6fa))
+* **Proton Mail:** add support for `7.12.16` ([590092c](https://github.com/hxreborn/morphe-patches/commit/590092c92f28e8dfd0a9be541a940b14b13b51bc))
+
 ## [1.118.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.1...v1.118.0-dev.2) (2026-12-29)
 
 ### New Features
