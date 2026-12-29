@@ -92,9 +92,9 @@ public class BackNavigationTest {
 
     @Test
     public void lowServerLimitIsRaisedForRaisedPagesOnly() {
-        Assert.assertEquals(BackNavigation.MIN_PAGES_PER_TYPE, BackNavigation.pagesPerServer(1, PRODUCT_PAGE));
-        Assert.assertEquals(20, BackNavigation.pagesPerServer(20, PRODUCT_PAGE));
-        Assert.assertEquals(1, BackNavigation.pagesPerServer(1, OTHER_PAGE));
+        Assert.assertEquals(BackNavigation.MIN_PAGES_PER_TYPE, BackNavigation.serverPagesPerType(1, PRODUCT_PAGE));
+        Assert.assertEquals(20, BackNavigation.serverPagesPerType(20, PRODUCT_PAGE));
+        Assert.assertEquals(1, BackNavigation.serverPagesPerType(1, OTHER_PAGE));
     }
 
     @Test
@@ -104,7 +104,7 @@ public class BackNavigationTest {
         Assert.assertEquals(1, BackNavigation.reachablePages(1, this.activity));
         Assert.assertEquals(2, BackNavigation.pagesPerType(2));
         Assert.assertEquals(4, BackNavigation.pagesInTotal(4));
-        Assert.assertEquals(1, BackNavigation.pagesPerServer(1, PRODUCT_PAGE));
+        Assert.assertEquals(1, BackNavigation.serverPagesPerType(1, PRODUCT_PAGE));
     }
 
     @Implements(value = AppliedPatches.class, isInAndroidSdk = false)

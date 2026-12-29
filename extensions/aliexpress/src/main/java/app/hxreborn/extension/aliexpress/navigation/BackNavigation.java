@@ -46,7 +46,7 @@ public final class BackNavigation {
         return PatchSettings.fixBackNavigation() ? Math.max(hostLimit, minimum) : hostLimit;
     }
 
-    public static int pagesPerServer(int serverLimit, String activityName) {
+    public static int serverPagesPerType(int serverLimit, String activityName) {
         return hasRaisedLimit(activityName) ? pagesPerType(serverLimit) : serverLimit;
     }
 

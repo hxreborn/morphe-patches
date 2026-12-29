@@ -83,7 +83,7 @@ val fixBackNavigationPatch: Patch = patch(
             ServerPageLimitFingerprint.instructionMatches.single().index + 1,
             """
                 iget-object p0, p0, $SERVER_PAGE_LIMIT->name:Ljava/lang/String;
-                invoke-static { v0, p0 }, $BACK_NAVIGATION_CLASS->pagesPerServer(ILjava/lang/String;)I
+                invoke-static { v0, p0 }, $BACK_NAVIGATION_CLASS->serverPagesPerType(ILjava/lang/String;)I
                 move-result v0
             """,
         )
