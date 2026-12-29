@@ -18,6 +18,7 @@ import app.morphe.patcher.util.getReference
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.value.StringEncodedValue
 
 private const val FULL_AVATAR_KEY = "allow_show_full_icon_in_profile"
@@ -83,9 +84,55 @@ internal fun copyAvailabilityFingerprint(copyDisabledConstant: FieldReference) =
     ),
 )
 
-internal fun privacyChatSettingReadFingerprint(actionBuilderClass: String) = Fingerprint(
-    definingClass = actionBuilderClass,
+private val privacyChatSettingRead = methodCall(
+    definingClass = IMO_SETTINGS_DELEGATE,
+    name = "enableSecretPrivacyChat",
+    returnType = "Z",
+)
+
+private val privacyChatSettingResult = listOf(
+    privacyChatSettingRead,
+    opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+)
+
+internal fun privacyChatSettingReadFingerprint(definingClass: String) = Fingerprint(
+    definingClass = definingClass,
+    filters = listOf(privacyChatSettingRead),
+)
+
+internal object MediaViewerConfigFingerprint : Fingerprint(
+    returnType = "Lcom/imo/android/media/viewer/data/MediaViewerFeatureConfig;",
+    parameters = emptyList(),
+    filters = privacyChatSettingResult,
+)
+
+private const val PRIVACY_CHECK_DISTANCE = 10
+
+internal object FilePrivacyCheckFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
     filters = listOf(
-        methodCall(definingClass = IMO_SETTINGS_DELEGATE, name = "enableSecretPrivacyChat", returnType = "Z"),
+        privacyChatSettingRead,
+        methodCall(
+            returnType = "Z",
+            parameters = listOf("L"),
+            opcode = Opcode.INVOKE_STATIC,
+            location = MatchAfterWithin(PRIVACY_CHECK_DISTANCE),
+        ),
+    ),
+)
+
+internal fun privacyMessageCheckFingerprint(privacyMessageCheck: MethodReference) = Fingerprint(
+    filters = privacyChatSettingResult +
+        methodCall(privacyMessageCheck, MatchAfterWithin(PRIVACY_CHECK_DISTANCE)),
+)
+
+internal object VideoPrivacyCheckFingerprint : Fingerprint(
+    filters = privacyChatSettingResult + methodCall(
+        definingClass = "Lcom/imo/android/imoim/activities/video/data/IVideoPostTypeParam;",
+        returnType = "Z",
+        parameters = emptyList(),
+        location = MatchAfterWithin(PRIVACY_CHECK_DISTANCE),
     ),
 )
