@@ -101,6 +101,8 @@ public final class PatchSettings {
 
     public static final String SAVE_CHAT_AS_MARKDOWN = "save_chat_as_markdown";
 
+    public static final String CONTINUE_IN_NEW_CHAT = "continue_in_new_chat";
+
     public static final String CHAT_WALLPAPER = "chat_wallpaper";
 
     public static final String CHAT_WALLPAPER_PICTURE = "chat_wallpaper_picture";
@@ -165,7 +167,8 @@ public final class PatchSettings {
         Context application = context.getApplicationContext();
         applicationContext = (application != null) ? application : context;
         if (AppliedPatches.isApplied(AppliedPatches.MESSAGE_DETAILS)
-                || AppliedPatches.isApplied(AppliedPatches.SAVE_CHAT_AS_MARKDOWN)) {
+                || AppliedPatches.isApplied(AppliedPatches.SAVE_CHAT_AS_MARKDOWN)
+                || AppliedPatches.isApplied(AppliedPatches.CONTINUE_IN_NEW_CHAT)) {
             ForegroundActivity.register(applicationContext);
         }
     }
@@ -340,6 +343,10 @@ public final class PatchSettings {
 
     public static boolean saveChatAsMarkdown() {
         return AppliedPatches.isApplied(AppliedPatches.SAVE_CHAT_AS_MARKDOWN) && isEnabled(SAVE_CHAT_AS_MARKDOWN);
+    }
+
+    public static boolean continueInNewChat() {
+        return AppliedPatches.isApplied(AppliedPatches.CONTINUE_IN_NEW_CHAT) && isEnabled(CONTINUE_IN_NEW_CHAT);
     }
 
     public static boolean chatWallpaper() {

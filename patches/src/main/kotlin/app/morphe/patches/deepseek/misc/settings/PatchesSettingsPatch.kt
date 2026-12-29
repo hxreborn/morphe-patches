@@ -122,6 +122,7 @@ internal val patchesSettingsPatch = patch {
                         "hx_deepseek_ic_code.xml",
                         "hx_deepseek_ic_attachment_off.xml",
                         "hx_deepseek_ic_continue.xml",
+                        "hx_deepseek_ic_continue_chat.xml",
                         "hx_deepseek_ic_accounts.xml",
                         "hx_deepseek_ic_account_add.xml",
                         "hx_deepseek_ic_account_current.xml",

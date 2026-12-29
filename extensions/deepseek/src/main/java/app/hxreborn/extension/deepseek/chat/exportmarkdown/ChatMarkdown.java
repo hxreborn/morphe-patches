@@ -28,7 +28,7 @@ import java.util.Locale;
 import java.util.TimeZone;
 import java.util.regex.Pattern;
 
-final class ChatMarkdown {
+public final class ChatMarkdown {
 
     static final int HEADING_MAX_CHARACTERS = 80;
 
@@ -50,6 +50,8 @@ final class ChatMarkdown {
 
     private static final String FILE_STAMP_PATTERN = "yyyyMMdd-HHmmss";
 
+    private static final String FILE_EXTENSION = ".md";
+
     private static final Pattern UNSAFE_FILE_CHARACTERS = Pattern.compile("[\\\\/:*?\"<>|\\p{Cntrl}]");
 
     private static final Pattern LEADING_MARKS = Pattern.compile("^[#\\s]+");
@@ -62,8 +64,12 @@ final class ChatMarkdown {
     }
 
     static String format(List<ExportedMessage> messages, String exported) {
+        return format(heading(messages), messages, exported);
+    }
+
+    public static String format(String heading, List<ExportedMessage> messages, String exported) {
         StringBuilder markdown = new StringBuilder();
-        markdown.append("# ").append(heading(messages)).append("\n\nExported ").append(exported).append('\n');
+        markdown.append("# ").append(heading).append("\n\nExported ").append(exported).append('\n');
         for (ExportedMessage message : messages) {
             String body = body(message);
             if (body.isEmpty()) {
@@ -76,7 +82,7 @@ final class ChatMarkdown {
         return markdown.toString();
     }
 
-    static String heading(List<ExportedMessage> messages) {
+    public static String heading(List<ExportedMessage> messages) {
         for (ExportedMessage message : messages) {
             if (message.fromUser && message.state != MessageState.FILTERED) {
                 String line = firstLine(message.text);
@@ -89,13 +95,17 @@ final class ChatMarkdown {
     }
 
     static String fileName(String heading, long timeMillis, TimeZone zone) {
+        return fileName(heading, timeMillis, zone, FILE_EXTENSION);
+    }
+
+    public static String fileName(String heading, long timeMillis, TimeZone zone, String extension) {
         String safe = FILE_EDGES.matcher(UNSAFE_FILE_CHARACTERS.matcher(heading).replaceAll("_")).replaceAll("");
         String limited = FILE_EDGES.matcher(limit(safe, FILE_HEADING_MAX_CHARACTERS)).replaceAll("");
         return (limited.isEmpty() ? DEFAULT_HEADING : limited) + "-" + format(FILE_STAMP_PATTERN, timeMillis, zone)
-                + ".md";
+                + extension;
     }
 
-    static String stamp(long timeMillis, TimeZone zone) {
+    public static String stamp(long timeMillis, TimeZone zone) {
         return format(STAMP_PATTERN, timeMillis, zone);
     }
 
@@ -103,7 +113,7 @@ final class ChatMarkdown {
         return markdown.getBytes(StandardCharsets.UTF_8).length <= CLIPBOARD_MAX_BYTES;
     }
 
-    private static String body(ExportedMessage message) {
+    public static String body(ExportedMessage message) {
         if (message.state == MessageState.FILTERED) {
             return FILTERED_PLACEHOLDER;
         }
@@ -124,7 +134,7 @@ final class ChatMarkdown {
         return "";
     }
 
-    private static String limit(String text, int maxCharacters) {
+    public static String limit(String text, int maxCharacters) {
         if (text.codePointCount(0, text.length()) <= maxCharacters) {
             return text;
         }

@@ -23,12 +23,12 @@ package app.hxreborn.extension.deepseek.chat.exportmarkdown;
 import java.util.ArrayList;
 import java.util.List;
 
-final class ChatSnapshot {
+public final class ChatSnapshot {
 
     private ChatSnapshot() {
     }
 
-    static List<ExportedMessage> of(Object session) {
+    public static List<ExportedMessage> of(Object session) {
         return read(HostChat.messages(session), new HostChat());
     }
 

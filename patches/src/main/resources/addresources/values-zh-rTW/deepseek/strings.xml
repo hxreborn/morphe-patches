@@ -145,6 +145,10 @@
   <string name="hx_deepseek_save_chat_too_large">內容太大無法複製，請改存成檔案</string>
   <string name="hx_patch_name_save_chat_as_markdown_file">將對話存成 Markdown 檔</string>
   <string name="hx_patch_description_save_chat_as_markdown_file">在訊息選單加入「儲存對話」</string>
+  <string name="hx_deepseek_continue_chat_empty">沒有可繼續的文字</string>
+  <string name="hx_deepseek_continue_chat_failed">無法在新對話中繼續</string>
+  <string name="hx_patch_name_continue_in_new_chat">在新對話中繼續</string>
+  <string name="hx_patch_description_continue_in_new_chat">將舊對話以檔案附加到新對話</string>
   <string name="hx_deepseek_backup_saved">已儲存對話備份</string>
   <string name="hx_deepseek_backup_none">找不到對話資料庫</string>
   <string name="hx_deepseek_backup_failed">對話備份失敗</string>

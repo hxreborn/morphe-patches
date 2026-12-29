@@ -4,4 +4,5 @@
     <string name="hx_deepseek_message_details">详情</string>
     <string name="hx_deepseek_copy_reasoning">复制推理过程</string>
     <string name="hx_deepseek_save_chat">保存对话</string>
+    <string name="hx_deepseek_continue_chat">在新对话中继续</string>
 </resources>

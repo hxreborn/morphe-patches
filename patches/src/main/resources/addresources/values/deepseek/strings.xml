@@ -149,6 +149,11 @@
   <string name="hx_deepseek_save_chat_too_large">Too large to copy. Save it as a file</string>
   <string name="hx_patch_name_save_chat_as_markdown_file">Save chat as Markdown file</string>
   <string name="hx_patch_description_save_chat_as_markdown_file">Adds Save chat to the message menu</string>
+  <string name="hx_deepseek_continue_chat">Continue in new chat</string>
+  <string name="hx_deepseek_continue_chat_empty">No text to continue from</string>
+  <string name="hx_deepseek_continue_chat_failed">Couldn\'t continue in a new chat</string>
+  <string name="hx_patch_name_continue_in_new_chat">Continue in new chat</string>
+  <string name="hx_patch_description_continue_in_new_chat">Attaches the old chat to a new one as a file</string>
   <string name="hx_deepseek_backup_saved">Chat backup saved</string>
   <string name="hx_deepseek_backup_none">No chat database found</string>
   <string name="hx_deepseek_backup_failed">Chat backup failed</string>
