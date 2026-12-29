@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.shared.patchesmenu.about;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -85,6 +86,8 @@ final class PatchStatusPage {
     private final SettingsStyle style;
 
     private final SettingsRows rows;
+
+    private final List<View> patchRows = new ArrayList<>();
 
     private final Map<View, View> descriptions = new LinkedHashMap<>();
 
@@ -159,28 +162,37 @@ final class PatchStatusPage {
     }
 
     private void keepPlace() {
-        ViewParent parent = this.descriptions.keySet().iterator().next().getParent();
+        ScrollView scroll = scrollAround(this.patchRows.get(0));
+        if (scroll == null) {
+            return;
+        }
+        View anchor = firstRowBelowTop(scroll);
+        int distance = topIn(scroll, anchor) - scroll.getScrollY();
+        scroll.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                scroll.getViewTreeObserver().removeOnPreDrawListener(this);
+                scroll.scrollTo(0, topIn(scroll, anchor) - distance);
+                return true;
+            }
+        });
+    }
+
+    private static ScrollView scrollAround(View row) {
+        ViewParent parent = row.getParent();
         while (parent != null && !(parent instanceof ScrollView)) {
             parent = parent.getParent();
         }
-        if (parent == null) {
-            return;
-        }
-        ScrollView scroll = (ScrollView) parent;
-        for (View row : this.descriptions.keySet()) {
-            int distance = topIn(scroll, row) - scroll.getScrollY();
-            if (distance >= 0) {
-                scroll.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
-                    @Override
-                    public boolean onPreDraw() {
-                        scroll.getViewTreeObserver().removeOnPreDrawListener(this);
-                        scroll.scrollTo(0, topIn(scroll, row) - distance);
-                        return true;
-                    }
-                });
-                return;
+        return (ScrollView) parent;
+    }
+
+    private View firstRowBelowTop(ScrollView scroll) {
+        for (View row : this.patchRows) {
+            if (topIn(scroll, row) >= scroll.getScrollY()) {
+                return row;
             }
         }
+        return this.patchRows.get(this.patchRows.size() - 1);
     }
 
     private static int topIn(ScrollView scroll, View row) {
@@ -196,7 +208,9 @@ final class PatchStatusPage {
         column.addView(this.rows.sectionHeader(title + " (" + entries.size() + ")"));
         LinearLayout group = this.rows.card();
         for (CatalogEntry entry : entries) {
-            this.rows.addRow(group, patchRow(entry));
+            View row = patchRow(entry);
+            this.patchRows.add(row);
+            this.rows.addRow(group, row);
         }
         column.addView(group);
     }
