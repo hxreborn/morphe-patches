@@ -24,7 +24,7 @@ internal fun skipPaywallAfterSignInFingerprint(userDataType: String) = Fingerpri
 
 internal object HomeUpsellFetchFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
-    strings = listOf("Cannot map announcement upsell ", "`setup_checklist` is missing for upsell "),
+    strings = listOf("computer_setup_checklist_homepage_widget", "`setup_checklist` is missing for upsell "),
 )
 
 internal object UpgradePlanBannerToStringFingerprint : Fingerprint(

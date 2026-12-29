@@ -14,8 +14,6 @@ import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
-internal const val MICROPHONE_TAG = "search-view-microphone-button"
-
 internal object ModelSelectorFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
@@ -33,6 +31,13 @@ internal object ModeToggleFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("L", "L", "Z", "Z", "Z", "L", "L", "L", "I"),
+)
+
+internal object HeaderVoiceModeButtonFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I", "L", "L", "L", "Z"),
+    strings = listOf("voiceBars", "voiceBarsPhase"),
 )
 
 internal object SubmitButtonStateToStringFingerprint : Fingerprint(
@@ -60,21 +65,19 @@ internal object SubmitButtonVariantEnumFingerprint : Fingerprint(
     filters = listOf(hiddenVariantName, hiddenVariantField, voiceToVoiceVariantName, voiceToVoiceVariantField),
 )
 
-private val incognitoTag = string("incognito")
-
-private fun animatedVisibilityCall() = methodCall(
-    opcode = Opcode.INVOKE_STATIC_RANGE,
-    returnType = "V",
-    parameters = listOf("Z", "L", "L", "L", "Ljava/lang/String;", "L", "L", "I", "I"),
-)
-
-private val incognitoVisibilityCall = animatedVisibilityCall()
-
-internal val microphoneVisibilityCall = animatedVisibilityCall()
-
-internal object ComposerTrailingActionsFingerprint : Fingerprint(
+internal object HomeMicrophoneButtonFingerprint : Fingerprint(
     name = "invoke",
     returnType = "Ljava/lang/Object;",
-    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;", "Ljava/lang/Object;"),
-    filters = listOf(incognitoTag, incognitoVisibilityCall, microphoneVisibilityCall),
+    filters = listOf(
+        methodCall(
+            definingClass = "Lai/perplexity/shared/designsystem/icons/outline/MicrophoneKt;",
+            name = "getMicrophone",
+        ),
+        string("icon_end_1"),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC_RANGE,
+            returnType = "V",
+            parameters = listOf("L", "L", "Z", "Ljava/lang/String;", "L", "L", "L", "I"),
+        ),
+    ),
 )
