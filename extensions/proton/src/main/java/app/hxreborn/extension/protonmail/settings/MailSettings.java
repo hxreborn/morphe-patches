@@ -31,6 +31,7 @@ import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.SettingsScreen;
 import app.hxreborn.extension.protonmail.conversation.EntireMessage;
 import app.hxreborn.extension.protonmail.conversation.MessageOrder;
+import app.hxreborn.extension.protonmail.layout.MailListParts;
 import app.hxreborn.extension.protonmail.layout.SidebarEntries;
 import app.hxreborn.extension.protonmail.listposition.ListPosition;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -180,6 +181,11 @@ public final class MailSettings implements AppSettings {
             rows.add(screen.layoutSwitchRow(PatchesIcons.BUG_REPORT, "Hide Report a problem",
                     "Hides the bug report entry in the sidebar", SidebarEntries.REPORT_A_PROBLEM,
                     RestartPolicy.REQUIRED));
+            rows.add(screen.layoutSwitchRow(PatchesIcons.VISIBILITY_OFF, "Hide Unread button",
+                    "Hides the button while its filter is off", MailListParts.UNREAD_BUTTON, RestartPolicy.LIVE));
+            rows.add(screen.layoutSwitchRow(PatchesIcons.ACCOUNT_CIRCLE, "Hide sender pictures",
+                    "Hides the picture or letter beside each message", MailListParts.SENDER_PICTURES,
+                    RestartPolicy.LIVE));
         }
     }
 
@@ -190,7 +196,7 @@ public final class MailSettings implements AppSettings {
 
     @Override
     public String layoutSummary() {
-        return "Subscription and problem report entries";
+        return "Sidebar entries, Unread button and pictures";
     }
 
     @Override

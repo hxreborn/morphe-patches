@@ -96,7 +96,7 @@ public final class PatchesSettingsRowsTest {
 
         assertEquals(SECTION_TITLES, texts.stream().filter(SECTION_TITLES::contains).toList());
         assertTrue(texts.contains("Accounts, deletion, lists and upgrades"));
-        assertTrue(texts.contains("Subscription and problem report entries"));
+        assertTrue(texts.contains("Sidebar entries, Unread button and pictures"));
         assertTrue(texts.contains("Colors, theme, switches and loading"));
         assertFalse(texts.contains("Hide upgrade promotions"));
     }
