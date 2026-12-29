@@ -313,4 +313,10 @@
   <string name="hx_deepseek_section_summary_storage">统计、备份、图片缓存</string>
   <string name="hx_deepseek_section_summary_accounts">已保存的账号、本地 API</string>
   <string name="hx_deepseek_section_summary_updates">屏蔽应用更新提示</string>
+  <string name="hx_patch_risk_lift_attachment_limits">这些限制由 DeepSeek 设定。它可能会拒收远超限制的文件</string>
+  <string name="hx_patch_risk_lift_edit_and_regenerate_limits">让你比平时更多次地修改和重新生成。到一定次数后，DeepSeek 仍可能会让你停下</string>
+  <string name="hx_patch_risk_show_expert_and_vision_models">这些模型可能还没有向你的账号开放。DeepSeek 可能会再次关闭它们</string>
+  <string name="hx_patch_risk_continue_paused_replies_automatically">自动替你点按「继续生成」，每条回复最多五次。发出的请求会比平时多</string>
+  <string name="hx_patch_risk_local_api">其他应用可以通过你的账号聊天。只把密钥交给你信任的应用</string>
+  <string name="hx_patch_risk_disable_root_checks">DeepSeek 会检测手机是否 Root。它仍可能识别出已 Root 的手机</string>
 </resources>
