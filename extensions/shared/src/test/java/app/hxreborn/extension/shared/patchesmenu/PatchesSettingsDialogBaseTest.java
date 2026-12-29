@@ -20,15 +20,12 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
-import static org.junit.Assert.assertEquals;
-
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.os.Looper;
 import android.view.View;
 import android.widget.LinearLayout;
-
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -36,6 +33,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.Shadows;
 import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowLog;
+import static org.junit.Assert.assertEquals;
 
 @RunWith(RobolectricTestRunner.class)
 public class PatchesSettingsDialogBaseTest {

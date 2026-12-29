@@ -34,13 +34,13 @@ public final class ChangelogRelease {
 
     public final List<ChangeEntry> changes;
 
-    final List<String> headingVersions;
+    public final List<String> headingVersions;
 
     public ChangelogRelease(String baseVersion, String date, boolean installed, List<ChangeEntry> changes) {
         this(baseVersion, date, installed, changes, Collections.<String>emptyList());
     }
 
-    ChangelogRelease(String baseVersion, String date, boolean installed, List<ChangeEntry> changes,
+    public ChangelogRelease(String baseVersion, String date, boolean installed, List<ChangeEntry> changes,
             List<String> headingVersions) {
         this.baseVersion = baseVersion;
         this.date = date;

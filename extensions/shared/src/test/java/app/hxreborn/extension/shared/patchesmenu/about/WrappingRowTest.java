@@ -23,7 +23,6 @@ package app.hxreborn.extension.shared.patchesmenu.about;
 import android.app.Activity;
 import android.view.View;
 import android.widget.LinearLayout;
-
 import org.assertj.core.api.Assertions;
 import org.junit.Test;
 import org.junit.runner.RunWith;

@@ -88,6 +88,8 @@ public class NoticeFileTest {
             .containsExactly(
                     "MorpheApp/morphe-patches | GPLv3 | https://github.com/MorpheApp/morphe-patches | null | "
                             + "GmsCore support and signature spoofing",
+                    "MorpheApp/morphe-manager | GPLv3 | https://github.com/MorpheApp/morphe-manager | null | "
+                            + "Changelog translation in the patches menu",
                     "hoo-dles/morphe-patches | GPLv3 | https://codeberg.org/hoodles/morphe-patches | null | "
                             + "Duolingo, iiec, Proton VPN and shared patches",
                     "Quantro100/Morphe-patches | GPLv3 | https://github.com/Quantro100/Morphe-patches | null | "

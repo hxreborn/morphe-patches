@@ -28,23 +28,19 @@ import java.util.concurrent.Executors;
 import android.content.Context;
 import android.content.pm.PackageManager;
 
-final class RepositoryFiles {
+public final class RepositoryFiles {
 
-    static final long BYTES_PER_KIBIBYTE = 1024L;
+    public static final long BYTES_PER_KIBIBYTE = 1024L;
+
+    public static final long REQUEST_DEADLINE_MS = 30_000L;
+
+    public static final Transport TRANSPORT = new HttpsTransport();
+
+    public static final CheckClock CLOCK = new DeviceClock();
 
     static final String WORKER_NAME = "hxPatchesUpdate";
 
-    static final long REQUEST_DEADLINE_MS = 30_000L;
-
-    static final Transport TRANSPORT = new HttpsTransport();
-
-    static final CheckClock CLOCK = new DeviceClock();
-
-    static final Executor BACKGROUND = Executors.newSingleThreadExecutor((task) -> {
-        Thread thread = new Thread(task, WORKER_NAME);
-        thread.setDaemon(true);
-        return thread;
-    });
+    static final Executor BACKGROUND = worker(WORKER_NAME);
 
     private static final String BASE_URL = "https://raw.githubusercontent.com/hxreborn/morphe-patches/";
 
@@ -55,6 +51,14 @@ final class RepositoryFiles {
     private static final int HTTP_TOO_MANY_REQUESTS = 429;
 
     private RepositoryFiles() {
+    }
+
+    public static Executor worker(String name) {
+        return Executors.newSingleThreadExecutor((task) -> {
+            Thread thread = new Thread(task, name);
+            thread.setDaemon(true);
+            return thread;
+        });
     }
 
     static String url(String channel, String path) {

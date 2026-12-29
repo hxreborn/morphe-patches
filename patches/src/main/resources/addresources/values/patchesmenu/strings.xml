@@ -57,6 +57,10 @@
   <string name="hx_menu_all_releases">See all releases on GitHub</string>
   <string name="hx_menu_installed">Installed</string>
   <string name="hx_menu_open_commit">Open commit on GitHub</string>
+  <string name="hx_menu_translate">Translate</string>
+  <string name="hx_menu_translating">Translating</string>
+  <string name="hx_menu_show_original">Show original</string>
+  <string name="hx_menu_translation_failed">Couldn\'t translate</string>
   <string name="hx_menu_change_new">New</string>
   <string name="hx_menu_change_fix">Fix</string>
   <string name="hx_menu_change_bump">Bump</string>
@@ -68,8 +72,12 @@
   <string name="hx_menu_field_architecture">Architecture</string>
   <string name="hx_menu_language">Language</string>
   <string name="hx_menu_language_system">System default</string>
-  <string name="hx_menu_translation_feedback">Something sounds off? %1$s</string>
-  <string name="hx_menu_translation_fix">Improve it on GitHub</string>
+  <string name="hx_menu_changelog_language">Translate changelog into</string>
+  <string name="hx_menu_automatic">Automatic</string>
+  <string name="hx_menu_search_languages">Search languages</string>
+  <string name="hx_menu_translation_service">Translate with</string>
+  <string name="hx_menu_translation_feedback">Missing your language or spotted a mistake? %1$s</string>
+  <string name="hx_menu_translation_fix">Help on GitHub</string>
   <string name="hx_menu_license">License</string>
   <string name="hx_menu_read_license">Read the license</string>
   <string name="hx_menu_terms">Terms</string>

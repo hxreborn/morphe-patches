@@ -287,13 +287,18 @@ public abstract class SettingsStyle {
 
     public ImageView appBarAction(Drawable icon, String description, Runnable action) {
         ImageView button = iconButton(icon, description, action);
+        setActionCircle(button, false);
+        return button;
+    }
+
+    public void setActionCircle(ImageView button, boolean accented) {
         GradientDrawable circle = rounded(
-                actionCircleColor(this.dark, this.screenBackground, this.cardSurface, this.primaryText),
+                accented ? this.accent
+                        : actionCircleColor(this.dark, this.screenBackground, this.cardSurface, this.primaryText),
                 BACK_TOUCH_TARGET_DP / 2);
         setIconButtonBackground(button,
                 new InsetDrawable(new RippleDrawable(ColorStateList.valueOf(this.rippleColor), circle, null),
                         dp(ACTION_CIRCLE_INSET_DP)));
-        return button;
     }
 
     public ImageView iconButton(Drawable icon, String description, Runnable action) {

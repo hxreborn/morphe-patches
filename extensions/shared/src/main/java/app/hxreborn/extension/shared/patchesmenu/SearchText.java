@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-final class SearchText {
+public final class SearchText {
 
     private static final char SOFT_HYPHEN = '-';
 
@@ -49,7 +49,7 @@ final class SearchText {
 
     private final int[] sourceIndexes;
 
-    SearchText(String source) {
+    public SearchText(String source) {
         String text = (source != null) ? source : "";
         StringBuilder folding = new StringBuilder(text.length());
         List<Integer> indexes = new ArrayList<>(text.length());
@@ -68,6 +68,15 @@ final class SearchText {
         for (int index = 0; index < this.sourceIndexes.length; index++) {
             this.sourceIndexes[index] = indexes.get(index);
         }
+    }
+
+    public boolean matches(String query) {
+        for (String word : new SearchText(query).words()) {
+            if (starts(word).isEmpty() && inside(word).isEmpty() && near(word).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     List<String> words() {

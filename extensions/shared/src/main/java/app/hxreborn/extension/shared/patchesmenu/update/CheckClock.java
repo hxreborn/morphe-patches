@@ -20,7 +20,7 @@
  */
 package app.hxreborn.extension.shared.patchesmenu.update;
 
-interface CheckClock {
+public interface CheckClock {
 
     long wallMs();
 

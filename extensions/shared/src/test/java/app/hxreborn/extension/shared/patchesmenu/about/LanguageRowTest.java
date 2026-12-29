@@ -146,7 +146,7 @@ public final class LanguageRowTest {
 
         Assertions.assertThat(dialog.getListView().getFooterViewsCount()).isOne();
         Assertions.assertThat(feedbackLine(dialog).getText().toString())
-            .isEqualTo("Something sounds off? Improve it on GitHub");
+            .isEqualTo("Missing your language or spotted a mistake? Help on GitHub");
     }
 
     @Test

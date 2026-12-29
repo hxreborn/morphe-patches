@@ -34,6 +34,8 @@ import android.widget.LinearLayout;
 import app.hxreborn.extension.shared.patchesmenu.PageRoutes;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
+import app.hxreborn.extension.shared.patchesmenu.about.translation.ChangelogLanguageRow;
+import app.hxreborn.extension.shared.patchesmenu.about.translation.TranslationServiceRow;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckResult;
 import app.hxreborn.extension.shared.patchesmenu.update.UpdateStatus;
 
@@ -80,7 +82,7 @@ final class AboutPage {
         this.content = content;
         this.style = content.host.style();
         this.rows = content.host.rows();
-        this.card = new SummaryCard(content);
+        this.card = new SummaryCard(content, ChangelogPage.translation(content));
     }
 
     static void open(AboutContent content) {
@@ -163,6 +165,12 @@ final class AboutPage {
     private View generalCard() {
         LinearLayout group = this.rows.card();
         this.rows.addRow(group, LanguageRow.create(this.content));
+        if (this.content.check.isEnabled()) {
+            LinearLayout language = ChangelogLanguageRow.create(this.content, this.card::showChosenLanguage);
+            this.card.setTextsShownListener(() -> ChangelogLanguageRow.showLanguage(this.content, language));
+            this.rows.addRow(group, language);
+            this.rows.addRow(group, TranslationServiceRow.create(this.content, this.card::showChosenLanguage));
+        }
         LinearLayout license = IconRow.create(this.content.host, AboutIcons.scale(this.style.primaryText),
                 this.content.text("hx_menu_license", LicensePage.TITLE), LicensePage.LICENSE_NAME);
         IconRow.addTrailingIcon(this.content.host, license, AboutIcons.chevron(this.style.secondaryText));

@@ -36,6 +36,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.assertj.core.api.Assertions;
+import org.junit.After;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -43,7 +44,10 @@ import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.shared.loading.LoadingIndicatorView;
+import app.hxreborn.extension.shared.patchesmenu.MenuLanguage;
 import app.hxreborn.extension.shared.patchesmenu.PathIcon;
+import app.hxreborn.extension.shared.patchesmenu.about.translation.TranslateControl;
+import app.hxreborn.extension.shared.patchesmenu.translation.ScriptedTranslation;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeType;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckResult;
@@ -59,10 +63,16 @@ public final class SummaryCardTest {
             new ChangeEntry(ChangeType.FIX, "Floating navigation bar", "Fill the strip behind the bar", null),
             new ChangeEntry(ChangeType.BUMP, null, "Pepper 8.23.01", null));
 
+    @After
+    public void forgetTheTranslationChoice() {
+        MenuLanguage.setTranslatesChangelog(AboutFixtures.activity(), false);
+    }
+
     private static SummaryCard card(String bundle, String support, String target, boolean updateCheckEnabled) {
         Activity activity = AboutFixtures.activity();
         FakeAboutHost host = AboutFixtures.host(activity, bundle);
-        return new SummaryCard(AboutFixtures.content(host, support, target, updateCheckEnabled));
+        AboutContent content = AboutFixtures.content(host, support, target, updateCheckEnabled);
+        return new SummaryCard(content, ChangelogPage.translation(content));
     }
 
     private static SummaryCard card() {
@@ -279,6 +289,9 @@ public final class SummaryCardTest {
     }
 
     private static boolean hasIndicator(View root) {
+        if (root.getVisibility() != View.VISIBLE) {
+            return false;
+        }
         if (root instanceof LoadingIndicatorView) {
             return true;
         }
@@ -295,8 +308,9 @@ public final class SummaryCardTest {
     @Test
     public void appLineShowsTheLauncherIcon() {
         Activity activity = AboutFixtures.activity();
-        SummaryCard card = new SummaryCard(AboutFixtures.content(AboutFixtures.host(activity, AboutFixtures.BUNDLE),
-                "SUPPORTED", "8.22.05", true));
+        AboutContent content = AboutFixtures.content(AboutFixtures.host(activity, AboutFixtures.BUNDLE), "SUPPORTED",
+                "8.22.05", true);
+        SummaryCard card = new SummaryCard(content, ChangelogPage.translation(content));
         Drawable launcherIcon = activity.getPackageManager().getApplicationIcon(activity.getApplicationInfo());
 
         List<Drawable> drawables = drawables(card);
@@ -310,8 +324,9 @@ public final class SummaryCardTest {
         Activity activity = AboutFixtures.activity();
         Shadows.shadowOf(activity.getApplication()).grantPermissions(Manifest.permission.INTERNET);
         StoredUpdateResult.storeUpToDate(activity, AboutFixtures.BUNDLE);
-        SummaryCard card = new SummaryCard(AboutFixtures.content(AboutFixtures.host(activity, AboutFixtures.BUNDLE),
-                "SUPPORTED", "8.22.05", true));
+        AboutContent content = AboutFixtures.content(AboutFixtures.host(activity, AboutFixtures.BUNDLE), "SUPPORTED",
+                "8.22.05", true);
+        SummaryCard card = new SummaryCard(content, ChangelogPage.translation(content));
         FrameLayout root = new FrameLayout(activity);
         activity.setContentView(root);
         root.addView(card);
@@ -347,6 +362,103 @@ public final class SummaryCardTest {
             }
         }
         return found;
+    }
+
+    private static SummaryCard cardWithNewChanges(Activity activity, ScriptedTranslation translation) {
+        AboutContent content = AboutFixtures.content(AboutFixtures.host(activity, AboutFixtures.BUNDLE), "SUPPORTED",
+                "8.22.05", true);
+        SummaryCard card = new SummaryCard(content, translation.translation);
+        card.show(new CheckResult(UpdateStatus.AVAILABLE, "1.94.0-dev.11", CHANGES, false));
+        return card;
+    }
+
+    private static void tapNewVersion(SummaryCard card) {
+        AboutFixtures.clickableWithText(card, "1.94.0-dev.11 available").performClick();
+    }
+
+    @Test
+    public void newChangesStayEnglishAndNothingIsSentUntilTheReaderTranslatesTheChangelog() {
+        Activity activity = AboutFixtures.activity();
+        ScriptedTranslation russian = new ScriptedTranslation(activity, "ru", (name) -> null);
+        SummaryCard card = cardWithNewChanges(activity, russian);
+
+        tapNewVersion(card);
+
+        Assertions.assertThat(AboutFixtures.visibleTexts(card)).contains("Add a glass search bar option");
+        Assertions.assertThat(russian.requests).isEmpty();
+    }
+
+    @Test
+    public void newChangesFollowTheChangelogChoiceAndAreFetchedOnceWhenUnfolded() {
+        Activity activity = AboutFixtures.activity();
+        ScriptedTranslation russian = new ScriptedTranslation(activity, "ru", (name) -> null);
+        MenuLanguage.setTranslatesChangelog(activity, true);
+        SummaryCard card = cardWithNewChanges(activity, russian);
+        Assertions.assertThat(russian.requests).isEmpty();
+
+        tapNewVersion(card);
+        tapNewVersion(card);
+        tapNewVersion(card);
+
+        Assertions.assertThat(AboutFixtures.visibleTexts(card))
+            .contains("ru Add a glass search bar option", "ru Fill the strip behind the bar", "Pepper 8.23.01");
+        Assertions.assertThat(russian.requests).hasSize(1);
+    }
+
+    @Test
+    public void translateButtonOfTheCardShowsWithTheListAndSwitchesItsLanguage() {
+        Activity activity = AboutFixtures.activity();
+        ScriptedTranslation russian = new ScriptedTranslation(activity, "ru", (name) -> null);
+        SummaryCard card = cardWithNewChanges(activity, russian);
+        activity.setContentView(card);
+        View button = AboutFixtures.withDescription(card, TranslateControl.TRANSLATE);
+        Assertions.assertThat(button == null || !button.isShown()).isTrue();
+
+        tapNewVersion(card);
+        AboutFixtures.withDescription(card, TranslateControl.TRANSLATE).performClick();
+
+        Assertions.assertThat(AboutFixtures.visibleTexts(card)).contains("ru Add a glass search bar option");
+        Assertions.assertThat(MenuLanguage.translatesChangelog(activity)).isTrue();
+        AboutFixtures.withDescription(card, TranslateControl.SHOW_ORIGINAL).performClick();
+        Assertions.assertThat(AboutFixtures.visibleTexts(card)).contains("Add a glass search bar option");
+        Assertions.assertThat(MenuLanguage.translatesChangelog(activity)).isFalse();
+    }
+
+    @Test
+    public void newChangesStayEnglishWhenTheRequestFails() {
+        Activity activity = AboutFixtures.activity();
+        ScriptedTranslation russian = new ScriptedTranslation(activity, "ru", (name) -> null);
+        russian.offline = true;
+        MenuLanguage.setTranslatesChangelog(activity, true);
+        SummaryCard card = cardWithNewChanges(activity, russian);
+
+        tapNewVersion(card);
+
+        Assertions.assertThat(AboutFixtures.visibleTexts(card)).contains("Add a glass search bar option");
+    }
+
+    @Test
+    public void newChangesPickUpAChoiceMadeOnTheChangelogPageWhenTheCardIsShownAgain() {
+        Activity activity = AboutFixtures.activity();
+        ScriptedTranslation russian = new ScriptedTranslation(activity, "ru", (name) -> null);
+        AboutContent content = AboutFixtures.content(AboutFixtures.host(activity, AboutFixtures.BUNDLE), "SUPPORTED",
+                "8.22.05", true);
+        NewChangeList changes = new NewChangeList(content, russian.translation,
+                new CheckResult(UpdateStatus.AVAILABLE, "1.94.0-dev.11", CHANGES, false), () -> {
+                });
+        FrameLayout root = new FrameLayout(activity);
+        activity.setContentView(root);
+        root.addView(changes);
+        root.removeView(changes);
+        MenuLanguage.setTranslatesChangelog(activity, true);
+
+        root.addView(changes);
+
+        Assertions.assertThat(AboutFixtures.visibleTexts(changes)).contains("ru Add a glass search bar option");
+        root.removeView(changes);
+        MenuLanguage.setTranslatesChangelog(activity, false);
+        root.addView(changes);
+        Assertions.assertThat(AboutFixtures.visibleTexts(changes)).contains("Add a glass search bar option");
     }
 
 }

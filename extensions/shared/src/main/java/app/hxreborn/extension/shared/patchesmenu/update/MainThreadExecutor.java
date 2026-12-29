@@ -25,7 +25,7 @@ import java.util.concurrent.Executor;
 import android.os.Handler;
 import android.os.Looper;
 
-final class MainThreadExecutor implements Executor {
+public final class MainThreadExecutor implements Executor {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
 

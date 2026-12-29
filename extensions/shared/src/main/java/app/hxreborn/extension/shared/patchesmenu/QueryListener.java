@@ -20,7 +20,7 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
-interface QueryListener {
+public interface QueryListener {
 
     void onQueryChanged(String query);
 

@@ -20,27 +20,99 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 
+import android.annotation.TargetApi;
 import android.content.Context;
 import android.content.res.Configuration;
+import android.os.Build;
+import android.os.LocaleList;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.AppLanguage;
 import app.morphe.extension.shared.settings.BaseSettings;
+import app.morphe.extension.shared.settings.BooleanSetting;
+import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.StringSetting;
+
+import app.hxreborn.extension.shared.patchesmenu.translation.TranslationService;
 
 public final class MenuLanguage {
 
     public static final String KEY = "hx_menu_language_tag";
 
+    private static final String TRANSLATE_CHANGELOG_KEY = "hx_menu_translate_changelog";
+
+    private static final String CHANGELOG_LANGUAGE_KEY = "hx_menu_changelog_language";
+
+    private static final String TRANSLATION_SERVICE_KEY = "hx_menu_translation_service";
+
     private static StringSetting savedTag;
+
+    private static BooleanSetting changelogTranslation;
+
+    private static StringSetting changelogLanguage;
+
+    private static EnumSetting<TranslationService> translationService;
 
     private MenuLanguage() {
     }
 
     public static Locale selected() {
         return Locale.forLanguageTag(savedTag().get());
+    }
+
+    @SuppressWarnings("deprecation")
+    public static List<Locale> readerLanguages(Context context) {
+        Locale chosen = changelogLanguage(context);
+        if (!Locale.ROOT.equals(chosen)) {
+            return Collections.singletonList(chosen);
+        }
+        List<Locale> languages = new ArrayList<>();
+        languages.add(selected());
+        Configuration configuration = context.getResources().getConfiguration();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            addAll(languages, configuration.getLocales());
+            addAll(languages, LocaleList.getDefault());
+        } else {
+            languages.add(configuration.locale);
+            languages.add(Locale.getDefault());
+        }
+        return languages;
+    }
+
+    @TargetApi(Build.VERSION_CODES.N)
+    private static void addAll(List<Locale> languages, LocaleList added) {
+        for (int index = 0; index < added.size(); index++) {
+            languages.add(added.get(index));
+        }
+    }
+
+    public static boolean translatesChangelog(Context context) {
+        return changelogTranslation(context).get();
+    }
+
+    public static void setTranslatesChangelog(Context context, boolean translates) {
+        changelogTranslation(context).save(translates);
+    }
+
+    public static Locale changelogLanguage(Context context) {
+        return Locale.forLanguageTag(savedChangelogLanguage(context).get());
+    }
+
+    public static void setChangelogLanguage(Context context, Locale language) {
+        savedChangelogLanguage(context).save(Locale.ROOT.equals(language) ? "" : language.toLanguageTag());
+    }
+
+    public static TranslationService translationService(Context context) {
+        return savedTranslationService(context).get();
+    }
+
+    public static void setTranslationService(Context context, TranslationService service) {
+        savedTranslationService(context).save(service);
     }
 
     public static void select(Locale language) {
@@ -72,6 +144,9 @@ public final class MenuLanguage {
     static void resetToDefault(Context context) {
         select(Locale.ROOT);
         apply(context);
+        changelogTranslation(context).resetToDefault();
+        savedChangelogLanguage(context).resetToDefault();
+        savedTranslationService(context).resetToDefault();
     }
 
     @SuppressWarnings("deprecation")
@@ -84,11 +159,35 @@ public final class MenuLanguage {
                 || language.equals(Utils.getContext().getResources().getConfiguration().locale);
     }
 
+    private static BooleanSetting changelogTranslation(Context context) {
+        createChangelogSettings(context);
+        return changelogTranslation;
+    }
+
+    private static StringSetting savedChangelogLanguage(Context context) {
+        createChangelogSettings(context);
+        return changelogLanguage;
+    }
+
+    private static EnumSetting<TranslationService> savedTranslationService(Context context) {
+        createChangelogSettings(context);
+        return translationService;
+    }
+
     private static StringSetting savedTag() {
         if (savedTag == null) {
             savedTag = new StringSetting(KEY, "");
         }
         return savedTag;
+    }
+
+    private static void createChangelogSettings(Context context) {
+        MenuStrings.initialize(context);
+        if (translationService == null) {
+            changelogTranslation = new BooleanSetting(TRANSLATE_CHANGELOG_KEY, false);
+            changelogLanguage = new StringSetting(CHANGELOG_LANGUAGE_KEY, "");
+            translationService = new EnumSetting<>(TRANSLATION_SERVICE_KEY, TranslationService.AUTOMATIC);
+        }
     }
 
 }
