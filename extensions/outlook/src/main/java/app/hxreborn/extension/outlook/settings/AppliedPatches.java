@@ -29,6 +29,8 @@ public final class AppliedPatches {
 
     public static final String KEEP_MESSAGES_UNREAD = "keepMessagesUnread";
 
+    public static final String KEEP_NOTIFICATIONS_DISMISSED = "keepNotificationsDismissed";
+
     public static final String REMOVE_INBOX_ADS = "removeInboxAds";
 
     public static final String OPEN_EMAIL_TEMPLATES = "openEmailTemplates";
@@ -53,11 +55,11 @@ public final class AppliedPatches {
 
     public static final String FLOATING_NAVIGATION_BAR = "floatingNavigationBar";
 
-    private static final List<String> KEYS = Collections
-        .unmodifiableList(Arrays.asList("fixSignIn", REMOVE_INBOX_ADS, KEEP_MESSAGES_UNREAD, ADD_UNREAD_SHORTCUT,
-                OPEN_EMAIL_TEMPLATES, SUMMARIZE_MESSAGES_WITH_AI, HIDE_COPILOT, SELECT_MULTIPLE_SEARCH_RESULTS,
-                MOVE_ACTION_BUTTONS_TO_TOP, IMPROVE_EMAIL_PRINTING, HIDE_NAVIGATION_BUTTONS, FLOATING_NAVIGATION_BAR,
-                ADD_CUSTOM_THEMES, "unlockDynamicColorsTheme", MATERIAL3_LOADING_INDICATOR, "gmsCoreSupport"));
+    private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList("fixSignIn", REMOVE_INBOX_ADS,
+            KEEP_MESSAGES_UNREAD, KEEP_NOTIFICATIONS_DISMISSED, ADD_UNREAD_SHORTCUT, OPEN_EMAIL_TEMPLATES,
+            SUMMARIZE_MESSAGES_WITH_AI, HIDE_COPILOT, SELECT_MULTIPLE_SEARCH_RESULTS, MOVE_ACTION_BUTTONS_TO_TOP,
+            IMPROVE_EMAIL_PRINTING, HIDE_NAVIGATION_BUTTONS, FLOATING_NAVIGATION_BAR, ADD_CUSTOM_THEMES,
+            "unlockDynamicColorsTheme", MATERIAL3_LOADING_INDICATOR, "gmsCoreSupport"));
 
     private AppliedPatches() {
     }
