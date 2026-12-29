@@ -1,3 +1,23 @@
+## [1.118.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.3...v1.118.0-dev.4) (2026-12-29)
+
+### Updated App Support
+
+* **Glassify:** add support for `1.8.3` ([b891ebc](https://github.com/hxreborn/morphe-patches/commit/b891ebcc82bdd6aba7d7eafc7ef638376937b930))
+* **Hypic:** add support for `10.7.0` ([83332e4](https://github.com/hxreborn/morphe-patches/commit/83332e4dc0115167cf37d04bb9a509b09dbccfbc))
+* **imo HD:** add support for `2026.11.1048` ([16e8435](https://github.com/hxreborn/morphe-patches/commit/16e8435396112eb7d8f940a6413ad0827e1b2e29))
+* **iVoox:** add support for `2.4070` ([268f6ee](https://github.com/hxreborn/morphe-patches/commit/268f6eeec897312eb51f708c1a95e41f1b5c92f6))
+* **Joyn:** add support for `6.10.1-AOS-610148723` ([25bc20d](https://github.com/hxreborn/morphe-patches/commit/25bc20d4156f81181932758a01d3d20f6b9db330))
+* **Liftoff:** add support for `2.19.2` ([2767531](https://github.com/hxreborn/morphe-patches/commit/276753189c3df81151c61f3641eb2e8735909b82))
+* **MBC Shahid:** add support for `8.15.0` ([c1e16e3](https://github.com/hxreborn/morphe-patches/commit/c1e16e34aaa043585e4bfa4e0f3ca4dcaec108f3))
+* **Medal:** add support for `7.10.0` ([923c4d9](https://github.com/hxreborn/morphe-patches/commit/923c4d94c23d4dd9b86379e560c0d2d3e7989b5e))
+* **Nextdoor:** add support for `5.42.5` ([55d1b73](https://github.com/hxreborn/morphe-patches/commit/55d1b732ee0fe45a6b77b7495b0132864ed7e4d0))
+* **Notein:** add support for `v2.1.107.0` ([0ccd488](https://github.com/hxreborn/morphe-patches/commit/0ccd48845643be871a574b6c02769f52f1a89832))
+* **OK:** add support for `26.12.17` ([1ca0834](https://github.com/hxreborn/morphe-patches/commit/1ca0834e62a3fb7ee654aa8f8a7ee70cc2a3a656))
+* **OldRoll:** add support for `7.0.0` ([8946f9e](https://github.com/hxreborn/morphe-patches/commit/8946f9e9d9c704a69faf0c38b1b2b63304870269))
+* **Opal:** add support for `4.25.0` ([1da7a86](https://github.com/hxreborn/morphe-patches/commit/1da7a865084714f7abed0831c9d92868cf2a73e6))
+* **Perplexity:** add support for `2.109.2` ([31a3aea](https://github.com/hxreborn/morphe-patches/commit/31a3aea9d637a40b7da9237de9949c2da0d4ef41))
+* **Podcast Republic:** add support for `26.12.28R` ([457c663](https://github.com/hxreborn/morphe-patches/commit/457c663e8779620e810e2a7cc4dbef01dcc13b92))
+
 ## [1.118.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.2...v1.118.0-dev.3) (2026-12-29)
 
 ### Updated App Support

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.118.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1008 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.118.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1008 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1689,8 +1689,8 @@
 
 **Supported versions:**
 
-| 1.7.2 |
-| :---: |
+| 1.7.2 | 1.8.3 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1870,7 +1870,7 @@
 
 **Supported versions:**
 
-| 10.4.0 | 10.5.0 |
+| 10.5.0 | 10.7.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1952,8 +1952,8 @@
 
 **Supported versions:**
 
-| 2026.10.1048 |
-| :---: |
+| 2026.10.1048 | 2026.11.1048 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2063,7 +2063,7 @@
 
 **Supported versions:**
 
-| 2.4041 | 2.4060 |
+| 2.4060 | 2.4070 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2079,7 +2079,7 @@
 
 **Supported versions:**
 
-| 6.9.2-AOS-609282180 | 6.10.0-AOS-610020444 |
+| 6.10.0-AOS-610020444 | 6.10.1-AOS-610148723 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2258,7 +2258,7 @@
 
 **Supported versions:**
 
-| 2.18.6 | 2.18.7 |
+| 2.18.7 | 2.19.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2394,7 +2394,7 @@
 
 **Supported versions:**
 
-| 8.13.1 | 8.14.0 |
+| 8.14.0 | 8.15.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2415,7 +2415,7 @@
 
 **Supported versions:**
 
-| 7.7.2 | 7.8.0 |
+| 7.8.0 | 7.10.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2865,7 +2865,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.39.2 | 5.41.7 |
+| 5.41.7 | 5.42.5 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2884,7 +2884,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| v2.1.67.0 | v2.1.80.0 |
+| v2.1.80.0 | v2.1.107.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2918,8 +2918,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 26.10.15 |
-| :---: |
+| 26.10.15 | 26.12.17 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2933,8 +2933,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 6.9.0 |
-| :---: |
+| 6.9.0 | 7.0.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2978,7 +2978,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.21.1 | 4.22.0 |
+| 4.22.0 | 4.25.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3285,7 +3285,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.106.1 | 2.107.0 |
+| 2.107.0 | 2.109.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3297,7 +3297,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="perplexity-hide-assistant-promotions"></a>[**Hide assistant promotions**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/home/HideAssistantPromotionsPatch.kt) | Hides the Perplexity Assistant banner and the assistant setup card from the Home screen. |
 | <a id="perplexity-hide-search-mode-and-model-buttons"></a>[**Hide search mode and model buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideModeAndModelButtonsPatch.kt) | Hides the search mode switch and the model picker below the ask box. Keeps the plus, microphone, voice mode and Send buttons. |
 | <a id="perplexity-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the subscription offer after signing in, the Upgrade plan banner, home screen promotions and upgrade cards in answers. Plan limits still apply. |
-| <a id="perplexity-hide-voice-buttons"></a>[**Hide voice buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideVoiceButtonsPatch.kt) | Hides the microphone and voice mode buttons below the ask box. Keeps the plus, search mode, model and Send buttons. |
+| <a id="perplexity-hide-voice-buttons"></a>[**Hide voice buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideVoiceButtonsPatch.kt) | Hides the microphone and voice mode buttons in the ask box and the Home header. Keeps the plus, search mode, model and Send buttons. |
 
 ---
 
@@ -3394,7 +3394,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 26.11.4R | 26.11.28R |
+| 26.11.28R | 26.12.28R |
 | :---: | :---: |
 
 | Patch | Details |
