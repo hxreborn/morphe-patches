@@ -43,9 +43,6 @@ public final class NavigationButtons {
 
     public static final String[] TAB_LABELS = { "Feed", "Library", "Quip", "Community", "Notifications" };
 
-    public static final String[] TAB_DESCRIPTIONS = { withFeedException(feedDescription()), libraryDescription(),
-            quipDescription(), communityDescription(), notificationsDescription() };
-
     public static final String[] TAB_ICONS = { "hx_patreon_ic_feed", "hx_patreon_ic_library", "hx_patreon_ic_quip",
             "hx_patreon_ic_community", "hx_patreon_ic_notifications" };
 
@@ -58,6 +55,11 @@ public final class NavigationButtons {
 
     public static boolean isPatched() {
         return false;
+    }
+
+    public static String[] tabDescriptions() {
+        return new String[] { withFeedException(feedDescription()), libraryDescription(), quipDescription(),
+                communityDescription(), notificationsDescription() };
     }
 
     public static String feedDescription() {

@@ -96,6 +96,8 @@ public final class PatchesIcons {
 
     public static final String FAST_FORWARD = PREFIX + "fast_forward";
 
+    public static final String KEY_OFF = PREFIX + "key_off";
+
     public static final String SHIELD = PREFIX + "shield";
 
     public static final String LAN = PREFIX + "lan";

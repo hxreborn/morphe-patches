@@ -493,19 +493,39 @@ public final class PatchSettingsTest {
 
     @Test
     @Config(shadows = AppliedTextWave.class)
-    public void waveTextWhenThePatchIsAppliedByDefault() {
+    public void waveTextWhenTheSwitchIsOn() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.TEXT_WAVE, true);
 
         Assert.assertTrue(PatchSettings.textWave());
     }
 
     @Test
     @Config(shadows = AppliedTextWave.class)
-    public void keepTextPlainWhenTheWaveSwitchIsOff() {
+    public void keepTextPlainUntilTheWaveSwitchIsTurnedOn() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
-        PatchSettings.setEnabled(PatchSettings.TEXT_WAVE, false);
 
         Assert.assertFalse(PatchSettings.textWave());
+    }
+
+    @Test
+    @Config(shadows = AppliedEveryPatch.class)
+    public void keepTheHomeWhaleStillUntilTheSwitchIsTurnedOn() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.spinHomeWhale());
+        PatchSettings.setEnabled(PatchSettings.SPIN_HOME_WHALE, true);
+        Assert.assertTrue(PatchSettings.spinHomeWhale());
+    }
+
+    @Test
+    @Config(shadows = AppliedEveryPatch.class)
+    public void keepBackgroundRepliesOffUntilTheSwitchIsTurnedOn() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertFalse(PatchSettings.backgroundReplies());
+        PatchSettings.setEnabled(PatchSettings.BACKGROUND_REPLIES, true);
+        Assert.assertTrue(PatchSettings.backgroundReplies());
     }
 
     @Implements(AppliedPatches.class)

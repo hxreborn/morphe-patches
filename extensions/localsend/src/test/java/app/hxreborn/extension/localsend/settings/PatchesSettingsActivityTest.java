@@ -20,8 +20,10 @@
  */
 package app.hxreborn.extension.localsend.settings;
 
+import java.io.File;
 import java.util.List;
 
+import android.app.Application;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -39,6 +41,7 @@ import org.robolectric.annotation.Implements;
 import app.hxreborn.extension.localsend.PatchSettings;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 @RunWith(RobolectricTestRunner.class)
@@ -58,8 +61,9 @@ public final class PatchesSettingsActivityTest {
 
         int previous = -1;
         for (String title : List.of("Receiving", "receiveInBackground", RECEIVE_TIME, "receivedFilesNotification",
-                "keepOpenFilePrompt", "Sending", "Selection menu entry", "Clipboard shortcut", "Connecting",
-                "Share over hotspot", "Show all network addresses")) {
+                "replaceExistingFiles", "keepOpenFilePrompt", "Transfers", "keepScreenOn", "Sending",
+                "Selection menu entry", "Clipboard shortcut", "Connecting", "Share over hotspot",
+                "Show all network addresses")) {
             int position = texts.indexOf(title);
             assertTrue(title, position > previous);
             previous = position;
@@ -80,6 +84,24 @@ public final class PatchesSettingsActivityTest {
         assertEquals(View.GONE, time.getVisibility());
         receive.performClick();
         assertEquals(View.VISIBLE, time.getVisibility());
+    }
+
+    @Test
+    public void nativeSwitchesLeaveTheirStockSettingFileOnlyWhileOff() {
+        Application application = RuntimeEnvironment.getApplication();
+        for (PatchToggle toggle : List.of(PatchToggle.REPLACE_EXISTING_FILES, PatchToggle.KEEP_OPEN_FILE_PROMPT,
+                PatchToggle.KEEP_SCREEN_ON)) {
+            File stockSetting = new File(application.getFilesDir(), toggle.key());
+            assertTrue(toggle.isEnabled(application));
+
+            assertTrue(toggle.save(application, false));
+            assertTrue(stockSetting.exists());
+            assertFalse(toggle.isEnabled(application));
+
+            assertTrue(PatchSettings.resetToDefaults(application));
+            assertFalse(stockSetting.exists());
+            assertTrue(toggle.isEnabled(application));
+        }
     }
 
     private static View row(View view, String title) {

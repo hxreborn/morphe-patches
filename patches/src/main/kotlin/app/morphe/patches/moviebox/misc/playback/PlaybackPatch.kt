@@ -44,6 +44,10 @@ private class PlaybackNames(
     val networkManager: String,
     val sharedHeaders: String,
     val buildTagFormat: String,
+    val loginProvider: String,
+    val currentUser: String,
+    val saveUser: String,
+    val acceptResponse: String,
 )
 
 private val PLAYBACK_NAMES = mapOf(
@@ -54,6 +58,10 @@ private val PLAYBACK_NAMES = mapOf(
         networkManager = "fh.c",
         sharedHeaders = "eh.b",
         buildTagFormat = "MICROS_WITH_NONCE",
+        loginProvider = "com.transsnet.login.t",
+        currentUser = "i",
+        saveUser = "c",
+        acceptResponse = "h",
     ),
 )
 
@@ -64,7 +72,9 @@ internal val playbackPatch = patch {
         val names = PLAYBACK_NAMES.forPatchedVersion()
         resourceFile(HOST_CONFIG_ASSET, copy = false).writeText(
             "network_manager=${names.networkManager}\nshared_headers=${names.sharedHeaders}\n" +
-                "build_tag_format=${names.buildTagFormat}\n",
+                "build_tag_format=${names.buildTagFormat}\nlogin_provider=${names.loginProvider}\n" +
+                "login_current_user=${names.currentUser}\nlogin_save_user=${names.saveUser}\n" +
+                "login_accept_response=${names.acceptResponse}\n",
         )
 
         val hook = inputStreamFromBundledResource("moviebox", "dashhook.dex")
@@ -79,6 +89,9 @@ internal val playbackPatch = patch {
                 names.deviceInfo to DEVICE_INFO_SIM_OPERATOR,
                 names.deviceIdentity to DEVICE_IDENTITY_SIM_OPERATOR,
             ).forEach { (holder, name) -> method(holder, name).returnString(NO_SIM) }
+
+            val loginProvider = "L${names.loginProvider.replace('.', '/')};"
+            listOf(names.currentUser, names.saveUser, names.acceptResponse).forEach { methods(loginProvider, it) }
 
             WARNING_DIALOG_HANDLERS.forEach { method(LIFE_STATUS_INTERCEPTOR, it).returnEarly() }
             method(LIFE_STATUS_INTERCEPTOR, BACKGROUND_REQUEST_FREEZE).returnEarly(false)

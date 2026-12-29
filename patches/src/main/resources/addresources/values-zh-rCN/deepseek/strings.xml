@@ -300,7 +300,9 @@
   <string name="hx_deepseek_section_summary_home">问候语、鲸鱼、滑动手势</string>
   <string name="hx_deepseek_section_summary_appearance">主题、颜色、壁纸、头像</string>
   <string name="hx_deepseek_section_summary_voice_input">按住时间、超时、音质</string>
-  <string name="hx_deepseek_section_summary_privacy">Root 检测、跟踪、训练</string>
+  <string name="hx_deepseek_section_summary_privacy">跟踪、训练</string>
+  <string name="hx_deepseek_section_root_checks_privacy">隐私</string>
+  <string name="hx_deepseek_section_root_checks_summary_privacy">Root 检测、跟踪、训练</string>
   <string name="hx_deepseek_section_summary_storage">统计、备份、图片缓存</string>
   <string name="hx_deepseek_section_summary_accounts">已保存的账号、本地 API</string>
   <string name="hx_deepseek_section_summary_updates">屏蔽应用更新提示</string>

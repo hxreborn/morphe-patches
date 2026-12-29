@@ -37,7 +37,7 @@ public final class MessageOrder {
     }
 
     public static boolean isNewestFirst() {
-        return PatchSettings.isFeatureEnabled(MailSettings.newestMessageFirst(), KEY);
+        return MailSettings.newestMessageFirst() && PatchSettings.isEnabled(KEY, false);
     }
 
     public static void setNewestFirst(boolean newestFirst) {

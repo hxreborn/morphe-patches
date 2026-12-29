@@ -25,8 +25,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 val muteCharacterVoicesPatch: Patch = patch(
     name = "Mute character voices",
     description = "Mutes the characters in Math and Chess. " +
-        "Keeps the Math tutor, sound effects and language lesson voices.",
-    default = false,
+        "Keeps the Math tutor, sound effects and language lesson voices. Turn it on in the patches menu.",
 ) {
     compatibleWith(AppCompatibilities.DUOLINGO)
 

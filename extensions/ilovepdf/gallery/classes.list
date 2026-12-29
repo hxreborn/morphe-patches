@@ -1,0 +1,5 @@
+app/hxreborn/extension/ilovepdf/gallery/GalleryButton
+app/hxreborn/extension/ilovepdf/gallery/GallerySession
+app/hxreborn/extension/ilovepdf/gallery/PictureCache
+app/hxreborn/extension/ilovepdf/gallery/PictureReceiver
+app/hxreborn/extension/ilovepdf/gallery/PictureRequest

@@ -22,10 +22,24 @@ package hx.util;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 
 public final class Reflect {
 
+    private static final String LAZY = "kotlin.Lazy";
+
     private Reflect() {
+    }
+
+    public static Object lazySingleton(Class<?> owner) throws ReflectiveOperationException {
+        for (Field field : owner.getDeclaredFields()) {
+            if (Modifier.isStatic(field.getModifiers()) && LAZY.equals(field.getType().getName())) {
+                field.setAccessible(true);
+                Object lazy = field.get(null);
+                return (lazy != null) ? call(lazy, "getValue") : null;
+            }
+        }
+        return null;
     }
 
     public static Object call(Object target, String method) throws ReflectiveOperationException {

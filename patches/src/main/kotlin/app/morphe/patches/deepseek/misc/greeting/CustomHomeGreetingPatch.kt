@@ -28,7 +28,6 @@ val customHomeGreetingPatch: Patch = patch(
     name = "Custom home greeting",
     description = "Replaces the greeting on the empty chat home with your own text. " +
         "Keeps the stock greeting while the text is empty.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekGreetingExtensionPatch, patchesSettingsPatch)

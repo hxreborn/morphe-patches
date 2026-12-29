@@ -29,6 +29,13 @@ internal object NavigationBarSpecToStringFingerprint : Fingerprint(
     filters = listOf(string("MemberModeNavigationBarSpec")),
 )
 
+internal object UnifiedNavigationBarSpecToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(string("UnifiedModeNavigationBarSpec")),
+)
+
 internal fun tabListFingerprint(feedTab: String) = Fingerprint(
     filters = listOf(
         fieldAccess(opcode = Opcode.SGET_OBJECT, definingClass = feedTab, type = feedTab),

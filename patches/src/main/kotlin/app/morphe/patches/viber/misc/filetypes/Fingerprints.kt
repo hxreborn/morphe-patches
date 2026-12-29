@@ -11,6 +11,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 internal object BlockedFileExtensionsFingerprint : Fingerprint(
     name = "<clinit>",
@@ -22,4 +23,8 @@ internal object BlockedFileExtensionsFingerprint : Fingerprint(
         string("vbscript"),
         fieldAccess(opcode = Opcode.SPUT_OBJECT, type = "[Ljava/lang/String;"),
     ),
+)
+
+internal fun blockedFileExtensionsReadFingerprint(field: FieldReference) = Fingerprint(
+    filters = listOf(fieldAccess(reference = field, opcode = Opcode.SGET_OBJECT)),
 )

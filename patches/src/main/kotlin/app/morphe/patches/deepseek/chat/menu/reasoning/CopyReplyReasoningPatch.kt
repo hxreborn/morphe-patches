@@ -21,7 +21,6 @@ val copyReplyReasoningPatch: Patch = patch(
     name = "Copy reply reasoning",
     description = "Adds a Copy reasoning row to the long-press menu of a reply that has a thinking block. " +
         "Copies the reasoning text. Shows a Copied toast below Android 13.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(messageMenuHookPatch, patchesSettingsPatch)

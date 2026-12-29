@@ -58,8 +58,8 @@ public final class PatchesSettingsActivity
 
     private static final String HIGHLIGHT_MENU_ICON = "ic_palette";
 
-    private static final String RESET_DESCRIPTION = "Turns footnotes and header skipping back on, the screen lock "
-            + "off, and the theme, accent and spoken sentence color back to their defaults";
+    private static final String RESET_DESCRIPTION = "Turns every switch back on except the screen lock, and "
+            + "sets the theme, accent and spoken sentence color back to their defaults";
 
     private SettingsStyle style;
 
@@ -120,8 +120,9 @@ public final class PatchesSettingsActivity
                     setting(SpeechScreenLock.PREFERENCE, RestartPolicy.LIVE, () -> SpeechScreenLock.enabled(this)),
                     (enabled) -> SpeechScreenLock.onSwitchToggled(this, enabled));
         }
-        cards.addSwitch(SettingSection.READ_ALOUD, SpeechSwitch.FOOTNOTES);
-        cards.addSwitch(SettingSection.READ_ALOUD, SpeechSwitch.SKIP_HEADERS);
+        cards.addSwitch(SettingSection.READ_ALOUD, PatchToggle.FOOTNOTES);
+        cards.addSwitch(SettingSection.READ_ALOUD, PatchToggle.SKIP_HEADERS);
+        cards.addSwitch(SettingSection.READ_ALOUD, PatchToggle.PAUSE_FOR_SHORT_SOUNDS);
         if (explanations.containsKey(SpeechFilterSettings.TITLE)) {
             this.rows.choiceRow(speech, PatchIcons.of(SpeechFilterSettings.TITLE), SpeechFilterSettings.TITLE,
                     explanations.get(SpeechFilterSettings.TITLE), SpeechFilterSettings.count(this) + " ›",
@@ -148,6 +149,8 @@ public final class PatchesSettingsActivity
                     PatchSettings.nativeEnabled(PatchSettings.FULL_LIBRARY, false) ? "Always ▾" : "Never ▾", fullScreen,
                     this::showFullScreenMenu);
         }
+        cards.addSwitch(SettingSection.LIBRARY, PatchToggle.IMPORT_LOG_NAMED_TEXT);
+        cards.addSwitch(SettingSection.LIBRARY, PatchToggle.OPEN_ONLY_BOOKS);
         return createSectionedContent(cards.sections(), this::confirmReset);
     }
 
@@ -264,7 +267,7 @@ public final class PatchesSettingsActivity
     @Override
     protected boolean resetToDefaults() {
         PatchSettings.resetToDefaults();
-        return true;
+        return !PatchToggle.OPEN_ONLY_BOOKS.isApplied() || PatchToggle.OPEN_ONLY_BOOKS.save(this, true);
     }
 
     @Override

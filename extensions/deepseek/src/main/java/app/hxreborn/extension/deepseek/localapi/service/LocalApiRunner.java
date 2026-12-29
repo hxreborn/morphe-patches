@@ -103,7 +103,9 @@ public final class LocalApiRunner implements LocalApiControl {
     private void matchSettings() {
         this.worker.removeCallbacks(this.checkListener);
         this.worker.removeCallbacks(this.hideAfterCleanup);
-        if (!PatchSettings.localApi()) {
+        boolean switchedOn = PatchSettings.localApi();
+        BootReceiver.setEnabled(this.context, switchedOn);
+        if (!switchedOn) {
             this.state = ServerState.OFF;
             this.api.stop();
             hideService();

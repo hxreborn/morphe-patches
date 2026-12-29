@@ -25,7 +25,6 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 val disableDynamicAppIconPatch: Patch = patch(
     name = "Disable dynamic app icon",
     description = "Keeps the default launcher icon.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.DUOLINGO)
 

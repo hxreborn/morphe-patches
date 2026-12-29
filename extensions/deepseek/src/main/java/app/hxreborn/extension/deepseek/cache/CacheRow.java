@@ -57,7 +57,7 @@ public final class CacheRow {
                     MenuStrings.patchDescription(activity, name,
                             AppliedPatches.description(AppliedPatches.CLEAR_OLD_CACHED_IMAGES)),
                     label(activity, days), setting, (change) -> choose(menu, title, change, refresh));
-        menu.rows().showAsDefault(value, days == CacheAge.DEFAULT_DAYS);
+        menu.rows().showAsDefault(value, days == CacheAge.OFF);
     }
 
     private static void choose(PatchesMenuScreen menu, String title, RestartSetting setting, Runnable refresh) {

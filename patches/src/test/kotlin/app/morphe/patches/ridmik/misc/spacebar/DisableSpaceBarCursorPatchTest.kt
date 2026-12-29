@@ -7,11 +7,11 @@
  */
 package app.morphe.patches.ridmik.misc.spacebar
 
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.idlefish.body
 import app.morphe.patches.idlefish.patchedClasses
+import app.morphe.patches.ridmik.misc.settings.assertSkippedWhenOn
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -21,7 +21,7 @@ private const val MAIN_KEYBOARD_VIEW = """
 .field public handler:Landroid/os/Handler;
 .field public cursorTimer:Ljava/lang/Runnable;
 .method public processMotionEvent(Landroid/view/MotionEvent;)Z
-.registers 6
+.registers 7
 iget-object v0, p0, Lfixture/MainKeyboardView;->handler:Landroid/os/Handler;
 iget-object v1, p0, Lfixture/MainKeyboardView;->cursorTimer:Ljava/lang/Runnable;
 const-wide/16 v2, 0x3e8
@@ -34,11 +34,13 @@ return v0
 
 internal class DisableSpaceBarCursorPatchTest {
     @Test
-    fun `remove the cursor timer start and keep the other calls`() {
-        val body = patchedClasses(disableSpaceBarCursorPatch, listOf(MAIN_KEYBOARD_VIEW)).single().methods.single().body()
-        val calls = body.filterIsInstance<ReferenceInstruction>().mapNotNull { (it.reference as? MethodReference)?.name }
+    fun `skip only the cursor timer start while the switch is on`() {
+        val body = patchedClasses(patch { execute { skipCursorTimer() } }, listOf(MAIN_KEYBOARD_VIEW))
+            .single().methods.single().body()
 
-        assertEquals(listOf("removeCallbacks"), calls)
+        val skipped = body.assertSkippedWhenOn("isSpaceBarCursorDisabled")
+
+        assertEquals(listOf(Opcode.INVOKE_VIRTUAL), skipped.map { it.opcode })
         assertEquals(listOf(Opcode.CONST_4, Opcode.RETURN), body.takeLast(2).map { it.opcode })
     }
 }

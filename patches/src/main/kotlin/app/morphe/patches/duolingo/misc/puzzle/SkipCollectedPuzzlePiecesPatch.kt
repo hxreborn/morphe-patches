@@ -23,7 +23,6 @@ val skipCollectedPuzzlePiecesPatch: Patch = patch(
     name = "Skip collected puzzle pieces",
     description = "Gives puzzle pieces you don't own yet after lessons. Works in avatar collection events. " +
         "After you finish every puzzle, lessons award duplicates again. Pieces bought in the shop are unchanged.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.DUOLINGO)
 

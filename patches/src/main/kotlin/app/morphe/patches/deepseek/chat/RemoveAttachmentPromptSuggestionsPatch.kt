@@ -23,7 +23,6 @@ private const val ATTACHMENT_SUGGESTIONS_CLASS = "Lapp/hxreborn/extension/deepse
 val removeAttachmentPromptSuggestionsPatch: Patch = patch(
     name = "Remove attachment prompt suggestions",
     description = "Removes the suggested prompts above the message box after you attach an image or file.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekChatExtensionPatch, patchesSettingsPatch)

@@ -116,7 +116,6 @@ val swipeToOpenSettingsPatch: Patch = patch(
     name = "Swipe to open settings",
     description = "Opens DeepSeek settings when you swipe left from the right side of the chat. " +
         "Ignored while the sidebar or the keyboard is open.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(mainActivityTouchPatch, patchesSettingsPatch)

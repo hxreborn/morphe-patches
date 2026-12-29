@@ -20,14 +20,22 @@
  */
 package app.hxreborn.extension.botim.navigation;
 
-import static org.junit.Assert.assertEquals;
-
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 
+import app.hxreborn.extension.botim.PatchSettings;
+
+import static org.junit.Assert.assertEquals;
+
+@RunWith(RobolectricTestRunner.class)
 public final class MainTabsTest {
 
     private static final Object HOME = "home";
@@ -35,6 +43,35 @@ public final class MainTabsTest {
     private static final Object CALLS = "calls";
 
     private static final Object ALL = 4;
+
+    @Before
+    public void attachSettings() {
+        PatchSettings.attach(RuntimeEnvironment.getApplication());
+    }
+
+    @After
+    public void clearSettings() {
+        PatchSettings.resetToDefaults(RuntimeEnvironment.getApplication());
+    }
+
+    @Test
+    public void keepsTheHomeTabUntilItsSwitchIsOn() {
+        assertEquals(Arrays.asList(HOME, CALLS, ALL),
+                Arrays.asList(MainTabs.withoutHomeTab(tabs(), HOME).values().toArray()));
+    }
+
+    @Test
+    public void removesTheHomeTabWhenItsSwitchIsOn() {
+        hide(PatchSettings.HIDE_HOME_TAB);
+
+        assertEquals(Arrays.asList(CALLS, ALL),
+                Arrays.asList(MainTabs.withoutHomeTab(tabs(), HOME).values().toArray()));
+    }
+
+    @Test
+    public void keepsTheAllTabUntilItsSwitchIsOn() {
+        assertEquals(Arrays.asList(HOME, CALLS, ALL), Arrays.asList(MainTabs.withoutAllTab(tabs()).values().toArray()));
+    }
 
     @Test
     public void removesTheTabAndKeepsTheOrderOfTheRest() {
@@ -75,6 +112,18 @@ public final class MainTabsTest {
         tabs.put("calls", CALLS);
 
         assertEquals(2, MainTabs.withoutTabsOfType(tabs, Integer.class).size());
+    }
+
+    private static void hide(String key) {
+        PatchSettings.setEnabled(RuntimeEnvironment.getApplication(), key, true);
+    }
+
+    private static Map<Object, Object> tabs() {
+        Map<Object, Object> tabs = new LinkedHashMap<>();
+        tabs.put("home", HOME);
+        tabs.put("calls", CALLS);
+        tabs.put("all", ALL);
+        return tabs;
     }
 
 }

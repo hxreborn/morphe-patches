@@ -32,6 +32,13 @@ internal object ApplicationAttachFingerprint : Fingerprint(
     filters = listOf(methodCall(opcode = Opcode.INVOKE_SUPER, name = "attachBaseContext", location = MatchFirst())),
 )
 
+internal object MainActivityCreateFingerprint : Fingerprint(
+    definingClass = "Lcom/deepseek/chat/MainActivity;",
+    name = "onCreate",
+    parameters = listOf("Landroid/os/Bundle;"),
+    returnType = "V",
+)
+
 private val settingItemCall = methodCall(
     opcode = Opcode.INVOKE_VIRTUAL_RANGE,
     returnType = "V",

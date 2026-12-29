@@ -7,20 +7,33 @@
  */
 package app.morphe.patches.terabox.misc.filenames
 
-import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
+import app.morphe.patcher.Match
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
+import app.morphe.patcher.resource.PublicXmlManager
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.teraboxMultiLineFileNamesExtensionPatch
+import app.morphe.patches.shared.misc.smali.argumentRegister
+import app.morphe.patches.shared.misc.smali.replaceArrayStub
 import app.morphe.patches.terabox.misc.settings.markPatchApplied
 import app.morphe.patches.terabox.misc.settings.patchesSettingsPatch
 import app.morphe.util.findElementByAttributeValueOrThrow
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
+private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/files/MultiLineFileNames;"
 private const val FILE_NAME_LINES = "3"
+private const val FIXED_HEIGHT_ROW_LAYOUT = "layout_file_item_linear"
+private const val LIST_ITEM_FACTORIES = 2
 
 private val GROWING_ROW_LAYOUTS = listOf("item_filelist_test_b", "item_dubox_file_list_test_b")
+private val ROW_LAYOUTS = GROWING_ROW_LAYOUTS + FIXED_HEIGHT_ROW_LAYOUT
+private val ROW_ADAPTERS = listOf("FileListAdapter", "MyDuboxAdapter", "OfflineFileAdapter")
 
 @Suppress("unused")
 val multiLineFileNamesPatch: Patch = patch(
@@ -28,20 +41,42 @@ val multiLineFileNamesPatch: Patch = patch(
     description = "Shows long file names on up to three lines in Files and search results.",
 ) {
     compatibleWith(AppCompatibilities.TERABOX)
-    dependsOn(patchesSettingsPatch)
+    dependsOn(patchesSettingsPatch, teraboxMultiLineFileNamesExtensionPatch)
 
     execute {
         markPatchApplied("multiLineFileNames", multiLineFileNamesPatch)
         FileListTitleFingerprint.match().apply {
             val (singleLineCall) = instructionMatches
-            method.removeInstruction(singleLineCall.index)
+            val fileName = singleLineCall.instruction.argumentRegister(0)
+            method.replaceInstruction(
+                singleLineCall.index,
+                "invoke-static { v$fileName }, $EXTENSION_CLASS->limitToSingleLine(Landroid/widget/TextView;)V",
+            )
         }
+
+        ROW_LAYOUTS.forEach { layout ->
+            resourceFile("res/layout/$layout.xml")
+                .copyTo(resourceFile("res/layout/${multiLine(layout)}.xml", false), overwrite = true)
+        }
+        val layoutIds = PublicXmlManager(resourceFile("res/values/public.xml")).use { publicIds ->
+            ROW_LAYOUTS.forEach { publicIds.createPublicId("layout", multiLine(it)) }
+            publicIds.getDefinedIds()
+        }
+        mutableClassDefBy(EXTENSION_CLASS).apply {
+            fun replaceLayouts(stub: String, layouts: List<String>) =
+                replaceArrayStub(stub, "I", Int.SIZE_BYTES, layouts.map { layoutIds.getValue("layout" to it).toString() })
+
+            replaceLayouts("stockRowLayouts", ROW_LAYOUTS)
+            replaceLayouts("multiLineRowLayouts", ROW_LAYOUTS.map(::multiLine))
+        }
+        ROW_ADAPTERS.forEach { rowInflateFingerprint(it).match().chooseRowLayout() }
+        ListItemInflateFingerprint.matchAll(LIST_ITEM_FACTORIES..LIST_ITEM_FACTORIES).forEach { it.chooseRowLayout() }
 
         GROWING_ROW_LAYOUTS.forEach { layout ->
-            document("res/layout/$layout.xml").use { it.elementWithId("text1").wrapFileName() }
+            document("res/layout/${multiLine(layout)}.xml").use { it.elementWithId("text1").wrapFileName() }
         }
 
-        document("res/layout/layout_file_item_linear.xml").use { document ->
+        document("res/layout/${multiLine(FIXED_HEIGHT_ROW_LAYOUT)}.xml").use { document ->
             document.elementWithId("top_title_tv").wrapFileName()
             document.documentElement.apply {
                 setAttribute("android:minHeight", getAttribute("android:layout_height"))
@@ -64,6 +99,20 @@ val multiLineFileNamesPatch: Patch = patch(
             }
         }
     }
+}
+
+private fun multiLine(layout: String) = "hx_terabox_multi_line_$layout"
+
+private fun Match.chooseRowLayout() {
+    val (inflate) = instructionMatches
+    val layout = inflate.instruction.argumentRegister(1)
+    method.addInstructions(
+        inflate.index,
+        """
+            invoke-static { v$layout }, $EXTENSION_CLASS->rowLayout(I)I
+            move-result v$layout
+        """,
+    )
 }
 
 private fun Document.elementWithId(id: String): Element =

@@ -82,6 +82,21 @@ public final class ClientInterceptorsTest {
     }
 
     @Test
+    public void keepsOnlyTheTerminalInterceptorBehindTheNewOne() throws IOException, ReflectiveOperationException {
+        // given
+        OkHttpClient app = givenClientWithTagInterceptor();
+        Object proxy = ClientInterceptors.proxy(this.loader, new RewritingInterceptor());
+
+        // when
+        OkHttpClient client = (OkHttpClient) ClientInterceptors.onlyBeforeTerminal(app, proxy);
+        client.newCall(new Request.Builder().url("https://example.com/a").build()).execute().close();
+
+        // then
+        Assertions.assertThat(client.interceptors()).hasSize(2).startsWith((Interceptor) proxy);
+        Assertions.assertThat(this.seenByTerminal).containsExactly((String) null);
+    }
+
+    @Test
     public void withholdsTheClientAddressAfterTheAppSetItWhenWiredLikeThePatch()
             throws IOException, ReflectiveOperationException {
         // given

@@ -7,20 +7,34 @@
  */
 package app.morphe.patches.ridmik.misc.spacebar
 
-import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.ridmik.misc.settings.markPatchApplied
+import app.morphe.patches.ridmik.misc.settings.patchesSettingsPatch
+import app.morphe.patches.ridmik.misc.settings.skipWhenOn
 import app.morphe.patches.shared.compat.AppCompatibilities
 
+internal fun skipCursorTimer() {
+    val cursorTimerStart = SpaceBarTouchFingerprint.instructionMatches.single().index
+    SpaceBarTouchFingerprint.method.skipWhenOn(
+        "isSpaceBarCursorDisabled",
+        first = cursorTimerStart,
+        next = cursorTimerStart + 1,
+    )
+}
+
 @Suppress("unused")
-val disableSpaceBarCursorPatch = patch(
+val disableSpaceBarCursorPatch: Patch = patch(
     name = "Disable space bar cursor control",
-    description = "Stops the space bar from vibrating and moving the cursor when held.",
-    default = false,
+    description = "Stops the space bar from vibrating and moving the cursor when held. " +
+        "Starts after you turn it on in the Patches menu.",
 ) {
     compatibleWith(AppCompatibilities.RIDMIK_KEYBOARD)
 
+    dependsOn(patchesSettingsPatch)
+
     execute {
-        val cursorTimerStart = SpaceBarTouchFingerprint.instructionMatches.single()
-        SpaceBarTouchFingerprint.method.removeInstruction(cursorTimerStart.index)
+        markPatchApplied("disableSpaceBarCursor", disableSpaceBarCursorPatch)
+        skipCursorTimer()
     }
 }

@@ -38,6 +38,10 @@ public final class ClientIdentityTest {
 
     private static final int LOGGED_PREFIX_LENGTH = 8;
 
+    private static final long NOW_MS = 1_800_000_000_000L;
+
+    private static final long PAUSE_MS = 1000L;
+
     private static final String FALLBACK = "{\"package_name\":\"com.community.oneroom\",\"version_code\":50020133,"
             + "\"device_id\":\"random\",\"gaid\":\"hook-gaid\",\"os_version\":\"16\"}";
 
@@ -117,6 +121,43 @@ public final class ClientIdentityTest {
 
         // then
         Assertions.assertThat(this.identity.deviceId()).isEqualTo(current);
+    }
+
+    @Test
+    public void recordsOneGuestLoginPerPause() {
+        // when
+        boolean first = this.identity.tryRecordGuestLogin(NOW_MS, PAUSE_MS);
+        boolean second = this.identity.tryRecordGuestLogin(NOW_MS + PAUSE_MS - 1, PAUSE_MS);
+        boolean third = this.identity.tryRecordGuestLogin(NOW_MS + PAUSE_MS, PAUSE_MS);
+
+        // then
+        Assertions.assertThat(first).isTrue();
+        Assertions.assertThat(second).isFalse();
+        Assertions.assertThat(third).isTrue();
+    }
+
+    @Test
+    public void keepsThePauseAcrossRestarts() {
+        // given
+        this.identity.tryRecordGuestLogin(NOW_MS, PAUSE_MS);
+
+        // when
+        ClientIdentity relaunched = new ClientIdentity(FALLBACK, this.preferences);
+
+        // then
+        Assertions.assertThat(relaunched.tryRecordGuestLogin(NOW_MS + 1, PAUSE_MS)).isFalse();
+    }
+
+    @Test
+    public void refusesAGuestLoginThatCannotBeRecorded() {
+        // given
+        ClientIdentity unstored = new ClientIdentity(FALLBACK, null);
+
+        // when
+        boolean recorded = unstored.tryRecordGuestLogin(NOW_MS, PAUSE_MS);
+
+        // then
+        Assertions.assertThat(recorded).isFalse();
     }
 
     @Test

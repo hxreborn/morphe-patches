@@ -31,9 +31,11 @@ import android.util.Log;
 import hx.background.StoppedWorkers;
 import hx.debuginfo.DebugInfo;
 import hx.downloads.SaveDownloads;
+import hx.gateway.BlockedGuestInterceptor;
 import hx.gateway.BuildTag;
 import hx.gateway.BuildTagInterceptor;
 import hx.gateway.ClientAddressInterceptor;
+import hx.gateway.ClientIdentity;
 import hx.gateway.CloudFrontPlayInfoClient;
 import hx.gateway.SharedHeaders;
 import hx.gateway.TvApiClient;
@@ -44,6 +46,7 @@ import hx.menu.SettingsEntry;
 import hx.okhttp.ApiClient;
 import hx.okhttp.AppNetwork;
 import hx.okhttp.ClientInterceptors;
+import hx.platform.AppGuestAccount;
 import hx.platform.AssetMarker;
 import hx.platform.HostConfig;
 import hx.platform.HotPatches;
@@ -99,14 +102,21 @@ public final class AppPatch {
     }
 
     private static void installInterceptors(Class<?> manager, BuildTag buildTag, BuildTagInterceptor tagger,
-            boolean premiumUnlocked) throws ReflectiveOperationException {
+            ClientIdentity identity, HostConfig hostConfig, boolean premiumUnlocked)
+            throws ReflectiveOperationException {
         AppNetwork network = AppNetwork.locate(manager);
         Object taggedClient = withBuildTagInterceptor(network.loader, network.client, tagger);
         EpisodeLengths lengths = new EpisodeLengths();
         ClientAddressInterceptor addressInterceptor = new ClientAddressInterceptor(premiumUnlocked,
                 new LaboratoryCountry(network.loader), lengths);
-        Object gatewayClient = ClientInterceptors.addBeforeTerminal(taggedClient,
-                ClientInterceptors.proxy(network.loader, addressInterceptor));
+        Object addressProxy = ClientInterceptors.proxy(network.loader, addressInterceptor);
+        if (isMainProcess()) {
+            Object recoveryClient = ClientInterceptors.onlyBeforeTerminal(network.client, addressProxy);
+            taggedClient = ClientInterceptors.addBeforeTerminal(taggedClient,
+                    ClientInterceptors.proxy(network.loader, new BlockedGuestInterceptor(recoveryClient, identity,
+                            new AppGuestAccount(network.loader, hostConfig))));
+        }
+        Object gatewayClient = ClientInterceptors.addBeforeTerminal(taggedClient, addressProxy);
         MovieBoxSource source = new MovieBoxSource(new ApiClient(network.loader, gatewayClient, network.apiBase),
                 new CloudFrontPlayInfoClient(buildTag), new TvApiClient(buildTag), lengths);
         DashServer server = bindServer(source);
@@ -198,6 +208,8 @@ public final class AppPatch {
 
         private BuildTagInterceptor tagger;
 
+        private ClientIdentity identity;
+
         private Throwable failure;
 
         Installer(ClassLoader preferred) {
@@ -251,7 +263,8 @@ public final class AppPatch {
             }
             this.tagger.tagSharedHeaders();
             try {
-                installInterceptors(manager, this.buildTag, this.tagger, this.premiumUnlocked);
+                installInterceptors(manager, this.buildTag, this.tagger, this.identity, this.hostConfig,
+                        this.premiumUnlocked);
                 return true;
             } catch (Throwable ex) {
                 this.failure = ex;
@@ -316,8 +329,9 @@ public final class AppPatch {
                 return false;
             }
             this.buildTag = tag;
+            this.identity = ClientIdentity.forInstalledApp();
             this.tagger = new BuildTagInterceptor(tag, sharedHeaders(loader, this.hostConfig.sharedHeaders()),
-                    AssetMarker.exists(AssetMarker.SPOOFED_IDLE_DATA));
+                    this.identity, AssetMarker.exists(AssetMarker.SPOOFED_IDLE_DATA));
             return true;
         }
 

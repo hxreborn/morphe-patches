@@ -60,6 +60,7 @@ private fun Document.declareLocalApiComponents() {
     }
     application.adoptChild("receiver") {
         setAttribute("android:name", "$SERVICE_PACKAGE.BootReceiver")
+        setAttribute("android:enabled", "false")
         setAttribute("android:exported", "false")
         adoptChild("intent-filter") {
             adoptChild("action") { setAttribute("android:name", "android.intent.action.BOOT_COMPLETED") }
@@ -73,7 +74,6 @@ val localApiPatch: Patch = patch(
     description = "Lets other apps on this phone use your DeepSeek account, at an address and with a key that work " +
         "like the OpenAI API. Turn it on in the patches menu. Only apps on this phone can reach it, and requests " +
         "count toward your account's limits.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     availability(requireStandardInstall)

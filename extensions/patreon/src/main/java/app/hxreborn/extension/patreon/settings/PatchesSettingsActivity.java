@@ -63,13 +63,17 @@ public final class PatchesSettingsActivity
         if (!NavigationButtons.isPatched()) {
             return;
         }
+        String[] descriptions = NavigationButtons.tabDescriptions();
         for (int index = 0; index < NavigationButtons.TABS.length; index++) {
             String tab = NavigationButtons.TABS[index];
             String label = NavigationButtons.TAB_LABELS[index];
-            rows().switchRow(card, NavigationButtons.TAB_ICONS[index], "Hide " + label,
-                    NavigationButtons.TAB_DESCRIPTIONS[index], NavigationButtons.isHiddenByUser(tab),
-                    setting(NavigationButtons.HIDE_TAB_KEY_PREFIX + tab, RestartPolicy.REQUIRED,
-                            () -> NavigationButtons.isHiddenByUser(tab)),
+            String description = descriptions[index];
+            if (description == null) {
+                continue;
+            }
+            rows().switchRow(card, NavigationButtons.TAB_ICONS[index], "Hide " + label, description,
+                    NavigationButtons.isHiddenByUser(tab), setting(NavigationButtons.HIDE_TAB_KEY_PREFIX + tab,
+                            RestartPolicy.REQUIRED, () -> NavigationButtons.isHiddenByUser(tab)),
                     (hidden) -> {
                         NavigationButtons.setHiddenByUser(tab, hidden);
                         reportNavigationButtonsState();

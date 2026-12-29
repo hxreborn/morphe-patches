@@ -87,7 +87,7 @@ public class NoticeFileTest {
         Assertions.assertThat(describe(NOTICE.credits.get(0)))
             .containsExactly(
                     "MorpheApp/morphe-patches | GPLv3 | https://github.com/MorpheApp/morphe-patches | null | "
-                            + "GmsCore support, signature spoofing and the Proton Mail signature patch",
+                            + "GmsCore support and signature spoofing",
                     "hoo-dles/morphe-patches | GPLv3 | https://codeberg.org/hoodles/morphe-patches | null | "
                             + "Duolingo, iiec, Proton VPN and shared patches",
                     "Quantro100/Morphe-patches | GPLv3 | https://github.com/Quantro100/Morphe-patches | null | "

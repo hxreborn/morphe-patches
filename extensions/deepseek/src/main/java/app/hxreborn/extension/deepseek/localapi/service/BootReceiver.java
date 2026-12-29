@@ -21,12 +21,24 @@
 package app.hxreborn.extension.deepseek.localapi.service;
 
 import android.content.BroadcastReceiver;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 
 import app.hxreborn.extension.deepseek.localapi.settings.LocalApiControls;
 
 public final class BootReceiver extends BroadcastReceiver {
+
+    static void setEnabled(Context context, boolean enabled) {
+        PackageManager packageManager = context.getPackageManager();
+        ComponentName receiver = new ComponentName(context, BootReceiver.class);
+        int state = enabled ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                : PackageManager.COMPONENT_ENABLED_STATE_DEFAULT;
+        if (packageManager.getComponentEnabledSetting(receiver) != state) {
+            packageManager.setComponentEnabledSetting(receiver, state, PackageManager.DONT_KILL_APP);
+        }
+    }
 
     @Override
     public void onReceive(Context context, Intent intent) {

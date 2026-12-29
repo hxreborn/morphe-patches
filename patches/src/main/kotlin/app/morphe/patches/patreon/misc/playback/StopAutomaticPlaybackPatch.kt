@@ -25,7 +25,6 @@ private const val AUTOMATIC_PLAYBACK_CLASS = "${PATREON_EXTENSION_PACKAGE}playba
 val stopAutomaticPlaybackPatch: Patch = patch(
     name = "Stop automatic playback",
     description = "Opens posts without playing them and stops the next item from starting by itself.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.PATREON)
     dependsOn(patchesSettingsPatch)

@@ -27,7 +27,6 @@ val customAccentColorPatch: Patch = patch(
     name = "Custom accent color",
     description = "Replaces the stock blue on buttons and chips with a preset color you pick, " +
         "in light and dark mode.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekThemeExtensionPatch, patchesSettingsPatch)

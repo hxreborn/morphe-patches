@@ -14,3 +14,9 @@ internal object AdInitializationFingerprint : Fingerprint(
     parameters = listOf("I"),
     strings = listOf("ad.block", "ad_priority", "ad.native_size"),
 )
+
+internal object ShowConsentFormFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = emptyList(),
+    strings = listOf("No available form can be built."),
+)

@@ -166,10 +166,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 setting(HiddenHomeItems.CATEGORIES_KEY, RestartPolicy.REQUIRED,
                         () -> HiddenHomeItems.categories(this.activity)),
                 picker::showCategories);
+        String hiddenRows = picker.hiddenCount(picker.countHiddenRows());
         this.rows.choiceRow(card, ROWS_ICON, picker.rowsTitle(),
                 MenuStrings.text(this.activity, "hx_moviebox_hide_home_rows_description", "Inside each category"),
-                picker.hiddenCount(HiddenHomeItems.savedRows(this.activity).size()), setting(HiddenHomeItems.ROWS_KEY,
-                        RestartPolicy.REQUIRED, () -> HiddenHomeItems.savedRows(this.activity)),
+                hiddenRows, setting(HiddenHomeItems.ROWS_KEY, RestartPolicy.REQUIRED,
+                        () -> HiddenHomeItems.savedRows(this.activity)),
                 picker::showRowCategories);
     }
 

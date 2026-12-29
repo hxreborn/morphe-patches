@@ -33,7 +33,6 @@ val showKeyboardButtonPatch: Patch = patch(
     name = "Show keyboard button",
     description = "Adds the keyboard button to word bank translations. " +
         "They open with the keyboard or the word bank, whichever you picked last.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.DUOLINGO)
 

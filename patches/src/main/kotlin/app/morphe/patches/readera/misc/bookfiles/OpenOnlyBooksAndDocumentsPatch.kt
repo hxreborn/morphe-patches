@@ -22,7 +22,6 @@ val openOnlyBooksAndDocumentsPatch = patch(
     description = "Offers ReadEra only for books and documents when you open a file in another app. " +
         "ZIP and RAR archives no longer open in ReadEra from other apps. " +
         "FB2, FB3 and AZW books open only when the other app passes on the file name.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.READERA)
 
@@ -32,7 +31,7 @@ val openOnlyBooksAndDocumentsPatch = patch(
         patchesSettingsPatch,
         patch {
             execute {
-                document("AndroidManifest.xml").use { it.acceptOnlyBooksAndDocuments() }
+                document("AndroidManifest.xml").use { it.addOpenWithEntries() }
             }
         },
     )

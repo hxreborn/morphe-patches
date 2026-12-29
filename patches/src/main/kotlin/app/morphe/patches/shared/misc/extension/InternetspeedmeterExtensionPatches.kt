@@ -22,3 +22,7 @@ internal val internetspeedmeterUnlockPremiumExtensionPatch = patch {
 internal val internetspeedmeterInterfaceCountersExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/internetspeedmeter-interface-counters.mpe")
 }
+
+internal val internetspeedmeterStatusBarChannelExtensionPatch = patch {
+    extendWithLicensed("extensions/hxreborn/internetspeedmeter-status-bar-channel.mpe")
+}

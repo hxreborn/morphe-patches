@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.deepseek.settings;
 
+import android.app.Activity;
 import android.content.Context;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
@@ -130,7 +131,11 @@ enum SwitchSetting implements PatchSwitch {
 
     @Override
     public boolean save(Context context, boolean enabled) {
-        return PatchSettings.setEnabled(this.key, enabled);
+        boolean saved = PatchSettings.setEnabled(this.key, enabled);
+        if (saved && this == AMOLED_THEME) {
+            PatchesSettingsActivity.selectLaunchScreen((Activity) context);
+        }
+        return saved;
     }
 
 }

@@ -47,8 +47,8 @@ val finishRepliesInBackgroundPatch: Patch = patch(
     name = "Finish replies in the background",
     description = "Keeps a reply streaming for up to 20 minutes after you leave DeepSeek, with a Writing a reply " +
         "notification while it runs and a Reply ready notification when it finishes. Asks once for notification " +
-        "access with your first reply. With the screen off, Android can still pause the reply.",
-    default = false,
+        "access with your first reply. With the screen off, Android can still pause the reply. " +
+        "Turn it on in the patches menu.",
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     availability(requireStandardInstall)

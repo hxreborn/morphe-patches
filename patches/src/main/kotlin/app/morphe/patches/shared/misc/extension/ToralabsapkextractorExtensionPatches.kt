@@ -12,3 +12,6 @@ internal val toralabsApkExtractorFollowSystemThemeExtensionPatch =
 
 internal val toralabsApkExtractorAmoledDarkThemeExtensionPatch =
     extensionPayload("toralabsapkextractor-amoled-dark-theme")
+
+internal val toralabsApkExtractorSaveSplitAppsExtensionPatch =
+    extensionPayload("toralabsapkextractor-save-split-apps")

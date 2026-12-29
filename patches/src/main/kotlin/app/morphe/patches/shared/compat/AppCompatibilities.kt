@@ -191,6 +191,15 @@ internal object AppCompatibilities {
         ),
     )
 
+    val ARC_PLAYER_READING_SYSTEM_BRIGHTNESS = Compatibility(
+        name = ARC_PLAYER.name!!,
+        packageName = ARC_PLAYER.packageName!!,
+        apkFileType = ARC_PLAYER.apkFileType,
+        appIconColor = ARC_PLAYER.appIconColor,
+        signatures = ARC_PLAYER.signatures,
+        targets = ARC_PLAYER.targets.filterNot { it.version == "1.4.2.141" },
+    )
+
     val ARDUINODROID = Compatibility(
         name = "ArduinoDroid",
         packageName = "name.antonsmirnov.android.arduinodroid2",
@@ -890,6 +899,15 @@ internal object AppCompatibilities {
             AppTarget(version = "10.3", versionCode = 97, minSdk = 24),
             AppTarget(version = "10.4", versionCode = 98, minSdk = 32),
         ),
+    )
+
+    val ECHO_EQUALIZER_RUN_WITHOUT_NOTIFICATIONS = Compatibility(
+        name = ECHO_EQUALIZER.name!!,
+        packageName = ECHO_EQUALIZER.packageName!!,
+        apkFileType = ECHO_EQUALIZER.apkFileType,
+        appIconColor = ECHO_EQUALIZER.appIconColor,
+        signatures = ECHO_EQUALIZER.signatures,
+        targets = ECHO_EQUALIZER.targets.filterNot { it.version == "10.4" },
     )
 
     val ECHOGRAM = Compatibility(

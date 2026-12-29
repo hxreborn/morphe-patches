@@ -32,7 +32,6 @@ val showChatStatisticsPatch: Patch = patch(
         "replies and reasoning, and the oldest chat stored on this device. " +
         "Counts only chats that were opened on this device. " +
         "Names each account by its email or masked phone number when known.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekStatisticsExtensionPatch, patchesSettingsPatch)

@@ -30,8 +30,7 @@ val clearOldCachedImagesPatch: Patch = patch(
     name = "Clear old cached images",
     description = "Deletes cached images and chart renders that are older than 3, 7 or 30 days when DeepSeek " +
         "starts. Adds a Storage section with an age row to the patches menu. The cleanup runs at most once a day, " +
-        "so a changed age applies after the next daily cleanup.",
-    default = false,
+        "so a changed age applies after the next daily cleanup. Off until you pick an age.",
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekCacheExtensionPatch, patchesSettingsPatch)

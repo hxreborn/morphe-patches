@@ -114,6 +114,17 @@ public final class PatchesMenuAboutTest {
         assertFalse(texts.contains("App"));
     }
 
+    @Test
+    @Config(shadows = { NavigationButtonsApplied.class })
+    public void tabMissingFromTheAppHasNoRow() {
+        // when
+        List<String> texts = ViewTexts.texts(activity());
+
+        // then
+        assertTrue(texts.contains("Hide Library"));
+        assertFalse(texts.contains("Hide Quip"));
+    }
+
     @SuppressWarnings("resource")
     private static PatchesSettingsActivity activity() {
         return Robolectric.buildActivity(PatchesSettingsActivity.class).setup().get();
@@ -152,6 +163,11 @@ public final class PatchesMenuAboutTest {
         @Implementation
         protected static String patchName() {
             return NAVIGATION_BUTTONS_PATCH;
+        }
+
+        @Implementation
+        protected static String libraryDescription() {
+            return "Removes Library from the bottom bar.";
         }
 
     }

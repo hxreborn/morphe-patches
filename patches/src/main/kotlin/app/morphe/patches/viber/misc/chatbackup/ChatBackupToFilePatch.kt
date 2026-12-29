@@ -41,7 +41,6 @@ val chatBackupToFilePatch: Patch = patch(
     description = "Adds a Chat backups screen to the patches menu. Back up chats saves messages to a file you " +
         "choose and Restore chats reads them back, without Google Drive. Scheduled backups save to a folder on a " +
         "timer while Viber is open.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.VIBER)
     dependsOn(viberChatBackupToFileExtensionPatch, patchesSettingsPatch)

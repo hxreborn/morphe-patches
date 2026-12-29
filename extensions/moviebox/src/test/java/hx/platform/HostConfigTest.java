@@ -31,11 +31,17 @@ import org.junit.Test;
 
 public final class HostConfigTest {
 
-    private static final String COMPLETE = "network_manager=hp.c\nshared_headers=gp.b\nbuild_tag_format=MILLIS\n";
+    private static final String LOGIN_NAMES = "login_provider=l.t\nlogin_current_user=i\nlogin_save_user=c\n"
+            + "login_accept_response=h\n";
 
-    private static final String WITHOUT_SHARED_HEADERS = "network_manager=hp.c\nbuild_tag_format=MILLIS\n";
+    private static final String COMPLETE = "network_manager=hp.c\nshared_headers=gp.b\nbuild_tag_format=MILLIS\n"
+            + LOGIN_NAMES;
 
-    private static final String UNKNOWN_FORMAT = "network_manager=hp.c\nshared_headers=gp.b\nbuild_tag_format=HOURS\n";
+    private static final String WITHOUT_SHARED_HEADERS = "network_manager=hp.c\nbuild_tag_format=MILLIS\n"
+            + LOGIN_NAMES;
+
+    private static final String UNKNOWN_FORMAT = "network_manager=hp.c\nshared_headers=gp.b\nbuild_tag_format=HOURS\n"
+            + LOGIN_NAMES;
 
     @Test
     public void readsTheHostClassNamesAndTheBuildTagFormat() throws IOException {
@@ -46,6 +52,18 @@ public final class HostConfigTest {
         Assertions.assertThat(config.networkManager()).isEqualTo("hp.c");
         Assertions.assertThat(config.sharedHeaders()).isEqualTo("gp.b");
         Assertions.assertThat(config.buildTagFormat()).isEqualTo(BuildTagFormat.MILLIS);
+    }
+
+    @Test
+    public void readsTheLoginNames() throws IOException {
+        // when
+        HostConfig config = HostConfig.parse(asset(COMPLETE));
+
+        // then
+        Assertions.assertThat(config.loginProvider()).isEqualTo("l.t");
+        Assertions.assertThat(config.currentUserMethod()).isEqualTo("i");
+        Assertions.assertThat(config.saveUserMethod()).isEqualTo("c");
+        Assertions.assertThat(config.acceptResponseMethod()).isEqualTo("h");
     }
 
     @Test

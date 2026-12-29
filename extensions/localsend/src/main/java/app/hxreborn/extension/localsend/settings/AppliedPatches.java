@@ -33,6 +33,10 @@ public final class AppliedPatches {
 
     public static final String KEEP_OPEN_FILE_PROMPT = "keepOpenFilePrompt";
 
+    public static final String REPLACE_EXISTING_FILES = "replaceExistingFiles";
+
+    public static final String KEEP_SCREEN_ON = "keepScreenOn";
+
     public static final String SEND_TEXT_AND_CLIPBOARD = "sendTextAndClipboard";
 
     public static final String HOTSPOT_QR = "hotspotQr";
@@ -41,7 +45,7 @@ public final class AppliedPatches {
 
     private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList(RECEIVE_IN_BACKGROUND,
             RECEIVED_FILES_NOTIFICATION, KEEP_OPEN_FILE_PROMPT, SEND_TEXT_AND_CLIPBOARD, "patchesRow", HOTSPOT_QR,
-            "filePicking", "replaceExistingFiles", "keepScreenOn", NETWORK_ADDRESSES, "fullIpAddress"));
+            "filePicking", REPLACE_EXISTING_FILES, KEEP_SCREEN_ON, NETWORK_ADDRESSES, "fullIpAddress"));
 
     private AppliedPatches() {
     }

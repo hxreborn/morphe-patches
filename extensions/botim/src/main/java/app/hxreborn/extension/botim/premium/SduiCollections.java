@@ -21,13 +21,18 @@
 package app.hxreborn.extension.botim.premium;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @SuppressWarnings("unused")
 public final class SduiCollections {
 
-    private static final String VIP_UPSELL_ITEM_ID = "screen_vip.root";
+    private static final Set<String> VIP_UPSELL_ITEM_IDS = Collections
+        .unmodifiableSet(new HashSet<>(Arrays.asList("screen_vip.root", "slot.botim.home.vip")));
 
     private SduiCollections() {
 
@@ -36,7 +41,7 @@ public final class SduiCollections {
     public static List<Object> withoutVipUpsell(List<Object> items) {
         List<Object> visible = new ArrayList<>(items.size());
         for (Object item : items) {
-            if (item instanceof Map && VIP_UPSELL_ITEM_ID.equals(((Map<?, ?>) item).get("id"))) {
+            if (item instanceof Map && VIP_UPSELL_ITEM_IDS.contains(((Map<?, ?>) item).get("id"))) {
                 continue;
             }
             visible.add(item);

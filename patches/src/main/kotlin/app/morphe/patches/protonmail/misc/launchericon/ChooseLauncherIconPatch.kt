@@ -41,7 +41,6 @@ val chooseLauncherIconPatch: Patch = patch(
     name = "Choose launcher icon",
     description = "Adds Dark, Purple and Black Proton Mail icons to the patches menu. " +
         "Unavailable while the discreet app icon is on.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.PROTON_MAIL)
     availability(requireStandardInstall)

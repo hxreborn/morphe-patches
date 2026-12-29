@@ -7,14 +7,16 @@
  */
 package app.morphe.patches.ridmik.misc.longpress
 
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.idlefish.body
 import app.morphe.patches.idlefish.patchedClasses
-import com.android.tools.smali.dexlib2.Opcode
+import app.morphe.patches.ridmik.misc.settings.assertSkippedWhenOn
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 private const val ENTER_CODE = 0xa
+private const val EDITING_KEYS = "CVXcvx"
 
 private fun comparison(code: Int) = "const/16 v1, $code\nif-eq v0, v1, :special"
 
@@ -22,10 +24,10 @@ private val POINTER_TRACKER = """
 .class public Lfixture/PointerTracker;
 .super Ljava/lang/Object;
 .method public onLongPressed()V
-.registers 3
+.registers 4
 const/4 v0, 0x0
 ${comparison(ENTER_CODE)}
-${"CVXcvx".map { comparison(it.code) }.joinToString("\n")}
+${EDITING_KEYS.map { comparison(it.code) }.joinToString("\n")}
 goto :popup
 :special
 return-void
@@ -37,10 +39,16 @@ return-void
 
 internal class DisableLongPressEditingPatchTest {
     @Test
-    fun `remove X C and V comparisons and keep the enter key comparison`() {
-        val body = patchedClasses(disableLongPressEditingPatch, listOf(POINTER_TRACKER)).single().methods.single().body()
+    fun `skip only the X C and V comparisons while the switch is on`() {
+        val body = patchedClasses(patch { execute { skipLongPressEditing() } }, listOf(POINTER_TRACKER))
+            .single().methods.single().body()
 
-        assertEquals(listOf(0, ENTER_CODE), body.filterIsInstance<NarrowLiteralInstruction>().map { it.narrowLiteral })
-        assertEquals(listOf(Opcode.CONST_4, Opcode.CONST_16, Opcode.IF_EQ, Opcode.GOTO), body.take(4).map { it.opcode })
+        val skipped = body.assertSkippedWhenOn("isLongPressEditingDisabled")
+
+        assertEquals(
+            EDITING_KEYS.map { it.code },
+            skipped.filterIsInstance<NarrowLiteralInstruction>().map { it.narrowLiteral },
+        )
+        assertEquals(EDITING_KEYS.length * 2, skipped.size)
     }
 }

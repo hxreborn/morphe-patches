@@ -11,6 +11,7 @@ import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
@@ -43,15 +44,27 @@ private fun Match.filterBackupPermissions() {
 @Suppress("unused")
 val linkAsSecondaryDevicePatch: Patch = patch(
     name = "Link as secondary device",
-    description = "Starts a new install as a device linked to your main Viber phone. " +
+    description = "Starts a Clone app copy as a device linked to your main Viber phone. " +
         "Viber hides Add contact and Hide chat on linked devices.",
 ) {
     compatibleWith(AppCompatibilities.VIBER)
     dependsOn(spoofSignaturePatch, patchesSettingsPatch)
 
+    val linkWithoutCloneApp by booleanOption(
+        key = "linkWithoutCloneApp",
+        default = false,
+        title = "Link without Clone app",
+        description = "Also starts a normal install as a linked device, for a second phone with the same number. " +
+            "When off, a normal install activates as your main phone.",
+    )
+
     execute {
         markPatchApplied("linkAsSecondaryDevice", linkAsSecondaryDevicePatch)
-        val activateAsSecondaryCall = "$VIBER_SETTINGS_CLASS->activateAsSecondary(Z)Z"
+        val activateAsSecondaryCall = if (linkWithoutCloneApp == true) {
+            "$VIBER_SETTINGS_CLASS->activateAsSecondary(Z)Z"
+        } else {
+            "$VIBER_SETTINGS_CLASS->activateCloneAsSecondary(Z)Z"
+        }
         val secondaryDefault = SecondaryModeDefaultFingerprint.match()
         val (tabletCall, defaultTabletResult) = secondaryDefault.instructionMatches
         val tabletCheck = tabletCall.instruction.getReference<MethodReference>()!!

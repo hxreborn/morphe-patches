@@ -7,6 +7,7 @@
  */
 package app.morphe.patches.deepseek.misc.theme
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
@@ -14,14 +15,19 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.deepseek.misc.settings.MainActivityCreateFingerprint
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
 import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.deepseekThemeExtensionPatch
+import app.morphe.patches.shared.misc.hostedcomponents.addStyle
+import app.morphe.patches.shared.misc.hostedcomponents.replaceThemeStub
 import app.morphe.patches.shared.misc.proton.indexOfLastWriteOrNull
 import app.morphe.patches.shared.misc.smali.descriptor
+import app.morphe.patches.shared.misc.smali.forwardStub
 import app.morphe.util.adoptChild
 import app.morphe.util.findElementByAttributeValueOrThrow
 import app.morphe.util.getNode
@@ -38,13 +44,21 @@ import kotlin.math.abs
 
 private const val AMOLED_THEME_CLASS = "Lapp/hxreborn/extension/deepseek/theme/AmoledTheme;"
 
+private const val PATCHES_SETTINGS_ACTIVITY_CLASS = "Lapp/hxreborn/extension/deepseek/settings/PatchesSettingsActivity;"
+
 private const val COLORS = "res/values/colors.xml"
 
 private const val NIGHT_COLORS = "res/values-night/colors.xml"
 
+private const val STYLES = "res/values/styles.xml"
+
 private const val SPLASH_STYLES = "res/values-v31/styles.xml"
 
 private const val SPLASH_STYLE = "Theme.DeepSeek"
+
+private const val STOCK_SPLASH_STYLE = "HxDeepSeekStockSplash"
+
+private const val STOCK_SPLASH_COLOR = "@color/splashscreenBackground"
 
 private const val SPLASH_ITEM = "android:windowSplashScreenBackground"
 
@@ -106,6 +120,19 @@ private fun Instruction.reload(register: Int) = when (opcode) {
     else -> throw PatchException("Dark palette background is loaded by $opcode, not a static field or a constant")
 }
 
+private fun addStockSplashStyle(): Long {
+    val style = addStyle(STOCK_SPLASH_STYLE, "@style/$SPLASH_STYLE")
+    document(STYLES).use { document ->
+        document.getElementsByTagName("style")
+            .findElementByAttributeValueOrThrow("name", STOCK_SPLASH_STYLE)
+            .adoptChild("item") {
+                setAttribute("name", SPLASH_ITEM)
+                textContent = STOCK_SPLASH_COLOR
+            }
+    }
+    return style
+}
+
 private val splashBackgroundPatch = patch {
     execute {
         mapOf(COLORS to STOCK_SPLASH, NIGHT_COLORS to BLACK).forEach { (file, value) ->
@@ -130,15 +157,19 @@ private val splashBackgroundPatch = patch {
 val amoledThemePatch: Patch = patch(
     name = "AMOLED dark theme",
     description = "Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and " +
-        "leaves in-app Settings pages dark grey. The dark launch screen is black whatever the menu switch says, " +
-        "because the switch controls only the chat and drawer pages.",
-    default = false,
+        "leaves in-app Settings pages dark grey. The dark launch screen is black too.",
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekThemeExtensionPatch, patchesSettingsPatch, splashBackgroundPatch)
 
     execute {
         markPatchApplied("amoledTheme", amoledThemePatch)
+        forwardStub(PATCHES_SETTINGS_ACTIVITY_CLASS, "selectLaunchScreen", AMOLED_THEME_CLASS, "selectLaunchScreen")
+        mutableClassDefBy(AMOLED_THEME_CLASS).replaceThemeStub("stockSplashStyle", addStockSplashStyle())
+        MainActivityCreateFingerprint.method.addInstruction(
+            0,
+            "invoke-static { p0 }, $AMOLED_THEME_CLASS->selectLaunchScreen(Landroid/app/Activity;)V",
+        )
 
         val (_, paletteCall) = ForceDarkPaletteFingerprint.match().instructionMatches
         val builder = paletteCall.getMethodCalled()

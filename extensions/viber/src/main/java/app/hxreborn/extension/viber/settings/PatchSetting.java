@@ -41,8 +41,10 @@ public enum PatchSetting implements PatchSwitch {
     REMOVE_TYPING_PRIVACY_BANNER(SettingSection.CHATS, "removeTypingPrivacyBanner", RestartPolicy.REQUIRED),
     REMOVE_LIST_GAPS(SettingSection.CHATS, "removeListGaps", RestartPolicy.REQUIRED),
     DISABLE_AI_FEATURES(SettingSection.CHATS, "disableAiFeatures", "Disable AI features", RestartPolicy.REQUIRED),
+    HIDE_POLISH_MESSAGE(SettingSection.CHATS, "hidePolishMessage", RestartPolicy.REQUIRED),
     COMPACT_CHATGPT_REPLIES(SettingSection.CHATS, "compactChatGptReplies", RestartPolicy.REQUIRED),
     SAVE_DISAPPEARING_MEDIA(SettingSection.CHATS, "saveDisappearingMedia", RestartPolicy.LIVE),
+    SEND_ANY_FILE_TYPE(SettingSection.CHATS, "sendAnyFileType", RestartPolicy.LIVE),
     FILTER_BUSINESS_CHATS(SettingSection.CHATS, "filterBusinessChats", RestartPolicy.REQUIRED),
     MUTE_BUSINESS_CHATS(SettingSection.CHATS, "muteBusinessChats", RestartPolicy.LIVE),
     IGNORE_ACCENTS_IN_CONTACT_SEARCH(SettingSection.CHATS, "ignoreAccentsInContactSearch", RestartPolicy.LIVE),
@@ -53,7 +55,9 @@ public enum PatchSetting implements PatchSwitch {
     START_FOLDER(SettingSection.FOLDERS, "startFolder", RestartPolicy.REQUIRED),
     RAISE_FOLDER_LIMIT(SettingSection.FOLDERS, "raiseFolderLimit", RestartPolicy.LIVE),
     HIDE_ADS(SettingSection.ADS, "hideAds", "Hide ads", RestartPolicy.LIVE),
+    HIDE_VIBER_DATING(SettingSection.ADS, "hideViberDating", RestartPolicy.REQUIRED),
     HIDE_PROMOTIONS(SettingSection.ADS, "hidePromotions", RestartPolicy.REQUIRED),
+    CHANGE_HEADER(SettingSection.NAVIGATION, "changeHeader", RestartPolicy.LIVE),
     HIDE_NAVIGATION_BUTTONS(SettingSection.NAVIGATION, "hideNavigationButtons", "Hide navigation buttons",
             RestartPolicy.REQUIRED),
     FLOATING_NAVIGATION_BAR(SettingSection.NAVIGATION, "floatingNavigationBar", RestartPolicy.ON_LEAVE),
@@ -62,6 +66,7 @@ public enum PatchSetting implements PatchSwitch {
     DISAPPEARING_MEDIA_PRIVACY(SettingSection.PRIVACY, "disappearingMediaPrivacy", RestartPolicy.LIVE),
     DISABLE_ANALYTICS(SettingSection.PRIVACY, "disableAnalytics", "Disable analytics", RestartPolicy.REQUIRED),
     LINK_AS_SECONDARY_DEVICE(SettingSection.APP, "linkAsSecondaryDevice", RestartPolicy.REQUIRED),
+    REMOVE_LOCKED_PLUS_ITEMS(SettingSection.APP, "removeLockedPlusItems", RestartPolicy.LIVE),
     UNLOCK_VIBER_PLUS(SettingSection.APP, "unlockViberPlus", "Unlock Viber Plus", RestartPolicy.REQUIRED);
 
     private static final String ICON_PREFIX = "hx_viber_ic_";

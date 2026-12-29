@@ -46,7 +46,6 @@ val customAssistantAvatarPatch: Patch = patch(
     name = "Custom assistant avatar",
     description = "Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose " +
         "and remove the picture. Off keeps the stock look.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekAvatarExtensionPatch, patchesSettingsPatch)

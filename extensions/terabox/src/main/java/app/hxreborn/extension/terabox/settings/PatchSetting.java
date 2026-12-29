@@ -37,6 +37,12 @@ enum PatchSetting implements PatchSwitch {
     SHOW_BACKUP_COUNT(SettingSection.BACKUP, "showBackupCount", AppliedPatches.SHOW_BACKUP_COUNT,
             "hx_terabox_ic_backup", RestartPolicy.REQUIRED),
 
+    HIDE_PENDING_BACKUP_CARD(SettingSection.BACKUP, "hidePendingBackupCard", AppliedPatches.HIDE_PENDING_BACKUP_CARD,
+            "hx_terabox_ic_pending_backup", RestartPolicy.LIVE),
+
+    MULTI_LINE_FILE_NAMES(SettingSection.FILES, "multiLineFileNames", AppliedPatches.MULTI_LINE_FILE_NAMES,
+            "hx_terabox_ic_multi_line", RestartPolicy.REQUIRED),
+
     SORT_BY_ORIGINAL_DATE(SettingSection.FILES, "sortByOriginalDate", AppliedPatches.SORT_BY_ORIGINAL_DATE,
             "hx_terabox_ic_sort", RestartPolicy.REQUIRED),
 
@@ -81,7 +87,12 @@ enum PatchSetting implements PatchSwitch {
 
     @Override
     public String description(Context context) {
-        return (this == SHOW_BACKUP_COUNT) ? "Shows remaining backup files" : AppliedPatches.description(this.patch);
+        return switch (this) {
+            case SHOW_BACKUP_COUNT -> "Shows remaining backup files";
+            case HIDE_PENDING_BACKUP_CARD -> "Removes the backup prompt from Transfer List";
+            case MULTI_LINE_FILE_NAMES -> "Shows long names on up to three lines";
+            default -> AppliedPatches.description(this.patch);
+        };
     }
 
     @Override

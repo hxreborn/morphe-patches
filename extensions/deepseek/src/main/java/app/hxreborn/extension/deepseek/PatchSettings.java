@@ -22,7 +22,10 @@ package app.hxreborn.extension.deepseek;
 
 import java.io.File;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -147,6 +150,9 @@ public final class PatchSettings {
     private static final List<String> KEPT_AFTER_RESET = Arrays.asList(PERSONAL_SETTINGS_OWNER, PERSONAL_FILES_FOLDER,
             LOCAL_API_KEY, LOCAL_API_OWNED_SESSIONS);
 
+    private static final Set<String> OFF_BY_DEFAULT = Collections
+        .unmodifiableSet(new HashSet<>(Arrays.asList(SPIN_HOME_WHALE, TEXT_WAVE, BACKGROUND_REPLIES)));
+
     private static volatile SharedPreferences preferences;
 
     private static volatile Context applicationContext;
@@ -178,7 +184,7 @@ public final class PatchSettings {
     }
 
     public static boolean isEnabled(String key) {
-        return isEnabled(key, true);
+        return isEnabled(key, !OFF_BY_DEFAULT.contains(key));
     }
 
     public static boolean isEnabled(String key, boolean fallback) {

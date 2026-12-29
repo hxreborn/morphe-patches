@@ -216,7 +216,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                 SwitchSetting.REMOVE_MODEL_SWITCH_SUGGESTIONS, SwitchSetting.SHOW_EXPERT_AND_VISION_MODELS);
         LinearLayout home = cards.card(SettingSection.HOME);
         LinearLayout standardGreeting = cards.addSwitch(SettingSection.HOME, SwitchSetting.STANDARD_HOME_GREETING);
-        if (standardGreeting != null) {
+        if (standardGreeting != null && AppliedPatches.isApplied(AppliedPatches.CUSTOM_GREETING)) {
             this.rows.replacedBy(standardGreeting,
                     MenuStrings.patchName(this, AppliedPatches.name(AppliedPatches.CUSTOM_GREETING)),
                     StandardGreetingOverride.isActive(AppliedPatches.isApplied(AppliedPatches.CUSTOM_GREETING),
@@ -295,6 +295,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void applyLocalApiSettings() {
+    }
+
+    static void selectLaunchScreen(Activity activity) {
     }
 
     private static void addCustomGreetingRow(LinearLayout card, PatchesMenuScreen menu, Runnable refresh) {
@@ -389,6 +392,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     protected boolean resetToDefaults() {
         boolean saved = PatchSettings.resetToDefaults();
         if (saved) {
+            selectLaunchScreen(this);
             deleteAssistantAvatarPicture(this);
         }
         if (saved && AppliedPatches.isApplied(AppliedPatches.CHAT_WALLPAPER)) {

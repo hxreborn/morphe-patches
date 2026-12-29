@@ -19,6 +19,7 @@
   <string name="hx_moviebox_category_not_loaded">Open this category on Home once to list its rows</string>
   <string name="hx_moviebox_category_without_rows">This category has no rows to hide</string>
   <string name="hx_moviebox_every_row_hidden">To remove the whole category, use Hide Home categories</string>
+  <string name="hx_moviebox_other_region_rows">From another region</string>
   <string name="hx_moviebox_banner_row">Banner</string>
   <string name="hx_moviebox_untitled_row">Untitled row</string>
   <string name="hx_moviebox_section_content">Content</string>
