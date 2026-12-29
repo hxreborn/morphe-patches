@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.116.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**991 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.116.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**991 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1360,7 +1360,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="duolingo-enable-debug-mode"></a>[**Enable debug mode**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/debug/EnableDebugModePatch.kt) | Shows the debug menu and debug button. Turn it on in the patches menu. |
 | <a id="duolingo-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/navigation/HideNavigationButtonsPatch.kt) | Removes Quests, Leagues, Feed, Shop or Super from the bottom bar. Choose them in the patches menu. |
 | <a id="duolingo-linear-lesson-progress"></a>[**Linear lesson progress**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/progress/LinearLessonProgressPatch.kt) | Moves the lesson progress bar by the same amount for every correct answer. The bar starts almost empty. A mistake still moves it less, or moves it back. |
-| <a id="duolingo-mute-character-voices"></a>[**Mute character voices**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/voice/MuteCharacterVoicesPatch.kt) | Mutes the characters in Math and Chess. Keeps the Math tutor, sound effects and language lesson voices. |
+| <a id="duolingo-mute-character-voices"></a>[**Mute character voices**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/voice/MuteCharacterVoicesPatch.kt) | Mutes the characters in Math and Chess. Keeps the Math tutor, sound effects and language lesson voices. Turn it on in the patches menu. |
 | <a id="duolingo-prevent-screenshot-detection"></a>[**Prevent screenshot detection**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/screenshot/PreventScreenshotDetectionPatch.kt) | Keeps the lesson going when you take a screenshot. The screenshot saves to the gallery, with no Share this sentence sheet or detected screenshot notice. |
 | <a id="duolingo-show-keyboard-button"></a>[**Show keyboard button**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/keyboard/ShowKeyboardButtonPatch.kt) | Adds the keyboard button to word bank translations. They open with the keyboard or the word bank, whichever you picked last. |
 | <a id="duolingo-skip-after-lesson-prompts"></a>[**Skip after-lesson prompts**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/sessionend/SkipAfterLessonPromptsPatch.kt) | Skips the screens after a lesson that ask for a rating, a survey, friends, notifications, a reminder or a home screen widget, and the promos for other Duolingo features. XP, streak, quest, league and reward screens are unchanged. |

@@ -1,3 +1,9 @@
+## [1.116.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.116.0-dev.1...v1.116.0-dev.2) (2026-12-29)
+
+### New Features
+
+* **Duolingo - Mute character voices:** start with the switch off ([07d2865](https://github.com/hxreborn/morphe-patches/commit/07d28656dc009a0561630859d2f9f2aeca9df061))
+
 ## [1.116.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.115.0...v1.116.0-dev.1) (2026-12-29)
 
 ### Bug Fixes
