@@ -347,6 +347,7 @@ public final class LocalApiRunnerTest {
         this.runner.apply();
 
         await("changed port", () -> this.runner.status().port == changed);
+        awaitState(ServerState.LISTENING);
         Assert.assertTrue(isOpen(changed));
         Assert.assertFalse(isOpen(before));
     }
