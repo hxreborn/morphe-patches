@@ -35,7 +35,10 @@ public final class VideoQuality {
     private VideoQuality() {
     }
 
-    public static Object restoreSize(Context context, List<?> tracks) {
+    public static Object restoreSize(Context context, List<?> tracks, Object currentSize) {
+        if (!isEnabled(context)) {
+            return chosenQuality(context).isAutomatic() ? null : currentSize;
+        }
         List<Integer> available = new ArrayList<>();
         for (Object track : tracks) {
             available.add(quality(trackSize(track)));
@@ -45,7 +48,11 @@ public final class VideoQuality {
     }
 
     public static void saveSize(Context context, Object size) {
-        chosenQuality(context).save((size != null) ? quality(size) : ChosenQuality.AUTOMATIC);
+        chosenQuality(context).save((size != null) ? quality(size) : ChosenQuality.AUTOMATIC, isEnabled(context));
+    }
+
+    private static boolean isEnabled(Context context) {
+        return PatchSettings.isEnabled(context, PatchSettings.REMEMBER_VIDEO_QUALITY);
     }
 
     private static int quality(Object size) {

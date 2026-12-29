@@ -60,37 +60,37 @@ public class ChosenQualityTest {
 
     @Test
     public void restoresTheChosenQualityAfterARestart() {
-        this.chosenQuality.save(1080);
+        this.chosenQuality.save(1080, true);
 
         Assert.assertEquals(1080, new ChosenQuality(this.preferences).restore(FULL_HD_STREAM));
     }
 
     @Test
     public void ignoresTheLimitThatFollowsAutomatic() {
-        this.chosenQuality.save(1080);
+        this.chosenQuality.save(1080, true);
 
-        this.chosenQuality.save(ChosenQuality.AUTOMATIC);
-        this.chosenQuality.save(AUTOMATIC_LIMIT);
+        this.chosenQuality.save(ChosenQuality.AUTOMATIC, true);
+        this.chosenQuality.save(AUTOMATIC_LIMIT, true);
 
         Assert.assertEquals(ChosenQuality.AUTOMATIC, this.chosenQuality.restore(FULL_HD_STREAM));
     }
 
     @Test
     public void savesAChoiceMadeAfterAutomatic() {
-        this.chosenQuality.save(ChosenQuality.AUTOMATIC);
-        this.chosenQuality.save(AUTOMATIC_LIMIT);
+        this.chosenQuality.save(ChosenQuality.AUTOMATIC, true);
+        this.chosenQuality.save(AUTOMATIC_LIMIT, true);
 
-        this.chosenQuality.save(360);
+        this.chosenQuality.save(360, true);
 
         Assert.assertEquals(360, this.chosenQuality.restore(FULL_HD_STREAM));
     }
 
     @Test
     public void keepsTheChoiceWhenAStreamOnlyOffersLess() {
-        this.chosenQuality.save(1080);
+        this.chosenQuality.save(1080, true);
 
         int restored = this.chosenQuality.restore(SD_STREAM);
-        this.chosenQuality.save(restored);
+        this.chosenQuality.save(restored, true);
 
         Assert.assertEquals(480, restored);
         Assert.assertEquals(1080, this.chosenQuality.restore(FULL_HD_STREAM));
@@ -98,7 +98,7 @@ public class ChosenQualityTest {
 
     @Test
     public void restoresTheLowestQualityWhenAStreamOnlyOffersMore() {
-        this.chosenQuality.save(160);
+        this.chosenQuality.save(160, true);
 
         Assert.assertEquals(360, this.chosenQuality.restore(Arrays.asList(720, 360)));
         Assert.assertEquals(360, this.chosenQuality.restore(Arrays.asList(360, 720)));
@@ -106,15 +106,36 @@ public class ChosenQualityTest {
 
     @Test
     public void skipsTracksWithoutASize() {
-        this.chosenQuality.save(480);
+        this.chosenQuality.save(480, true);
 
         Assert.assertEquals(480, this.chosenQuality.restore(Arrays.asList(-1, 720, 480)));
         Assert.assertEquals(ChosenQuality.AUTOMATIC, this.chosenQuality.restore(Collections.singletonList(-1)));
     }
 
     @Test
+    public void choiceMadeWhileSwitchedOffLeavesTheStoredOne() {
+        this.chosenQuality.save(1080, true);
+
+        this.chosenQuality.save(360, false);
+
+        Assert.assertFalse(this.chosenQuality.isAutomatic());
+        Assert.assertEquals(1080, this.chosenQuality.restore(FULL_HD_STREAM));
+    }
+
+    @Test
+    public void automaticWhileSwitchedOffLeavesTheStoredChoice() {
+        this.chosenQuality.save(1080, true);
+
+        this.chosenQuality.save(ChosenQuality.AUTOMATIC, false);
+        this.chosenQuality.save(AUTOMATIC_LIMIT, false);
+
+        Assert.assertTrue(this.chosenQuality.isAutomatic());
+        Assert.assertEquals(1080, this.chosenQuality.restore(FULL_HD_STREAM));
+    }
+
+    @Test
     public void staysAutomaticWhileNoTracksAreKnown() {
-        this.chosenQuality.save(480);
+        this.chosenQuality.save(480, true);
 
         Assert.assertEquals(ChosenQuality.AUTOMATIC, this.chosenQuality.restore(Collections.emptyList()));
     }

@@ -34,7 +34,15 @@ internal val patchesSettingsPatch = patch {
 
     execute {
         addAboutRow(AppCompatibilities.KICK)
-        copyResources("kick", ResourceGroup("drawable", "hx_kick_ic_back.xml", "hx_kick_ic_keep_playing.xml"))
+        copyResources(
+            "kick",
+            ResourceGroup(
+                "drawable",
+                "hx_kick_ic_back.xml",
+                "hx_kick_ic_keep_playing.xml",
+                "hx_kick_ic_video_quality.xml",
+            ),
+        )
         editHermesBundle(::addPatchesRow)
 
         OpenUrlFingerprint.method.apply {

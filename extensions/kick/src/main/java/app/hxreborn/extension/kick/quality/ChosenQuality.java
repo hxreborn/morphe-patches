@@ -33,30 +33,43 @@ final class ChosenQuality {
 
     private final SharedPreferences preferences;
 
+    private boolean automatic = true;
+
     private boolean ignoreNextSave;
 
     ChosenQuality(SharedPreferences preferences) {
         this.preferences = preferences;
     }
 
+    boolean isAutomatic() {
+        return this.automatic;
+    }
+
     int restore(List<Integer> available) {
         int chosen = this.preferences.getInt(PatchSettings.VIDEO_QUALITY, AUTOMATIC);
         int restored = (chosen != AUTOMATIC) ? closest(available, chosen) : AUTOMATIC;
-        this.ignoreNextSave = restored != AUTOMATIC;
+        this.automatic = restored == AUTOMATIC;
+        this.ignoreNextSave = !this.automatic;
         return restored;
     }
 
-    void save(int quality) {
+    void save(int quality, boolean remember) {
         if (quality == AUTOMATIC) {
+            this.automatic = true;
             this.ignoreNextSave = true;
-            this.preferences.edit().remove(PatchSettings.VIDEO_QUALITY).apply();
+            if (remember) {
+                this.preferences.edit().remove(PatchSettings.VIDEO_QUALITY).apply();
+            }
             return;
         }
         if (this.ignoreNextSave) {
             this.ignoreNextSave = false;
             return;
         }
-        this.preferences.edit().putInt(PatchSettings.VIDEO_QUALITY, quality).apply();
+        this.automatic = false;
+        if (remember) {
+            this.preferences.edit().putInt(PatchSettings.VIDEO_QUALITY, quality).apply();
+        }
     }
 
     private static int closest(List<Integer> available, int chosen) {

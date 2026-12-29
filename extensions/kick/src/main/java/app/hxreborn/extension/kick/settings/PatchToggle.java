@@ -29,7 +29,9 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 enum PatchToggle implements PatchSwitch {
 
     KEEP_PLAYING(AppliedPatches.KEEP_PLAYING, PatchSettings.KEEP_PLAYING, "hx_kick_ic_keep_playing",
-            "Plays at the same time as other apps' videos, pauses for calls");
+            "Plays at the same time as other apps' videos, pauses for calls"),
+    REMEMBER_VIDEO_QUALITY(AppliedPatches.REMEMBER_VIDEO_QUALITY, PatchSettings.REMEMBER_VIDEO_QUALITY,
+            "hx_kick_ic_video_quality", "Keeps your choice in new streams");
 
     private final String patchKey;
 

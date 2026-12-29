@@ -30,6 +30,8 @@ public final class PatchSettings {
 
     public static final String KEEP_PLAYING = "keep_playing";
 
+    public static final String REMEMBER_VIDEO_QUALITY = "remember_video_quality";
+
     public static final String VIDEO_QUALITY = "video_quality";
 
     private static final String PREFERENCES_NAME = "hx_kick_patches";

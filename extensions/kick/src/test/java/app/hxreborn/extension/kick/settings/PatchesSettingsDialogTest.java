@@ -55,10 +55,12 @@ public final class PatchesSettingsDialogTest {
     }
 
     @Test
-    public void keepPlayingStartsOn() {
+    public void everySwitchStartsOn() {
         PatchesSettingsDialog dialog = show();
 
-        assertEquals(SwitchState.ON, AboutAssertions.switchState(dialog, PatchToggle.KEEP_PLAYING.patchName()));
+        for (PatchToggle toggle : PatchToggle.values()) {
+            assertEquals(SwitchState.ON, AboutAssertions.switchState(dialog, toggle.patchName()));
+        }
     }
 
     @Test
@@ -80,7 +82,7 @@ public final class PatchesSettingsDialogTest {
     }
 
     @Test
-    public void appliedPatchNamesIncludePatchesWithoutASwitch() {
+    public void appliedPatchNamesListEveryPatch() {
         assertEquals(AppliedPatches.keys().size(), show().appliedPatchNames().size());
     }
 
@@ -93,12 +95,16 @@ public final class PatchesSettingsDialogTest {
 
     @Test
     public void resetKeepsTheChosenVideoQuality() {
-        PatchToggle.KEEP_PLAYING.save(this.activity, false);
+        for (PatchToggle toggle : PatchToggle.values()) {
+            toggle.save(this.activity, false);
+        }
         PatchSettings.preferences(this.activity).edit().putInt(PatchSettings.VIDEO_QUALITY, 720).commit();
 
         PatchSettings.resetToDefaults(this.activity);
 
-        assertTrue(PatchToggle.KEEP_PLAYING.isEnabled(this.activity));
+        for (PatchToggle toggle : PatchToggle.values()) {
+            assertTrue(toggle.isEnabled(this.activity));
+        }
         assertEquals(720, PatchSettings.preferences(this.activity).getInt(PatchSettings.VIDEO_QUALITY, 0));
     }
 
