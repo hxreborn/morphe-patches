@@ -60,7 +60,6 @@ public final class AccentRow {
                         setting.changed();
                     }));
         value.setText(label(activity, saved));
-        value.setMinWidth(0);
         menu.rows().showAsDefault(value, saved.isStock());
     }
 

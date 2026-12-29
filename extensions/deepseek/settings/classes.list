@@ -17,7 +17,6 @@ app/hxreborn/extension/deepseek/settings/PatchesRowClick
 app/hxreborn/extension/deepseek/settings/PatchesRowIcon
 app/hxreborn/extension/deepseek/settings/PatchesRowTitle
 app/hxreborn/extension/deepseek/settings/PatchesSettingsActivity
-app/hxreborn/extension/deepseek/settings/SettingsRows
 app/hxreborn/extension/deepseek/settings/SettingsStyle
 app/hxreborn/extension/deepseek/settings/SpeedChoiceDialog
 app/hxreborn/extension/deepseek/settings/SpeedSaver

@@ -21,7 +21,6 @@
 package app.hxreborn.extension.deepseek.keywordrain;
 
 import android.app.Activity;
-import android.text.TextUtils;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -57,8 +56,6 @@ public final class KeywordRainRow {
                     }));
         value.setText(
                 rules.isEmpty() ? MenuStrings.text(activity, "hx_deepseek_rain_unset", "Not set") : rules.summary());
-        value.setSingleLine(true);
-        value.setEllipsize(TextUtils.TruncateAt.END);
         menu.rows().showAsDefault(value, rules.isEmpty());
     }
 

@@ -21,7 +21,6 @@
 package app.hxreborn.extension.deepseek.instructions;
 
 import android.app.Activity;
-import android.text.TextUtils;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -58,8 +57,6 @@ public final class InstructionsRow {
                     }));
         value.setText(saved.isEmpty() ? MenuStrings.text(activity, "hx_deepseek_instructions_unset", "Not set")
                 : CustomInstructions.summary(saved));
-        value.setSingleLine(true);
-        value.setEllipsize(TextUtils.TruncateAt.END);
         menu.rows().showAsDefault(value, saved.isEmpty());
     }
 
