@@ -40,7 +40,10 @@ internal object FolderSelectionFingerprint : Fingerprint(
 
 internal object FolderQueryFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
-    strings = listOf("[conversations].[_id] in (select conversation_id from folders_to_chats where folder_id = '"),
+    filters = listOf(
+        string("[conversations].[_id] in (select conversation_id from folders_to_chats where folder_id = '"),
+        string("[conversations].[deleted] = 0"),
+    ),
 )
 
 internal object EmptyFolderViewFingerprint : Fingerprint(

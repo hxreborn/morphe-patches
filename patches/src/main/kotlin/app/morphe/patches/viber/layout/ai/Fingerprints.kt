@@ -10,6 +10,7 @@ package app.morphe.patches.viber.layout.ai
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
@@ -17,6 +18,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.viber.misc.businessmute.CONVERSATION_ENTITY
 import app.morphe.patches.viber.shared.preferenceFilters
 import app.morphe.patches.viber.shared.sharedKeyPreferenceFilters
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -215,4 +217,121 @@ internal fun binderBindFingerprint(binderClass: String) = Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("L", "L"),
+)
+
+internal object AssistantReminderManagerFingerprint : Fingerprint(
+    name = "<clinit>",
+    filters = listOf(
+        string("getNotifierDep()Lcom/viber/voip/feature/ai/bots/base/domain/dep/AiBotNotifierDep;"),
+    ),
+)
+
+internal object AssistantReminderFingerprint : Fingerprint(
+    classFingerprint = AssistantReminderManagerFingerprint,
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Z", "Lkotlin/coroutines/jvm/internal/ContinuationImpl;"),
+)
+
+internal object MessageNotificationDecisionFingerprint : Fingerprint(
+    isStatic = false,
+    returnType = "L",
+    parameters = listOf(CONVERSATION_ENTITY, "Z", "Z", "Z", "I"),
+    filters = listOf(
+        string("messages.conversation_id=? AND messages.comment_thread_id=? AND extra_flags2 & (1 << 7) <> 0"),
+    ),
+)
+
+internal object UnreadNotificationMessagesFingerprint : Fingerprint(
+    isStatic = false,
+    returnType = "Ljava/util/List;",
+    parameters = listOf("Ljava/lang/String;", "[Ljava/lang/String;"),
+    filters = listOf(string("getUnreadNotificationMessages sqlite exception. Query: ")),
+)
+
+private val unreadMessageSumFilters = listOf(
+    string("SELECT SUM([messages].[unread]) AS unread FROM messages ", StringComparisonType.STARTS_WITH),
+)
+
+internal object UnreadMessageCountFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = unreadMessageSumFilters,
+)
+
+internal object UnreadRecountFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = unreadMessageSumFilters,
+)
+
+internal object UnreadRecountConstructorFingerprint : Fingerprint(
+    classFingerprint = UnreadRecountFingerprint,
+    name = "<init>",
+    parameters = listOf("L", "L"),
+)
+
+internal fun unreadCounterInstanceFingerprint(counterType: String) = Fingerprint(
+    definingClass = counterType,
+    isStatic = true,
+    returnType = counterType,
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.SPUT_OBJECT, type = counterType),
+    ),
+)
+
+internal object MarkedUnreadChatCountFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("SELECT COUNT() FROM conversations WHERE flags & (1 << 33) != 0 ", StringComparisonType.STARTS_WITH),
+    ),
+)
+
+internal fun chatStoreInstanceFingerprint(storeType: String) = Fingerprint(
+    definingClass = storeType,
+    isStatic = true,
+    returnType = storeType,
+    parameters = listOf(),
+)
+
+internal object MessagesThreadFingerprint : Fingerprint(
+    name = "<clinit>",
+    filters = listOf(
+        string("TM:MESSAGES"),
+        fieldAccess(opcode = Opcode.SPUT_OBJECT),
+    ),
+)
+
+internal fun threadHandlerFingerprint(threadType: String) = Fingerprint(
+    returnType = "Landroid/os/Handler;",
+    parameters = listOf(threadType),
+)
+
+private val unreadChatFilters = listOf(
+    string("select * from view_unread_conversation where ", StringComparisonType.STARTS_WITH),
+)
+
+internal object AllChatsTabCountFingerprint : Fingerprint(
+    name = "onCreateView",
+    filters = unreadChatFilters,
+)
+
+internal object UnreadChatsFingerprint : Fingerprint(
+    returnType = "Ljava/util/List;",
+    parameters = listOf(),
+    filters = unreadChatFilters,
+)
+
+internal object UnreadChatsByIdFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/util/Collection;"),
+    filters = unreadChatFilters,
+)
+
+internal object FolderUnreadChatsFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("SELECT `view_unread_conversation`.`_id` AS `_id`,", StringComparisonType.STARTS_WITH),
+    ),
 )
