@@ -138,9 +138,7 @@ final class BrowseTasks {
         if (!pausedBeforeAnyTask) {
             PatchSettings.saveLastResult(AppliedPatches.BROWSE_TASKS, summary, tasks.failure == null);
         }
-        if (tasks.coins > 0) {
-            RewardToast.show("Browse tasks, collected " + tasks.coins + " " + DailyCoins.COINS_EMOJI);
-        } else if (tasks.failure != null && tasks.stop == null) {
+        if (tasks.failure != null && tasks.stop == null) {
             RewardToast.show(tasks.failure);
         }
         return tasks.stop;
@@ -183,6 +181,7 @@ final class BrowseTasks {
                 return;
             }
             this.coins += collected;
+            showTaskToast(task, run + 1, collected);
             reportProgress(task.progressAfter(run + 1));
         }
     }
@@ -229,6 +228,7 @@ final class BrowseTasks {
                 return;
             }
             this.coins += task.coinsPerRound;
+            showTaskToast(task, round, task.coinsPerRound);
             reportProgress(task.progressAfter(round));
         }
     }
@@ -349,6 +349,14 @@ final class BrowseTasks {
     private void recordRequestFailure(RequestFailure failure) {
         this.failure = "Browse tasks " + failure.summary.toLowerCase(Locale.ROOT);
         this.stop = failure.stopped ? failure : null;
+    }
+
+    private void showTaskToast(BrowseTask task, int round, int collected) {
+        String summary = "Browse tasks: " + task.progressAfter(round);
+        if (collected > 0) {
+            summary += ", collected " + collected + " " + DailyCoins.COINS_EMOJI;
+        }
+        RewardToast.show(summary);
     }
 
     private void reportProgress(String progress) {
