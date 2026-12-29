@@ -37,6 +37,8 @@ public final class AppliedPatches {
 
     public static final String HIDE_PROMOTIONS = "Hide promotions";
 
+    public static final String HIDE_REMINDERS = "Hide reminders and toolbar";
+
     public static final String HIDE_VIDEO_RECOMMENDATIONS = "Hide video recommendations";
 
     public static final String MULTI_LINE_FILE_NAMES = "Multi-line file names";
@@ -49,11 +51,11 @@ public final class AppliedPatches {
 
     public static final String UNLOCK_PREMIUM = "Unlock Premium Plus";
 
-    private static final List<String> KEYS = Collections.unmodifiableList(
-            Arrays.asList("cloneApp", "downloadAiFiles", "fixGoogleLogin", "fixTransfersOverVpn", "gmsCoreSupport",
-                    "hideAds", "hideConsentForm", "hideHomeFeed", "hideHomeShortcuts", "hideNavigationButtons",
-                    "hidePendingBackupCard", "hidePromotions", "hideVideoRecommendations", "multiLineFileNames",
-                    "removeRecentPanel", "showBackupCount", "sortByOriginalDate", "startPage", "unlockPremium"));
+    private static final List<String> KEYS = Collections.unmodifiableList(Arrays.asList("cloneApp", "downloadAiFiles",
+            "fixGoogleLogin", "fixTransfersOverVpn", "gmsCoreSupport", "hideAds", "hideConsentForm", "hideHomeFeed",
+            "hideHomeShortcuts", "hideNavigationButtons", "hidePendingBackupCard", "hidePromotions", "hideReminders",
+            "hideVideoRecommendations", "multiLineFileNames", "removeRecentPanel", "showBackupCount",
+            "sortByOriginalDate", "startPage", "unlockPremium"));
 
     private AppliedPatches() {
     }

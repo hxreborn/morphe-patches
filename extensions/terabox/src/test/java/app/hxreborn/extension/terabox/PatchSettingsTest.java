@@ -68,6 +68,7 @@ public final class PatchSettingsTest {
         Assert.assertFalse(PatchSettings.isOriginalDateSorted());
         Assert.assertFalse(PatchSettings.isPendingBackupCardHidden());
         Assert.assertFalse(PatchSettings.isFileNamesMultiLine());
+        Assert.assertFalse(PatchSettings.areRemindersHidden());
         Assert.assertEquals(AUTO_SHOW_DELAY, PatchSettings.promotionAutoShow(AUTO_SHOW_DELAY));
     }
 
@@ -85,6 +86,7 @@ public final class PatchSettingsTest {
         Assert.assertTrue(PatchSettings.isOriginalDateSorted());
         Assert.assertTrue(PatchSettings.isPendingBackupCardHidden());
         Assert.assertTrue(PatchSettings.isFileNamesMultiLine());
+        Assert.assertTrue(PatchSettings.areRemindersHidden());
         Assert.assertEquals(0, PatchSettings.promotionAutoShow(AUTO_SHOW_DELAY));
     }
 
