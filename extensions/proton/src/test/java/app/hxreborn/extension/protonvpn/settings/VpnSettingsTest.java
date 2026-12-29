@@ -52,7 +52,7 @@ public final class VpnSettingsTest {
                         "Unlock LAN connections", "Unlock custom DNS", "Unlock NetShield",
                         "Unlock connection preferences", "Unlock profiles", "Show free server locations",
                         "Disable telemetry", "Enable guest mode", "Pause VPN", "Hide update and feedback prompts",
-                        "Hide real IP address", "Hide country", "Warn when VPN disconnects"),
+                        "Hide real IP address", "Hide country", "Warn when VPN disconnects", "Connect on Wi-Fi"),
                 new ArrayList<>(new VpnSettings().appliedPatchIcons().keySet()));
     }
 

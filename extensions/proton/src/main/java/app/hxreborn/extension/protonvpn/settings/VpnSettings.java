@@ -99,6 +99,10 @@ public final class VpnSettings implements AppSettings {
         return false;
     }
 
+    public static boolean connectOnWifi() {
+        return false;
+    }
+
     public static String removeServerChangeDelayName() {
         return null;
     }
@@ -175,10 +179,15 @@ public final class VpnSettings implements AppSettings {
         return null;
     }
 
+    public static String connectOnWifiName() {
+        return null;
+    }
+
     @Override
     public void generalRows(SettingsScreen screen, List<View> rows) {
         addSplitTunnelingRuleRows(screen, rows);
         addPauseVpnRows(screen, rows);
+        addConnectOnWifiRows(screen, rows);
         addDisconnectWarningRow(screen, rows);
         addPromptRows(screen, rows);
         addRealIpAddressRow(screen, rows);
@@ -189,6 +198,9 @@ public final class VpnSettings implements AppSettings {
     }
 
     public static void addPauseVpnRows(SettingsScreen screen, List<View> rows) {
+    }
+
+    public static void addConnectOnWifiRows(SettingsScreen screen, List<View> rows) {
     }
 
     public static void addDisconnectWarningRow(SettingsScreen screen, List<View> rows) {
@@ -209,7 +221,7 @@ public final class VpnSettings implements AppSettings {
 
     @Override
     public String generalSummary() {
-        return "Split tunneling, pause, disconnect warning, prompts, IP address and country";
+        return "Split tunneling, pause, Wi-Fi, disconnect warning, prompts, IP address and country";
     }
 
     @Override
@@ -272,6 +284,9 @@ public final class VpnSettings implements AppSettings {
         }
         if (warnWhenVpnDisconnects()) {
             icons.put(warnWhenVpnDisconnectsName(), PatchesIcons.NOTIFICATIONS);
+        }
+        if (connectOnWifi()) {
+            icons.put(connectOnWifiName(), PatchesIcons.WIFI);
         }
         return icons;
     }

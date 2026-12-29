@@ -438,6 +438,16 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean connectOnWifi() {
+            return true;
+        }
+
+        @Implementation
+        public static String connectOnWifiName() {
+            return "Connect on Wi-Fi";
+        }
+
+        @Implementation
         public static boolean unlockLanConnections() {
             return true;
         }

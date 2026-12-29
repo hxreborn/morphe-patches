@@ -33,7 +33,7 @@ import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedProxyHandlerExtensionPatch
 
 private const val HOST_ACTIVITY = "me.proton.core.devicemigration.presentation.DeviceMigrationActivity"
-private const val APPLICATION_CLASS = "Lcom/protonvpn/android/ProtonApplicationHilt;"
+internal const val APPLICATION_CLASS = "Lcom/protonvpn/android/ProtonApplicationHilt;"
 private const val ICON_PARAMETER = 1
 private const val TITLE_PARAMETER = 2
 private const val ON_CLICK_PARAMETER = 8

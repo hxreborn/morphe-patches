@@ -102,6 +102,8 @@ public final class PatchesIcons {
 
     public static final String LAN = PREFIX + "lan";
 
+    public static final String WIFI = PREFIX + "wifi";
+
     public static final String SETTINGS_ETHERNET = PREFIX + "settings_ethernet";
 
     public static final String FOLDER_SPECIAL = PREFIX + "folder_special";

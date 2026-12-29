@@ -23,4 +23,11 @@
   <string name="hx_protonvpn_disconnected_text">Your traffic no longer uses Proton VPN</string>
   <string name="hx_protonvpn_disconnected_reconnect">Reconnect</string>
   <string name="hx_protonvpn_disconnected_channel">Warns you if the VPN ends by itself</string>
+  <string name="hx_protonvpn_wifi_title">Connect on Wi-Fi</string>
+  <string name="hx_protonvpn_wifi_hint">Connects when your phone joins a Wi-Fi network, also while the app is closed</string>
+  <string name="hx_protonvpn_wifi_off">Off</string>
+  <string name="hx_protonvpn_wifi_any">On any Wi-Fi</string>
+  <string name="hx_protonvpn_wifi_without_password">Only on Wi-Fi without a password</string>
+  <string name="hx_protonvpn_wifi_disconnect_title">Disconnect when leaving Wi-Fi</string>
+  <string name="hx_protonvpn_wifi_disconnect_summary">Ends the VPN only if Connect on Wi-Fi started it</string>
 </resources>
