@@ -24,7 +24,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 @Suppress("unused")
 val muteCharacterVoicesPatch: Patch = patch(
     name = "Mute character voices",
-    description = "Mutes the characters in Math and Chess. " +
+    description = "Mutes the characters in Math and Chess, except in Step by step levels. " +
         "Keeps the Math tutor, sound effects and language lesson voices. Turn it on in the patches menu.",
 ) {
     compatibleWith(AppCompatibilities.DUOLINGO)
@@ -34,16 +34,26 @@ val muteCharacterVoicesPatch: Patch = patch(
     execute {
         markPatchApplied("muteCharacterVoices", muteCharacterVoicesPatch)
 
-        listOf(
-            MathPromptVoiceFingerprint,
-            MathSpeechVoiceFingerprint,
-            MathStepVoiceFingerprint,
-            MathHintVoiceFingerprint,
-            ChessVoiceFingerprint,
-        ).forEach { fingerprint ->
+        val sessionType = OpenExerciseFingerprint.instructionMatches.last()
+        val sessionTypeRegister = sessionType.getInstruction<OneRegisterInstruction>().registerA
+        OpenExerciseFingerprint.method.addInstructions(
+            sessionType.index + 1,
+            """
+                instance-of t0, v$sessionTypeRegister, $STEP_BY_STEP_SESSION_TYPE_CLASS
+                invoke-static { t0 }, $PATCH_SETTINGS_CLASS->onExerciseOpened(Z)V
+            """,
+        )
+
+        mapOf(
+            MathPromptVoiceFingerprint to "onMathVoice",
+            MathSpeechVoiceFingerprint to "onMathVoice",
+            MathStepVoiceFingerprint to "onMathVoice",
+            MathHintVoiceFingerprint to "onMathVoice",
+            ChessVoiceFingerprint to "onChessVoice",
+        ).forEach { (fingerprint, callback) ->
             fingerprint.method.addInstruction(
                 fingerprint.instructionMatches.last().index,
-                "invoke-static { }, $PATCH_SETTINGS_CLASS->onCharacterVoice()V",
+                "invoke-static { }, $PATCH_SETTINGS_CLASS->$callback()V",
             )
         }
 

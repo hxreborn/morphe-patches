@@ -76,6 +76,7 @@ public final class PatchSettingsTest {
     @Before
     public void forgetMutedVoices() {
         ReflectionHelpers.setStaticField(PatchSettings.class, "voiceVolumeChanged", false);
+        PatchSettings.onExerciseOpened(false);
     }
 
     private static void storeEnabled(String key, boolean enabled) {
@@ -367,7 +368,7 @@ public final class PatchSettingsTest {
     }
 
     private static void playCharacterVoice() {
-        PatchSettings.onCharacterVoice();
+        PatchSettings.onMathVoice();
         PatchSettings.onVoiceStart();
     }
 
@@ -401,6 +402,51 @@ public final class PatchSettingsTest {
 
         // then
         assertVoiceVolume(FULL_VOLUME);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void keepsMathVoiceInStepByStepLevel() {
+        // given
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
+        PatchSettings.onExerciseOpened(true);
+
+        // when
+        playCharacterVoice();
+
+        // then
+        assertFalse(PatchSettings.isVoiceVolumeChanged());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void mutesMathVoiceInLessonAfterStepByStepLevel() {
+        // given
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
+        PatchSettings.onExerciseOpened(true);
+        playCharacterVoice();
+
+        // when
+        PatchSettings.onExerciseOpened(false);
+        playCharacterVoice();
+
+        // then
+        assertVoiceVolume(SILENT);
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void mutesChessVoiceAfterStepByStepLevel() {
+        // given
+        storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
+        PatchSettings.onExerciseOpened(true);
+
+        // when
+        PatchSettings.onChessVoice();
+        PatchSettings.onVoiceStart();
+
+        // then
+        assertVoiceVolume(SILENT);
     }
 
     @Test

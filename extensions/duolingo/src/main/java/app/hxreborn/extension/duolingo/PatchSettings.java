@@ -71,6 +71,8 @@ public final class PatchSettings {
 
     private static volatile boolean updateRequired;
 
+    private static volatile boolean stepByStepLevel;
+
     private static volatile boolean nextVoiceMuted;
 
     private static volatile boolean voiceMuted;
@@ -133,7 +135,15 @@ public final class PatchSettings {
         return isFeatureEnabled(AppliedPatches.isApplied("muteCharacterVoices"), AppliedPatches.MUTE_CHARACTER_VOICES);
     }
 
-    public static void onCharacterVoice() {
+    public static void onExerciseOpened(boolean inStepByStepLevel) {
+        stepByStepLevel = inStepByStepLevel;
+    }
+
+    public static void onMathVoice() {
+        nextVoiceMuted = !stepByStepLevel && areCharacterVoicesMuted();
+    }
+
+    public static void onChessVoice() {
         nextVoiceMuted = areCharacterVoicesMuted();
     }
 

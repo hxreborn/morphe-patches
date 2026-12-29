@@ -19,6 +19,8 @@ import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
+private const val SESSION_TYPE_CLASS = "Lcom/duolingo/core/session/Session\$Type;"
+internal const val STEP_BY_STEP_SESSION_TYPE_CLASS = "Lcom/duolingo/core/session/Session\$Type\$MathMultistepLesson;"
 private const val EXO_PLAYER_INTERFACE = "Landroidx/media3/exoplayer/ExoPlayer;"
 private const val MATH_PACKAGE = "Lcom/duolingo/feature/math"
 private const val MATH_ELEMENT_FRAGMENT_CLASS = "$MATH_PACKAGE/challenge/MathElementFragment;"
@@ -29,6 +31,7 @@ private const val MATH_SPEECH_VOICE_WINDOW = 60
 private const val MATH_HINT_VOICE_WINDOW = 20
 private const val CHESS_VOICE_WINDOW = 24
 private const val PLAYBACK_PARAMETERS_WINDOW = 8
+private const val SESSION_TYPE_WINDOW = 4
 
 private fun playVoiceCall(location: InstructionLocation = MatchAfterAnywhere()) = methodCall(
     opcode = Opcode.INVOKE_STATIC_RANGE,
@@ -48,6 +51,15 @@ private fun playVoiceCall(location: InstructionLocation = MatchAfterAnywhere()) 
         "I",
     ),
     location = location,
+)
+
+internal object OpenExerciseFingerprint : Fingerprint(
+    definingClass = "Lcom/duolingo/data/challenges/ElementFragment;",
+    name = "onCreate",
+    filters = listOf(
+        string("sessionType"),
+        checkCast(SESSION_TYPE_CLASS, location = MatchAfterWithin(SESSION_TYPE_WINDOW)),
+    ),
 )
 
 internal object MathPromptVoiceFingerprint : Fingerprint(
