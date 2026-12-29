@@ -23,12 +23,19 @@ package app.hxreborn.extension.deepseek.chat.continuechat;
 import java.util.List;
 import java.util.TimeZone;
 
+import app.hxreborn.extension.deepseek.PatchSettings;
+import app.hxreborn.extension.deepseek.chat.TokenEstimate;
 import app.hxreborn.extension.deepseek.chat.exportmarkdown.ChatMarkdown;
 import app.hxreborn.extension.deepseek.chat.exportmarkdown.ExportedMessage;
 
 final class ContinuedChatText {
 
-    static final int MAX_TOKENS = 26000;
+    private static final int MAX_TOKENS = 26000;
+
+    private static final int MESSAGE_RESERVE_TOKENS = 2000;
+
+    private static final int MAX_TOKENS_WITH_INSTRUCTIONS = TokenEstimate.FIRST_MESSAGE_MAX_TOKENS
+            - MESSAGE_RESERVE_TOKENS;
 
     private static final int FILE_HEADING_MAX_CHARACTERS = 40;
 
@@ -43,7 +50,11 @@ final class ContinuedChatText {
     }
 
     static String format(List<ExportedMessage> messages, long timeMillis, TimeZone zone) {
-        return format(messages, MAX_TOKENS, ChatMarkdown.stamp(timeMillis, zone));
+        return format(messages, maxTokens(PatchSettings.customInstructions()), ChatMarkdown.stamp(timeMillis, zone));
+    }
+
+    static int maxTokens(String instructions) {
+        return Math.min(MAX_TOKENS, MAX_TOKENS_WITH_INSTRUCTIONS - TokenEstimate.tokens(instructions));
     }
 
     static String format(List<ExportedMessage> messages, int maxTokens, String stamp) {

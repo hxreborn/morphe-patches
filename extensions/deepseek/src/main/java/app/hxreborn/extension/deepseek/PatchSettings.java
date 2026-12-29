@@ -292,6 +292,10 @@ public final class PatchSettings {
         return AppliedPatches.isApplied(AppliedPatches.CUSTOM_ACCENT_COLOR) ? text(ACCENT_COLOR) : "";
     }
 
+    public static String customInstructions() {
+        return AppliedPatches.isApplied(AppliedPatches.CUSTOM_INSTRUCTIONS) ? text(CUSTOM_INSTRUCTIONS) : "";
+    }
+
     public static boolean autoContinue() {
         return AppliedPatches.isApplied(AppliedPatches.AUTO_CONTINUE) && isEnabled(AUTO_CONTINUE);
     }

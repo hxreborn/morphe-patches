@@ -223,6 +223,9 @@
   <string name="hx_patch_name_emoji_rain_on_keywords">Emoji rain on keywords</string>
   <string name="hx_patch_description_emoji_rain_on_keywords">Rains emoji when you send a keyword</string>
   <string name="hx_deepseek_instructions_hint">Enter your instructions</string>
+  <string name="hx_deepseek_instructions_left_out">Sent without your custom instructions. Together with this message they are too long</string>
+  <string name="hx_deepseek_instructions_length">%1$d%% of the maximum. Leaves less room for your first message and its files</string>
+  <string name="hx_deepseek_instructions_too_long">%1$d%% of the maximum. Shorten the text to save it</string>
   <string name="hx_deepseek_instructions_unset">Not set</string>
   <string name="hx_patch_name_custom_instructions">Custom instructions</string>
   <string name="hx_patch_description_custom_instructions">Adds your text to new chats</string>

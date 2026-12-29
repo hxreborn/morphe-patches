@@ -23,6 +23,7 @@ package app.hxreborn.extension.deepseek.instructions;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Proxy;
+import java.util.ArrayList;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -30,6 +31,7 @@ import android.graphics.Color;
 import android.content.SharedPreferences;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.EditText;
 
 import org.junit.After;
@@ -107,6 +109,39 @@ public final class InstructionsDialogTest {
         Assert.assertFalse(dialog.isShowing());
         Assert.assertEquals(1, this.saves);
         Assert.assertEquals(DRAFT, CustomInstructions.saved());
+    }
+
+    @Test
+    public void saveALongPasteWithoutCuttingIt() {
+        AlertDialog dialog = show();
+        String pasted = "a".repeat(100_000);
+        findEditor(dialog.findViewById(android.R.id.custom)).append(pasted);
+
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+
+        Assert.assertEquals(pasted, CustomInstructions.saved());
+    }
+
+    @Test
+    public void blockSavingWhileTheTextIsTooLong() {
+        AlertDialog dialog = show();
+        ViewGroup content = dialog.findViewById(android.R.id.custom);
+        EditText editor = findEditor(content);
+        Button save = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+
+        editor.setText("a".repeat(200_000));
+        ArrayList<View> found = new ArrayList<>();
+        content.findViewsWithText(found, "158% of the maximum. Shorten the text to save it", View.FIND_VIEWS_WITH_TEXT);
+
+        Assert.assertEquals(200_000, editor.length());
+        Assert.assertFalse(save.isEnabled());
+        Assert.assertEquals(1, found.size());
+        Assert.assertEquals(View.VISIBLE, found.get(0).getVisibility());
+
+        editor.setText(DRAFT);
+
+        Assert.assertTrue(save.isEnabled());
+        Assert.assertEquals(View.GONE, found.get(0).getVisibility());
     }
 
     @Test

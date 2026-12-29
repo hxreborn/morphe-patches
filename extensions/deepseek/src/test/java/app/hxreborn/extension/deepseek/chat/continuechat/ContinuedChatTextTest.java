@@ -56,6 +56,17 @@ public final class ContinuedChatTextTest {
     }
 
     @Test
+    public void useTheWholeFileWithShortInstructions() {
+        Assert.assertEquals(26_000, ContinuedChatText.maxTokens(""));
+        Assert.assertEquals(26_000, ContinuedChatText.maxTokens("Answer in three bullet points."));
+    }
+
+    @Test
+    public void leaveRoomForLongInstructions() {
+        Assert.assertEquals(8_000, ContinuedChatText.maxTokens("a".repeat(100_000)));
+    }
+
+    @Test
     public void sayInTheFirstLineThatOlderMessagesAreLeftOut() {
         List<ExportedMessage> messages = Arrays.asList(user("Hello"), reply("First answer"), user("Second question"));
 

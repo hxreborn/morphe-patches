@@ -23,12 +23,17 @@ package app.hxreborn.extension.deepseek.instructions;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.res.ColorStateList;
-import android.text.InputFilter;
 import android.text.InputType;
+import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.EditText;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import app.hxreborn.extension.shared.patchesmenu.MaterialDialogStyle;
@@ -43,7 +48,9 @@ final class InstructionsDialog {
 
     private static final int MIN_LINES = 5;
 
-    private static final int MAX_LINES = 10;
+    private static final int LENGTH_TOP_DP = 4;
+
+    private static final float LENGTH_TEXT_SP = 12;
 
     private static final String HINT = "Enter your instructions";
 
@@ -58,17 +65,22 @@ final class InstructionsDialog {
 
     void show(String title, Runnable onSaved) {
         EditText editor = editor();
+        TextView length = lengthLine(editor.getPaddingLeft());
         AlertDialog dialog = new AlertDialog.Builder(this.activity, this.style.dialogTheme()).setTitle(title)
-            .setView(field(editor))
+            .setView(field(editor, length))
             .setPositiveButton(MenuStrings.text(this.activity, "hx_menu_save", "Save"), null)
             .setNegativeButton(MenuStrings.text(this.activity, "hx_menu_cancel", "Cancel"), null)
             .setNeutralButton(MenuStrings.text(this.activity, "hx_menu_reset", "Reset"), null)
-            .show();
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-            .setOnClickListener((button) -> saveAndClose(dialog, editor.getText().toString(), onSaved));
-        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)
-            .setOnClickListener((button) -> saveAndClose(dialog, "", onSaved));
+            .create();
+        dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        dialog.show();
+        Button save = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        save.setOnClickListener((button) -> saveAndClose(dialog, editor.getText().toString(), onSaved));
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener((button) -> saveAndClose(dialog, "", onSaved));
         MaterialDialogStyle.apply(dialog, this.style);
+        InstructionsLength lengthDisplay = new InstructionsLength(this.style, length, save);
+        lengthDisplay.show(editor.getText());
+        editor.addTextChangedListener(lengthDisplay);
     }
 
     private void saveAndClose(AlertDialog dialog, String typed, Runnable onSaved) {
@@ -89,9 +101,7 @@ final class InstructionsDialog {
         editor.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
                 | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         editor.setMinLines(MIN_LINES);
-        editor.setMaxLines(MAX_LINES);
         editor.setGravity(Gravity.TOP | Gravity.START);
-        editor.setFilters(new InputFilter[] { new InputFilter.LengthFilter(CustomInstructions.MAX_LENGTH) });
         editor.setHint(MenuStrings.text(this.activity, "hx_deepseek_instructions_hint", HINT));
         editor.setTextColor(this.style.primaryText);
         editor.setHintTextColor(this.style.secondaryText);
@@ -101,12 +111,25 @@ final class InstructionsDialog {
         return editor;
     }
 
-    private FrameLayout field(EditText editor) {
-        FrameLayout field = new FrameLayout(this.activity);
+    private TextView lengthLine(int inset) {
+        TextView length = new TextView(this.activity);
+        length.setTextSize(TypedValue.COMPLEX_UNIT_SP, LENGTH_TEXT_SP);
+        length.setPadding(inset, this.style.dp(LENGTH_TOP_DP), inset, 0);
+        length.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        return length;
+    }
+
+    private LinearLayout field(EditText editor, TextView length) {
+        ScrollView scroll = new ScrollView(this.activity);
+        scroll.addView(editor,
+                new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout field = new LinearLayout(this.activity);
+        field.setOrientation(LinearLayout.VERTICAL);
         field.setPaddingRelative(this.style.dp(FIELD_INSET_DP), this.style.dp(FIELD_TOP_DP),
                 this.style.dp(FIELD_INSET_DP), 0);
-        field.addView(editor,
-                new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        field.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        field.addView(length);
         return field;
     }
 

@@ -20,12 +20,23 @@
  */
 package app.hxreborn.extension.deepseek.instructions;
 
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Toast;
+
 import app.hxreborn.extension.deepseek.PatchSettings;
+import app.hxreborn.extension.deepseek.chat.TokenEstimate;
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 
 @SuppressWarnings("unused")
 public final class CustomInstructions {
 
-    static final int MAX_LENGTH = 2000;
+    private static final int MESSAGE_RESERVE_TOKENS = 4000;
+
+    private static final int MAX_TOKENS = TokenEstimate.FIRST_MESSAGE_MAX_TOKENS - MESSAGE_RESERVE_TOKENS;
+
+    private static final int SUMMARY_MAX_CHARACTERS = 200;
 
     private static final String SEPARATOR = "\n\n";
 
@@ -37,7 +48,15 @@ public final class CustomInstructions {
             return prompt;
         }
         String instructions = PatchSettings.text(PatchSettings.CUSTOM_INSTRUCTIONS);
-        return instructions.isEmpty() ? prompt : instructions + SEPARATOR + prompt;
+        if (instructions.isEmpty()) {
+            return prompt;
+        }
+        String message = instructions + SEPARATOR + prompt;
+        if (TokenEstimate.tokens(message) > TokenEstimate.FIRST_MESSAGE_MAX_TOKENS) {
+            new Handler(Looper.getMainLooper()).post(CustomInstructions::showLeftOut);
+            return prompt;
+        }
+        return message;
     }
 
     static String saved() {
@@ -46,20 +65,28 @@ public final class CustomInstructions {
 
     static boolean save(String typed) {
         String previous = saved();
-        if (PatchSettings.setText(PatchSettings.CUSTOM_INSTRUCTIONS, normalize(typed))) {
+        if (PatchSettings.setText(PatchSettings.CUSTOM_INSTRUCTIONS, typed.trim())) {
             return true;
         }
         PatchSettings.setText(PatchSettings.CUSTOM_INSTRUCTIONS, previous);
         return false;
     }
 
-    static String normalize(String typed) {
-        String trimmed = typed.trim();
-        return (trimmed.length() > MAX_LENGTH) ? trimmed.substring(0, MAX_LENGTH).trim() : trimmed;
+    static int percentOfMaximum(CharSequence typed) {
+        return (int) Math.ceil(TokenEstimate.tokens(typed) * 100.0 / MAX_TOKENS);
     }
 
     static String summary(String saved) {
-        return saved.replaceAll("\\s+", " ");
+        return saved.substring(0, Math.min(saved.length(), SUMMARY_MAX_CHARACTERS)).replaceAll("\\s+", " ");
+    }
+
+    private static void showLeftOut() {
+        Context context = PatchSettings.applicationContext();
+        Toast.makeText(context,
+                MenuStrings.text(context, "hx_deepseek_instructions_left_out",
+                        "Sent without your custom instructions. Together with this message they are too long"),
+                Toast.LENGTH_LONG)
+            .show();
     }
 
 }

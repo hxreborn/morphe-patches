@@ -670,6 +670,14 @@ public final class PatchSettingsTest {
     }
 
     @Test
+    public void ignoreSavedInstructionsWhenThePatchIsNotApplied() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setText(PatchSettings.CUSTOM_INSTRUCTIONS, "Answer in three bullet points.");
+
+        Assert.assertEquals("", PatchSettings.customInstructions());
+    }
+
+    @Test
     public void keepAccentColorEmptyWhenThePatchIsNotApplied() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
         PatchSettings.setText(PatchSettings.ACCENT_COLOR, "violet");

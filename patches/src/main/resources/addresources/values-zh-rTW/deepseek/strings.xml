@@ -218,6 +218,9 @@
   <string name="hx_patch_name_emoji_rain_on_keywords">關鍵字表情符號雨</string>
   <string name="hx_patch_description_emoji_rain_on_keywords">傳送關鍵字時落下表情符號雨</string>
   <string name="hx_deepseek_instructions_hint">輸入你的指示</string>
+  <string name="hx_deepseek_instructions_left_out">傳送時未加入自訂指示，因為與這則訊息合在一起過長</string>
+  <string name="hx_deepseek_instructions_length">已用上限的 %1$d%%。第一則訊息及其檔案的可用空間會變少</string>
+  <string name="hx_deepseek_instructions_too_long">已達上限的 %1$d%%。請縮短文字後再儲存</string>
   <string name="hx_deepseek_instructions_unset">尚未設定</string>
   <string name="hx_patch_name_custom_instructions">自訂指示</string>
   <string name="hx_patch_description_custom_instructions">開新對話時帶入你的文字</string>

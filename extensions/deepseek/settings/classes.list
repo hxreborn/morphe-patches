@@ -1,4 +1,5 @@
 app/hxreborn/extension/deepseek/PatchSettings
+app/hxreborn/extension/deepseek/chat/TokenEstimate
 app/hxreborn/extension/deepseek/settings/AppliedPatches
 app/hxreborn/extension/deepseek/settings/ChoiceListAdapter
 app/hxreborn/extension/deepseek/settings/ChoiceOption
