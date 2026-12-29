@@ -9,22 +9,23 @@ package app.morphe.patches.moonreader.misc.premium
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
+private const val READER_ACTIVITY = "Lcom/flyersoft/moonreader/ActivityTxt;"
 private const val PRO_PACKAGE = "com.flyersoft.moonreaderp"
 
-internal object IsProFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
-    returnType = "Z",
+internal object RegisterHeadsetFingerprint : Fingerprint(
+    definingClass = READER_ACTIVITY,
+    returnType = "V",
     parameters = emptyList(),
     filters = listOf(
-        fieldAccess(name = "isProVersion", type = "Z"),
-        fieldAccess(name = "subscribeAdFree", type = "Z"),
+        methodCall(opcode = Opcode.INVOKE_STATIC, parameters = emptyList(), returnType = "Z"),
+        string("audio"),
+        string("android.intent.action.HEADSET_PLUG"),
     ),
 )
 
@@ -39,10 +40,10 @@ internal object PdfLicenceInitFingerprint : Fingerprint(
 )
 
 internal object FreeTextButtonFingerprint : Fingerprint(
+    definingClass = READER_ACTIVITY,
     returnType = "V",
     parameters = listOf("Z"),
     filters = listOf(
-        fieldAccess(name = "antFreeText", type = "Landroid/widget/ImageView;"),
         methodCall(name = "getPackageName", returnType = "Ljava/lang/String;"),
         string("r"),
         methodCall(
