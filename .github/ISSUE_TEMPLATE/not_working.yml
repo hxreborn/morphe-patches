@@ -739,12 +739,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.116.0"
         - "1.116.0-dev.2"
         - "1.116.0-dev.1"
         - "1.115.0-dev.2"
         - "1.115.0-dev.1"
         - "1.115.0"
-        - "1.114.0-dev.1"
         - "Older than these"
         # /generated
     validations:
