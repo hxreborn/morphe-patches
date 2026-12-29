@@ -37,7 +37,9 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 final class MapStyleDialog {
 
-    static final String TITLE = "Map while hidden";
+    static final String TITLE = "Map while disconnected";
+
+    private static final String CONNECTED_NOTE = "You also see it while connected, because the VPN country is hidden.";
 
     private static final int PREVIEW_HEIGHT_DP = 200;
 
@@ -50,6 +52,8 @@ final class MapStyleDialog {
     private static final int LABEL_SP = 16;
 
     private static final int BUTTON_SP = 14;
+
+    private static final int NOTE_SP = 14;
 
     private static final int BORDER_ALPHA = 0x80;
 
@@ -94,6 +98,10 @@ final class MapStyleDialog {
     private void open() {
         final LinearLayout surface = PatchesDialog.createContentLayout(this.activity);
         surface.addView(PatchesDialog.createTitle(this.activity, TITLE));
+        if (VpnCountry.isHidden()) {
+            surface.addView(PatchesDialog.createTextView(this.activity, CONNECTED_NOTE, NOTE_SP, this.weakTextColor),
+                    belowGap(ViewGroup.LayoutParams.WRAP_CONTENT, 0f));
+        }
 
         final LinearLayout content = new LinearLayout(this.activity);
         content.setOrientation(LinearLayout.VERTICAL);

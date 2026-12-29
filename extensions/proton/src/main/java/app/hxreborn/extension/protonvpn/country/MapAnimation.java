@@ -22,6 +22,8 @@ package app.hxreborn.extension.protonvpn.country;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 
@@ -29,14 +31,10 @@ import android.animation.ValueAnimator;
 import android.annotation.TargetApi;
 import android.content.res.AssetManager;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
 import android.os.Build;
 import android.os.SystemClock;
 import android.util.Log;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import org.xmlpull.v1.XmlPullParserException;
 
@@ -48,21 +46,25 @@ final class MapAnimation {
 
     private static final String MAP_ASSET = "world.svg";
 
-    private static final long FADE_IN_MS = 300L;
+    private static final float FADE_IN_S = 0.3f;
 
-    private static final float GLOBE_TURN_MS = 80_000f;
+    private static final float FLIGHT_S = 1.5f;
 
-    private static final float MAP_TURN_MS = 160_000f;
+    private static final float LANDING_S = 0.3f;
 
-    private static final float GLOBE_TILT_DEGREES = 20f;
+    private static final float MAX_FRAME_S = 0.05f;
+
+    private static final float CLIMB = 0.25f;
+
+    private static final float DRIFT_DEGREES_PER_S = -2.25f;
+
+    private static final float TINT_PER_S = 5f;
+
+    private static final float EXCITED_DEGREES_PER_S = 220f;
 
     private static final float GLOBE_WIDTH_FRACTION = 0.4f;
 
     private static final float GLOBE_HEIGHT_FRACTION = 0.38f;
-
-    private static final float GLOW_RADIUS = 1.16f;
-
-    private static final float RIM_WIDTH = 0.006f;
 
     private static final float VIEW_LEFT = 0.15f * RobinsonProjection.WIDTH;
 
@@ -70,69 +72,69 @@ final class MapAnimation {
 
     private static final float VERTICAL_BIAS = 0.4f;
 
-    private static final float BORDER_WIDTH = 1.4f;
-
     private static volatile List<CountryShape> shapes;
+
+    private final View view;
 
     private final MapColors colors;
 
     private final float focusHeightFraction;
 
-    private final Paint worldPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private final GlobePainter globe;
 
-    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final FlatPainter flat;
 
-    private final Shader ocean;
+    private final GlobeMotion motion = new GlobeMotion();
 
-    private final Shader shade;
+    private final List<Ping> pings = new ArrayList<>();
 
-    private final Shader glow;
-
-    private volatile WorldTexture world;
+    private volatile MapTexture world;
 
     private volatile boolean unreadable;
 
-    private MapMesh flat;
+    private MapStyle style;
 
-    private MapMesh globe;
+    private MapState state;
+
+    private MapTarget target;
+
+    private MapDetail detail;
+
+    private GlobePose pose;
 
     private CountryTour tour;
 
-    private CountryShape outlinedCountry;
+    private long tourMs;
 
-    private Path countryOutline;
+    private float flight;
 
-    private long shownAt;
+    private float landing;
+
+    private float opacity;
+
+    private int tint;
+
+    private long lastFrameAt;
 
     MapAnimation(View view, MapColors colors, float focusHeightFraction) {
+        this.view = view;
         this.colors = colors;
         this.focusHeightFraction = focusHeightFraction;
-        this.paint.setStrokeJoin(Paint.Join.ROUND);
-        this.ocean = new RadialGradient(-0.35f, -0.4f, 1.5f,
-                SettingsStyle.blend(colors.background, colors.country, 0.55f),
-                SettingsStyle.blend(colors.background, colors.country, 0.12f), Shader.TileMode.CLAMP);
-        final int clear = withAlpha(colors.background, 0f);
-        this.shade = new RadialGradient(-0.3f, -0.35f, 1.45f, new int[] { clear, clear, colors.background },
-                new float[] { 0f, 0.5f, 1f }, Shader.TileMode.CLAMP);
-        final int halo = withAlpha(colors.border, 0.35f);
-        this.glow = new RadialGradient(0f, 0f, GLOW_RADIUS, new int[] { halo, halo, withAlpha(colors.border, 0f) },
-                new float[] { 0f, 1f / GLOW_RADIUS, 1f }, Shader.TileMode.CLAMP);
+        this.globe = new GlobePainter(colors);
+        this.flat = new FlatPainter(colors);
+        this.tint = colors.border;
         final AssetManager assets = view.getContext().getAssets();
-        new Thread(() -> load(assets, view), "hidden-country-map").start();
+        new Thread(() -> load(assets), "hidden-country-map").start();
     }
 
-    private void load(AssetManager assets, View view) {
+    private void load(AssetManager assets) {
         try {
-            final List<CountryShape> countries = readShapes(assets);
-            this.flat = MapMesh.flat();
-            this.globe = MapMesh.globe(GLOBE_TILT_DEGREES);
-            this.tour = new CountryTour(countries, new Random());
-            this.world = WorldTexture.draw(countries, this.colors);
+            this.world = MapTexture.world(readShapes(assets), this.colors);
         } catch (IOException | XmlPullParserException | IllegalArgumentException ex) {
             Log.e(VpnSettings.LOG_TAG, "Cannot read the world map", ex);
             this.unreadable = true;
         }
-        view.postInvalidate();
+        this.view.postInvalidate();
     }
 
     private static List<CountryShape> readShapes(AssetManager assets) throws IOException, XmlPullParserException {
@@ -150,126 +152,258 @@ final class MapAnimation {
         return this.colors.equals(other);
     }
 
-    boolean draw(View view, Canvas canvas, MapStyle style) {
+    boolean draw(Canvas canvas, MapStyle newStyle, MapTarget newTarget, MapState newState) {
         if (this.unreadable) {
             return false;
         }
-        canvas.drawColor(this.colors.background);
-        final WorldTexture texture = this.world;
-        if (texture == null) {
-            return true;
+        final boolean animated = ValueAnimator.areAnimatorsEnabled();
+        if (this.world == null) {
+            if (newTarget == null) {
+                canvas.drawColor(this.colors.background);
+            }
+            return newTarget == null;
         }
         final long now = SystemClock.uptimeMillis();
-        if (this.shownAt == 0) {
-            this.shownAt = now;
+        final boolean firstFrame = this.lastFrameAt == 0;
+        final long frameMs = firstFrame ? 0L : now - this.lastFrameAt;
+        this.lastFrameAt = now;
+        changeStyle(newStyle);
+        changeState(newState, now);
+        changeTarget(newTarget, firstFrame || !animated);
+        advance(newTarget != null, Math.min(MAX_FRAME_S, frameMs / 1000f), animated);
+        if (newTarget != null && this.landing >= 1f) {
+            return false;
         }
-        final boolean moving = style != MapStyle.STILL && ValueAnimator.areAnimatorsEnabled();
-        final long elapsed = now - this.shownAt;
-        final boolean fading = elapsed < FADE_IN_MS && ValueAnimator.areAnimatorsEnabled();
-        final int layer = fading ? canvas.saveLayerAlpha(0f, 0f, view.getWidth(), view.getHeight(),
-                Math.round(255f * elapsed / FADE_IN_MS)) : canvas.save();
-        if (style == MapStyle.GLOBE) {
-            drawGlobe(canvas, view, texture, moving ? elapsed / GLOBE_TURN_MS : 0f);
-        } else if (style == MapStyle.TOUR && moving) {
-            drawTour(canvas, view, texture, elapsed);
+
+        final int layer = (this.opacity < 1f) ? canvas.saveLayerAlpha(0f, 0f, this.view.getWidth(),
+                this.view.getHeight(), Math.round(255 * this.opacity)) : canvas.save();
+        if (newStyle == MapStyle.GLOBE) {
+            drawGlobe(canvas, now);
         } else {
-            drawWorld(canvas, view, texture, moving ? elapsed / MAP_TURN_MS : 0f);
+            drawFlat(canvas, frameMs, animated);
         }
         canvas.restoreToCount(layer);
-        final long stillMs = (style == MapStyle.TOUR && moving) ? this.tour.getStillMs() : 0L;
-        if (stillMs > 0 && !fading) {
-            view.postInvalidateDelayed(stillMs);
-        } else if (moving || fading) {
-            view.postInvalidateOnAnimation();
+        scheduleNextFrame(animated);
+        if (this.landing > 0f) {
+            canvas.saveLayerAlpha(0f, 0f, this.view.getWidth(), this.view.getHeight(), Math.round(255 * this.landing));
+            return false;
         }
         return true;
     }
 
-    private void drawWorld(Canvas canvas, View view, WorldTexture texture, float turns) {
-        final float ratio = (float) view.getHeight() / view.getWidth();
-        final float width = Math.max(VIEW_WIDTH, RobinsonProjection.HEIGHT / ratio);
-        final float left = VIEW_LEFT - (width - VIEW_WIDTH) * VERTICAL_BIAS;
-        final float top = (RobinsonProjection.HEIGHT - width * ratio) * VERTICAL_BIAS;
-        showRegion(canvas, view, left - RobinsonProjection.CENTRAL_X, top, width);
-        drawFlat(canvas, texture, RobinsonProjection.CENTRAL_LONGITUDE - degrees(turns));
-    }
-
-    private void drawTour(Canvas canvas, View view, WorldTexture texture, long elapsed) {
-        this.tour.moveTo(elapsed);
-        final float width = this.tour.getViewWidth();
-        final float height = width * view.getHeight() / view.getWidth();
-        showRegion(canvas, view, -width / 2,
-                RobinsonProjection.y(this.tour.getLatitude()) - height * this.focusHeightFraction, width);
-        drawFlat(canvas, texture, this.tour.getLongitude());
-
-        final Path outline = outline(this.tour.getCountry());
-        this.paint.setShader(null);
-        this.paint.setStyle(Paint.Style.FILL);
-        this.paint.setColor(withAlpha(this.colors.highlight, this.tour.getHighlight()));
-        canvas.drawPath(outline, this.paint);
-        this.paint.setStyle(Paint.Style.STROKE);
-        this.paint.setStrokeWidth(BORDER_WIDTH);
-        this.paint.setColor(withAlpha(this.colors.border, this.tour.getHighlight()));
-        canvas.drawPath(outline, this.paint);
-    }
-
-    private Path outline(CountryShape country) {
-        if (country != this.outlinedCountry) {
-            this.countryOutline = new Path();
-            for (float[] outline : country.outlines) {
-                final float[] points = new float[outline.length];
-                for (int index = 0; index < points.length; index += 2) {
-                    final float latitude = outline[index + 1];
-                    points[index] = RobinsonProjection.xOffset(outline[index] - country.longitude, latitude);
-                    points[index + 1] = RobinsonProjection.y(latitude);
-                }
-                WorldTexture.addOutline(this.countryOutline, points);
-            }
-            this.outlinedCountry = country;
+    private void changeStyle(MapStyle newStyle) {
+        if (newStyle != this.style) {
+            this.style = newStyle;
+            this.motion.continueFrom((newStyle == MapStyle.GLOBE) ? 0f : RobinsonProjection.CENTRAL_LONGITUDE,
+                    GlobeMotion.RESTING_TILT);
         }
-        return this.countryOutline;
+        this.motion.cruise(cruiseSpeed());
     }
 
-    private static void showRegion(Canvas canvas, View view, float left, float top, float width) {
-        final float scale = view.getWidth() / width;
-        canvas.scale(scale, scale);
-        canvas.translate(-left, -top);
+    private float cruiseSpeed() {
+        if (this.style != MapStyle.GLOBE) {
+            return DRIFT_DEGREES_PER_S;
+        }
+        return (this.target == null && this.state != null && this.state.connecting)
+                ? GlobeMotion.CONNECTING_DEGREES_PER_S : GlobeMotion.CRUISE_DEGREES_PER_S;
     }
 
-    private void drawFlat(Canvas canvas, WorldTexture texture, float longitude) {
-        this.worldPaint.setShader(texture.centeredOn(longitude));
-        this.flat.draw(canvas, this.worldPaint);
+    private void changeState(MapState newState, long now) {
+        final boolean justConnected = this.state != null && this.state.connecting && newState != null
+                && newState.connected;
+        if (justConnected && this.target == null && this.pose != null) {
+            this.pings.add(new Ping(this.pose.longitude, this.pose.latitude, null, newState.color, now));
+        }
+        this.state = newState;
     }
 
-    private void drawGlobe(Canvas canvas, View view, WorldTexture texture, float turns) {
-        final float radius = Math.min(view.getWidth() * GLOBE_WIDTH_FRACTION, view.getHeight() * GLOBE_HEIGHT_FRACTION);
-        canvas.translate(view.getWidth() / 2f, view.getHeight() * this.focusHeightFraction);
-        canvas.scale(radius, radius);
-        this.paint.setStyle(Paint.Style.FILL);
-        this.paint.setColor(Color.BLACK);
-        this.paint.setShader(this.glow);
-        canvas.drawCircle(0f, 0f, GLOW_RADIUS, this.paint);
-        this.paint.setShader(this.ocean);
-        canvas.drawCircle(0f, 0f, 1f, this.paint);
-
-        this.worldPaint.setShader(texture.centeredOn(-degrees(turns)));
-        this.globe.draw(canvas, this.worldPaint);
-
-        this.paint.setShader(this.shade);
-        canvas.drawCircle(0f, 0f, 1f, this.paint);
-        this.paint.setShader(null);
-        this.paint.setStyle(Paint.Style.STROKE);
-        this.paint.setStrokeWidth(RIM_WIDTH);
-        this.paint.setColor(this.colors.border);
-        canvas.drawCircle(0f, 0f, 1f, this.paint);
+    private void changeTarget(MapTarget newTarget, boolean immediately) {
+        if (newTarget != null && !newTarget.isSame(this.target)) {
+            this.target = newTarget;
+            this.detail = null;
+            this.motion
+                .unwindTo((this.style == MapStyle.GLOBE) ? newTarget.longitude : RobinsonProjection.CENTRAL_LONGITUDE);
+            loadDetail(newTarget);
+        }
+        if (immediately) {
+            this.flight = (newTarget != null) ? 1f : 0f;
+            this.landing = this.flight;
+        } else if (newTarget == null && this.flight >= 1f) {
+            this.landing = 0f;
+            if (this.style == MapStyle.GLOBE) {
+                this.motion.continueFrom(this.target.longitude, this.target.latitude);
+            } else if (this.tour != null) {
+                this.tourMs += CountryTour.untilNextFlight(this.tourMs) + CountryTour.FLIGHT_MS;
+            }
+        }
     }
 
-    private static float degrees(float turns) {
-        return 360f * (turns % 1f);
+    private void loadDetail(MapTarget detailTarget) {
+        final float viewRatio = (float) this.view.getHeight() / this.view.getWidth();
+        final GlobePose destination = GlobePose.over(detailTarget, this.view.getWidth());
+        new Thread(() -> {
+            final MapTexture texture = MapTexture.around(detailTarget, shapes, this.colors, viewRatio);
+            this.view.post(() -> {
+                if (detailTarget == this.target) {
+                    this.detail = new MapDetail(texture, destination);
+                }
+            });
+        }, "hidden-country-detail").start();
     }
 
-    private static int withAlpha(int color, float alpha) {
-        return SettingsStyle.colorWithAlpha(color, Math.round(255f * alpha));
+    private void advance(boolean landingWanted, float seconds, boolean animated) {
+        this.opacity = animated ? Math.min(1f, this.opacity + seconds / FADE_IN_S) : 1f;
+        if (landingWanted) {
+            if (this.flight >= 1f) {
+                this.landing = Math.min(1f, this.landing + seconds / LANDING_S);
+            }
+            this.flight = Math.min(1f, this.flight + seconds / FLIGHT_S);
+        } else {
+            this.flight = Math.max(0f, this.flight - seconds / FLIGHT_S);
+            this.landing = 0f;
+            if (this.flight == 0f) {
+                this.target = null;
+                this.detail = null;
+            }
+        }
+        if (animated) {
+            this.motion.advance(seconds);
+        }
+        final int wantedTint = (this.state != null) ? this.state.color : this.colors.border;
+        this.tint = animated ? SettingsStyle.blend(this.tint, wantedTint, Math.min(1f, seconds * TINT_PER_S))
+                : wantedTint;
+        final long now = this.lastFrameAt;
+        for (Iterator<Ping> iterator = this.pings.iterator(); iterator.hasNext();) {
+            if (iterator.next().isOver(now)) {
+                iterator.remove();
+            }
+        }
+    }
+
+    private void drawGlobe(Canvas canvas, long now) {
+        final int width = this.view.getWidth();
+        final int height = this.view.getHeight();
+        final float radius = Math.min(width * GLOBE_WIDTH_FRACTION, height * GLOBE_HEIGHT_FRACTION);
+        this.pose = new GlobePose(this.motion.getLongitude(), this.motion.getTilt(), radius * this.motion.getZoom(),
+                width / 2f, height * this.focusHeightFraction, 0f);
+        if (this.target != null) {
+            this.pose = GlobePose.between(this.pose, GlobePose.over(this.target, width), this.flight, CLIMB);
+        }
+        this.globe.draw(canvas, width, height, this.view.getResources().getDisplayMetrics().density, this.pose,
+                this.world, this.detail, this.tint, Math.min(1f, this.motion.getSpeed() / EXCITED_DEGREES_PER_S),
+                this.pings, now);
+    }
+
+    private void drawFlat(Canvas canvas, long frameMs, boolean animated) {
+        final int width = this.view.getWidth();
+        final float viewRatio = (float) this.view.getHeight() / width;
+        final boolean touring = this.style == MapStyle.TOUR && animated;
+        FlatCamera camera = touring ? tourCamera(frameMs, viewRatio) : worldCamera(viewRatio);
+        if (this.target != null) {
+            camera = FlatCamera.between(camera, FlatCamera.over(this.target), this.flight, viewRatio);
+        }
+        this.flat.draw(canvas, width, camera, this.world, this.detail);
+        if (touring) {
+            this.flat.highlight(canvas, this.tour.getCountry(), camera.longitude,
+                    this.tour.getHighlight() * (1f - MapMath.smooth(4f * this.flight)));
+        }
+    }
+
+    private FlatCamera worldCamera(float viewRatio) {
+        final float width = Math.max(VIEW_WIDTH, RobinsonProjection.HEIGHT / viewRatio);
+        final float left = VIEW_LEFT - (width - VIEW_WIDTH) * VERTICAL_BIAS;
+        final float longitude = (this.style == MapStyle.DRIFTING) ? this.motion.getLongitude()
+                : RobinsonProjection.CENTRAL_LONGITUDE;
+        return new FlatCamera(longitude, left - RobinsonProjection.CENTRAL_X,
+                (RobinsonProjection.HEIGHT - width * viewRatio) * VERTICAL_BIAS, width);
+    }
+
+    private FlatCamera tourCamera(long frameMs, float viewRatio) {
+        if (this.tour == null) {
+            this.tour = new CountryTour(shapes, new Random());
+        }
+        if (this.target == null) {
+            this.tourMs += frameMs;
+        }
+        this.tour.moveTo(this.tourMs);
+        final float width = this.tour.getViewWidth();
+        return new FlatCamera(MapMath.nearest(this.tour.getLongitude(), RobinsonProjection.CENTRAL_LONGITUDE),
+                -width / 2,
+                RobinsonProjection.y(this.tour.getLatitude()) - width * viewRatio * this.focusHeightFraction, width);
+    }
+
+    private void scheduleNextFrame(boolean animated) {
+        final boolean settled = this.opacity >= 1f && this.target == null;
+        if (!animated || (this.style == MapStyle.STILL && settled)) {
+            return;
+        }
+        final long stillMs = (this.style == MapStyle.TOUR && settled) ? this.tour.getStillMs() : 0L;
+        if (stillMs > 0L) {
+            this.view.postInvalidateDelayed(stillMs);
+        } else {
+            this.view.postInvalidateOnAnimation();
+        }
+    }
+
+    boolean isMovable() {
+        return this.world != null && this.target == null && ValueAnimator.areAnimatorsEnabled()
+                && (this.style != MapStyle.GLOBE || this.pose != null);
+    }
+
+    void hold() {
+        this.motion.hold();
+    }
+
+    void release() {
+        this.motion.release();
+    }
+
+    void drag(float rightPx, float downPx) {
+        this.motion.drag(-rightPx * degreesPerPx(), downPx * degreesPerPx());
+    }
+
+    void fling(float rightPxPerS, float downPxPerS) {
+        this.motion.fling(-rightPxPerS * degreesPerPx(), downPxPerS * degreesPerPx());
+    }
+
+    void pinch(float factor) {
+        this.motion.pinch(factor);
+    }
+
+    private float degreesPerPx() {
+        return (this.style == MapStyle.GLOBE) ? MapMath.DEGREES_PER_RADIAN / this.pose.radius
+                : VIEW_WIDTH / RobinsonProjection.xOffset(1f, 0f) / this.view.getWidth();
+    }
+
+    void tap(float x, float y) {
+        if (this.style == MapStyle.TOUR) {
+            leaveCountry();
+        } else if (this.style == MapStyle.GLOBE) {
+            pingCountryAt(this.pose.coordinatesAt(x, y));
+        }
+    }
+
+    private void leaveCountry() {
+        final long shownMs = this.tourMs + SystemClock.uptimeMillis() - this.lastFrameAt;
+        if (this.tour != null && this.tour.getStillMs() > 0L) {
+            this.tourMs += CountryTour.untilNextFlight(shownMs);
+            this.view.invalidate();
+        }
+    }
+
+    private void pingCountryAt(float[] coordinates) {
+        if (coordinates == null) {
+            return;
+        }
+        final float longitude = MapMath.nearest(coordinates[0], RobinsonProjection.CENTRAL_LONGITUDE);
+        CountryShape tapped = null;
+        for (CountryShape shape : shapes) {
+            if (shape.contains(longitude, coordinates[1])) {
+                tapped = shape;
+            }
+        }
+        this.pings.add(new Ping(longitude, coordinates[1], tapped, this.tint, SystemClock.uptimeMillis()));
+        this.view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
     }
 
 }

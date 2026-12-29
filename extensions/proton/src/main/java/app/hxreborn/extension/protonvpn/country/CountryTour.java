@@ -77,29 +77,25 @@ final class CountryTour {
         final CountryShape previous = this.stops.get((stop + this.stops.size() - 1) % this.stops.size());
         this.country = this.stops.get(stop);
 
-        final float progress = ease(Math.min(1f, (float) stopMs / FLIGHT_MS));
-        final float start = MapMesh.nearest(previous.longitude, this.country.longitude);
+        final float progress = MapMath.smooth((float) stopMs / FLIGHT_MS);
+        final float start = MapMath.nearest(previous.longitude, this.country.longitude);
         final float distance = (float) Math.hypot(this.country.longitude - start,
                 this.country.latitude - previous.latitude);
         final float flightView = Math.min(MAX_FLIGHT_VIEW, distance * FLIGHT_VIEW_PER_DEGREE);
-        this.longitude = mix(start, this.country.longitude, progress);
-        this.latitude = mix(previous.latitude, this.country.latitude, progress);
-        this.viewWidth = mix(viewWidth(previous), viewWidth(this.country), progress)
+        this.longitude = MapMath.mix(start, this.country.longitude, progress);
+        this.latitude = MapMath.mix(previous.latitude, this.country.latitude, progress);
+        this.viewWidth = MapMath.mix(viewWidth(previous), viewWidth(this.country), progress)
                 + flightView * (float) Math.sin(Math.PI * progress);
-        this.highlight = Math.max(0f, Math.min(1f, (float) Math.min(stopMs - FLIGHT_MS, STOP_MS - stopMs) / FADE_MS));
+        this.highlight = MapMath.clamp((float) Math.min(stopMs - FLIGHT_MS, STOP_MS - stopMs) / FADE_MS, 0f, 1f);
         this.stillMs = (this.highlight == 1f) ? STOP_MS - FADE_MS - stopMs : 0L;
     }
 
+    static long untilNextFlight(long elapsedMs) {
+        return STOP_MS - (elapsedMs + FLIGHT_MS) % STOP_MS;
+    }
+
     private static float viewWidth(CountryShape shape) {
-        return Math.max(MIN_VIEW_WIDTH, Math.min(MAX_VIEW_WIDTH, shape.size * VIEW_PER_DEGREE));
-    }
-
-    private static float ease(float fraction) {
-        return fraction * fraction * (3f - 2f * fraction);
-    }
-
-    private static float mix(float start, float end, float fraction) {
-        return start + (end - start) * fraction;
+        return MapMath.clamp(shape.size * VIEW_PER_DEGREE, MIN_VIEW_WIDTH, MAX_VIEW_WIDTH);
     }
 
     float getLongitude() {

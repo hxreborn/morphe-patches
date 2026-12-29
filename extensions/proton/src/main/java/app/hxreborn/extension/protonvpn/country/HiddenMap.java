@@ -63,13 +63,21 @@ public final class HiddenMap implements View.OnAttachStateChangeListener {
 
     private boolean drawStyle(View view, Canvas canvas, MapStyle style) {
         if (colors == null || style == MapStyle.STILL || !(OwnCountry.isHidden() || VpnCountry.isHidden())) {
-            this.animation = null;
+            stop(view);
             return false;
         }
         if (this.animation == null || !this.animation.hasColors(colors)) {
             this.animation = new MapAnimation(view, colors, FOCUS_HEIGHT_FRACTION);
+            view.setOnTouchListener(new MapTouch(view.getContext(), this.animation));
         }
-        return this.animation.draw(view, canvas, style);
+        return this.animation.draw(canvas, style, StockMap.target(view), StockMap.state(view));
+    }
+
+    private void stop(View view) {
+        if (this.animation != null) {
+            this.animation = null;
+            view.setOnTouchListener(null);
+        }
     }
 
     @Override
@@ -78,7 +86,7 @@ public final class HiddenMap implements View.OnAttachStateChangeListener {
 
     @Override
     public void onViewDetachedFromWindow(View view) {
-        this.animation = null;
+        stop(view);
     }
 
 }

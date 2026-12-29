@@ -46,6 +46,22 @@ final class CountryShape {
         this.latitude = (mainland[1] + mainland[3]) / 2;
     }
 
+    boolean contains(float pointLongitude, float pointLatitude) {
+        boolean inside = false;
+        for (float[] outline : this.outlines) {
+            for (int index = 0, before = outline.length - 2; index < outline.length; before = index, index += 2) {
+                final float south = outline[index + 1];
+                final float north = outline[before + 1];
+                if ((south > pointLatitude) != (north > pointLatitude)
+                        && pointLongitude < (outline[before] - outline[index]) * (pointLatitude - south)
+                                / (north - south) + outline[index]) {
+                    inside = !inside;
+                }
+            }
+        }
+        return inside;
+    }
+
     private static float[] bounds(float[] outline) {
         final float[] bounds = { outline[0], outline[1], outline[0], outline[1] };
         for (int index = 0; index < outline.length; index += 2) {

@@ -57,6 +57,11 @@ final class RobinsonProjection {
         return EQUATOR_Y - Math.signum(latitude) * distance * POLE_DISTANCE;
     }
 
+    static float yPerDegree(float latitude) {
+        final float half = STEP_DEGREES / 2f;
+        return (y(latitude - half) - y(latitude + half)) / STEP_DEGREES;
+    }
+
     static float latitude(float y) {
         final float distance = Math.min(1f, Math.abs(EQUATOR_Y - y) / POLE_DISTANCE);
         int step = 0;

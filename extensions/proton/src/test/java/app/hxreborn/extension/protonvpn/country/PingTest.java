@@ -21,34 +21,31 @@
 package app.hxreborn.extension.protonvpn.country;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
-public final class MapMeshTest {
+public final class PingTest {
+
+    private static final Ping PING = new Ping(10f, 0f, null, 0, 1000L);
 
     @Test
-    public void facesTheTiltedLatitudeAtTheGlobeCenter() {
-        final float[] center = MapMesh.globePoint(0, 0, 20f);
+    public void ringsKeepTheirDistanceFromThePing() {
+        final float[] coordinates = new float[2];
 
-        assertEquals(0f, center[2], 0.01f);
-        assertEquals(20f, center[3], 0.01f);
+        PING.placeRing(Math.toRadians(30), 0, coordinates);
+        assertEquals(30f, coordinates[1], 0.01f);
+
+        PING.placeRing(Math.toRadians(30), Math.PI / 2, coordinates);
+        assertEquals(40f, coordinates[0], 0.01f);
+        assertEquals(0f, coordinates[1], 0.01f);
     }
 
     @Test
-    public void showsAQuarterTurnAtTheGlobeEdge() {
-        final float[] east = MapMesh.globePoint(1, 0, 20f);
-        final float[] north = MapMesh.globePoint(1, Math.PI / 2, 0f);
-
-        assertEquals(90f, east[2], 0.01f);
-        assertEquals(0f, east[3], 0.01f);
-        assertEquals(-1f, north[1], 0.01f);
-        assertEquals(90f, north[3], 0.01f);
-    }
-
-    @Test
-    public void picksTheShorterWayAroundTheWorld() {
-        assertEquals(190f, MapMesh.nearest(-170f, 175f), 0.01f);
-        assertEquals(-170f, MapMesh.nearest(-170f, -100f), 0.01f);
+    public void endsAfterItsDuration() {
+        assertFalse(PING.isOver(1000L + Ping.DURATION_MS - 1));
+        assertTrue(PING.isOver(1000L + Ping.DURATION_MS));
     }
 
 }

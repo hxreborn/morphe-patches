@@ -13,6 +13,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
@@ -33,6 +34,7 @@ import app.morphe.patches.shared.misc.smali.forwardStub
 import app.morphe.patches.shared.misc.smali.parameterRegister
 import app.morphe.patches.shared.misc.smali.parameterRegisterNumber
 import app.morphe.patches.shared.misc.smali.replaceStub
+import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -41,11 +43,13 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val STRING = "Ljava/lang/String;"
 private const val OBJECT = "Ljava/lang/Object;"
+private const val RECT = "Landroid/graphics/RectF;"
 
 private const val COUNTRY_PACKAGE = "Lapp/hxreborn/extension/protonvpn/country/"
 private const val OWN_COUNTRY_CLASS = "${COUNTRY_PACKAGE}OwnCountry;"
 private const val VPN_COUNTRY_CLASS = "${COUNTRY_PACKAGE}VpnCountry;"
 private const val HIDDEN_MAP_CLASS = "${COUNTRY_PACKAGE}HiddenMap;"
+private const val STOCK_MAP_CLASS = "${COUNTRY_PACKAGE}StockMap;"
 
 private const val OWN_COUNTRY_NAME = "$OWN_COUNTRY_CLASS->displayedName($STRING)$STRING"
 private const val OWN_MAP_COUNTRY = "$OWN_COUNTRY_CLASS->mapCountry($STRING)$STRING"
@@ -58,7 +62,7 @@ val hideCountryPatch: Patch = patch(
     name = "Hide country",
     description = "Hides your own country on Home and the map. " +
         "A second switch hides the country and server you are connected to. " +
-        "The empty map can spin as a globe, drift or tour other countries.",
+        "The empty map can be a globe you can spin, a drifting map or a tour of other countries.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)
     dependsOn(patchesSettingsPatch, protonVpnCountryExtensionPatch)
@@ -236,21 +240,77 @@ private fun drawHiddenMap() {
             "invoke-static { p1, p2, p3, p4 }, $HIDDEN_MAP_CLASS->setColors(IIII)V",
         )
     }
-    MapDrawFingerprint.match().run {
-        val (pins, bitmap) = instructionMatches.map { it.getInstruction<TwoRegisterInstruction>().registerA }
-        val stockDrawing = instructionMatches.last().index
+    mapDrawFingerprint().match().run {
+        val (renderData, _, bitmap, _, pin) = instructionMatches
+        val renderDataField = renderData.getInstruction<ReferenceInstruction>().reference as FieldReference
+        val pinType = pin.getInstruction<ReferenceInstruction>().reference.toString()
+        val register = bitmap.getInstruction<TwoRegisterInstruction>().registerA
         method.addInstructionsWithLabels(
-            stockDrawing,
+            bitmap.index,
             """
-                invoke-interface { v$pins }, Ljava/util/List;->isEmpty()Z
-                move-result v$bitmap
-                if-eqz v$bitmap, :stock
                 invoke-static/range { p0 .. p1 }, $HIDDEN_MAP_CLASS->draw(Landroid/view/View;Landroid/graphics/Canvas;)Z
-                move-result v$bitmap
-                if-eqz v$bitmap, :stock
+                move-result v$register
+                if-eqz v$register, :stock
                 return-void
             """,
-            ExternalLabel("stock", method.getInstruction(stockDrawing)),
+            ExternalLabel("stock", method.getInstruction(bitmap.index)),
+        )
+        fillStockMap(classDef, renderDataField, pinType)
+    }
+}
+
+private fun fillStockMap(mapView: ClassDef, shownDataField: FieldReference, pinType: String) {
+    val pendingDataField = mapView.instanceFields
+        .single { it.type == shownDataField.type && it.name != shownDataField.name }
+    val regionType = findPropertyField(MapRenderDataToStringFingerprint, "region").type
+    val pinPosition = classDefBy(pinType).instanceFields.single { it.type == regionType }
+    val toRect = classDefBy(regionType).methods
+        .single { it.returnType == RECT && it.parameterTypes.isEmpty() }
+    val paintsField = mapView.instanceFields.single { it.type == "Ljava/util/LinkedHashMap;" }
+
+    mutableClassDefBy(STOCK_MAP_CLASS).run {
+        fun fillFromRenderData(property: String, dataField: FieldReference, read: String = "") {
+            val field = findPropertyField(MapRenderDataToStringFingerprint, property)
+            replaceStub(
+                property,
+                2,
+                """
+                    check-cast p0, ${mapView.type}
+                    iget-object v0, p0, $dataField
+                    iget-object v0, v0, $field
+                    $read
+                    return-object v0
+                """,
+            )
+        }
+
+        val readRect = """
+            invoke-virtual { v0 }, $toRect
+            move-result-object v0
+        """
+        fillFromRenderData("region", shownDataField, readRect)
+        fillFromRenderData("pins", shownDataField)
+        fillFromRenderData("stage", pendingDataField)
+        replaceStub(
+            "pinPosition",
+            2,
+            """
+                check-cast p0, $pinType
+                iget-object v0, p0, $pinPosition
+                $readRect
+                return-object v0
+            """,
+        )
+        replaceStub(
+            "pinPaint",
+            3,
+            """
+                check-cast p0, ${mapView.type}
+                iget-object v0, p0, $paintsField
+                invoke-interface { v0, p1 }, Ljava/util/Map;->get($OBJECT)$OBJECT
+                move-result-object v0
+                return-object v0
+            """,
         )
     }
 }

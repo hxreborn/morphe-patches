@@ -21,6 +21,7 @@
 package app.hxreborn.extension.protonvpn.country;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
@@ -66,6 +67,21 @@ public final class CountryTourTest {
         assertEquals(0f, this.tour.getHighlight(), 0f);
         assertEquals(-10f, this.tour.getLongitude(), 0.5f);
         assertEquals(0L, this.tour.getStillMs());
+    }
+
+    @Test
+    public void jumpsToTheStartOfTheNextFlight() {
+        final long next = 1000L + CountryTour.untilNextFlight(1000L);
+
+        assertEquals(CountryTour.STOP_MS - CountryTour.FLIGHT_MS, next);
+        assertEquals(CountryTour.STOP_MS, CountryTour.untilNextFlight(next));
+    }
+
+    @Test
+    public void knowsWhichPointsAreInsideACountry() {
+        assertTrue(EAST.contains(42f, 3f));
+        assertFalse(EAST.contains(46f, 3f));
+        assertFalse(EAST.contains(42f, -6f));
     }
 
     private static CountryShape square(float center, float size) {

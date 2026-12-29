@@ -49,6 +49,8 @@ private object CountryHighlightInfoToStringFingerprint : ToStringFingerprint("Co
 
 internal object MapRendererConfigToStringFingerprint : ToStringFingerprint("MapRendererConfig(background=")
 
+internal object MapRenderDataToStringFingerprint : ToStringFingerprint("RenderData(region=")
+
 private object TvLocationToStringFingerprint : ToStringFingerprint("Location(label=")
 
 private val highlightType
@@ -76,14 +78,17 @@ internal fun vpnCountryMapHighlightFingerprint() = Fingerprint(
     ),
 )
 
-internal object MapDrawFingerprint : Fingerprint(
+internal fun mapDrawFingerprint() = Fingerprint(
     name = "onDraw",
     returnType = "V",
     parameters = listOf("Landroid/graphics/Canvas;"),
     isStatic = false,
     filters = listOf(
+        fieldAccess(type = MapRenderDataToStringFingerprint.originalClassDef.type, opcode = Opcode.IGET_OBJECT),
         fieldAccess(type = "Ljava/util/List;", opcode = Opcode.IGET_OBJECT),
         fieldAccess(type = "Landroid/graphics/Bitmap;", opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(3)),
+        methodCall(definingClass = "Ljava/util/Iterator;", name = "next"),
+        opcode(Opcode.CHECK_CAST, MatchAfterWithin(2)),
     ),
 )
 

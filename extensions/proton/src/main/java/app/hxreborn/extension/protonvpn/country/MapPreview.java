@@ -59,7 +59,7 @@ final class MapPreview extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         canvas.clipPath(this.clip);
-        this.animation.draw(this, canvas, this.style);
+        this.animation.draw(canvas, this.style, null, null);
     }
 
 }
