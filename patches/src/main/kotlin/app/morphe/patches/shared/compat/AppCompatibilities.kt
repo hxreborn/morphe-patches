@@ -2473,7 +2473,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "35aadd63b8ec3c333b0ab71828afdf279e115bda7524d5147eba30339292f104",
         ),
-        targets = listOf(AppTarget(version = "8.1", versionCode = 53, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "8.1", versionCode = 53, minSdk = 24),
+            AppTarget(version = "9.0", versionCode = 54, minSdk = 24),
+        ),
     )
 
     val PYDROID = Compatibility(
