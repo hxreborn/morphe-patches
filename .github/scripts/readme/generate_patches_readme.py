@@ -215,7 +215,7 @@ FEATURED_PACKAGES = [
     "com.bereal.ft",
     "com.viber.voip",
 ]
-SHOWCASE_IMAGE_URL = "https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/showcase.gif"
+SHOWCASE_IMAGE_URL = "https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/showcase-1000.gif"
 SHOWCASE_IMAGE_ALT = "Animated tour of the patches: liquid glass and Material 3 navbars, Material You colors, M3E controls, account swipe, AMOLED black and DeepSeek emoji rain"
 HOT_LIMIT = 6
 REPORT_WEIGHT = 2

@@ -34,7 +34,7 @@ END_MARKER = "<!-- PATCHES_END -->"
 INDEX_START = "<!-- INDEX_START -->"
 INDEX_END = "<!-- INDEX_END -->"
 FEATURED_PACKAGE = "com.viber.voip"
-SHOWCASE_IMAGE_PATH = "assets/showcase.gif"
+SHOWCASE_IMAGE_PATH = "assets/showcase-1000.gif"
 FEATURED_COMMENT_START = "<!--\n### Featured apps"
 RUN_WITH_SWITCH = (
     "import re, sys, os\n"
