@@ -80,7 +80,8 @@ public final class MailSettingsTest {
                 Arrays.asList("Remove 'Sent from' signature", "Remove free accounts limit",
                         "Scheduled Trash and Spam deletion", "Unlock custom time picker", "Swipe to switch accounts",
                         "Per-account notifications", "GmsCore support", "Keep list position",
-                        "Show newest message first", "Always show entire message", "Choose launcher icon"),
+                        "Show newest message first", "Always show entire message", "Keep text size while writing",
+                        "Choose launcher icon"),
                 new ArrayList<>(new MailSettings().appliedPatchIcons().keySet()));
     }
 
@@ -92,9 +93,11 @@ public final class MailSettingsTest {
         this.screen.rowsFrom(settings, "general");
 
         assertEquals(Arrays.asList(AccountsPage.TITLE, "Keep list position", "Show newest message first",
-                "Always show entire message"), this.screen.titles());
-        assertEquals(Arrays.asList(PatchesIcons.SUPERVISOR_ACCOUNT, PatchesIcons.SWIPE_VERTICAL,
-                PatchesIcons.VERTICAL_ALIGN_TOP, PatchesIcons.UNFOLD_MORE), this.screen.icons());
+                "Always show entire message", "Keep text size while writing"), this.screen.titles());
+        assertEquals(
+                Arrays.asList(PatchesIcons.SUPERVISOR_ACCOUNT, PatchesIcons.SWIPE_VERTICAL,
+                        PatchesIcons.VERTICAL_ALIGN_TOP, PatchesIcons.UNFOLD_MORE, PatchesIcons.FORMAT_SIZE),
+                this.screen.icons());
         assertEquals(Collections.singletonMap("Swipe to switch accounts", true), this.screen.patchStates());
     }
 

@@ -311,6 +311,16 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean composerTextSize() {
+            return true;
+        }
+
+        @Implementation
+        public static String composerTextSizeName() {
+            return "Keep text size while writing";
+        }
+
+        @Implementation
         public static boolean chooseLauncherIcon() {
             return true;
         }
