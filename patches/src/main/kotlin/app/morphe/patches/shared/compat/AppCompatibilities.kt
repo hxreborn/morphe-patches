@@ -1919,7 +1919,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "3d5f8d5f5b5c618404377cf257f5646b401289ad8697f9d9b1324ac3d6485ac6",
         ),
-        targets = listOf(AppTarget(version = "6.9.0", versionCode = 241, minSdk = 24)),
+        targets = listOf(
+            AppTarget(version = "6.9.0", versionCode = 241, minSdk = 24),
+            AppTarget(version = "7.0.0", versionCode = 243, minSdk = 24),
+        ),
     )
 
     val ONE4HOME = Compatibility(
