@@ -19,4 +19,8 @@
   <string name="hx_protonvpn_pause_notification_title">VPN paused</string>
   <string name="hx_protonvpn_pause_notification_text">Reconnects when the timer runs out.</string>
   <string name="hx_protonvpn_pause_resume">Resume</string>
+  <string name="hx_protonvpn_disconnected_title">VPN disconnected</string>
+  <string name="hx_protonvpn_disconnected_text">Your traffic no longer uses Proton VPN</string>
+  <string name="hx_protonvpn_disconnected_reconnect">Reconnect</string>
+  <string name="hx_protonvpn_disconnected_channel">Warns you if the VPN ends by itself</string>
 </resources>

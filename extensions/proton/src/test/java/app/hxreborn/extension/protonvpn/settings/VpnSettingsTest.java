@@ -47,10 +47,12 @@ public final class VpnSettingsTest {
     @Test
     @Config(shadows = { PatchedBuild.Vpn.class })
     public void patchedBuildListsTheVpnPatchesInDisplayOrder() {
-        assertEquals(Arrays.asList("Remove server change delay", "Unlock split tunneling", "Split tunneling rules",
-                "Unlock LAN connections", "Unlock custom DNS", "Unlock NetShield", "Unlock connection preferences",
-                "Unlock profiles", "Show free server locations", "Disable telemetry", "Enable guest mode", "Pause VPN",
-                "Hide update and feedback prompts", "Hide real IP address", "Hide country"),
+        assertEquals(
+                Arrays.asList("Remove server change delay", "Unlock split tunneling", "Split tunneling rules",
+                        "Unlock LAN connections", "Unlock custom DNS", "Unlock NetShield",
+                        "Unlock connection preferences", "Unlock profiles", "Show free server locations",
+                        "Disable telemetry", "Enable guest mode", "Pause VPN", "Hide update and feedback prompts",
+                        "Hide real IP address", "Hide country", "Warn when VPN disconnects"),
                 new ArrayList<>(new VpnSettings().appliedPatchIcons().keySet()));
     }
 

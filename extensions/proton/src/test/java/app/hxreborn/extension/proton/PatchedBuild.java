@@ -423,8 +423,18 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean warnWhenVpnDisconnects() {
+            return true;
+        }
+
+        @Implementation
         public static String hideCountryName() {
             return "Hide country";
+        }
+
+        @Implementation
+        public static String warnWhenVpnDisconnectsName() {
+            return "Warn when VPN disconnects";
         }
 
         @Implementation
