@@ -25,7 +25,8 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 
 enum SettingSection implements SettingsSection {
 
-    RECEIVING("Receiving", "Background receiving, notifications, open prompt", "hx_localsend_ic_receive"),
+    RECEIVING("Receiving", "Background receiving, notifications, saved files", "hx_localsend_ic_receive"),
+    TRANSFERS("Transfers", "Screen during transfers", "hx_localsend_ic_light_mode"),
     SENDING("Sending", "Text selection menu, clipboard shortcut", "hx_localsend_ic_text"),
     CONNECTING("Connecting", "Hotspot sharing and network addresses", "hx_localsend_ic_hotspot");
 

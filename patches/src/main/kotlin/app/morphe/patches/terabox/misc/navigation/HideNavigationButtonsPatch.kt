@@ -41,7 +41,6 @@ private enum class NavigationTab(val optionKey: String, val label: String, val h
 val hideNavigationButtonsPatch: Patch = patch(
     name = "Hide navigation buttons",
     description = "Removes Home, Tera AI or Discover from the bottom bar. Without Home, TeraBox opens on Files.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.TERABOX)
     dependsOn(patchesSettingsPatch, teraboxHideNavigationButtonsExtensionPatch)

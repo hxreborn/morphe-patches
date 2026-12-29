@@ -90,8 +90,7 @@ private fun invokeKind(opcode: Opcode) = opcode.name.lowercase().replace('_', '-
 val spinHomeWhaleLogoPatch: Patch = patch(
     name = "Spinning home whale logo",
     description = "Rotates the whale logo on the empty chat home at the speed you choose. " +
-        "Leaves the lying whale and model icons still.",
-    default = false,
+        "Leaves the lying whale and model icons still. Turn it on in the patches menu.",
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekWhaleExtensionPatch, patchesSettingsPatch)

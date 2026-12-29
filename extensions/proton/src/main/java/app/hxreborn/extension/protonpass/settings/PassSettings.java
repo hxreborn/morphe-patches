@@ -30,6 +30,7 @@ import app.hxreborn.extension.proton.settings.AppSettings;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.SettingsScreen;
 import app.hxreborn.extension.protonpass.autofill.AutofillConfirmation;
+import app.hxreborn.extension.protonpass.autofill.SaveExclusions;
 import app.hxreborn.extension.protonpass.layout.LayoutComponents;
 import app.hxreborn.extension.protonpass.navigationbar.NavigationBarAutoHide;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
@@ -57,6 +58,10 @@ public final class PassSettings implements AppSettings {
         return null;
     }
 
+    public static String neverSaveInChosenAppsName() {
+        return null;
+    }
+
     public static String hideNavigationBarOnScrollName() {
         return null;
     }
@@ -72,6 +77,9 @@ public final class PassSettings implements AppSettings {
                     "Autofills web logins without asking", AutofillConfirmation.isSkipEnabled(),
                     screen.setting(AutofillConfirmation.KEY, RestartPolicy.LIVE, AutofillConfirmation::isSkipEnabled),
                     AutofillConfirmation::setSkipEnabled));
+        }
+        if (SaveExclusions.isPatched()) {
+            SaveExclusions.addRow(screen, rows, neverSaveInChosenAppsName());
         }
     }
 
@@ -116,6 +124,9 @@ public final class PassSettings implements AppSettings {
         final Map<String, String> icons = new LinkedHashMap<>();
         if (AutofillConfirmation.isPatched()) {
             icons.put(skipAutofillConfirmationName(), PatchesIcons.FAST_FORWARD);
+        }
+        if (SaveExclusions.isPatched()) {
+            icons.put(neverSaveInChosenAppsName(), PatchesIcons.KEY_OFF);
         }
         if (NavigationBarAutoHide.isPatched()) {
             icons.put(hideNavigationBarOnScrollName(), PatchesIcons.SWIPE_VERTICAL);

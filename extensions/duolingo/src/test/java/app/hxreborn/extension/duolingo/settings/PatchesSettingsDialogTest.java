@@ -231,7 +231,7 @@ public final class PatchesSettingsDialogTest {
         clickText(AppliedPatches.MUTE_CHARACTER_VOICES);
 
         // then
-        assertFalse(PatchSettings.areCharacterVoicesMuted());
+        assertTrue(PatchSettings.areCharacterVoicesMuted());
         assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 

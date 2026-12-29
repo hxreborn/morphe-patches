@@ -7,22 +7,27 @@
  */
 package app.morphe.patches.botim.misc.signin
 
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.botim.misc.settings.markPatchApplied
+import app.morphe.patches.botim.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.signature.spoofSignature
 import app.morphe.patches.shared.misc.extension.sharedSignatureExtensionPatch
+import app.morphe.patches.shared.misc.signature.spoofSignature
 
 private const val APPLICATION_CLASS = "Lim/thebot/messenger/bot/BotApplication;"
 
 @Suppress("unused")
-val spoofSignaturePatch = patch(
+val spoofSignaturePatch: Patch = patch(
     name = "Spoof signature",
     description = "Lets a new phone number receive the verification code and sign in.",
 ) {
-    dependsOn(sharedSignatureExtensionPatch)
+    dependsOn(sharedSignatureExtensionPatch, patchesSettingsPatch)
     compatibleWith(AppCompatibilities.BOTIM)
 
     execute {
+        markPatchApplied("spoofSignature", spoofSignaturePatch)
+
         spoofSignature(APPLICATION_CLASS)
     }
 }

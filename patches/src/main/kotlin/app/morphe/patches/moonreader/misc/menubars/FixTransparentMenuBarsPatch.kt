@@ -1,0 +1,39 @@
+/*
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+package app.morphe.patches.moonreader.misc.menubars
+
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patches.shared.compat.AppCompatibilities
+
+@Suppress("unused")
+val fixTransparentMenuBarsPatch = patch(
+    name = "Fix transparent menu bars",
+    description = "Keeps the menu bars and their icons visible when you return to an open book " +
+        "after Android ended the app in the background.",
+) {
+    compatibleWith(AppCompatibilities.MOON_READER)
+
+    execute {
+        val match = ReaderOnCreateFingerprint.match()
+        val afterOptionsLoaded = match.instructionMatches.single().index + 1
+        val hasDynamicColors = match.method.findFreeRegister(afterOptionsLoaded)
+
+        match.method.addInstructions(
+            afterOptionsLoaded,
+            """
+                sget-boolean v$hasDynamicColors, Lcom/flyersoft/tools/A;->sysHasDynamicColors:Z
+                if-nez v$hasDynamicColors, :colors_ready
+                invoke-static { p0 }, Lcom/flyersoft/tools/C;->initDynamicColors(Landroid/content/Context;)V
+                :colors_ready
+                nop
+            """,
+        )
+    }
+}

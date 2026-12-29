@@ -21,7 +21,6 @@ import app.morphe.patches.viber.shared.markPatchApplied
 val muteReactionSoundPatch: Patch = patch(
     name = "Mute reaction sound",
     description = "Turns off the sound when you react to a message. Other sounds keep playing.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.VIBER)
     dependsOn(spoofSignaturePatch, patchesSettingsPatch)

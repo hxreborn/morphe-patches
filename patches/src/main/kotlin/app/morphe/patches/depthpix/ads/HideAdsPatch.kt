@@ -11,12 +11,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.depthpix.misc.installer.playStoreInstallerHeaderPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.ads.skipAdConsentForm
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 
 @Suppress("unused")
 val hideAdsPatch = patch(
     name = "Hide ads",
-    description = "Removes banner, native, interstitial and rewarded ads.",
+    description = "Removes banner, native, interstitial and rewarded ads, and skips the ad consent form at start.",
 ) {
     compatibleWith(AppCompatibilities.DEPTHPIX)
 
@@ -24,5 +25,7 @@ val hideAdsPatch = patch(
 
     execute {
         AppAdConfigConstructorFingerprint.method.addInstruction(0, "const/4 p1, 0x0")
+
+        skipAdConsentForm()
     }
 }

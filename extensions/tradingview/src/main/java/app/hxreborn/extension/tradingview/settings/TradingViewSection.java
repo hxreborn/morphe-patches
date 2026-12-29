@@ -28,7 +28,8 @@ enum TradingViewSection implements SettingsSection {
     APPEARANCE("Appearance", "Material You color style", "hx_tradingview_ic_colors"),
     CHART("Chart", "Refresh speed and the Buy and Sell bar", "hx_tradingview_ic_refresh"),
     INTERFACE("Interface", "Start tab, hidden tabs and navigation bar", "hx_tradingview_ic_navigation"),
-    MENU_TAB("Menu tab", "Ultimate badge and menu rows", "hx_tradingview_ic_badge");
+    MENU_TAB("Menu tab", "Ultimate badge and menu rows", "hx_tradingview_ic_badge"),
+    PROMPTS("Prompts", "Upgrade offers, tour, rating and sign-up", "hx_tradingview_ic_promotions");
 
     private final SectionInfo info;
 

@@ -43,7 +43,6 @@ val voiceRecordingTimingPatch: Patch = patch(
         "the recording time after release, the silent microphone timeout and the voice upload bitrate. " +
         "Every row follows the app's own value until you pick one. " +
         "A row for a setting the app version no longer has does nothing.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekVoiceExtensionPatch, patchesSettingsPatch)

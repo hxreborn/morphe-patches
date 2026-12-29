@@ -21,15 +21,20 @@
 package app.hxreborn.extension.botim.home;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+
+import app.hxreborn.extension.botim.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class HomeSections {
 
-    private static final String SERVICES_ITEM_ID = "services.root";
-
-    private static final String DISCOVER_ITEM_ID = "discover.root";
+    private static final Set<String> SERVICES_AND_DISCOVER_ITEM_IDS = Collections.unmodifiableSet(new HashSet<>(
+            Arrays.asList("services.root", "discover.root", "slot.botim.home.services", "slot.botim.home.discover")));
 
     private static final String ITEM_ID_KEY = "id";
 
@@ -37,19 +42,22 @@ public final class HomeSections {
 
     }
 
+    public static boolean showsSearchBar(boolean shownByHost) {
+        return shownByHost && !PatchSettings.areHomeSectionsRemoved();
+    }
+
     public static List<Object> withoutServicesAndDiscover(List<Object> items) {
+        if (!PatchSettings.areHomeSectionsRemoved()) {
+            return items;
+        }
         List<Object> visible = new ArrayList<>(items.size());
         for (Object item : items) {
-            if (item instanceof Map && isRemoved(((Map<?, ?>) item).get(ITEM_ID_KEY))) {
+            if (item instanceof Map && SERVICES_AND_DISCOVER_ITEM_IDS.contains(((Map<?, ?>) item).get(ITEM_ID_KEY))) {
                 continue;
             }
             visible.add(item);
         }
         return visible;
-    }
-
-    private static boolean isRemoved(Object id) {
-        return SERVICES_ITEM_ID.equals(id) || DISCOVER_ITEM_ID.equals(id);
     }
 
 }

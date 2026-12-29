@@ -41,11 +41,11 @@ public final class EveryPatchApplied {
         PATCHES.put("hideConsentForm", new String[] { "Hide consent form", null });
         PATCHES.put("hideHomeShortcuts", new String[] { "Hide home shortcuts", "Removes shortcuts." });
         PATCHES.put("hideNavigationButtons", new String[] { "Hide navigation buttons", null });
-        PATCHES.put("hidePendingBackupCard", new String[] { "Hide pending backup card", null });
+        PATCHES.put("hidePendingBackupCard", new String[] { "Hide pending backup card", "Removes the card." });
         PATCHES.put("hidePromotions", new String[] { "Hide promotions", "Removes offers." });
         PATCHES.put("hideVideoRecommendations",
                 new String[] { "Hide video recommendations", "Removes recommendations." });
-        PATCHES.put("multiLineFileNames", new String[] { "Multi-line file names", null });
+        PATCHES.put("multiLineFileNames", new String[] { "Multi-line file names", "Wraps names." });
         PATCHES.put("removeRecentPanel", new String[] { "Remove recent panel", "Removes the panel." });
         PATCHES.put("showBackupCount", new String[] { "Show backup count", null });
         PATCHES.put("sortByOriginalDate", new String[] { "Sort by original date",

@@ -7,12 +7,14 @@
  */
 package app.morphe.patches.tradingview.misc.rating
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.tradingview.misc.settings.addInstructionsWhenSwitchOn
 import app.morphe.patches.tradingview.misc.settings.markPatchApplied
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
+
+private const val REMOVE_RATING_PROMPT_KEY = "remove_rating_prompt"
 
 @Suppress("unused")
 val removeRatingPromptPatch: Patch = patch(
@@ -24,11 +26,11 @@ val removeRatingPromptPatch: Patch = patch(
 
     execute {
         markPatchApplied("removeRatingPrompt", removeRatingPromptPatch)
-        LaunchRatingPromptFingerprint.method.addInstructions(
-            0,
+        LaunchRatingPromptFingerprint.method.addInstructionsWhenSwitchOn(
+            REMOVE_RATING_PROMPT_KEY,
             """
-                sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-                return-object v0
+                sget-object t0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+                return-object t0
             """,
         )
     }

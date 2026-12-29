@@ -131,7 +131,7 @@ public final class PatchesMenuAboutTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void fullMenuListsSectionsAsRows() {
-        List<String> expected = List.of("materialYouColors", "Chart", "Interface", "Menu tab");
+        List<String> expected = List.of("materialYouColors", "Chart", "Interface", "Menu tab", "Prompts");
         this.menu.show();
         List<String> texts = ViewTexts.latestDialogTexts();
 
@@ -154,6 +154,32 @@ public final class PatchesMenuAboutTest {
         Assert.assertEquals(expected, texts);
     }
 
+    @Test
+    @Config(shadows = PromptPatchesApplied.class)
+    public void promptsSectionListsItsSwitchesInOrder() {
+        List<String> expected = List.of("Prompts", "hideUpgradePromotions", "skipChartTour", "removeRatingPrompt",
+                "skipSignUp");
+        List<String> texts = ViewTexts.texts(this.menu.createContent());
+
+        texts.retainAll(expected);
+
+        Assert.assertEquals(expected, texts);
+    }
+
+    @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
+    @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
+    public static final class PromptPatchesApplied {
+
+        private static final List<String> APPLIED = List.of(AppliedPatches.HIDE_UPGRADE_PROMOTIONS,
+                AppliedPatches.SKIP_CHART_TOUR, AppliedPatches.REMOVE_RATING_PROMPT, AppliedPatches.SKIP_SIGN_UP);
+
+        @Implementation
+        protected static String metadata(String key, boolean description) {
+            return APPLIED.contains(key) ? EveryPatchApplied.metadata(key, description) : null;
+        }
+
+    }
+
     @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
     @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
     public static final class EveryPatchApplied {
@@ -170,7 +196,8 @@ public final class PatchesMenuAboutTest {
     public static final class ShortMenuApplied {
 
         private static final List<String> LEFT_OUT = List.of(AppliedPatches.MATERIAL_YOU_COLORS,
-                AppliedPatches.SHOW_ULTIMATE_BADGE);
+                AppliedPatches.SHOW_ULTIMATE_BADGE, AppliedPatches.HIDE_UPGRADE_PROMOTIONS,
+                AppliedPatches.SKIP_CHART_TOUR, AppliedPatches.REMOVE_RATING_PROMPT, AppliedPatches.SKIP_SIGN_UP);
 
         @Implementation
         protected static String metadata(String key, boolean description) {

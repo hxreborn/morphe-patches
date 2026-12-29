@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.115.0",
+  "version": "1.116.0",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -128,8 +128,8 @@
     },
     {
       "name": "AMOLED dark theme",
-      "description": "Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves in-app Settings pages dark grey. The dark launch screen is black whatever the menu switch says, because the switch controls only the chat and drawer pages.",
-      "default": false,
+      "description": "Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves in-app Settings pages dark grey. The dark launch screen is black too.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -969,6 +969,40 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "AMOLED dark theme",
+      "description": "Replaces the dark theme background with pure black.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.despdev.quitzilla",
+          "name": "Quitzilla",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F15257",
+          "signatures": [
+            "728cd6661d238d304dd411327793b999c5f3cad04d06ad438cd8caf338d50b05"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.0.2",
+              "versionCodes": {
+                "ARM64_V8A": 67,
+                "ARMEABI_V7A": 67,
+                "X86_64": 67,
+                "X86": 67
+              },
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -2343,7 +2377,7 @@
     {
       "name": "Always show entire message",
       "description": "Opens long messages in full, without tapping View entire message.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -2480,8 +2514,8 @@
     },
     {
       "name": "Animated reply text wave",
-      "description": "Sweeps a moving light band across neutral-colored chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off.",
-      "default": false,
+      "description": "Sweeps a moving light band across neutral-colored chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off. Turn it on in the patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -2619,7 +2653,7 @@
     {
       "name": "Attach long pasted text as a file",
       "description": "Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or more and within the model input limit.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -3003,9 +3037,67 @@
       "options": []
     },
     {
+      "name": "Change header",
+      "description": "Replaces the Rakuten Viber logo in the top bar with the word Viber. The patches menu also offers the Viber icon with or without the word, and the original logo.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.viber.voip",
+          "name": "Viber",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#7360F2",
+          "signatures": [
+            "6e9857865c0d4568e02ef76dc838ed282a3d24b12c7027b3926190d99b42fe09"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "29.10.1-b.0",
+              "versionCodes": {
+                "ARM64_V8A": 1291011,
+                "ARMEABI_V7A": 1291011,
+                "X86_64": 1291011,
+                "X86": 1291011
+              },
+              "isExperimental": true,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.9.0.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290900,
+                "ARMEABI_V7A": 1290900,
+                "X86_64": 1290900,
+                "X86": 1290900
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "29.8.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 1290801,
+                "ARMEABI_V7A": 1290801,
+                "X86_64": 1290801,
+                "X86": 1290801
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Chat backup to file",
       "description": "Adds a Chat backups screen to the patches menu. Back up chats saves messages to a file you choose and Restore chats reads them back, without Google Drive. Scheduled backups save to a folder on a timer while Viber is open.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -3063,7 +3155,7 @@
     {
       "name": "Chat wallpaper",
       "description": "Shows a picture of your choice behind the chat and sign-in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. In-app Settings pages keep their solid color.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -3229,7 +3321,7 @@
     {
       "name": "Choose launcher icon",
       "description": "Adds Dark, Purple and Black Proton Mail icons to the patches menu. Unavailable while the discreet app icon is on.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -3320,8 +3412,8 @@
     },
     {
       "name": "Clear old cached images",
-      "description": "Deletes cached images and chart renders that are older than 3, 7 or 30 days when DeepSeek starts. Adds a Storage section with an age row to the patches menu. The cleanup runs at most once a day, so a changed age applies after the next daily cleanup.",
-      "default": false,
+      "description": "Deletes cached images and chart renders that are older than 3, 7 or 30 days when DeepSeek starts. Adds a Storage section with an age row to the patches menu. The cleanup runs at most once a day, so a changed age applies after the next daily cleanup. Off until you pick an age.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -4328,7 +4420,7 @@
     {
       "name": "Continue paused replies automatically",
       "description": "Taps Continue for you when the server stops a long reply early, up to five times per reply. Stopping a reply yourself still stops it.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -4422,7 +4514,7 @@
     {
       "name": "Copy reply as Markdown",
       "description": "Adds a Copy as Markdown row to the long-press menu of a reply. Copies the reply with its Markdown formatting and removes citation markers. Shows a Copied toast below Android 13.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -4482,7 +4574,7 @@
     {
       "name": "Copy reply reasoning",
       "description": "Adds a Copy reasoning row to the long-press menu of a reply that has a thinking block. Copies the reasoning text. Shows a Copied toast below Android 13.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -4632,7 +4724,7 @@
     {
       "name": "Custom accent color",
       "description": "Replaces the stock blue on buttons and chips with a preset color you pick, in light and dark mode.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -4950,7 +5042,7 @@
     {
       "name": "Custom assistant avatar",
       "description": "Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose and remove the picture. Off keeps the stock look.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -5088,7 +5180,7 @@
     {
       "name": "Custom home greeting",
       "description": "Replaces the greeting on the empty chat home with your own text. Keeps the stock greeting while the text is empty.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -5148,7 +5240,7 @@
     {
       "name": "Custom instructions",
       "description": "Adds your text before the first message of each new chat. It shows in that message. Sends the stock message while the text is empty.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -5346,7 +5438,7 @@
     {
       "name": "Custom user message color",
       "description": "Recolors the bubble behind your own messages, the fade on long messages and the font size preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -5532,6 +5624,52 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Deliver reminders on time",
+      "description": "Shows event and task reminders at the set minute, even in deep sleep.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.withouthat.acalendar",
+          "name": "aCalendar",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#0277BD",
+          "signatures": [
+            "6e3434746912534281a97d9db0c05d02b7c87b9c4486aa534658bd42fda43a1d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.9.5",
+              "versionCodes": {
+                "ARM64_V8A": 2009500,
+                "ARMEABI_V7A": 2009500,
+                "X86_64": 2009500,
+                "X86": 2009500
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "2.9.6",
+              "versionCodes": {
+                "ARM64_V8A": 2009600,
+                "ARMEABI_V7A": 2009600,
+                "X86_64": 2009600,
+                "X86": 2009600
+              },
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -6510,7 +6648,7 @@
     {
       "name": "Disable background logging",
       "description": "Stops the logging service and the extra background process the app starts at launch.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -6935,7 +7073,7 @@
     {
       "name": "Disable cut and paste on long press",
       "description": "Stops the X, C and V keys from cutting, copying and pasting text when held.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -7027,7 +7165,7 @@
     {
       "name": "Disable dynamic app icon",
       "description": "Keeps the default launcher icon.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -7460,8 +7598,8 @@
     },
     {
       "name": "Disable space bar cursor control",
-      "description": "Stops the space bar from vibrating and moving the cursor when held.",
-      "default": false,
+      "description": "Stops the space bar from vibrating and moving the cursor when held. Starts after you turn it on in the Patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -12301,7 +12439,7 @@
     {
       "name": "Emoji rain on keywords",
       "description": "Rains your emoji over the chat when a message you send contains one of your keywords, matched anywhere in the text and ignoring case. Does nothing until you add a keyword in the patches menu.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -13774,7 +13912,7 @@
     {
       "name": "Export chat database backup",
       "description": "Adds an Export chat database backup row to the Storage section of the patches menu. Saves the local chat databases to a zip file you choose. Chats you have not opened on this device are not included.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -14550,8 +14688,8 @@
     },
     {
       "name": "Finish replies in the background",
-      "description": "Keeps a reply streaming for up to 20 minutes after you leave DeepSeek, with a Writing a reply notification while it runs and a Reply ready notification when it finishes. Asks once for notification access with your first reply. With the screen off, Android can still pause the reply.",
-      "default": false,
+      "description": "Keeps a reply streaming for up to 20 minutes after you leave DeepSeek, with a Writing a reply notification while it runs and a Reply ready notification when it finishes. Asks once for notification access with your first reply. With the screen off, Android can still pause the reply. Turn it on in the patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -14759,6 +14897,52 @@
       "options": []
     },
     {
+      "name": "Fix brightness gesture",
+      "description": "Starts the brightness gesture at the current brightness on phones that store levels above 255. On some of these phones, dim levels still start too bright.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.videoplayer.arcplayer",
+          "name": "Arc Player",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#528AEA",
+          "signatures": [
+            "51b6ef995b6ccd1a3fff12872d04fc7b69f01bf5ff523a3ea016c9beca1d70a3"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.5.0.145",
+              "versionCodes": {
+                "ARM64_V8A": 145,
+                "ARMEABI_V7A": 145,
+                "X86_64": 145,
+                "X86": 145
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "1.5.1.147",
+              "versionCodes": {
+                "ARM64_V8A": 147,
+                "ARMEABI_V7A": 147,
+                "X86_64": 147,
+                "X86": 147
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Fix chat time after draft",
       "description": "Restores a chat's last message time and list position when you delete its draft.",
       "default": true,
@@ -14809,6 +14993,86 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fix clock",
+      "description": "Keeps clock widgets on time after the phone restarts or Android stops the app.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.sparkine.widgets",
+          "name": "Muviz Widgets",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#F50614",
+          "signatures": [
+            "68050e20d07df18c28646c82840e03fbfaed377693997026f9d8904bf667f8a9"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.1.5.0",
+              "versionCodes": {
+                "ARM64_V8A": 29,
+                "ARMEABI_V7A": 29,
+                "X86_64": 29,
+                "X86": 29
+              },
+              "isExperimental": false,
+              "minSdk": 31,
+              "description": null
+            },
+            {
+              "version": "1.1.7.0",
+              "versionCodes": {
+                "ARM64_V8A": 31,
+                "ARMEABI_V7A": 31,
+                "X86_64": 31,
+                "X86": 31
+              },
+              "isExperimental": false,
+              "minSdk": 31,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fix clock widgets",
+      "description": "Updates clock widgets when the screen turns on, even with Live updates off.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mahmoudzadah.glassifywidgets",
+          "name": "Glassify",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "e7c67de8db49d2f7ee408ea5df09528222abbedaa31be0fec6fa1eac035452cd"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.7.2",
+              "versionCodes": {
+                "ARM64_V8A": 344,
+                "ARMEABI_V7A": 344,
+                "X86_64": 344,
+                "X86": 344
+              },
+              "isExperimental": false,
+              "minSdk": 30,
               "description": null
             }
           ]
@@ -14901,6 +15165,40 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fix folder shortcuts",
+      "description": "Opens the chosen folder from its home screen shortcut when Single pane is on.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.lonelycatgames.Xplore",
+          "name": "X-plore File Manager",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FFDD00",
+          "signatures": [
+            "d46cd5fa44ae52141346da0e2c21d0cea7c6e0587b1ee5ad121d909031efec57"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.54.00",
+              "versionCodes": {
+                "ARM64_V8A": 45400,
+                "ARMEABI_V7A": 45400,
+                "X86_64": 45400,
+                "X86": 45400
+              },
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -15360,6 +15658,74 @@
       "options": []
     },
     {
+      "name": "Fix speed missing from status bar",
+      "description": "Shows the speed in the status bar when Android hides silent notifications there, without sound or vibration.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.internet.speed.meter.lite",
+          "name": "Internet Speed Meter Lite",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#3070C0",
+          "signatures": [
+            "802dcbe0db7955225c2f432aafed521681b835e274e0337aba8477b39c0261cf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.7.0-lite",
+              "versionCodes": {
+                "ARM64_V8A": 57,
+                "ARMEABI_V7A": 57,
+                "X86_64": 57,
+                "X86": 57
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fix stopped prayer alarms",
+      "description": "Schedules the next prayer alarm even when the current one fails to start.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.reworewo.prayertimes",
+          "name": "Prayer Times and Qibla",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#0E9567",
+          "signatures": [
+            "cd1f0d9a62d0479c4b71bbc4d519698269d6dc499d3953de7528087e515a1968"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.8.3",
+              "versionCodes": {
+                "ARM64_V8A": 742,
+                "ARMEABI_V7A": 742,
+                "X86_64": 742,
+                "X86": 742
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Fix transfers over VPN",
       "description": "Runs uploads, downloads and saves from shared links while a VPN is active.",
       "default": true,
@@ -15398,6 +15764,52 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fix transparent menu bars",
+      "description": "Keeps the menu bars and their icons visible when you return to an open book after Android ended the app in the background.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.flyersoft.moonreader",
+          "name": "Moon+ Reader",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#5899FC",
+          "signatures": [
+            "5ac646ebc68017e4cc582b11b1c2ae5d29b15d9b0ac3a54fc60972417b41c9ad"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "10.7",
+              "versionCodes": {
+                "ARM64_V8A": 1007000,
+                "ARMEABI_V7A": 1007000,
+                "X86_64": 1007000,
+                "X86": 1007000
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "10.8",
+              "versionCodes": {
+                "ARM64_V8A": 1008000,
+                "ARMEABI_V7A": 1008000,
+                "X86_64": 1008000,
+                "X86": 1008000
+              },
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -15629,7 +16041,7 @@
     {
       "name": "Floating navigation bar",
       "description": "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -16181,7 +16593,7 @@
     {
       "name": "Floating navigation bar",
       "description": "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -19383,8 +19795,8 @@
     },
     {
       "name": "Hide All tab",
-      "description": "Hides the All tab from the bottom bar.",
-      "default": false,
+      "description": "Hides the All tab from the bottom bar. Turn it on in the patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -19429,8 +19841,8 @@
     },
     {
       "name": "Hide Buy and Sell bar",
-      "description": "Hides the Buy and Sell bar below the chart until you prepare an order. Needs TradingView 1.20.87.2.",
-      "default": false,
+      "description": "Hides the Buy and Sell bar below the chart until you prepare an order. Needs TradingView 1.20.87.2. Starts after you turn it on in the Patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -20058,8 +20470,8 @@
     },
     {
       "name": "Hide Home tab",
-      "description": "Hides the Home tab from the bottom bar and opens the app on Calls.",
-      "default": false,
+      "description": "Hides the Home tab from the bottom bar and opens the app on Calls. Turn it on in the patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -20469,7 +20881,7 @@
     {
       "name": "Hide Polish message",
       "description": "Hides the AI Polish message button above the message input.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -20773,9 +21185,53 @@
       "options": []
     },
     {
+      "name": "Hide Today cards",
+      "description": "Hides the weather cards you choose from the Today screen. Does nothing until you pick a card in the patches menu.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.handmark.expressweather",
+          "name": "1Weather",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#089AED",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "13.1.0",
+              "versionCodes": {
+                "ARM64_V8A": 130010,
+                "ARMEABI_V7A": 130010,
+                "X86_64": 130010,
+                "X86": 130010
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "12.9.3",
+              "versionCodes": {
+                "ARM64_V8A": 120093,
+                "ARMEABI_V7A": 120093,
+                "X86_64": 120093,
+                "X86": 120093
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Viber Dating",
       "description": "Hides the Viber Dating entry in Settings and the Start dating banner in Chats, and sets the top bar dating icon to Hide by default.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -21115,7 +21571,7 @@
     },
     {
       "name": "Hide ads",
-      "description": "Removes banner, native, interstitial and rewarded ads.",
+      "description": "Removes banner, native, interstitial and rewarded ads, and skips the ad consent form at start.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -21193,7 +21649,7 @@
     },
     {
       "name": "Hide ads",
-      "description": "Disables banner and native ads, and removes the Remove ads row from the side menu.",
+      "description": "Disables banner and native ads, skips the ad consent form at start, and removes the Remove ads row from the side menu.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -21471,7 +21927,7 @@
     },
     {
       "name": "Hide ads",
-      "description": "Removes banner, interstitial, app-open and rewarded ads.",
+      "description": "Removes banner, interstitial, app-open and rewarded ads, and skips the ad consent form at start.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -22960,8 +23416,8 @@
     },
     {
       "name": "Hide foldered groups",
-      "description": "Hides groups and communities in your folders from the All tab",
-      "default": false,
+      "description": "Hides groups and communities in your folders from the All tab. Turn it on in the patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -23019,7 +23475,7 @@
     {
       "name": "Hide forecast videos",
       "description": "Hides the video headline, the Video button and the pollen video on the forecast page.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -24003,7 +24459,7 @@
     {
       "name": "Hide navigation buttons",
       "description": "Removes chosen tabs from the bottom bar.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -24095,7 +24551,7 @@
     {
       "name": "Hide navigation buttons",
       "description": "Removes Home, Tera AI or Discover from the bottom bar. Without Home, TeraBox opens on Files.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -24572,7 +25028,7 @@
     {
       "name": "Hide real IP address",
       "description": "Shows dots instead of your real IP address while disconnected or connecting.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -24927,7 +25383,7 @@
     {
       "name": "Hide ski areas",
       "description": "Hides the ski areas and the ski button on the forecast page.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -25789,8 +26245,8 @@
     },
     {
       "name": "Hide wildfire cards",
-      "description": "Hides the wildfire cards from the Today screen, even when a fire is close to you. Keeps official weather alerts.",
-      "default": false,
+      "description": "Hides the wildfire cards from the Today screen, even when a fire is close to you. Keeps official weather alerts. Turn it on in the patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -25926,7 +26382,7 @@
     {
       "name": "Import log-named text files",
       "description": "Adds .txt files to the library even when their name ends in log.txt or json.txt, or they sit in a logs folder.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -26098,6 +26554,52 @@
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Keep Doodle dots",
+      "description": "Keeps dots and short taps made with the Doodle brush in the picture.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.pixlr.express",
+          "name": "Pixlr",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#0099CC",
+          "signatures": [
+            "a0b8e729cd652bbc754474e7e48b884704c5a3215e964e0900b6399a23b79e55"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.9.3",
+              "versionCodes": {
+                "ARM64_V8A": 39300,
+                "ARMEABI_V7A": 39300,
+                "X86_64": 39300,
+                "X86": 39300
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "3.9.4",
+              "versionCodes": {
+                "ARM64_V8A": 39400,
+                "ARMEABI_V7A": 39400,
+                "X86_64": 39400,
+                "X86": 39400
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -26847,7 +27349,7 @@
     {
       "name": "Keep screen on during transfers",
       "description": "Keeps the screen on while LocalSend sends or receives files.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -26954,6 +27456,52 @@
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Keep system bars",
+      "description": "Keeps the status bar and the Back and Home buttons on screen. Hide them with View > Full screen.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.performance.meshview",
+          "name": "Fast STL Viewer",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1A73B2",
+          "signatures": [
+            "925c7b1df5689fef2371e1f6e71e98a3956295df95221baa06145222aa89f769"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.95",
+              "versionCodes": {
+                "ARM64_V8A": 349,
+                "ARMEABI_V7A": 349,
+                "X86_64": 349,
+                "X86": 349
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "3.01",
+              "versionCodes": {
+                "ARM64_V8A": 361,
+                "ARMEABI_V7A": 361,
+                "X86_64": 361,
+                "X86": 361
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -27154,7 +27702,7 @@
     {
       "name": "Lift attachment limits",
       "description": "Raises the app limits on attachment count and size and can accept any file type. Adds rows in the Message box section for each. A value lower than the server limit keeps the server limit. The server may still refuse a file.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -27214,7 +27762,7 @@
     {
       "name": "Lift edit and regenerate limits",
       "description": "Removes the app cap on editing messages and regenerating replies. The server can still refuse.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -27274,7 +27822,7 @@
     {
       "name": "Linear lesson progress",
       "description": "Moves the lesson progress bar by the same amount for every correct answer. The bar starts almost empty. A mistake still moves it less, or moves it back.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -27319,7 +27867,7 @@
     },
     {
       "name": "Link as secondary device",
-      "description": "Starts a new install as a device linked to your main Viber phone. Viber hides Add contact and Hide chat on linked devices.",
+      "description": "Starts a Clone app copy as a device linked to your main Viber phone. Viber hides Add contact and Hide chat on linked devices.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -27373,7 +27921,17 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "linkWithoutCloneApp",
+          "title": "Link without Clone app",
+          "description": "Also starts a normal install as a linked device, for a second phone with the same number. When off, a normal install activates as your main phone.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Load videos on tap",
@@ -27424,7 +27982,7 @@
     {
       "name": "Local API",
       "description": "Lets other apps on this phone use your DeepSeek account, at an address and with a key that work like the OpenAI API. Turn it on in the patches menu. Only apps on this phone can reach it, and requests count toward your account's limits.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -30600,7 +31158,7 @@
     {
       "name": "Mute business chats",
       "description": "Adds Viber's own Mute item to the chat list menus of business chats and shows its full chat info page with the Mute chat switch. Blocking the business replaces the Receive messages switch there.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -30657,8 +31215,8 @@
     },
     {
       "name": "Mute character voices",
-      "description": "Mutes the characters in Math and Chess. Keeps the Math tutor, sound effects and language lesson voices.",
-      "default": false,
+      "description": "Mutes the characters in Math and Chess. Keeps the Math tutor, sound effects and language lesson voices. Turn it on in the patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -30704,7 +31262,7 @@
     {
       "name": "Mute reaction sound",
       "description": "Turns off the sound when you react to a message. Other sounds keep playing.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -30752,6 +31310,89 @@
               },
               "isExperimental": false,
               "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Never save in chosen apps",
+      "description": "Stops asking to save logins in the apps you choose in the patches menu. Filling in saved logins keeps working. Browsers can't be chosen.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "proton.android.pass",
+          "name": "Proton Pass",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.42.1",
+              "versionCodes": {
+                "ARM64_V8A": 14201430,
+                "ARMEABI_V7A": 14201430,
+                "X86_64": 14201430,
+                "X86": 14201430
+              },
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": "1.43.0",
+              "versionCodes": {
+                "ARM64_V8A": 14300433,
+                "ARMEABI_V7A": 14300433,
+                "X86_64": 14300433,
+                "X86": 14300433
+              },
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "proton.android.pass.fdroid",
+          "name": "Proton Pass (F-Droid)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "572c25048e6e6229bc0393619f7c640f8cbccf11d2ebf8b2fa7bc9a76363b812"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.41.5",
+              "versionCodes": {
+                "ARM64_V8A": 14105000,
+                "ARMEABI_V7A": 14105000,
+                "X86_64": 14105000,
+                "X86": 14105000
+              },
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": "1.43.0",
+              "versionCodes": {
+                "ARM64_V8A": 14300000,
+                "ARMEABI_V7A": 14300000,
+                "X86_64": 14300000,
+                "X86": 14300000
+              },
+              "isExperimental": false,
+              "minSdk": 27,
               "description": null
             }
           ]
@@ -31494,7 +32135,7 @@
     {
       "name": "Open only books and documents",
       "description": "Offers ReadEra only for books and documents when you open a file in another app. ZIP and RAR archives no longer open in ReadEra from other apps. FB2, FB3 and AZW books open only when the other app passes on the file name.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -31538,7 +32179,7 @@
     {
       "name": "Open patches from sign-in",
       "description": "Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you sign in. The button appears on that screen only.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -31869,7 +32510,7 @@
     {
       "name": "Pause Read aloud for short sounds",
       "description": "Pauses Read aloud while another app plays a short sound, such as a notification, and resumes it afterwards.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -32032,6 +32673,52 @@
               },
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pick pictures from the gallery",
+      "description": "Adds a Gallery button to tools that take pictures. It opens the Android photo picker.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.ilovepdf.www",
+          "name": "iLovePDF",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#E5322D",
+          "signatures": [
+            "d36aa4f8780c982853e75476b6740ef10c2bb2cce972b5ff515eb2ea8edf891c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.2.3",
+              "versionCodes": {
+                "ARM64_V8A": 4002003,
+                "ARMEABI_V7A": 4002003,
+                "X86_64": 4002003,
+                "X86": 4002003
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "4.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 4003000,
+                "ARMEABI_V7A": 4003000,
+                "X86_64": 4003000,
+                "X86": 4003000
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -32365,6 +33052,40 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Quick reset",
+      "description": "Resets the timer when you hold Reset Timer, with Undo for 10 seconds. A tap still opens the form.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.despdev.quitzilla",
+          "name": "Quitzilla",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F15257",
+          "signatures": [
+            "728cd6661d238d304dd411327793b999c5f3cad04d06ad438cd8caf338d50b05"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.0.2",
+              "versionCodes": {
+                "ARM64_V8A": 67,
+                "ARMEABI_V7A": 67,
+                "X86_64": 67,
+                "X86": 67
+              },
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -33442,7 +34163,7 @@
     {
       "name": "Remember forecast list",
       "description": "Opens the forecast details on the list you chose last: 48 hours, 7 days or 16 days. A tapped hour or day opens as usual, and links open 48 hours.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -33764,7 +34485,7 @@
     {
       "name": "Remove Home sections",
       "description": "Removes the Services grid, Discover more banners and the search bar from Home.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -34505,7 +35226,7 @@
     },
     {
       "name": "Remove ads",
-      "description": "Removes banner and interstitial ads and the sponsor image in the side menu.",
+      "description": "Removes banner and interstitial ads and the sponsor image in the side menu, and skips the ad consent form at start.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -35558,7 +36279,7 @@
     },
     {
       "name": "Remove ads",
-      "description": "Removes ads.",
+      "description": "Removes ads and skips the ad consent form at start.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -35913,7 +36634,7 @@
     {
       "name": "Remove attachment prompt suggestions",
       "description": "Removes the suggested prompts above the message box after you attach an image or file.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -36053,7 +36774,7 @@
     {
       "name": "Remove botim AI",
       "description": "Removes Chat with botim AI from New chat and New call.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -37682,7 +38403,7 @@
     {
       "name": "Remove locked Plus items",
       "description": "Removes Invisible status options, Plus badge settings and locked Plus entries.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -37790,6 +38511,40 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove nags",
+      "description": "Removes the rating prompts, the trial and upgrade screens at the end of onboarding, and the Go Premium, Follow us on Instagram, Recommended for You, Send Feedback and More apps entries in Settings.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.despdev.quitzilla",
+          "name": "Quitzilla",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#F15257",
+          "signatures": [
+            "728cd6661d238d304dd411327793b999c5f3cad04d06ad438cd8caf338d50b05"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.0.2",
+              "versionCodes": {
+                "ARM64_V8A": 67,
+                "ARMEABI_V7A": 67,
+                "X86_64": 67,
+                "X86": 67
+              },
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -40310,6 +41065,40 @@
       "options": []
     },
     {
+      "name": "Run without notifications",
+      "description": "Runs the equalizer, effects and saved profiles with notifications turned off.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hapibits.soundlift",
+          "name": "Echo Equalizer",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#2E2E45",
+          "signatures": [
+            "96cdac84105ee04a12a48110d37ec60888aa8fbff8220345888d7f9c12c2f3fa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "10.3",
+              "versionCodes": {
+                "ARM64_V8A": 97,
+                "ARMEABI_V7A": 97,
+                "X86_64": 97,
+                "X86": 97
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Sanitize sharing links",
       "description": "Shares and copies the plain product link instead of a tracked short link.",
       "default": true,
@@ -40405,7 +41194,7 @@
     {
       "name": "Save chat as Markdown file",
       "description": "Adds a Save chat row to the long-press menu of a message. Saves the open chat as a Markdown file you choose, or copies it as Markdown. Leaves out reasoning and attachments.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -40639,6 +41428,40 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Save split apps",
+      "description": "Saves every part of an app that comes in several APK files as one .apks file. Shows when an app could not be saved.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.toralabs.apkextractor",
+          "name": "Apk Extractor",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#0063B3",
+          "signatures": [
+            "2313780964665e41bea67ef127d11eb74630c63b1fa1c071e4c6620ff35e7f60"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.0.2",
+              "versionCodes": {
+                "ARM64_V8A": 60,
+                "ARMEABI_V7A": 60,
+                "X86_64": 60,
+                "X86": 60
+              },
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -40909,7 +41732,7 @@
     {
       "name": "Send any file type",
       "description": "Lets you pick and send files of any type, such as APK files, from the Send file browser and from other apps.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -41300,7 +42123,7 @@
     {
       "name": "Show Expert and Vision models",
       "description": "Lists the Expert and Vision models in the model picker.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -41498,7 +42321,7 @@
     {
       "name": "Show chat statistics",
       "description": "Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -42314,7 +43137,7 @@
     {
       "name": "Show keyboard button",
       "description": "Adds the keyboard button to word bank translations. They open with the keyboard or the word bank, whichever you picked last.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -42360,7 +43183,7 @@
     {
       "name": "Show message details",
       "description": "Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -42419,8 +43242,8 @@
     },
     {
       "name": "Show newest message first",
-      "description": "Shows the newest message at the top of a conversation.",
-      "default": false,
+      "description": "Shows the newest message at the top of a conversation. Turn it on in the patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -42891,7 +43714,7 @@
     {
       "name": "Show standard home greeting",
       "description": "Shows the standard heading on the empty chat home instead of the rotating greetings.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -43262,7 +44085,7 @@
     {
       "name": "Skip collected puzzle pieces",
       "description": "Gives puzzle pieces you don't own yet after lessons. Works in avatar collection events. After you finish every puzzle, lessons award duplicates again. Pieces bought in the shop are unchanged.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -43723,6 +44546,52 @@
               },
               "isExperimental": false,
               "minSdk": 25,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip data sharing question",
+      "description": "Answers the data sharing question with no, removes the location request and stops the CellRebel and Umlaut network measurements.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.fundevs.app.mediaconverter",
+          "name": "Video MP3 Converter",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "f487cb84eefaf8dbd507bf5d31827969901608319c8790d670144f8bab6b9802"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.8.1",
+              "versionCodes": {
+                "ARM64_V8A": 321,
+                "ARMEABI_V7A": 321,
+                "X86_64": 321,
+                "X86": 321
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            },
+            {
+              "version": "2.8.2",
+              "versionCodes": {
+                "ARM64_V8A": 327,
+                "ARMEABI_V7A": 327,
+                "X86_64": 327,
+                "X86": 327
+              },
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -44518,8 +45387,8 @@
     },
     {
       "name": "Spinning home whale logo",
-      "description": "Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still.",
-      "default": false,
+      "description": "Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. Turn it on in the patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -45794,7 +46663,7 @@
     {
       "name": "Stop automatic playback",
       "description": "Opens posts without playing them and stops the next item from starting by itself.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -45992,7 +46861,7 @@
     {
       "name": "Swipe to open settings",
       "description": "Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -46098,7 +46967,7 @@
     {
       "name": "Swipe up to start a new chat",
       "description": "Swipe up at the bottom of a chat to start a new one.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -46252,7 +47121,7 @@
     {
       "name": "Text, math and search defaults",
       "description": "Adds rows in the Replies section to choose the selected text format, inline or separate panel text selection, how single dollar math renders, whether HTML previews show, and the web search state at launch and in new chats. Every row follows the app's own value until you pick one.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -46458,6 +47327,40 @@
       "options": []
     },
     {
+      "name": "Undo pen button action",
+      "description": "Adds Undo to the pen button actions in the stylus settings. Each press takes back one more stroke.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.brakefield.painter",
+          "name": "Infinite Painter",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#F04050",
+          "signatures": [
+            "c98988028ae81d5bb4c324263fed11b820aba9f84466b876131fd74406308c90"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.2.12",
+              "versionCodes": {
+                "ARM64_V8A": 400803,
+                "ARMEABI_V7A": 400803,
+                "X86_64": 400803,
+                "X86": 400803
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Unfiled chats",
       "description": "Adds a folder tab for chats outside your custom folders.",
       "default": true,
@@ -46517,8 +47420,8 @@
     },
     {
       "name": "Unlimited RampUp time",
-      "description": "Holds the RampUp timer at one hour.",
-      "default": false,
+      "description": "Holds the RampUp timer at one hour. Turn it on in the patches menu.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
@@ -47796,7 +48699,7 @@
     },
     {
       "name": "Unlock Pro",
-      "description": "Unlocks Pro features and removes ads.",
+      "description": "Unlocks Pro features, removes ads and skips the ad consent form at start.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -51531,7 +52434,7 @@
     },
     {
       "name": "Unlock premium",
-      "description": "Unlocks pocket mode, notification history and statistics, and removes ads.",
+      "description": "Unlocks pocket mode, notification history and statistics, removes ads and skips the ad consent form at start.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -53407,7 +54310,7 @@
     },
     {
       "name": "Unlock premium",
-      "description": "Unlocks premium, removes ads and skips the upgrade screens.",
+      "description": "Unlocks premium, removes ads, and skips the upgrade screens and the ad consent form at start.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -55792,6 +56695,52 @@
       "options": []
     },
     {
+      "name": "Use all suitcases at once",
+      "description": "Keeps the apps of all three suitcases usable during a block. Turn it off in the app's settings to use only the suitcase in hand. Suitcases two and three need Premium.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hypenet.focused",
+          "name": "blockit",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#E3E1DD",
+          "signatures": [
+            "2ae4c0e21d3b244c69d6f122c2a1df907ac4c8d08f21c74425ff63c2b74efb1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.3.5",
+              "versionCodes": {
+                "ARM64_V8A": 160,
+                "ARMEABI_V7A": 160,
+                "X86_64": 160,
+                "X86": 160
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "2.3.6",
+              "versionCodes": {
+                "ARM64_V8A": 161,
+                "ARMEABI_V7A": 161,
+                "X86_64": 161,
+                "X86": 161
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Use daily spin",
       "description": "Uses the free daily spin in Play & Earn when the app opens. Starts after you turn it on in the Patches menu.",
       "default": true,
@@ -55874,7 +56823,7 @@
     {
       "name": "Voice input timing and bitrate",
       "description": "Adds a Voice input section to the patches menu with rows for the press-and-hold time, the recording time after release, the silent microphone timeout and the voice upload bitrate. Every row follows the app's own value until you pick one. A row for a setting the app version no longer has does nothing.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {

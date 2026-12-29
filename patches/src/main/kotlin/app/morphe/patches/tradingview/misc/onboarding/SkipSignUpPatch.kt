@@ -7,12 +7,14 @@
  */
 package app.morphe.patches.tradingview.misc.onboarding
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.tradingview.misc.settings.addInstructionsWhenSwitchOn
 import app.morphe.patches.tradingview.misc.settings.markPatchApplied
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
+
+private const val SKIP_SIGN_UP_KEY = "skip_sign_up"
 
 @Suppress("unused")
 val skipSignUpPatch: Patch = patch(
@@ -24,11 +26,11 @@ val skipSignUpPatch: Patch = patch(
 
     execute {
         markPatchApplied("skipSignUp", skipSignUpPatch)
-        OnboardingAvailabilityFingerprint.method.addInstructions(
-            0,
+        OnboardingAvailabilityFingerprint.method.addInstructionsWhenSwitchOn(
+            SKIP_SIGN_UP_KEY,
             """
-                sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-                return-object v0
+                sget-object t0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+                return-object t0
             """,
         )
     }

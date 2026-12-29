@@ -21,7 +21,6 @@ private const val STANDARD_GREETING_CLASS = "Lapp/hxreborn/extension/deepseek/gr
 val showStandardHomeGreetingPatch: Patch = patch(
     name = "Show standard home greeting",
     description = "Shows the standard heading on the empty chat home instead of the rotating greetings.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekGreetingExtensionPatch, patchesSettingsPatch)

@@ -79,6 +79,7 @@ public final class TextWaveTest {
     public void initializePreferences() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
         PatchSettings.resetToDefaults();
+        PatchSettings.setEnabled(PatchSettings.TEXT_WAVE, true);
         ShadowSystemClock.advanceBy(PAST_CONDITIONS_CACHE);
     }
 

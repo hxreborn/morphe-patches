@@ -70,7 +70,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             addReceiveTimeRow(cards.card(SettingSection.RECEIVING), receive);
         }
         cards.addSwitch(SettingSection.RECEIVING, PatchToggle.RECEIVED_NOTIFICATION);
+        cards.addSwitch(SettingSection.RECEIVING, PatchToggle.REPLACE_EXISTING_FILES);
         cards.addSwitch(SettingSection.RECEIVING, PatchToggle.KEEP_OPEN_FILE_PROMPT);
+        cards.addSwitch(SettingSection.TRANSFERS, PatchToggle.KEEP_SCREEN_ON);
 
         if (AppliedPatches.isApplied(AppliedPatches.SEND_TEXT_AND_CLIPBOARD)) {
             addSendRows(cards.card(SettingSection.SENDING));

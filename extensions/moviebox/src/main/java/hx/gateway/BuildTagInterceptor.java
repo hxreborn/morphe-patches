@@ -58,11 +58,7 @@ public final class BuildTagInterceptor extends ChainInterceptor {
 
     private volatile String sharedTag;
 
-    public BuildTagInterceptor(BuildTag buildTag, Map<String, String> sharedHeaders, boolean idleDataSpoofed) {
-        this(buildTag, sharedHeaders, ClientIdentity.forInstalledApp(), idleDataSpoofed);
-    }
-
-    BuildTagInterceptor(BuildTag buildTag, Map<String, String> sharedHeaders, ClientIdentity clientIdentity,
+    public BuildTagInterceptor(BuildTag buildTag, Map<String, String> sharedHeaders, ClientIdentity clientIdentity,
             boolean idleDataSpoofed) {
         super("MovieBoxBuildTagInterceptor", "MovieBox build tag failed");
         this.buildTag = buildTag;
@@ -154,14 +150,6 @@ public final class BuildTagInterceptor extends ChainInterceptor {
             Log.w(Logs.TAG, "client info " + field + " not set");
             return clientInfo;
         }
-    }
-
-    private static String header(Object request, String name) throws ReflectiveOperationException {
-        return (String) Reflect.call(request, "header", new Class<?>[] { String.class }, name);
-    }
-
-    private static void setHeader(Object builder, String name, String value) throws ReflectiveOperationException {
-        Reflect.call(builder, "header", new Class<?>[] { String.class, String.class }, name, value);
     }
 
 }

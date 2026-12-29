@@ -34,6 +34,8 @@ import android.content.SharedPreferences;
 import android.view.MenuItem;
 
 import app.hxreborn.extension.viber.chatbackup.BackupKeep;
+import app.hxreborn.extension.viber.header.HeaderLogo;
+import app.hxreborn.extension.viber.settings.AppliedPatches;
 import app.hxreborn.extension.viber.settings.HomeTab;
 import app.hxreborn.extension.viber.settings.PatchSetting;
 
@@ -47,6 +49,8 @@ public final class PatchSettings {
     public static final String DISABLED_KEY_PREFIX = "hx_disabled_";
 
     public static final String START_FOLDER = "start_folder";
+
+    public static final String HEADER_LOGO = "header_logo";
 
     public static final String SELECTED_BUSINESS_CHATS = "selected_business_chats";
 
@@ -138,6 +142,14 @@ public final class PatchSettings {
         return isActive(PatchSetting.DISABLE_AI_FEATURES);
     }
 
+    public static boolean hidePolishMessage() {
+        return isActive(PatchSetting.HIDE_POLISH_MESSAGE);
+    }
+
+    public static Object polishMessageEnabled(Object enabled) {
+        return hidePolishMessage() ? Boolean.FALSE : enabled;
+    }
+
     public static boolean compactChatGptReplies() {
         return isActive(PatchSetting.COMPACT_CHATGPT_REPLIES);
     }
@@ -158,8 +170,20 @@ public final class PatchSettings {
         return isActive(PatchSetting.HIDE_PROMOTIONS);
     }
 
+    public static boolean hideViberDating() {
+        return isActive(PatchSetting.HIDE_VIBER_DATING);
+    }
+
+    public static boolean showViberDating(boolean shown) {
+        return shown && !hideViberDating();
+    }
+
     public static boolean showPromotion(boolean shown) {
         return shown && !hidePromotions();
+    }
+
+    public static boolean removeLockedPlusItems() {
+        return isActive(PatchSetting.REMOVE_LOCKED_PLUS_ITEMS);
     }
 
     public static boolean unlockViberPlus() {
@@ -210,12 +234,24 @@ public final class PatchSettings {
         return disappearing && !saveDisappearingMedia();
     }
 
+    public static boolean sendAnyFileType() {
+        return isActive(PatchSetting.SEND_ANY_FILE_TYPE);
+    }
+
+    public static String[] blockedFileExtensions(String[] extensions) {
+        return sendAnyFileType() ? new String[0] : extensions;
+    }
+
     public static boolean linkAsSecondaryDevice() {
         return isActive(PatchSetting.LINK_AS_SECONDARY_DEVICE);
     }
 
     public static boolean activateAsSecondary(boolean tablet) {
         return tablet || linkAsSecondaryDevice();
+    }
+
+    public static boolean activateCloneAsSecondary(boolean tablet) {
+        return AppliedPatches.cloneApp() ? activateAsSecondary(tablet) : tablet;
     }
 
     public static String[] filterBackupPermissions(String[] permissions) {
@@ -324,6 +360,17 @@ public final class PatchSettings {
     public static void setStartFolder(String folderId) {
         if (preferences != null) {
             preferences.edit().putString(START_FOLDER, folderId).commit();
+        }
+    }
+
+    public static HeaderLogo headerLogo() {
+        return HeaderLogo.of((preferences != null) ? preferences.getString(HEADER_LOGO, "") : "");
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static void setHeaderLogo(HeaderLogo logo) {
+        if (preferences != null) {
+            preferences.edit().putString(HEADER_LOGO, logo.key()).commit();
         }
     }
 

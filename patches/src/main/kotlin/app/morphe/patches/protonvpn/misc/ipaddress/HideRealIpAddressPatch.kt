@@ -27,7 +27,6 @@ private const val DISPLAYED_ADDRESS =
 val hideRealIpAddressPatch: Patch = patch(
     name = "Hide real IP address",
     description = "Shows dots instead of your real IP address while disconnected or connecting.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)
     dependsOn(patchesSettingsPatch, protonVpnIpAddressExtensionPatch)

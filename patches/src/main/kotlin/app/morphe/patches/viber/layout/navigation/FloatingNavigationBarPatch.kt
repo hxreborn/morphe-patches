@@ -64,7 +64,6 @@ private val BAR_CONSTRAINTS = listOf(
 val floatingNavigationBarPatch: Patch = patch(
     name = "Floating navigation bar",
     description = "Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.VIBER)
     dependsOn(viberFloatingNavigationBarExtensionPatch, patchesSettingsPatch)

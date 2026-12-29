@@ -56,3 +56,13 @@ internal val teraboxHideNavigationButtonsExtensionPatch = patch {
 internal val teraboxDownloadAiFilesExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/terabox-download-ai-files.mpe")
 }
+
+internal val teraboxMultiLineFileNamesExtensionPatch = patch {
+    dependsOn(teraboxSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/terabox-multi-line-file-names.mpe")
+}
+
+internal val teraboxHidePendingBackupCardExtensionPatch = patch {
+    dependsOn(teraboxSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/terabox-hide-pending-backup-card.mpe")
+}

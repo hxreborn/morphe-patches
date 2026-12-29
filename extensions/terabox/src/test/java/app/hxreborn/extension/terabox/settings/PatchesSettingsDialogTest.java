@@ -139,9 +139,12 @@ public final class PatchesSettingsDialogTest {
     public void groupsSwitchesUnderSectionsNamedAfterWhereTheyShow() {
         List<String> texts = shownTexts();
         Assert.assertFalse(texts.contains("Patches"));
-        assertInOrder(texts, "Navigation", "Home", AppliedPatches.SHOW_BACKUP_COUNT,
-                AppliedPatches.SORT_BY_ORIGINAL_DATE, "Videos", "Ads");
+        assertInOrder(texts, "Navigation", "Home", "Backup", "Files", "Videos", "Ads");
         assertInOrder(sectionTexts("Home"), AppliedPatches.HIDE_HOME_SHORTCUTS, AppliedPatches.REMOVE_RECENT_PANEL);
+        assertInOrder(sectionTexts("Backup"), AppliedPatches.SHOW_BACKUP_COUNT,
+                AppliedPatches.HIDE_PENDING_BACKUP_CARD);
+        assertInOrder(sectionTexts("Files"), AppliedPatches.MULTI_LINE_FILE_NAMES,
+                AppliedPatches.SORT_BY_ORIGINAL_DATE);
         assertInOrder(sectionTexts("Videos"), AppliedPatches.HIDE_VIDEO_RECOMMENDATIONS, AppliedPatches.UNLOCK_PREMIUM);
         assertInOrder(sectionTexts("Ads"), AppliedPatches.HIDE_ADS, AppliedPatches.HIDE_PROMOTIONS);
     }
@@ -229,10 +232,28 @@ public final class PatchesSettingsDialogTest {
     @Test
     @Config(shadows = EveryPatchApplied.class)
     public void requestsRestartAfterDisablingBackupCount() {
-        showDialog();
+        showSection("Backup");
         clickText(AppliedPatches.SHOW_BACKUP_COUNT);
         Assert.assertFalse(PatchSettings.isBackupCountShown());
         Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void requestsRestartAfterDisablingMultiLineFileNames() {
+        showSection("Files");
+        clickText(AppliedPatches.MULTI_LINE_FILE_NAMES);
+        Assert.assertFalse(PatchSettings.isFileNamesMultiLine());
+        Assert.assertTrue(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showsPendingBackupCardWithoutRestartDialog() {
+        showSection("Backup");
+        clickText(AppliedPatches.HIDE_PENDING_BACKUP_CARD);
+        Assert.assertFalse(PatchSettings.isPendingBackupCardHidden());
+        Assert.assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 
     @Test

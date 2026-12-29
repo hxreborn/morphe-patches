@@ -18,6 +18,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patches.deepseek.misc.settings.MainActivityCreateFingerprint
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
 import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -99,7 +100,6 @@ val chatWallpaperPatch: Patch = patch(
         "A visibility slider blends it with the page color and a fit row places it on the full screen, " +
         "the top half or the bottom half. On tablets the sidebar sits on the picture too. " +
         "In-app Settings pages keep their solid color.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekWallpaperExtensionPatch, patchesSettingsPatch)

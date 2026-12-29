@@ -38,14 +38,14 @@ import app.hxreborn.extension.viber.PatchSettings;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 28, shadows = { AboutInfoShadow.class,
-        PatchesSettingsActivityTest.HostIcons.class, PatchesMenuAboutTest.AdsAndPolishApplied.class })
+        PatchesSettingsActivityTest.HostIcons.class, PatchesMenuAboutTest.AdsAndSignatureApplied.class })
 public final class PatchesMenuAboutTest {
 
     private static final String ADS_TITLE = "Hide ads";
 
-    private static final String POLISH_TITLE = "Hide Polish message";
+    private static final String SIGNATURE_TITLE = "Spoof signature";
 
-    private static final String POLISH_KEY = "hidePolishMessage";
+    private static final String SIGNATURE_KEY = "spoofSignature";
 
     @Test
     @Config(shadows = AboutRowsShadow.class)
@@ -58,7 +58,7 @@ public final class PatchesMenuAboutTest {
         PatchesSettingsActivity activity = activity();
 
         Assert.assertTrue(activity.appliedPatchNames().contains(ADS_TITLE));
-        Assert.assertTrue(activity.appliedPatchNames().contains(POLISH_TITLE));
+        Assert.assertTrue(activity.appliedPatchNames().contains(SIGNATURE_TITLE));
     }
 
     @Test
@@ -70,7 +70,7 @@ public final class PatchesMenuAboutTest {
 
         PatchSettings.setEnabled(PatchSetting.HIDE_ADS.id, true);
         Assert.assertEquals(SwitchState.ON, AboutAssertions.switchState(activity, ADS_TITLE));
-        Assert.assertEquals(SwitchState.NONE, AboutAssertions.switchState(activity, POLISH_TITLE));
+        Assert.assertEquals(SwitchState.NONE, AboutAssertions.switchState(activity, SIGNATURE_TITLE));
     }
 
     @SuppressWarnings("resource")
@@ -80,12 +80,12 @@ public final class PatchesMenuAboutTest {
 
     @Implements(value = AppliedPatches.class, isInAndroidSdk = false)
     @SuppressWarnings({ "unused", "ProtectedMemberInFinalClass" })
-    public static final class AdsAndPolishApplied {
+    public static final class AdsAndSignatureApplied {
 
         @Implementation
         protected static String metadata(String key, boolean description) {
             return "hideAds".equals(key) ? (description ? "Removes ads from the feed." : ADS_TITLE)
-                    : ((!description && POLISH_KEY.equals(key)) ? POLISH_TITLE : null);
+                    : ((!description && SIGNATURE_KEY.equals(key)) ? SIGNATURE_TITLE : null);
         }
 
     }

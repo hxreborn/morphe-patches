@@ -25,7 +25,6 @@ val exportChatBackupPatch: Patch = patch(
     description = "Adds an Export chat database backup row to the Storage section of the patches menu. " +
         "Saves the local chat databases to a zip file you choose. " +
         "Chats you have not opened on this device are not included.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekBackupExtensionPatch, patchesSettingsPatch)

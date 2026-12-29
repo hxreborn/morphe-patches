@@ -7,6 +7,7 @@
  */
 package app.morphe.patches.patreon.layout.navigation
 
+import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
@@ -42,7 +43,6 @@ private const val NAVIGATION_BUTTONS_CLASS = "${PATREON_EXTENSION_PACKAGE}naviga
 val hideNavigationButtonsPatch: Patch = patch(
     name = "Hide navigation buttons",
     description = "Removes chosen tabs from the bottom bar.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.PATREON)
 
@@ -60,21 +60,23 @@ val hideNavigationButtonsPatch: Patch = patch(
     execute {
         markFeaturePatched(NAVIGATION_BUTTONS_CLASS, hideNavigationButtonsPatch, withDescription = false)
 
-        val methodsByName = mutableClassDefBy(NAVIGATION_BUTTONS_CLASS).methods.associateBy { it.name }
-        hideTabOptions.forEach { (tab, option) ->
-            methodsByName.getValue("${tab.name.lowercase()}Description")
-                .returnEarly(escapeString(checkNotNull(option.description)))
-        }
-
-        val defaultHiddenTabs = hideTabOptions.filterValues { it.value == true }.keys
-        mutableClassDefBy(NAVIGATION_BUTTONS_CLASS).methods.single { it.name == "defaultHiddenTabs" }
-            .returnEarly(defaultHiddenTabs.joinToString(",") { it.tabName })
-
         val tabClasses = NavigationTab.entries.mapNotNull { tab ->
             val tabClass = bottomTabToStringFingerprint(tab.tabName).matchOrNull()?.classDef
             if (tabClass == null && !tab.optional) throw PatchException("No ${tab.tabName} class")
             tabClass?.let { tab to it }
         }.toMap()
+
+        val methodsByName = mutableClassDefBy(NAVIGATION_BUTTONS_CLASS).methods.associateBy { it.name }
+        val availableTabOptions = hideTabOptions.filterKeys(tabClasses::containsKey)
+        availableTabOptions.forEach { (tab, option) ->
+            methodsByName.getValue("${tab.name.lowercase()}Description")
+                .returnEarly(escapeString(checkNotNull(option.description)))
+        }
+
+        val defaultHiddenTabs = availableTabOptions.filterValues { it.value == true }.keys
+        mutableClassDefBy(NAVIGATION_BUTTONS_CLASS).methods.single { it.name == "defaultHiddenTabs" }
+            .returnEarly(defaultHiddenTabs.joinToString(",") { it.tabName })
+
         val feedType = tabClasses.getValue(NavigationTab.FEED).type
 
         tabListFingerprint(feedType).matchAll().forEach { match ->
@@ -115,9 +117,7 @@ val hideNavigationButtonsPatch: Patch = patch(
             )
         }
 
-        val specType = NavigationBarSpecToStringFingerprint.classDef.type
-        val startRoute = startTabRouteFingerprint(specType, feedType).matchOrNull()
-        if (startRoute != null) {
+        fun startOnVisibleTab(startRoute: Match) {
             val routeRead = startRoute.instructionMatches.last()
             val routeField = routeRead.fieldReference!!
             startRoute.method.insertStartRoute(routeRead.index) { tab, register ->
@@ -126,6 +126,16 @@ val hideNavigationButtonsPatch: Patch = patch(
                 }
                 "sget-object v$register, ${descriptor(field)}"
             }
+        }
+
+        UnifiedNavigationBarSpecToStringFingerprint.matchOrNull()?.let { unifiedSpec ->
+            startOnVisibleTab(startTabRouteFingerprint(unifiedSpec.classDef.type, feedType).match())
+        }
+
+        val specType = NavigationBarSpecToStringFingerprint.classDef.type
+        val startRoute = startTabRouteFingerprint(specType, feedType).matchOrNull()
+        if (startRoute != null) {
+            startOnVisibleTab(startRoute)
         } else {
             val legacyRoute = legacyStartTabRouteFingerprint(specType, feedType)
             val (_, routeCall, routeResult) = legacyRoute.instructionMatches

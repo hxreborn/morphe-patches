@@ -41,9 +41,9 @@ public final class CacheAgeTest {
     }
 
     @Test
-    public void fallBackToSevenDaysForAnUnknownValue() {
-        Assert.assertEquals(CacheAge.DEFAULT_DAYS, CacheAge.normalize(5));
-        Assert.assertEquals(CacheAge.DEFAULT_DAYS, CacheAge.normalize(-1));
+    public void fallBackToOffForAnUnknownValue() {
+        Assert.assertEquals(CacheAge.OFF, CacheAge.normalize(5));
+        Assert.assertEquals(CacheAge.OFF, CacheAge.normalize(-1));
     }
 
     @Test

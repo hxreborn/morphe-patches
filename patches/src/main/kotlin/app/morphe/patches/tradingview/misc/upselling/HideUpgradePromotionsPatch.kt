@@ -7,18 +7,16 @@
  */
 package app.morphe.patches.tradingview.misc.upselling
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.returnEarly
-import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.tradingview.misc.settings.addInstructionsWhenSwitchOn
 import app.morphe.patches.tradingview.misc.settings.markPatchApplied
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
 
+private const val HIDE_UPGRADE_PROMOTIONS_KEY = "hide_upgrade_promotions"
 private const val BANNER_MODEL_PACKAGE = "Lcom/tradingview/tradingviewapp/feature/banner/api/model"
 private const val PAYMENT_ERROR_BANNER = "$BANNER_MODEL_PACKAGE/ProfileBanner\$PaymentErrorBanner;"
 private const val GO_PRO_WATCHLIST_BANNER = "$BANNER_MODEL_PACKAGE/GoProWatchlistBanner;"
@@ -55,8 +53,8 @@ val hideUpgradePromotionsPatch: Patch = patch(
     execute {
         markPatchApplied("hideUpgradePromotions", hideUpgradePromotionsPatch)
         PaywallEventPushFingerprint.method.showPlanLimitNoticeInsteadOfPaywall()
-        GoProActionDispatchFingerprint.method.returnEarly()
-        FullscreenSalePromoFingerprint.method.returnEarly(null)
+        GoProActionDispatchFingerprint.method.addWhenPromotionsHidden("return-void")
+        FullscreenSalePromoFingerprint.method.returnNull()
         UpgradeButtonParamsFingerprint.method.returnStateFlowOfNull()
         MenuBannerContentFingerprint.method
             .returnNullUnlessFirstParameterIsInstanceOf(PAYMENT_ERROR_BANNER)
@@ -69,6 +67,16 @@ val hideUpgradePromotionsPatch: Patch = patch(
         )
     }
 }
+
+private fun MutableMethod.addWhenPromotionsHidden(instructions: String) =
+    addInstructionsWhenSwitchOn(HIDE_UPGRADE_PROMOTIONS_KEY, instructions)
+
+private fun MutableMethod.returnNull() = addWhenPromotionsHidden(
+    """
+        const/4 t0, 0x0
+        return-object t0
+    """,
+)
 
 private fun MutableMethod.showPlanLimitNoticeInsteadOfPaywall() {
     val skipPaywallsWithoutNotice = PAYWALLS_WITHOUT_NOTICE.joinToString("\n") { paywall ->
@@ -83,8 +91,7 @@ private fun MutableMethod.showPlanLimitNoticeInsteadOfPaywall() {
             :not$paywall
         """
     }
-    addInstructions(
-        0,
+    addWhenPromotionsHidden(
         """
             $skipPaywallsWithoutNotice
             $selectNotice
@@ -100,47 +107,41 @@ private fun MutableMethod.showPlanLimitNoticeInsteadOfPaywall() {
 
 private fun paywallType(name: String) = classDefBy("$PAYWALL_CLASS_PREFIX$name;").type
 
-private fun MutableMethod.returnStateFlowOfNull() = addInstructions(
-    0,
+private fun MutableMethod.returnStateFlowOfNull() = addWhenPromotionsHidden(
     """
-        const/4 v0, 0x0
-        invoke-static { v0 }, Lkotlinx/coroutines/flow/StateFlowKt;->MutableStateFlow(Ljava/lang/Object;)Lkotlinx/coroutines/flow/MutableStateFlow;
-        move-result-object v0
-        return-object v0
+        const/4 t0, 0x0
+        invoke-static { t0 }, Lkotlinx/coroutines/flow/StateFlowKt;->MutableStateFlow(Ljava/lang/Object;)Lkotlinx/coroutines/flow/MutableStateFlow;
+        move-result-object t0
+        return-object t0
     """,
 )
 
-private fun MutableMethod.returnNullUnlessFirstParameterIsInstanceOf(type: String) = addInstructions(
-    0,
+private fun MutableMethod.returnNullUnlessFirstParameterIsInstanceOf(type: String) = addWhenPromotionsHidden(
     """
-        instance-of v0, p1, $type
-        if-nez v0, :keep
-        const/4 v0, 0x0
-        return-object v0
+        instance-of t0, p1, $type
+        if-nez t0, :host
+        const/4 t0, 0x0
+        return-object t0
     """,
-    ExternalLabel("keep", getInstruction(0)),
 )
 
-private fun MutableMethod.returnOnlyReferFriend(stateType: String) = addInstructions(
-    0,
+private fun MutableMethod.returnOnlyReferFriend(stateType: String) = addWhenPromotionsHidden(
     """
-        iget-object v0, p0, $stateType->referFriend:$REFER_FRIEND_ITEM
-        invoke-static { v0 }, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
-        move-result-object v0
-        return-object v0
+        iget-object t0, p0, $stateType->referFriend:$REFER_FRIEND_ITEM
+        invoke-static { t0 }, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+        move-result-object t0
+        return-object t0
     """,
 )
 
 private fun MutableMethod.nullFirstParameterIfInstanceOf(vararg types: String) {
-    val clearWhenMatched = types.joinToString("\n") { type -> "instance-of v0, p1, $type\nif-nez v0, :clear" }
-    addInstructions(
-        0,
+    val clearWhenMatched = types.joinToString("\n") { type -> "instance-of t0, p1, $type\nif-nez t0, :clear" }
+    addWhenPromotionsHidden(
         """
             $clearWhenMatched
-            goto :keep
+            goto :host
             :clear
             const/4 p1, 0x0
         """,
-        ExternalLabel("keep", getInstruction(0)),
     )
 }

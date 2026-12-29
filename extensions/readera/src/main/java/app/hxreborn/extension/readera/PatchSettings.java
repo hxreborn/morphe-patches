@@ -39,6 +39,10 @@ public final class PatchSettings {
 
     public static final String FULL_LIBRARY = "pref_full_library";
 
+    public static final String PAUSE_FOR_SHORT_SOUNDS = "pause_for_short_sounds";
+
+    public static final String IMPORT_LOG_NAMED_TEXT = "import_log_named_text";
+
     static final String SPEECH_PREFERENCES_NAME = "hx_readera_speech";
 
     private PatchSettings() {
@@ -67,6 +71,17 @@ public final class PatchSettings {
         boolean saved = preferences.edit().putBoolean(key, enabled).commit();
         reloadNativeSettings();
         return saved;
+    }
+
+    public static boolean isEnabled(String key) {
+        SharedPreferences preferences = preferences();
+        return preferences == null || preferences.getBoolean(key, true);
+    }
+
+    @SuppressLint("ApplySharedPref")
+    public static boolean setEnabled(String key, boolean enabled) {
+        SharedPreferences preferences = preferences();
+        return preferences != null && preferences.edit().putBoolean(key, enabled).commit();
     }
 
     public static String appliedPatches() {

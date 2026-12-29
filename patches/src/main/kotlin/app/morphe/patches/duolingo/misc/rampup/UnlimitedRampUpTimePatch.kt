@@ -22,8 +22,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 @Suppress("unused")
 val unlimitedRampUpTimePatch: Patch = patch(
     name = "Unlimited RampUp time",
-    description = "Holds the RampUp timer at one hour.",
-    default = false,
+    description = "Holds the RampUp timer at one hour. Turn it on in the patches menu.",
 ) {
     compatibleWith(AppCompatibilities.DUOLINGO)
 

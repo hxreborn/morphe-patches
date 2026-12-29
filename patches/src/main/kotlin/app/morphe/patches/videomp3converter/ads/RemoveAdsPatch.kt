@@ -17,13 +17,14 @@ import app.morphe.util.findElementByAttributeValueOrThrow
 @Suppress("unused")
 val removeAdsPatch = patch(
     name = "Remove ads",
-    description = "Removes ads.",
+    description = "Removes ads and skips the ad consent form at start.",
 ) {
     dependsOn(spoofCertificateHeaderPatch)
     compatibleWith(AppCompatibilities.VIDEO_MP3_CONVERTER)
 
     execute {
         AdInitializationFingerprint.method.returnEarly()
+        ShowConsentFormFingerprint.method.returnEarly()
 
         listOf("res/layout/activity_main.xml", "res/layout-land/activity_main.xml").forEach { path ->
             document(path).use { layout ->

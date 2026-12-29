@@ -73,7 +73,7 @@ final class ClientInfo {
 
     private static JSONObject identity() {
         try {
-            return new JSONObject().put("device_id", UUID.randomUUID().toString().replace("-", ""))
+            return new JSONObject().put(ClientIdentity.DEVICE_ID, ClientIdentity.newDeviceId())
                 .put("os_version", Build.VERSION.RELEASE)
                 .put("gaid", UUID.randomUUID().toString());
         } catch (JSONException ex) {

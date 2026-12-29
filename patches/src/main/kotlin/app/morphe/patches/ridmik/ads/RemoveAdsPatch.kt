@@ -9,12 +9,15 @@ package app.morphe.patches.ridmik.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.decode
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.ridmik.misc.settings.markPatchApplied
+import app.morphe.patches.ridmik.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.util.doRecursively
@@ -55,16 +58,17 @@ private fun Element.hideMatching(predicate: (Element) -> Boolean) = doRecursivel
 }
 
 @Suppress("unused")
-val removeAdsPatch = patch(
+val removeAdsPatch: Patch = patch(
     name = "Remove ads",
     description = "Removes banner, full-screen and app-open ads from the keyboard and the app, " +
         "and sponsored results in GIF search.",
 ) {
     compatibleWith(AppCompatibilities.RIDMIK_KEYBOARD)
 
-    dependsOn(collapseAdSlotsPatch, spoofCertificateHeaderPatch)
+    dependsOn(collapseAdSlotsPatch, spoofCertificateHeaderPatch, patchesSettingsPatch)
 
     execute {
+        markPatchApplied("removeAds", removeAdsPatch)
         KeyboardPremiumStatusFingerprint.method.returnEarly(true)
         AppPremiumStatusFingerprint.method.returnEarly(true)
         EmojiSearchAdLoadFingerprint.method.returnEarly()

@@ -62,7 +62,6 @@ internal fun fillMessageListHeight() {
 val swipeUpForNewChatPatch: Patch = patch(
     name = "Swipe up to start a new chat",
     description = "Swipe up at the bottom of a chat to start a new one.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(mainActivityTouchPatch, patchesSettingsPatch)

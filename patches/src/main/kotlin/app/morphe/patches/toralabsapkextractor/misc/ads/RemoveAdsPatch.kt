@@ -7,6 +7,7 @@
  */
 package app.morphe.patches.toralabsapkextractor.misc.ads
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -22,5 +23,17 @@ val removeAdsPatch = patch(
 
     execute {
         HasActivePurchaseFingerprint.method.returnEarly(true)
+
+        ContinueAfterInterstitialFingerprint.method.apply {
+            val callback = parameterTypes[1]
+
+            addInstructions(
+                0,
+                """
+                    invoke-interface { p2 }, $callback->invoke()Ljava/lang/Object;
+                    return-void
+                """,
+            )
+        }
     }
 }

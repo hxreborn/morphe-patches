@@ -12,21 +12,19 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
+import app.morphe.patches.localsend.misc.settings.SwitchHooks
 import app.morphe.patches.localsend.misc.settings.markPatchApplied
 import app.morphe.patches.localsend.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.arm64.Arm64
 import app.morphe.patches.shared.misc.arm64.MaskedPattern
-import app.morphe.patches.shared.misc.dart.appendNativeCode
 import app.morphe.patches.shared.misc.dart.dartAotLibrary
 import app.morphe.patches.shared.readInt
-import app.morphe.patches.shared.writeInt
 
-private const val HOOKS_RESOURCE = "/localsend/open_file_dialog.bin"
-private const val LABEL_HOOK_HEADER = 0
-private const val CLOSE_HOOK_HEADER = 4
-private const val LABEL_ORIGINAL_HEADER = 8
-private const val CLOSE_ORIGINAL_HEADER = 12
+private const val LABEL_HOOK_SLOT = 0
+private const val CLOSE_HOOK_SLOT = 1
+private const val LABEL_ORIGINAL_SLOT = 2
+private const val CLOSE_ORIGINAL_SLOT = 3
 private const val TICK_CLOSE_CALL = 0x74
 private const val LABEL_COUNTDOWN_LOAD = 12
 private const val LABEL_INTERPOLATE_CALL = 52
@@ -48,13 +46,6 @@ private val COUNTDOWN_LABEL = MaskedPattern(
 
 private fun fieldOffset(load: Int) = (load ushr FIELD_OFFSET_SHIFT) and FIELD_OFFSET_MASK
 
-private fun ByteArray.redirectCall(site: Int, hook: Int, original: Int) {
-    val call = readInt(site)
-    if (!Arm64.isBranchLink(call)) throw PatchException("Expected a call at 0x${site.toString(16)}")
-    writeInt(original, Arm64.branch((Arm64.branchLinkTarget(call, site) - original) / Arm64.INSTRUCTION_BYTES))
-    writeInt(site, Arm64.branchLink((hook - site) / Arm64.INSTRUCTION_BYTES))
-}
-
 private fun ByteArray.keepOpenFilePrompt() {
     val tickStart = COUNTDOWN_TICK.singleIn(this)
     val countdown = fieldOffset(readInt(tickStart))
@@ -62,12 +53,10 @@ private fun ByteArray.keepOpenFilePrompt() {
         fieldOffset(readInt(start + LABEL_COUNTDOWN_LOAD)) == countdown &&
             Arm64.isBranchLink(readInt(start + LABEL_INTERPOLATE_CALL))
     } ?: throw PatchException("Expected one open file dialog Close label")
-    val hooksCode = OpenFileDialogHooks::class.java.getResourceAsStream(HOOKS_RESOURCE)
-        ?.use { it.readBytes() } ?: throw PatchException("Could not read $HOOKS_RESOURCE")
-    val hooksStart = appendNativeCode(hooksCode)
-    fun entry(header: Int) = hooksStart + hooksCode.readInt(header)
-    redirectCall(labelStart + LABEL_INTERPOLATE_CALL, entry(LABEL_HOOK_HEADER), entry(LABEL_ORIGINAL_HEADER))
-    redirectCall(tickStart + TICK_CLOSE_CALL, entry(CLOSE_HOOK_HEADER), entry(CLOSE_ORIGINAL_HEADER))
+    SwitchHooks(this, "open_file_dialog").apply {
+        redirectCall(labelStart + LABEL_INTERPOLATE_CALL, LABEL_HOOK_SLOT, LABEL_ORIGINAL_SLOT)
+        redirectCall(tickStart + TICK_CLOSE_CALL, CLOSE_HOOK_SLOT, CLOSE_ORIGINAL_SLOT)
+    }
 }
 
 @Suppress("unused")
@@ -86,5 +75,3 @@ val keepOpenFilePromptPatch: Patch = patch(
         library.writeBytes(library.readBytes().apply { keepOpenFilePrompt() })
     }
 }
-
-private object OpenFileDialogHooks

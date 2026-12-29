@@ -42,7 +42,6 @@ private fun MutableMethod.fieldAssignedFrom(element: String): FieldReference {
 val showExpertAndVisionModelsPatch: Patch = patch(
     name = "Show Expert and Vision models",
     description = "Lists the Expert and Vision models in the model picker.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekModelsExtensionPatch, patchesSettingsPatch)

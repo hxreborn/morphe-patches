@@ -7,20 +7,33 @@
  */
 package app.morphe.patches.ridmik.misc.longpress
 
-import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.ridmik.misc.settings.markPatchApplied
+import app.morphe.patches.ridmik.misc.settings.patchesSettingsPatch
+import app.morphe.patches.ridmik.misc.settings.skipWhenOn
 import app.morphe.patches.shared.compat.AppCompatibilities
 
+internal fun skipLongPressEditing() {
+    val keyComparisons = KeyLongPressFingerprint.instructionMatches
+    KeyLongPressFingerprint.method.skipWhenOn(
+        "isLongPressEditingDisabled",
+        first = keyComparisons.first().index,
+        next = keyComparisons.last().index + 1,
+    )
+}
+
 @Suppress("unused")
-val disableLongPressEditingPatch = patch(
+val disableLongPressEditingPatch: Patch = patch(
     name = "Disable cut and paste on long press",
     description = "Stops the X, C and V keys from cutting, copying and pasting text when held.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.RIDMIK_KEYBOARD)
 
+    dependsOn(patchesSettingsPatch)
+
     execute {
-        val keyComparisons = KeyLongPressFingerprint.instructionMatches
-        KeyLongPressFingerprint.method.removeInstructions(keyComparisons.first().index, keyComparisons.size)
+        markPatchApplied("disableLongPressEditing", disableLongPressEditingPatch)
+        skipLongPressEditing()
     }
 }

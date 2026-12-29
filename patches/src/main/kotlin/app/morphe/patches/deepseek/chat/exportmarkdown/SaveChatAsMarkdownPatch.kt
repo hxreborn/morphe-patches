@@ -35,7 +35,6 @@ val saveChatAsMarkdownFilePatch: Patch = patch(
     description = "Adds a Save chat row to the long-press menu of a message. " +
         "Saves the open chat as a Markdown file you choose, or copies it as Markdown. " +
         "Leaves out reasoning and attachments.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(messageMenuHookPatch, patchesSettingsPatch)

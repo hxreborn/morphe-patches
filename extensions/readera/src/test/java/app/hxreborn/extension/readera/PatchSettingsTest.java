@@ -99,6 +99,17 @@ public final class PatchSettingsTest {
     }
 
     @Test
+    public void patchSwitchesAreOnUntilTurnedOffAndAfterReset() {
+        for (String key : new String[] { PatchSettings.PAUSE_FOR_SHORT_SOUNDS, PatchSettings.IMPORT_LOG_NAMED_TEXT }) {
+            Assert.assertTrue(key, PatchSettings.isEnabled(key));
+            PatchSettings.setEnabled(key, false);
+            Assert.assertFalse(key, PatchSettings.isEnabled(key));
+            PatchSettings.resetToDefaults();
+            Assert.assertTrue(key, PatchSettings.isEnabled(key));
+        }
+    }
+
+    @Test
     public void keepLibraryFullScreenAfterReset() {
         PatchSettings.setNativeEnabled(PatchSettings.FULL_LIBRARY, true);
         PatchSettings.resetToDefaults();

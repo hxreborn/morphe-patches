@@ -48,3 +48,16 @@ internal object RemoveAdsRowFingerprint : Fingerprint(
         ),
     ),
 )
+
+private object CanRequestAdsFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = emptyList(),
+    strings = listOf("is_pub_misconfigured", "consent_status"),
+)
+
+internal object ShowConsentFormFingerprint : Fingerprint(
+    classFingerprint = CanRequestAdsFingerprint,
+    returnType = "V",
+    parameters = listOf("Landroid/app/Activity;", "Z", "L"),
+    isStatic = false,
+)

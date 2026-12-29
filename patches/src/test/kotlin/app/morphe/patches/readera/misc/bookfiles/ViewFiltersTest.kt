@@ -14,6 +14,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import org.w3c.dom.Document
+import org.w3c.dom.Element
 
 private const val TYPED = """<data android:mimeType="application/epub+zip"/>"""
 private const val GENERIC =
@@ -22,6 +23,9 @@ private const val ANY = """<data android:mimeType="*/*"/>"""
 private const val FB2 = """<data android:pathPattern="/.*.fb2"/>"""
 private const val ARCHIVES = """<data android:pathPattern="/.*.zip"/><data android:pathPattern="/.*..*.rar"/>"""
 private const val MEDIA = """<data android:pathPattern="/external/file/.*"/>"""
+private const val LINK = """<data android:scheme="app"/>"""
+private const val BOOKS = ".OpenBooks"
+private const val ALL_FILES = ".OpenAllFiles"
 private const val CHAT_APP = """<data android:host="com.whatsapp.provider.media"/>"""
 
 internal class ViewFiltersTest {
@@ -37,11 +41,11 @@ internal class ViewFiltersTest {
         )
 
         // when
-        manifest.acceptOnlyBooksAndDocuments()
+        manifest.addOpenWithEntries()
 
         // then
-        assertEquals(listOf("/.*.fb2", "/.*.fb2.zip"), manifest.dataValues("android:pathPattern"))
-        assertEquals(emptyList(), manifest.dataValues("android:host"))
+        assertEquals(listOf("/.*.fb2", "/.*.fb2.zip"), manifest.entry(BOOKS).dataValues("android:pathPattern"))
+        assertEquals(emptyList(), manifest.entry(BOOKS).dataValues("android:host"))
     }
 
     @Test
@@ -50,10 +54,10 @@ internal class ViewFiltersTest {
         val manifest = manifest(view(TYPED + GENERIC), view(ANY + FB2), view(ANY + ARCHIVES), view(ANY + MEDIA))
 
         // when
-        manifest.acceptOnlyBooksAndDocuments()
+        manifest.addOpenWithEntries()
 
         // then
-        assertEquals(listOf("application/epub+zip", "*/*", "*/*"), manifest.dataValues("android:mimeType"))
+        assertEquals(listOf("application/epub+zip", "*/*", "*/*"), manifest.entry(BOOKS).dataValues("android:mimeType"))
     }
 
     @Test
@@ -68,34 +72,63 @@ internal class ViewFiltersTest {
         )
 
         // when
-        manifest.acceptOnlyBooksAndDocuments()
+        manifest.addOpenWithEntries()
 
         // then
         assertEquals(
-            listOf("application/zip", "application/octet-stream", "*/*", "*/*"),
-            manifest.dataValues("android:mimeType"),
+            listOf("application/zip", "application/octet-stream"),
+            manifest.elements("activity").single().dataValues("android:mimeType"),
         )
+    }
+
+    @Test
+    fun `keeps the stock filters in a second entry that starts disabled`() {
+        // given
+        val filters = arrayOf(view(TYPED + GENERIC), view(ANY + FB2), view(ANY + ARCHIVES), view(ANY + MEDIA))
+        val stock = manifest(*filters).elements("activity").single()
+        val manifest = manifest(*filters)
+
+        // when
+        manifest.addOpenWithEntries()
+
+        // then
+        val allFiles = manifest.entry(ALL_FILES)
+        assertEquals("false", allFiles.getAttribute("android:enabled"))
+        assertEquals("true", manifest.entry(BOOKS).getAttribute("android:enabled"))
+        for (attribute in listOf("android:mimeType", "android:pathPattern")) {
+            assertEquals(stock.dataValues(attribute), allFiles.dataValues(attribute))
+        }
+    }
+
+    @Test
+    fun `keeps link filters on the activity`() {
+        val manifest = manifest(view(LINK), view(GENERIC), view(ANY + ARCHIVES), view(ANY + MEDIA))
+
+        manifest.addOpenWithEntries()
+
+        assertEquals(listOf("app"), manifest.elements("activity").single().dataValues("android:scheme"))
+        assertEquals(emptyList(), manifest.entry(ALL_FILES).dataValues("android:scheme"))
     }
 
     @Test
     fun `fails without a filter that accepts every file`() {
         val manifest = manifest(view(GENERIC), view(ANY + ARCHIVES))
 
-        assertFailsWith<PatchException> { manifest.acceptOnlyBooksAndDocuments() }
+        assertFailsWith<PatchException> { manifest.addOpenWithEntries() }
     }
 
     @Test
     fun `fails without a filter that names zip files`() {
         val manifest = manifest(view(GENERIC), view(ANY + FB2), view(ANY + MEDIA))
 
-        assertFailsWith<PatchException> { manifest.acceptOnlyBooksAndDocuments() }
+        assertFailsWith<PatchException> { manifest.addOpenWithEntries() }
     }
 
     @Test
     fun `fails without a generic type`() {
         val manifest = manifest(view(ANY + FB2), view(ANY + ARCHIVES), view(ANY + MEDIA))
 
-        assertFailsWith<PatchException> { manifest.acceptOnlyBooksAndDocuments() }
+        assertFailsWith<PatchException> { manifest.addOpenWithEntries() }
     }
 
     private fun view(data: String) = filter("VIEW", data)
@@ -109,6 +142,10 @@ internal class ViewFiltersTest {
             "</application></manifest>",
     )
 
-    private fun Document.dataValues(attribute: String) =
-        elements("data").map { it.getAttribute(attribute) }.filter { it.isNotEmpty() }
+    private fun Document.entry(name: String) =
+        elements("activity-alias").single { it.getAttribute("android:name").endsWith(name) }
+
+    private fun Element.dataValues(attribute: String) = getElementsByTagName("data").let { data ->
+        (0 until data.length).map { (data.item(it) as Element).getAttribute(attribute) }.filter { it.isNotEmpty() }
+    }
 }

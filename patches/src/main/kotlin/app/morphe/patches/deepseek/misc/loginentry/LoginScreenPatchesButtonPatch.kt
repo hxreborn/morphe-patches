@@ -18,7 +18,6 @@ val loginScreenPatchesButtonPatch: Patch = patch(
     name = "Open patches from sign-in",
     description = "Adds a Patches button at the top left of the first sign-in screen that opens the patches menu " +
         "before you sign in. The button appears on that screen only.",
-    default = false,
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(loginEntryHookPatch, patchesSettingsPatch)

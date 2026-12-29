@@ -7,12 +7,18 @@
  */
 package app.morphe.patches.weather24.forecast
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
+import app.morphe.patches.weather24.misc.settings.HIDE_FORECAST_VIDEOS
+import app.morphe.patches.weather24.misc.settings.clearArgument
+import app.morphe.patches.weather24.misc.settings.markPatchApplied
+import app.morphe.patches.weather24.misc.settings.patchesSettingsPatch
+import app.morphe.patches.weather24.misc.settings.skipWhenOff
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val INFO_ITEM_CLASS = "Lcom/wetter/data/uimodel/weather/ncast/NcastInfoItemsCollection;"
@@ -24,6 +30,7 @@ private fun removeVideoInfoItems() {
     InfoItemsFingerprint.method.addInstructionsWithLabels(
         shownItems.index + 1,
         """
+            ${skipWhenOff(HIDE_FORECAST_VIDEOS, "stock")}
             new-instance t0, Ljava/util/ArrayList;
             invoke-direct { t0 }, Ljava/util/ArrayList;-><init>()V
             invoke-interface { v$items }, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
@@ -44,21 +51,36 @@ private fun removeVideoInfoItems() {
             :done
             move-object v$items, t0
         """,
+        ExternalLabel("stock", InfoItemsFingerprint.method.getInstruction(shownItems.index + 1)),
+    )
+}
+
+private fun removeVideoButton() {
+    val method = VideoButtonFingerprint.method
+    val button = VideoButtonFingerprint.instructionMatches.last().index
+    method.addInstructionsWithLabels(
+        button,
+        """
+            ${skipWhenOff(HIDE_FORECAST_VIDEOS, "stock")}
+            goto :hidden
+        """,
+        ExternalLabel("stock", method.getInstruction(button)),
+        ExternalLabel("hidden", method.getInstruction(button + 1)),
     )
 }
 
 @Suppress("unused")
-val hideForecastVideosPatch = patch(
+val hideForecastVideosPatch: Patch = patch(
     name = "Hide forecast videos",
     description = "Hides the video headline, the Video button and the pollen video on the forecast page.",
-    default = false,
 ) {
-    dependsOn(spoofCertificateHeaderPatch)
+    dependsOn(spoofCertificateHeaderPatch, patchesSettingsPatch)
     compatibleWith(AppCompatibilities.WEATHER24)
 
     execute {
+        markPatchApplied("hideForecastVideos", hideForecastVideosPatch)
         removeVideoInfoItems()
-        VideoButtonFingerprint.method.removeInstruction(VideoButtonFingerprint.instructionMatches.last().index)
-        PollenCardFingerprint.method.addInstruction(0, "const/4 p2, 0x0")
+        removeVideoButton()
+        PollenCardFingerprint.method.clearArgument("p2", HIDE_FORECAST_VIDEOS)
     }
 }

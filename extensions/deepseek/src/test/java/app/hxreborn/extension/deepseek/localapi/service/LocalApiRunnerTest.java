@@ -32,8 +32,10 @@ import java.time.Duration;
 import java.util.concurrent.Callable;
 
 import android.app.Application;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 
 import org.junit.After;
 import org.junit.Assert;
@@ -162,6 +164,22 @@ public final class LocalApiRunnerTest {
 
         awaitState(ServerState.OFF);
         Assert.assertEquals(PatchSettings.integer(PatchSettings.LOCAL_API_PORT, 0), this.runner.status().port);
+    }
+
+    private int bootReceiverState() {
+        return this.application.getPackageManager()
+            .getComponentEnabledSetting(new ComponentName(this.application, BootReceiver.class));
+    }
+
+    @Test
+    public void startsAtBootOnlyWhileTheSwitchIsOn() throws Exception {
+        startOnStoredPort();
+        Assert.assertEquals(PackageManager.COMPONENT_ENABLED_STATE_ENABLED, bootReceiverState());
+
+        switchTo(false);
+        awaitState(ServerState.OFF);
+
+        await("disabled boot receiver", () -> bootReceiverState() == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT);
     }
 
     @Test
