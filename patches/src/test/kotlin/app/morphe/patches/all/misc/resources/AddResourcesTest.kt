@@ -19,6 +19,8 @@ import kotlin.test.assertTrue
 
 private const val VIBER_PACKAGE = "com.viber.voip"
 
+private const val ALIEXPRESS_PACKAGE = "com.alibaba.aliexpresshd"
+
 private val DEEPSEEK_PACKAGES = AppCompatibilities.DEEPSEEK_APPS.mapNotNull { it.packageName }.toSet()
 
 private const val PATCH_DESCRIPTION_PREFIX = "hx_patch_description_"
@@ -35,7 +37,7 @@ private val UNESCAPED_QUOTE = Regex("(?<!\\\\)['\"]")
 
 private val NAME_SEPARATORS = Regex("[^a-z0-9]+")
 
-private val ALL_LOCALES = (localesBulgarianRussian + localesDeepSeek).distinct()
+private val ALL_LOCALES = (localesBulgarianRussian + localesDeepSeek + localesAliExpress).distinct()
 
 private val TRANSLATED_LOCALES = ALL_LOCALES.filterNot { it.isDefaultLocale() }
 
@@ -125,6 +127,8 @@ internal class AddResourcesTest {
 
     private val deepSeekPatches = namedPatches(DEEPSEEK_PACKAGES)
 
+    private val aliExpressPatches = namedPatches(setOf(ALIEXPRESS_PACKAGE))
+
     private fun resourceName(prefix: String, patchName: String) =
         prefix + NAME_SEPARATORS.replace(patchName.lowercase(), "_").trim('_')
 
@@ -143,6 +147,16 @@ internal class AddResourcesTest {
         val expected = viberPatches.associate { resourceName(PATCH_NAME_PREFIX, it.name!!) to it.name!! }
 
         assertEquals(expected, bundledStrings("viber", PATCH_NAME_PREFIX))
+    }
+
+    @Test
+    fun `keep AliExpress patch names and descriptions in step with the patches`() {
+        val names = aliExpressPatches.associate { resourceName(PATCH_NAME_PREFIX, it.name!!) to it.name!! }
+        val descriptions =
+            aliExpressPatches.associate { resourceName(PATCH_DESCRIPTION_PREFIX, it.name!!) to it.description.orEmpty() }
+
+        assertEquals(names, bundledStrings("aliexpress", PATCH_NAME_PREFIX))
+        assertEquals(descriptions, bundledStrings("aliexpress", PATCH_DESCRIPTION_PREFIX))
     }
 
     @Test

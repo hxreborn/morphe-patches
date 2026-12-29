@@ -19,6 +19,10 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.hasResourceId
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.all.misc.resources.addAppResources
+import app.morphe.patches.all.misc.resources.addResourcesPatch
+import app.morphe.patches.all.misc.resources.localesAliExpress
+import app.morphe.patches.all.misc.resources.setAddResourceLocale
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.glass.FLOATING_BAR_ICONS
@@ -67,7 +71,10 @@ internal val patchesSettingsPatch = patch {
     dependsOn(aliexpressSettingsExtensionPatch, sharedDimensionsExtensionPatch, sharedPatchesAboutExtensionPatch)
     dependsOn(
         patch {
+            dependsOn(addResourcesPatch)
             execute {
+                setAddResourceLocale(localesAliExpress)
+                addAppResources("aliexpress")
                 ICON_NAMES.forEach { name ->
                     val fileName = "hx_aliexpress_ic_$name.xml"
                     val icon = AliExpressResources::class.java.getResourceAsStream("/aliexpress/drawable/$fileName")

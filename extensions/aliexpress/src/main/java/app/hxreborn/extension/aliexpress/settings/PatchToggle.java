@@ -23,6 +23,7 @@ package app.hxreborn.extension.aliexpress.settings;
 import android.content.Context;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchSwitch;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
@@ -92,7 +93,8 @@ enum PatchToggle implements PatchSwitch {
 
     @Override
     public String description(Context context) {
-        StringBuilder description = new StringBuilder(AppliedPatches.description(this.patchKey));
+        StringBuilder description = new StringBuilder(
+                MenuStrings.patchDescription(context, patchName(), AppliedPatches.description(this.patchKey)));
         for (String resultKey : this.resultKeys) {
             String result = PatchSettings.lastResult(resultKey);
             if (result != null) {
