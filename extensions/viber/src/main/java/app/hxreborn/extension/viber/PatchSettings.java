@@ -158,8 +158,8 @@ public final class PatchSettings {
         return isActive(PatchSetting.REMOVE_LIST_GAPS);
     }
 
-    public static boolean removeTypingPrivacyBanner() {
-        return isActive(PatchSetting.REMOVE_TYPING_PRIVACY_BANNER);
+    public static boolean typingPrivacyBannerDismissed(boolean dismissed) {
+        return dismissed || isActive(PatchSetting.REMOVE_TYPING_PRIVACY_BANNER);
     }
 
     public static boolean hideAds() {

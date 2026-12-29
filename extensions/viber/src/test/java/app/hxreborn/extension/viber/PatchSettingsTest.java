@@ -80,20 +80,21 @@ public class PatchSettingsTest {
 
     @Test
     public void preserveTypingBannerWithoutAppliedPatch() {
-        Assert.assertFalse(PatchSettings.removeTypingPrivacyBanner());
+        Assert.assertFalse(PatchSettings.typingPrivacyBannerDismissed(false));
+        Assert.assertTrue(PatchSettings.typingPrivacyBannerDismissed(true));
     }
 
     @Test
     @Config(shadows = AppliedTypingBanner.class)
     public void removeTypingBannerByDefault() {
-        Assert.assertTrue(PatchSettings.removeTypingPrivacyBanner());
+        Assert.assertTrue(PatchSettings.typingPrivacyBannerDismissed(false));
     }
 
     @Test
     @Config(shadows = AppliedTypingBanner.class)
     public void restoreTypingBannerWithDisabledSwitch() {
         PatchSettings.setEnabled(PatchSetting.REMOVE_TYPING_PRIVACY_BANNER.id, false);
-        Assert.assertFalse(PatchSettings.removeTypingPrivacyBanner());
+        Assert.assertFalse(PatchSettings.typingPrivacyBannerDismissed(false));
     }
 
     @Test
