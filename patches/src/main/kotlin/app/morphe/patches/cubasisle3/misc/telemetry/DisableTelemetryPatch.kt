@@ -8,9 +8,15 @@
 package app.morphe.patches.cubasisle3.misc.telemetry
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+
+private val BLOCKING_SETTINGS = listOf(
+    "com.bugsnag.android.ENDPOINT_NOTIFY",
+    "com.bugsnag.android.ENDPOINT_SESSIONS",
+    "com.bugsnag.android.ENABLED_RELEASE_STAGES",
+)
 
 @Suppress("unused")
 val disableTelemetryPatch = patch(
@@ -20,25 +26,19 @@ val disableTelemetryPatch = patch(
     compatibleWith(AppCompatibilities.CUBASIS_LE_3)
 
     execute {
-        val start = BugsnagStartFingerprint.match()
-        val startIndex = start.instructionMatches.single().index
+        BugsnagManifestSettingsFingerprint.match().let { match ->
+            val (apiKey, getApiKey) = match.instructionMatches
+            val settings = getApiKey.getInstruction<FiveRegisterInstruction>().registerC
 
-        start.method.apply {
-            removeInstruction(startIndex)
-            addInstructions(
-                startIndex,
-                """
-                    invoke-static { p0 }, Lcom/bugsnag/android/Configuration;->load(Landroid/content/Context;)Lcom/bugsnag/android/Configuration;
-                    move-result-object t0
-                    invoke-static {}, Ljava/util/Collections;->emptySet()Ljava/util/Set;
-                    move-result-object t1
-                    invoke-virtual { t0, t1 }, Lcom/bugsnag/android/Configuration;->setEnabledReleaseStages(Ljava/util/Set;)V
-                    new-instance t2, Lcom/bugsnag/android/EndpointConfiguration;
-                    const-string t1, ""
-                    invoke-direct { t2, t1, t1 }, Lcom/bugsnag/android/EndpointConfiguration;-><init>(Ljava/lang/String;Ljava/lang/String;)V
-                    invoke-virtual { t0, t2 }, Lcom/bugsnag/android/Configuration;->setEndpoints(Lcom/bugsnag/android/EndpointConfiguration;)V
-                    invoke-static { p0, t0 }, Lcom/bugsnag/android/Bugsnag;->start(Landroid/content/Context;Lcom/bugsnag/android/Configuration;)Lcom/bugsnag/android/Client;
-                """,
+            match.method.addInstructions(
+                apiKey.index,
+                BLOCKING_SETTINGS.joinToString("\n") { key ->
+                    """
+                        const-string t0, "$key"
+                        const-string t1, ""
+                        invoke-virtual { v$settings, t0, t1 }, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+                    """
+                },
             )
         }
     }

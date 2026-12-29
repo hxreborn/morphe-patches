@@ -8,7 +8,9 @@
 package app.morphe.patches.cubasisle3.misc.premium
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -18,6 +20,12 @@ internal object AppLoadedFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Ljava/lang/String;"),
     filters = listOf(
-        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = emptyList(), returnType = "V"),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "Lcom/steinberg/cubasisle3/AndroidActivity;",
+            parameters = emptyList(),
+            returnType = "V",
+        ),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately()),
     ),
 )

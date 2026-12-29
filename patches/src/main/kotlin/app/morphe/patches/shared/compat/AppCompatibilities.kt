@@ -739,7 +739,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "b655d27a9bafa034143c2a742979fef80da4a44a7cdf1b75b388eb416665570a",
         ),
-        targets = listOf(AppTarget(version = "3.8.6", versionCode = 3080603, minSdk = 28)),
+        targets = listOf(
+            AppTarget(version = "3.8.6", versionCode = 3080603, minSdk = 28),
+            AppTarget(version = "3.9", versionCode = 3090012, minSdk = 28),
+        ),
     )
 
     val CX_FILE_EXPLORER = Compatibility(

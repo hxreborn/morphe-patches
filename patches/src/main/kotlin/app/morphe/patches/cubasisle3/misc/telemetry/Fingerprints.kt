@@ -8,16 +8,18 @@
 package app.morphe.patches.cubasisle3.misc.telemetry
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.string
 
-internal object BugsnagStartFingerprint : Fingerprint(
-    returnType = "V",
-    parameters = emptyList(),
+internal object BugsnagManifestSettingsFingerprint : Fingerprint(
     filters = listOf(
+        string("com.bugsnag.android.API_KEY"),
         methodCall(
-            definingClass = "Lcom/bugsnag/android/Bugsnag;",
-            name = "start",
-            parameters = listOf("Landroid/content/Context;"),
+            name = "getString",
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = "Ljava/lang/String;",
+            location = MatchAfterImmediately(),
         ),
     ),
 )
