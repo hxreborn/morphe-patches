@@ -9,6 +9,7 @@ package app.morphe.patches.joyn.ads
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
@@ -21,9 +22,11 @@ internal object AdsDisabledLogMessageFingerprint : Fingerprint(
 
 internal fun enableAdsCheckFingerprint(adsDisabledLogMessageType: String) = Fingerprint(
     filters = listOf(
-        methodCall(definingClass = "Ljava/lang/Boolean;", name = "booleanValue"),
+        methodCall(name = "<init>", parameters = listOf("Landroid/content/Context;", "L")),
+        methodCall(name = "invoke", returnType = "Ljava/lang/Object;", location = MatchAfterWithin(2)),
+        methodCall(definingClass = "Ljava/lang/Boolean;", name = "booleanValue", location = MatchAfterWithin(2)),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
-        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = MatchAfterWithin(1)),
         newInstance(adsDisabledLogMessageType),
     ),
 )
