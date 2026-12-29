@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.117.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1002 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.117.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1002 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -2543,7 +2543,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="moviebox-save-downloads-to-phone"></a>[**Save downloads to phone**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/downloads/SaveDownloadsPatch.kt) | Adds Save to phone to Downloads. It copies finished movies and episodes to Movies/MovieBox, where any video player can open them. |
 | <a id="moviebox-spoof-idle-data-sharing"></a>[**Spoof idle data sharing**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/idledata/SpoofIdleDataSharingPatch.kt) | Tells MovieBox servers that Idle Data Sharing is on while the proxy service behind it never loads, so no one else's traffic goes through your connection. |
 | <a id="moviebox-sync-subtitles-by-line"></a>[**Sync subtitles by line**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/subtitles/SyncSubtitlesByLinePatch.kt) | Adds Pick the line you hear to Subtitle Delay in the player. It lists the subtitle lines, and tapping the one being spoken sets the delay while the video keeps playing. |
-| <a id="moviebox-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers. Adds a limit for website download connections. |
+| <a id="moviebox-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers. Adds settings for how many videos download at once and how fast each one loads. |
 
 ---
 
@@ -3687,7 +3687,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-disable-telemetry"></a>[**Disable telemetry**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/telemetry/DisableTelemetryPatch.kt) | Stops sending usage statistics, crash reports and the install source. |
 | <a id="proton-vpn-enable-guest-mode"></a>[**Enable guest mode**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/guest/EnableGuestModePatch.kt) | Adds Continue as guest to the welcome screen and the Android TV sign-in screen, and moves the human check puzzle piece with remote arrow keys. |
 | <a id="proton-vpn-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/navigationbar/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
-| <a id="proton-vpn-hide-country"></a>[**Hide country**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/country/HideCountryPatch.kt) | Hides your own country on Home and the map. A second switch hides the country and server you are connected to. |
+| <a id="proton-vpn-hide-country"></a>[**Hide country**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/country/HideCountryPatch.kt) | Hides your own country on Home and the map. A second switch hides the country and server you are connected to. The empty map can be a globe you can spin, a drifting map or a tour of other countries. |
 | <a id="proton-vpn-hide-real-ip-address"></a>[**Hide real IP address**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/ipaddress/HideRealIpAddressPatch.kt) | Shows dots instead of your real IP address while disconnected or connecting. |
 | <a id="proton-vpn-hide-update-and-feedback-prompts"></a>[**Hide update and feedback prompts**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/prompts/HideUpdateAndFeedbackPromptsPatch.kt) | Hides update prompts, review requests, the connection feedback card and What's new. |
 | <a id="proton-vpn-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel, special offers and surveys. |
@@ -3723,7 +3723,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-f-droid-disable-telemetry"></a>**Disable telemetry** | Stops sending usage statistics, crash reports and the install source. |
 | <a id="proton-vpn-f-droid-enable-guest-mode"></a>**Enable guest mode** | Adds Continue as guest to the welcome screen and the Android TV sign-in screen, and moves the human check puzzle piece with remote arrow keys. |
 | <a id="proton-vpn-f-droid-floating-navigation-bar"></a>**Floating navigation bar** | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
-| <a id="proton-vpn-f-droid-hide-country"></a>**Hide country** | Hides your own country on Home and the map. A second switch hides the country and server you are connected to. |
+| <a id="proton-vpn-f-droid-hide-country"></a>**Hide country** | Hides your own country on Home and the map. A second switch hides the country and server you are connected to. The empty map can be a globe you can spin, a drifting map or a tour of other countries. |
 | <a id="proton-vpn-f-droid-hide-real-ip-address"></a>**Hide real IP address** | Shows dots instead of your real IP address while disconnected or connecting. |
 | <a id="proton-vpn-f-droid-hide-update-and-feedback-prompts"></a>**Hide update and feedback prompts** | Hides update prompts, review requests, the connection feedback card and What's new. |
 | <a id="proton-vpn-f-droid-hide-upgrade-promotions"></a>**Hide upgrade promotions** | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel, special offers and surveys. |

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.117.0-dev.1",
+  "version": "1.117.0-dev.2",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -22619,7 +22619,7 @@
     },
     {
       "name": "Hide country",
-      "description": "Hides your own country on Home and the map. A second switch hides the country and server you are connected to.",
+      "description": "Hides your own country on Home and the map. A second switch hides the country and server you are connected to. The empty map can be a globe you can spin, a drifting map or a tour of other countries.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -52903,7 +52903,7 @@
     },
     {
       "name": "Unlock premium",
-      "description": "Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers. Adds a limit for website download connections.",
+      "description": "Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers. Adds settings for how many videos download at once and how fast each one loads.",
       "default": true,
       "category": null,
       "compatiblePackages": [

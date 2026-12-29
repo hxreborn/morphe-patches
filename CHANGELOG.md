@@ -1,3 +1,17 @@
+## [1.117.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.117.0-dev.1...v1.117.0-dev.2) (2026-12-29)
+
+### Bug Fixes
+
+* **Proton VPN, Proton VPN (F-Droid):** Hide country: fit globe on landscape tablets ([44ebdfd](https://github.com/hxreborn/morphe-patches/commit/44ebdfd40aa44d627105933f6fff85afca5778b9))
+
+### New Features
+
+* **AliExpress - Collect daily coins:** show toast after each browse task ([#1736](https://github.com/hxreborn/morphe-patches/issues/1736)) ([dd4256b](https://github.com/hxreborn/morphe-patches/commit/dd4256b721a67e1376f3477b27d7d58480553818))
+* **MovieBox - Unlock premium:** choose videos at once and downloader ([db34a97](https://github.com/hxreborn/morphe-patches/commit/db34a974483be06698d846edc018366e9163d584))
+* **Proton VPN, Proton VPN (F-Droid):** Hide country: add touch globe and connect flight ([50b8c6d](https://github.com/hxreborn/morphe-patches/commit/50b8c6ddeb60ac33c9f2b533a1c9d14018463f4e))
+* **Proton VPN, Proton VPN (F-Droid):** Hide country: animate empty map ([e1792bb](https://github.com/hxreborn/morphe-patches/commit/e1792bbec535c9fe6d30b57195e59e8d7ebd4880))
+* **Shared - Patches menu:** expand all patches in Patch status ([b3aa2a8](https://github.com/hxreborn/morphe-patches/commit/b3aa2a8fd56a39fa427f493bac6093374469230e))
+
 ## [1.117.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.116.0...v1.117.0-dev.1) (2026-12-29)
 
 ### Bug Fixes
