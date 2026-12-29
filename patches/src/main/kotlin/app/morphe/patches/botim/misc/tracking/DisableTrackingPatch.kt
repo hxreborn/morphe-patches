@@ -20,7 +20,7 @@ import app.morphe.patches.shared.misc.analytics.disableFirebaseCollectionPatch
 @Suppress("unused")
 val disableTrackingPatch: Patch = patch(
     name = "Disable tracking",
-    description = "Stops Firebase Analytics, Crashlytics, Adjust and MoEngage from collecting usage data.",
+    description = "Stops Firebase Analytics, Crashlytics, Adjust, MoEngage, Amplitude and botim's own screen and tap tracking.",
 ) {
     compatibleWith(AppCompatibilities.BOTIM)
 
@@ -35,6 +35,8 @@ val disableTrackingPatch: Patch = patch(
 
         AdjustInitFingerprint.method.returnEarly()
         MoEngageInitFingerprint.method.returnEarly()
+        AmplitudeInitFingerprint.method.returnEarly()
+        TrackEventFingerprint.method.returnEarly()
         CrashlyticsEnableCollectionFingerprint.method.returnEarly()
     }
 }

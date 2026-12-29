@@ -15,6 +15,18 @@ internal object MoEngageInitFingerprint : Fingerprint(
     strings = listOf("MoEngage SDK is disabled by configuration."),
 )
 
+internal object AmplitudeInitFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Landroid/app/Application;"),
+    strings = listOf("Amplitude SDK is disabled by Configuration."),
+)
+
+internal object TrackEventFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "L", "L"),
+    strings = listOf("PI-FT-ENTRYPOINT", "ft_add_extra_event_and_upload"),
+)
+
 internal object CrashlyticsEnableCollectionFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
