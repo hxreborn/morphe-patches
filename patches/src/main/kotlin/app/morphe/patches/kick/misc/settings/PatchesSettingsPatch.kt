@@ -38,6 +38,7 @@ internal val patchesSettingsPatch = patch {
             "kick",
             ResourceGroup(
                 "drawable",
+                "hx_kick_ic_amoled.xml",
                 "hx_kick_ic_back.xml",
                 "hx_kick_ic_keep_playing.xml",
                 "hx_kick_ic_video_quality.xml",

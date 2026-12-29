@@ -25,7 +25,8 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 
 enum SettingSection implements SettingsSection {
 
-    PLAYER(new SectionInfo("Player", "Sound of other apps, video quality", "hx_kick_ic_keep_playing"));
+    PLAYER(new SectionInfo("Player", "Sound of other apps, video quality", "hx_kick_ic_keep_playing")),
+    APPEARANCE(new SectionInfo("Appearance", "AMOLED theme", "hx_kick_ic_amoled"));
 
     private final SectionInfo info;
 

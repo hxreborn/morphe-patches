@@ -81,7 +81,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     protected View createContent() {
         SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
         for (PatchToggle toggle : PatchToggle.values()) {
-            cards.addSwitch(SettingSection.PLAYER, toggle);
+            cards.addSwitch(toggle.section(), toggle);
         }
         return createSectionedContent(cards.sections(), () -> confirmReset(this::resetToDefaults));
     }

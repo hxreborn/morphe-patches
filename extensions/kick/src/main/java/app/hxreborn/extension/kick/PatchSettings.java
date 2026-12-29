@@ -28,6 +28,8 @@ public final class PatchSettings {
 
     public static final String LOG_TAG = "hxKick";
 
+    public static final String AMOLED_THEME = "amoled_theme";
+
     public static final String KEEP_PLAYING = "keep_playing";
 
     public static final String REMEMBER_VIDEO_QUALITY = "remember_video_quality";

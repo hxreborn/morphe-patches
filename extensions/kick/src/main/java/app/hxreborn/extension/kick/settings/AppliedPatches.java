@@ -26,12 +26,14 @@ import java.util.List;
 
 final class AppliedPatches {
 
+    static final String AMOLED_THEME = "amoledTheme";
+
     static final String KEEP_PLAYING = "keepPlaying";
 
     static final String REMEMBER_VIDEO_QUALITY = "rememberVideoQuality";
 
     private static final List<String> KEYS = Collections
-        .unmodifiableList(Arrays.asList(KEEP_PLAYING, "amoledTheme", REMEMBER_VIDEO_QUALITY));
+        .unmodifiableList(Arrays.asList(KEEP_PLAYING, AMOLED_THEME, REMEMBER_VIDEO_QUALITY));
 
     private AppliedPatches() {
     }

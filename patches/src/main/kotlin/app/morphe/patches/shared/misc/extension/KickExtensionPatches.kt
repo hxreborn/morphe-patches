@@ -22,3 +22,8 @@ internal val kickKeepPlayingExtensionPatch = patch {
     dependsOn(kickSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/kick-keep-playing.mpe")
 }
+
+internal val kickAmoledThemeExtensionPatch = patch {
+    dependsOn(kickSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/kick-amoled-theme.mpe")
+}

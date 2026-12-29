@@ -28,10 +28,16 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 enum PatchToggle implements PatchSwitch {
 
-    KEEP_PLAYING(AppliedPatches.KEEP_PLAYING, PatchSettings.KEEP_PLAYING, "hx_kick_ic_keep_playing",
-            "Plays at the same time as other apps' videos, pauses for calls"),
-    REMEMBER_VIDEO_QUALITY(AppliedPatches.REMEMBER_VIDEO_QUALITY, PatchSettings.REMEMBER_VIDEO_QUALITY,
-            "hx_kick_ic_video_quality", "Keeps your choice in new streams");
+    KEEP_PLAYING(SettingSection.PLAYER, RestartPolicy.LIVE, AppliedPatches.KEEP_PLAYING, PatchSettings.KEEP_PLAYING,
+            "hx_kick_ic_keep_playing", "Plays at the same time as other apps' videos, pauses for calls"),
+    REMEMBER_VIDEO_QUALITY(SettingSection.PLAYER, RestartPolicy.LIVE, AppliedPatches.REMEMBER_VIDEO_QUALITY,
+            PatchSettings.REMEMBER_VIDEO_QUALITY, "hx_kick_ic_video_quality", "Keeps your choice in new streams"),
+    AMOLED_THEME(SettingSection.APPEARANCE, RestartPolicy.REQUIRED, AppliedPatches.AMOLED_THEME,
+            PatchSettings.AMOLED_THEME, "hx_kick_ic_amoled", "Uses pure black in the dark theme");
+
+    private final SettingSection section;
+
+    private final RestartPolicy restartPolicy;
 
     private final String patchKey;
 
@@ -41,11 +47,18 @@ enum PatchToggle implements PatchSwitch {
 
     private final String description;
 
-    PatchToggle(String patchKey, String key, String iconName, String description) {
+    PatchToggle(SettingSection section, RestartPolicy restartPolicy, String patchKey, String key, String iconName,
+            String description) {
+        this.section = section;
+        this.restartPolicy = restartPolicy;
         this.patchKey = patchKey;
         this.key = key;
         this.iconName = iconName;
         this.description = description;
+    }
+
+    SettingSection section() {
+        return this.section;
     }
 
     @Override
@@ -75,7 +88,7 @@ enum PatchToggle implements PatchSwitch {
 
     @Override
     public RestartPolicy restartPolicy() {
-        return RestartPolicy.LIVE;
+        return this.restartPolicy;
     }
 
     @Override

@@ -49,9 +49,14 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
     private final Typeface regular;
 
     SettingsStyle(Context context) {
-        super(context, true, BACKGROUND, CARD_SURFACE, DIVIDER, Color.WHITE, SECONDARY_TEXT, ACCENT, RIPPLE,
+        super(context, true, background(context), CARD_SURFACE, DIVIDER, Color.WHITE, SECONDARY_TEXT, ACCENT, RIPPLE,
                 medium(context.getAssets()));
         this.regular = regular(context.getAssets());
+    }
+
+    private static int background(Context context) {
+        PatchToggle amoledTheme = PatchToggle.AMOLED_THEME;
+        return (amoledTheme.isApplied() && amoledTheme.isEnabled(context)) ? Color.BLACK : BACKGROUND;
     }
 
     @Override
