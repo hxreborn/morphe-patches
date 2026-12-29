@@ -418,6 +418,16 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean hideCountry() {
+            return true;
+        }
+
+        @Implementation
+        public static String hideCountryName() {
+            return "Hide country";
+        }
+
+        @Implementation
         public static boolean unlockLanConnections() {
             return true;
         }

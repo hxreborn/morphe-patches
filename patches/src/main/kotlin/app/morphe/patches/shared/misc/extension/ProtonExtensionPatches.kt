@@ -182,6 +182,11 @@ internal val protonVpnIpAddressExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/proton-vpn-ip-address.mpe")
 }
 
+internal val protonVpnCountryExtensionPatch = patch {
+    dependsOn(protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/proton-vpn-country.mpe")
+}
+
 internal val protonVpnGuestModeExtensionPatch = patch {
     dependsOn(protonVpnSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/proton-vpn-guest-mode.mpe")

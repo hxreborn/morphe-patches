@@ -91,6 +91,10 @@ public final class VpnSettings implements AppSettings {
         return false;
     }
 
+    public static boolean hideCountry() {
+        return false;
+    }
+
     public static String removeServerChangeDelayName() {
         return null;
     }
@@ -155,12 +159,17 @@ public final class VpnSettings implements AppSettings {
         return null;
     }
 
+    public static String hideCountryName() {
+        return null;
+    }
+
     @Override
     public void generalRows(SettingsScreen screen, List<View> rows) {
         addSplitTunnelingRuleRows(screen, rows);
         addPauseVpnRows(screen, rows);
         addPromptRows(screen, rows);
         addRealIpAddressRow(screen, rows);
+        addCountryRows(screen, rows);
     }
 
     public static void addSplitTunnelingRuleRows(SettingsScreen screen, List<View> rows) {
@@ -175,13 +184,16 @@ public final class VpnSettings implements AppSettings {
     public static void addRealIpAddressRow(SettingsScreen screen, List<View> rows) {
     }
 
+    public static void addCountryRows(SettingsScreen screen, List<View> rows) {
+    }
+
     @Override
     public void layoutRows(SettingsScreen screen, List<View> rows) {
     }
 
     @Override
     public String generalSummary() {
-        return "Split tunneling, pause, prompts and IP address";
+        return "Split tunneling, pause, prompts, IP address and country";
     }
 
     @Override
@@ -238,6 +250,9 @@ public final class VpnSettings implements AppSettings {
         }
         if (hideRealIpAddress()) {
             icons.put(hideRealIpAddressName(), PatchesIcons.LOCATION_OFF);
+        }
+        if (hideCountry()) {
+            icons.put(hideCountryName(), PatchesIcons.BLUR_ON);
         }
         return icons;
     }
