@@ -56,12 +56,6 @@ internal object PremiumRepositoryFingerprint : Fingerprint(
     strings = listOf("in_app_purchase_mode"),
 )
 
-internal object PremiumStatusFingerprint : Fingerprint(
-    classFingerprint = PremiumRepositoryFingerprint,
-    parameters = listOf("Z", "Ljava/lang/Long;"),
-    returnType = "Z",
-)
-
 internal object PremiumStateFingerprint : Fingerprint(
     classFingerprint = PremiumRepositoryFingerprint,
     parameters = emptyList(),
