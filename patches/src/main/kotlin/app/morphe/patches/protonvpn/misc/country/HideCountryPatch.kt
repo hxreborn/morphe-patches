@@ -45,6 +45,7 @@ private const val OBJECT = "Ljava/lang/Object;"
 private const val COUNTRY_PACKAGE = "Lapp/hxreborn/extension/protonvpn/country/"
 private const val OWN_COUNTRY_CLASS = "${COUNTRY_PACKAGE}OwnCountry;"
 private const val VPN_COUNTRY_CLASS = "${COUNTRY_PACKAGE}VpnCountry;"
+private const val HIDDEN_MAP_CLASS = "${COUNTRY_PACKAGE}HiddenMap;"
 
 private const val OWN_COUNTRY_NAME = "$OWN_COUNTRY_CLASS->displayedName($STRING)$STRING"
 private const val OWN_MAP_COUNTRY = "$OWN_COUNTRY_CLASS->mapCountry($STRING)$STRING"
@@ -56,7 +57,8 @@ private const val VPN_CONNECTION_LABELS = "$VPN_COUNTRY_CLASS->connectionLabels(
 val hideCountryPatch: Patch = patch(
     name = "Hide country",
     description = "Hides your own country on Home and the map. " +
-        "A second switch hides the country and server you are connected to.",
+        "A second switch hides the country and server you are connected to. " +
+        "The empty map can spin as a globe, drift or tour other countries.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)
     dependsOn(patchesSettingsPatch, protonVpnCountryExtensionPatch)
@@ -77,6 +79,7 @@ val hideCountryPatch: Patch = patch(
 
         hideVpnCountryOnPhone()
         hideVpnCountryOnTv()
+        drawHiddenMap()
     }
 }
 
@@ -223,6 +226,32 @@ private fun hideVpnCountryOnTv() {
             val label = location.instruction.argumentRegister(1)
             method.addInstructionsAtControlFlowLabel(location.index, filterRegister(label, filter))
         }
+    }
+}
+
+private fun drawHiddenMap() {
+    MapRendererConfigToStringFingerprint.constructor.run {
+        addInstructions(
+            implementation!!.instructions.lastIndex,
+            "invoke-static { p1, p2, p3, p4 }, $HIDDEN_MAP_CLASS->setColors(IIII)V",
+        )
+    }
+    MapDrawFingerprint.match().run {
+        val (pins, bitmap) = instructionMatches.map { it.getInstruction<TwoRegisterInstruction>().registerA }
+        val stockDrawing = instructionMatches.last().index
+        method.addInstructionsWithLabels(
+            stockDrawing,
+            """
+                invoke-interface { v$pins }, Ljava/util/List;->isEmpty()Z
+                move-result v$bitmap
+                if-eqz v$bitmap, :stock
+                invoke-static/range { p0 .. p1 }, $HIDDEN_MAP_CLASS->draw(Landroid/view/View;Landroid/graphics/Canvas;)Z
+                move-result v$bitmap
+                if-eqz v$bitmap, :stock
+                return-void
+            """,
+            ExternalLabel("stock", method.getInstruction(stockDrawing)),
+        )
     }
 }
 

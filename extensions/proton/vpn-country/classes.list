@@ -1,4 +1,17 @@
 app/hxreborn/extension/protonvpn/country/CountryMask
 app/hxreborn/extension/protonvpn/country/CountryRows
+app/hxreborn/extension/protonvpn/country/CountryShape
+app/hxreborn/extension/protonvpn/country/CountryTour
+app/hxreborn/extension/protonvpn/country/HiddenMap
+app/hxreborn/extension/protonvpn/country/MapAnimation
+app/hxreborn/extension/protonvpn/country/MapColors
+app/hxreborn/extension/protonvpn/country/MapMesh
+app/hxreborn/extension/protonvpn/country/MapPreview
+app/hxreborn/extension/protonvpn/country/MapStyle
+app/hxreborn/extension/protonvpn/country/MapStyleDialog
+app/hxreborn/extension/protonvpn/country/OutlineReader
 app/hxreborn/extension/protonvpn/country/OwnCountry
+app/hxreborn/extension/protonvpn/country/RobinsonProjection
 app/hxreborn/extension/protonvpn/country/VpnCountry
+app/hxreborn/extension/protonvpn/country/WorldShapes
+app/hxreborn/extension/protonvpn/country/WorldTexture

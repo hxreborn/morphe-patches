@@ -51,6 +51,15 @@ public final class CountryRows {
                     VpnCountry.setHidden(hidden);
                     reportPatchState(screen);
                 }));
+        if (MapStyle.isSupported()) {
+            rows.add(screen.choiceRow(PatchesIcons.PALETTE, MapStyleDialog.TITLE, MapStyle.current().getLabel(),
+                    screen.setting(MapStyle.KEY, RestartPolicy.LIVE, MapStyle::current),
+                    (change) -> MapStyleDialog.show(screen.activity(), () -> {
+                        HiddenMap.redraw();
+                        screen.recreateContent();
+                        change.changed();
+                    })));
+        }
     }
 
     private static void reportPatchState(SettingsScreen screen) {

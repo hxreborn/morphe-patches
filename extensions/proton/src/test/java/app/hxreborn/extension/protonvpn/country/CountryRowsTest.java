@@ -47,12 +47,12 @@ public final class CountryRowsTest {
     }
 
     @Test
-    public void addsASwitchForEachCountry() {
+    public void addsASwitchForEachCountryAndTheMapStyle() {
         // when
         CountryRows.add(this.screen, new ArrayList<>());
 
         // then
-        assertEquals(Arrays.asList("Hide own country", "Hide VPN country"), this.screen.titles());
+        assertEquals(Arrays.asList("Hide own country", "Hide VPN country", "Map while hidden"), this.screen.titles());
         assertEquals(Collections.singletonMap("Hide country", true), this.screen.patchStates());
     }
 
