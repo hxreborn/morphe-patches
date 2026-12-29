@@ -34,13 +34,15 @@ private fun requireInlinedSignInSafe(
     }
     val instructions = method.implementation!!.instructions
     fun returnsDirectly(call: Int): Boolean {
-        val next = instructions.getOrNull(call + 1) as? BuilderOffsetInstruction
-        return next?.opcode in GOTO_OPCODES &&
-            next?.target?.location?.instruction?.opcode == Opcode.RETURN_VOID
+        val next = instructions.getOrNull(call + 1)
+        val destination = if (next?.opcode in GOTO_OPCODES) {
+            (next as BuilderOffsetInstruction).target.location.instruction
+        } else {
+            next
+        }
+        return destination?.opcode == Opcode.RETURN_VOID
     }
-    val credentialRequestCall = match.instructionMatches.single {
-        it.instruction.opcode == Opcode.INVOKE_VIRTUAL_RANGE
-    }.index
+    val credentialRequestCall = match.instructionMatches.last().index
     if (!returnsDirectly(callbackCall) || !returnsDirectly(credentialRequestCall)) {
         throw PatchException("Credential sign-in call does not return directly")
     }

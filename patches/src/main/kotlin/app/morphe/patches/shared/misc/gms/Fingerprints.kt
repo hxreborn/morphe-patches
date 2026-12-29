@@ -89,7 +89,6 @@ internal object InlinedGetCredentialHandlerFingerprint : Fingerprint(
             name = "invoke",
             parameters = listOf("Ljava/lang/Object;"),
             returnType = "Ljava/lang/Object;",
-            opcode = Opcode.INVOKE_VIRTUAL,
         ),
         methodCall(
             parameters = listOf(
@@ -100,7 +99,6 @@ internal object InlinedGetCredentialHandlerFingerprint : Fingerprint(
                 "L",
             ),
             returnType = "V",
-            opcode = Opcode.INVOKE_VIRTUAL_RANGE,
         ),
     ),
 )

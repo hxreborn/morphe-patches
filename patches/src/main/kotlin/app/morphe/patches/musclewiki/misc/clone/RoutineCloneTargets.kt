@@ -27,6 +27,7 @@ private const val UNSCALED_WORD_STORE = 0xb8000000.toInt()
 private const val COMPARE_WORD_MASK = 0xffe0fc1f.toInt()
 private const val COMPARE_WORD = 0x6b00001f
 private const val COMPARE_RIGHT_REGISTER_SHIFT = 16
+private const val PARENT_CONTEXT_FIELD = 0xb
 
 internal class RoutineCloneTargets(bytes: ByteArray) {
     val methods = NativeMethods(bytes)
@@ -203,6 +204,14 @@ internal class RoutineCloneTargets(bytes: ByteArray) {
     }
     val routineDetailAction = actions.filter { "detail" !in it.stringLoads.values }.only("routine detail action")
     val routineListAction = actions.filter { "detail" in it.stringLoads.values }.only("routine list action")
+    private val editActionContextFields = listOf(routineDetailAction, routineListAction).map { action ->
+        val compare = methods.firstCallAfter(action.loads("edit").single(), action.end)
+        fieldsAfterLoad(action, compare).first()
+    }
+    private val editScreenContextField =
+        fieldsIn(editRoutineBuilder.start until methods.calls(editRoutineBuilder).first())[1]
+    val capturesMenuInParentContext = (editActionContextFields + editScreenContextField)
+        .map { it == PARENT_CONTEXT_FIELD }.distinct().only("routine menu context layout")
 
     private fun serializer(clone: Int, children: String): NativeFunction {
         val wrappers = methods.calls(methods.containing(clone)).map(methods::callTarget).toSet()

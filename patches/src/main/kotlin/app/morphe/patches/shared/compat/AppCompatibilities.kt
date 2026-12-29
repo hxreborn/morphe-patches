@@ -1719,8 +1719,8 @@ internal object AppCompatibilities {
         appIconColor = 0x264294,
         signatures = setOf("349b485d627caaf4498794ec066b43928bf8b8cc6c9de6410b2b5ba5643c6f93"),
         targets = listOf(
-            AppTarget(version = "3.2.7", versionCode = 327001, minSdk = 26),
             AppTarget(version = "3.2.8", versionCode = 328001, minSdk = 26),
+            AppTarget(version = "3.2.9", versionCode = 329023, minSdk = 26),
         ),
     )
 

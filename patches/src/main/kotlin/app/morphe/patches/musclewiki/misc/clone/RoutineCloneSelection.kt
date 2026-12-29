@@ -33,6 +33,9 @@ private const val LOAD_CALLER_IN_CONTEXT = 0xf94003a2.toInt()
 private const val LOAD_CALLER_CONTEXT = 0xf8400040.toInt()
 private const val SAVE_CONTEXT = 0xf81f83a0.toInt()
 private const val LOAD_CONTEXT = 0xf85f83a2.toInt()
+private const val LOAD_PARENT_CONTEXT = 0xb840b042.toInt()
+private const val DECOMPRESS_PARENT_CONTEXT = 0x8b1c8042.toInt()
+private const val WRITE_OWN_PARENT_CONTEXT = 0xb800b000.toInt()
 private const val READ_WIDGET = 0xb840f041.toInt()
 private const val WRITE_WIDGET = 0xb800f001.toInt()
 private const val READ_BUILD_CONTEXT = 0xb8413041.toInt()
@@ -76,7 +79,11 @@ internal fun ByteArray.addRoutineCloneSelection(targets: RoutineCloneTargets) {
             Arm64.moveWideZero(1, CONTEXT_FIELDS))
         val contextCall = code.size
         code += 0
-        code += listOf(LOAD_CONTEXT, READ_WIDGET, WRITE_WIDGET, READ_BUILD_CONTEXT, WRITE_BUILD_CONTEXT)
+        code += LOAD_CONTEXT
+        if (targets.capturesMenuInParentContext) {
+            code += listOf(LOAD_PARENT_CONTEXT, DECOMPRESS_PARENT_CONTEXT, WRITE_OWN_PARENT_CONTEXT)
+        }
+        code += listOf(READ_WIDGET, WRITE_WIDGET, READ_BUILD_CONTEXT, WRITE_BUILD_CONTEXT)
         code += methods.poolLoad(marker, COPY_MARKER_REGISTER)
         code += listOf(WRITE_COPY_MARKER, LOAD_CALLER_FRAME,
             REPLACE_CALLER_CONTEXT or (encodedOffset shl OFFSET_SHIFT), RETURN_TRUE, LEAVE_FRAME, RESTORE_FRAME, RETURN)

@@ -437,7 +437,20 @@ class DartSnapshotTest {
         assertEquals(snapshot.stringsByPoolOffset, snapshot.namesByPoolOffset)
     }
 
-    private fun combinedSnapshotLibrary(): ByteArray {
+    @Test
+    fun readStringsWhenLocalVariableDescriptorShiftsClassIds() {
+        val snapshot = DartSnapshot(
+            combinedSnapshotLibrary("6b959e9909a17b8e29b0663a6d99e646", immutableArrayClass = 92, stringClass = 94),
+        )
+        assertEquals("alpha", snapshot.stringsByPoolOffset[16])
+        assertEquals("beta", snapshot.stringsByPoolOffset[24])
+    }
+
+    private fun combinedSnapshotLibrary(
+        version: String = "0451907c2eaa8467e848c0067bfe8ed4",
+        immutableArrayClass: Int = 91,
+        stringClass: Int = 93,
+    ): ByteArray {
         val strings = listOf("alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta")
         val poolLength = 131
         val stream = ByteArrayOutputStream()
@@ -463,11 +476,11 @@ class DartSnapshotTest {
             unsigned(count)
         }
         listOf(128, 128 + strings.size + 3, 4, 0, 0).forEach { unsigned(it) }
-        cluster(91, 1, true)
+        cluster(immutableArrayClass, 1, true)
         unsigned(0)
         cluster(23, 1)
         unsigned(0)
-        cluster(93, strings.size, true)
+        cluster(stringClass, strings.size, true)
         strings.forEach { unsigned(it.length shl 1) }
         unsigned(1)
         unsigned(strings.size)
@@ -496,7 +509,7 @@ class DartSnapshotTest {
         val payload = stream.toByteArray()
         ByteBuffer.wrap(result).order(ByteOrder.LITTLE_ENDIAN).putInt(SNAPSHOT_OFFSET, 0xdcdcf5f5.toInt())
             .putLong(SNAPSHOT_OFFSET + 4, (52 + features.size + payload.size - 4).toLong())
-        "0451907c2eaa8467e848c0067bfe8ed4".toByteArray().copyInto(result, SNAPSHOT_OFFSET + 20)
+        version.toByteArray().copyInto(result, SNAPSHOT_OFFSET + 20)
         features.copyInto(result, SNAPSHOT_OFFSET + 52)
         payload.copyInto(result, SNAPSHOT_OFFSET + 52 + features.size)
         return result
