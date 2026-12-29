@@ -251,8 +251,8 @@ internal object AppCompatibilities {
         apkFileType = ApkFileType.XAPK,
         appIconColor = 0x0683DF,
         targets = listOf(
-            AppTarget(version = "2.0.3", versionCode = 180, minSdk = 26),
             AppTarget(version = "2.0.4", versionCode = 181, minSdk = 29),
+            AppTarget(version = "2.1.0", versionCode = 184, minSdk = 26),
         ),
     )
 
