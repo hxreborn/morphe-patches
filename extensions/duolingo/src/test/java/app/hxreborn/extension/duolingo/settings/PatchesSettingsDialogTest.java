@@ -140,10 +140,10 @@ public final class PatchesSettingsDialogTest {
     @Config(shadows = EveryPatchApplied.class)
     public void listsRowsInOrderInTheirSections() {
         assertInOrder(sectionTexts(SettingSection.LEARNING), AppliedPatches.UNLOCK_PREMIUM,
-                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.LINEAR_LESSON_PROGRESS,
-                AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
-                AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.MUTE_CHARACTER_VOICES,
-                AppliedPatches.UNLIMITED_RAMPUP_TIME);
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, "Skip streak and league screens",
+                AppliedPatches.LINEAR_LESSON_PROGRESS, AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES,
+                AppliedPatches.PREVENT_SCREENSHOT_DETECTION, AppliedPatches.SHOW_KEYBOARD_BUTTON,
+                AppliedPatches.MUTE_CHARACTER_VOICES, AppliedPatches.UNLIMITED_RAMPUP_TIME);
         assertInOrder(sectionTexts(SettingSection.NAVIGATION), "Hide Quests", "Hide Leagues", "Hide Feed", "Hide Shop",
                 "Hide Super");
         assertInOrder(sectionTexts(SettingSection.APP), AppliedPatches.HIDE_SUGGESTED_FEED_POSTS,
@@ -162,6 +162,21 @@ public final class PatchesSettingsDialogTest {
 
         // then
         assertFalse(PatchSettings.areAfterLessonPromptsSkipped());
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesStreakAndLeagueSwitchWithoutAskingToRestart() {
+        // given
+        openSection(SettingSection.LEARNING);
+
+        // when
+        clickText("Skip streak and league screens");
+
+        // then
+        assertTrue(PatchSettings.areStreakAndLeagueScreensSkipped());
+        assertTrue(PatchSettings.areAfterLessonPromptsSkipped());
         assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 

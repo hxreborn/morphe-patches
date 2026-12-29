@@ -262,6 +262,19 @@ public final class PatchSettingsTest {
 
     @Test
     @Config(shadows = EveryPatchApplied.class)
+    public void keepsStreakAndLeagueScreensByDefault() {
+        assertFalse(PatchSettings.areStreakAndLeagueScreensSkipped());
+    }
+
+    @Test
+    public void keepsStreakAndLeagueScreensWhenPatchIsNotApplied() {
+        storeEnabled(PatchSettings.SKIP_STREAK_AND_LEAGUE_KEY, true);
+
+        assertFalse(PatchSettings.areStreakAndLeagueScreensSkipped());
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
     public void preventsScreenshotDetectionByDefault() {
         assertTrue(PatchSettings.isScreenshotDetectionPrevented());
     }

@@ -51,6 +51,8 @@ public final class PatchSettings {
 
     public static final String HIDE_SUPER_KEY = "hide_navigation_tab_super";
 
+    public static final String SKIP_STREAK_AND_LEAGUE_KEY = "skip_streak_and_league_screens";
+
     private static final List<String> SWITCH_KEYS = Arrays.asList(AppliedPatches.UNLOCK_PREMIUM,
             AppliedPatches.DISABLE_DYNAMIC_APP_ICON, AppliedPatches.DISABLE_FORCED_UPDATE,
             AppliedPatches.DISABLE_TRACKING, AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.HIDE_SUGGESTED_FEED_POSTS,
@@ -58,12 +60,12 @@ public final class PatchSettings {
             AppliedPatches.PREVENT_SCREENSHOT_DETECTION, AppliedPatches.SHOW_KEYBOARD_BUTTON,
             AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES,
             AppliedPatches.UNLIMITED_RAMPUP_TIME, AMOLED_DARK_THEME_KEY, HIDE_QUESTS_KEY, HIDE_LEAGUES_KEY,
-            HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY);
+            HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY, SKIP_STREAK_AND_LEAGUE_KEY);
 
     private static final Set<String> OFF_BY_DEFAULT = new HashSet<>(
             Arrays.asList(AppliedPatches.ENABLE_DEBUG_MODE, AppliedPatches.HIDE_SUGGESTED_FEED_POSTS,
                     AppliedPatches.MUTE_CHARACTER_VOICES, AppliedPatches.UNLIMITED_RAMPUP_TIME, HIDE_QUESTS_KEY,
-                    HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY));
+                    HIDE_LEAGUES_KEY, HIDE_FEED_KEY, HIDE_SHOP_KEY, HIDE_SUPER_KEY, SKIP_STREAK_AND_LEAGUE_KEY));
 
     private static final int UNLIMITED_RAMPUP_SECONDS = 3600;
 
@@ -117,6 +119,10 @@ public final class PatchSettings {
     public static boolean areAfterLessonPromptsSkipped() {
         return isFeatureEnabled(AppliedPatches.isApplied("skipAfterLessonPrompts"),
                 AppliedPatches.SKIP_AFTER_LESSON_PROMPTS);
+    }
+
+    public static boolean areStreakAndLeagueScreensSkipped() {
+        return isFeatureEnabled(AppliedPatches.isApplied("skipAfterLessonPrompts"), SKIP_STREAK_AND_LEAGUE_KEY);
     }
 
     public static boolean isScreenshotDetectionPrevented() {
