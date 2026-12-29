@@ -37,6 +37,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Matcher;
@@ -48,6 +49,12 @@ import android.annotation.SuppressLint;
 public final class LocalCdn implements AutoCloseable {
 
     private static final long STALL_MS = 60_000L;
+
+    private static final long HOLD_LIMIT_MS = 60_000L;
+
+    private static final long HOLD_CHECK_MS = 10L;
+
+    private static final long KEEP_ALIVE_MS = 1000L;
 
     private static final Pattern RANGE = Pattern.compile("bytes=(\\d+)-(\\d+)");
 
@@ -76,6 +83,12 @@ public final class LocalCdn implements AutoCloseable {
     private final String requiredCookie;
 
     private volatile long rangeDelayMs;
+
+    private volatile int overlapToRelease;
+
+    private volatile long releaseDelayMs;
+
+    private final AtomicLong heldUntilNs = new AtomicLong();
 
     private volatile boolean rangesIgnored;
 
@@ -125,6 +138,12 @@ public final class LocalCdn implements AutoCloseable {
 
     public void delayRanges(long delayMs) {
         this.rangeDelayMs = delayMs;
+    }
+
+    public void holdRangesUntilOverlap(int overlap, long releaseDelayMs) {
+        this.heldUntilNs.set(System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(HOLD_LIMIT_MS));
+        this.releaseDelayMs = releaseDelayMs;
+        this.overlapToRelease = overlap;
     }
 
     public void stallRangeOnce(long start) {
@@ -241,15 +260,39 @@ public final class LocalCdn implements AutoCloseable {
                 return;
             }
             pauseBeforeAnswering();
-            if (inFlight > this.refusedAbove) {
-                this.refusedRanges.incrementAndGet();
-                respond(out, this.refusalStatus, new byte[0], null);
-                return;
+            if (this.overlapToRelease > 0 && start > 0) {
+                holdUntilOverlap(out, inFlight);
             }
-            respond(out, "206 Partial Content", Arrays.copyOfRange(body, start, end + 1),
-                    "Content-Range: bytes " + start + "-" + end + "/" + body.length);
         } finally {
             this.active.decrementAndGet();
+        }
+        if (inFlight > this.refusedAbove) {
+            this.refusedRanges.incrementAndGet();
+            respond(out, this.refusalStatus, new byte[0], null);
+            return;
+        }
+        respond(out, "206 Partial Content", Arrays.copyOfRange(body, start, end + 1),
+                "Content-Range: bytes " + start + "-" + end + "/" + body.length);
+    }
+
+    private void holdUntilOverlap(OutputStream out, int inFlight) throws IOException {
+        long nowNs = System.nanoTime();
+        if (inFlight >= this.overlapToRelease) {
+            this.heldUntilNs.accumulateAndGet(nowNs + TimeUnit.MILLISECONDS.toNanos(this.releaseDelayMs), Math::min);
+        }
+        long keepAliveNs = nowNs;
+        try {
+            while (nowNs < this.heldUntilNs.get()) {
+                if (nowNs - keepAliveNs >= TimeUnit.MILLISECONDS.toNanos(KEEP_ALIVE_MS)) {
+                    out.write("HTTP/1.1 100 Continue\r\n\r\n".getBytes(StandardCharsets.ISO_8859_1));
+                    out.flush();
+                    keepAliveNs = nowNs;
+                }
+                Thread.sleep(HOLD_CHECK_MS);
+                nowNs = System.nanoTime();
+            }
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
         }
     }
 
