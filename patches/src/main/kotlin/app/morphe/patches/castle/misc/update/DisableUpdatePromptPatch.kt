@@ -9,14 +9,13 @@ package app.morphe.patches.castle.misc.update
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.castle.shared.method
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.baiduprotect.isBaiduProtectBuild
 import app.morphe.patches.shared.misc.baiduprotect.unpackBaiduProtectPatch
 import app.morphe.patches.shared.misc.secshell.editSecShellPayload
 import app.morphe.patches.shared.misc.secshell.secShellPayloadPatch
 import app.morphe.patches.shared.misc.smali.replaceMethod
-
-private const val VERSION_CLASS = "Lcom/gxgx/daqiandy/bean/VersionBean;"
 
 private const val ZERO_VERSION_CODE = """
     const/4 v0, 0x0
@@ -42,8 +41,8 @@ val disableUpdatePromptPatch = patch(
         }
 
         editSecShellPayload {
-            method(VERSION_CLASS, "getUpdateType").returnEarly(0)
-            replaceBody(VERSION_CLASS, "getVersionCode", registers = 2, smali = ZERO_VERSION_CODE)
+            method(UpdateTypeFingerprint).returnEarly(0)
+            replaceBody(method(VersionCodeFingerprint), registers = 2, smali = ZERO_VERSION_CODE)
         }
     }
 }

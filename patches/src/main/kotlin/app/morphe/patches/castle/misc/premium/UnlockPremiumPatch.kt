@@ -18,6 +18,8 @@ import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.castle.shared.classOf
+import app.morphe.patches.castle.shared.method
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.baiduprotect.isBaiduProtectBuild
 import app.morphe.patches.shared.misc.baiduprotect.unpackBaiduProtectPatch
@@ -25,7 +27,7 @@ import app.morphe.patches.shared.misc.extension.licenseFilesPatch
 import app.morphe.patches.shared.misc.extension.openBundledResource
 import app.morphe.patches.shared.misc.secshell.editSecShellPayload
 import app.morphe.patches.shared.misc.secshell.secShellPayloadPatch
-import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
+import app.morphe.patches.shared.misc.signature.spoofCertificateHeader
 import app.morphe.patches.shared.misc.smali.replaceMethod
 import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.indexOfFirstInstructionOrThrow
@@ -37,16 +39,12 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.function.Supplier
 
-private const val USER_CLASS = "Lcom/gxgx/base/bean/User;"
-private const val VIP_INFO_CLASS = "Lcom/gxgx/base/bean/VipInfo;"
-private const val VIDEO_CLASS = "Lcom/gxgx/daqiandy/bean/VideoBean;"
 internal const val RECHARGE_COUNTDOWN_COLOR = "#F0D953"
 private const val DOWNLOAD_PLAYLIST_TASK_CLASS = "Lcom/arialyy/aria/m3u8/M3U8InfoTask;"
 internal const val PLAYLIST_HEADER_ERROR = "Input does not start with the #EXTM3U header."
 private const val EXTENSION_PACKAGE = "Lapp/hxreborn/extension/castle/"
 private const val PREVIEW_PLAYLIST_CLASS = "${EXTENSION_PACKAGE}playlist/PreviewPlaylist;"
 private const val FULL_HD_PLAYLIST_CLASS = "${EXTENSION_PACKAGE}playlist/FullHdPlaylist;"
-private const val VIDEO_BODY_CLASS = "Lcom/gxgx/daqiandy/requestBody/VideoBody;"
 private const val DEVICE_GUID_CLASS = "${EXTENSION_PACKAGE}device/DeviceGuid;"
 internal const val GUID_GETTER_LOG = "getServiceOauthDeviceId Guid="
 internal const val REQUEST_SIGNING_LOG = "differenceTime==="
@@ -110,7 +108,7 @@ val unlockPremiumPatch = patch(
 ) {
     compatibleWith(AppCompatibilities.CASTLE)
 
-    dependsOn(secShellPayloadPatch, unpackBaiduProtectPatch, licenseFilesPatch, spoofCertificateHeaderPatch)
+    dependsOn(secShellPayloadPatch, unpackBaiduProtectPatch, licenseFilesPatch)
 
     extendWithAll {
         if (isBaiduProtectBuild) EXTENSION_DEXES.map { Supplier { openBundledResource(it) } } else emptyList()
@@ -132,19 +130,21 @@ val unlockPremiumPatch = patch(
             PlaylistParserFingerprint.method.addInstructions(0, EXPAND_PREVIEW_PLAYLIST)
             mutableClassDefBy(DOWNLOAD_PLAYLIST_TASK_CLASS).methods.single { it.name == "handleConnect" }
                 .expandDownloadedPlaylist()
+            spoofCertificateHeader()
             return@execute
         }
 
         editSecShellPayload {
-            replaceBody(USER_CLASS, "getVipInfos", registers = 6, smali = premiumVipInfo(VIP_INFO_CLASS))
-            replaceBody(VIDEO_CLASS, "isPreview", registers = 2, smali = NOT_PREVIEW)
+            val vipInfos = method(VipInfosFingerprint)
+            replaceBody(vipInfos, registers = 6, smali = premiumVipInfo(vipInfos.returnType))
+            replaceBody(method(IsPreviewFingerprint), registers = 2, smali = NOT_PREVIEW)
             methodsUsingString(GUID_GETTER_LOG)
                 .single { it.parameterTypes.isEmpty() && it.returnType == STRING_CLASS }
                 .addInstructions(0, USE_SWITCHED_GUID)
             methodUsingString(RESPONSE_DECRYPT_LOG, firstParameter = CHAIN_CLASS).observeDecryptedResponse()
             methodUsingString(REQUEST_SIGNING_LOG, firstParameter = CHAIN_CLASS).retrySignedRequests()
             methods(methodUsingString(RECHARGE_COUNTDOWN_COLOR).definingClass).hideRechargeOffer()
-            methods(VIDEO_BODY_CLASS, "<init>").requestHdResolution()
+            methods(classOf(VideoBodyFingerprint), "<init>").requestHdResolution()
             val playlistParser = prependToMethodUsingString(
                 PLAYLIST_HEADER_ERROR,
                 firstParameter = "Landroid/net/Uri;",
@@ -152,6 +152,7 @@ val unlockPremiumPatch = patch(
             )
             addExtensionPackage(EXTENSION_PACKAGE, besideClass = playlistParser, extensionDexes = EXTENSION_DEXES)
             method(DOWNLOAD_PLAYLIST_TASK_CLASS, "handleConnect").expandDownloadedPlaylist()
+            spoofCertificateHeader()
         }
     }
 }

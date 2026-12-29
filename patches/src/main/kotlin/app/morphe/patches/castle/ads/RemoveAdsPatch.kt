@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.castle.shared.method
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.baiduprotect.isBaiduProtectBuild
 import app.morphe.patches.shared.misc.baiduprotect.unpackBaiduProtectPatch
@@ -24,8 +25,6 @@ import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.iface.Field
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-private const val AD_LOCATION_CLASS = "Lcom/gxgx/daqiandy/bean/AdsStateBean;"
-private const val AD_PLACEMENT_CLASS = "Lcom/gxgx/daqiandy/bean/AdsMaxStateBean;"
 private const val AD_SDK_CLASS = "Lcom/secmtp/sdk/core/api/ATSDK;"
 private val AUTO_AD_CLASSES = listOf(
     "Lcom/secmtp/sdk/interstitial/api/ATInterstitialAutoAd;",
@@ -91,8 +90,8 @@ val removeAdsPatch = patch(
                 instanceFields(rewardFlow.definingClass),
                 referencesInMethodUsing(REWARD_CLOSE_LOG).filterIsInstance<MethodReference>(),
             )
-            method(AD_LOCATION_CLASS, "getEnable").returnEarly(false)
-            replaceBody(AD_PLACEMENT_CLASS, "getStatus", registers = 2, smali = PLACEMENT_DISABLED)
+            method(AdLocationEnabledFingerprint).returnEarly(false)
+            replaceBody(method(AdPlacementStatusFingerprint), registers = 2, smali = PLACEMENT_DISABLED)
             methods(AD_SDK_CLASS, "init").forEach { it.returnEarly() }
             AUTO_AD_CLASSES.forEach { autoAd ->
                 methods(autoAd, "init").forEach { it.returnEarly() }

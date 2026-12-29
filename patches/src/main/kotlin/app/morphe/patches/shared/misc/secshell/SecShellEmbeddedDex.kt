@@ -24,6 +24,9 @@ private const val ENDIAN_TAG = 0x12345678
 private const val SIGNED_OFFSET = 32
 private const val ADLER_MODULUS = 65521
 private const val FORGE_PAIRS = 6
+private const val FORGE_REGION_SIZE = ADLER_MODULUS + FORGE_PAIRS
+private const val DATA_SIZE_OFFSET = 104
+private const val DATA_OFFSET_OFFSET = 108
 
 private const val TYPE_HEADER = 0x0000
 private const val TYPE_STRING_ID = 0x0001
@@ -93,8 +96,6 @@ internal class SecShellEmbeddedDex(bytes: ByteArray) : SecShellContainer {
         return items.takeIf { ordered && it[1].offset == DEX_HEADER_SIZE }
     }
 
-    private fun slotEnd(index: Int) = slots.getOrNull(index + 1)?.start ?: (slots[index].start + slots[index].size)
-
     override fun dexEntries() = slots.indices.map(::entryName)
 
     override fun read(name: String): ByteArray {
@@ -108,19 +109,18 @@ internal class SecShellEmbeddedDex(bytes: ByteArray) : SecShellContainer {
         var freeStart = -1
         var freeEnd = -1
         replacements.forEach { (name, dex) ->
-            val index = slotIndex(name)
-            val start = slots[index].start
-            val end = slotEnd(index)
-            if (dex.size > end - start) {
-                throw PatchException("Rebuilt $name is ${dex.size} bytes, its slot holds ${end - start}")
+            val slot = slots[slotIndex(name)]
+            if (dex.size > slot.size) {
+                throw PatchException("Rebuilt $name is ${dex.size} bytes, the shell loads ${slot.size}")
             }
-            dex.xorHead(keystream).copyInto(output, start)
-            if (end - (start + dex.size) > freeEnd - freeStart) {
-                freeStart = start + dex.size
-                freeEnd = end
+            val paddingStart = maxOf(dex.size, CIPHER_HEAD_SIZE)
+            dex.paddedTo(slot.size, paddingStart).xorHead(keystream).copyInto(output, slot.start)
+            if (slot.size - paddingStart > freeEnd - freeStart) {
+                freeStart = slot.start + paddingStart
+                freeEnd = slot.start + slot.size
             }
         }
-        if (freeEnd - freeStart < ADLER_MODULUS + FORGE_PAIRS) {
+        if (freeEnd - freeStart < FORGE_REGION_SIZE) {
             throw PatchException("No rebuilt payload dex left room to restore the classes.dex checksums")
         }
         seal(output, freeStart, original)
@@ -193,10 +193,6 @@ internal class SecShellEmbeddedDex(bytes: ByteArray) : SecShellContainer {
 
     private fun seal(output: ByteArray, freeStart: Int, targetCrc: Int) {
         val lows = (freeStart until freeStart + FORGE_PAIRS).toList()
-        lows.forEach {
-            output[it] = 0
-            output[it + ADLER_MODULUS] = -1
-        }
         ByteBuffer.wrap(output).order(ByteOrder.LITTLE_ENDIAN).putInt(DEX_CHECKSUM_OFFSET, adlerOf(output, DEX_SIGNATURE_OFFSET))
 
         val current = CRC32().apply { update(output) }.value.toInt()
@@ -236,6 +232,20 @@ internal class SecShellEmbeddedDex(bytes: ByteArray) : SecShellContainer {
 
         private fun adlerOf(bytes: ByteArray, from: Int) =
             Adler32().apply { update(bytes, from, bytes.size - from) }.value.toInt()
+
+        private fun ByteArray.paddedTo(size: Int, paddingStart: Int): ByteArray {
+            val padded = copyOf(size)
+            if (size - paddingStart >= FORGE_REGION_SIZE) {
+                val highStart = paddingStart + ADLER_MODULUS
+                padded.fill(-1, highStart, highStart + FORGE_PAIRS)
+            }
+            ByteBuffer.wrap(padded).order(ByteOrder.LITTLE_ENDIAN).apply {
+                putInt(DEX_FILE_SIZE_OFFSET, size)
+                putInt(DATA_SIZE_OFFSET, size - getInt(DATA_OFFSET_OFFSET))
+            }
+            restoreHeaderDigests(padded)
+            return padded
+        }
 
         private fun restoreHeaderDigests(dex: ByteArray) {
             val signature = MessageDigest.getInstance("SHA-1").apply {

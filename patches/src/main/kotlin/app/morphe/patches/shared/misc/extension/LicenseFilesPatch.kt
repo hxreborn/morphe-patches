@@ -25,6 +25,13 @@ internal val licenseFilesPatch = patch {
     }
 }
 
+internal fun moveLicenseFilesToMetaInf() {
+    LICENSE_FILES.values.map { resourceFile(it, false) }.filter { it.exists() }.forEach { file ->
+        file.copyTo(resourceFile("META-INF/${file.name}", false), overwrite = true)
+        file.delete()
+    }
+}
+
 internal fun PatchDefinition.extendWithLicensed(extension: String) {
     dependsOn(licenseFilesPatch)
     extendWith(extension)

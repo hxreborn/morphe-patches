@@ -13,14 +13,15 @@ import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
 
+internal const val CERTIFICATE_HEADER = "X-Android-Cert"
+internal val HEADER_SETTERS = listOf("addRequestProperty", "setRequestProperty")
 private const val CERTIFICATE_HASH_CALL_GAP = 2
 
 internal object CertificateHeaderFingerprint : Fingerprint(
     filters = listOf(
-        string("X-Android-Cert"),
+        string(CERTIFICATE_HEADER),
         anyInstruction(
-            methodCall(name = "addRequestProperty"),
-            methodCall(name = "setRequestProperty"),
+            *HEADER_SETTERS.map { methodCall(name = it) }.toTypedArray(),
             location = MatchAfterWithin(CERTIFICATE_HASH_CALL_GAP),
         ),
     ),

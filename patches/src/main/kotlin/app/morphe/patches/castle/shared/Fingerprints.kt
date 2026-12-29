@@ -10,18 +10,27 @@ package app.morphe.patches.castle.shared
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation
 import app.morphe.patcher.fieldAccess
+import app.morphe.patches.shared.misc.secshell.SecShellPayload
 
-internal open class BeanFingerprint(toStringPrefix: String) : Fingerprint(
+internal open class BeanFingerprint(val toStringPrefix: String) : Fingerprint(
     name = "toString",
     parameters = listOf(),
     returnType = "Ljava/lang/String;",
     strings = listOf(toStringPrefix),
 )
 
-internal open class BeanGetterFingerprint(bean: BeanFingerprint, field: String, returnType: String? = null) : Fingerprint(
+internal open class BeanGetterFingerprint(
+    val bean: BeanFingerprint,
+    val field: String,
+    returnType: String? = null,
+) : Fingerprint(
     classFingerprint = bean,
     parameters = listOf(),
     returnType = returnType,
     filters = listOf(fieldAccess(name = field, location = InstructionLocation.MatchFirst())),
     custom = { method, _ -> method.implementation?.instructions?.count() == 2 },
 )
+
+internal fun SecShellPayload.classOf(bean: BeanFingerprint) = methodUsingString(bean.toStringPrefix).definingClass
+
+internal fun SecShellPayload.method(getter: BeanGetterFingerprint) = fieldGetter(classOf(getter.bean), getter.field)

@@ -10,6 +10,7 @@ package app.morphe.patches.shared.misc.secshell
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.misc.extension.moveLicenseFilesToMetaInf
 import app.morphe.patches.shared.misc.extension.openBundledResource
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -40,8 +41,10 @@ internal class SecShellPayload(private val container: SecShellContainer) {
 
     fun dexContaining(classType: String) = singleDex(classType) { it.hasClass(classType) }
 
-    fun replaceBody(classType: String, name: String, registers: Int, smali: String) =
-        editor(dexContaining(classType)).replaceBody(classType, name, registers, smali)
+    fun replaceBody(method: MutableMethod, registers: Int, smali: String) =
+        editor(dexContaining(method.definingClass)).replaceBody(method, registers, smali)
+
+    fun fieldGetter(classType: String, field: String) = editor(dexContaining(classType)).fieldGetter(classType, field)
 
     fun method(classType: String, name: String) = editor(dexContaining(classType)).method(classType, name)
 
@@ -63,6 +66,9 @@ internal class SecShellPayload(private val container: SecShellContainer) {
 
     fun methodsUsingString(string: String, firstParameter: String? = null) =
         editorUsing(string).methodsUsingString(string, firstParameter)
+
+    fun methodsUsingStringInAnyDex(string: String) =
+        container.dexEntries().map(::editor).filter { it.hasString(string) }.flatMap { it.methodsUsingString(string) }
 
     fun instanceFields(classType: String) = editor(dexContaining(classType)).instanceFields(classType)
 
@@ -154,6 +160,7 @@ internal val secShellPayloadPatch = patch {
         val sealed = open.payload.sealed()
         resourceFile(open.entryName).writeBytes(sealed)
         updateManifestDigest(open.entryName, sealed)
+        moveLicenseFilesToMetaInf()
     }
 }
 
