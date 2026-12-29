@@ -15,9 +15,9 @@ import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.viber.shared.DELETED_MESSAGE_HANDLER_PARAMETERS
 import app.morphe.patches.viber.shared.EDIT_INFO
 import app.morphe.patches.viber.shared.MESSAGE_ENTITY
-import app.morphe.patches.viber.shared.hasDeletedMessageHandlerParameters
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val SILENT_DELETED_MESSAGE_MIME = 1007
@@ -25,7 +25,7 @@ private const val TOKEN_FIELD_WINDOW = 3
 
 internal object KeepDeletedMessageFingerprint : Fingerprint(
     returnType = "V",
-    custom = { method, _ -> hasDeletedMessageHandlerParameters(method) },
+    parameters = DELETED_MESSAGE_HANDLER_PARAMETERS,
     filters = listOf(
         methodCall(parameters = listOf("J"), returnType = MESSAGE_ENTITY),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),

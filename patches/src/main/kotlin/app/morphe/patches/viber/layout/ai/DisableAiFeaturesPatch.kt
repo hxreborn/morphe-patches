@@ -10,7 +10,6 @@ package app.morphe.patches.viber.layout.ai
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -34,7 +33,6 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/viber/chats/AiPreferences;"
 private const val CHATGPT_REPLIES_CLASS = "Lapp/hxreborn/extension/viber/chats/ChatGptReplies;"
 private const val PREFERENCE_KEY_OVERRIDE = "$EXTENSION_CLASS_DESCRIPTOR->preferenceKey(Ljava/lang/String;)Ljava/lang/String;"
-private const val AI_FEATURES_BANNER_PREFERENCE_CALLS = 2
 
 @Suppress("unused")
 val disableAiFeaturesPatch: Patch = patch(
@@ -72,7 +70,7 @@ val disableAiFeaturesPatch: Patch = patch(
                 "$EXTENSION_CLASS_DESCRIPTOR->showFeature(Z)Z",
             )
         }
-        DailiesActivityCreateFingerprint.matchOrNull()?.apply {
+        DailiesActivityCreateFingerprint.match().apply {
             val (superCall) = instructionMatches
             val afterSuperCall = superCall.index + 1
             method.addInstructions(
@@ -122,12 +120,7 @@ val disableAiFeaturesPatch: Patch = patch(
                 """,
             )
         }
-        val bannerSites = listOf(AiFeaturesBannerPreferenceFingerprint, SharedKeyAiFeaturesBannerPreferenceFingerprint)
-            .flatMap { it.matchAllOrNull().orEmpty() }
-        val bannerCalls = bannerSites.sumOf { it.instructionMatches.size - 1 }
-        if (bannerCalls != AI_FEATURES_BANNER_PREFERENCE_CALLS) {
-            throw PatchException("Expected $AI_FEATURES_BANNER_PREFERENCE_CALLS AI features banner preference reads, found $bannerCalls")
-        }
-        bannerSites.redirectPreferences(PREFERENCE_KEY_OVERRIDE, "$EXTENSION_CLASS_DESCRIPTOR->markDismissed(Z)Z")
+        listOf(AiFeaturesBannerPreferenceFingerprint.match())
+            .redirectPreferences(PREFERENCE_KEY_OVERRIDE, "$EXTENSION_CLASS_DESCRIPTOR->markDismissed(Z)Z")
     }
 }
