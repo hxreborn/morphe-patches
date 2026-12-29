@@ -107,8 +107,10 @@ val removePairipProtectionPatch: Patch = patch {
     )
 
     execute {
-        if (classDefByOrNull(LICENSE_CLIENT_CLASS) == null) return@execute
-
-        InitializeLicenseCheckFingerprint.matchSingle().method.returnEarly()
+        if (classDefByOrNull(LICENSE_CLIENT_CLASS) != null) {
+            InitializeLicenseCheckFingerprint.matchSingle().method.returnEarly()
+        } else {
+            ObfuscatedCheckLicenseFingerprint.methodOrNull?.returnEarly()
+        }
     }
 }
