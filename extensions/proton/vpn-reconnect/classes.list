@@ -1,0 +1,4 @@
+app/hxreborn/extension/protonvpn/reconnect/ConfirmedNetworkCallback
+app/hxreborn/extension/protonvpn/reconnect/StuckReconnect
+app/hxreborn/extension/protonvpn/reconnect/StuckReconnectRow
+app/hxreborn/extension/protonvpn/reconnect/StuckWatch

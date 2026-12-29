@@ -18,6 +18,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val SMART_PROTOCOL_WINDOW = 8
+private const val RESTORE_WINDOW = 12
 private const val SMART_PROTOCOL_CONNECT = "Enable Smart protocol from notification"
 private const val SMART_PROTOCOL_ACTION = "SMART_PROTOCOL_ACTION"
 internal const val CONNECT_INTENT_DATA = "Lcom/protonvpn/android/redesign/recents/data/ConnectIntentData;"
@@ -62,6 +63,33 @@ internal object SmartProtocolConnectFingerprint : Fingerprint(
             location = MatchAfterWithin(SMART_PROTOCOL_WINDOW),
         ),
     ),
+)
+
+internal object RestoreConnectionFingerprint : Fingerprint(
+    classFingerprint = ConnectionManagerConnectFingerprint,
+    filters = listOf(
+        opcode(Opcode.NEW_INSTANCE),
+        string("Process restore: ", location = MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            name = "<init>",
+            location = MatchAfterWithin(RESTORE_WINDOW),
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "this",
+            parameters = listOf("L", "L", "L"),
+            returnType = "V",
+            location = MatchAfterWithin(RESTORE_WINDOW),
+        ),
+    ),
+)
+
+internal fun disconnectBlockingFingerprint(triggerType: String) = Fingerprint(
+    classFingerprint = ConnectionManagerConnectFingerprint,
+    isStatic = false,
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf(triggerType, "L", "L"),
 )
 
 internal fun connectIntentToDataFingerprint(connectIntentType: String) = Fingerprint(

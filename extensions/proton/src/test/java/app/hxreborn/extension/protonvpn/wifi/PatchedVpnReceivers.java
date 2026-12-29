@@ -44,4 +44,9 @@ public final class PatchedVpnReceivers {
         return GUEST_HOLE.equals(connectIntent);
     }
 
+    @Implementation
+    protected static void connectAutomatically(Object manager, Object connectIntentData, String reason) {
+        WifiConnect.onConnect(connectIntentData);
+    }
+
 }

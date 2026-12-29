@@ -448,6 +448,16 @@ public final class PatchedBuild {
         }
 
         @Implementation
+        public static boolean reconnectWhenStuck() {
+            return true;
+        }
+
+        @Implementation
+        public static String reconnectWhenStuckName() {
+            return "Reconnect when stuck";
+        }
+
+        @Implementation
         public static boolean unlockLanConnections() {
             return true;
         }
