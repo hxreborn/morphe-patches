@@ -37,6 +37,7 @@ import android.net.Uri;
 import android.os.SystemClock;
 import android.util.Log;
 import hx.dash.CdnFile;
+import hx.dash.CdnRelay;
 import hx.dash.DashFile;
 import hx.util.Logs;
 
@@ -193,7 +194,11 @@ public final class DashServer implements Runnable {
             return;
         }
         if (request.cdnFileName != null) {
-            writeCdnFile(request, out);
+            if (request.download && request.isPartial() && !request.headOnly && this.source.relaysDownloads()) {
+                relayCdnFile(request, out);
+            } else {
+                writeCdnFile(request, out);
+            }
             return;
         }
         DashFile file;
@@ -242,8 +247,36 @@ public final class DashServer implements Runnable {
         if (!request.headOnly) {
             file.write(out, range.end);
         }
+        logServed(request, range, started);
+    }
+
+    private static void logServed(LoopbackRequest request, ByteRange range, long started) {
         Log.i(Logs.TAG, "CDN file " + request.cdnFileName + ": " + range.size() + " bytes in "
                 + (SystemClock.elapsedRealtime() - started) + " ms");
+    }
+
+    private void relayCdnFile(LoopbackRequest request, OutputStream out) throws IOException {
+        long started = SystemClock.elapsedRealtime();
+        try (CdnRelay relay = openRelay(request, out)) {
+            if (relay == null) {
+                return;
+            }
+            ByteRange range = request.rangeWithin(relay.length);
+            LoopbackResponse.writeHeaders(out, range, relay.length, true);
+            relay.write(out);
+            logServed(request, range, started);
+        }
+    }
+
+    private CdnRelay openRelay(LoopbackRequest request, OutputStream out) throws IOException {
+        try {
+            return this.source.openCdnRelay(request.subjectId, request.season, request.episode, request.cdnFileName,
+                    request.range.value, request.startsAtBeginning());
+        } catch (IOException ex) {
+            Log.e(Logs.TAG, "cannot open " + request.path, ex);
+            LoopbackResponse.writeUnavailable(out);
+            return null;
+        }
     }
 
     private static boolean isSizedForAnotherFile(LoopbackRequest request, DashFile file) {

@@ -32,7 +32,6 @@ private const val PREMIUM_MARKER_CONTENT = "unlocked"
 private const val PREMIUM_MEMBER_TYPE = 2
 private const val DAYS_LEFT = 9999
 private const val NO_AD_UNLOCKS = 0
-private const val PARALLEL_DOWNLOAD_TASKS = 5
 private const val DOWNLOAD_RESOLUTIONS = 5
 
 private const val MEMBER_CHECK_RESULT = "Lcom/transsion/memberapi/MemberCheckResult;"
@@ -67,7 +66,6 @@ private class MemberProviderNames(
     val payMemberEnabledFlag: String,
     val skipAdFlag: String,
     val memberEnabledFlag: String,
-    val parallelDownloadTaskCount: String,
     val showMembershipOffer: String,
     val memberIsActive: String,
 )
@@ -96,7 +94,6 @@ private val PREMIUM_NAMES = mapOf(
             payMemberEnabledFlag = "f",
             skipAdFlag = "g",
             memberEnabledFlag = "A",
-            parallelDownloadTaskCount = "E",
             showMembershipOffer = "w",
             memberIsActive = "c",
         ),
@@ -119,7 +116,8 @@ private val PREMIUM_NAMES = mapOf(
 val unlockPremiumPatch: Patch = patch(
     name = "Unlock premium",
     description = "Unlocks premium, unlimited playback time, unlimited downloads, every resolution " +
-        "and the Laboratory menu, and removes membership offers. Adds a limit for website download connections.",
+        "and the Laboratory menu, and removes membership offers. Adds settings for how many " +
+        "videos download at once and how fast each one loads.",
 ) {
     compatibleWith(AppCompatibilities.MOVIEBOX)
     dependsOn(playbackPatch, patchesSettingsPatch)
@@ -144,7 +142,6 @@ val unlockPremiumPatch: Patch = patch(
 
             listOf(member.payMemberEnabledFlag, member.skipAdFlag, member.memberEnabledFlag, member.memberIsActive)
                 .forEach { method(MEMBER_PROVIDER, it).returnEarly(true) }
-            method(MEMBER_PROVIDER, member.parallelDownloadTaskCount).returnEarly(PARALLEL_DOWNLOAD_TASKS)
             method(MEMBER_PROVIDER, member.showMembershipOffer).returnEarly()
             methodWithString(BOTTOM_TAB_TYPE, PREMIUM_TAB_VALUE).replaceString(PREMIUM_TAB_VALUE, PREMIUM_TAB_ENUM_NAME)
 

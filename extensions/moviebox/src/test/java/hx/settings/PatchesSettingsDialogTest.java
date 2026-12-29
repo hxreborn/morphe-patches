@@ -54,7 +54,8 @@ public final class PatchesSettingsDialogTest {
 
         // then
         Assertions.assertThat(texts)
-            .containsSubsequence("Patches", "Hide Midnight tab", "Download connections", "Content", "Region");
+            .containsSubsequence("Patches", "Hide Midnight tab", "Videos at once", "Faster downloads",
+                    "Download connections", "Content", "Region");
     }
 
     @Implements(value = AppliedPatches.class, isInAndroidSdk = false)

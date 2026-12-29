@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="hx_moviebox_videos_at_once">Videos at once</string>
+  <string name="hx_moviebox_videos_at_once_description">How many MovieBox downloads together</string>
+  <string name="hx_moviebox_videos_at_once_default">%1$d (default)</string>
+  <string name="hx_moviebox_faster_downloads">Faster downloads</string>
+  <string name="hx_moviebox_faster_downloads_description">Off uses MovieBox\'s own downloader</string>
   <string name="hx_moviebox_download_connections">Download connections</string>
   <string name="hx_moviebox_download_connections_description">Per part of a website download</string>
   <string name="hx_moviebox_download_connections_limit">Up to %1$d</string>

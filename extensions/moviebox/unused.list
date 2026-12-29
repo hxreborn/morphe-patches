@@ -6,6 +6,7 @@ hx/background/StoppedWorkers
 hx/dash/CdnClient
 hx/dash/CdnCookies
 hx/dash/CdnFile
+hx/dash/CdnRelay
 hx/dash/CdnRequest
 hx/dash/ConnectionLimit
 hx/dash/DashFile
@@ -37,11 +38,14 @@ hx/downloads/DownloadsSheet$1
 hx/downloads/DownloadTable
 hx/downloads/ExportProgress
 hx/downloads/ExportQueue
+hx/downloads/FasterDownloads
 hx/downloads/HeaderButton
 hx/downloads/MovieExport
 hx/downloads/SaveDownloads
 hx/downloads/SaveDownloadsConfig
 hx/downloads/SheetOpener
+hx/downloads/VideosAtOnce
+hx/downloads/VideosAtOnceKeeper
 hx/gateway/BlockedGuestInterceptor
 hx/gateway/BuildTag
 hx/gateway/BuildTagFormat
