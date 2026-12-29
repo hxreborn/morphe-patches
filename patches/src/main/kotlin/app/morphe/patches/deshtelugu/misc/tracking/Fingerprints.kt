@@ -120,8 +120,8 @@ internal object KeystrokeSuggestionSenderFingerprint : Fingerprint(
     ),
 )
 
-internal object EmojiSuggestionSenderFingerprint : Fingerprint(
-    filters = listOf(string(SUPABASE_REST_URL + "emoji_suggestion_analytics")),
+internal object HiddenPredictionSenderFingerprint : Fingerprint(
+    filters = listOf(string(SUPABASE_REST_URL + "native_hidden_prediction_analytics")),
 )
 
 internal object SettingsSearchSenderFingerprint : Fingerprint(
@@ -151,7 +151,7 @@ internal object SetupDeviceInfoSenderFingerprint : Fingerprint(
 internal object MetaRetentionPingFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("J", "L", "L"),
-    strings = listOf("facebook_sdk_logger_crash", "fb_mobile_level_achieved"),
+    strings = listOf("facebook_sdk_logger_crash", "fb_mobile_achievement_unlocked"),
 )
 
 internal object RequestQueuePostFingerprint : Fingerprint(
