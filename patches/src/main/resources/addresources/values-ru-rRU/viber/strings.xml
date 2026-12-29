@@ -177,4 +177,8 @@
   <string name="hx_patch_summary_floating_navigation_bar">Показывает нижние вкладки на плавающей панели поверх страницы</string>
   <string name="hx_patch_summary_change_header">Меняет логотип на верхней панели</string>
   <string name="hx_patch_summary_disable_analytics">Не даёт Viber и его трекерам отправлять данные об использовании</string>
+  <string name="hx_patch_risk_raise_folder_limit">Viber разрешает 5 папок. Лишние он может удалить, поэтому не полагайтесь на них</string>
+  <string name="hx_patch_risk_remove_online_status_limit">Viber разрешает одну смену статуса за 24 часа. Это ограничение может всё равно сработать</string>
+  <string name="hx_patch_risk_send_any_file_type">Viber блокирует эти типы файлов. Некоторые могут не дойти</string>
+  <string name="hx_patch_risk_link_as_secondary_device">Viber видит эту копию как планшет, подключённый к вашему аккаунту. Когда-нибудь её, возможно, придётся подключить заново</string>
 </resources>

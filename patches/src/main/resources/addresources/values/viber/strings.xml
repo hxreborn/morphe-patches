@@ -177,4 +177,8 @@
   <string name="hx_patch_summary_floating_navigation_bar">Shows the bottom tabs in a floating bar over the page</string>
   <string name="hx_patch_summary_change_header">Changes the logo in the top bar</string>
   <string name="hx_patch_summary_disable_analytics">Stops Viber and its trackers from sending usage data</string>
+  <string name="hx_patch_risk_raise_folder_limit">Viber allows 5 folders. It may remove the extra ones, so don\'t rely on them</string>
+  <string name="hx_patch_risk_remove_online_status_limit">Viber allows one change in 24 hours. It may still hold you to that</string>
+  <string name="hx_patch_risk_send_any_file_type">Viber blocks these file types. Some may not arrive</string>
+  <string name="hx_patch_risk_link_as_secondary_device">Viber sees this copy as a tablet linked to your account. You may have to link it again at some point</string>
 </resources>
