@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.117.0",
+  "version": "1.118.0-dev.1",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -1727,6 +1727,52 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Accept last speaking try",
+      "description": "Counts the third and last try of a speaking exercise as right. Duolingo still checks the first two tries and marks a wrong pick as wrong. Word cards, video calls and roleplay don't change.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.duolingo",
+          "name": "Duolingo",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#58CC02",
+          "signatures": [
+            "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.109.5",
+              "versionCodes": {
+                "ARM64_V8A": 2520,
+                "ARMEABI_V7A": 2520,
+                "X86_64": 2520,
+                "X86": 2520
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "6.110.2",
+              "versionCodes": {
+                "ARM64_V8A": 2523,
+                "ARMEABI_V7A": 2523,
+                "X86_64": 2523,
+                "X86": 2523
+              },
+              "isExperimental": true,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -5862,7 +5908,7 @@
     },
     {
       "name": "Disable AI features",
-      "description": "Removes AI, Dailies and inline Translate, and hides ChatGPT replies in chats behind a Show reply link.",
+      "description": "Removes AI, Viber's bot chats, Dailies and inline Translate, and hides ChatGPT replies in chats behind a Show reply link.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -27917,7 +27963,7 @@
     },
     {
       "name": "Lift edit and regenerate limits",
-      "description": "Removes the app cap on editing messages and regenerating replies. The server can still refuse.",
+      "description": "Lets you edit a message and regenerate a reply past six versions. From the seventh on, Regenerate sends your question again as a new version of it.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -34227,6 +34273,89 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Reconnect when stuck",
+      "description": "Connects again when the VPN hangs on Connecting for 20 seconds, up to three times per network. Traffic may bypass the VPN for about a second each time.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ch.protonvpn.android",
+          "name": "Proton VPN",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.22.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 605220300,
+                "ARMEABI_V7A": 605220300,
+                "X86_64": 605220300,
+                "X86": 605220300
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "5.22.38.0",
+              "versionCodes": {
+                "ARM64_V8A": 605223800,
+                "ARMEABI_V7A": 605223800,
+                "X86_64": 605223800,
+                "X86": 605223800
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "ch.protonvpn.android.reproducible",
+          "name": "Proton VPN (F-Droid)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#6D4AFF",
+          "signatures": [
+            "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.22.3.0",
+              "versionCodes": {
+                "ARM64_V8A": 605220300,
+                "ARMEABI_V7A": 605220300,
+                "X86_64": 605220300,
+                "X86": 605220300
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "5.22.38.0",
+              "versionCodes": {
+                "ARM64_V8A": 605223800,
+                "ARMEABI_V7A": 605223800,
+                "X86_64": 605223800,
+                "X86": 605223800
+              },
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]

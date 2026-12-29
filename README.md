@@ -15,7 +15,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <!-- INDEX_START -->
 <p align="center"><a href="PATCHES.md"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/showcase-1000.gif" width="600" alt="Animated tour of the patches: liquid glass and Material 3 navbars, Material You colors, M3E controls, account swipe, AMOLED black and DeepSeek emoji rain"></a></p>
 
-<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/main/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
+<p align="center"><a href="https://github.com/hxreborn/morphe-patches/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-dark.svg"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/.github/readme/tape-light.svg" width="600" alt="Latest changes"></picture></a></p>
 <!-- INDEX_END -->
 
 </div>
@@ -23,7 +23,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.117.0](https://github.com/hxreborn/morphe-patches/releases/tag/v1.117.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1002 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.118.0-dev.1](https://github.com/hxreborn/morphe-patches/releases/tag/v1.118.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1004 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <!--
 ### Featured apps
@@ -31,7 +31,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 <table align="center">
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#proton-mail-chprotonmailandroid"><img src="https://publicmetadata.co.uk/ch.protonmail.android" width="40" height="40" align="top" alt=""><br>Proton Mail</a><br><sub>17&nbsp;patches</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>22&nbsp;patches</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>23&nbsp;patches</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#proton-pass-protonandroidpass"><img src="https://publicmetadata.co.uk/proton.android.pass" width="40" height="40" align="top" alt=""><br>Proton Pass</a><br><sub>12&nbsp;patches</sub></td>
 </tr>
 <tr>
@@ -46,14 +46,14 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>4&nbsp;new&nbsp;patches<br>10&nbsp;improved<br>11&nbsp;fixed<br>1&nbsp;removed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>6&nbsp;new&nbsp;patches<br>9&nbsp;improved<br>11&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>2&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>8&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>4&nbsp;new&nbsp;patches<br>11&nbsp;improved<br>12&nbsp;fixed<br>1&nbsp;removed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>7&nbsp;new&nbsp;patches<br>3&nbsp;improved<br>11&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>2&nbsp;new&nbsp;patches<br>7&nbsp;improved<br>8&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>5&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>9&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#duolingo-comduolingo"><img src="https://publicmetadata.co.uk/com.duolingo" width="40" height="40" align="top" alt=""><br>Duolingo</a><br><sub>7&nbsp;new&nbsp;patches<br>9&nbsp;improved<br>2&nbsp;fixed<br>1&nbsp;removed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#duolingo-comduolingo"><img src="https://publicmetadata.co.uk/com.duolingo" width="40" height="40" align="top" alt=""><br>Duolingo</a><br><sub>8&nbsp;new&nbsp;patches<br>9&nbsp;improved<br>2&nbsp;fixed<br>1&nbsp;removed<br>1&nbsp;new&nbsp;version</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>2&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>9&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>5&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>8&nbsp;fixed</sub></td>
 </tr>
 </table>
 
@@ -133,7 +133,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 67 | <img src="https://publicmetadata.co.uk/flar2.devcheck" width="24" height="24" align="top" alt=""> [**DevCheck**](PATCHES.md#devcheck-flar2devcheck) | 2 | `6.63`, `6.68` | [`flar2.devcheck`](https://play.google.com/store/apps/details?id=flar2.devcheck) |
 | 68 | <img src="https://publicmetadata.co.uk/io.github.dokuendev.dokuenreader" width="24" height="24" align="top" alt=""> [**Dokuen Japanese…**](PATCHES.md#dokuen-japanese-reader-iogithubdokuendevdokuenreader "Dokuen Japanese Reader") | 1 | `1.11.0`, `1.10.1` | [`io.github.dokuendev.dok…`](https://play.google.com/store/apps/details?id=io.github.dokuendev.dokuenreader "io.github.dokuendev.dokuenreader") |
 | 69 | <img src="https://publicmetadata.co.uk/com.deepseek.chat.nov" width="24" height="24" align="top" alt=""> [**DSeek**](PATCHES.md#dseek-comdeepseekchatnov) | 41 | `2.11.1` | [`com.deepseek.chat.nov`](https://play.google.com/store/apps/details?id=com.deepseek.chat.nov) |
-| 70 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="top" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 15 | `6.109.5`&nbsp;+1 | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
+| 70 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="top" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 16 | `6.109.5`&nbsp;+1 | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
 | 71 | <img src="https://publicmetadata.co.uk/com.gstarmc.android" width="24" height="24" align="top" alt=""> [**DWG FastView**](PATCHES.md#dwg-fastview-comgstarmcandroid) | 3 | `5.20.0`, `5.21.0` | [`com.gstarmc.android`](https://play.google.com/store/apps/details?id=com.gstarmc.android) |
 | 72 | <img src="https://publicmetadata.co.uk/com.aaltostudio.sa.buds.android" width="24" height="24" align="top" alt=""> [**Earbuds for Galaxy…**](PATCHES.md#earbuds-for-galaxy-buds-comaaltostudiosabudsandroid "Earbuds for Galaxy Buds") | 2 | `experimental 1.…` | [`com.aaltostudio.sa.buds…`](https://play.google.com/store/apps/details?id=com.aaltostudio.sa.buds.android "com.aaltostudio.sa.buds.android") |
 | 73 | <img src="https://publicmetadata.co.uk/com.hapibits.soundlift" width="24" height="24" align="top" alt=""> [**Echo Equalizer**](PATCHES.md#echo-equalizer-comhapibitssoundlift) | 2 | `10.3`, `10.4` | [`com.hapibits.soundlift`](https://play.google.com/store/apps/details?id=com.hapibits.soundlift) |
@@ -251,8 +251,8 @@ AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps
 | 185 | <img src="https://publicmetadata.co.uk/ch.protonmail.android" width="24" height="24" align="top" alt=""> [**Proton Mail**](PATCHES.md#proton-mail-chprotonmailandroid) | 17 | `7.12.13`, `7.12.14` | [`ch.protonmail.android`](https://play.google.com/store/apps/details?id=ch.protonmail.android) |
 | 186 | <img src="https://publicmetadata.co.uk/proton.android.pass" width="24" height="24" align="top" alt=""> [**Proton Pass**](PATCHES.md#proton-pass-protonandroidpass) | 12 | `1.42.1`, `1.43.0` | [`proton.android.pass`](https://play.google.com/store/apps/details?id=proton.android.pass) |
 | 187 | <img src="https://publicmetadata.co.uk/proton.android.pass.fdroid" width="24" height="24" align="top" alt=""> [**Proton Pass…**](PATCHES.md#proton-pass-f-droid-protonandroidpassfdroid "Proton Pass (F-Droid)") | 12 | `1.41.5`, `1.43.0` | [`proton.android.pass.fdr…`](https://f-droid.org/packages/proton.android.pass.fdroid/ "proton.android.pass.fdroid") |
-| 188 | <img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="24" height="24" align="top" alt=""> [**Proton VPN**](PATCHES.md#proton-vpn-chprotonvpnandroid) | 22 | `5.22.3.0`&nbsp;+1 | [`ch.protonvpn.android`](https://play.google.com/store/apps/details?id=ch.protonvpn.android) |
-| 189 | <img src="https://publicmetadata.co.uk/ch.protonvpn.android.reproducible" width="24" height="24" align="top" alt=""> [**Proton VPN (F-Droid)**](PATCHES.md#proton-vpn-f-droid-chprotonvpnandroidreproducible) | 22 | `5.22.3.0`&nbsp;+1 | [`ch.protonvpn.android.re…`](https://f-droid.org/packages/ch.protonvpn.android.reproducible/ "ch.protonvpn.android.reproducible") |
+| 188 | <img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="24" height="24" align="top" alt=""> [**Proton VPN**](PATCHES.md#proton-vpn-chprotonvpnandroid) | 23 | `5.22.3.0`&nbsp;+1 | [`ch.protonvpn.android`](https://play.google.com/store/apps/details?id=ch.protonvpn.android) |
+| 189 | <img src="https://publicmetadata.co.uk/ch.protonvpn.android.reproducible" width="24" height="24" align="top" alt=""> [**Proton VPN (F-Droid)**](PATCHES.md#proton-vpn-f-droid-chprotonvpnandroidreproducible) | 23 | `5.22.3.0`&nbsp;+1 | [`ch.protonvpn.android.re…`](https://f-droid.org/packages/ch.protonvpn.android.reproducible/ "ch.protonvpn.android.reproducible") |
 | 190 | <img src="https://publicmetadata.co.uk/com.psiphon3.subscription" width="24" height="24" align="top" alt=""> [**Psiphon**](PATCHES.md#psiphon-compsiphon3subscription) | 1 | `2.5.13`, `2.5.18` | [`com.psiphon3.subscripti…`](https://play.google.com/store/apps/details?id=com.psiphon3.subscription "com.psiphon3.subscription") |
 | 191 | <img src="https://publicmetadata.co.uk/com.cardfeed.video_public" width="24" height="24" align="top" alt=""> [**Public**](PATCHES.md#public-comcardfeedvideo_public) | 11 | `3.4.5`, `3.4.7` | [`com.cardfeed.video_publ…`](https://play.google.com/store/apps/details?id=com.cardfeed.video_public "com.cardfeed.video_public") |
 | 192 | <img src="https://publicmetadata.co.uk/com.meloni.punto.app" width="24" height="24" align="top" alt=""> [**Punto**](PATCHES.md#punto-commelonipuntoapp) | 1 | `8.1` | [`com.meloni.punto.app`](https://play.google.com/store/apps/details?id=com.meloni.punto.app) |

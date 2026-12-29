@@ -1,3 +1,22 @@
+## [1.118.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.117.0...v1.118.0-dev.1) (2026-12-29)
+
+### Bug Fixes
+
+* **DeepSeek, DSeek:** Lift edit and regenerate limits: reply past six versions ([89ef6c4](https://github.com/hxreborn/morphe-patches/commit/89ef6c4805ba74ee3b348f3813b701db594870dc))
+* **Shared - Patches menu:** keep place when Patch status expands ([bbbc30a](https://github.com/hxreborn/morphe-patches/commit/bbbc30a21d49ff7603dee5b9038e768ebf05ffd3))
+
+### New Features
+
+* **DeepSeek, DSeek:** add Russian translation ([#1740](https://github.com/hxreborn/morphe-patches/issues/1740)) ([f28b292](https://github.com/hxreborn/morphe-patches/commit/f28b2929f2971c370af5027bfca5a0466da401b5))
+* **DeepSeek, DSeek:** translate newest menu texts into Russian ([92ceb93](https://github.com/hxreborn/morphe-patches/commit/92ceb935c90ea00777b977b935c3c31ec8d009c2))
+* **Duolingo:** add Accept last speaking try patch ([a1e9db3](https://github.com/hxreborn/morphe-patches/commit/a1e9db386aea327ee12a51fbd645b460e67bedcf))
+* **Outlook - Summarize messages with AI (BYOK):** add AI/ML API provider ([#1739](https://github.com/hxreborn/morphe-patches/issues/1739)) ([271055a](https://github.com/hxreborn/morphe-patches/commit/271055a492cc168b0bb6da2148e05a846b348b43))
+* **Proton VPN, Proton VPN (F-Droid):** add Reconnect when stuck patch ([ef433e7](https://github.com/hxreborn/morphe-patches/commit/ef433e7ca26a5e813f11a9bd16a288068a50b35c))
+* **Shared - Patches menu:** animate changelog letters into translation ([da6a60e](https://github.com/hxreborn/morphe-patches/commit/da6a60e57a9d8b8307345311cfdd29d2e2af0818))
+* **Shared - Patches menu:** animate opening rows in Patch status ([c8e91a9](https://github.com/hxreborn/morphe-patches/commit/c8e91a924c11dd15a91cc37bd520ac357bfbc3e5))
+* **Shared - Patches menu:** translate changelog ([83e53b8](https://github.com/hxreborn/morphe-patches/commit/83e53b84c76f8278cbc5b04d70e65dfd4068bf05)), closes [#1751](https://github.com/hxreborn/morphe-patches/issues/1751)
+* **Viber - Disable AI features:** hide bot chats and notifications ([40e5b34](https://github.com/hxreborn/morphe-patches/commit/40e5b34e6b2b00fe97a0bf43986fbf125c1a5017))
+
 ## [1.117.0](https://github.com/hxreborn/morphe-patches/compare/v1.116.0...v1.117.0) (2026-12-29)
 
 ### Bug Fixes

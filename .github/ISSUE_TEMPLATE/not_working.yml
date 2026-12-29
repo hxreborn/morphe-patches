@@ -738,12 +738,12 @@ body:
       description: Newest first.
       options:
         # generated:versions
-        - "1.117.0"
+        - "1.118.0-dev.1"
         - "1.117.0-dev.2"
         - "1.117.0-dev.1"
+        - "1.117.0"
         - "1.116.0-dev.2"
         - "1.116.0-dev.1"
-        - "1.116.0"
         - "Older than these"
         # /generated
     validations:
@@ -1165,6 +1165,7 @@ body:
         - "DSeek \u00b7 Switch between saved accounts"
         - "DSeek \u00b7 Text, math and search defaults"
         - "DSeek \u00b7 Voice input timing and bitrate"
+        - "Duolingo \u00b7 Accept last speaking try"
         - "Duolingo \u00b7 AMOLED dark theme"
         - "Duolingo \u00b7 Disable dynamic app icon"
         - "Duolingo \u00b7 Disable forced update"
@@ -1847,6 +1848,7 @@ body:
         - "Proton VPN (F-Droid) \u00b7 Hide upgrade promotions"
         - "Proton VPN (F-Droid) \u00b7 Material 3 switches"
         - "Proton VPN (F-Droid) \u00b7 Pause VPN"
+        - "Proton VPN (F-Droid) \u00b7 Reconnect when stuck"
         - "Proton VPN (F-Droid) \u00b7 Remove server change delay"
         - "Proton VPN (F-Droid) \u00b7 Show free server locations"
         - "Proton VPN (F-Droid) \u00b7 Split tunneling rules"
@@ -1869,6 +1871,7 @@ body:
         - "Proton VPN \u00b7 Hide upgrade promotions"
         - "Proton VPN \u00b7 Material 3 switches"
         - "Proton VPN \u00b7 Pause VPN"
+        - "Proton VPN \u00b7 Reconnect when stuck"
         - "Proton VPN \u00b7 Remove server change delay"
         - "Proton VPN \u00b7 Show free server locations"
         - "Proton VPN \u00b7 Split tunneling rules"
