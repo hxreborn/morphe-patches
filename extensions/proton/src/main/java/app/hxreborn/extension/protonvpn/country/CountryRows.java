@@ -26,6 +26,9 @@ import android.view.View;
 
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.SettingsScreen;
+import app.hxreborn.extension.protonvpn.country.map.HiddenMap;
+import app.hxreborn.extension.protonvpn.country.map.MapStyle;
+import app.hxreborn.extension.protonvpn.country.map.MapStyleDialog;
 import app.hxreborn.extension.protonvpn.settings.VpnSettings;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 

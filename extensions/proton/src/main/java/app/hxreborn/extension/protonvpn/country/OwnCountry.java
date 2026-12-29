@@ -31,11 +31,11 @@ public final class OwnCountry {
 
     }
 
-    static boolean isHidden() {
+    public static boolean isHidden() {
         return PatchSettings.isEnabled(KEY, true);
     }
 
-    static void setHidden(boolean hidden) {
+    public static void setHidden(boolean hidden) {
         PatchSettings.setEnabled(KEY, hidden);
     }
 
