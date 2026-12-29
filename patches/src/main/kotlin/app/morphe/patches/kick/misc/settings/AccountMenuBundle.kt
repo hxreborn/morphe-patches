@@ -71,7 +71,7 @@ private class HermesStringTable(private val bundle: ByteArray) {
 
     fun storageOffsetOf(id: Int) = bundle.readInt(entries + id * Int.SIZE_BYTES).storageOffset()
 
-    fun point(id: Int, storageOffset: Int, value: String) {
+    fun store(id: Int, storageOffset: Int, value: String) {
         value.toByteArray(Charsets.US_ASCII).copyInto(bundle, storage + storageOffset)
         bundle.writeInt(entries + id * Int.SIZE_BYTES, (value.length shl STRING_LENGTH_SHIFT) or (storageOffset shl 1))
     }
@@ -89,8 +89,8 @@ internal fun addPatchesRow(bundle: ByteArray) {
         "Row title and link exceed the ${STAFF_ROW_TEST_ID.length} bytes of $STAFF_ROW_TEST_ID"
     }
 
-    strings.point(title, titleOffset, PATCHES_ROW_TITLE)
-    strings.point(link, titleOffset + PATCHES_ROW_TITLE.length, PATCHES_ROW_LINK)
+    strings.store(title, titleOffset, PATCHES_ROW_TITLE)
+    strings.store(link, titleOffset + PATCHES_ROW_TITLE.length, PATCHES_ROW_LINK)
 
     showForEveryone.copyInto(bundle, rows + STAFF_CHECK_OFFSET)
     val titleId = ByteArray(Int.SIZE_BYTES).apply { writeInt(0, title) }
