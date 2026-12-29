@@ -30,6 +30,8 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
+import org.robolectric.shadows.ShadowLooper;
+import org.robolectric.shadows.ShadowToast;
 
 import app.hxreborn.extension.deepseek.PatchSettings;
 import app.hxreborn.extension.deepseek.settings.AppliedPatches;
@@ -38,10 +40,15 @@ import app.hxreborn.extension.deepseek.settings.AppliedPatches;
 @Config(manifest = Config.NONE, sdk = 28, shadows = MessageLimitsTest.AppliedLiftLimits.class)
 public final class MessageLimitsTest {
 
+    private static final Integer QUOTA = 5;
+
     @Before
     public void initializePreferences() {
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
         PatchSettings.resetToDefaults();
+        MessageLimits.editQuota(QUOTA);
+        MessageLimits.regenerateQuota(QUOTA);
+        ShadowToast.reset();
     }
 
     @After
@@ -50,15 +57,58 @@ public final class MessageLimitsTest {
     }
 
     @Test
-    public void liftLimitsWhenTheSwitchIsOn() {
-        Assert.assertTrue(MessageLimits.liftEditAndRegenerateLimits());
+    public void hideTheQuotasFromTheAppWhenTheSwitchIsOn() {
+        Assert.assertEquals(Integer.valueOf(Integer.MAX_VALUE), MessageLimits.editQuota(QUOTA));
+        Assert.assertEquals(Integer.valueOf(Integer.MAX_VALUE), MessageLimits.regenerateQuota(null));
     }
 
     @Test
     public void keepStockLimitsWhenTheSwitchIsOff() {
         PatchSettings.setEnabled(PatchSettings.LIFT_EDIT_AND_REGENERATE_LIMITS, false);
 
-        Assert.assertFalse(MessageLimits.liftEditAndRegenerateLimits());
+        Assert.assertEquals(QUOTA, MessageLimits.editQuota(QUOTA));
+        Assert.assertNull(MessageLimits.regenerateQuota(null));
+        Assert.assertFalse(MessageLimits.sendEditAsNewMessage(6));
+        Assert.assertFalse(MessageLimits.resendQuestion(6, false));
+    }
+
+    @Test
+    public void leaveTheVersionsWithinTheQuotaToTheApp() {
+        Assert.assertFalse(MessageLimits.sendEditAsNewMessage(5));
+        Assert.assertFalse(MessageLimits.resendQuestion(5, false));
+        ShadowLooper.idleMainLooper();
+        Assert.assertNull(ShadowToast.getLatestToast());
+    }
+
+    @Test
+    public void sendAnEditPastTheQuotaAsNewMessage() {
+        Assert.assertTrue(MessageLimits.sendEditAsNewMessage(6));
+    }
+
+    @Test
+    public void followAQuotaTheServerChanged() {
+        MessageLimits.editQuota(9);
+
+        Assert.assertFalse(MessageLimits.sendEditAsNewMessage(9));
+        Assert.assertTrue(MessageLimits.sendEditAsNewMessage(10));
+    }
+
+    @Test
+    public void saySoWhenTheQuestionIsSentAgain() {
+        Assert.assertTrue(MessageLimits.resendQuestion(6, false));
+
+        ShadowLooper.idleMainLooper();
+        Assert.assertEquals("Regeneration limit reached. Sending your question again as a new version",
+                ShadowToast.getTextOfLatestToast());
+    }
+
+    @Test
+    public void saySoWhenTheChosenOptionIsLeftOut() {
+        Assert.assertTrue(MessageLimits.resendQuestion(6, true));
+
+        ShadowLooper.idleMainLooper();
+        Assert.assertEquals("Regeneration limit reached. Sending your question again as a new version, "
+                + "without the option you chose", ShadowToast.getTextOfLatestToast());
     }
 
     @Implements(AppliedPatches.class)

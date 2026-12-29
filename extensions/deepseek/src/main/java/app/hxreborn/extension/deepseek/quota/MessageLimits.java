@@ -20,16 +20,70 @@
  */
 package app.hxreborn.extension.deepseek.quota;
 
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Toast;
+
 import app.hxreborn.extension.deepseek.PatchSettings;
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 
 @SuppressWarnings("unused")
 public final class MessageLimits {
 
+    private static final int DEFAULT_QUOTA = 5;
+
+    private static final Integer NO_QUOTA = Integer.MAX_VALUE;
+
+    private static volatile int editQuota = DEFAULT_QUOTA;
+
+    private static volatile int regenerateQuota = DEFAULT_QUOTA;
+
     private MessageLimits() {
     }
 
-    public static boolean liftEditAndRegenerateLimits() {
-        return PatchSettings.liftEditAndRegenerateLimits();
+    public static Integer editQuota(Integer quota) {
+        editQuota = orDefault(quota);
+        return lifted(quota);
+    }
+
+    public static Integer regenerateQuota(Integer quota) {
+        regenerateQuota = orDefault(quota);
+        return lifted(quota);
+    }
+
+    public static boolean sendEditAsNewMessage(int versions) {
+        return pastQuota(versions, editQuota);
+    }
+
+    public static boolean resendQuestion(int versions, boolean optionChosen) {
+        if (!pastQuota(versions, regenerateQuota)) {
+            return false;
+        }
+        new Handler(Looper.getMainLooper()).post(() -> showResent(optionChosen));
+        return true;
+    }
+
+    private static boolean pastQuota(int versions, int quota) {
+        return versions > quota && PatchSettings.liftEditAndRegenerateLimits();
+    }
+
+    private static int orDefault(Integer quota) {
+        return (quota != null) ? quota : DEFAULT_QUOTA;
+    }
+
+    private static Integer lifted(Integer quota) {
+        return PatchSettings.liftEditAndRegenerateLimits() ? NO_QUOTA : quota;
+    }
+
+    private static void showResent(boolean optionChosen) {
+        Context context = PatchSettings.applicationContext();
+        String text = optionChosen ? MenuStrings.text(context, "hx_deepseek_question_resent_without_option",
+                "Regeneration limit reached. Sending your question again as a new version, "
+                                + "without the option you chose")
+                : MenuStrings.text(context, "hx_deepseek_question_resent",
+                        "Regeneration limit reached. Sending your question again as a new version");
+        Toast.makeText(context, text, Toast.LENGTH_LONG).show();
     }
 
 }

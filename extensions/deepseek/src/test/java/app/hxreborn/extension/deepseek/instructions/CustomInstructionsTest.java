@@ -80,6 +80,14 @@ public final class CustomInstructionsTest {
     }
 
     @Test
+    public void keepAFirstMessageThatAlreadyStartsWithTheSavedText() {
+        CustomInstructions.save(INSTRUCTIONS);
+        String sent = CustomInstructions.prefix(MESSAGE, null, null);
+
+        Assert.assertEquals(sent, CustomInstructions.prefix(sent, null, null));
+    }
+
+    @Test
     public void keepAMissingMessage() {
         CustomInstructions.save(INSTRUCTIONS);
 

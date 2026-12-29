@@ -48,7 +48,7 @@ public final class CustomInstructions {
             return prompt;
         }
         String instructions = saved();
-        if (instructions.isEmpty()) {
+        if (instructions.isEmpty() || prompt.startsWith(instructions)) {
             return prompt;
         }
         String message = instructions + SEPARATOR + prompt;
