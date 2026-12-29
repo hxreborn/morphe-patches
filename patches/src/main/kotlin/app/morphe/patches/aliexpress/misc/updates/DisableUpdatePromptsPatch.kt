@@ -10,12 +10,13 @@
  */
 package app.morphe.patches.aliexpress.misc.updates
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.aliexpress.misc.settings.markPatchApplied
-import app.morphe.patches.aliexpress.misc.settings.returnWhenEnabled
 import app.morphe.patches.aliexpress.misc.signin.spoofSignaturePatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/aliexpress/PatchSettings;"
 
@@ -29,6 +30,19 @@ val disableUpdatePromptsPatch: Patch = patch(
 
     execute {
         markPatchApplied("disableUpdatePrompts", disableUpdatePromptsPatch)
-        UpdateDialogFingerprint.method.returnWhenEnabled("$PATCH_SETTINGS_CLASS->disableUpdatePrompts()Z")
+        UpdateDialogFingerprint.match().let { match ->
+            val (newVersionRead) = match.instructionMatches
+            val newVersion = newVersionRead.getInstruction<TwoRegisterInstruction>().registerA
+            match.method.addInstructions(
+                newVersionRead.index + 1,
+                """
+                    invoke-static { }, $PATCH_SETTINGS_CLASS->disableUpdatePrompts()Z
+                    move-result t0
+                    if-eqz t0, :offer_update
+                    const/4 v$newVersion, 0x0
+                    :offer_update
+                """,
+            )
+        }
     }
 }

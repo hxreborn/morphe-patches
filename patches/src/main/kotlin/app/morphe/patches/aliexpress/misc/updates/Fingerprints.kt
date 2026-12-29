@@ -11,9 +11,18 @@
 package app.morphe.patches.aliexpress.misc.updates
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import com.android.tools.smali.dexlib2.Opcode
 
 internal object UpdateDialogFingerprint : Fingerprint(
-    filters = listOf(resourceLiteral(ResourceType.ID, "update_dialog_content_layout")),
+    filters = listOf(
+        fieldAccess(
+            definingClass = "Lcom/aliexpress/module/update/service/pojo/UpdateInfoResult;",
+            name = "newVersionInfo",
+            opcode = Opcode.IGET_OBJECT,
+        ),
+        resourceLiteral(ResourceType.ID, "update_dialog_content_layout"),
+    ),
 )
