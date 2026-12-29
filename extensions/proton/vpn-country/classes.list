@@ -20,6 +20,7 @@ app/hxreborn/extension/protonvpn/country/map/globe/GlobePainter
 app/hxreborn/extension/protonvpn/country/map/globe/GlobePose
 app/hxreborn/extension/protonvpn/country/map/globe/Ping
 app/hxreborn/extension/protonvpn/country/map/globe/Starfield
+app/hxreborn/extension/protonvpn/country/map/globe/VisibleArea
 app/hxreborn/extension/protonvpn/country/map/world/CountryShape
 app/hxreborn/extension/protonvpn/country/map/world/MapColors
 app/hxreborn/extension/protonvpn/country/map/world/MapDetail

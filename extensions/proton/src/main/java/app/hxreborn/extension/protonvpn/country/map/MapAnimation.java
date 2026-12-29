@@ -45,6 +45,7 @@ import app.hxreborn.extension.protonvpn.country.map.globe.GlobeMotion;
 import app.hxreborn.extension.protonvpn.country.map.globe.GlobePainter;
 import app.hxreborn.extension.protonvpn.country.map.globe.GlobePose;
 import app.hxreborn.extension.protonvpn.country.map.globe.Ping;
+import app.hxreborn.extension.protonvpn.country.map.globe.VisibleArea;
 import app.hxreborn.extension.protonvpn.country.map.world.CountryShape;
 import app.hxreborn.extension.protonvpn.country.map.world.MapColors;
 import app.hxreborn.extension.protonvpn.country.map.world.MapDetail;
@@ -77,10 +78,6 @@ final class MapAnimation {
 
     private static final float EXCITED_DEGREES_PER_S = 220f;
 
-    private static final float GLOBE_WIDTH_FRACTION = 0.4f;
-
-    private static final float GLOBE_HEIGHT_FRACTION = 0.38f;
-
     private static final float VIEW_LEFT = 0.15f * RobinsonProjection.WIDTH;
 
     private static final float VIEW_WIDTH = 0.6f * RobinsonProjection.WIDTH;
@@ -93,7 +90,7 @@ final class MapAnimation {
 
     private final MapColors colors;
 
-    private final float focusHeightFraction;
+    private final VisibleArea area;
 
     private final GlobePainter globe;
 
@@ -131,10 +128,10 @@ final class MapAnimation {
 
     private long lastFrameAt;
 
-    MapAnimation(View view, MapColors colors, float focusHeightFraction) {
+    MapAnimation(View view, MapColors colors, VisibleArea area) {
         this.view = view;
         this.colors = colors;
-        this.focusHeightFraction = focusHeightFraction;
+        this.area = area;
         this.globe = new GlobePainter(colors);
         this.flat = new FlatPainter(colors);
         this.tint = colors.border;
@@ -298,15 +295,15 @@ final class MapAnimation {
     private void drawGlobe(Canvas canvas, long now) {
         final int width = this.view.getWidth();
         final int height = this.view.getHeight();
-        final float radius = Math.min(width * GLOBE_WIDTH_FRACTION, height * GLOBE_HEIGHT_FRACTION);
+        final float density = this.view.getResources().getDisplayMetrics().density;
+        final float radius = this.area.globeRadius(width, height, density);
         this.pose = new GlobePose(this.motion.getLongitude(), this.motion.getTilt(), radius * this.motion.getZoom(),
-                width / 2f, height * this.focusHeightFraction, 0f);
+                width / 2f, this.area.globeCenterY(radius, height, density), 0f);
         if (this.target != null) {
             this.pose = GlobePose.between(this.pose, GlobePose.over(this.target, width), this.flight, CLIMB);
         }
-        this.globe.draw(canvas, width, height, this.view.getResources().getDisplayMetrics().density, this.pose,
-                this.world, this.detail, this.tint, Math.min(1f, this.motion.getSpeed() / EXCITED_DEGREES_PER_S),
-                this.pings, now);
+        this.globe.draw(canvas, width, height, density, this.pose, this.world, this.detail, this.tint,
+                Math.min(1f, this.motion.getSpeed() / EXCITED_DEGREES_PER_S), this.pings, now);
     }
 
     private void drawFlat(Canvas canvas, long frameMs, boolean animated) {
@@ -344,7 +341,8 @@ final class MapAnimation {
         final float width = this.tour.getViewWidth();
         return new FlatCamera(MapMath.nearest(this.tour.getLongitude(), RobinsonProjection.CENTRAL_LONGITUDE),
                 -width / 2,
-                RobinsonProjection.y(this.tour.getLatitude()) - width * viewRatio * this.focusHeightFraction, width);
+                RobinsonProjection.y(this.tour.getLatitude()) - width * viewRatio * this.area.focusHeightFraction,
+                width);
     }
 
     private void scheduleNextFrame(boolean animated) {

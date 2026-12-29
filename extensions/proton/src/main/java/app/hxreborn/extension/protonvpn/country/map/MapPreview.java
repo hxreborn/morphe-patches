@@ -25,11 +25,12 @@ import android.graphics.Canvas;
 import android.graphics.Path;
 import android.view.View;
 
+import app.hxreborn.extension.protonvpn.country.map.globe.VisibleArea;
 import app.hxreborn.extension.protonvpn.country.map.world.MapColors;
 
 final class MapPreview extends View {
 
-    private static final float FOCUS_HEIGHT_FRACTION = 0.5f;
+    private static final VisibleArea WHOLE_VIEW = new VisibleArea(0.5f, 0f, 0f);
 
     private final MapAnimation animation;
 
@@ -43,7 +44,7 @@ final class MapPreview extends View {
         super(context);
         this.style = style;
         this.cornerRadius = cornerRadius;
-        this.animation = new MapAnimation(this, colors, FOCUS_HEIGHT_FRACTION);
+        this.animation = new MapAnimation(this, colors, WHOLE_VIEW);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
 

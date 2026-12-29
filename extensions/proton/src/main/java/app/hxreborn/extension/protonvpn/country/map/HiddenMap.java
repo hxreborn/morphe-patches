@@ -28,12 +28,13 @@ import android.view.View;
 
 import app.hxreborn.extension.protonvpn.country.OwnCountry;
 import app.hxreborn.extension.protonvpn.country.VpnCountry;
+import app.hxreborn.extension.protonvpn.country.map.globe.VisibleArea;
 import app.hxreborn.extension.protonvpn.country.map.world.MapColors;
 
 @SuppressWarnings("unused")
 public final class HiddenMap implements View.OnAttachStateChangeListener {
 
-    private static final float FOCUS_HEIGHT_FRACTION = 0.434f;
+    private static final VisibleArea VISIBLE_AREA = new VisibleArea(0.434f, 140f, 325f);
 
     private static final Map<View, HiddenMap> MAPS = new WeakHashMap<>();
 
@@ -71,7 +72,7 @@ public final class HiddenMap implements View.OnAttachStateChangeListener {
             return false;
         }
         if (this.animation == null || !this.animation.hasColors(colors)) {
-            this.animation = new MapAnimation(view, colors, FOCUS_HEIGHT_FRACTION);
+            this.animation = new MapAnimation(view, colors, VISIBLE_AREA);
             view.setOnTouchListener(new MapTouch(view.getContext(), this.animation));
         }
         return this.animation.draw(canvas, style, StockMap.target(view), StockMap.state(view));
