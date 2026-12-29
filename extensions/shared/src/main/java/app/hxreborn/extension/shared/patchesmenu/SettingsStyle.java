@@ -266,9 +266,14 @@ public abstract class SettingsStyle {
             bar.addView(heading);
         } else {
             bar.addView(heading, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            bar.addView(action, new LinearLayout.LayoutParams(dp(BACK_TOUCH_TARGET_DP), dp(BACK_TOUCH_TARGET_DP)));
+            bar.addView(action, actionParams(action));
         }
         return bar;
+    }
+
+    ViewGroup.LayoutParams actionParams(View action) {
+        ViewGroup.LayoutParams own = action.getLayoutParams();
+        return (own != null) ? own : new LinearLayout.LayoutParams(dp(BACK_TOUCH_TARGET_DP), dp(BACK_TOUCH_TARGET_DP));
     }
 
     private String backLabel() {
@@ -280,7 +285,7 @@ public abstract class SettingsStyle {
                 appBarAction(backIcon(this.primaryText), backLabel(), back), action);
     }
 
-    public View appBarAction(Drawable icon, String description, Runnable action) {
+    public ImageView appBarAction(Drawable icon, String description, Runnable action) {
         ImageView button = iconButton(icon, description, action);
         GradientDrawable circle = rounded(
                 actionCircleColor(this.dark, this.screenBackground, this.cardSurface, this.primaryText),

@@ -42,6 +42,8 @@
   <string name="hx_menu_on">On</string>
   <string name="hx_menu_off">Off</string>
   <string name="hx_menu_copy_patch_status">Copy patch status</string>
+  <string name="hx_menu_expand_all">Expand all</string>
+  <string name="hx_menu_collapse_all">Collapse all</string>
   <string name="hx_menu_copied">Copied</string>
   <string name="hx_menu_changelog">Changelog</string>
   <string name="hx_menu_report_bug">Report a bug</string>

@@ -42,6 +42,8 @@
   <string name="hx_menu_on">已开启</string>
   <string name="hx_menu_off">已关闭</string>
   <string name="hx_menu_copy_patch_status">复制补丁状态</string>
+  <string name="hx_menu_expand_all">全部展开</string>
+  <string name="hx_menu_collapse_all">全部收起</string>
   <string name="hx_menu_copied">已复制</string>
   <string name="hx_menu_changelog">更新日志</string>
   <string name="hx_menu_report_bug">反馈问题</string>

@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.shared.patchesmenu.about;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import android.app.Activity;
@@ -100,6 +101,51 @@ public final class PatchStatusPageTest {
         View row = AboutFixtures.clickableWithText(page, "Disable analytics");
 
         Assertions.assertThat(row).isNull();
+    }
+
+    @Test
+    public void expandAllOpensBothGroupsAndCollapseAllClosesThem() {
+        View page = page(host("AMOLED dark theme"));
+
+        AboutFixtures.withDescription(page, PatchStatusPage.EXPAND_ALL).performClick();
+
+        Assertions.assertThat(AboutFixtures.visibleTexts(page))
+            .contains("Replaces the dark background with pure black.", "Shows an icon on every event.");
+        Assertions.assertThat(AboutFixtures.clickableWithText(page, "AMOLED dark theme").getContentDescription())
+            .asString()
+            .contains("Expanded.");
+        AboutFixtures.withDescription(page, PatchStatusPage.COLLAPSE_ALL).performClick();
+        Assertions.assertThat(AboutFixtures.visibleTexts(page))
+            .doesNotContain("Replaces the dark background with pure black.", "Shows an icon on every event.");
+        Assertions.assertThat(AboutFixtures.withDescription(page, PatchStatusPage.EXPAND_ALL)).isNotNull();
+    }
+
+    @Test
+    public void toggleAllFollowsRowsOpenedOneByOne() {
+        View page = page(host("AMOLED dark theme"));
+        List<View> rows = expandableRows(page);
+
+        for (View row : rows) {
+            Assertions.assertThat(AboutFixtures.withDescription(page, PatchStatusPage.EXPAND_ALL)).isNotNull();
+            row.performClick();
+        }
+
+        Assertions.assertThat(AboutFixtures.withDescription(page, PatchStatusPage.COLLAPSE_ALL)).isNotNull();
+        rows.get(0).performClick();
+        AboutFixtures.withDescription(page, PatchStatusPage.EXPAND_ALL).performClick();
+        Assertions.assertThat(AboutFixtures.visibleTexts(page))
+            .contains("Replaces the dark background with pure black.", "Shows an icon on every event.");
+    }
+
+    private static List<View> expandableRows(View page) {
+        List<View> rows = new ArrayList<>();
+        for (String name : AboutFixtures.visibleTexts(page)) {
+            View row = AboutFixtures.clickableWithText(page, name);
+            if (row != null) {
+                rows.add(row);
+            }
+        }
+        return rows;
     }
 
     @Test

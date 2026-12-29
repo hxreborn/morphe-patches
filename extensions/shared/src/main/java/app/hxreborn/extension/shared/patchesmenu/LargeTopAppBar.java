@@ -118,7 +118,7 @@ public final class LargeTopAppBar {
         this.pinnedRow.addView(this.smallTitle,
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (action != null) {
-            this.pinnedRow.addView(action, touchTarget(style));
+            this.pinnedRow.addView(action, style.actionParams(action));
         }
         this.largeTitle = style.text(title, LARGE_TITLE_SP, style.primaryText, null);
         configureTitle(this.largeTitle, LARGE_TITLE_LINE_HEIGHT_SP, LARGE_TITLE_MAX_LINES);
