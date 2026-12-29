@@ -58,6 +58,19 @@ public final class ProviderPresetTest {
         assertEquals("OpenCode Go", ProviderPreset.OPENCODE_GO.label());
         assertEquals("https://opencode.ai/zen/go/v1", ProviderPreset.OPENCODE_GO.baseUrl());
         assertEquals(ProviderPreset.OPENROUTER.ordinal() + 1, ProviderPreset.OPENCODE_GO.ordinal());
+        assertEquals("AI/ML API", ProviderPreset.AIMLAPI.label());
+        assertEquals("https://api.aimlapi.com/v1", ProviderPreset.AIMLAPI.baseUrl());
+        assertEquals(ProviderPreset.OPENCODE_GO.ordinal() + 1, ProviderPreset.AIMLAPI.ordinal());
+    }
+
+    @Test
+    public void aimlapiMatchesOnlyItsOwnHostAndPath() {
+        // then
+        assertEquals(ProviderPreset.AIMLAPI, ProviderPreset.forBaseUrl("https://API.AIMLAPI.com/v1/"));
+        assertEquals(ProviderPreset.AIMLAPI, ProviderPreset.missingPathFor("https://api.aimlapi.com"));
+        assertNull(ProviderPreset.forBaseUrl("https://api.aimlapi.com.example.com/v1"));
+        assertNull(ProviderPreset.forBaseUrl("https://aimlapi.com/v1"));
+        assertNull(ProviderPreset.missingPathFor("https://api.aimlapi.com.example.com"));
     }
 
 }
