@@ -49,6 +49,9 @@ enum PatchSetting implements PatchSwitch {
 
     },
 
+    ACCEPT_LAST_SPEAKING_TRY(SettingSection.LEARNING, "acceptLastSpeakingTry", AppliedPatches.ACCEPT_LAST_SPEAKING_TRY,
+            "hx_duolingo_ic_speaking", RestartPolicy.LIVE),
+
     LINEAR_LESSON_PROGRESS(SettingSection.LEARNING, "linearLessonProgress", AppliedPatches.LINEAR_LESSON_PROGRESS,
             "hx_duolingo_ic_progress", RestartPolicy.LIVE),
 

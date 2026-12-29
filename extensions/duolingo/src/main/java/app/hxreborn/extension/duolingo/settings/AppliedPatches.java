@@ -27,6 +27,8 @@ import java.util.List;
 @SuppressWarnings("unused")
 public final class AppliedPatches {
 
+    public static final String ACCEPT_LAST_SPEAKING_TRY = "Accept last speaking try";
+
     public static final String UNLOCK_PREMIUM = "Unlock premium";
 
     public static final String DISABLE_DYNAMIC_APP_ICON = "Disable dynamic app icon";
@@ -53,11 +55,11 @@ public final class AppliedPatches {
 
     public static final String UNLIMITED_RAMPUP_TIME = "Unlimited RampUp time";
 
-    private static final List<String> KEYS = Collections
-        .unmodifiableList(Arrays.asList("amoledDarkTheme", "disableDynamicAppIcon", "disableForcedUpdate",
-                "disableTracking", "enableDebugMode", "hideNavigationButtons", "hideSuggestedFeedPosts",
-                "linearLessonProgress", "muteCharacterVoices", "preventScreenshotDetection", "showKeyboardButton",
-                "skipAfterLessonPrompts", "skipCollectedPuzzlePieces", "unlimitedRampUpTime", "unlockPremium"));
+    private static final List<String> KEYS = Collections.unmodifiableList(
+            Arrays.asList("acceptLastSpeakingTry", "amoledDarkTheme", "disableDynamicAppIcon", "disableForcedUpdate",
+                    "disableTracking", "enableDebugMode", "hideNavigationButtons", "hideSuggestedFeedPosts",
+                    "linearLessonProgress", "muteCharacterVoices", "preventScreenshotDetection", "showKeyboardButton",
+                    "skipAfterLessonPrompts", "skipCollectedPuzzlePieces", "unlimitedRampUpTime", "unlockPremium"));
 
     private AppliedPatches() {
     }

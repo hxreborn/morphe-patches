@@ -141,9 +141,10 @@ public final class PatchesSettingsDialogTest {
     public void listsRowsInOrderInTheirSections() {
         assertInOrder(sectionTexts(SettingSection.LEARNING), AppliedPatches.UNLOCK_PREMIUM,
                 AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, "Skip streak and league screens",
-                AppliedPatches.LINEAR_LESSON_PROGRESS, AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES,
-                AppliedPatches.PREVENT_SCREENSHOT_DETECTION, AppliedPatches.SHOW_KEYBOARD_BUTTON,
-                AppliedPatches.MUTE_CHARACTER_VOICES, AppliedPatches.UNLIMITED_RAMPUP_TIME);
+                AppliedPatches.ACCEPT_LAST_SPEAKING_TRY, AppliedPatches.LINEAR_LESSON_PROGRESS,
+                AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
+                AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.MUTE_CHARACTER_VOICES,
+                AppliedPatches.UNLIMITED_RAMPUP_TIME);
         assertInOrder(sectionTexts(SettingSection.NAVIGATION), "Hide Quests", "Hide Leagues", "Hide Feed", "Hide Shop",
                 "Hide Super");
         assertInOrder(sectionTexts(SettingSection.APP), AppliedPatches.HIDE_SUGGESTED_FEED_POSTS,
@@ -205,6 +206,20 @@ public final class PatchesSettingsDialogTest {
 
         // then
         assertFalse(PatchSettings.areCollectedPuzzlePiecesSkipped());
+        assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void savesSpeakingTrySwitchWithoutAskingToRestart() {
+        // given
+        openSection(SettingSection.LEARNING);
+
+        // when
+        clickText(AppliedPatches.ACCEPT_LAST_SPEAKING_TRY);
+
+        // then
+        assertFalse(PatchSettings.isLastSpeakingTryAccepted());
         assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 

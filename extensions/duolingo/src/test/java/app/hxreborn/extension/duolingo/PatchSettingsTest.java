@@ -547,6 +547,7 @@ public final class PatchSettingsTest {
         storeEnabled(AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, false);
         storeEnabled(AppliedPatches.PREVENT_SCREENSHOT_DETECTION, false);
         storeEnabled(AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, false);
+        storeEnabled(AppliedPatches.ACCEPT_LAST_SPEAKING_TRY, false);
         storeEnabled(AppliedPatches.LINEAR_LESSON_PROGRESS, false);
         storeEnabled(AppliedPatches.MUTE_CHARACTER_VOICES, true);
         storeEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true);
@@ -562,9 +563,10 @@ public final class PatchSettingsTest {
         // then
         for (String key : new String[] { AppliedPatches.UNLOCK_PREMIUM, AppliedPatches.DISABLE_DYNAMIC_APP_ICON,
                 AppliedPatches.DISABLE_FORCED_UPDATE, AppliedPatches.DISABLE_TRACKING,
-                AppliedPatches.LINEAR_LESSON_PROGRESS, AppliedPatches.PREVENT_SCREENSHOT_DETECTION,
-                AppliedPatches.SHOW_KEYBOARD_BUTTON, AppliedPatches.SKIP_AFTER_LESSON_PROMPTS,
-                AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES, PatchSettings.AMOLED_DARK_THEME_KEY }) {
+                AppliedPatches.ACCEPT_LAST_SPEAKING_TRY, AppliedPatches.LINEAR_LESSON_PROGRESS,
+                AppliedPatches.PREVENT_SCREENSHOT_DETECTION, AppliedPatches.SHOW_KEYBOARD_BUTTON,
+                AppliedPatches.SKIP_AFTER_LESSON_PROMPTS, AppliedPatches.SKIP_COLLECTED_PUZZLE_PIECES,
+                PatchSettings.AMOLED_DARK_THEME_KEY }) {
             assertTrue(key, PatchSettings.isEnabled(key, false));
         }
         assertFalse(PatchSettings.isEnabled(AppliedPatches.ENABLE_DEBUG_MODE, true));
