@@ -8,14 +8,17 @@
 package app.morphe.patches.mymoveset.misc.tracking
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.methodCall
 
-internal object DefaultSchedulerScheduleFingerprint : Fingerprint(
-    definingClass = "Lcom/google/android/datatransport/runtime/scheduling/DefaultScheduler;",
-    name = "schedule",
+private object TransportSchedulerConstructorFingerprint : Fingerprint(
+    name = "<init>",
+    parameters = listOf("Ljava/util/concurrent/Executor;", "L", "L", "L", "L"),
+    custom = { _, classDef -> classDef.fields.any { it.type == "Ljava/util/logging/Logger;" } },
+)
+
+internal object ScheduleTransportEventFingerprint : Fingerprint(
+    classFingerprint = TransportSchedulerConstructorFingerprint,
     returnType = "V",
-    parameters = listOf(
-        "Lcom/google/android/datatransport/runtime/TransportContext;",
-        "Lcom/google/android/datatransport/runtime/EventInternal;",
-        "Lcom/google/android/datatransport/TransportScheduleCallback;",
-    ),
+    parameters = listOf("L", "L", "L"),
+    filters = listOf(methodCall(definingClass = "Ljava/util/concurrent/Executor;", name = "execute")),
 )

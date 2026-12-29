@@ -24,6 +24,6 @@ val disableTrackingPatch = patch(
     dependsOn(disableOtaUpdatesPatch, removePairipProtectionPatch)
 
     execute {
-        DefaultSchedulerScheduleFingerprint.method.returnEarly()
+        ScheduleTransportEventFingerprint.method.returnEarly()
     }
 }
