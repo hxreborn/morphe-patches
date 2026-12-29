@@ -52,6 +52,7 @@ import app.morphe.extension.shared.settings.BooleanSetting;
 
 import app.hxreborn.extension.bereal.PatchSettings;
 import app.hxreborn.extension.bereal.backup.MemoriesBackup;
+import app.hxreborn.extension.bereal.camera.NotificationCamera;
 import app.hxreborn.extension.bereal.camera.RetakeCount;
 import app.hxreborn.extension.bereal.download.DownloadFolder;
 import app.hxreborn.extension.bereal.download.FolderMenu;
@@ -231,6 +232,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
             addRetakeRow(cards.card(BeRealSection.POSTING));
         }
         addSwitch(cards, BeRealSection.POSTING, BeRealSwitch.LATE_FLAG);
+        if (NotificationCamera.isPatchIncluded()) {
+            addAlwaysOnRow(cards.card(BeRealSection.POSTING), "ic_camera", NotificationCamera.patchName(),
+                    NotificationCamera.patchDescription());
+        }
     }
 
     private void addFriendsRows(SectionCards<BeRealSection> cards) {

@@ -18,7 +18,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 private const val BEREAL_PACKAGE_PATH = "app/morphe/patches/bereal"
-private const val EXPECTED_FEATURE_PATCHES = 23
+private const val EXPECTED_FEATURE_PATCHES = 24
 
 internal class BasePatchTest {
     @Test
