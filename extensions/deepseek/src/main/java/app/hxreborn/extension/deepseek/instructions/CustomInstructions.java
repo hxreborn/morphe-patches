@@ -47,7 +47,7 @@ public final class CustomInstructions {
         if (prompt == null || parentMessageId != null || action != null) {
             return prompt;
         }
-        String instructions = PatchSettings.text(PatchSettings.CUSTOM_INSTRUCTIONS);
+        String instructions = saved();
         if (instructions.isEmpty()) {
             return prompt;
         }
