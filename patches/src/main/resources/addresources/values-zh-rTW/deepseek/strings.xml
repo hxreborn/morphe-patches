@@ -226,10 +226,6 @@
   <string name="hx_patch_description_custom_instructions">開新對話時帶入你的文字</string>
   <string name="hx_patch_name_lift_edit_and_regenerate_limits">解除編輯與重新生成限制</string>
   <string name="hx_patch_description_lift_edit_and_regenerate_limits">超過六個版本後仍可編輯和重新生成</string>
-  <string name="hx_patch_name_show_expert_and_vision_models">顯示專家與識圖模式</string>
-  <string name="hx_patch_description_show_expert_and_vision_models">在模型選單列出專家模式和識圖模式</string>
-  <string name="hx_patch_name_show_model_name_on_replies">在回覆上顯示模型名稱</string>
-  <string name="hx_patch_description_show_model_name_on_replies">在新回覆下方標出所用模型</string>
   <string name="hx_patch_name_lift_attachment_limits">解除附件限制</string>
   <string name="hx_patch_description_lift_attachment_limits">提高附件數量與大小上限</string>
   <string name="hx_deepseek_attachments_default">App 預設</string>
@@ -317,7 +313,6 @@
   <string name="hx_deepseek_section_summary_updates">封鎖應用程式更新提示</string>
   <string name="hx_patch_risk_lift_attachment_limits">這些限制由 DeepSeek 設定。它可能會拒收遠超過限制的檔案</string>
   <string name="hx_patch_risk_lift_edit_and_regenerate_limits">生成六次回覆後，重新生成會將你的問題以新版本重新傳送，不含你選擇的選項。到一定次數後，DeepSeek 仍可能會讓你停下</string>
-  <string name="hx_patch_risk_show_expert_and_vision_models">這些模型可能還沒有向你的帳號開放。DeepSeek 可能會再次關閉它們</string>
   <string name="hx_patch_risk_continue_paused_replies_automatically">自動替你按「繼續生成」，每則回覆最多五次。送出的請求會比平常多</string>
   <string name="hx_patch_risk_local_api">其他 App 可以透過你的帳號聊天。只把金鑰交給你信任的 App</string>
   <string name="hx_patch_risk_disable_root_checks">DeepSeek 會檢查手機是否已 Root。它仍可能認出已 Root 的手機</string>

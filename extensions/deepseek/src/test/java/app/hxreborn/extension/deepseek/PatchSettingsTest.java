@@ -551,21 +551,18 @@ public final class PatchSettingsTest {
 
         @Implementation
         protected static String metadata(String key, boolean description) {
-            return (List
-                .of(AppliedPatches.BACKGROUND_REPLIES, AppliedPatches.LIFT_EDIT_AND_REGENERATE_LIMITS,
-                        AppliedPatches.ANIMATED_REPLY_TEXT_WAVE, AppliedPatches.CHAT_WALLPAPER,
-                        AppliedPatches.SAVE_CHAT_AS_MARKDOWN, AppliedPatches.COPY_REPLY_REASONING,
-                        AppliedPatches.MESSAGE_DETAILS, AppliedPatches.SPIN_HOME_WHALE,
-                        AppliedPatches.DISABLE_ROOT_CHECKS, AppliedPatches.DISABLE_UPDATE_PROMPTS,
-                        AppliedPatches.DISABLE_TRACKING, AppliedPatches.KEEP_CHATS_OUT_OF_TRAINING,
-                        AppliedPatches.REMOVE_MODEL_SWITCH_SUGGESTIONS, AppliedPatches.SHOW_EXPERT_AND_VISION_MODELS,
-                        AppliedPatches.SHOW_MODEL_NAME_ON_REPLIES, AppliedPatches.LIFT_ATTACHMENT_LIMITS,
-                        AppliedPatches.THINKING_CODE_COPY,
-                        AppliedPatches.STANDARD_HOME_GREETING, AppliedPatches.REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS,
-                        AppliedPatches.AMOLED_THEME, AppliedPatches.CUSTOM_ACCENT_COLOR, AppliedPatches.AUTO_CONTINUE,
-                        AppliedPatches.LOGIN_SCREEN_PATCHES_BUTTON, AppliedPatches.ATTACH_LONG_PASTED_TEXT,
-                        AppliedPatches.COPY_REPLY_AS_MARKDOWN, AppliedPatches.SWIPE_TO_OPEN_SETTINGS,
-                        AppliedPatches.SWIPE_UP_FOR_NEW_CHAT, AppliedPatches.LOCAL_API)
+            return (List.of(AppliedPatches.BACKGROUND_REPLIES, AppliedPatches.LIFT_EDIT_AND_REGENERATE_LIMITS,
+                    AppliedPatches.ANIMATED_REPLY_TEXT_WAVE, AppliedPatches.CHAT_WALLPAPER,
+                    AppliedPatches.SAVE_CHAT_AS_MARKDOWN, AppliedPatches.COPY_REPLY_REASONING,
+                    AppliedPatches.MESSAGE_DETAILS, AppliedPatches.SPIN_HOME_WHALE, AppliedPatches.DISABLE_ROOT_CHECKS,
+                    AppliedPatches.DISABLE_UPDATE_PROMPTS, AppliedPatches.DISABLE_TRACKING,
+                    AppliedPatches.KEEP_CHATS_OUT_OF_TRAINING, AppliedPatches.REMOVE_MODEL_SWITCH_SUGGESTIONS,
+                    AppliedPatches.LIFT_ATTACHMENT_LIMITS, AppliedPatches.THINKING_CODE_COPY,
+                    AppliedPatches.STANDARD_HOME_GREETING, AppliedPatches.REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS,
+                    AppliedPatches.AMOLED_THEME, AppliedPatches.CUSTOM_ACCENT_COLOR, AppliedPatches.AUTO_CONTINUE,
+                    AppliedPatches.LOGIN_SCREEN_PATCHES_BUTTON, AppliedPatches.ATTACH_LONG_PASTED_TEXT,
+                    AppliedPatches.COPY_REPLY_AS_MARKDOWN, AppliedPatches.SWIPE_TO_OPEN_SETTINGS,
+                    AppliedPatches.SWIPE_UP_FOR_NEW_CHAT, AppliedPatches.LOCAL_API)
                 .contains(key)) ? key : null;
         }
 

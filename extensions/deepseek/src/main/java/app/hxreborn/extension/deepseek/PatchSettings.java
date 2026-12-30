@@ -123,10 +123,6 @@ public final class PatchSettings {
 
     public static final String LIFT_EDIT_AND_REGENERATE_LIMITS = "lift_edit_and_regenerate_limits";
 
-    public static final String SHOW_EXPERT_AND_VISION_MODELS = "show_expert_and_vision_models";
-
-    public static final String SHOW_MODEL_NAME_ON_REPLIES = "show_model_name_on_replies";
-
     public static final String ACCEPT_EVERY_FILE_TYPE = "accept_every_file_type";
 
     public static final String ATTACHMENT_COUNT = "attachment_count";
@@ -326,16 +322,6 @@ public final class PatchSettings {
 
     public static boolean swipeUpForNewChat() {
         return AppliedPatches.isApplied(AppliedPatches.SWIPE_UP_FOR_NEW_CHAT) && isEnabled(SWIPE_UP_FOR_NEW_CHAT);
-    }
-
-    public static boolean showExpertAndVisionModels() {
-        return AppliedPatches.isApplied(AppliedPatches.SHOW_EXPERT_AND_VISION_MODELS)
-                && isEnabled(SHOW_EXPERT_AND_VISION_MODELS);
-    }
-
-    public static boolean showModelNameOnReplies() {
-        return AppliedPatches.isApplied(AppliedPatches.SHOW_MODEL_NAME_ON_REPLIES)
-                && isEnabled(SHOW_MODEL_NAME_ON_REPLIES);
     }
 
     public static boolean acceptEveryFileType() {

@@ -21,7 +21,6 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.deepseek.misc.settings.MainActivityCreateFingerprint
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
-import app.morphe.patches.deepseek.shared.fieldAssignedFrom
 import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.deepseekThemeExtensionPatch
@@ -151,6 +150,14 @@ private fun Method.paletteArgument(constructorIndex: Int, argument: Int, expecte
     return register
 }
 
+private fun Method.colorFieldAssignedFrom(parameterIndex: Int): FieldReference {
+    val parameter = parameterRegisterNumber(parameterIndex)
+    return implementation!!.instructions.firstOrNull {
+        it.opcode == Opcode.IPUT_WIDE && (it as TwoRegisterInstruction).registerA == parameter
+    }?.getReference<FieldReference>()
+        ?: throw PatchException("${descriptor(this)} does not store palette color $parameterIndex")
+}
+
 private fun MutableMethod.hookColor(index: Int, register: Int, hook: String) = addInstructions(
     index,
     """
@@ -246,8 +253,8 @@ val amoledThemePatch: Patch = patch(
         val paletteInit = classDefBy(paletteConstructor.definingClass).methods.single {
             it.name == "<init>" && it.parameterTypes.size == PALETTE_CONSTRUCTOR_PARAMETER_COUNT
         }
-        val pageField = paletteInit.fieldAssignedFrom(SETTINGS_PAGE_ARGUMENT)
-        val cardField = paletteInit.fieldAssignedFrom(CARD_ARGUMENT)
+        val pageField = paletteInit.colorFieldAssignedFrom(SETTINGS_PAGE_ARGUMENT)
+        val cardField = paletteInit.colorFieldAssignedFrom(CARD_ARGUMENT)
         val loadIndex = builder.indexOfLastWriteOrNull(register, constructorIndex)
             ?: throw PatchException("Nothing loads the dark palette background before the palette constructor")
         val load = builder.getInstruction(loadIndex)

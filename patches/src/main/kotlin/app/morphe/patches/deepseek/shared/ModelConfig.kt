@@ -11,6 +11,8 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 import com.android.tools.smali.dexlib2.Opcode
 
+private const val PRESENT_FIELDS_MASK_PARAMETERS = 1
+
 internal object ModelConfigDescriptorFingerprint :
     SerialDescriptorFingerprint("com.deepseek.chat.settings.ModelConfig")
 
@@ -22,4 +24,4 @@ internal object ModelConfigDecoderFingerprint : Fingerprint(
 )
 
 internal fun modelConfigParameter(element: String) =
-    ModelConfigDescriptorFingerprint.decodedParameter(element)
+    PRESENT_FIELDS_MASK_PARAMETERS + ModelConfigDescriptorFingerprint.elementIndex(element)
