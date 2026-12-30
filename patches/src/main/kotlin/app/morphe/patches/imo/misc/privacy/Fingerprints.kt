@@ -136,3 +136,29 @@ internal object VideoPrivacyCheckFingerprint : Fingerprint(
         location = MatchAfterWithin(PRIVACY_CHECK_DISTANCE),
     ),
 )
+
+private const val FLAG_BRANCH_DISTANCE = 4
+private const val SECRET_CHAT_CHECK_DISTANCE = 6
+
+internal object NotificationPrivacyCheckFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(returnType = "Z", parameters = emptyList()),
+        opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, MatchAfterWithin(FLAG_BRANCH_DISTANCE)),
+        methodCall(
+            returnType = "Z",
+            parameters = emptyList(),
+            opcode = Opcode.INVOKE_STATIC,
+            location = MatchAfterImmediately(),
+        ),
+        opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, MatchAfterImmediately()),
+        fieldAccess(type = "$CHAT_IDENTITY;", opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            definingClass = CHAT_IDENTITY,
+            returnType = "Z",
+            parameters = listOf("Ljava/lang/String;"),
+            location = MatchAfterWithin(SECRET_CHAT_CHECK_DISTANCE),
+        ),
+    ),
+)
