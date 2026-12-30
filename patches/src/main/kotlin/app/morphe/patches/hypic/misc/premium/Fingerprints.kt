@@ -27,6 +27,13 @@ internal object AccountVipCheckFingerprint : Fingerprint(
     ),
 )
 
+internal object SubscriptionsEnabledFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Z",
+    parameters = emptyList(),
+    strings = listOf("subscribeEnable, getFunctionConfig:"),
+)
+
 internal object VipStateUpdateFingerprint : Fingerprint(
     strings = listOf("onVipStateChange pre:"),
     filters = listOf(
