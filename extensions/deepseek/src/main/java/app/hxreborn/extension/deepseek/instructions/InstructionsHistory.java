@@ -20,6 +20,12 @@
  */
 package app.hxreborn.extension.deepseek.instructions;
 
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
+import android.text.TextUtils;
+
 import app.hxreborn.extension.deepseek.PatchSettings;
 
 final class InstructionsHistory {
@@ -32,20 +38,13 @@ final class InstructionsHistory {
     }
 
     static String including(String... texts) {
-        StringBuilder history = new StringBuilder(PatchSettings.text(PatchSettings.CUSTOM_INSTRUCTIONS_HISTORY));
-        for (String text : texts) {
-            String entry = entry(text);
-            if (!text.isEmpty() && !contains(history.toString(), entry)) {
-                history.append((history.length() == 0) ? "" : ENTRY_SEPARATOR).append(entry);
-            }
-        }
-        return history.toString();
+        return TextUtils.join(ENTRY_SEPARATOR, entries(texts));
     }
 
     static int lengthAtStartOf(String message) {
         int longest = 0;
-        for (String entry : including(CustomInstructions.saved()).split(ENTRY_SEPARATOR)) {
-            int length = entry.isEmpty() ? 0 : Integer.parseInt(entry.substring(0, entry.indexOf(HASH_SEPARATOR)));
+        for (String entry : entries(CustomInstructions.saved())) {
+            int length = Integer.parseInt(entry.substring(0, entry.indexOf(HASH_SEPARATOR)));
             if (length > longest && endsAt(message, length) && entry.equals(entry(message.substring(0, length)))) {
                 longest = length;
             }
@@ -57,8 +56,16 @@ final class InstructionsHistory {
         return message.length() == length || message.startsWith(CustomInstructions.SEPARATOR, length);
     }
 
-    private static boolean contains(String history, String entry) {
-        return (ENTRY_SEPARATOR + history + ENTRY_SEPARATOR).contains(ENTRY_SEPARATOR + entry + ENTRY_SEPARATOR);
+    private static Set<String> entries(String... texts) {
+        String history = PatchSettings.text(PatchSettings.CUSTOM_INSTRUCTIONS_HISTORY);
+        Set<String> entries = new LinkedHashSet<>(List.of(history.split(ENTRY_SEPARATOR)));
+        entries.remove("");
+        for (String text : texts) {
+            if (!text.isEmpty()) {
+                entries.add(entry(text));
+            }
+        }
+        return entries;
     }
 
     private static String entry(String text) {

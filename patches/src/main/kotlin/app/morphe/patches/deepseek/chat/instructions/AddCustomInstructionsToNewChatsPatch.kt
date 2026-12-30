@@ -80,7 +80,7 @@ private fun addToNewChats() {
     constructor.addInstructions(
         promptStore,
         """
-            invoke-static { $prompt, $parentMessage, $action }, $CUSTOM_INSTRUCTIONS_CLASS->prefix(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)Ljava/lang/String;
+            invoke-static { $prompt, $parentMessage, $action }, $CUSTOM_INSTRUCTIONS_CLASS->prefix($STRING$INTEGER$STRING)$STRING
             move-result-object $prompt
         """,
     )
