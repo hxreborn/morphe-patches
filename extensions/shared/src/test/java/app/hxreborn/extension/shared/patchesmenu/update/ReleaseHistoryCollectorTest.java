@@ -219,7 +219,7 @@ public class ReleaseHistoryCollectorTest {
     @Test
     public void releaseWithAppNamesShowsEachAppOnlyItsOwnLine() throws IOException {
         for (String app : SIBLING_APPS) {
-            Assert.assertEquals(Collections.singletonList(app + " 2.0"), supportTexts("1.114.0-dev.1", app));
+            Assert.assertEquals(Collections.singletonList(supportText(app)), supportTexts("1.114.0-dev.1", app));
         }
     }
 
@@ -237,13 +237,14 @@ public class ReleaseHistoryCollectorTest {
 
     @Test
     public void releaseWithShortNamesShowsAVariantTheLinesOfItsBaseApp() throws IOException {
-        Assert.assertEquals(Arrays.asList("Proton Pass 2.0", "Proton Pass (F-Droid) 2.0"),
+        Assert.assertEquals(Arrays.asList(supportText("Proton Pass"), supportText("Proton Pass (F-Droid)")),
                 supportTexts("1.113.0", "Proton Pass (F-Droid)"));
-        Assert.assertEquals(Arrays.asList("Proton VPN 2.0", "Proton VPN (F-Droid) 2.0"),
+        Assert.assertEquals(Arrays.asList(supportText("Proton VPN"), supportText("Proton VPN (F-Droid)")),
                 supportTexts("1.113.0", "Proton VPN (F-Droid)"));
-        Assert.assertEquals(Arrays.asList("RedReader 2.0", "RedReader Alpha 2.0"),
+        Assert.assertEquals(Arrays.asList(supportText("RedReader"), supportText("RedReader Alpha")),
                 supportTexts("1.113.0", "RedReader Alpha"));
-        Assert.assertEquals(Arrays.asList("Pepper 2.0", "Pepper NL 2.0"), supportTexts("1.113.0", "Pepper NL"));
+        Assert.assertEquals(Arrays.asList(supportText("Pepper"), supportText("Pepper NL")),
+                supportTexts("1.113.0", "Pepper NL"));
     }
 
     @Test
@@ -287,13 +288,25 @@ public class ReleaseHistoryCollectorTest {
     private static List<String> supportTexts(String version, String app) throws IOException {
         StringBuilder text = new StringBuilder("## [" + version + "](x)\n\n### Updated App Support\n\n");
         for (String sibling : SIBLING_APPS) {
-            text.append("* **").append(sibling).append(":** add support for `2.0`\n");
+            text.append("* **")
+                .append(sibling)
+                .append(":** add support for `")
+                .append(siblingVersion(sibling))
+                .append("`\n");
         }
         List<String> texts = new ArrayList<>();
         for (ChangeEntry change : read(new TrackedStream(text.toString()), siblingScope(app)).get(0).changes) {
             texts.add(change.text);
         }
         return texts;
+    }
+
+    private static String supportText(String app) {
+        return "Add support for " + siblingVersion(app);
+    }
+
+    private static String siblingVersion(String app) {
+        return "2." + Arrays.asList(SIBLING_APPS).indexOf(app);
     }
 
     private static CheckScope siblingScope(String app) {

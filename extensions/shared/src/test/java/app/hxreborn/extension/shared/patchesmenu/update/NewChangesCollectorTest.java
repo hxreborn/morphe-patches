@@ -90,13 +90,13 @@ public class NewChangesCollectorTest {
     }
 
     @Test
-    public void realExcerptTurnsSupportLinesIntoAppAndVersion() throws IOException {
+    public void realExcerptShowsSupportLinesAsSentences() throws IOException {
         List<ChangeEntry> changes = readExcerpt("1.93.0", "1.94.0", checkScope("Albo"));
 
         Assert.assertEquals(1, changes.size());
         Assert.assertEquals(ChangeType.BUMP, changes.get(0).type);
         Assert.assertNull(changes.get(0).scope);
-        Assert.assertEquals("Albo 1.28.2", changes.get(0).text);
+        Assert.assertEquals("Add support for 1.28.2", changes.get(0).text);
     }
 
     @Test
@@ -104,7 +104,7 @@ public class NewChangesCollectorTest {
         List<ChangeEntry> changes = readExcerpt("1.93.0", "1.94.0", checkScope("LingoDeer"));
 
         Assert.assertNull(changes.get(0).scope);
-        Assert.assertEquals("LingoDeer 2.99.426", changes.get(0).text);
+        Assert.assertEquals("Add support for 2.99.426", changes.get(0).text);
     }
 
     @Test

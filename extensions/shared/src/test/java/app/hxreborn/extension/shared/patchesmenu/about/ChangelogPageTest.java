@@ -72,12 +72,12 @@ public final class ChangelogPageTest {
                     Arrays.asList(
                             new ChangeEntry(ChangeType.NEW, "Floating navigation bar", "Add a glass search bar", null),
                             new ChangeEntry(ChangeType.FIX, "Patches menu", "Fade the scroll edges", null))),
-            new ChangelogRelease("1.94.0", "2026-12-01", false,
-                    Collections.singletonList(new ChangeEntry(ChangeType.BUMP, null, "Pepper 8.22.05", null))));
+            new ChangelogRelease("1.94.0", "2026-12-01", false, Collections
+                .singletonList(new ChangeEntry(ChangeType.BUMP, null, "Add support for 8.22.05", null))));
 
     private static final List<String> ENGLISH_TEXTS = Arrays.asList("1.95.0 (2026-12-02)", "Installed", "Fix",
             "Patches menu", "Fade the scroll edges", "New", "Floating navigation bar", "Add a glass search bar",
-            "1.94.0 (2026-12-01)", "Bump", "Pepper 8.22.05", ChangelogPage.FOOTER);
+            "1.94.0 (2026-12-01)", "Bump", "Add support for 8.22.05", ChangelogPage.FOOTER);
 
     private static final int PAGE_WIDTH_PX = 1000;
 
@@ -173,13 +173,14 @@ public final class ChangelogPageTest {
         Assertions.assertThat(AboutFixtures.visibleTexts(page))
             .containsExactly("1.95.0 (2026-12-02)", "Installed", "Fix", "Patches menu", "Fade the scroll edges", "New",
                     "Floating navigation bar", "Add a glass search bar", "1.94.0 (2026-12-01)", "Bump",
-                    "Pepper 8.22.05", ChangelogPage.FOOTER);
+                    "Add support for 8.22.05", ChangelogPage.FOOTER);
     }
 
     @Test
     public void entriesAreOrderedFixNewBumpKeepingOrderWithinATypeAndEachKeepsItsChip() {
         ChangelogPage page = page();
-        List<ChangeEntry> changes = Arrays.asList(new ChangeEntry(ChangeType.BUMP, null, "Pepper 8.23.01", null),
+        List<ChangeEntry> changes = Arrays.asList(
+                new ChangeEntry(ChangeType.BUMP, null, "Add support for 8.23.01", null),
                 new ChangeEntry(ChangeType.NEW, "Menu", "First new", null),
                 new ChangeEntry(ChangeType.FIX, "Menu", "First fix", null),
                 new ChangeEntry(ChangeType.NEW, "Menu", "Second new", null),
@@ -189,7 +190,7 @@ public final class ChangelogPageTest {
 
         Assertions.assertThat(AboutFixtures.visibleTexts(page))
             .containsExactly("1.96.0", "Fix", "Menu", "First fix", "Fix", "Menu", "Second fix", "New", "Menu",
-                    "First new", "New", "Menu", "Second new", "Bump", "Pepper 8.23.01", ChangelogPage.FOOTER);
+                    "First new", "New", "Menu", "Second new", "Bump", "Add support for 8.23.01", ChangelogPage.FOOTER);
     }
 
     @Test
@@ -226,9 +227,9 @@ public final class ChangelogPageTest {
     public void entryWithoutAScopeShowsOnlyTheText() {
         ChangelogPage page = page();
         page.show(loaded(Collections.singletonList(new ChangelogRelease("1.96.0", null, false,
-                Collections.singletonList(new ChangeEntry(ChangeType.BUMP, null, "Pepper 8.23.01", null))))));
+                Collections.singletonList(new ChangeEntry(ChangeType.BUMP, null, "Add support for 8.23.01", null))))));
 
-        ViewGroup block = (ViewGroup) AboutFixtures.findText(page, "Pepper 8.23.01").getParent();
+        ViewGroup block = (ViewGroup) AboutFixtures.findText(page, "Add support for 8.23.01").getParent();
 
         Assertions.assertThat(block.getChildCount()).isEqualTo(1);
     }
@@ -399,11 +400,12 @@ public final class ChangelogPageTest {
         Assertions.assertThat(AboutFixtures.visibleTexts(page))
             .containsExactly("1.95.0 (2026-12-02)", "Installed", "Fix", PATCHES_MENU_IN_RUSSIAN,
                     "ru Fade the scroll edges", "New", "Floating navigation bar", "ru Add a glass search bar",
-                    "1.94.0 (2026-12-01)", "Bump", "Pepper 8.22.05", ChangelogPage.FOOTER);
+                    "1.94.0 (2026-12-01)", "Bump", "ru Add support for 8.22.05", ChangelogPage.FOOTER);
         Assertions.assertThat(translateButton(page).getContentDescription()).isEqualTo(TranslateControl.SHOW_ORIGINAL);
         Assertions.assertThat(showsIndicator(page)).isFalse();
         Assertions.assertThat(this.russian.requests)
-            .containsExactly(Arrays.asList("Add a glass search bar", "Fade the scroll edges"));
+            .containsExactly(
+                    Arrays.asList("Add a glass search bar", "Fade the scroll edges", "Add support for 8.22.05"));
         Assertions.assertThat(MenuLanguage.translatesChangelog(this.activity)).isTrue();
         idle(EntryTranslation.INDICATOR_DELAY_MS);
         Assertions.assertThat(showsIndicator(page)).isFalse();
@@ -511,7 +513,8 @@ public final class ChangelogPageTest {
         Assertions.assertThat(translateButton(page).getContentDescription()).isEqualTo(TranslateControl.TRANSLATE);
         this.russian.deliverNextAnswer();
         Assertions.assertThat(this.russian.requests)
-            .containsExactly(Arrays.asList("Add a glass search bar", "Fade the scroll edges"),
+            .containsExactly(
+                    Arrays.asList("Add a glass search bar", "Fade the scroll edges", "Add support for 8.22.05"),
                     Collections.singletonList("Keep the scroll position"));
         Assertions.assertThat(AboutFixtures.visibleTexts(page))
             .contains("ru Keep the scroll position", "ru Fade the scroll edges");
@@ -731,7 +734,7 @@ public final class ChangelogPageTest {
     }
 
     @Test
-    public void pageWithoutEntriesToTranslateGetsNoTranslateButton() {
+    public void pageGetsATranslateButtonOnlyOnceItHasEntries() {
         MenuLanguage.setTranslatesChangelog(this.activity, true);
         AboutContent content = content(true);
         ChangelogPage page = new ChangelogPage(content, content.check, this.russian.translation);
@@ -742,11 +745,11 @@ public final class ChangelogPageTest {
         Assertions.assertThat(action.getVisibility()).isEqualTo(View.GONE);
         page.show(loaded(Collections.<ChangelogRelease>emptyList()));
         Assertions.assertThat(action.getVisibility()).isEqualTo(View.GONE);
+        Assertions.assertThat(this.russian.requests).isEmpty();
         page.show(loaded(Collections.singletonList(RELEASES.get(1))));
 
-        Assertions.assertThat(action.getVisibility()).isEqualTo(View.GONE);
-        Assertions.assertThat(AboutFixtures.visibleTexts(page)).contains("Pepper 8.22.05");
-        Assertions.assertThat(this.russian.requests).isEmpty();
+        Assertions.assertThat(action.getVisibility()).isEqualTo(View.VISIBLE);
+        Assertions.assertThat(AboutFixtures.visibleTexts(page)).contains("ru Add support for 8.22.05");
     }
 
     @Test

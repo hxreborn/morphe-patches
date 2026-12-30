@@ -72,7 +72,7 @@ public final class ScopeMatcherTest {
         ChangeEntry entry = ScopeMatcher.match("**Mail:** add support for `2.0.1`", ChangeType.BUMP, SHA, checkScope());
 
         Assert.assertNull(entry.scope);
-        Assert.assertEquals("Mail 2.0.1", entry.text);
+        Assert.assertEquals("Add support for 2.0.1", entry.text);
     }
 
     @Test
@@ -120,7 +120,7 @@ public final class ScopeMatcherTest {
         ChangeEntry entry = ScopeMatcher.match("**Proton Mail:** add support for `7.12.4` and `7.12.11`",
                 ChangeType.BUMP, SHA, checkScope);
 
-        Assert.assertEquals("Proton Mail 7.12.4 and 7.12.11", entry.text);
+        Assert.assertEquals("Add support for 7.12.4 and 7.12.11", entry.text);
     }
 
     @Test
@@ -131,16 +131,27 @@ public final class ScopeMatcherTest {
         ChangeEntry entry = ScopeMatcher.match("**DWG FastView:** add support for 5.19.4, 5.20.0 and 5.21.0",
                 ChangeType.BUMP, SHA, checkScope);
 
-        Assert.assertEquals("DWG FastView 5.19.4, 5.20.0 and 5.21.0", entry.text);
+        Assert.assertEquals("Add support for 5.19.4, 5.20.0 and 5.21.0", entry.text);
     }
 
     @Test
-    public void supportLineShortensOnlyAroundAVersion() {
+    public void supportLineIsShownAsWrittenWithoutCodeMarks() {
         Assert.assertEquals("Add support for the F-Droid build of 1.43.0",
                 supportText("add support for the F-Droid build of `1.43.0`"));
-        Assert.assertEquals("Mail Android V1.79.5", supportText("add support for `Android V1.79.5`"));
-        Assert.assertEquals("Mail v7.11.1-Build-1-gms-release",
+        Assert.assertEquals("Add support for Android V1.79.5", supportText("add support for `Android V1.79.5`"));
+        Assert.assertEquals("Add support for v7.11.1-Build-1-gms-release",
                 supportText("add support for `v7.11.1-Build-1-gms-release`"));
+        Assert.assertEquals("Add experimental support for 2.3", supportText("add experimental support for `2.3`"));
+        Assert.assertEquals("Add support for 2.1.3 build 158", supportText("add support for `2.1.3` build 158"));
+    }
+
+    @Test
+    public void familySupportLineDoesNotNameTheFamily() {
+        ChangeEntry entry = ScopeMatcher.match("**Proton:** add support for `5.20.39.0` and `5.20.57.0`",
+                ChangeType.BUMP, SHA, protonScope("Proton VPN", "Known patch"));
+
+        Assert.assertNull(entry.scope);
+        Assert.assertEquals("Add support for 5.20.39.0 and 5.20.57.0", entry.text);
     }
 
     private static String supportText(String text) {
