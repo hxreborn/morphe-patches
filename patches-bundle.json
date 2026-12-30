@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T08:34:23",
-  "description": "## [1.118.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.6...v1.118.0-dev.7) (2026-12-30)\n\n### Bug Fixes\n\n* **DeepSeek, DSeek:** Custom instructions: show only question in edit box ([9c39b2d](https://github.com/hxreborn/morphe-patches/commit/9c39b2da78700163a68867f061168a6f10fc5b02))\n* **DeepSeek, DSeek:** Lift edit and regenerate limits: show notice only once ([a349694](https://github.com/hxreborn/morphe-patches/commit/a349694a9577114dc3edafd3b43eea7d27518a79))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.118.0-dev.7/patches-1.118.0-dev.7.mpp",
+  "created_at": "2026-12-30T09:24:23",
+  "description": "## [1.118.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.7...v1.118.0-dev.8) (2026-12-30)\n\n### Bug Fixes\n\n* **MovieBox, MovieBox TV:** remember updated website headers ([d96953b](https://github.com/hxreborn/morphe-patches/commit/d96953bed9f3353eb9de2b8812f21641cb99faa4))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.118.0-dev.8/patches-1.118.0-dev.8.mpp",
   "signature_download_url": "",
-  "version": "1.118.0-dev.7"
+  "version": "1.118.0-dev.8"
 }
