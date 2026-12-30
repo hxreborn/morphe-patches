@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.118.0-dev.6** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1008 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.118.0-dev.7** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1008 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1195,7 +1195,7 @@
 | <a id="deepseek-custom-accent-color"></a>**Custom accent color** | Replaces the stock blue on buttons and chips with a preset color you pick, in light and dark mode. |
 | <a id="deepseek-custom-assistant-avatar"></a>**Custom assistant avatar** | Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose and remove the picture. Off keeps the stock look. |
 | <a id="deepseek-custom-home-greeting"></a>**Custom home greeting** | Replaces the greeting on the empty chat home with your own text. Keeps the stock greeting while the text is empty. |
-| <a id="deepseek-custom-instructions"></a>**Custom instructions** | Adds your text before the first message of each new chat. It shows in that message. Sends the stock message while the text is empty. |
+| <a id="deepseek-custom-instructions"></a>**Custom instructions** | Adds your text before the first message of each new chat. It shows in that message, but not in the edit box. Sends the stock message while the text is empty. |
 | <a id="deepseek-custom-user-message-color"></a>**Custom user message color** | Recolors the bubble behind your own messages, the fade on long messages and the font size preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble. |
 | <a id="deepseek-disable-root-checks"></a>**Disable root checks** | Reports no su, Magisk or root traces to the device check SDK. The native checks are off whatever the menu switch says. |
 | <a id="deepseek-disable-tracking"></a>**Disable tracking** | Stops DeepSeek from starting its AppLog and APMPlus analytics and from uploading its own telemetry batches. |
@@ -1314,7 +1314,7 @@
 | <a id="dseek-custom-accent-color"></a>**Custom accent color** | Replaces the stock blue on buttons and chips with a preset color you pick, in light and dark mode. |
 | <a id="dseek-custom-assistant-avatar"></a>**Custom assistant avatar** | Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose and remove the picture. Off keeps the stock look. |
 | <a id="dseek-custom-home-greeting"></a>**Custom home greeting** | Replaces the greeting on the empty chat home with your own text. Keeps the stock greeting while the text is empty. |
-| <a id="dseek-custom-instructions"></a>**Custom instructions** | Adds your text before the first message of each new chat. It shows in that message. Sends the stock message while the text is empty. |
+| <a id="dseek-custom-instructions"></a>**Custom instructions** | Adds your text before the first message of each new chat. It shows in that message, but not in the edit box. Sends the stock message while the text is empty. |
 | <a id="dseek-custom-user-message-color"></a>**Custom user message color** | Recolors the bubble behind your own messages, the fade on long messages and the font size preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble. |
 | <a id="dseek-disable-root-checks"></a>**Disable root checks** | Reports no su, Magisk or root traces to the device check SDK. The native checks are off whatever the menu switch says. |
 | <a id="dseek-disable-tracking"></a>**Disable tracking** | Stops DeepSeek from starting its AppLog and APMPlus analytics and from uploading its own telemetry batches. |

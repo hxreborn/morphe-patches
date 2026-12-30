@@ -1,3 +1,10 @@
+## [1.118.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.6...v1.118.0-dev.7) (2026-12-30)
+
+### Bug Fixes
+
+* **DeepSeek, DSeek:** Custom instructions: show only question in edit box ([9c39b2d](https://github.com/hxreborn/morphe-patches/commit/9c39b2da78700163a68867f061168a6f10fc5b02))
+* **DeepSeek, DSeek:** Lift edit and regenerate limits: show notice only once ([a349694](https://github.com/hxreborn/morphe-patches/commit/a349694a9577114dc3edafd3b43eea7d27518a79))
+
 ## [1.118.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.5...v1.118.0-dev.6) (2026-12-30)
 
 ### Bug Fixes
