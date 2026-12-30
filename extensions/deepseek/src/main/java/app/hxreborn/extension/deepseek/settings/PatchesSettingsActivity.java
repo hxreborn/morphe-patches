@@ -372,7 +372,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     @Override
     protected SettingsStyle createStyle() {
-        this.style = new SettingsStyle(this);
+        this.style = SettingsStyle.forSettingsPages(this);
         return this.style;
     }
 

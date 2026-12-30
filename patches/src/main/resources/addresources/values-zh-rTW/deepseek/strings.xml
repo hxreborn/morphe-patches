@@ -21,7 +21,7 @@
   <string name="hx_patch_description_custom_home_greeting">首頁問候語改成你自己的文字</string>
   <string name="hx_deepseek_section_appearance">外觀</string>
   <string name="hx_patch_name_amoled_dark_theme">AMOLED 純黑主題</string>
-  <string name="hx_patch_description_amoled_dark_theme">深色模式的對話畫面改為純黑</string>
+  <string name="hx_patch_description_amoled_dark_theme">深色模式的對話與設定畫面改為純黑</string>
   <string name="hx_patch_name_show_copy_button_on_code_in_reasoning">思考過程顯示程式碼複製鈕</string>
   <string name="hx_patch_description_show_copy_button_on_code_in_reasoning">在思考過程的程式碼區塊加上複製按鈕</string>
   <string name="hx_patch_name_show_standard_home_greeting">首頁固定問候語</string>

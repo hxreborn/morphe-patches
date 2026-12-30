@@ -31,11 +31,25 @@ public final class AmoledTheme {
 
     private static final long COMPOSE_BLACK = 0xFF00000000000000L;
 
+    private static final long SETTINGS_PAGE = 0xFF1E1E1E00000000L;
+
+    private static final long SETTINGS_CARD = 0xFF29292900000000L;
+
+    private static final long BLACK_PAGE_CARD = 0xFF1E1E1E00000000L;
+
     private AmoledTheme() {
     }
 
     public static long background(long color) {
         return PatchSettings.amoledTheme() ? COMPOSE_BLACK : color;
+    }
+
+    public static long settingsPage(long color) {
+        return (color == SETTINGS_PAGE && PatchSettings.amoledTheme()) ? COMPOSE_BLACK : color;
+    }
+
+    public static long settingsCard(long color) {
+        return (color == SETTINGS_CARD && PatchSettings.amoledTheme()) ? BLACK_PAGE_CARD : color;
     }
 
     public static void selectLaunchScreen(Activity activity) {

@@ -21,7 +21,7 @@
   <string name="hx_patch_description_custom_home_greeting">Shows your own text as the home greeting</string>
   <string name="hx_deepseek_section_appearance">Appearance</string>
   <string name="hx_patch_name_amoled_dark_theme">AMOLED dark theme</string>
-  <string name="hx_patch_description_amoled_dark_theme">Makes dark chat pages pure black</string>
+  <string name="hx_patch_description_amoled_dark_theme">Makes dark chat and Settings pages pure black</string>
   <string name="hx_patch_name_show_copy_button_on_code_in_reasoning">Show copy button on code in reasoning</string>
   <string name="hx_patch_description_show_copy_button_on_code_in_reasoning">Adds Copy buttons to code in reasoning</string>
   <string name="hx_patch_name_show_standard_home_greeting">Show standard home greeting</string>

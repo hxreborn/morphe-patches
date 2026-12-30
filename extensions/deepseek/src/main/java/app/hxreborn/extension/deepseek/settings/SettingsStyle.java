@@ -33,6 +33,10 @@ public final class SettingsStyle extends app.hxreborn.extension.shared.patchesme
                 palette.primaryText, palette.secondaryText, palette.accent);
     }
 
+    static SettingsStyle forSettingsPages(Context context) {
+        return new SettingsStyle(context, MenuPalette.readForSettingsPages(context));
+    }
+
     @Override
     protected int backIconResource() {
         return iconResource("hx_deepseek_ic_arrow_back");

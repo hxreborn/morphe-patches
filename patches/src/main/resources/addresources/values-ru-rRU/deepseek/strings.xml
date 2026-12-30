@@ -21,7 +21,7 @@
   <string name="hx_patch_description_custom_home_greeting">Показывает ваш текст вместо стандартного приветствия</string>
   <string name="hx_deepseek_section_appearance">Внешний вид</string>
   <string name="hx_patch_name_amoled_dark_theme">AMOLED-тема</string>
-  <string name="hx_patch_description_amoled_dark_theme">Делает фон чатов в тёмной теме чисто чёрным</string>
+  <string name="hx_patch_description_amoled_dark_theme">Делает фон чатов и настроек в тёмной теме чисто чёрным</string>
   <string name="hx_patch_name_show_copy_button_on_code_in_reasoning">Кнопка копирования кода в размышлениях</string>
   <string name="hx_patch_description_show_copy_button_on_code_in_reasoning">Добавляет кнопку «Копировать» к блокам кода в размышлениях</string>
   <string name="hx_patch_name_show_standard_home_greeting">Стандартное приветствие на главном экране</string>
