@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T12:29:23",
-  "description": "## [1.118.0-dev.11](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.10...v1.118.0-dev.11) (2026-12-30)\n\n### Bug Fixes\n\n* **MovieBox:** find taller files for 480p series ([c47d693](https://github.com/hxreborn/morphe-patches/commit/c47d6936888289b11d1f24f9efa88579c6e8323b))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.118.0-dev.11/patches-1.118.0-dev.11.mpp",
+  "created_at": "2026-12-30T13:57:30",
+  "description": "## [1.118.0-dev.12](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.11...v1.118.0-dev.12) (2026-12-30)\n\n### New Features\n\n* **DeepSeek, DSeek:** AMOLED dark theme: turn Settings pages black ([716a274](https://github.com/hxreborn/morphe-patches/commit/716a27475d23f5ae58dbb2c6e9d74fa9258535b6))\n* **DeepSeek, DSeek:** show model name under each new reply ([1a597a8](https://github.com/hxreborn/morphe-patches/commit/1a597a8b5770a914f89ee6f083136fcd02a921c2))\n* **TradingView - Unlock chart features:** add custom minutes and hours ([40fc882](https://github.com/hxreborn/morphe-patches/commit/40fc882e961eb3abd52f39eee6d7b567e7d392a5))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.118.0-dev.12/patches-1.118.0-dev.12.mpp",
   "signature_download_url": "",
-  "version": "1.118.0-dev.11"
+  "version": "1.118.0-dev.12"
 }
