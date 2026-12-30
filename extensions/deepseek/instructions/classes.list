@@ -1,4 +1,5 @@
 app/hxreborn/extension/deepseek/instructions/CustomInstructions
 app/hxreborn/extension/deepseek/instructions/InstructionsDialog
+app/hxreborn/extension/deepseek/instructions/InstructionsHistory
 app/hxreborn/extension/deepseek/instructions/InstructionsLength
 app/hxreborn/extension/deepseek/instructions/InstructionsRow

@@ -63,6 +63,8 @@ public final class PatchSettings {
 
     public static final String CUSTOM_INSTRUCTIONS = "custom_instructions";
 
+    public static final String CUSTOM_INSTRUCTIONS_HISTORY = "custom_instructions_history";
+
     public static final String AMOLED_THEME = "amoled_theme";
 
     public static final String CACHE_CLEANUP_DAYS = "cache_cleanup_days";
@@ -154,7 +156,7 @@ public final class PatchSettings {
     private static final String PERSONAL_FILES_DIRECTORY = "hx_deepseek_accounts";
 
     private static final List<String> KEPT_AFTER_RESET = Arrays.asList(PERSONAL_SETTINGS_OWNER, PERSONAL_FILES_FOLDER,
-            LOCAL_API_KEY, LOCAL_API_OWNED_SESSIONS);
+            LOCAL_API_KEY, LOCAL_API_OWNED_SESSIONS, CUSTOM_INSTRUCTIONS_HISTORY);
 
     private static final Set<String> OFF_BY_DEFAULT = Collections
         .unmodifiableSet(new HashSet<>(Arrays.asList(SPIN_HOME_WHALE, TEXT_WAVE, BACKGROUND_REPLIES)));

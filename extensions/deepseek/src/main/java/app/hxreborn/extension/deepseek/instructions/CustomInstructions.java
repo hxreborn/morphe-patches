@@ -32,15 +32,27 @@ import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 @SuppressWarnings("unused")
 public final class CustomInstructions {
 
+    static final String SEPARATOR = "\n\n";
+
     private static final int MESSAGE_RESERVE_TOKENS = 4000;
 
     private static final int MAX_TOKENS = TokenEstimate.FIRST_MESSAGE_MAX_TOKENS - MESSAGE_RESERVE_TOKENS;
 
     private static final int SUMMARY_MAX_CHARACTERS = 200;
 
-    private static final String SEPARATOR = "\n\n";
-
     private CustomInstructions() {
+    }
+
+    public static String withoutInstructions(String question, Integer parentMessageId) {
+        if (question == null || parentMessageId != null) {
+            return question;
+        }
+        int length = InstructionsHistory.lengthAtStartOf(question);
+        return (length == 0) ? question : question.substring(Math.min(question.length(), length + SEPARATOR.length()));
+    }
+
+    public static String prefixEdited(Integer parentMessageId, String prompt) {
+        return prefix(prompt, parentMessageId, null);
     }
 
     public static String prefix(String prompt, Integer parentMessageId, String action) {
@@ -48,7 +60,7 @@ public final class CustomInstructions {
             return prompt;
         }
         String instructions = saved();
-        if (instructions.isEmpty() || prompt.startsWith(instructions)) {
+        if (instructions.isEmpty() || InstructionsHistory.lengthAtStartOf(prompt) > 0) {
             return prompt;
         }
         String message = instructions + SEPARATOR + prompt;
@@ -65,7 +77,9 @@ public final class CustomInstructions {
 
     static boolean save(String typed) {
         String previous = saved();
-        if (PatchSettings.setText(PatchSettings.CUSTOM_INSTRUCTIONS, typed.trim())) {
+        String instructions = typed.trim();
+        if (PatchSettings.setTexts(PatchSettings.CUSTOM_INSTRUCTIONS, instructions,
+                PatchSettings.CUSTOM_INSTRUCTIONS_HISTORY, InstructionsHistory.including(previous, instructions))) {
             return true;
         }
         PatchSettings.setText(PatchSettings.CUSTOM_INSTRUCTIONS, previous);
