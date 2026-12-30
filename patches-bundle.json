@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T09:24:23",
-  "description": "## [1.118.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.7...v1.118.0-dev.8) (2026-12-30)\n\n### Bug Fixes\n\n* **MovieBox, MovieBox TV:** remember updated website headers ([d96953b](https://github.com/hxreborn/morphe-patches/commit/d96953bed9f3353eb9de2b8812f21641cb99faa4))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.118.0-dev.8/patches-1.118.0-dev.8.mpp",
+  "created_at": "2026-12-30T09:39:27",
+  "description": "## [1.118.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.8...v1.118.0-dev.9) (2026-12-30)\n\n### New Features\n\n* **imo, imo HD:** add Show Privacy Chat in notifications patch ([e8028b1](https://github.com/hxreborn/morphe-patches/commit/e8028b119c0603351f82ee52b6df4f927cc6ff99))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.118.0-dev.9/patches-1.118.0-dev.9.mpp",
   "signature_download_url": "",
-  "version": "1.118.0-dev.8"
+  "version": "1.118.0-dev.9"
 }
