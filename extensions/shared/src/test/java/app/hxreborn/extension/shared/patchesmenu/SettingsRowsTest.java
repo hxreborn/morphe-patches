@@ -31,7 +31,6 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;

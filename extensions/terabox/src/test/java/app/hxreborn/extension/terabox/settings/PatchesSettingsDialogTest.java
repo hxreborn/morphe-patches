@@ -131,6 +131,7 @@ public final class PatchesSettingsDialogTest {
         Assert.assertFalse(texts.contains("Videos"));
         Assert.assertFalse(texts.contains("Backup"));
         Assert.assertFalse(texts.contains("Files"));
+        Assert.assertFalse(texts.contains(AppliedPatches.HIDE_REMINDERS));
         Assert.assertFalse(texts.contains("Ads"));
     }
 
@@ -139,7 +140,7 @@ public final class PatchesSettingsDialogTest {
     public void groupsSwitchesUnderSectionsNamedAfterWhereTheyShow() {
         List<String> texts = shownTexts();
         Assert.assertFalse(texts.contains("Patches"));
-        assertInOrder(texts, "Navigation", "Home", "Backup", "Files", "Videos", "Ads");
+        assertInOrder(texts, "Navigation", "Home", "Backup", "Files", "Videos", AppliedPatches.HIDE_REMINDERS, "Ads");
         assertInOrder(sectionTexts("Home"), AppliedPatches.HIDE_HOME_SHORTCUTS, AppliedPatches.HIDE_HOME_FEED,
                 AppliedPatches.REMOVE_RECENT_PANEL);
         assertInOrder(sectionTexts("Backup"), AppliedPatches.SHOW_BACKUP_COUNT,
@@ -263,6 +264,15 @@ public final class PatchesSettingsDialogTest {
         showSection("Backup");
         clickText(AppliedPatches.HIDE_PENDING_BACKUP_CARD);
         Assert.assertFalse(PatchSettings.isPendingBackupCardHidden());
+        Assert.assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
+    }
+
+    @Test
+    @Config(shadows = EveryPatchApplied.class)
+    public void showsRemindersWithoutRestartDialog() {
+        showDialog();
+        clickText(AppliedPatches.HIDE_REMINDERS);
+        Assert.assertFalse(PatchSettings.areRemindersHidden());
         Assert.assertFalse(ViewTexts.latestDialogTexts().contains("Restart required"));
     }
 

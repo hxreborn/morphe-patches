@@ -31,6 +31,10 @@ enum OutlookSwitch implements PatchSwitch {
             PatchIcons.UNREAD, RestartPolicy.LIVE,
             "Opening a message, or flagging or moving it from the reading pane, leaves it unread"),
 
+    KEEP_NOTIFICATIONS_DISMISSED(OutlookSection.MAIL, AppliedPatches.KEEP_NOTIFICATIONS_DISMISSED,
+            PatchSettings.KEEP_NOTIFICATIONS_DISMISSED, PatchIcons.NOTIFICATIONS, RestartPolicy.LIVE,
+            "A mail notification you swipe away doesn't come back when Outlook syncs again"),
+
     MOVE_ACTION_BUTTONS_TO_TOP(OutlookSection.MAIL, AppliedPatches.MOVE_ACTION_BUTTONS_TO_TOP,
             PatchSettings.MOVE_ACTION_BUTTONS_TO_TOP, PatchIcons.ACTION_BUTTONS, RestartPolicy.REQUIRED,
             "Shows Delete, Archive and the other buttons at the top when reading or selecting emails"),

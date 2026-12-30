@@ -29,6 +29,7 @@ import android.view.View;
 import app.hxreborn.extension.proton.settings.AppSettings;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.SettingsScreen;
+import app.hxreborn.extension.protonmail.composer.ComposerTextSize;
 import app.hxreborn.extension.protonmail.conversation.EntireMessage;
 import app.hxreborn.extension.protonmail.conversation.MessageOrder;
 import app.hxreborn.extension.protonmail.layout.MailListParts;
@@ -79,6 +80,10 @@ public final class MailSettings implements AppSettings {
         return false;
     }
 
+    public static boolean composerTextSize() {
+        return false;
+    }
+
     public static boolean chooseLauncherIcon() {
         return false;
     }
@@ -123,6 +128,10 @@ public final class MailSettings implements AppSettings {
         return null;
     }
 
+    public static String composerTextSizeName() {
+        return null;
+    }
+
     public static String chooseLauncherIconName() {
         return null;
     }
@@ -159,6 +168,12 @@ public final class MailSettings implements AppSettings {
                     "Opens long messages in full", EntireMessage.isShown(),
                     screen.setting(EntireMessage.KEY, RestartPolicy.LIVE, EntireMessage::isShown),
                     EntireMessage::setShown));
+        }
+        if (composerTextSize()) {
+            rows.add(screen.patchSwitchRow(PatchesIcons.FORMAT_SIZE, composerTextSizeName(),
+                    "Joined lines take the size of the line above", ComposerTextSize.isKept(),
+                    screen.setting(ComposerTextSize.KEY, RestartPolicy.LIVE, ComposerTextSize::isKept),
+                    ComposerTextSize::setKept));
         }
     }
 
@@ -236,6 +251,9 @@ public final class MailSettings implements AppSettings {
         }
         if (entireMessage()) {
             icons.put(entireMessageName(), PatchesIcons.UNFOLD_MORE);
+        }
+        if (composerTextSize()) {
+            icons.put(composerTextSizeName(), PatchesIcons.FORMAT_SIZE);
         }
         if (chooseLauncherIcon()) {
             icons.put(chooseLauncherIconName(), PatchesIcons.APPS);

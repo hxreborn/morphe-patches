@@ -24,7 +24,7 @@ import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-final class CappedInputStream extends FilterInputStream {
+public final class CappedInputStream extends FilterInputStream {
 
     private final long limitBytes;
 
@@ -34,7 +34,7 @@ final class CappedInputStream extends FilterInputStream {
 
     private long readBytes;
 
-    CappedInputStream(InputStream source, long limitBytes, CheckClock clock, long deadlineElapsedMs) {
+    public CappedInputStream(InputStream source, long limitBytes, CheckClock clock, long deadlineElapsedMs) {
         super(source);
         this.limitBytes = limitBytes;
         this.clock = clock;

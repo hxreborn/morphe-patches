@@ -57,6 +57,10 @@
   <string name="hx_menu_all_releases">到 GitHub 查看所有版本</string>
   <string name="hx_menu_installed">已安裝</string>
   <string name="hx_menu_open_commit">在 GitHub 開啟提交紀錄</string>
+  <string name="hx_menu_translate">翻譯</string>
+  <string name="hx_menu_translating">正在翻譯</string>
+  <string name="hx_menu_show_original">顯示原文</string>
+  <string name="hx_menu_translation_failed">翻譯失敗</string>
   <string name="hx_menu_change_new">新增</string>
   <string name="hx_menu_change_fix">修正</string>
   <string name="hx_menu_change_bump">支援新版</string>
@@ -68,8 +72,12 @@
   <string name="hx_menu_field_architecture">架構</string>
   <string name="hx_menu_language">語言</string>
   <string name="hx_menu_language_system">跟隨系統</string>
-  <string name="hx_menu_translation_feedback">覺得翻譯怪怪的？%1$s</string>
-  <string name="hx_menu_translation_fix">到 GitHub 協助修正</string>
+  <string name="hx_menu_changelog_language">更新紀錄翻譯語言</string>
+  <string name="hx_menu_automatic">自動</string>
+  <string name="hx_menu_search_languages">搜尋語言</string>
+  <string name="hx_menu_translation_service">翻譯服務</string>
+  <string name="hx_menu_translation_feedback">沒有你的語言，或發現翻譯有誤？%1$s</string>
+  <string name="hx_menu_translation_fix">到 GitHub 協助翻譯</string>
   <string name="hx_menu_license">授權條款</string>
   <string name="hx_menu_read_license">閱讀授權條款全文</string>
   <string name="hx_menu_terms">條款</string>

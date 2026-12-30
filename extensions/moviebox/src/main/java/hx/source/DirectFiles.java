@@ -166,9 +166,10 @@ final class DirectFiles {
             List<JSONObject> direct = new ArrayList<>(directStreams.values());
             int episodeSeconds = Math.max(this.lengths.longestOf(key), Math.max(
                     Endpoints.longestSeconds(new JSONArray(direct)), Endpoints.longestSeconds(new JSONArray(website))));
-            List<JSONObject> streams = fullLengthRows(direct, limited, episodeSeconds);
+            List<JSONObject> streams = ResourceRows
+                .withoutRepeatedFiles(fullLengthRows(direct, limited, episodeSeconds));
             List<JSONObject> websiteStreams = ResourceRows.addMissingHeights(streams,
-                    fullLengthRows(website, limited, episodeSeconds));
+                    ResourceRows.withoutRepeatedFiles(fullLengthRows(website, limited, episodeSeconds)));
             if (!websiteStreams.isEmpty()) {
                 Log.i(Logs.TAG, "play-info " + key + ": website files at " + joinResolutions(websiteStreams) + "p");
             }
@@ -186,7 +187,7 @@ final class DirectFiles {
 
     private void addDirectStreams(Map<Integer, JSONObject> streams, PlayAnswer limited)
             throws IOException, JSONException, InterruptedException, ExecutionException {
-        List<JSONObject> listed = fetchEpisodeRows(limited.subjectId, limited.season, limited.episode);
+        List<JSONObject> listed = fetchEpisodeRows(limited);
         List<JSONObject> rows = fullLengthRows(listed, limited, this.lengths.longestOf(limited.key()));
         if (limited.height == PlayAnswer.ANY_HEIGHT
                 || ResourceRows.hasHeightAbove(rows, "resolution", limited.height)) {
@@ -345,13 +346,17 @@ final class DirectFiles {
         return resolutions.toString();
     }
 
-    private List<JSONObject> fetchEpisodeRows(String subjectId, int season, int episode)
-            throws IOException, JSONException {
-        JSONObject listing = fetchResourceListing(subjectId, season, episode, 0);
+    private List<JSONObject> fetchEpisodeRows(PlayAnswer limited) throws IOException, JSONException {
+        JSONObject listing = fetchResourceListing(limited.subjectId, limited.season, limited.episode, 0);
         List<JSONObject> rows = new ArrayList<>();
-        addEpisodeRows(rows, listing.getJSONArray("list"), season, episode, 0);
-        addMissingResolutions(rows, listing.optJSONArray("collectionResolutions"), subjectId, season, episode);
-        fillMissingLinks(subjectId, rowsWithoutResource(rows), new IdentityHashMap<>());
+        addEpisodeRows(rows, listing.getJSONArray("list"), limited.season, limited.episode, 0);
+        JSONArray resolutions = listing.optJSONArray("collectionResolutions");
+        if (!ResourceRows.hasHeightAbove(rows, "resolution", limited.height) && (resolutions == null
+                || !ResourceRows.hasHeightAbove(rowsOf(resolutions), "resolution", limited.height))) {
+            return Collections.emptyList();
+        }
+        addMissingResolutions(rows, resolutions, limited.subjectId, limited.season, limited.episode);
+        fillMissingLinks(limited.subjectId, rowsWithoutResource(rows), new IdentityHashMap<>());
         return rowsWithResource(rows);
     }
 

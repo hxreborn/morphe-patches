@@ -196,6 +196,11 @@ internal val protonVpnWifiConnectExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/proton-vpn-wifi-connect.mpe")
 }
 
+internal val protonVpnReconnectExtensionPatch = patch {
+    dependsOn(protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch, protonVpnConnectionExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/proton-vpn-reconnect.mpe")
+}
+
 internal val protonVpnPromptsExtensionPatch = patch {
     dependsOn(protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/proton-vpn-prompts.mpe")

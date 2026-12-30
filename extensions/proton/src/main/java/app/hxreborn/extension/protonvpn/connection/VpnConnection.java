@@ -25,6 +25,8 @@ import java.io.Serializable;
 @SuppressWarnings("unused")
 public final class VpnConnection {
 
+    private static volatile boolean startingReconnect;
+
     private VpnConnection() {
 
     }
@@ -51,6 +53,23 @@ public final class VpnConnection {
     }
 
     public static void connect(Object manager, Object connectIntentData, String reason) {
+
+    }
+
+    public static void reconnect(Object manager, Object connectIntentData, String reason) {
+        startingReconnect = true;
+        try {
+            connectAutomatically(manager, connectIntentData, reason);
+        } finally {
+            startingReconnect = false;
+        }
+    }
+
+    public static boolean isStartingReconnect() {
+        return startingReconnect;
+    }
+
+    static void connectAutomatically(Object manager, Object connectIntentData, String reason) {
 
     }
 

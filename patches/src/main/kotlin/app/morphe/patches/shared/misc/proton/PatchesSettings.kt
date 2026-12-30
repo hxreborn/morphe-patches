@@ -63,6 +63,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_proton_ic_face.xml",
     "hx_proton_ic_fast_forward.xml",
     "hx_proton_ic_folder_special.xml",
+    "hx_proton_ic_format_size.xml",
     "hx_proton_ic_group_add.xml",
     "hx_proton_ic_help.xml",
     "hx_proton_ic_key_off.xml",

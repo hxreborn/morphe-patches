@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.protonvpn.misc.connection.ConnectionManagerConnectFingerprint
+import app.morphe.patches.protonvpn.misc.connection.RestoreConnectionFingerprint
 import app.morphe.patches.protonvpn.misc.connection.VPN_STATE
 import app.morphe.patches.protonvpn.misc.connection.hookNotificationReceiver
 import app.morphe.patches.protonvpn.misc.connection.hookUserDisconnect

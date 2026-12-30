@@ -24,7 +24,7 @@ import android.graphics.drawable.Drawable;
 
 import app.hxreborn.extension.shared.patchesmenu.PathIcon;
 
-final class AboutIcons {
+public final class AboutIcons {
 
     private static final String INFO_STROKE = "M 3 12 C 3 7.03 7.03 3 12 3 C 16.97 3 21 7.03 21 12 C 21 16.97 16.97 "
             + "21 12 21 C 7.03 21 3 16.97 3 12 Z M 12 11 L 12 17";
@@ -41,6 +41,9 @@ final class AboutIcons {
             + "16.97 21 12 21 C 7.03 21 3 16.97 3 12 Z M 8 12.5 L 11 15.5 L 16.5 9";
 
     private static final String CHECK_CIRCLE_FILL = null;
+
+    private static final String CLOUD_STROKE = "M 7 19 C 4.5 19 2.5 17 2.5 14.5 C 2.5 12.2 4.2 10.3 6.4 10 C "
+            + "7.1 7.1 9.3 5 12.2 5 C 15.6 5 18 7.6 18 11 C 20.1 11.1 21.5 12.8 21.5 15 C 21.5 17.3 19.8 19 17.5 19 Z";
 
     private static final String CHECKLIST_STROKE = "M 3 7 L 5 9 L 9 5 M 3 16 L 5 18 L 9 14 M 12 7 L 21 7 M 12 16 L 21 "
             + "16";
@@ -83,13 +86,12 @@ final class AboutIcons {
 
     private static final String LANGUAGE_FILL = null;
 
+    private static final String TRANSLATE_STROKE = "M 3 5.5 L 13 5.5 M 8 3 L 8 5.5 M 11 5.5 C 10.5 9 7.5 12.5 3.5 14.5 "
+            + "M 5.5 8.5 C 6.5 11 8.5 13 11 14.2 M 11.5 21 L 16 10.5 L 20.5 21 M 13 17.5 L 19 17.5";
+
     private static final String EXPAND_STROKE = "M 6 9 L 12 15 L 18 9";
 
     private static final String EXPAND_FILL = null;
-
-    private static final String EXPAND_ALL_STROKE = "M 7 9 L 12 4 L 17 9 M 7 15 L 12 20 L 17 15";
-
-    private static final String COLLAPSE_ALL_STROKE = "M 7 4 L 12 9 L 17 4 M 7 20 L 12 15 L 17 20";
 
     private static final String COPY_STROKE = "M 9 9 L 18 9 Q 19 9 19 10 L 19 19 Q 19 20 18 20 L 9 20 Q 8 20 8 19 L 8 "
             + "10 Q 8 9 9 9 Z M 16 6 L 16 5 Q 16 4 15 4 L 6 4 Q 5 4 5 5 L 5 15 Q 5 16 6 16 L 8 16";
@@ -150,6 +152,10 @@ final class AboutIcons {
         return new PathIcon(color, LANGUAGE_STROKE, LANGUAGE_FILL, false);
     }
 
+    public static Drawable cloud(int color) {
+        return new PathIcon(color, CLOUD_STROKE, null, false);
+    }
+
     static Drawable checklist(int color) {
         return new PathIcon(color, CHECKLIST_STROKE, CHECKLIST_FILL, false);
     }
@@ -182,16 +188,12 @@ final class AboutIcons {
         return new PathIcon(color, CHEVRON_STROKE, CHEVRON_FILL, true);
     }
 
+    public static Drawable translate(int color) {
+        return new PathIcon(color, TRANSLATE_STROKE, null, false);
+    }
+
     static Drawable expand(int color) {
         return new PathIcon(color, EXPAND_STROKE, EXPAND_FILL, false);
-    }
-
-    static Drawable expandAll(int color) {
-        return new PathIcon(color, EXPAND_ALL_STROKE, null, false);
-    }
-
-    static Drawable collapseAll(int color) {
-        return new PathIcon(color, COLLAPSE_ALL_STROKE, null, false);
     }
 
     static Drawable copy(int color) {

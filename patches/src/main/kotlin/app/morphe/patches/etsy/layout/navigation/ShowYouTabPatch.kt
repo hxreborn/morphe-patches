@@ -21,6 +21,8 @@ val showYouTabPatch = patch(
 
     execute {
         YouTabEnabledFingerprint.method.returnEarly(true)
-        YouPageOpensInTabFingerprint.method.returnEarly(true)
+        if (OlderYouPageSettingsFingerprint.methodOrNull != null) {
+            YouPageOpensInTabFingerprint.method.returnEarly(true)
+        }
     }
 }

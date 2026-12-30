@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.extension.protonVpnConnectionExtensionPatch
 import app.morphe.patches.shared.misc.smali.descriptor
@@ -66,6 +67,32 @@ internal fun hookUserDisconnect(onUserDisconnect: String) =
     connectionDisconnectFingerprint(disconnectTriggerType()).method
         .addInstructions(0, "invoke-static { }, $onUserDisconnect")
 
+internal fun hookDisconnecting(onDisconnecting: String) =
+    disconnectBlockingFingerprint(disconnectTriggerType()).method
+        .addInstructions(0, "invoke-static { p1 }, $onDisconnecting")
+
+private fun automaticTriggerSmali(): String {
+    val restore = RestoreConnectionFingerprint.match()
+    val (newTrigger, _, constructorCall) = restore.instructionMatches
+    val constructor = constructorCall.methodReference
+    val type = newTrigger.instruction.getReference<TypeReference>()!!.type
+    if (constructor.parameterTypes.size == 1) {
+        return """
+            new-instance v0, $type
+            invoke-direct { v0, p2 }, ${descriptor(constructor)}
+        """
+    }
+    val enumRead = restore.method.getInstruction(constructorCall.index - 1)
+    if (enumRead.opcode != Opcode.SGET_OBJECT) {
+        throw PatchException("No trigger enum read before the constructor at ${constructorCall.index}")
+    }
+    return """
+        new-instance v0, $type
+        sget-object v3, ${descriptor(enumRead.getReference<FieldReference>()!!)}
+        invoke-direct { v0, v3, p2 }, ${descriptor(constructor)}
+    """
+}
+
 internal val vpnConnectionPatch = patch {
     dependsOn(protonVpnConnectionExtensionPatch)
 
@@ -92,6 +119,23 @@ internal val vpnConnectionPatch = patch {
         val receiver = NotificationReceiverFingerprint.classDef
         val managerField = receiver.fields.single { it.type == managerType }
 
+        val connectCallSmali = connectInBackgroundCall(connectInBackground, backgroundDelegate)
+        val createAutomaticTrigger = automaticTriggerSmali()
+
+        fun MutableClass.replaceConnectStub(name: String, createTrigger: String) = replaceStub(
+            name,
+            8,
+            """
+                check-cast p0, $managerType
+                check-cast p1, $CONNECT_INTENT_DATA
+                invoke-static { p1 }, $toAnyConnectIntent
+                move-result-object v1
+                $createTrigger
+                $connectCallSmali
+                return-void
+            """,
+        )
+
         mutableClassDefBy(VPN_CONNECTION).apply {
             replaceStub("receiverClass", 1, "const-class v0, ${receiver.type}\nreturn-object v0")
             replaceStub("isGuestHole", 2, "instance-of v0, p0, $guestType\nreturn v0")
@@ -114,21 +158,15 @@ internal val vpnConnectionPatch = patch {
                     return-object v0
                 """,
             )
-            replaceStub(
+            replaceConnectStub(
                 "connect",
-                8,
                 """
-                    check-cast p0, $managerType
-                    check-cast p1, $CONNECT_INTENT_DATA
-                    invoke-static { p1 }, $toAnyConnectIntent
-                    move-result-object v1
                     new-instance v0, $triggerType
                     sget-object v3, $triggerEnum
                     invoke-direct { v0, v3, p2 }, $triggerConstructor
-                    ${connectInBackgroundCall(connectInBackground, backgroundDelegate)}
-                    return-void
                 """,
             )
+            replaceConnectStub("connectAutomatically", createAutomaticTrigger)
             replaceStub(
                 "receiverConnectionManager",
                 2,

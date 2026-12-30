@@ -80,6 +80,100 @@ public final class CustomInstructionsTest {
     }
 
     @Test
+    public void keepAFirstMessageThatAlreadyStartsWithTheSavedText() {
+        CustomInstructions.save(INSTRUCTIONS);
+        String sent = CustomInstructions.prefix(MESSAGE, null, null);
+
+        Assert.assertEquals(sent, CustomInstructions.prefix(sent, null, null));
+    }
+
+    @Test
+    public void keepAFirstMessageThatStartsWithEarlierInstructions() {
+        CustomInstructions.save(INSTRUCTIONS);
+        String sent = CustomInstructions.prefix(MESSAGE, null, null);
+        CustomInstructions.save("Answer in Spanish.");
+
+        Assert.assertEquals(sent, CustomInstructions.prefix(sent, null, null));
+    }
+
+    @Test
+    public void editOnlyTheQuestion() {
+        CustomInstructions.save("first\n\nsecond\nthird");
+        String sent = CustomInstructions.prefix(MESSAGE, null, null);
+
+        Assert.assertEquals(MESSAGE, CustomInstructions.withoutInstructions(sent, null));
+    }
+
+    @Test
+    public void editOnlyTheQuestionAfterTheInstructionsChanged() {
+        CustomInstructions.save(INSTRUCTIONS);
+        String sent = CustomInstructions.prefix(MESSAGE, null, null);
+        CustomInstructions.save(INSTRUCTIONS + "\n\nUse short words.");
+        String sentLater = CustomInstructions.prefix(MESSAGE, null, null);
+        CustomInstructions.save("");
+
+        Assert.assertEquals(MESSAGE, CustomInstructions.withoutInstructions(sent, null));
+        Assert.assertEquals(MESSAGE, CustomInstructions.withoutInstructions(sentLater, null));
+    }
+
+    @Test
+    public void editOnlyTheQuestionAfterReset() {
+        CustomInstructions.save(INSTRUCTIONS);
+        String sent = CustomInstructions.prefix(MESSAGE, null, null);
+        PatchSettings.resetToDefaults();
+
+        Assert.assertEquals(MESSAGE, CustomInstructions.withoutInstructions(sent, null));
+    }
+
+    @Test
+    public void editOnlyTheQuestionWithInstructionsFromAnEarlierVersion() {
+        PatchSettings.setText(PatchSettings.CUSTOM_INSTRUCTIONS, INSTRUCTIONS);
+        String sent = CustomInstructions.prefix(MESSAGE, null, null);
+
+        Assert.assertEquals(MESSAGE, CustomInstructions.withoutInstructions(sent, null));
+        CustomInstructions.save("Answer in Spanish.");
+        Assert.assertEquals(MESSAGE, CustomInstructions.withoutInstructions(sent, null));
+    }
+
+    @Test
+    public void editAnEmptyQuestionSentWithInstructions() {
+        CustomInstructions.save(INSTRUCTIONS);
+
+        Assert.assertEquals("", CustomInstructions.withoutInstructions(INSTRUCTIONS + "\n\n", null));
+        Assert.assertEquals("", CustomInstructions.withoutInstructions(INSTRUCTIONS, null));
+    }
+
+    @Test
+    public void editOtherQuestionsWhole() {
+        CustomInstructions.save(INSTRUCTIONS);
+        String followUp = INSTRUCTIONS + "\n\n" + MESSAGE;
+
+        Assert.assertEquals(followUp, CustomInstructions.withoutInstructions(followUp, 4));
+        Assert.assertEquals(MESSAGE, CustomInstructions.withoutInstructions(MESSAGE, null));
+        Assert.assertEquals(INSTRUCTIONS + " " + MESSAGE,
+                CustomInstructions.withoutInstructions(INSTRUCTIONS + " " + MESSAGE, null));
+        Assert.assertNull(CustomInstructions.withoutInstructions(null, null));
+    }
+
+    @Test
+    public void sendTheCurrentInstructionsOnceWithAnEditedFirstQuestion() {
+        CustomInstructions.save(INSTRUCTIONS);
+        String sent = CustomInstructions.prefix(MESSAGE, null, null);
+        CustomInstructions.save("Answer in Spanish.");
+        String edited = CustomInstructions.withoutInstructions(sent, null) + " And a dog?";
+
+        Assert.assertEquals("Answer in Spanish.\n\n" + MESSAGE + " And a dog?",
+                CustomInstructions.prefixEdited(null, edited));
+    }
+
+    @Test
+    public void sendAnEditedLaterQuestionAsTyped() {
+        CustomInstructions.save(INSTRUCTIONS);
+
+        Assert.assertEquals(MESSAGE, CustomInstructions.prefixEdited(4, MESSAGE));
+    }
+
+    @Test
     public void keepAMissingMessage() {
         CustomInstructions.save(INSTRUCTIONS);
 

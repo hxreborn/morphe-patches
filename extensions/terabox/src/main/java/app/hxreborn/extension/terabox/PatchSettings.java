@@ -26,6 +26,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import app.morphe.extension.shared.Utils;
 
+import app.hxreborn.extension.terabox.notifications.NotificationToolbar;
 import app.hxreborn.extension.terabox.settings.AppliedPatches;
 
 @SuppressWarnings("unused")
@@ -84,6 +85,10 @@ public final class PatchSettings {
         return isFeatureEnabled(AppliedPatches.isApplied("multiLineFileNames"), AppliedPatches.MULTI_LINE_FILE_NAMES);
     }
 
+    public static boolean areRemindersHidden() {
+        return isFeatureEnabled(AppliedPatches.isApplied("hideReminders"), AppliedPatches.HIDE_REMINDERS);
+    }
+
     public static long promotionAutoShow(long configured) {
         return isPromotionsHidden() ? 0 : configured;
     }
@@ -132,6 +137,7 @@ public final class PatchSettings {
         SharedPreferences preferences = preferences();
         if (preferences != null) {
             preferences.edit().clear().commit();
+            NotificationToolbar.refresh();
         }
     }
 

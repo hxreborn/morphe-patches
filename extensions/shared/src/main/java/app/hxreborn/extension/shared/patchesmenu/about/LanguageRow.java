@@ -45,7 +45,7 @@ import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
-final class LanguageRow {
+public final class LanguageRow {
 
     private static final String TITLE = "Language";
 
@@ -53,9 +53,9 @@ final class LanguageRow {
 
     private static final Map<String, String> CHINESE_NAMES = Map.of("zh-CN", "简体中文", "zh-TW", "繁體中文");
 
-    private static final String FEEDBACK = "Something sounds off? %1$s";
+    private static final String FEEDBACK = "Missing your language or spotted a mistake? %1$s";
 
-    private static final String FEEDBACK_LINK = "Improve it on GitHub";
+    private static final String FEEDBACK_LINK = "Help on GitHub";
 
     private static final List<Locale> BUILT_IN = List.of(Locale.ROOT, Locale.ENGLISH);
 
@@ -162,9 +162,11 @@ final class LanguageRow {
     }
 
     private String label(Locale language) {
-        if (Locale.ROOT.equals(language)) {
-            return this.content.text("hx_menu_language_system", SYSTEM_DEFAULT);
-        }
+        return Locale.ROOT.equals(language) ? this.content.text("hx_menu_language_system", SYSTEM_DEFAULT)
+                : ownName(language);
+    }
+
+    public static String ownName(Locale language) {
         String chineseName = CHINESE_NAMES.get(language.toLanguageTag());
         if (chineseName != null) {
             return chineseName;

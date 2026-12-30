@@ -35,6 +35,8 @@ enum SettingSection implements SettingsSection {
 
     VIDEOS("Videos", "Video recommendations and Premium Plus", "hx_terabox_ic_video"),
 
+    NOTIFICATIONS("Notifications", "Reminders and permanent toolbar", "hx_terabox_ic_notifications_off"),
+
     ADS("Ads", "Ads and promotions", "hx_terabox_ic_ads");
 
     private final SectionInfo info;

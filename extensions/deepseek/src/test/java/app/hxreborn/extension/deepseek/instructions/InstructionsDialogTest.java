@@ -186,7 +186,8 @@ public final class InstructionsDialogTest {
                     if (method.getName().equals("edit")) {
                         return failingEditor;
                     }
-                    return method.getReturnType() == boolean.class ? args[1] : null;
+                    Class<?> type = method.getReturnType();
+                    return (type == boolean.class || type == String.class) ? args[1] : null;
                 });
         Field preferences = PatchSettings.class.getDeclaredField("preferences");
         preferences.setAccessible(true);

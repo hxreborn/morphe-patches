@@ -19,6 +19,7 @@ private val VM_SNAPSHOT_SYMBOLS = setOf("_kDartVmSnapshotData")
 private const val SNAPSHOT_VERSION = "97ff04a728735e6b6b098bdf983faaba"
 private const val COMBINED_SNAPSHOT_VERSION = "0451907c2eaa8467e848c0067bfe8ed4"
 private const val DART_3_11_SNAPSHOT_VERSION = "78da37fed6bf1489361a312568249f3f"
+private const val DART_3_14_SNAPSHOT_VERSION = "6b959e9909a17b8e29b0663a6d99e646"
 private const val SNAPSHOT_HEADER_BYTES = 20
 private const val SNAPSHOT_VERSION_BYTES = 32
 private const val SNAPSHOT_LENGTH = 4
@@ -86,7 +87,8 @@ internal class DartSnapshot(private val bytes: ByteArray) {
     private val buffer = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
     private val snapshot = findSnapshot(SNAPSHOT_SYMBOLS) ?: throw PatchException("Expected one Dart isolate snapshot symbol")
     private val version = String(bytes, snapshot + SNAPSHOT_HEADER_BYTES, SNAPSHOT_VERSION_BYTES, Charsets.US_ASCII)
-    private val combinedSnapshot = version == COMBINED_SNAPSHOT_VERSION
+    private val hasLocalVariableDescriptorClass = version == DART_3_14_SNAPSHOT_VERSION
+    private val combinedSnapshot = version == COMBINED_SNAPSHOT_VERSION || hasLocalVariableDescriptorClass
     private val limit = snapshot + buffer.getLong(snapshot + SNAPSHOT_LENGTH).toInt() + Int.SIZE_BYTES
     private val start = bytes.indexOf(0.toByte(), snapshot + SNAPSHOT_HEADER_BYTES + SNAPSHOT_VERSION_BYTES) + 1
     private val header = Cursor(start).run { List(5) { unsigned().toInt() } }
@@ -163,12 +165,17 @@ internal class DartSnapshot(private val bytes: ByteArray) {
         stringsByPoolOffset = poolReferences.mapNotNull { (offset, id) -> stringsById[id]?.let { offset to it } }.toMap()
     }
 
+    private fun classId(tags: Int): Int {
+        val id = tags ushr CLASS_SHIFT
+        return if (hasLocalVariableDescriptorClass && id > LOCAL_VARIABLE_DESCRIPTORS_CLASS) id - 1 else id
+    }
+
     private fun readAllocations(cursor: Cursor): List<Allocation> {
         var nextId = header.first() + 1
         val classIdShift = if (combinedSnapshot) 1 else 0
         val result = List(header[2]) {
             val tags = cursor.signed().toInt()
-            val cid = tags ushr CLASS_SHIFT
+            val cid = classId(tags)
             val canonical = tags and CANONICAL_BIT != 0
             var count = cursor.unsigned().toInt()
             if (count !in 0..objects) throw PatchException("Invalid Dart cluster allocation count")
@@ -379,7 +386,7 @@ internal class DartSnapshot(private val bytes: ByteArray) {
             throw PatchException("Dart VM snapshot object count differs from the isolate base object count")
         }
         val tags = cursor.signed().toInt()
-        if (tags ushr CLASS_SHIFT != STRING_CLASS || tags and CANONICAL_BIT == 0) {
+        if (classId(tags) != STRING_CLASS || tags and CANONICAL_BIT == 0) {
             throw PatchException("Expected leading canonical Dart VM string cluster")
         }
         val lengths = IntArray(cursor.unsigned().toInt()) { cursor.unsigned().toInt() }

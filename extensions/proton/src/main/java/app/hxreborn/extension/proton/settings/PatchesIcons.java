@@ -56,6 +56,8 @@ public final class PatchesIcons {
 
     public static final String UNFOLD_MORE = PREFIX + "unfold_more";
 
+    public static final String FORMAT_SIZE = PREFIX + "format_size";
+
     public static final String ALT_ROUTE = PREFIX + "alt_route";
 
     public static final String APPS = PREFIX + "apps";

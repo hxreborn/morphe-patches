@@ -20,11 +20,13 @@ internal object YouTabEnabledFingerprint : Fingerprint(
     parameters = emptyList(),
 )
 
+internal object OlderYouPageSettingsFingerprint : Fingerprint(
+    name = "<clinit>",
+    strings = listOf("isYouBottomNavRaw()Z", "getUseImprovedHelpSupport()Z"),
+)
+
 internal object YouPageOpensInTabFingerprint : Fingerprint(
-    classFingerprint = Fingerprint(
-        name = "<clinit>",
-        strings = listOf("isYouBottomNavRaw()Z", "getUseImprovedHelpSupport()Z"),
-    ),
+    classFingerprint = OlderYouPageSettingsFingerprint,
     isStatic = false,
     returnType = "Z",
     parameters = emptyList(),

@@ -44,6 +44,7 @@ public final class EveryPatchApplied {
         PATCHES.put("hideNavigationButtons", new String[] { "Hide navigation buttons", null });
         PATCHES.put("hidePendingBackupCard", new String[] { "Hide pending backup card", "Removes the card." });
         PATCHES.put("hidePromotions", new String[] { "Hide promotions", "Removes offers." });
+        PATCHES.put("hideReminders", new String[] { "Hide reminders and toolbar", "Removes the toolbar." });
         PATCHES.put("hideVideoRecommendations",
                 new String[] { "Hide video recommendations", "Removes recommendations." });
         PATCHES.put("multiLineFileNames", new String[] { "Multi-line file names", "Wraps names." });

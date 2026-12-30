@@ -25,11 +25,45 @@ import app.hxreborn.extension.deepseek.PatchSettings;
 @SuppressWarnings("unused")
 public final class MessageLimits {
 
+    private static final int DEFAULT_QUOTA = 5;
+
+    private static final Integer NO_QUOTA = Integer.MAX_VALUE;
+
+    private static volatile int editQuota = DEFAULT_QUOTA;
+
+    private static volatile int regenerateQuota = DEFAULT_QUOTA;
+
     private MessageLimits() {
     }
 
-    public static boolean liftEditAndRegenerateLimits() {
-        return PatchSettings.liftEditAndRegenerateLimits();
+    public static Integer editQuota(Integer quota) {
+        editQuota = orDefault(quota);
+        return lifted(quota);
+    }
+
+    public static Integer regenerateQuota(Integer quota) {
+        regenerateQuota = orDefault(quota);
+        return lifted(quota);
+    }
+
+    public static boolean sendEditAsNewMessage(int versions) {
+        return pastQuota(versions, editQuota);
+    }
+
+    public static boolean resendQuestion(int versions) {
+        return pastQuota(versions, regenerateQuota);
+    }
+
+    private static boolean pastQuota(int versions, int quota) {
+        return versions > quota && PatchSettings.liftEditAndRegenerateLimits();
+    }
+
+    private static int orDefault(Integer quota) {
+        return (quota != null) ? quota : DEFAULT_QUOTA;
+    }
+
+    private static Integer lifted(Integer quota) {
+        return PatchSettings.liftEditAndRegenerateLimits() ? NO_QUOTA : quota;
     }
 
 }

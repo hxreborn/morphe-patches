@@ -31,7 +31,7 @@ val hideAdsPatch = patch(
     execute {
         val adsDisabledLogLambdaType = AdsDisabledLogMessageFingerprint.match().classDef.type
         val match = enableAdsCheckFingerprint(adsDisabledLogLambdaType).match()
-        val (_, enableAdsResult, enableAdsBranch) = match.instructionMatches
+        val (_, _, _, enableAdsResult, enableAdsBranch) = match.instructionMatches
         val method = match.method
 
         val disabledArm = method.getInstruction<BuilderOffsetInstruction>(enableAdsBranch.index).target.location.index

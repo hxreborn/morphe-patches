@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.117.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1002 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.118.0-dev.12** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1010 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -112,8 +112,8 @@
 
 **Supported versions:**
 
-| 1.28.2 |
-| :---: |
+| 1.28.2 | 1.29.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -130,7 +130,7 @@
 
 **Supported versions:**
 
-| 8.180.1 | 8.180.6 |
+| 8.180.6 | 8.182.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -202,7 +202,7 @@
 
 **Supported versions:**
 
-| 1.3.6 | 1.3.7 |
+| 1.3.7 | 1.3.8 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -234,7 +234,7 @@
 
 **Supported versions:**
 
-| 7.5.4 | 7.5.6 |
+| 7.5.6 | 7.5.10 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -300,13 +300,13 @@
 
 **Supported versions:**
 
-| 1.4.2.141 | 1.5.0.145 | 1.5.1.147 |
-| :---: | :---: | :---: |
+| 1.5.1.147 | 1.5.2.149 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="arc-player-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/arcplayer/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
-| <a id="arc-player-fix-brightness-gesture"></a>**Fix brightness gesture** | Starts the brightness gesture at the current brightness on phones that store levels above 255. On some of these phones, dim levels still start too bright. |
+| <a id="arc-player-fix-brightness-gesture"></a>[**Fix brightness gesture**](patches/src/main/kotlin/app/morphe/patches/arcplayer/video/brightness/FixBrightnessGesturePatch.kt) | Starts the brightness gesture at the current brightness. On some phones that store levels above 255, dim levels still start too bright. |
 | <a id="arc-player-remove-rating-prompts"></a>[**Remove rating prompts**](patches/src/main/kotlin/app/morphe/patches/arcplayer/misc/rate/RemoveRatingPromptsPatch.kt) | Removes the feedback and rating popup that appears after watching videos. |
 | <a id="arc-player-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/arcplayer/misc/premium/UnlockPremiumPatch.kt) | Unlocks the pure black theme and custom subtitle fonts, and removes the premium prompts. |
 
@@ -318,7 +318,7 @@
 
 **Supported versions:**
 
-| 9.7.6 | 9.8.0 |
+| 9.8.0 | 9.9.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -333,7 +333,7 @@
 
 **Supported versions:**
 
-| 1.2.0 | 1.3.0 |
+| 1.3.0 | 2.0.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -370,7 +370,7 @@
 
 **Supported versions:**
 
-| 2.0.3 | 2.0.4 |
+| 2.0.4 | 2.1.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -386,8 +386,8 @@
 
 **Supported versions:**
 
-| 0.1.43-sideload |
-| :---: |
+| 0.1.43-sideload | 0.1.44-sideload |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -416,7 +416,7 @@
 
 **Supported versions:**
 
-| 26.45.08 | 26.49.03 |
+| 26.49.03 | 26.51.02 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -463,7 +463,7 @@
 
 **Supported versions:**
 
-| 8.12.1 | 8.13.0 |
+| 8.13.0 | 8.14.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -525,6 +525,7 @@
 | <a id="bereal-disable-data-collection"></a>[**Disable data collection**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/privacy/DisableDataCollectionPatch.kt) | Turns off ad tracking, Firebase crash reports and sessions, Amplitude and Datadog analytics, Adjust attribution and the Shake bug reporter. |
 | <a id="bereal-disable-typing-indicator"></a>[**Disable typing indicator**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/typing/DisableTypingIndicatorPatch.kt) | Stops showing friends that you're typing in a chat. You still see when they type. |
 | <a id="bereal-disable-view-receipts"></a>[**Disable view receipts**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/seen/DisableViewReceiptsPatch.kt) | Stops sending which BeReals you viewed and which chats you opened. |
+| <a id="bereal-fix-camera-from-notification"></a>[**Fix camera from notification**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/camera/FixCameraFromNotificationPatch.kt) | Opens the camera when you tap the Time to BeReal notification, even if BeReal was closed. |
 | <a id="bereal-post-from-gallery"></a>[**Post from gallery**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/gallery/GalleryPhotosPatch.kt) | Adds a gallery button to the camera for picking the back and front photo of your BeReal. |
 | <a id="bereal-remove-friends-of-friends-prompts"></a>[**Remove Friends of Friends prompts**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/fof/RemoveFriendsOfFriendsPromptsPatch.kt) | Removes the "Share with Friends of Friends" card and the end-of-feed messages. |
 | <a id="bereal-remove-friends-of-friends-tab"></a>[**Remove Friends of Friends tab**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/fof/RemoveFriendsOfFriendsTabPatch.kt) | Removes the Friends of Friends tab from the home screen. |
@@ -616,7 +617,7 @@
 
 **Supported versions:**
 
-| 2.3.5 | 2.3.6 |
+| 2.3.6 | 2.3.9 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -708,8 +709,8 @@
 
 **Supported versions:**
 
-| 3.5.3 |
-| :---: |
+| 3.5.3 | 3.5.5 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -807,7 +808,7 @@
 
 **Supported versions:**
 
-| 2.1.3 | 2.1.4 |
+| 2.1.4 | 2.1.5 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -825,10 +826,8 @@
 
 **Supported versions:**
 
-| [1.1.5](https://download.sxwon.com/CastleTV_v1.1.5_0929_19_30_official.apk "Download stock APK") | 1.1.6 |
+| 1.1.6 | 1.1.7 |
 | :---: | :---: |
-
-Always verify the downloaded APK's SHA-256 against a trusted checksum before patching.
 
 | Patch | Details |
 |---|---|
@@ -878,8 +877,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.13.0 |
-| :---: |
+| 5.13.0 | 5.14.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -951,7 +950,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 9.18.0 | 9.20.0 |
+| 9.20.0 | 9.24.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1017,8 +1016,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.2.3 | 4.2.5 | 4.2.6 |
-| :---: | :---: | :---: |
+| 4.2.6 | 4.2.7 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1069,8 +1068,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.8.6 |
-| :---: |
+| 3.8.6 | 3.9 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1183,7 +1182,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="deepseek-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves in-app Settings pages dark grey. The dark launch screen is black too. |
+| <a id="deepseek-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme page background with pure black on the chat, drawer, welcome and Settings pages, with dark grey cards in Settings. The dark launch screen is black too. |
 | <a id="deepseek-animated-reply-text-wave"></a>**Animated reply text wave** | Sweeps a moving light band across neutral-colored chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off. Turn it on in the patches menu. |
 | <a id="deepseek-attach-long-pasted-text-as-a-file"></a>**Attach long pasted text as a file** | Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or more and within the model input limit. |
 | <a id="deepseek-chat-wallpaper"></a>**Chat wallpaper** | Shows a picture of your choice behind the chat and sign-in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. In-app Settings pages keep their solid color. |
@@ -1196,7 +1195,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="deepseek-custom-accent-color"></a>**Custom accent color** | Replaces the stock blue on buttons and chips with a preset color you pick, in light and dark mode. |
 | <a id="deepseek-custom-assistant-avatar"></a>**Custom assistant avatar** | Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose and remove the picture. Off keeps the stock look. |
 | <a id="deepseek-custom-home-greeting"></a>**Custom home greeting** | Replaces the greeting on the empty chat home with your own text. Keeps the stock greeting while the text is empty. |
-| <a id="deepseek-custom-instructions"></a>**Custom instructions** | Adds your text before the first message of each new chat. It shows in that message. Sends the stock message while the text is empty. |
+| <a id="deepseek-custom-instructions"></a>**Custom instructions** | Adds your text before the first message of each new chat. It shows in that message, but not in the edit box. Sends the stock message while the text is empty. |
 | <a id="deepseek-custom-user-message-color"></a>**Custom user message color** | Recolors the bubble behind your own messages, the fade on long messages and the font size preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble. |
 | <a id="deepseek-disable-root-checks"></a>**Disable root checks** | Reports no su, Magisk or root traces to the device check SDK. The native checks are off whatever the menu switch says. |
 | <a id="deepseek-disable-tracking"></a>**Disable tracking** | Stops DeepSeek from starting its AppLog and APMPlus analytics and from uploading its own telemetry batches. |
@@ -1207,7 +1206,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="deepseek-gmscore-support"></a>**GmsCore support** | Opens DeepSeek on phones without Google Play Services and signs in with Google through MicroG. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
 | <a id="deepseek-keep-chats-out-of-model-training"></a>**Keep chats out of model training** | Turns off the Data controls option that lets DeepSeek use your chats to train its models and keeps it from being turned back on. The opt-out is sent when you open Data controls. Requires a signed-in account. |
 | <a id="deepseek-lift-attachment-limits"></a>**Lift attachment limits** | Raises the app limits on attachment count and size and can accept any file type. Adds rows in the Message box section for each. A value lower than the server limit keeps the server limit. The server may still refuse a file. |
-| <a id="deepseek-lift-edit-and-regenerate-limits"></a>**Lift edit and regenerate limits** | Removes the app cap on editing messages and regenerating replies. The server can still refuse. |
+| <a id="deepseek-lift-edit-and-regenerate-limits"></a>**Lift edit and regenerate limits** | Lets you edit a message and regenerate a reply past six versions. From the seventh on, Regenerate sends your question again as a new version of it, without options such as More concise. |
 | <a id="deepseek-local-api"></a>**Local API** | Lets other apps on this phone use your DeepSeek account, at an address and with a key that work like the OpenAI API. Turn it on in the patches menu. Only apps on this phone can reach it, and requests count toward your account's limits. |
 | <a id="deepseek-open-patches-from-sign-in"></a>**Open patches from sign-in** | Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you sign in. The button appears on that screen only. |
 | <a id="deepseek-remove-attachment-prompt-suggestions"></a>**Remove attachment prompt suggestions** | Removes the suggested prompts above the message box after you attach an image or file. |
@@ -1217,6 +1216,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="deepseek-show-chat-statistics"></a>**Show chat statistics** | Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known. |
 | <a id="deepseek-show-copy-button-on-code-in-reasoning"></a>**Show copy button on code in reasoning** | Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section. |
 | <a id="deepseek-show-message-details"></a>**Show message details** | Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons. |
+| <a id="deepseek-show-model-name-on-replies"></a>**Show model name on replies** | Shows below a reply which model wrote it. Names the model only on replies this app receives after patching, except in voice calls. |
 | <a id="deepseek-show-standard-home-greeting"></a>**Show standard home greeting** | Shows the standard heading on the empty chat home instead of the rotating greetings. |
 | <a id="deepseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. Turn it on in the patches menu. |
 | <a id="deepseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
@@ -1233,8 +1233,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.0.42 |
-| :---: |
+| 1.0.42 | 1.0.44 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1250,7 +1250,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 17.7.5 | 17.7.6 |
+| 17.7.6 | 17.7.7 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1302,7 +1302,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
-| <a id="dseek-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves in-app Settings pages dark grey. The dark launch screen is black too. |
+| <a id="dseek-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme page background with pure black on the chat, drawer, welcome and Settings pages, with dark grey cards in Settings. The dark launch screen is black too. |
 | <a id="dseek-animated-reply-text-wave"></a>**Animated reply text wave** | Sweeps a moving light band across neutral-colored chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off. Turn it on in the patches menu. |
 | <a id="dseek-attach-long-pasted-text-as-a-file"></a>**Attach long pasted text as a file** | Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or more and within the model input limit. |
 | <a id="dseek-chat-wallpaper"></a>**Chat wallpaper** | Shows a picture of your choice behind the chat and sign-in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. In-app Settings pages keep their solid color. |
@@ -1315,7 +1315,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dseek-custom-accent-color"></a>**Custom accent color** | Replaces the stock blue on buttons and chips with a preset color you pick, in light and dark mode. |
 | <a id="dseek-custom-assistant-avatar"></a>**Custom assistant avatar** | Shows the DeepSeek whale or your own picture beside assistant replies, with rows to choose and remove the picture. Off keeps the stock look. |
 | <a id="dseek-custom-home-greeting"></a>**Custom home greeting** | Replaces the greeting on the empty chat home with your own text. Keeps the stock greeting while the text is empty. |
-| <a id="dseek-custom-instructions"></a>**Custom instructions** | Adds your text before the first message of each new chat. It shows in that message. Sends the stock message while the text is empty. |
+| <a id="dseek-custom-instructions"></a>**Custom instructions** | Adds your text before the first message of each new chat. It shows in that message, but not in the edit box. Sends the stock message while the text is empty. |
 | <a id="dseek-custom-user-message-color"></a>**Custom user message color** | Recolors the bubble behind your own messages, the fade on long messages and the font size preview for light and dark themes and picks readable text on it. An empty color keeps the stock bubble. |
 | <a id="dseek-disable-root-checks"></a>**Disable root checks** | Reports no su, Magisk or root traces to the device check SDK. The native checks are off whatever the menu switch says. |
 | <a id="dseek-disable-tracking"></a>**Disable tracking** | Stops DeepSeek from starting its AppLog and APMPlus analytics and from uploading its own telemetry batches. |
@@ -1326,7 +1326,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dseek-gmscore-support"></a>**GmsCore support** | Opens DeepSeek on phones without Google Play Services and signs in with Google through MicroG. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
 | <a id="dseek-keep-chats-out-of-model-training"></a>**Keep chats out of model training** | Turns off the Data controls option that lets DeepSeek use your chats to train its models and keeps it from being turned back on. The opt-out is sent when you open Data controls. Requires a signed-in account. |
 | <a id="dseek-lift-attachment-limits"></a>**Lift attachment limits** | Raises the app limits on attachment count and size and can accept any file type. Adds rows in the Message box section for each. A value lower than the server limit keeps the server limit. The server may still refuse a file. |
-| <a id="dseek-lift-edit-and-regenerate-limits"></a>**Lift edit and regenerate limits** | Removes the app cap on editing messages and regenerating replies. The server can still refuse. |
+| <a id="dseek-lift-edit-and-regenerate-limits"></a>**Lift edit and regenerate limits** | Lets you edit a message and regenerate a reply past six versions. From the seventh on, Regenerate sends your question again as a new version of it, without options such as More concise. |
 | <a id="dseek-local-api"></a>**Local API** | Lets other apps on this phone use your DeepSeek account, at an address and with a key that work like the OpenAI API. Turn it on in the patches menu. Only apps on this phone can reach it, and requests count toward your account's limits. |
 | <a id="dseek-open-patches-from-sign-in"></a>**Open patches from sign-in** | Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you sign in. The button appears on that screen only. |
 | <a id="dseek-remove-attachment-prompt-suggestions"></a>**Remove attachment prompt suggestions** | Removes the suggested prompts above the message box after you attach an image or file. |
@@ -1336,6 +1336,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="dseek-show-chat-statistics"></a>**Show chat statistics** | Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known. |
 | <a id="dseek-show-copy-button-on-code-in-reasoning"></a>**Show copy button on code in reasoning** | Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section. |
 | <a id="dseek-show-message-details"></a>**Show message details** | Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons. |
+| <a id="dseek-show-model-name-on-replies"></a>**Show model name on replies** | Shows below a reply which model wrote it. Names the model only on replies this app receives after patching, except in voice calls. |
 | <a id="dseek-show-standard-home-greeting"></a>**Show standard home greeting** | Shows the standard heading on the empty chat home instead of the rotating greetings. |
 | <a id="dseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. Turn it on in the patches menu. |
 | <a id="dseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
@@ -1358,6 +1359,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="duolingo-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
+| <a id="duolingo-accept-last-speaking-try"></a>[**Accept last speaking try**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/speaking/AcceptLastSpeakingTryPatch.kt) | Counts the third and last try of a speaking exercise as right. Duolingo still checks the first two tries and marks a wrong pick as wrong. Word cards, video calls and roleplay don't change. |
 | <a id="duolingo-disable-dynamic-app-icon"></a>[**Disable dynamic app icon**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/icon/DisableDynamicAppIconPatch.kt) | Keeps the default launcher icon. |
 | <a id="duolingo-disable-forced-update"></a>[**Disable forced update**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/update/DisableForcedUpdatePatch.kt) | Replaces the screen that blocks an outdated app with a daily reminder. Features Duolingo drops for old versions can still fail. |
 | <a id="duolingo-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/duolingo/misc/tracking/DisableTrackingPatch.kt) | Stops analytics, crash reports and ad attribution. Covers Adjust, Sentry, Firebase Analytics and Facebook, and removes the advertising ID and install attribution permissions. |
@@ -1414,12 +1416,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 10.3 | 10.4 |
+| 10.3 | 10.8 |
 | :---: | :---: |
 
 | Patch | Details |
 |---|---|
-| <a id="echo-equalizer-run-without-notifications"></a>**Run without notifications** | Runs the equalizer, effects and saved profiles with notifications turned off. |
+| <a id="echo-equalizer-run-without-notifications"></a>[**Run without notifications**](patches/src/main/kotlin/app/morphe/patches/echoequalizer/misc/notifications/RunWithoutNotificationsPatch.kt) | Runs the equalizer, effects and saved profiles with notifications turned off. |
 | <a id="echo-equalizer-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/echoequalizer/misc/premium/UnlockPremiumPatch.kt) | Unlocks Echo Pro, including the 15- and 31-band equalizers, compressor, limiter and Safe Hearing protect mode. |
 
 ---
@@ -1445,7 +1447,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.4.0 | 8.6.0 |
+| 8.6.0 | 8.8.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1463,7 +1465,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.1.2-gms | 5.1.5-gms |
+| 5.1.5-gms | 5.1.10-gms |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1496,7 +1498,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.95 | 3.01 |
+| 3.01 | 3.06 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1512,7 +1514,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| v7.10.1-Build-1-gms-release | v7.11.1-Build-1-gms-release |
+| v7.11.1-Build-1-gms-release | v7.11.3-Build-1-gms-release |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1542,7 +1544,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.4.7 | 1.4.8 |
+| 1.4.8 | 2.0.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1576,7 +1578,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.3.68 | 4.3.69 |
+| 4.3.69 | 4.3.70 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1643,7 +1645,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.20.0 | 7.21.0 |
+| 7.21.0 | 7.21.1 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1659,7 +1661,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.28.6 | 1.29.2 |
+| 1.29.2 | 2.0.0.2612280933 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1689,8 +1691,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.7.2 |
-| :---: |
+| 1.7.2 | 1.8.3 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1727,7 +1729,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.2.0 | 5.3.0 |
+| 5.3.0 | 5.4.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1870,7 +1872,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 10.4.0 | 10.5.0 |
+| 10.5.0 | 10.7.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1939,6 +1941,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="imo-remove-story-notification-limit"></a>[**Remove story notification limit**](patches/src/main/kotlin/app/morphe/patches/imo/misc/story/RemoveStoryNotificationLimitPatch.kt) | Removes the 5 minute spacing between story notifications from 18:00 to 23:59. |
 | <a id="imo-remove-story-video-limit"></a>[**Remove story video limit**](patches/src/main/kotlin/app/morphe/patches/imo/misc/story/RemoveStoryVideoLimitPatch.kt) | Removes the length limit on story videos picked from the gallery or recorded. |
 | <a id="imo-send-long-messages"></a>[**Send long messages**](patches/src/main/kotlin/app/morphe/patches/imo/misc/messages/SendLongMessagesPatch.kt) | Sends text longer than 2000 characters as consecutive messages. Raises the chat input limit to 10000 characters. Privacy Chat messages are cut at 2000 characters. |
+| <a id="imo-show-privacy-chat-in-notifications"></a>[**Show Privacy Chat in notifications**](patches/src/main/kotlin/app/morphe/patches/imo/misc/privacy/ShowPrivacyChatInNotificationsPatch.kt) | Shows Privacy Chat messages in notifications instead of "You have a new message". Anyone who sees your screen can read them. |
 | <a id="imo-show-full-profile-photos"></a>[**Show full profile photos**](patches/src/main/kotlin/app/morphe/patches/imo/misc/privacy/ShowFullProfilePhotosPatch.kt) | Opens profile photos in full size when their owner restricts it. |
 | <a id="imo-show-invisible-friends-in-contacts"></a>[**Show invisible friends in contacts**](patches/src/main/kotlin/app/morphe/patches/imo/misc/invisiblefriends/ShowInvisibleFriendsInContactsPatch.kt) | Adds the Invisible Friends entry to the contacts list. Requires at least one invisible friend. |
 | <a id="imo-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/imo/misc/signin/SpoofSignaturePatch.kt) | Restores phone verification by call when signing in and lets the app get its push token. |
@@ -1952,8 +1955,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2026.10.1048 |
-| :---: |
+| 2026.10.1048 | 2026.11.1048 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1985,6 +1988,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="imo-hd-remove-story-notification-limit"></a>**Remove story notification limit** | Removes the 5 minute spacing between story notifications from 18:00 to 23:59. |
 | <a id="imo-hd-remove-story-video-limit"></a>**Remove story video limit** | Removes the length limit on story videos picked from the gallery or recorded. |
 | <a id="imo-hd-send-long-messages"></a>**Send long messages** | Sends text longer than 2000 characters as consecutive messages. Raises the chat input limit to 10000 characters. Privacy Chat messages are cut at 2000 characters. |
+| <a id="imo-hd-show-privacy-chat-in-notifications"></a>**Show Privacy Chat in notifications** | Shows Privacy Chat messages in notifications instead of "You have a new message". Anyone who sees your screen can read them. |
 | <a id="imo-hd-show-full-profile-photos"></a>**Show full profile photos** | Opens profile photos in full size when their owner restricts it. |
 | <a id="imo-hd-show-invisible-friends-in-contacts"></a>**Show invisible friends in contacts** | Adds the Invisible Friends entry to the contacts list. Requires at least one invisible friend. |
 | <a id="imo-hd-spoof-signature"></a>**Spoof signature** | Restores phone verification by call when signing in and lets the app get its push token. |
@@ -2014,8 +2018,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.8.5 |
-| :---: |
+| 1.8.5 | 1.10.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2063,7 +2067,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.4041 | 2.4060 |
+| 2.4060 | 2.4070 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2079,7 +2083,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 6.9.2-AOS-609282180 | 6.10.0-AOS-610020444 |
+| 6.10.0-AOS-610020444 | 6.10.1-AOS-610148723 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2094,7 +2098,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 6.9.0-AOS-JOYN_AT-2212264 | 6.9.2-AOS-JOYN_AT-2282180 |
+| 6.9.2-AOS-JOYN_AT-2282180 | 6.10.1-AOS-JOYN_AT-2348723 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2109,7 +2113,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.2.6 | 1.3.0 |
+| 1.3.0 | 1.3.1 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2180,7 +2184,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| p5.12.3 | p5.12.4 |
+| p5.12.4 | p5.12.5 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2258,7 +2262,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.18.6 | 2.18.7 |
+| 2.18.7 | 2.19.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2316,7 +2320,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.1.26.42.F9918E5E.7B9203C7B | 7.1.26.47.015A35DD.EB1E568B5 |
+| 7.1.26.47.015A35DD.EB1E568B5 | 7.1.26.51.D5F62698.A7C6B3389 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2347,7 +2351,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.27.0 | 1.27.2 |
+| 1.27.2 | 1.28.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2363,8 +2367,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2026.11.12 |
-| :---: |
+| 2026.11.12 | 2026.12.04 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2394,7 +2398,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.13.1 | 8.14.0 |
+| 8.14.0 | 8.15.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2415,7 +2419,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.7.2 | 7.8.0 |
+| 7.8.0 | 7.10.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2478,12 +2482,12 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.6 | 1.1.8 |
+| 1.1.8 | 1.1.10 |
 | :---: | :---: |
 
 | Patch | Details |
 |---|---|
-| <a id="monet-launcher-increase-displayed-cards-limit"></a>[**Increase displayed cards limit**](patches/src/main/kotlin/app/morphe/patches/monet/layout/cards/IncreaseCardLimitPatch.kt) | Raises the Displayed cards maximum of media rows from 20 to 100. |
+| <a id="monet-launcher-increase-displayed-cards-limit"></a>[**Increase displayed cards limit**](patches/src/main/kotlin/app/morphe/patches/monet/layout/cards/IncreaseCardLimitPatch.kt) | Raises the maximum number of cards in media rows from 20 to 100. |
 | <a id="monet-launcher-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/monet/misc/premium/UnlockPremiumPatch.kt) | Unlocks Monet Premium. |
 
 ---
@@ -2494,7 +2498,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 10.7 | 10.8 |
+| 10.8 | 🧪&nbsp;11.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2502,7 +2506,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="moon-reader-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/moonreader/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data and the Google Mobile Ads SDK from starting at launch. |
 | <a id="moon-reader-fix-transparent-menu-bars"></a>[**Fix transparent menu bars**](patches/src/main/kotlin/app/morphe/patches/moonreader/misc/menubars/FixTransparentMenuBarsPatch.kt) | Keeps the menu bars and their icons visible when you return to an open book after Android ended the app in the background. |
 | <a id="moon-reader-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/moonreader/ads/HideAdsPatch.kt) | Hides full-screen ads and the Remove ads button in the side menu. |
-| <a id="moon-reader-unlock-pro"></a>[**Unlock pro**](patches/src/main/kotlin/app/morphe/patches/moonreader/misc/premium/UnlockProPatch.kt) | Unlocks Pro features, including PDF annotations and form filling, WebDAV and FTP sync, text-to-speech controls, the home screen widget and extra toolbar and shelf options. On a mount install, the home screen widget is not available. |
+| <a id="moon-reader-unlock-pro"></a>[**Unlock pro**](patches/src/main/kotlin/app/morphe/patches/moonreader/misc/premium/UnlockProPatch.kt) | Unlocks Pro features, including PDF annotations and form filling, WebDAV and FTP sync, text-to-speech controls, the home screen widget and extra toolbar and shelf options. The home screen widget needs version 10.8 and is not available on a mount install. |
 
 ---
 
@@ -2512,8 +2516,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.3.6 |
-| :---: |
+| 1.3.6 | 1.3.13 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2578,7 +2582,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.2.7 | 3.2.8 |
+| 3.2.8 | 3.2.9 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2627,7 +2631,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.5.0 | 1.1.7.0 |
+| 1.1.7.0 | 1.1.8.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2702,7 +2706,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.4.0 | 1.5.0 |
+| 1.5.0 | 2.0.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2718,7 +2722,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.0.1 | 2.0.2 |
+| 2.0.2 | 2.0.3 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2850,8 +2854,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.1.0 |
-| :---: |
+| 3.1.0 | 3.2.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2865,7 +2869,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.39.2 | 5.41.7 |
+| 5.41.7 | 5.42.5 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2884,7 +2888,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| v2.1.67.0 | v2.1.80.0 |
+| v2.1.80.0 | v2.1.107.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2918,8 +2922,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 26.10.15 |
-| :---: |
+| 26.10.15 | 26.12.17 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2933,8 +2937,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 6.9.0 |
-| :---: |
+| 6.9.0 | 7.0.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2948,7 +2952,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.0.1 | 3.1.0 |
+| 3.1.0 | 3.2.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2963,7 +2967,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 0.5.239 | 0.5.278 |
+| 0.5.278 | 0.5.359 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2978,7 +2982,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.21.1 | 4.22.0 |
+| 4.22.0 | 4.25.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3009,7 +3013,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.2645.1 | 5.2647.1 |
+| 5.2647.1 | 5.2649.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3023,6 +3027,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="outlook-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/outlook/layout/navigation/HideNavigationButtonsPatch.kt) | Hides Calendar, Apps or the whole bottom bar. Choose which in the patches menu. |
 | <a id="outlook-improve-email-printing"></a>[**Improve email printing**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/printing/ImproveEmailPrintingPatch.kt) | Moves Print to the top of an email's three-dot menu and prints across the full page, with dark text in dark mode too. |
 | <a id="outlook-keep-messages-unread"></a>[**Keep messages unread**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/unread/KeepMessagesUnreadPatch.kt) | Leaves messages unread after opening them, or flagging or moving them from the reading pane. |
+| <a id="outlook-keep-notifications-dismissed"></a>[**Keep notifications dismissed**](patches/src/main/kotlin/app/morphe/patches/outlook/mail/notifications/KeepNotificationsDismissedPatch.kt) | Stops new mail notifications from coming back after you swipe them away. |
 | <a id="outlook-material-3-loading-indicator"></a>[**Material 3 loading indicator**](patches/src/main/kotlin/app/morphe/patches/outlook/layout/loading/LoadingIndicatorPatch.kt) | Shows morphing Material 3 Expressive shapes in place of loading spinners and the pull to refresh ring. |
 | <a id="outlook-move-action-buttons-to-top"></a>[**Move action buttons to top**](patches/src/main/kotlin/app/morphe/patches/outlook/layout/actionbar/MoveActionButtonsToTopPatch.kt) | Moves Delete, Archive and the other action buttons from the bottom to the top when reading or selecting emails. |
 | <a id="outlook-open-email-templates"></a>[**Open email templates**](patches/src/main/kotlin/app/morphe/patches/outlook/misc/templates/OpenEmailTemplatesPatch.kt) | Opens .oft template attachments as new drafts without a Microsoft 365 subscription. |
@@ -3269,7 +3274,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 13.6.0 | 13.7.0 |
+| 13.7.0 | 13.8.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3284,7 +3289,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.106.1 | 2.107.0 |
+| 2.107.0 | 2.109.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3296,7 +3301,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="perplexity-hide-assistant-promotions"></a>[**Hide assistant promotions**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/home/HideAssistantPromotionsPatch.kt) | Hides the Perplexity Assistant banner and the assistant setup card from the Home screen. |
 | <a id="perplexity-hide-search-mode-and-model-buttons"></a>[**Hide search mode and model buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideModeAndModelButtonsPatch.kt) | Hides the search mode switch and the model picker below the ask box. Keeps the plus, microphone, voice mode and Send buttons. |
 | <a id="perplexity-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/perplexity/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides the subscription offer after signing in, the Upgrade plan banner, home screen promotions and upgrade cards in answers. Plan limits still apply. |
-| <a id="perplexity-hide-voice-buttons"></a>[**Hide voice buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideVoiceButtonsPatch.kt) | Hides the microphone and voice mode buttons below the ask box. Keeps the plus, search mode, model and Send buttons. |
+| <a id="perplexity-hide-voice-buttons"></a>[**Hide voice buttons**](patches/src/main/kotlin/app/morphe/patches/perplexity/layout/composer/HideVoiceButtonsPatch.kt) | Hides the microphone and voice mode buttons in the ask box and the Home header. Keeps the plus, search mode, model and Send buttons. |
 
 ---
 
@@ -3306,7 +3311,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.811.267 | 1.823.268 |
+| 1.823.268 | 1.842.271 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3342,14 +3347,14 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.9.3 | 3.9.4 |
+| 3.9.4 | 3.9.5 |
 | :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="pixlr-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/pixlr/misc/tracking/DisableTrackingPatch.kt) | Disables Firebase Analytics, Singular, Facebook App Events, Crashlytics and the app's own usage events. |
 | <a id="pixlr-hide-home-sections"></a>[**Hide home sections**](patches/src/main/kotlin/app/morphe/patches/pixlr/layout/home/HideHomeSectionsPatch.kt) | Hides the selected sections from the home screen.<br><sub>Options: Hide featured carousel, Hide AI Create, Hide AI Tools, +1 more</sub> |
-| <a id="pixlr-keep-doodle-dots"></a>[**Keep Doodle dots**](patches/src/main/kotlin/app/morphe/patches/pixlr/misc/doodle/KeepDoodleDotsPatch.kt) | Keeps dots and short taps made with the Doodle brush in the picture. |
+| <a id="pixlr-keep-doodle-dots"></a>**Keep Doodle dots** | Keeps dots and short taps made with the Doodle brush in the picture. |
 | <a id="pixlr-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/pixlr/ads/RemoveAdsPatch.kt) | Removes ads and the advertising consent prompt. |
 | <a id="pixlr-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/pixlr/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium stickers and effects. Removes ads, subscription screens, the daily save limit and the video watermark. AI tools need account credits. |
 
@@ -3393,7 +3398,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 26.11.4R | 26.11.28R |
+| 26.11.28R | 26.12.28R |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3498,8 +3503,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 0.654.2 |
-| :---: |
+| 0.654.2 | 1.0.17 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3593,7 +3598,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 7.12.13 | 7.12.14 |
+| 7.12.14 | 7.12.16 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3606,6 +3611,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-mail-hide-layout-components"></a>[**Hide layout components**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/layout/HideLayoutComponentsPatch.kt) | Adds settings to hide the Subscription and Report a problem sidebar entries, the Unread button and the sender pictures in the message list. |
 | <a id="proton-mail-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides upgrade buttons, sidebar promotions, upgrade banners and promotional screens. |
 | <a id="proton-mail-keep-list-position"></a>[**Keep list position**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/listposition/KeepListPositionPatch.kt) | Keeps the message list in place when selecting emails and shows Select All in the toolbar. |
+| <a id="proton-mail-keep-text-size-while-writing"></a>[**Keep text size while writing**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/composer/KeepTextSizeWhileWritingPatch.kt) | Keeps one text size when you join two lines in an email you are writing. |
 | <a id="proton-mail-m3e-loading-indicator"></a>[**M3E loading indicator**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/loadingindicator/LoadingIndicatorPatch.kt) | Shows pull to refresh and loading spinners as the Material 3 Expressive shape-morphing loading indicator. |
 | <a id="proton-mail-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/materialswitch/MaterialSwitchesPatch.kt) | Shows switches in the Material 3 style with check and close icons. |
 | <a id="proton-mail-per-account-notifications"></a>[**Per-account notifications**](patches/src/main/kotlin/app/morphe/patches/protonmail/misc/notifications/AccountNotificationsPatch.kt) | Turns off new mail notifications for chosen signed-in accounts, with a switch for each account in the patches menu. |
@@ -3693,6 +3699,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-hide-upgrade-promotions"></a>[**Hide upgrade promotions**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/upselling/HideUpgradePromotionsPatch.kt) | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel, special offers and surveys. |
 | <a id="proton-vpn-material-3-switches"></a>[**Material 3 switches**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/theme/MaterialSwitchesPatch.kt) | Adds check and close icons to switches. |
 | <a id="proton-vpn-pause-vpn"></a>[**Pause VPN**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/pause/PauseVpnPatch.kt) | Adds a Pause button to the connection card. A tap disconnects for the default time, and holding it shows other times. A notification counts down to the reconnect and has a Resume button. The VPN reconnects to the same location when the time is up. |
+| <a id="proton-vpn-reconnect-when-stuck"></a>[**Reconnect when stuck**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/reconnect/ReconnectWhenStuckPatch.kt) | Connects again when the VPN hangs on Connecting for 20 seconds, up to three times per network. Traffic may bypass the VPN for about a second each time. |
 | <a id="proton-vpn-remove-server-change-delay"></a>[**Remove server change delay**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/delay/RemoveServerChangeDelayPatch.kt) | Removes the wait between server changes on free plans. |
 | <a id="proton-vpn-show-free-server-locations"></a>[**Show free server locations**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/freeservers/ShowFreeServerLocationsPatch.kt) | Lists free server locations in Countries and Search and connects to the one you pick. Applies only to free plans. |
 | <a id="proton-vpn-split-tunneling-rules"></a>[**Split tunneling rules**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/splittunneling/SplitTunnelingRulesPatch.kt) | Adds category and keyword rules that include or exclude matching apps in split tunneling, new installs included. Reconnect to apply a change. |
@@ -3729,6 +3736,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-f-droid-hide-upgrade-promotions"></a>**Hide upgrade promotions** | Hides settings that need a paid plan, upgrade banners, the Discover VPN Plus carousel, special offers and surveys. |
 | <a id="proton-vpn-f-droid-material-3-switches"></a>**Material 3 switches** | Adds check and close icons to switches. |
 | <a id="proton-vpn-f-droid-pause-vpn"></a>**Pause VPN** | Adds a Pause button to the connection card. A tap disconnects for the default time, and holding it shows other times. A notification counts down to the reconnect and has a Resume button. The VPN reconnects to the same location when the time is up. |
+| <a id="proton-vpn-f-droid-reconnect-when-stuck"></a>**Reconnect when stuck** | Connects again when the VPN hangs on Connecting for 20 seconds, up to three times per network. Traffic may bypass the VPN for about a second each time. |
 | <a id="proton-vpn-f-droid-remove-server-change-delay"></a>**Remove server change delay** | Removes the wait between server changes on free plans. |
 | <a id="proton-vpn-f-droid-show-free-server-locations"></a>**Show free server locations** | Lists free server locations in Countries and Search and connects to the one you pick. Applies only to free plans. |
 | <a id="proton-vpn-f-droid-split-tunneling-rules"></a>**Split tunneling rules** | Adds category and keyword rules that include or exclude matching apps in split tunneling, new installs included. Reconnect to apply a change. |
@@ -3788,8 +3796,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.1 |
-| :---: |
+| 8.1 | 9.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4392,6 +4400,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="terabox-hide-navigation-buttons"></a>[**Hide navigation buttons**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/navigation/HideNavigationButtonsPatch.kt) | Removes Home, Tera AI or Discover from the bottom bar. Without Home, TeraBox opens on Files.<br><sub>Options: Hide Home, Hide Tera AI, Hide Discover</sub> |
 | <a id="terabox-hide-pending-backup-card"></a>[**Hide pending backup card**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/backup/HidePendingBackupCardPatch.kt) | Removes the pending backup card and the camera upload prompt from the top of the Transfer List. |
 | <a id="terabox-hide-promotions"></a>[**Hide promotions**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/promotions/HidePromotionsPatch.kt) | Removes Premium and sale offers, plus prize and campaign cards, speed-up prompts, floating invites, coupon popups, rating prompts and the import banner on Files. |
+| <a id="terabox-hide-reminders-and-toolbar"></a>[**Hide reminders and toolbar**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/notifications/HideRemindersPatch.kt) | Removes the permanent toolbar and the photo, video, storage and widget reminders from notifications. Android 11 and older keep a plain silent notification. |
 | <a id="terabox-hide-video-recommendations"></a>[**Hide video recommendations**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/recommendations/HideVideoRecommendationsPatch.kt) | Removes recommendations below the player. |
 | <a id="terabox-multi-line-file-names"></a>[**Multi-line file names**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/filenames/MultiLineFileNamesPatch.kt) | Shows long file names on up to three lines in Files and search results. |
 | <a id="terabox-remove-recent-panel"></a>[**Remove recent panel**](patches/src/main/kotlin/app/morphe/patches/terabox/misc/recent/RemoveRecentPanelPatch.kt) | Removes Recent, Starred and Offline from Home. |
@@ -4447,7 +4456,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="tradingview-skip-sign-up-screen"></a>[**Skip sign-up screen**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/onboarding/SkipSignUpPatch.kt) | Opens the app without signing in. Sign in later from the menu. |
 | <a id="tradingview-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/fix/signature/SpoofSignaturePatch.kt) | Enables push notifications for alerts. |
 | <a id="tradingview-start-tab"></a>[**Start tab**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/starttab/StartTabPatch.kt) | Opens the app on the tab you choose in the Patches menu. Watchlist until you change it. |
-| <a id="tradingview-unlock-chart-features"></a>[**Unlock chart features**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/UnlockChartFeaturesPatch.kt) | Unlocks layouts with up to 8 charts, more than 3 indicators and 30 drawings per chart, bar replay on intraday timeframes and the Renko, Kagi, Point &amp; Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan. Live charts refresh every second, or at a slower speed you pick in the Patches menu. |
+| <a id="tradingview-unlock-chart-features"></a>[**Unlock chart features**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/UnlockChartFeaturesPatch.kt) | Unlocks layouts with up to 8 charts, more than 3 indicators and 30 drawings per chart, bar replay on intraday timeframes and the Renko, Kagi, Point &amp; Figure, Line break, Range, Volume candles and HLC area chart types. Any minute or hour interval works, such as 2 minutes or 7 hours, with most built-in indicators. Alerts, watchlists, profile indicators and second or tick intervals follow your plan. Live charts refresh every second, or at a slower speed you pick in the Patches menu. |
 
 ---
 
@@ -4608,7 +4617,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="viber-chat-backup-to-file"></a>[**Chat backup to file**](patches/src/main/kotlin/app/morphe/patches/viber/misc/chatbackup/ChatBackupToFilePatch.kt) | Adds a Chat backups screen to the patches menu. Back up chats saves messages to a file you choose and Restore chats reads them back, without Google Drive. Scheduled backups save to a folder on a timer while Viber is open. |
 | <a id="viber-clone-app"></a>[**Clone app**](patches/src/main/kotlin/app/morphe/patches/viber/misc/clone/CloneAppPatch.kt) | Installs Viber as a separate app with its own data. The copy starts as a linked device when Link as secondary device is included. Also applies Spoof signature.<br><sub>Options: Package name, App name</sub> |
 | <a id="viber-compact-chatgpt-replies"></a>[**Compact ChatGPT replies**](patches/src/main/kotlin/app/morphe/patches/viber/layout/ai/CompactChatGptRepliesPatch.kt) | Shows ChatGPT text replies in chats as one line with an Expand link that opens the reply, the quoted message and the rating buttons, all in the normal message bubble. |
-| <a id="viber-disable-ai-features"></a>[**Disable AI features**](patches/src/main/kotlin/app/morphe/patches/viber/layout/ai/DisableAiFeaturesPatch.kt) | Removes AI, Dailies and inline Translate, and hides ChatGPT replies in chats behind a Show reply link. |
+| <a id="viber-disable-ai-features"></a>[**Disable AI features**](patches/src/main/kotlin/app/morphe/patches/viber/layout/ai/DisableAiFeaturesPatch.kt) | Removes AI, Viber's bot chats, Dailies and inline Translate, and hides ChatGPT replies in chats behind a Show reply link. |
 | <a id="viber-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/viber/misc/analytics/DisableAnalyticsPatch.kt) | Stops Viber's own analytics, Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data, and stops Meta Audience Network from starting with the app. |
 | <a id="viber-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/viber/misc/updates/DisableUpdatePromptsPatch.kt) | Stops the Google Play update dialog, the suggested and required upgrade dialogs and the update request on links this version can't open. Viber's servers can still stop serving an old version. |
 | <a id="viber-disappearing-media-privacy"></a>[**Disappearing media privacy**](patches/src/main/kotlin/app/morphe/patches/viber/layout/mediaprivacy/DisappearingMediaPrivacyPatch.kt) | Stops screenshot alerts and opening reports for disappearing messages. Opening reports resume once you read a newer message in that chat. |
@@ -4950,8 +4959,8 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 4.54.00 |
-| :---: |
+| 4.56.06 | 4.54.00 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|

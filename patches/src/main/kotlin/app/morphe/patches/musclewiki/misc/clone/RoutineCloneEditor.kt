@@ -19,6 +19,7 @@ private const val ALWAYS = 0x14000000
 private const val LOAD_CLOSURE = 0xf9400fb0.toInt()
 private const val LOAD_CLOSURE_CONTEXT = 0xb841f210.toInt()
 private const val DECOMPRESS_MARKER_CONTEXT = 0x8b1c8210.toInt()
+private const val LOAD_PARENT_CONTEXT = 0xb840b210.toInt()
 private const val LOAD_CONTEXT_MARKER = 0xb8417210.toInt()
 private const val COMPARE_MARKER = 0x6b11021f
 private const val ENTER_FRAME = 0xa9bf79fd.toInt()
@@ -62,8 +63,8 @@ private const val STORE_ROUTINE_MARKER = 0xb8000020.toInt()
 private const val STORE_CALLER_ROUTINE = 0xf8000020.toInt()
 private const val LEAVE_FRAME = 0xaa1d03ef.toInt()
 private const val RESTORE_FRAME = 0xa8c179fd.toInt()
-private const val CALLER_ROUTINE_STORE_MASK = 0xffe00fff.toInt()
-private const val CALLER_ROUTINE_STORE = 0xf80003a1.toInt()
+private const val CALLER_ROUTINE_STORE_MASK = 0xffe00fe0.toInt()
+private const val CALLER_ROUTINE_STORE = 0xf80003a0.toInt()
 private const val FIELD_OFFSET_SHIFT = 12
 private const val FIELD_OFFSET_MASK = 0x1ff
 private const val FIELD_OFFSET_SIGN = 0x100
@@ -80,7 +81,9 @@ internal fun ByteArray.addRoutineCloneEditor(targets: RoutineCloneTargets, reset
     val encodedOffset = savedRoutine ushr FIELD_OFFSET_SHIFT and FIELD_OFFSET_MASK
     val callerOffset = if (encodedOffset >= FIELD_OFFSET_SIGN) encodedOffset - FIELD_OFFSET_RANGE else encodedOffset
     val stub = RoutineCloneStub()
-    stub.emit(LOAD_CLOSURE, LOAD_CLOSURE_CONTEXT, DECOMPRESS_MARKER_CONTEXT, LOAD_CONTEXT_MARKER)
+    stub.emit(LOAD_CLOSURE, LOAD_CLOSURE_CONTEXT, DECOMPRESS_MARKER_CONTEXT)
+    if (targets.capturesMenuInParentContext) stub.emit(LOAD_PARENT_CONTEXT, DECOMPRESS_MARKER_CONTEXT)
+    stub.emit(LOAD_CONTEXT_MARKER)
     stub.emit(methods.poolLoad(marker, 17))
     stub.emit(COMPARE_MARKER)
     stub.branch("clone", EQUAL, true)

@@ -38,31 +38,55 @@ val unlockPlatinumPatch = patch(
     execute {
         grantRevenueCatEntitlements(ENTITLEMENT to PRODUCT)
 
-        RequestCustomerInfoFingerprint.match().let { match ->
-            val (fetchPolicyCall) = match.instructionMatches
-            match.method.useCachedCustomerInfo(fetchPolicyCall.index)
-
-            planStateConstructorFingerprint(match.classDef.type).match().let { constructor ->
-                constructor.method.loadPlatinumPlan(constructor.instructionMatches.single().index)
-            }
+        val verifiedPlanConstructor = VerifiedPlanConstructorFingerprint.matchOrNull()?.method
+        if (verifiedPlanConstructor != null) {
+            verifiedPlanConstructor.keepPlatinumPlanVerified()
+        } else {
+            unlockUnverifiedPlan()
         }
+    }
+}
 
-        FetchPlanFingerprint.match().let { match ->
-            val (invalidateCacheIndex, fetchPolicyIndex, _, basicFallbackIndex) =
-                match.instructionMatches.map { it.index }
-            match.method.apply {
-                loadPlatinumPlan(basicFallbackIndex)
-                useCachedCustomerInfo(fetchPolicyIndex)
-                removeInstruction(invalidateCacheIndex)
-            }
+private fun MutableMethod.keepPlatinumPlanVerified() {
+    val instantClass = parameterTypes[1]
+    addInstructions(
+        0,
+        """
+            const-string p1, "PLATINUM"
+            invoke-static { p1 }, $PLAN_CLASS->valueOf(Ljava/lang/String;)$PLAN_CLASS
+            move-result-object p1
+            invoke-static {}, $instantClass->now()$instantClass
+            move-result-object p2
+            const/4 p3, 0x0
+        """,
+    )
+}
+
+private fun unlockUnverifiedPlan() {
+    RequestCustomerInfoFingerprint.match().let { match ->
+        val (fetchPolicyCall) = match.instructionMatches
+        match.method.useCachedCustomerInfo(fetchPolicyCall.index)
+
+        planStateConstructorFingerprint(match.classDef.type).match().let { constructor ->
+            constructor.method.loadPlatinumPlan(constructor.instructionMatches.single().index)
         }
+    }
 
-        if (validate) StoredPlanDefaultFingerprint.matchAll(3..3)
-
-        StoredPlanDefaultFingerprint.matchAllMethodIndicesForEach { defaultIndex ->
-            val register = getInstruction<OneRegisterInstruction>(defaultIndex).registerA
-            replaceInstruction(defaultIndex, "const-string v$register, \"PLATINUM\"")
+    FetchPlanFingerprint.match().let { match ->
+        val (invalidateCacheIndex, fetchPolicyIndex, _, basicFallbackIndex) =
+            match.instructionMatches.map { it.index }
+        match.method.apply {
+            loadPlatinumPlan(basicFallbackIndex)
+            useCachedCustomerInfo(fetchPolicyIndex)
+            removeInstruction(invalidateCacheIndex)
         }
+    }
+
+    if (validate) StoredPlanDefaultFingerprint.matchAll(3..3)
+
+    StoredPlanDefaultFingerprint.matchAllMethodIndicesForEach { defaultIndex ->
+        val register = getInstruction<OneRegisterInstruction>(defaultIndex).registerA
+        replaceInstruction(defaultIndex, "const-string v$register, \"PLATINUM\"")
     }
 }
 

@@ -10,6 +10,7 @@ package app.morphe.patches.etsy.shops
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -38,12 +39,13 @@ internal object ApplicationOnCreateFingerprint : Fingerprint(
 internal object ListingGridFingerprint : Fingerprint(
     isStatic = true,
     returnType = "V",
-    parameters = listOf("L", "L", "I", "L", "Ljava/lang/Boolean;", "Z"),
     filters = listOf(
         fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/util/ArrayList;"),
+        opcode(Opcode.DIV_INT, MatchAfterImmediately()),
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             type = "Lcom/etsy/android/ui/search/component/model/SearchStyle;",
+            location = MatchAfterImmediately(),
         ),
     ),
 )
@@ -54,6 +56,24 @@ internal object ListingTileFingerprint : Fingerprint(
         string("ListingUiModel(listingId="),
         string(", shopId="),
         fieldAccess(opcode = Opcode.IGET_WIDE, type = "J", location = MatchAfterImmediately()),
+    ),
+)
+
+private fun actionListItemCall(vararg slotsBeforeIcon: String) = methodCall(
+    opcode = Opcode.INVOKE_STATIC_RANGE,
+    returnType = "V",
+    parameters = listOf(
+        "Ljava/lang/String;",
+        FUNCTION0_CLASS,
+        "Landroidx/compose/ui/Modifier;",
+        "$COLLAGE_LIST_PACKAGE/ActionListItemState;",
+        "$COLLAGE_LIST_PACKAGE/ListItemVariant;",
+        "$COLLAGE_LIST_PACKAGE/ListItemDensity;",
+        *slotsBeforeIcon,
+        "L",
+        COMPOSER_CLASS,
+        "I",
+        "I",
     ),
 )
 
@@ -72,22 +92,7 @@ internal object ListingMenuFingerprint : Fingerprint(
         methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf(FUNCTION0_CLASS), returnType = "L"),
         methodCall(definingClass = COLLAGE_ICONS_CLASS, parameters = emptyList(), returnType = "L"),
         methodCall(opcode = Opcode.INVOKE_DIRECT, name = "<init>", parameters = listOf("L")),
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC_RANGE,
-            returnType = "V",
-            parameters = listOf(
-                "Ljava/lang/String;",
-                FUNCTION0_CLASS,
-                "Landroidx/compose/ui/Modifier;",
-                "$COLLAGE_LIST_PACKAGE/ActionListItemState;",
-                "$COLLAGE_LIST_PACKAGE/ListItemVariant;",
-                "$COLLAGE_LIST_PACKAGE/ListItemDensity;",
-                "L",
-                COMPOSER_CLASS,
-                "I",
-                "I",
-            ),
-        ),
+        anyInstruction(actionListItemCall(), actionListItemCall("Lkotlin/jvm/functions/Function2;")),
         methodCall(
             definingClass = COMPOSER_CLASS,
             parameters = emptyList(),
@@ -116,7 +121,6 @@ internal object ReportListingFingerprint : Fingerprint(
 )
 
 internal object ListingTopBarFingerprint : Fingerprint(
-    isStatic = true,
     filters = listOf(
         methodCall(definingClass = LISTING_FETCH_CLASS, returnType = SHOP_CLASS),
         methodCall(definingClass = LISTING_FETCH_CLASS, returnType = LISTING_CLASS),

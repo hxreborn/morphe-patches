@@ -8,14 +8,8 @@
 package app.morphe.patches.protonvpn.misc.wifi
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
-import app.morphe.patches.protonvpn.misc.connection.ConnectionManagerConnectFingerprint
 import app.morphe.patches.protonvpn.misc.settings.APPLICATION_CLASS
-import com.android.tools.smali.dexlib2.Opcode
-
-private const val CONNECT_WINDOW = 12
 
 internal const val QUICK_TILE_RECEIVER = "Lcom/protonvpn/android/quicktile/QuickTileActionReceiver;"
 
@@ -41,18 +35,4 @@ internal object QuickTileStateFileFingerprint : Fingerprint(
 internal object QuickTileSignedInFieldFingerprint : Fingerprint(
     name = "<clinit>",
     filters = listOf(string("isLoggedIn"), string("isAutoOpenForDefaultConnection")),
-)
-
-internal object RestoreConnectionFingerprint : Fingerprint(
-    classFingerprint = ConnectionManagerConnectFingerprint,
-    filters = listOf(
-        string("Process restore: "),
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
-            parameters = listOf("L", "L", "L"),
-            returnType = "V",
-            location = MatchAfterWithin(CONNECT_WINDOW),
-        ),
-    ),
 )

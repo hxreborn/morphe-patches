@@ -50,16 +50,13 @@ internal object ApplicationGuidFingerprint : Fingerprint(
     filters = listOf(string(GUID_PREFERENCE)),
 )
 
-internal object HttpInterceptorFingerprint : Fingerprint(
+internal object RequestSigningFingerprint : Fingerprint(
     name = "intercept",
-    filters = listOf(
-        string(REQUEST_SIGNING_LOG),
-        string(SECURITY_KEY_PREFERENCE),
-        methodCall(definingClass = CIPHER_CLASS, name = "doFinal"),
-    ),
+    filters = listOf(string(REQUEST_SIGNING_LOG)),
 )
 
 internal object ResponseBodyCreationFingerprint : Fingerprint(
+    name = "intercept",
     filters = listOf(
         string(SECURITY_KEY_PREFERENCE),
         methodCall(definingClass = CIPHER_CLASS, name = "doFinal"),

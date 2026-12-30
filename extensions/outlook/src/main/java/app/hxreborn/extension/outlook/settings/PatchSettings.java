@@ -35,6 +35,8 @@ public final class PatchSettings {
 
     static final String KEEP_MESSAGES_UNREAD = "keep_messages_unread";
 
+    static final String KEEP_NOTIFICATIONS_DISMISSED = "keep_notifications_dismissed";
+
     static final String REMOVE_INBOX_ADS = "remove_inbox_ads";
 
     static final String OPEN_EMAIL_TEMPLATES = "open_email_templates";
@@ -61,6 +63,8 @@ public final class PatchSettings {
 
     static final String PREFERENCES_NAME = "hx_outlook_patches";
 
+    private static final String SWIPED_NOTIFICATIONS = "swiped_notifications";
+
     private static volatile SharedPreferences preferences;
 
     private static volatile boolean actionButtonsOnTopSinceStart;
@@ -77,6 +81,20 @@ public final class PatchSettings {
 
     public static boolean keepMessagesUnread() {
         return isEnabled(KEEP_MESSAGES_UNREAD);
+    }
+
+    public static boolean keepNotificationsDismissed() {
+        return isEnabled(KEEP_NOTIFICATIONS_DISMISSED);
+    }
+
+    public static String swipedNotifications() {
+        return (preferences != null) ? preferences.getString(SWIPED_NOTIFICATIONS, "") : "";
+    }
+
+    public static void saveSwipedNotifications(String ids) {
+        if (preferences == null || !preferences.edit().putString(SWIPED_NOTIFICATIONS, ids).commit()) {
+            Log.w(LOG_TAG, "Failed to save the swiped notifications");
+        }
     }
 
     public static boolean removeInboxAds() {

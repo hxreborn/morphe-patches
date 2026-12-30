@@ -57,16 +57,16 @@ val removeChatProtectionPatch = patch(
             MediaViewerConfigFingerprint.match()
 
         saveRestrictions.forEach { restriction ->
-            restriction.method.ignorePrivacyChatSetting(restriction.instructionMatches.first().index)
+            restriction.method.forceFalseResult(restriction.instructionMatches.first().index)
         }
     }
 }
 
 private fun Fingerprint.ignorePrivacyChatSetting(requireMatches: Boolean = true) =
-    matchAllMethodIndicesForEach(requireMatches) { index -> ignorePrivacyChatSetting(index) }
+    matchAllMethodIndicesForEach(requireMatches) { index -> forceFalseResult(index) }
 
-private fun MutableMethod.ignorePrivacyChatSetting(settingReadIndex: Int) {
-    val resultIndex = settingReadIndex + 1
+internal fun MutableMethod.forceFalseResult(callIndex: Int) {
+    val resultIndex = callIndex + 1
     val register = getInstruction<OneRegisterInstruction>(resultIndex).registerA
     replaceInstruction(resultIndex, "const/4 v$register, 0x0")
 }

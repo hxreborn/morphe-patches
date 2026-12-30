@@ -8,19 +8,25 @@
 package app.morphe.patches.moonreader.ads
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+
+private const val AD_FREE_LAUNCHES = 3L
 
 internal object DisableAdsFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+    isStatic = true,
     returnType = "Z",
     parameters = emptyList(),
     filters = listOf(
-        fieldAccess(name = "subscribeAdFree", type = "Z"),
-        methodCall(name = "inRewardedVideoRemoveAdTime", returnType = "Z"),
-        fieldAccess(name = "runCount", type = "I"),
+        fieldAccess(opcode = Opcode.SGET_BOOLEAN),
+        methodCall(definingClass = "this", parameters = emptyList(), returnType = "Z"),
+        fieldAccess(opcode = Opcode.SGET, type = "I"),
+        literal(AD_FREE_LAUNCHES, location = MatchAfterImmediately()),
     ),
 )
 

@@ -64,7 +64,7 @@
   <string name="hx_patch_name_start_folder">Start folder</string>
   <string name="hx_patch_name_unfiled_chats">Unfiled chats</string>
   <string name="hx_patch_description_compact_chatgpt_replies">Shows ChatGPT text replies in chats as one line with an Expand link that opens the reply, the quoted message and the rating buttons, all in the normal message bubble.</string>
-  <string name="hx_patch_description_disable_ai_features">Removes AI, Dailies and inline Translate, and hides ChatGPT replies in chats behind a Show reply link.</string>
+  <string name="hx_patch_description_disable_ai_features">Removes AI, Viber\'s bot chats, Dailies and inline Translate, and hides ChatGPT replies in chats behind a Show reply link.</string>
   <string name="hx_patch_description_disable_analytics">Stops Viber\'s own analytics, Mixpanel, Adjust, Braze, Firebase, Crashlytics and Snap Kit from collecting and sending usage data, and stops Meta Audience Network from starting with the app.</string>
   <string name="hx_patch_description_disable_update_prompts">Stops the Google Play update dialog, the suggested and required upgrade dialogs and the update request on links this version can\'t open. Viber\'s servers can still stop serving an old version.</string>
   <string name="hx_patch_description_disappearing_media_privacy">Stops screenshot alerts and opening reports for disappearing messages. Opening reports resume once you read a newer message in that chat.</string>
@@ -164,7 +164,7 @@
   <string name="hx_viber_section_summary_app">Linked devices, Viber Plus</string>
   <string name="hx_patch_summary_remove_deleted_message_notices">Deleted messages leave no notice in chats</string>
   <string name="hx_patch_summary_keep_deleted_messages">Keeps and marks messages the sender deleted</string>
-  <string name="hx_patch_summary_disable_ai_features">Removes AI, Dailies and inline Translate</string>
+  <string name="hx_patch_summary_disable_ai_features">Removes AI, bot chats, Dailies and inline Translate</string>
   <string name="hx_patch_summary_compact_chatgpt_replies">Shows replies as one line you can expand</string>
   <string name="hx_patch_summary_filter_business_chats">Filters the chats you choose after you read them</string>
   <string name="hx_patch_summary_mute_business_chats">Adds Mute to business chats</string>

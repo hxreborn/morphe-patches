@@ -24,6 +24,18 @@ private val fetchCurrentPolicy = fieldAccess(
     opcode = Opcode.SGET_OBJECT,
 )
 
+private object CachedPlanToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    strings = listOf("CachedPlan(plan="),
+)
+
+internal object VerifiedPlanConstructorFingerprint : Fingerprint(
+    classFingerprint = CachedPlanToStringFingerprint,
+    name = "<init>",
+    parameters = listOf(PLAN_CLASS, "L", "L"),
+)
+
 internal object FetchPlanFingerprint : Fingerprint(
     filters = listOf(
         methodCall(definingClass = "Lcom/revenuecat/purchases/Purchases;", name = "invalidateCustomerInfoCache"),

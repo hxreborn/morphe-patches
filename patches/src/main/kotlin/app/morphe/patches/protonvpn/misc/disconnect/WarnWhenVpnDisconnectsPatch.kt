@@ -17,7 +17,7 @@ import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.protonvpn.misc.connection.ConnectionManagerConnectFingerprint
 import app.morphe.patches.protonvpn.misc.connection.LogoutTriggerFingerprint
 import app.morphe.patches.protonvpn.misc.connection.VPN_STATE
-import app.morphe.patches.protonvpn.misc.connection.disconnectTriggerType
+import app.morphe.patches.protonvpn.misc.connection.hookDisconnecting
 import app.morphe.patches.protonvpn.misc.connection.hookNotificationReceiver
 import app.morphe.patches.protonvpn.misc.connection.hookUserDisconnect
 import app.morphe.patches.protonvpn.misc.connection.hookVpnState
@@ -39,8 +39,7 @@ private const val ON_RECEIVE =
 
 private fun hookDisconnects() {
     hookUserDisconnect("$DISCONNECT_WARNING->onUserDisconnect()V")
-    disconnectBlockingFingerprint(disconnectTriggerType()).method
-        .addInstructions(0, "invoke-static { p1 }, $DISCONNECT_WARNING->onDisconnecting(Ljava/lang/Object;)V")
+    hookDisconnecting("$DISCONNECT_WARNING->onDisconnecting(Ljava/lang/Object;)V")
 
     replaceTypeChecks(
         mapOf(

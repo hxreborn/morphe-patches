@@ -38,6 +38,11 @@ internal val outlookEmailPrintingExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/outlook-email-printing.mpe")
 }
 
+internal val outlookSwipedNotificationsExtensionPatch = patch {
+    dependsOn(outlookSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/outlook-swiped-notifications.mpe")
+}
+
 internal val outlookUnreadShortcutExtensionPatch = patch {
     dependsOn(outlookSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/outlook-unread-shortcut.mpe")

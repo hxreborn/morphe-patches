@@ -26,19 +26,21 @@ import java.util.List;
 
 import android.content.pm.PackageManager;
 import android.util.Log;
+import android.view.View;
 
+import app.hxreborn.extension.shared.loading.LoadingIndicatorView;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckScope;
 import app.hxreborn.extension.shared.patchesmenu.update.UpdateCheck;
 
-final class AboutContent {
+public final class AboutContent {
 
     private static final String LINE_SEPARATOR = "\n";
 
     private static final String PRE_RELEASE_MARK = "-";
 
-    final AboutHost host;
+    public final AboutHost host;
 
     final String appName;
 
@@ -77,7 +79,7 @@ final class AboutContent {
         return new AboutContent(host, facts, appVersion);
     }
 
-    String text(String name, String english, Object... arguments) {
+    public String text(String name, String english, Object... arguments) {
         return MenuStrings.text(this.host.activity(), name, english, arguments);
     }
 
@@ -91,6 +93,17 @@ final class AboutContent {
 
     String appLabel() {
         return this.appVersion.isEmpty() ? this.appName : this.appName + " " + this.appVersion;
+    }
+
+    public View loadingIndicator(String description) {
+        LoadingIndicatorView indicator = new LoadingIndicatorView(this.host.activity());
+        indicator.setIndicatorColor(this.host.style().accent);
+        indicator.setIndeterminate(true);
+        indicator.setContentDescription(description);
+        if (description == null) {
+            indicator.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+        return indicator;
     }
 
     boolean preRelease() {

@@ -25,7 +25,10 @@ import java.util.List;
 
 import android.app.Activity;
 import android.content.ClipboardManager;
+import android.graphics.Rect;
 import android.view.View;
+import android.view.ViewParent;
+import android.widget.ScrollView;
 import org.assertj.core.api.Assertions;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -35,6 +38,10 @@ import org.robolectric.annotation.Config;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = { 23, 28, 30 })
 public final class PatchStatusPageTest {
+
+    private static final int PAGE_WIDTH_PX = 400;
+
+    private static final int VIEWPORT_HEIGHT_PX = 40;
 
     private final Activity activity = AboutFixtures.activity();
 
@@ -135,6 +142,44 @@ public final class PatchStatusPageTest {
         AboutFixtures.withDescription(page, PatchStatusPage.EXPAND_ALL).performClick();
         Assertions.assertThat(AboutFixtures.visibleTexts(page))
             .contains("Replaces the dark background with pure black.", "Shows an icon on every event.");
+    }
+
+    @Test
+    public void rowWithoutDescriptionKeepsItsPlaceWhenAllRowsAboveOpen() {
+        View page = page(host("AMOLED dark theme", "Material You accent", "Show event icons"));
+        View row = (View) AboutFixtures.findText(page, "Disable analytics").getParent().getParent();
+        ScrollView scroll = enclosingScroll(row);
+        layOut(scroll);
+        scroll.scrollTo(0, topIn(scroll, row));
+        int before = topIn(scroll, row);
+        Assertions.assertThat(scroll.getScrollY()).isEqualTo(before);
+
+        AboutFixtures.withDescription(page, PatchStatusPage.EXPAND_ALL).performClick();
+        layOut(scroll);
+        scroll.getViewTreeObserver().dispatchOnPreDraw();
+
+        Assertions.assertThat(topIn(scroll, row)).isGreaterThan(before);
+        Assertions.assertThat(scroll.getScrollY()).isEqualTo(topIn(scroll, row));
+    }
+
+    private static ScrollView enclosingScroll(View row) {
+        ViewParent parent = row.getParent();
+        while (!(parent instanceof ScrollView)) {
+            parent = parent.getParent();
+        }
+        return (ScrollView) parent;
+    }
+
+    private static void layOut(ScrollView scroll) {
+        scroll.measure(View.MeasureSpec.makeMeasureSpec(PAGE_WIDTH_PX, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(VIEWPORT_HEIGHT_PX, View.MeasureSpec.EXACTLY));
+        scroll.layout(0, 0, PAGE_WIDTH_PX, VIEWPORT_HEIGHT_PX);
+    }
+
+    private static int topIn(ScrollView scroll, View row) {
+        Rect bounds = new Rect();
+        scroll.offsetDescendantRectToMyCoords(row, bounds);
+        return bounds.top;
     }
 
     private static List<View> expandableRows(View page) {

@@ -1562,6 +1562,22 @@ public final class ChatClientTest {
     }
 
     @Test
+    public void modelListKeepsOnlyChatCompletionsWhenEntriesNameTheirEndpoint() throws JSONException {
+        // given
+        String json = "{\"data\":[" + "{\"id\":\"vendor/chat\",\"type\":\"openai/chat-completions\"},"
+                + "{\"id\":\"vendor/image\",\"type\":\"openai/image-generations\"},"
+                + "{\"id\":\"vendor/video\",\"type\":\"internal/video-generations/submit\"},"
+                + "{\"id\":\"vendor/messages\",\"type\":\"anthropic/messages\"},"
+                + "{\"id\":\"vendor/plain\",\"type\":\"chat\"}," + "{\"id\":\"vendor/untyped\"}]}";
+
+        // when
+        ModelList models = ChatFixtures.parsedModels(json);
+
+        // then
+        assertEquals(Arrays.asList("vendor/chat", "vendor/plain", "vendor/untyped"), models.ids);
+    }
+
+    @Test
     public void emptyModelListIsASuccess() {
         // given
         this.server.respondWith(200, "{\"data\":[]}");

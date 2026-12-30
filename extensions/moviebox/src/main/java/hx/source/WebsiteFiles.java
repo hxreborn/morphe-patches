@@ -382,23 +382,28 @@ final class WebsiteFiles {
         if (isRefused(answer)) {
             List<String> published = this.publishedHeaders.refresh();
             if (!published.equals(siteHeaders)) {
-                answer = requestPlay(key, playUrl, page, published);
+                siteHeaders = published;
+                answer = requestPlay(key, playUrl, page, siteHeaders);
             }
         }
         String reason = reasonOf(answer.body);
         if (answer.code != HttpURLConnection.HTTP_OK || UPGRADE_NOTICE.equals(reason)) {
             throw new IOException("HTTP " + answer.code + suffixOf(reason) + " for " + Uri.parse(playUrl).getPath());
         }
+        if (!VIP_LOCKED.equals(reason)) {
+            this.publishedHeaders.saveAccepted(siteHeaders);
+        }
         return answer.body;
     }
 
     private static WebsiteAnswer requestPlay(String key, String playUrl, Uri page, List<String> siteHeaders)
             throws IOException {
-        String playerUrl = playUrl + playerQueryOf(page);
+        String siteUrl = playUrl + PublishedHeaders.playQueryIn(siteHeaders);
+        String playerUrl = siteUrl + playerQueryOf(page);
         WebsiteAnswer answer = request(key, playerUrl,
                 WebsiteHeaders.ofPlayer(new URL(playerUrl), new URL(page.toString()), siteHeaders), page.getHost());
         return isRefused(answer)
-                ? request(key, playUrl, WebsiteHeaders.required(page.toString(), siteHeaders), page.getHost()) : answer;
+                ? request(key, siteUrl, WebsiteHeaders.required(page.toString(), siteHeaders), page.getHost()) : answer;
     }
 
     private static String playerQueryOf(Uri page) {

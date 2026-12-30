@@ -361,8 +361,7 @@ public final class TvFilesTest {
         String playInfo;
         try {
             playInfo = new TvFiles(new SlowApi(this.api, Endpoints.TV_PLAY_INFO), new EpisodeLengths())
-                .playInfoLongerThan(
-                        this.streamLimits.find(PlayAnswer.unlimited(PREVIEW, "77", 0, 0), WithoutCookies.INSTANCE));
+                .playInfoLongerThan(this.streamLimits.find(PlayAnswer.unlimited(PREVIEW, "77", 0, 0), (manifest) -> 0));
         } finally {
             PlayBudget.end();
         }
@@ -375,8 +374,8 @@ public final class TvFilesTest {
     }
 
     private String playInfoFor(String phoneAnswer) {
-        return this.tvFiles.playInfoLongerThan(
-                this.streamLimits.find(PlayAnswer.unlimited(phoneAnswer, "77", 0, 0), WithoutCookies.INSTANCE));
+        return this.tvFiles
+            .playInfoLongerThan(this.streamLimits.find(PlayAnswer.unlimited(phoneAnswer, "77", 0, 0), (manifest) -> 0));
     }
 
     private void putTvFiles(String... files) {

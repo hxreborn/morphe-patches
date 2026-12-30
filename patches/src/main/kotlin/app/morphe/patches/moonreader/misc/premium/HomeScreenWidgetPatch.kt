@@ -7,12 +7,14 @@
  */
 package app.morphe.patches.moonreader.misc.premium
 
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
 private const val COMPONENTS_PACKAGE = "com.flyersoft.components"
+private const val WIDGET_PROVIDER_CLASS = "Lcom/flyersoft/components/WidgetProvider;"
 private const val APP_THEME = "@style/MRThemeSelector"
 private const val WIDGET_OPTIONS_THEME = "hx_widget_options_theme"
 private val TRANSLUCENT_WINDOW_ATTRIBUTES = mapOf(
@@ -24,6 +26,8 @@ private val TRANSLUCENT_WINDOW_ATTRIBUTES = mapOf(
 
 internal val homeScreenWidgetPatch = patch {
     execute {
+        if (classDefByOrNull(WIDGET_PROVIDER_CLASS) == null) return@execute
+
         document("res/values/styles.xml").use { document ->
             document.documentElement.appendChild(
                 document.createElement("style").apply {

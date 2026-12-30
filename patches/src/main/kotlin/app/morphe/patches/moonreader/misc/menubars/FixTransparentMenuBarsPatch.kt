@@ -10,7 +10,9 @@ package app.morphe.patches.moonreader.misc.menubars
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 @Suppress("unused")
 val fixTransparentMenuBarsPatch = patch(
@@ -21,16 +23,19 @@ val fixTransparentMenuBarsPatch = patch(
     compatibleWith(AppCompatibilities.MOON_READER)
 
     execute {
+        val initDynamicColors = InitDynamicColorsFingerprint.originalMethod
+        val dynamicColorsLoaded = InitDynamicColorsFingerprint.instructionMatches.last()
+            .instruction.getReference<FieldReference>()!!
         val match = ReaderOnCreateFingerprint.match()
-        val afterOptionsLoaded = match.instructionMatches.single().index + 1
+        val afterOptionsLoaded = match.instructionMatches.last().index + 1
         val hasDynamicColors = match.method.findFreeRegister(afterOptionsLoaded)
 
         match.method.addInstructions(
             afterOptionsLoaded,
             """
-                sget-boolean v$hasDynamicColors, Lcom/flyersoft/tools/A;->sysHasDynamicColors:Z
+                sget-boolean v$hasDynamicColors, $dynamicColorsLoaded
                 if-nez v$hasDynamicColors, :colors_ready
-                invoke-static { p0 }, Lcom/flyersoft/tools/C;->initDynamicColors(Landroid/content/Context;)V
+                invoke-static { p0 }, $initDynamicColors
                 :colors_ready
                 nop
             """,

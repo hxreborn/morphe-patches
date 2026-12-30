@@ -39,6 +39,12 @@ public final class AmoledThemeTest {
 
     private static final long STOCK_DARK_BACKGROUND = 0xFF0F0F0F00000000L;
 
+    private static final long STOCK_SETTINGS_PAGE = 0xFF1E1E1E00000000L;
+
+    private static final long STOCK_SETTINGS_CARD = 0xFF29292900000000L;
+
+    private static final long LIGHT_SURFACE = 0xFFFFFFFF00000000L;
+
     private static final long COMPOSE_BLACK = 0xFF00000000000000L;
 
     @After
@@ -69,6 +75,34 @@ public final class AmoledThemeTest {
         PatchSettings.setEnabled(PatchSettings.AMOLED_THEME, false);
 
         Assert.assertEquals(STOCK_DARK_BACKGROUND, AmoledTheme.background(STOCK_DARK_BACKGROUND));
+    }
+
+    @Test
+    @Config(shadows = AppliedAmoledTheme.class)
+    public void replaceStockSettingsColors() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertEquals(COMPOSE_BLACK, AmoledTheme.settingsPage(STOCK_SETTINGS_PAGE));
+        Assert.assertEquals(STOCK_SETTINGS_PAGE, AmoledTheme.settingsCard(STOCK_SETTINGS_CARD));
+    }
+
+    @Test
+    @Config(shadows = AppliedAmoledTheme.class)
+    public void keepLightSettingsColors() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+
+        Assert.assertEquals(LIGHT_SURFACE, AmoledTheme.settingsPage(LIGHT_SURFACE));
+        Assert.assertEquals(LIGHT_SURFACE, AmoledTheme.settingsCard(LIGHT_SURFACE));
+    }
+
+    @Test
+    @Config(shadows = AppliedAmoledTheme.class)
+    public void keepStockSettingsColorsWhenTheSwitchIsOff() {
+        PatchSettings.initialize(RuntimeEnvironment.getApplication());
+        PatchSettings.setEnabled(PatchSettings.AMOLED_THEME, false);
+
+        Assert.assertEquals(STOCK_SETTINGS_PAGE, AmoledTheme.settingsPage(STOCK_SETTINGS_PAGE));
+        Assert.assertEquals(STOCK_SETTINGS_CARD, AmoledTheme.settingsCard(STOCK_SETTINGS_CARD));
     }
 
     @Implements(AppliedPatches.class)

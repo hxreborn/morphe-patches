@@ -35,9 +35,9 @@ import org.robolectric.Robolectric;
 
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
-final class AboutFixtures {
+public final class AboutFixtures {
 
-    static final String BUNDLE = "1.94.0-dev.9";
+    public static final String BUNDLE = "1.94.0-dev.9";
 
     static final String STABLE_BUNDLE = "1.94.0";
 
@@ -54,7 +54,7 @@ final class AboutFixtures {
     private AboutFixtures() {
     }
 
-    static Activity activity() {
+    public static Activity activity() {
         return Robolectric.buildActivity(Activity.class).setup().get();
     }
 
@@ -78,7 +78,7 @@ final class AboutFixtures {
         };
     }
 
-    static FakeAboutHost host(Activity activity, String bundleVersion, String... applied) {
+    public static FakeAboutHost host(Activity activity, String bundleVersion, String... applied) {
         return new FakeAboutHost(activity, style(activity), new HashSet<>(Arrays.asList(applied)), bundleVersion);
     }
 
@@ -87,11 +87,11 @@ final class AboutFixtures {
                 updateCheckEnabled);
     }
 
-    static AboutContent content(FakeAboutHost host, String support, String target, boolean updateCheckEnabled) {
+    public static AboutContent content(FakeAboutHost host, String support, String target, boolean updateCheckEnabled) {
         return AboutContent.of(host, facts(support, target, updateCheckEnabled), APP_VERSION);
     }
 
-    static List<String> visibleTexts(View root) {
+    public static List<String> visibleTexts(View root) {
         List<String> texts = new ArrayList<>();
         collect(root, texts, true);
         return texts;

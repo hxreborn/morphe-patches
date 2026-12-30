@@ -64,7 +64,7 @@
   <string name="hx_patch_name_start_folder">Начална папка</string>
   <string name="hx_patch_name_unfiled_chats">Чатове извън папки</string>
   <string name="hx_patch_description_compact_chatgpt_replies">Показва текстовите отговори на ChatGPT в чатовете като един ред с връзка Разгъни, която отваря отговора, цитираното съобщение и бутоните за оценка, всичко в обикновения балон за съобщения.</string>
-  <string name="hx_patch_description_disable_ai_features">Премахва AI функциите, Днес 360° и вградения Превод, а отговорите на ChatGPT в чатовете скрива зад връзка Покажи отговора.</string>
+  <string name="hx_patch_description_disable_ai_features">Премахва AI функциите, чатовете с ботовете на Viber, Днес 360° и вградения Превод, а отговорите на ChatGPT в чатовете скрива зад връзка Покажи отговора.</string>
   <string name="hx_patch_description_disable_analytics">Спира събирането и изпращането на данни за използване от собствената аналитика на Viber, Mixpanel, Adjust, Braze, Firebase, Crashlytics и Snap Kit и не позволява на Meta Audience Network да се стартира заедно с приложението.</string>
   <string name="hx_patch_description_disable_update_prompts">Спира диалога за актуализация от Google Play, предложените и задължителните диалози за надграждане и молбата за актуализация при връзки, които тази версия не може да отвори. Сървърите на Viber пак могат да спрат да обслужват стара версия.</string>
   <string name="hx_patch_description_disappearing_media_privacy">Спира предупрежденията за снимки на екрана и известията за отваряне на изчезващи съобщения. Известията за отваряне се възобновяват, щом прочетеш по-ново съобщение в този чат.</string>
@@ -164,7 +164,7 @@
   <string name="hx_viber_section_summary_app">Свързани устройства, Viber Plus</string>
   <string name="hx_patch_summary_remove_deleted_message_notices">Изтритите съобщения не оставят следа в чатовете</string>
   <string name="hx_patch_summary_keep_deleted_messages">Запазва и отбелязва съобщенията, изтрити от подателя</string>
-  <string name="hx_patch_summary_disable_ai_features">Премахва ИИ, Dailies и вградения превод</string>
+  <string name="hx_patch_summary_disable_ai_features">Премахва ИИ, чат ботове, Dailies и превода</string>
   <string name="hx_patch_summary_compact_chatgpt_replies">Показва отговорите на един ред, който може да разгънете</string>
   <string name="hx_patch_summary_filter_business_chats">Филтрира избраните чатове, след като ги прочетете</string>
   <string name="hx_patch_summary_mute_business_chats">Добавя изключване на звука за бизнес чатове</string>

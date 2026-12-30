@@ -87,7 +87,7 @@ public final class WifiConnect {
 
     public static void onConnect(Object connectIntent) {
         final WifiWatch active = activeWatch();
-        if (active != null && !VpnConnection.isGuestHole(connectIntent)) {
+        if (active != null && !VpnConnection.isStartingReconnect() && !VpnConnection.isGuestHole(connectIntent)) {
             active.onConnect();
         }
     }

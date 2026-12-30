@@ -20,6 +20,8 @@
  */
 package hx.source;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -30,8 +32,6 @@ import java.util.regex.Pattern;
 
 import android.net.Uri;
 import android.util.Log;
-import hx.dash.CdnCookies;
-import hx.dash.DashFile;
 import hx.util.Logs;
 import hx.util.PlayBudget;
 import hx.util.Tasks;
@@ -42,6 +42,8 @@ import org.json.JSONObject;
 final class StreamLimits {
 
     private static final long LOOKUP_TIMEOUT_MS = 3000L;
+
+    private static final int FULL_HD_HEIGHT = 1080;
 
     private static final Pattern LOW_TIER = Pattern.compile("/low/(\\d+)p/");
 
@@ -56,7 +58,7 @@ final class StreamLimits {
         this.lengths = lengths;
     }
 
-    PlayAnswer find(PlayAnswer answer, CdnCookies cookies) {
+    PlayAnswer find(PlayAnswer answer, ManifestHeights manifestHeights) {
         if (!answer.namesEpisode()) {
             return answer;
         }
@@ -77,17 +79,14 @@ final class StreamLimits {
             }
             return limited(answer, seconds, PlayAnswer.ANY_HEIGHT, true);
         }
-        JSONObject onlyStream = (streams.length() == 1) ? streams.optJSONObject(0) : null;
         int height = lowTierOf(streams);
         int seconds = Endpoints.longestSeconds(streams);
-        Future<Integer> tallest = (onlyStream != null && height == PlayAnswer.ANY_HEIGHT
-                && !this.lengths.isShortened(answer.key(), seconds)) ? startManifestRead(onlyStream, cookies) : null;
+        Future<Integer> tallest = (height == PlayAnswer.ANY_HEIGHT && !this.lengths.isShortened(answer.key(), seconds))
+                ? startManifestReads(streams, manifestHeights) : null;
         awaitLength(answer, deadlineMs, timeoutMs);
         if (tallest != null) {
             int manifestHeight = await(answer.key() + ": manifest heights", tallest, deadlineMs, timeoutMs);
-            if (manifestHeight > 0 && manifestHeight < Endpoints.tallestHeight(streams)) {
-                height = manifestHeight;
-            }
+            height = limitOf(Endpoints.tallestHeight(streams), manifestHeight);
         }
         boolean shortened = this.lengths.isShortened(answer.key(), seconds);
         return shortened ? limited(answer, seconds, PlayAnswer.ANY_HEIGHT, true) : limited(answer, 0, height, false);
@@ -118,23 +117,55 @@ final class StreamLimits {
     private static int lowTierOf(JSONArray streams) {
         int tallest = PlayAnswer.ANY_HEIGHT;
         for (int i = 0; i < streams.length(); i++) {
-            JSONObject stream = streams.optJSONObject(i);
-            String url = (stream != null) ? stream.optString("url") : "";
-            Matcher tier = LOW_TIER.matcher(String.valueOf(Uri.parse(url).getPath()));
-            if (!tier.lookingAt()) {
+            int height = lowTierOf(streams.optJSONObject(i));
+            if (height == PlayAnswer.ANY_HEIGHT) {
                 return PlayAnswer.ANY_HEIGHT;
             }
-            tallest = Math.max(tallest, Integer.parseInt(tier.group(1)));
+            tallest = Math.max(tallest, height);
         }
         return tallest;
     }
 
-    private Future<Integer> startManifestRead(JSONObject stream, CdnCookies cookies) {
-        SignedResource signed = SignedResource.fromStream(stream);
-        if (signed == null || Endpoints.heightsIn(stream.optString("resolutions")).size() < 2) {
-            return null;
+    private static int lowTierOf(JSONObject stream) {
+        String url = (stream != null) ? stream.optString("url") : "";
+        Matcher tier = LOW_TIER.matcher(String.valueOf(Uri.parse(url).getPath()));
+        return tier.lookingAt() ? Integer.parseInt(tier.group(1)) : PlayAnswer.ANY_HEIGHT;
+    }
+
+    private static int limitOf(int listedHeight, int manifestHeight) {
+        boolean manifestLimits = manifestHeight > 0 && (listedHeight == 0 || manifestHeight < listedHeight);
+        int playableHeight = manifestLimits ? manifestHeight : listedHeight;
+        return (playableHeight < listedHeight || playableHeight < FULL_HD_HEIGHT) ? playableHeight
+                : PlayAnswer.ANY_HEIGHT;
+    }
+
+    private Future<Integer> startManifestReads(JSONArray streams, ManifestHeights manifestHeights) {
+        Map<String, SignedResource> manifests = new LinkedHashMap<>();
+        int tallestLowTier = PlayAnswer.ANY_HEIGHT;
+        for (int i = 0; i < streams.length(); i++) {
+            JSONObject stream = streams.optJSONObject(i);
+            if (stream == null) {
+                return null;
+            }
+            int lowTier = lowTierOf(stream);
+            if (lowTier != PlayAnswer.ANY_HEIGHT) {
+                tallestLowTier = Math.max(tallestLowTier, lowTier);
+                continue;
+            }
+            SignedResource signed = SignedResource.fromStream(stream);
+            if (signed == null) {
+                return null;
+            }
+            manifests.put(signed.manifestUrl, signed);
         }
-        return this.executor.submit(() -> DashFile.readTallestHeight(signed.manifestUrl, cookies));
+        int lowTier = tallestLowTier;
+        return this.executor.submit(() -> {
+            int tallest = lowTier;
+            for (SignedResource manifest : manifests.values()) {
+                tallest = Math.max(tallest, manifestHeights.readTallest(manifest));
+            }
+            return tallest;
+        });
     }
 
     private static int await(String subject, Future<Integer> lookup, long deadlineMs, long timeoutMs) {

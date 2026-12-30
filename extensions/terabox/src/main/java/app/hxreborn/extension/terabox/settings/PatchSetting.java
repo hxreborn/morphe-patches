@@ -25,6 +25,7 @@ import android.content.Context;
 import app.hxreborn.extension.shared.patchesmenu.PatchSwitch;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.terabox.PatchSettings;
+import app.hxreborn.extension.terabox.notifications.NotificationToolbar;
 
 enum PatchSetting implements PatchSwitch {
 
@@ -54,6 +55,9 @@ enum PatchSetting implements PatchSwitch {
 
     UNLOCK_PREMIUM(SettingSection.VIDEOS, "unlockPremium", AppliedPatches.UNLOCK_PREMIUM, "hx_terabox_ic_premium",
             RestartPolicy.LIVE),
+
+    HIDE_REMINDERS(SettingSection.NOTIFICATIONS, "hideReminders", AppliedPatches.HIDE_REMINDERS,
+            "hx_terabox_ic_notifications_off", RestartPolicy.LIVE),
 
     HIDE_ADS(SettingSection.ADS, "hideAds", AppliedPatches.HIDE_ADS, "hx_terabox_ic_ads", RestartPolicy.LIVE),
 
@@ -94,6 +98,7 @@ enum PatchSetting implements PatchSwitch {
             case SHOW_BACKUP_COUNT -> "Shows remaining backup files";
             case HIDE_PENDING_BACKUP_CARD -> "Removes the backup prompt from Transfer List";
             case MULTI_LINE_FILE_NAMES -> "Shows long names on up to three lines";
+            case HIDE_REMINDERS -> "Removes the toolbar and reminders from notifications";
             default -> AppliedPatches.description(this.patch);
         };
     }
@@ -120,7 +125,11 @@ enum PatchSetting implements PatchSwitch {
 
     @Override
     public boolean save(Context context, boolean enabled) {
-        return PatchSettings.setEnabled(this.key, enabled);
+        boolean saved = PatchSettings.setEnabled(this.key, enabled);
+        if (saved && this == HIDE_REMINDERS) {
+            NotificationToolbar.refresh();
+        }
+        return saved;
     }
 
 }

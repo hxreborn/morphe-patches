@@ -20,7 +20,7 @@
  */
 package app.hxreborn.extension.shared.patchesmenu.update;
 
-final class FakeClock implements CheckClock {
+public final class FakeClock implements CheckClock {
 
     static final long START_WALL_MS = 1_790_000_000_000L;
 
@@ -30,7 +30,7 @@ final class FakeClock implements CheckClock {
 
     private long elapsedMs = START_ELAPSED_MS;
 
-    void advance(long millis) {
+    public void advance(long millis) {
         this.wallMs += millis;
         this.elapsedMs += millis;
     }

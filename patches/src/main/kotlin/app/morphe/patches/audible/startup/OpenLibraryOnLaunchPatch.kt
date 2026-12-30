@@ -7,8 +7,10 @@
  */
 package app.morphe.patches.audible.startup
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -24,25 +26,26 @@ val openLibraryOnLaunchPatch = patch(
 
     execute {
         val match = NextActivityRouterFingerprint.match()
-        val (lowercaseAction, _, copyUnmatchedAction, libraryAction) = match.instructionMatches
+        val (lowercaseAction, _, libraryAction, destinationSwitch) = match.instructionMatches
 
         // Lowercased copy is Conflict at the merge
         val actionRegister = lowercaseAction.getInstruction<FiveRegisterInstruction>().registerC
-        val unmatchedActionIndex = copyUnmatchedAction.index
-        val switchRegister = copyUnmatchedAction.getInstruction<OneRegisterInstruction>().registerA
         val scratchRegister = libraryAction.getInstruction<OneRegisterInstruction>().registerA
+        val destinationRegister = destinationSwitch.getInstruction<OneRegisterInstruction>().registerA
 
-        match.method.addInstructions(
-            unmatchedActionIndex + 1,
+        match.method.addInstructionsWithLabels(
+            destinationSwitch.index + 1,
             """
                 const-string v$scratchRegister, "android.intent.action.MAIN"
                 invoke-virtual { v$actionRegister, v$scratchRegister }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
                 move-result v$scratchRegister
                 if-eqz v$scratchRegister, :keep_default_destination
-                const/4 v$switchRegister, $LIBRARY_SWITCH_INDEX
+                const/4 v$destinationRegister, $LIBRARY_SWITCH_INDEX
+                goto :open_destination
                 :keep_default_destination
                 nop
             """,
+            ExternalLabel("open_destination", match.method.getInstruction(destinationSwitch.index)),
         )
     }
 }

@@ -22,8 +22,10 @@ package app.hxreborn.extension.shared.patchesmenu.update;
 
 import java.io.IOException;
 
-interface Transport {
+public interface Transport {
 
     TransportResponse get(String url, String etag) throws IOException;
+
+    TransportResponse post(String url, String form) throws IOException;
 
 }

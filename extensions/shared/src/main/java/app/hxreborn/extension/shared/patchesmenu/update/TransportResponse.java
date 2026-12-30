@@ -29,19 +29,19 @@ import android.util.Log;
 
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
-final class TransportResponse {
+public final class TransportResponse {
 
     static final long NO_RETRY_AFTER = -1L;
 
-    final int status;
+    public final int status;
+
+    public final InputStream body;
 
     final String contentType;
 
     final String etag;
 
     final long retryAfterSeconds;
-
-    final InputStream body;
 
     private final Closeable release;
 
@@ -55,7 +55,7 @@ final class TransportResponse {
         this.release = release;
     }
 
-    void close() {
+    public void close() {
         try {
             this.body.close();
         } catch (IOException ex) {

@@ -30,7 +30,7 @@ import android.widget.TextView;
 
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
-final class IconRow {
+public final class IconRow {
 
     private static final float TITLE_SP = 16f;
 
@@ -45,7 +45,7 @@ final class IconRow {
     private IconRow() {
     }
 
-    static LinearLayout create(AboutHost host, Drawable icon, String title, String... details) {
+    public static LinearLayout create(AboutHost host, Drawable icon, String title, String... details) {
         SettingsStyle style = host.style();
         LinearLayout row = new LinearLayout(host.activity());
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -65,7 +65,7 @@ final class IconRow {
         return row;
     }
 
-    static TextView detail(LinearLayout row) {
+    public static TextView detail(LinearLayout row) {
         return (TextView) ((LinearLayout) row.getChildAt(1)).getChildAt(1);
     }
 

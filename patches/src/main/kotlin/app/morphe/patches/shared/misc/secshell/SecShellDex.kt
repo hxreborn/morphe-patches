@@ -21,6 +21,7 @@ import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.Reference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
@@ -31,6 +32,7 @@ import java.nio.ByteBuffer
 
 private const val VERSION_OFFSET = 4
 private const val VERSION_LENGTH = 3
+private const val GETTER_INSTRUCTIONS = 2
 
 internal class SecShellDex(bytes: ByteArray) {
     private val opcodes = Opcodes.forDexVersion(String(bytes, VERSION_OFFSET, VERSION_LENGTH).toInt())
@@ -77,11 +79,20 @@ internal class SecShellDex(bytes: ByteArray) {
 
     fun methods(classType: String, name: String) = editedClass(classType).methods.filter { it.name == name }
 
-    fun replaceBody(classType: String, name: String, registers: Int, smali: String) {
-        val original = method(classType, name)
-        editedClass(classType).methods.apply {
-            remove(original)
-            add(original.withBody(registers, smali).toMutable())
+    fun fieldGetter(classType: String, field: String): MutableMethod {
+        val matches = methods(classType).filter { method ->
+            val instructions = method.implementation?.instructions?.toList().orEmpty()
+            method.parameterTypes.isEmpty() && instructions.size == GETTER_INSTRUCTIONS &&
+                instructions.first().getReference<FieldReference>()?.name == field
+        }
+        return matches.singleOrNull()
+            ?: throw PatchException("Expected one getter of $field in $classType, found ${matches.size}")
+    }
+
+    fun replaceBody(method: MutableMethod, registers: Int, smali: String) {
+        editedClass(method.definingClass).methods.apply {
+            remove(method)
+            add(method.withBody(registers, smali).toMutable())
         }
     }
 

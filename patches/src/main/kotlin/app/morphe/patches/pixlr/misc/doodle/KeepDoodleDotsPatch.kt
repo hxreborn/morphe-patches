@@ -17,7 +17,7 @@ val keepDoodleDotsPatch = patch(
     name = "Keep Doodle dots",
     description = "Keeps dots and short taps made with the Doodle brush in the picture.",
 ) {
-    compatibleWith(AppCompatibilities.PIXLR)
+    compatibleWith(AppCompatibilities.PIXLR_DROPPING_DOODLE_DOTS)
 
     execute {
         DrawDoodleLayerFingerprint.match().apply {

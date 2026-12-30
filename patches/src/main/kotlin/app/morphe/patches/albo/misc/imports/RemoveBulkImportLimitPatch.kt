@@ -9,6 +9,8 @@ package app.morphe.patches.albo.misc.imports
 
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.albo.misc.LibraryEdit
+import app.morphe.patches.albo.misc.applyFirstMatchingEdits
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.indexOfMasked
 import app.morphe.patches.shared.misc.dart.DART_AOT_LIBRARY
@@ -17,7 +19,6 @@ import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.readInt
-import app.morphe.patches.shared.replaceMasked
 import app.morphe.patches.shared.writeInt
 import java.io.File
 
@@ -79,40 +80,47 @@ private const val RANK_MAX_SLOT_OFFSET = 4
 
 private const val LOAD_POOL_INTO_X0 = 0xf9400200.toInt()
 
-private class ImportLimitSite(
-    val name: String,
-    val pattern: ByteArray,
-    val mask: ByteArray,
-    val replacementOffset: Int,
-    val replacement: ByteArray,
+private val BULK_IMPORT_CREDIT_DEDUCTION = LibraryEdit(
+    pattern = "227c419341000036227040f85f0000f16c000054e00316aade0e9c14".hexToByteArray(),
+    mask = "ffffffff1f00f8ffff0fe0ffffffffff1f0000ffffffffff000000fc".hexToByteArray(),
+    replacementOffset = 16,
+    replacement = NOP,
 )
 
-private val IMPORT_LIMIT_SITES = listOf(
-    ImportLimitSite(
-        name = "bulk import credit deduction",
-        pattern = "227c419341000036227040f85f0000f16c000054e00316aade0e9c14".hexToByteArray(),
-        mask = "ffffffff1f00f8ffff0fe0ffffffffff1f0000ffffffffff000000fc".hexToByteArray(),
-        replacementOffset = 16,
-        replacement = NOP,
+private val SHARED_LINK_IMPORT_REQUEST = LibraryEdit(
+    pattern = ("1f4fff97a10b40f9e20316aa044fff97a10b40f9e20316aa07000094" +
+        "a00b40f9ef031daafd79c1a8c0035fd6").hexToByteArray(),
+    mask = ("000000fcffffffffffffffff000000fcffffffffffffffff000000fc" +
+        "ffffffffffffffffffffffffffffffff").hexToByteArray(),
+    replacementOffset = 8,
+    replacement = SET_IS_FROM_BULK_IMPORT,
+)
+
+private val SHARED_LINK_IMPORT_REQUEST_WITH_INLINED_NOTES = LibraryEdit(
+    pattern = ("15ffff97163002b8a10b40f9e20316aa37000094" +
+        "a00b40f9ef031daafd79c1a8c0035fd6").hexToByteArray(),
+    mask = ("000000fcffffffffffffffffffffffff000000fc" +
+        "ffffffffffffffffffffffffffffffff").hexToByteArray(),
+    replacementOffset = 12,
+    replacement = SET_IS_FROM_BULK_IMPORT,
+)
+
+private val LINK_IMPORT_REQUEST = LibraryEdit(
+    pattern = ("77000094a10b40f9e20316aa5c000094a0035ff8027041b842801c8b" +
+        "a10b40f946000094a0035ff802b041b8").hexToByteArray(),
+    mask = ("000000fcffffffffffffffff000000fcff0fe0ffffffffffffffffff" +
+        "ffffffff000000fcff0fe0ffffffffff").hexToByteArray(),
+    replacementOffset = 8,
+    replacement = SET_IS_FROM_BULK_IMPORT,
+)
+
+private val IMPORT_LIMIT_SITES = mapOf(
+    "bulk import credit deduction" to listOf(BULK_IMPORT_CREDIT_DEDUCTION),
+    "shared link import request" to listOf(
+        SHARED_LINK_IMPORT_REQUEST,
+        SHARED_LINK_IMPORT_REQUEST_WITH_INLINED_NOTES,
     ),
-    ImportLimitSite(
-        name = "shared link import request",
-        pattern = ("1f4fff97a10b40f9e20316aa044fff97a10b40f9e20316aa07000094" +
-            "a00b40f9ef031daafd79c1a8c0035fd6").hexToByteArray(),
-        mask = ("000000fcffffffffffffffff000000fcffffffffffffffff000000fc" +
-            "ffffffffffffffffffffffffffffffff").hexToByteArray(),
-        replacementOffset = 8,
-        replacement = SET_IS_FROM_BULK_IMPORT,
-    ),
-    ImportLimitSite(
-        name = "link import request",
-        pattern = ("77000094a10b40f9e20316aa5c000094a0035ff8027041b842801c8b" +
-            "a10b40f946000094a0035ff802b041b8").hexToByteArray(),
-        mask = ("000000fcffffffffffffffff000000fcffffffffffffffffffffffff" +
-            "ffffffff000000fcffffffffffffffff").hexToByteArray(),
-        replacementOffset = 8,
-        replacement = SET_IS_FROM_BULK_IMPORT,
-    ),
+    "link import request" to listOf(LINK_IMPORT_REQUEST),
 )
 
 @Suppress("unused")
@@ -128,11 +136,7 @@ val removeBulkImportLimitPatch = patch(
         val library = dartAotLibrary()
 
         library.loadMaxEntitlement()
-        IMPORT_LIMIT_SITES.forEach { site ->
-            if (!library.replaceMasked(site.pattern, site.mask, mapOf(site.replacementOffset to site.replacement))) {
-                throw PatchException("Could not find the ${site.name} in $DART_AOT_LIBRARY")
-            }
-        }
+        library.applyFirstMatchingEdits(IMPORT_LIMIT_SITES)
     }
 }
 

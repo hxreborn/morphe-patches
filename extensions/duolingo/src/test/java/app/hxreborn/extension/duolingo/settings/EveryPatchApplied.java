@@ -35,6 +35,8 @@ public final class EveryPatchApplied {
     static {
         PATCHES.put("unlockPremium", new String[] { "Unlock premium",
                 "Unlocks Super, removes ads and keeps energy full. Video calls do not work." });
+        PATCHES.put("acceptLastSpeakingTry",
+                new String[] { "Accept last speaking try", "Injected acceptLastSpeakingTry description." });
         PATCHES.put("amoledDarkTheme",
                 new String[] { "AMOLED dark theme", "Replaces the dark theme background with pure black." });
         PATCHES.put("disableDynamicAppIcon",

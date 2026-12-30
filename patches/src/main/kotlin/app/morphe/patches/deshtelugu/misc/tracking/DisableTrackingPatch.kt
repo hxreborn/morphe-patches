@@ -44,7 +44,7 @@ val disableTrackingPatch = patch(
         val (_, _, _, fullSentenceEnqueue) = fullSentenceSender.instructionMatches
         val enqueue = fullSentenceEnqueue.getInstruction<ReferenceInstruction>().reference as MethodReference
         fullSentenceSender.method.removeInstruction(fullSentenceEnqueue.index)
-        val enqueues = setOfNotNull(enqueue, RequestQueuePostFingerprint.methodOrNull)
+        val enqueues = setOf(enqueue, RequestQueuePostFingerprint.method)
 
         EventBatchSenderFingerprint.matchAll(2..2).forEach { it.removeRequestEnqueue(enqueues) }
         listOf(
@@ -63,10 +63,9 @@ val disableTrackingPatch = patch(
             AppSizeSenderFingerprint,
             UserHistorySenderFingerprint,
             SetupDeviceInfoSenderFingerprint,
+            SettingsSearchSenderFingerprint,
         ).forEach { it.match().removeRequestEnqueue(enqueues) }
-        listOf(EmojiSuggestionSenderFingerprint, SettingsSearchSenderFingerprint).forEach {
-            it.matchOrNull()?.removeRequestEnqueue(enqueues)
-        }
+        HiddenPredictionSenderFingerprint.matchOrNull()?.removeRequestEnqueue(enqueues)
 
         KeystrokeSuggestionSenderFingerprint.match().let { match ->
             val (_, _, requestPost) = match.instructionMatches

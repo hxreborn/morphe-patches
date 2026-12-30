@@ -17,6 +17,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patcher.util.numberOfParameterRegisters
 import app.morphe.patches.shared.misc.smali.replaceMethod
+import app.morphe.patches.shared.misc.smali.returnString
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.util.StringUtils.escapeString
@@ -31,15 +32,15 @@ internal fun fillPatchDetails(
     descriptionMethod: String?,
 ) {
     val methods = mutableClassDefBy(extensionClass).methods
-    methods.single { it.name == nameMethod }.returnEarly(escapeString(checkNotNull(patch.name)))
+    methods.single { it.name == nameMethod }.returnString(checkNotNull(patch.name))
     if (descriptionMethod != null) {
-        methods.single { it.name == descriptionMethod }.returnEarly(escapeString(checkNotNull(patch.description)))
+        methods.single { it.name == descriptionMethod }.returnString(checkNotNull(patch.description))
     }
 }
 
 internal fun fillPatchNameIfPresent(extensionClass: String, nameMethod: String, patch: Patch) {
     mutableClassDefByOrNull(extensionClass)?.methods?.single { it.name == nameMethod }
-        ?.returnEarly(escapeString(checkNotNull(patch.name)))
+        ?.returnString(checkNotNull(patch.name))
 }
 
 internal fun fillPatchMetadata(

@@ -125,8 +125,8 @@ public final class PatchesMenuAboutTest {
         clickRow(root, "Mail");
 
         // then
-        assertListsInOrder(List.of("keepMessagesUnread", "moveActionButtonsToTop", "removeInboxAds",
-                "openEmailTemplates", "improveEmailPrinting"), root);
+        assertListsInOrder(List.of("keepMessagesUnread", "keepNotificationsDismissed", "moveActionButtonsToTop",
+                "removeInboxAds", "openEmailTemplates", "improveEmailPrinting"), root);
     }
 
     private static void assertListsInOrder(List<String> expected, View root) {

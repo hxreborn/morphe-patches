@@ -20,6 +20,9 @@
  */
 package app.hxreborn.extension.shared.patchesmenu.about;
 
+import java.util.Arrays;
+import java.util.Collections;
+
 import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.view.Gravity;
@@ -30,6 +33,8 @@ import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
+import app.hxreborn.extension.shared.patchesmenu.motion.letters.RowTransition;
+import app.hxreborn.extension.shared.patchesmenu.motion.letters.TextReplacement;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeType;
 
@@ -79,6 +84,15 @@ final class ChangeChip {
         blockParams.setMarginStart(style.dp(TEXT_GAP_DP));
         row.addView(block, blockParams);
         return row;
+    }
+
+    static void setTexts(LinearLayout row, ChangeEntry change, TextReplacement texts) {
+        texts.replace((LinearLayout) row.getChildAt(1), (change.scope != null)
+                ? Arrays.asList(change.scope, change.text) : Collections.singletonList(change.text));
+    }
+
+    static void finishTexts(LinearLayout row) {
+        RowTransition.finish((LinearLayout) row.getChildAt(1));
     }
 
     private static View create(Context context, SettingsStyle style, int chipColor, ChangeType type) {

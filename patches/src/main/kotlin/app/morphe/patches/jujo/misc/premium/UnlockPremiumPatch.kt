@@ -30,21 +30,21 @@ internal val SUBSCRIPTION_LOOKUP =
         "01000054a4035ff8").hexToByteArray()
 
 internal val SUBSCRIPTION_LOOKUP_MASK =
-    ("000000fcffffffffffffffff000000fcffffffffffffffff000000fcffffffff" +
-        "ffffffffffffffff000000fcffffffffffffffffffffffff1f00e0ffffffffff" +
-        "1f0000ffffffffff").hexToByteArray()
+    ("000000fcffffffffff0fe0ff000000fcff0fe0ffff0fe0ff000000fcff0fe0ff" +
+        "ffffffffffffffff000000fcff0fe0ffffffffffffffffff1f00e0ffffffffff" +
+        "1f0000ffe00fe0ff").hexToByteArray()
 
 internal val BRANCH_TO_ACTIVE_SUBSCRIPTION = "24000014".hexToByteArray()
 
 internal val LOAD_NULL_SUBSCRIPTION_DOCUMENT = "e00316aa".hexToByteArray()
 
-internal val BRANCH_TO_RETURN_FACTORY_RESULT = "52000014".hexToByteArray()
+internal val LOAD_ZERO_CLASS_ID = "110080d2".hexToByteArray()
 
 private const val FACTORY_NULL_CHECK_OFFSET = 28
 
 private const val LOOKUP_DOCUMENT_FETCH_OFFSET = 0
 
-private const val LOOKUP_CLASS_CHECK_OFFSET = 64
+private const val LOOKUP_FREE_CLASS_ID_OFFSET = 56
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -74,7 +74,7 @@ val unlockPremiumPatch = patch(
                 SUBSCRIPTION_LOOKUP_MASK,
                 mapOf(
                     LOOKUP_DOCUMENT_FETCH_OFFSET to LOAD_NULL_SUBSCRIPTION_DOCUMENT,
-                    LOOKUP_CLASS_CHECK_OFFSET to BRANCH_TO_RETURN_FACTORY_RESULT,
+                    LOOKUP_FREE_CLASS_ID_OFFSET to LOAD_ZERO_CLASS_ID,
                 ),
             )
         ) {

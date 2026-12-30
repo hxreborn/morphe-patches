@@ -63,6 +63,7 @@ import org.robolectric.shadows.ShadowNetworkCapabilities;
 import org.robolectric.util.ReflectionHelpers;
 
 import app.hxreborn.extension.proton.PatchedBuild;
+import app.hxreborn.extension.protonvpn.connection.VpnConnection;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(shadows = { PatchedVpnReceivers.class, PatchedDefaultConnection.class, PatchedWifiConnect.class })
@@ -319,6 +320,17 @@ public final class WifiConnectTest {
         startNewProcess();
         WifiConnect.onConnectionRestore();
         connected();
+
+        loseWifi(WifiVisit.ENDS_AFTER_MS);
+
+        assertEquals(1, disconnects());
+    }
+
+    @Test
+    public void anAutomaticReconnectKeepsTheConnectionItsOwn() {
+        WifiConnect.setDisconnectOnLeavingEnabled(true);
+        connectAtHome();
+        VpnConnection.reconnect(null, ANY_SERVER, null);
 
         loseWifi(WifiVisit.ENDS_AFTER_MS);
 

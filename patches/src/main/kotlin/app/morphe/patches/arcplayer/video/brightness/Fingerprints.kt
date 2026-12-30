@@ -10,6 +10,8 @@ package app.morphe.patches.arcplayer.video.brightness
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
@@ -26,5 +28,21 @@ internal object ReadSystemBrightnessFingerprint : Fingerprint(
             location = MatchAfterImmediately(),
         ),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+    ),
+)
+
+internal object DefaultBrightnessFingerprint : Fingerprint(
+    filters = listOf(
+        fieldAccess(type = "Lcom/teeter/videoplayer/PlayerActivity;", opcode = Opcode.IGET_OBJECT),
+        methodCall(
+            smali = "Landroid/app/Activity;->getWindow()Landroid/view/Window;",
+            location = MatchAfterImmediately(),
+        ),
+        fieldAccess(
+            smali = "Landroid/view/WindowManager\$LayoutParams;->screenBrightness:F",
+            opcode = Opcode.IGET,
+            location = MatchAfterWithin(3),
+        ),
+        literal(0.5f, location = MatchAfterWithin(2)),
     ),
 )

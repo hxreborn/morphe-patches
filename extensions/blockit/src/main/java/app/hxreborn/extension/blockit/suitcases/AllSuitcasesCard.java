@@ -50,7 +50,7 @@ public final class AllSuitcasesCard implements View.OnClickListener {
 
     public static void add(Activity activity, SharedPreferences preferences) {
         View routineCard = activity.findViewById(routineCardId());
-        if (routineCard == null) {
+        if (routineCard == null || activity.findViewById(cardId()) != null) {
             return;
         }
         ViewGroup cards = (ViewGroup) routineCard.getParent();

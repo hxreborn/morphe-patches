@@ -20,7 +20,7 @@ val runWithoutNotificationsPatch = patch(
     description = "Runs the equalizer, effects and saved profiles with notifications turned off.",
 ) {
     dependsOn(removePairipProtectionPatch)
-    compatibleWith(AppCompatibilities.ECHO_EQUALIZER_RUN_WITHOUT_NOTIFICATIONS)
+    compatibleWith(AppCompatibilities.ECHO_EQUALIZER)
 
     execute {
         val viewModel = StartAllEffectsFingerprint.match().originalClassDef.type

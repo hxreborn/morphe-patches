@@ -23,7 +23,8 @@ val unlockProPatch = patch(
     name = "Unlock pro",
     description = "Unlocks Pro features, including PDF annotations and form filling, " +
         "WebDAV and FTP sync, text-to-speech controls, the home screen widget " +
-        "and extra toolbar and shelf options. On a mount install, the home screen widget is not available.",
+        "and extra toolbar and shelf options. The home screen widget needs version 10.8 " +
+        "and is not available on a mount install.",
 ) {
     dependsOn(moonreaderUnlockProExtensionPatch)
     compatibleWith(AppCompatibilities.MOON_READER)
@@ -31,7 +32,7 @@ val unlockProPatch = patch(
     dependsOn(homeScreenWidgetPatch)
 
     execute {
-        IsProFingerprint.method.returnEarly(true)
+        RegisterHeadsetFingerprint.instructionMatches.first().getMethodCalled().returnEarly(true)
 
         PdfLicenceInitFingerprint.method.addInstructions(
             0,
@@ -42,7 +43,7 @@ val unlockProPatch = patch(
         )
 
         FreeTextButtonFingerprint.match().let { match ->
-            val (_, _, _, _, packageSuffixResult) = match.instructionMatches
+            val packageSuffixResult = match.instructionMatches.last()
             val resultRegister = packageSuffixResult.getInstruction<OneRegisterInstruction>().registerA
             match.method.addInstruction(packageSuffixResult.index + 1, "const/4 v$resultRegister, 0x0")
         }

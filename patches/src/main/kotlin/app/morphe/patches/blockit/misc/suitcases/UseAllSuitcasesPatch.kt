@@ -152,20 +152,22 @@ private fun Match.fillRedraw() {
 }
 
 private fun addSettingsCard() {
-    val settings = SettingsFingerprint.match()
-    val (storeRead, _, preferences, routineKey, setOn) = settings.instructionMatches
-    val (setListener, addPressEffect, cardGroupConstructor) = settings.instructionMatches.takeLast(3)
+    val routineCard = RoutineSuitcaseCardFingerprint.match()
+    val (storeRead, _, preferences, routineKey, setOn) = routineCard.instructionMatches
+    val (setListener, addPressEffect) = routineCard.instructionMatches.takeLast(2)
+    val cardGroup = SettingsCardGroupFingerprint.match()
+    val cardGroupConstructor = cardGroup.instructionMatches.single()
     val activityRegister = storeRead.getInstruction<TwoRegisterInstruction>().registerB
     val preferencesRegister = preferences.getInstruction<OneRegisterInstruction>().registerA
     val groupedCards = cardGroupConstructor.getInstruction<FiveRegisterInstruction>().registerD
-    settings.method.addInstructions(
+    cardGroup.method.addInstructions(
         cardGroupConstructor.index,
         """
             invoke-static { v$groupedCards }, $ALL_SUITCASES_CARD->addToGroup([$VIEW)[$VIEW
             move-result-object v$groupedCards
         """,
     )
-    settings.method.addInstructions(
+    routineCard.method.addInstructions(
         routineKey.index,
         "invoke-static { v$activityRegister, v$preferencesRegister }, " +
             "$ALL_SUITCASES_CARD->add($ACTIVITY$SHARED_PREFERENCES)V",

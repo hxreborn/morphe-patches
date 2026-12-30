@@ -31,7 +31,6 @@ import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.ScrollView;
 import android.widget.TextView;
-
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;

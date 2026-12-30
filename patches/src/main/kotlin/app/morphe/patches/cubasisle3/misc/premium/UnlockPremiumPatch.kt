@@ -25,7 +25,7 @@ val unlockPremiumPatch = patch(
     compatibleWith(AppCompatibilities.CUBASIS_LE_3)
     execute {
         val appLoaded = AppLoadedFingerprint.match()
-        val updateCall = appLoaded.instructionMatches.single()
+        val updateCall = appLoaded.instructionMatches.first()
         val activity = updateCall.getInstruction<FiveRegisterInstruction>().registerC
 
         appLoaded.method.addInstructions(

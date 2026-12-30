@@ -25,6 +25,7 @@ import static org.junit.Assert.assertEquals;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.res.Resources;
+import android.provider.Settings;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -92,6 +93,27 @@ public final class SystemBrightnessTest {
     public void keepsLevelsWhenThePhoneReportsNoMaximum() {
         assertEquals(1024, SystemBrightness.toHostScale(phoneWithoutMaximum(), 1024));
         assertEquals(64, SystemBrightness.toHostScale(phoneWithoutMaximum(), 64));
+    }
+
+    @Test
+    public void convertsHostLevelsToWindowBrightness() {
+        assertEquals(0f, SystemBrightness.toWindowBrightness(0), 0f);
+        assertEquals(0f, SystemBrightness.toWindowBrightness(1), 0f);
+        assertEquals(0.5f, SystemBrightness.toWindowBrightness(128), 0f);
+        assertEquals(1f, SystemBrightness.toWindowBrightness(EIGHT_BIT), 0f);
+    }
+
+    @Test
+    public void startsAtHalfBrightnessWhenTheLevelIsOutOfRange() {
+        assertEquals(0.5f, SystemBrightness.toWindowBrightness(-1), 0f);
+        assertEquals(0.5f, SystemBrightness.toWindowBrightness(5000), 0f);
+    }
+
+    @Test
+    public void readsTheStoredLevelAsWindowBrightness() {
+        final Context phone = phoneWithMaximum(TWELVE_BIT);
+        Settings.System.putInt(phone.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, TWELVE_BIT);
+        assertEquals(1f, SystemBrightness.toWindowBrightness(phone), 0f);
     }
 
     private static final class BrightnessContext extends ContextWrapper {

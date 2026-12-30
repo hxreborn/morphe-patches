@@ -31,7 +31,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-final class FakeTransport implements Transport {
+public final class FakeTransport implements Transport {
 
     static final String DEV_BUNDLE = "https://raw.githubusercontent.com/hxreborn/morphe-patches/dev/patches-bundle.json";
 
@@ -43,21 +43,30 @@ final class FakeTransport implements Transport {
 
     static final String PLAIN = "text/plain; charset=utf-8";
 
-    final List<String> requests = new ArrayList<>();
+    public final List<String> requests = new ArrayList<>();
 
     private final Map<String, Deque<Object>> script = new HashMap<>();
 
-    void enqueue(String url, TransportResponse response) {
+    public void enqueue(String url, TransportResponse response) {
         queue(url).add(response);
     }
 
-    void enqueue(String url, IOException failure) {
+    public void enqueue(String url, IOException failure) {
         queue(url).add(failure);
     }
 
     @Override
     public TransportResponse get(String url, String etag) throws IOException {
-        this.requests.add(url + " " + etag);
+        return answer(url, etag);
+    }
+
+    @Override
+    public TransportResponse post(String url, String form) throws IOException {
+        return answer(url, form);
+    }
+
+    private TransportResponse answer(String url, String sent) throws IOException {
+        this.requests.add(url + " " + sent);
         Object next = queue(url).poll();
         if (next == null) {
             throw new AssertionError("Unexpected request " + url);
@@ -72,7 +81,7 @@ final class FakeTransport implements Transport {
         return typed(200, PLAIN, etag, "{\"version\":\"" + version + "\",\"download_url\":\"x\"}");
     }
 
-    static TransportResponse typed(int status, String contentType, String etag, String body) {
+    public static TransportResponse typed(int status, String contentType, String etag, String body) {
         return new TransportResponse(status, contentType, etag, TransportResponse.NO_RETRY_AFTER, stream(body), null);
     }
 
@@ -80,11 +89,11 @@ final class FakeTransport implements Transport {
         return typed(200, PLAIN, null, body);
     }
 
-    static TransportResponse status(int status) {
+    public static TransportResponse status(int status) {
         return new TransportResponse(status, null, null, TransportResponse.NO_RETRY_AFTER, null, null);
     }
 
-    static TransportResponse status(int status, long retryAfterSeconds) {
+    public static TransportResponse status(int status, long retryAfterSeconds) {
         return new TransportResponse(status, null, null, retryAfterSeconds, null, null);
     }
 

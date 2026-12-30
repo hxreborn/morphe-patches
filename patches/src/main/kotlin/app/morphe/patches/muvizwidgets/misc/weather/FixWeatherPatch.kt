@@ -12,9 +12,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.patches.shared.misc.smali.returnString
 import app.morphe.util.adoptChild
 import app.morphe.util.getNode
 import app.morphe.util.indexOfFirstInstructionOrThrow
@@ -28,7 +28,7 @@ import app.morphe.patches.shared.misc.extension.muvizwidgetsFixWeatherExtensionP
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/muvizwidgets/weather/WeatherBackend;"
 
-private const val APP_CHECK_RESPONSE = """{\"token\":\"e30.e30.e30\",\"ttl\":\"3600s\"}"""
+private const val APP_CHECK_RESPONSE = """{"token":"e30.e30.e30","ttl":"3600s"}"""
 
 private const val NETWORK_SECURITY_CONFIG = "res/xml/network_security_config.xml"
 
@@ -72,7 +72,7 @@ val fixWeatherPatch = patch(
             replaceInstruction(index, "const-class v$register, $debugProviderType")
         }
 
-        AppCheckExchangeFingerprint.method.returnEarly(APP_CHECK_RESPONSE)
+        AppCheckExchangeFingerprint.method.returnString(APP_CHECK_RESPONSE)
 
         WeatherApiClientFingerprint.method.apply {
             val index = indexOfFirstStringInstructionOrThrow(WEATHER_API_BASE_URL)

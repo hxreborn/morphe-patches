@@ -8,6 +8,8 @@
 package app.morphe.patches.monet.layout.cards
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -35,6 +37,21 @@ internal object NumberPickerFingerprint : Fingerprint(
     parameters = listOf("Ljava/lang/String;", "I", "I", "I", "Z", "L", "L", "L", "L", "I"),
     filters = listOf(
         methodCall(returnType = "I", parameters = COERCE_IN_PARAMETERS),
+    ),
+)
+
+internal object CardLimitChoicesFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    filters = listOf(
+        literal(NATIVE_MAXIMUM_CARDS),
+        literal(MINIMUM_CARDS, location = MatchAfterImmediately()),
+        methodCall(name = "<init>", parameters = listOf("I", "I", "I"), location = MatchAfterWithin(1)),
+        methodCall(
+            returnType = "Ljava/util/List;",
+            parameters = listOf("Ljava/lang/Iterable;"),
+            location = MatchAfterImmediately(),
+        ),
     ),
 )
 

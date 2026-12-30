@@ -57,6 +57,10 @@
   <string name="hx_menu_all_releases">Всички версии в GitHub</string>
   <string name="hx_menu_installed">Инсталирана</string>
   <string name="hx_menu_open_commit">Отвори къмита в GitHub</string>
+  <string name="hx_menu_translate">Преведи</string>
+  <string name="hx_menu_translating">Превеждане</string>
+  <string name="hx_menu_show_original">Покажи оригинала</string>
+  <string name="hx_menu_translation_failed">Преводът не успя</string>
   <string name="hx_menu_change_new">Ново</string>
   <string name="hx_menu_change_fix">Поправка</string>
   <string name="hx_menu_change_bump">Версия</string>
@@ -68,8 +72,12 @@
   <string name="hx_menu_field_architecture">Архитектура</string>
   <string name="hx_menu_language">Език</string>
   <string name="hx_menu_language_system">Системен език</string>
-  <string name="hx_menu_translation_feedback">Нещо звучи странно? %1$s</string>
-  <string name="hx_menu_translation_fix">Подобри го в GitHub</string>
+  <string name="hx_menu_changelog_language">Език за превод на промените</string>
+  <string name="hx_menu_automatic">Автоматично</string>
+  <string name="hx_menu_search_languages">Търсене на език</string>
+  <string name="hx_menu_translation_service">Преводач</string>
+  <string name="hx_menu_translation_feedback">Липсва езикът ви или видяхте грешка? %1$s</string>
+  <string name="hx_menu_translation_fix">Помогнете в GitHub</string>
   <string name="hx_menu_license">Лиценз</string>
   <string name="hx_menu_read_license">Прочетете лиценза</string>
   <string name="hx_menu_terms">Условия</string>

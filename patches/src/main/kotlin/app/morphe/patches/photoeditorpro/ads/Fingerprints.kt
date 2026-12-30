@@ -15,7 +15,6 @@ import com.android.tools.smali.dexlib2.Opcode
 private const val CONSENT_FORM = "Lcom/google/android/ump/ConsentForm;"
 
 internal object ShowConsentFormFingerprint : Fingerprint(
-    definingClass = "Lcom/camerasideas/collagemaker/activity/main/MainActivityB;",
     returnType = "V",
     parameters = listOf("Landroid/os/Bundle;"),
     filters = listOf(

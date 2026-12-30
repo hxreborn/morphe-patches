@@ -30,9 +30,9 @@ import android.util.Log;
 
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
-final class RepositoryCache {
+public final class RepositoryCache {
 
-    static final String FILE_NAME = "hx_patches_about";
+    public static final String FILE_NAME = "hx_patches_about";
 
     private static final String KEY = "key";
 
@@ -66,7 +66,11 @@ final class RepositoryCache {
     }
 
     static RepositoryCache of(Context context) {
-        return new RepositoryCache(context.getSharedPreferences(FILE_NAME, Context.MODE_PRIVATE));
+        return new RepositoryCache(preferences(context));
+    }
+
+    public static SharedPreferences preferences(Context context) {
+        return context.getSharedPreferences(FILE_NAME, Context.MODE_PRIVATE);
     }
 
     CachedFile read(PublishedFile file, String key) {

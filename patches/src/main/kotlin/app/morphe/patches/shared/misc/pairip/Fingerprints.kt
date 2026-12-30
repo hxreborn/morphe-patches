@@ -11,6 +11,7 @@
 package app.morphe.patches.shared.misc.pairip
 
 import app.morphe.patcher.Fingerprint
+import com.android.tools.smali.dexlib2.AccessFlags
 
 internal const val LICENSE_CLIENT_CLASS = "Lcom/pairip/licensecheck/LicenseClient;"
 
@@ -19,6 +20,13 @@ internal object InitializeLicenseCheckFingerprint : Fingerprint(
     name = "initializeLicenseCheck",
     returnType = "V",
     parameters = emptyList(),
+)
+
+internal object ObfuscatedCheckLicenseFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;"),
+    strings = listOf("Cannot check license with null context."),
 )
 
 internal object VMRunnerStaticInitializerFingerprint : Fingerprint(

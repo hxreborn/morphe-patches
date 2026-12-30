@@ -189,17 +189,21 @@ public class SettingsRows {
         for (int index = 0; index <= last; index++) {
             GradientDrawable surface = new GradientDrawable();
             surface.setColor(this.style.cardSurface);
-            float top = this.style
-                .dp((index == 0) ? SettingsStyle.GROUP_OUTER_RADIUS_DP : SettingsStyle.GROUP_INNER_RADIUS_DP);
-            float bottom = this.style
-                .dp((index == last) ? SettingsStyle.GROUP_OUTER_RADIUS_DP : SettingsStyle.GROUP_INNER_RADIUS_DP);
-            surface.setCornerRadii(new float[] { top, top, top, top, bottom, bottom, bottom, bottom });
+            roundCorners(surface, this.style.groupRadius(index == 0), this.style.groupRadius(index == last));
             View row = shown.get(index);
             row.setBackground(new RippleDrawable(ColorStateList.valueOf(this.pressed), surface, null));
             LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) row.getLayoutParams();
             params.topMargin = (index == 0) ? 0 : this.style.dp(SettingsStyle.ROW_GAP_DP);
             row.setLayoutParams(params);
         }
+    }
+
+    public static void roundCorners(GradientDrawable surface, float top, float bottom) {
+        surface.setCornerRadii(new float[] { top, top, top, top, bottom, bottom, bottom, bottom });
+    }
+
+    public static GradientDrawable surface(View row) {
+        return (GradientDrawable) ((RippleDrawable) row.getBackground()).getDrawable(0);
     }
 
     public static View lastRow(LinearLayout card) {
