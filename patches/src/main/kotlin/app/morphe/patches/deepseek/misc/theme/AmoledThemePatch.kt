@@ -21,6 +21,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.deepseek.misc.settings.MainActivityCreateFingerprint
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
+import app.morphe.patches.deepseek.shared.fieldAssignedFrom
 import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.deepseekThemeExtensionPatch
@@ -150,19 +151,6 @@ private fun Method.paletteArgument(constructorIndex: Int, argument: Int, expecte
     return register
 }
 
-private fun paletteField(constructor: MethodReference, argument: Int): FieldReference {
-    val method = classDefBy(constructor.definingClass).methods.single {
-        it.name == "<init>" && it.parameterTypes.size == PALETTE_CONSTRUCTOR_PARAMETER_COUNT
-    }
-    val implementation = method.implementation!!
-    val firstArgument = implementation.registerCount - PALETTE_CONSTRUCTOR_PARAMETER_COUNT * WIDE_REGISTER_COUNT
-    val register = firstArgument + argument * WIDE_REGISTER_COUNT
-    return implementation.instructions.firstOrNull {
-        it.opcode == Opcode.IPUT_WIDE && (it as TwoRegisterInstruction).registerA == register
-    }?.getReference<FieldReference>()
-        ?: throw PatchException("${constructor.definingClass} does not store palette color $argument")
-}
-
 private fun MutableMethod.hookColor(index: Int, register: Int, hook: String) = addInstructions(
     index,
     """
@@ -255,8 +243,11 @@ val amoledThemePatch: Patch = patch(
         builder.paletteArgument(constructorIndex, CARD_ARGUMENT, CARD_ARGB)
         builder.paletteArgument(constructorIndex, SETTINGS_PAGE_ARGUMENT, SETTINGS_PAGE_ARGB)
         val paletteConstructor = constructorCall.getReference<MethodReference>()!!
-        val pageField = paletteField(paletteConstructor, SETTINGS_PAGE_ARGUMENT)
-        val cardField = paletteField(paletteConstructor, CARD_ARGUMENT)
+        val paletteInit = classDefBy(paletteConstructor.definingClass).methods.single {
+            it.name == "<init>" && it.parameterTypes.size == PALETTE_CONSTRUCTOR_PARAMETER_COUNT
+        }
+        val pageField = paletteInit.fieldAssignedFrom(SETTINGS_PAGE_ARGUMENT)
+        val cardField = paletteInit.fieldAssignedFrom(CARD_ARGUMENT)
         val loadIndex = builder.indexOfLastWriteOrNull(register, constructorIndex)
             ?: throw PatchException("Nothing loads the dark palette background before the palette constructor")
         val load = builder.getInstruction(loadIndex)

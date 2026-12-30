@@ -8,7 +8,6 @@
 package app.morphe.patches.deepseek.shared
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -19,12 +18,15 @@ import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.parameterRegisterNumber
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val PRESENT_FIELDS_MASK_PARAMETERS = 1
+
+private val PARAMETER_STORES = setOf(Opcode.IPUT_OBJECT, Opcode.IPUT_BOOLEAN, Opcode.IPUT_WIDE)
 
 internal open class SerialDescriptorFingerprint(private val serialName: String) : Fingerprint(
     name = "<clinit>",
@@ -40,11 +42,10 @@ internal open class SerialDescriptorFingerprint(private val serialName: String) 
     fun decodedParameter(element: String): Int = PRESENT_FIELDS_MASK_PARAMETERS + elementIndex(element)
 }
 
-internal fun MutableMethod.fieldAssignedFrom(parameterIndex: Int): FieldReference {
+internal fun Method.fieldAssignedFrom(parameterIndex: Int): FieldReference {
     val parameter = parameterRegisterNumber(parameterIndex)
-    return instructions.firstOrNull {
-        it is TwoRegisterInstruction && it.registerA == parameter &&
-            (it.opcode == Opcode.IPUT_OBJECT || it.opcode == Opcode.IPUT_BOOLEAN)
+    return implementation!!.instructions.firstOrNull {
+        it is TwoRegisterInstruction && it.registerA == parameter && it.opcode in PARAMETER_STORES
     }?.getReference<FieldReference>()
         ?: throw PatchException("${descriptor(this)} does not store parameter $parameterIndex")
 }

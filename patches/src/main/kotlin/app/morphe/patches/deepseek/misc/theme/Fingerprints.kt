@@ -9,7 +9,6 @@ package app.morphe.patches.deepseek.misc.theme
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patches.deepseek.shared.composableKey
@@ -76,6 +75,6 @@ internal object CardSurfaceFingerprint : Fingerprint(
         paletteGroupRead,
         opcode(Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
         opcode(Opcode.CHECK_CAST, location = MatchAfterImmediately()),
-        fieldAccess(opcode = Opcode.IGET_WIDE, type = "J", location = MatchAfterImmediately()),
+        paletteColorRead,
     ),
 )
