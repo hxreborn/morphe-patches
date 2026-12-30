@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.118.0-dev.8** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1008 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.118.0-dev.9** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1009 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1939,6 +1939,7 @@
 | <a id="imo-remove-story-notification-limit"></a>[**Remove story notification limit**](patches/src/main/kotlin/app/morphe/patches/imo/misc/story/RemoveStoryNotificationLimitPatch.kt) | Removes the 5 minute spacing between story notifications from 18:00 to 23:59. |
 | <a id="imo-remove-story-video-limit"></a>[**Remove story video limit**](patches/src/main/kotlin/app/morphe/patches/imo/misc/story/RemoveStoryVideoLimitPatch.kt) | Removes the length limit on story videos picked from the gallery or recorded. |
 | <a id="imo-send-long-messages"></a>[**Send long messages**](patches/src/main/kotlin/app/morphe/patches/imo/misc/messages/SendLongMessagesPatch.kt) | Sends text longer than 2000 characters as consecutive messages. Raises the chat input limit to 10000 characters. Privacy Chat messages are cut at 2000 characters. |
+| <a id="imo-show-privacy-chat-in-notifications"></a>[**Show Privacy Chat in notifications**](patches/src/main/kotlin/app/morphe/patches/imo/misc/privacy/ShowPrivacyChatInNotificationsPatch.kt) | Shows Privacy Chat messages in notifications instead of "You have a new message". Anyone who sees your screen can read them. |
 | <a id="imo-show-full-profile-photos"></a>[**Show full profile photos**](patches/src/main/kotlin/app/morphe/patches/imo/misc/privacy/ShowFullProfilePhotosPatch.kt) | Opens profile photos in full size when their owner restricts it. |
 | <a id="imo-show-invisible-friends-in-contacts"></a>[**Show invisible friends in contacts**](patches/src/main/kotlin/app/morphe/patches/imo/misc/invisiblefriends/ShowInvisibleFriendsInContactsPatch.kt) | Adds the Invisible Friends entry to the contacts list. Requires at least one invisible friend. |
 | <a id="imo-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/imo/misc/signin/SpoofSignaturePatch.kt) | Restores phone verification by call when signing in and lets the app get its push token. |
@@ -1985,6 +1986,7 @@
 | <a id="imo-hd-remove-story-notification-limit"></a>**Remove story notification limit** | Removes the 5 minute spacing between story notifications from 18:00 to 23:59. |
 | <a id="imo-hd-remove-story-video-limit"></a>**Remove story video limit** | Removes the length limit on story videos picked from the gallery or recorded. |
 | <a id="imo-hd-send-long-messages"></a>**Send long messages** | Sends text longer than 2000 characters as consecutive messages. Raises the chat input limit to 10000 characters. Privacy Chat messages are cut at 2000 characters. |
+| <a id="imo-hd-show-privacy-chat-in-notifications"></a>**Show Privacy Chat in notifications** | Shows Privacy Chat messages in notifications instead of "You have a new message". Anyone who sees your screen can read them. |
 | <a id="imo-hd-show-full-profile-photos"></a>**Show full profile photos** | Opens profile photos in full size when their owner restricts it. |
 | <a id="imo-hd-show-invisible-friends-in-contacts"></a>**Show invisible friends in contacts** | Adds the Invisible Friends entry to the contacts list. Requires at least one invisible friend. |
 | <a id="imo-hd-spoof-signature"></a>**Spoof signature** | Restores phone verification by call when signing in and lets the app get its push token. |

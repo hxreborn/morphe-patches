@@ -1,3 +1,9 @@
+## [1.118.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.8...v1.118.0-dev.9) (2026-12-30)
+
+### New Features
+
+* **imo, imo HD:** add Show Privacy Chat in notifications patch ([e8028b1](https://github.com/hxreborn/morphe-patches/commit/e8028b119c0603351f82ee52b6df4f927cc6ff99))
+
 ## [1.118.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.7...v1.118.0-dev.8) (2026-12-30)
 
 ### Bug Fixes

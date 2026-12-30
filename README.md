@@ -23,7 +23,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 250+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.118.0-dev.8](https://github.com/hxreborn/morphe-patches/releases/tag/v1.118.0-dev.8)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1008 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.118.0-dev.9](https://github.com/hxreborn/morphe-patches/releases/tag/v1.118.0-dev.9)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1009 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <!--
 ### Featured apps
@@ -46,14 +46,14 @@ AMOLED themes, ad and tracking removal and settings tweaks for 250+ Android apps
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>4&nbsp;new&nbsp;patches<br>11&nbsp;improved<br>14&nbsp;fixed<br>1&nbsp;removed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>4&nbsp;new&nbsp;patches<br>5&nbsp;improved<br>11&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>8&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>8&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>4&nbsp;new&nbsp;patches<br>11&nbsp;improved<br>13&nbsp;fixed<br>1&nbsp;removed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>2&nbsp;new&nbsp;patches<br>5&nbsp;improved<br>11&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>2&nbsp;new&nbsp;patches<br>7&nbsp;improved<br>8&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>7&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>11&nbsp;fixed</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#duolingo-comduolingo"><img src="https://publicmetadata.co.uk/com.duolingo" width="40" height="40" align="top" alt=""><br>Duolingo</a><br><sub>9&nbsp;new&nbsp;patches<br>8&nbsp;improved<br>2&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>5&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>8&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#proton-vpn-chprotonvpnandroid"><img src="https://publicmetadata.co.uk/ch.protonvpn.android" width="40" height="40" align="top" alt=""><br>Proton VPN</a><br><sub>6&nbsp;new&nbsp;patches<br>2&nbsp;improved<br>11&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#duolingo-comduolingo"><img src="https://publicmetadata.co.uk/com.duolingo" width="40" height="40" align="top" alt=""><br>Duolingo</a><br><sub>8&nbsp;new&nbsp;patches<br>9&nbsp;improved<br>2&nbsp;fixed<br>1&nbsp;removed<br>1&nbsp;new&nbsp;version</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#tradingview-comtradingviewtradingviewapp"><img src="https://publicmetadata.co.uk/com.tradingview.tradingviewapp" width="40" height="40" align="top" alt=""><br>TradingView</a><br><sub>4&nbsp;new&nbsp;patches<br>6&nbsp;improved<br>8&nbsp;fixed</sub></td>
 </tr>
 </table>
 
@@ -164,8 +164,8 @@ AMOLED themes, ad and tracking removal and settings tweaks for 250+ Android apps
 | 98 | <img src="https://publicmetadata.co.uk/com.caynax.hourlychime" width="24" height="24" align="top" alt=""> [**Hourly Chime…**](PATCHES.md#hourly-chime-talking-clock-comcaynaxhourlychime "Hourly Chime: Talking Clock") | 1 | `16.3.1`, `16.5.2` | [`com.caynax.hourlychime`](https://play.google.com/store/apps/details?id=com.caynax.hourlychime) |
 | 99 | <img src="https://publicmetadata.co.uk/com.xt.retouchoversea" width="24" height="24" align="top" alt=""> [**Hypic**](PATCHES.md#hypic-comxtretouchoversea) | 4 | `10.5.0`, `10.7.0` | [`com.xt.retouchoversea`](https://play.google.com/store/apps/details?id=com.xt.retouchoversea) |
 | 100 | <img src="https://publicmetadata.co.uk/com.ilovepdf.www" width="24" height="24" align="top" alt=""> [**iLovePDF**](PATCHES.md#ilovepdf-comilovepdfwww) | 4 | `4.2.3`, `4.3.0` | [`com.ilovepdf.www`](https://play.google.com/store/apps/details?id=com.ilovepdf.www) |
-| 101 | <img src="https://publicmetadata.co.uk/com.imo.android.imoim" width="24" height="24" align="top" alt=""> [**imo**](PATCHES.md#imo-comimoandroidimoim) | 32 | `2026.11.1031`&nbsp;+1 | [`com.imo.android.imoim`](https://play.google.com/store/apps/details?id=com.imo.android.imoim) |
-| 102 | <img src="https://publicmetadata.co.uk/com.imo.android.imoimhd" width="24" height="24" align="top" alt=""> [**imo HD**](PATCHES.md#imo-hd-comimoandroidimoimhd) | 32 | `2026.10.1048`&nbsp;+1 | [`com.imo.android.imoimhd`](https://play.google.com/store/apps/details?id=com.imo.android.imoimhd) |
+| 101 | <img src="https://publicmetadata.co.uk/com.imo.android.imoim" width="24" height="24" align="top" alt=""> [**imo**](PATCHES.md#imo-comimoandroidimoim) | 33 | `2026.11.1031`&nbsp;+1 | [`com.imo.android.imoim`](https://play.google.com/store/apps/details?id=com.imo.android.imoim) |
+| 102 | <img src="https://publicmetadata.co.uk/com.imo.android.imoimhd" width="24" height="24" align="top" alt=""> [**imo HD**](PATCHES.md#imo-hd-comimoandroidimoimhd) | 33 | `2026.10.1048`&nbsp;+1 | [`com.imo.android.imoimhd`](https://play.google.com/store/apps/details?id=com.imo.android.imoimhd) |
 | 103 | <img src="https://publicmetadata.co.uk/com.brakefield.painter" width="24" height="24" align="top" alt=""> [**Infinite Painter**](PATCHES.md#infinite-painter-combrakefieldpainter) | 2 | `7.2.12` | [`com.brakefield.painter`](https://play.google.com/store/apps/details?id=com.brakefield.painter) |
 | 104 | <img src="https://publicmetadata.co.uk/com.intellectx.platen" width="24" height="24" align="top" alt=""> [**Ink Craft**](PATCHES.md#ink-craft-comintellectxplaten) | 1 | `1.8.5`, `1.10.0` | [`com.intellectx.platen`](https://play.google.com/store/apps/details?id=com.intellectx.platen) |
 | 105 | <img src="https://publicmetadata.co.uk/com.internet.speed.meter.lite" width="24" height="24" align="top" alt=""> [**Internet Speed…**](PATCHES.md#internet-speed-meter-lite-cominternetspeedmeterlite "Internet Speed Meter Lite") | 4 | `1.7.0-lite` | [`com.internet.speed.mete…`](https://play.google.com/store/apps/details?id=com.internet.speed.meter.lite "com.internet.speed.meter.lite") |

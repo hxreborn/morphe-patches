@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.118.0-dev.8",
+  "version": "1.118.0-dev.9",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -43046,6 +43046,89 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Show Privacy Chat in notifications",
+      "description": "Shows Privacy Chat messages in notifications instead of \"You have a new message\". Anyone who sees your screen can read them.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.imo.android.imoim",
+          "name": "imo",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#1B4A91",
+          "signatures": [
+            "44483f98c17bf49fbde08d3376af09c6fc1f9370c7a046c35a3dca45f5785150"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.1031",
+              "versionCodes": {
+                "ARM64_V8A": 26111031,
+                "ARMEABI_V7A": 26111031,
+                "X86_64": 26111031,
+                "X86": 26111031
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            },
+            {
+              "version": "2026.11.1041",
+              "versionCodes": {
+                "ARM64_V8A": 26111041,
+                "ARMEABI_V7A": 26111041,
+                "X86_64": 26111041,
+                "X86": 26111041
+              },
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.imo.android.imoimhd",
+          "name": "imo HD",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#1B4A91",
+          "signatures": [
+            "44483f98c17bf49fbde08d3376af09c6fc1f9370c7a046c35a3dca45f5785150"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.10.1048",
+              "versionCodes": {
+                "ARM64_V8A": 26101048,
+                "ARMEABI_V7A": 26101048,
+                "X86_64": 26101048,
+                "X86": 26101048
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2026.11.1048",
+              "versionCodes": {
+                "ARM64_V8A": 26111048,
+                "ARMEABI_V7A": 26111048,
+                "X86_64": 26111048,
+                "X86": 26111048
+              },
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]

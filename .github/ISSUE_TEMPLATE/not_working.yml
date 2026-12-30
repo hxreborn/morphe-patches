@@ -753,11 +753,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.118.0-dev.9"
         - "1.118.0-dev.8"
         - "1.118.0-dev.7"
         - "1.118.0-dev.6"
         - "1.118.0-dev.5"
-        - "1.118.0-dev.4"
         - "1.117.0"
         - "Older than these"
         # /generated
@@ -1332,6 +1332,7 @@ body:
         - "imo HD \u00b7 Send long messages"
         - "imo HD \u00b7 Show full profile photos"
         - "imo HD \u00b7 Show invisible friends in contacts"
+        - "imo HD \u00b7 Show Privacy Chat in notifications"
         - "imo HD \u00b7 Spoof signature"
         - "imo HD \u00b7 Unlock premium"
         - "imo \u00b7 Allow sending APK files"
@@ -1364,6 +1365,7 @@ body:
         - "imo \u00b7 Send long messages"
         - "imo \u00b7 Show full profile photos"
         - "imo \u00b7 Show invisible friends in contacts"
+        - "imo \u00b7 Show Privacy Chat in notifications"
         - "imo \u00b7 Spoof signature"
         - "imo \u00b7 Unlock premium"
         - "Infinite Painter \u00b7 Undo pen button action"
