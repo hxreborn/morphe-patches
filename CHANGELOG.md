@@ -1,3 +1,15 @@
+## [1.118.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.118.0...v1.118.1-dev.1) (2026-12-30)
+
+### Bug Fixes
+
+* **Shared - Patches menu:** show changelog entries as plain text ([4fc0663](https://github.com/hxreborn/morphe-patches/commit/4fc06637b2f37c83848d2962129aaae8055d71a2))
+* **Shared - Patches menu:** write out supported versions in changelog ([9bcfce6](https://github.com/hxreborn/morphe-patches/commit/9bcfce66d3a723e3a4dbbdee8487ab3725c2b7b2))
+* **TradingView - Unlock chart features:** show more indicators on 2m ([e126514](https://github.com/hxreborn/morphe-patches/commit/e126514e80ab5620f0ed0c6cd508e225786133d7))
+
+### Updated App Support
+
+* **MovieBox TV:** add support for `1.2.5.1228.03` ([09c0314](https://github.com/hxreborn/morphe-patches/commit/09c03146ceb043ebbe82f31834262e98df2f7551))
+
 ## [1.118.0](https://github.com/hxreborn/morphe-patches/compare/v1.117.0...v1.118.0) (2026-12-30)
 
 ### Bug Fixes

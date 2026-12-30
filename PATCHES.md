@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.118.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1010 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.118.1-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1010 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -2557,7 +2557,7 @@
 
 **Supported versions:**
 
-| [1.2.4.1214.03](https://apk.aoneroom.com/apk/moviebox/release/1.2.4.1214/50040023/com.community.mbox.tv-release-1.2.4.1214-of-50040023.apk "Download stock APK") | [1.2.3.1113.03](https://apk.aoneroom.com/apk/moviebox/release/1.2.3.1113/50040022/com.community.mbox.tv-release-1.2.3.1113-of-50040022.apk "Download stock APK") |
+| [1.2.5.1228.03](https://apk.aoneroom.com/apk/moviebox/release/1.2.5.1228/50040024/com.community.mbox.tv-release-1.2.5.1228-of-50040024.apk "Download stock APK") | [1.2.4.1214.03](https://apk.aoneroom.com/apk/moviebox/release/1.2.4.1214/50040023/com.community.mbox.tv-release-1.2.4.1214-of-50040023.apk "Download stock APK") |
 | :---: | :---: |
 
 Always verify the downloaded APK's SHA-256 against a trusted checksum before patching.
