@@ -32,6 +32,13 @@ final class ChangelogLines {
     private static final Pattern COMMIT_LINK = Pattern
         .compile(" \\(\\[([0-9a-f]{7,40})\\]\\([^)]*/commit/([0-9a-f]{7,40})\\)\\)(?:, .*)?$");
 
+    private static final String ISSUE_LINK = "\\[#\\d+\\]\\([^)]*\\)";
+
+    private static final Pattern ISSUES_AT_END = Pattern
+        .compile("(?: \\(" + ISSUE_LINK + "(?:,? " + ISSUE_LINK + ")*\\))+$");
+
+    private static final Pattern HASH_LINK = Pattern.compile("\\[(#\\w+)\\]\\([^)]*\\)");
+
     private static final String SECTION_PREFIX = "### ";
 
     private static final String ENTRY_PREFIX = "* ";
@@ -84,9 +91,14 @@ final class ChangelogLines {
         String body = line.substring(ENTRY_PREFIX.length());
         Matcher commit = COMMIT_LINK.matcher(body);
         if (!commit.find()) {
-            return new EntryLine(body, null);
+            return new EntryLine(withoutIssueLinks(body), null);
         }
-        return new EntryLine(body.substring(0, commit.start()), commit.group(2));
+        return new EntryLine(withoutIssueLinks(body.substring(0, commit.start())), commit.group(2));
+    }
+
+    private static String withoutIssueLinks(String text) {
+        String withoutIssues = ISSUES_AT_END.matcher(text).replaceFirst("");
+        return HASH_LINK.matcher(withoutIssues).replaceAll("$1");
     }
 
 }
