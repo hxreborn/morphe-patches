@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.118.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1008 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.118.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1008 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -202,7 +202,7 @@
 
 **Supported versions:**
 
-| 1.3.6 | 1.3.7 |
+| 1.3.7 | 1.3.8 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -300,13 +300,13 @@
 
 **Supported versions:**
 
-| 1.4.2.141 | 1.5.0.145 | 1.5.1.147 |
-| :---: | :---: | :---: |
+| 1.5.1.147 | 1.5.2.149 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
 | <a id="arc-player-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/arcplayer/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
-| <a id="arc-player-fix-brightness-gesture"></a>**Fix brightness gesture** | Starts the brightness gesture at the current brightness on phones that store levels above 255. On some of these phones, dim levels still start too bright. |
+| <a id="arc-player-fix-brightness-gesture"></a>[**Fix brightness gesture**](patches/src/main/kotlin/app/morphe/patches/arcplayer/video/brightness/FixBrightnessGesturePatch.kt) | Starts the brightness gesture at the current brightness. On some phones that store levels above 255, dim levels still start too bright. |
 | <a id="arc-player-remove-rating-prompts"></a>[**Remove rating prompts**](patches/src/main/kotlin/app/morphe/patches/arcplayer/misc/rate/RemoveRatingPromptsPatch.kt) | Removes the feedback and rating popup that appears after watching videos. |
 | <a id="arc-player-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/arcplayer/misc/premium/UnlockPremiumPatch.kt) | Unlocks the pure black theme and custom subtitle fonts, and removes the premium prompts. |
 
@@ -318,7 +318,7 @@
 
 **Supported versions:**
 
-| 9.7.6 | 9.8.0 |
+| 9.8.0 | 9.9.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -333,7 +333,7 @@
 
 **Supported versions:**
 
-| 1.2.0 | 1.3.0 |
+| 1.3.0 | 2.0.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -370,7 +370,7 @@
 
 **Supported versions:**
 
-| 2.0.3 | 2.0.4 |
+| 2.0.4 | 2.1.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -386,8 +386,8 @@
 
 **Supported versions:**
 
-| 0.1.43-sideload |
-| :---: |
+| 0.1.43-sideload | 0.1.44-sideload |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -617,7 +617,7 @@
 
 **Supported versions:**
 
-| 2.3.5 | 2.3.6 |
+| 2.3.6 | 2.3.9 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -709,8 +709,8 @@
 
 **Supported versions:**
 
-| 3.5.3 |
-| :---: |
+| 3.5.3 | 3.5.5 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -877,8 +877,8 @@
 
 **Supported versions:**
 
-| 5.13.0 |
-| :---: |
+| 5.13.0 | 5.14.1 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1016,8 +1016,8 @@
 
 **Supported versions:**
 
-| 4.2.3 | 4.2.5 | 4.2.6 |
-| :---: | :---: | :---: |
+| 4.2.6 | 4.2.7 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1068,8 +1068,8 @@
 
 **Supported versions:**
 
-| 3.8.6 |
-| :---: |
+| 3.8.6 | 3.9 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1232,8 +1232,8 @@
 
 **Supported versions:**
 
-| 1.0.42 |
-| :---: |
+| 1.0.42 | 1.0.44 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1249,7 +1249,7 @@
 
 **Supported versions:**
 
-| 17.7.5 | 17.7.6 |
+| 17.7.6 | 17.7.7 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1414,12 +1414,12 @@
 
 **Supported versions:**
 
-| 10.3 | 10.4 |
+| 10.3 | 10.8 |
 | :---: | :---: |
 
 | Patch | Details |
 |---|---|
-| <a id="echo-equalizer-run-without-notifications"></a>**Run without notifications** | Runs the equalizer, effects and saved profiles with notifications turned off. |
+| <a id="echo-equalizer-run-without-notifications"></a>[**Run without notifications**](patches/src/main/kotlin/app/morphe/patches/echoequalizer/misc/notifications/RunWithoutNotificationsPatch.kt) | Runs the equalizer, effects and saved profiles with notifications turned off. |
 | <a id="echo-equalizer-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/echoequalizer/misc/premium/UnlockPremiumPatch.kt) | Unlocks Echo Pro, including the 15- and 31-band equalizers, compressor, limiter and Safe Hearing protect mode. |
 
 ---
@@ -1463,7 +1463,7 @@
 
 **Supported versions:**
 
-| 5.1.2-gms | 5.1.5-gms |
+| 5.1.5-gms | 5.1.10-gms |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1512,7 +1512,7 @@
 
 **Supported versions:**
 
-| v7.10.1-Build-1-gms-release | v7.11.1-Build-1-gms-release |
+| v7.11.1-Build-1-gms-release | v7.11.3-Build-1-gms-release |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1542,7 +1542,7 @@
 
 **Supported versions:**
 
-| 1.4.7 | 1.4.8 |
+| 1.4.8 | 2.0.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1659,7 +1659,7 @@
 
 **Supported versions:**
 
-| 1.28.6 | 1.29.2 |
+| 1.29.2 | 2.0.0.2612280933 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1727,7 +1727,7 @@
 
 **Supported versions:**
 
-| 5.2.0 | 5.3.0 |
+| 5.3.0 | 5.4.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2014,8 +2014,8 @@
 
 **Supported versions:**
 
-| 1.8.5 |
-| :---: |
+| 1.8.5 | 1.10.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2094,7 +2094,7 @@
 
 **Supported versions:**
 
-| 6.9.0-AOS-JOYN_AT-2212264 | 6.9.2-AOS-JOYN_AT-2282180 |
+| 6.9.2-AOS-JOYN_AT-2282180 | 6.10.1-AOS-JOYN_AT-2348723 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2180,7 +2180,7 @@
 
 **Supported versions:**
 
-| p5.12.3 | p5.12.4 |
+| p5.12.4 | p5.12.5 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2347,7 +2347,7 @@
 
 **Supported versions:**
 
-| 1.27.0 | 1.27.2 |
+| 1.27.2 | 1.28.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2363,8 +2363,8 @@
 
 **Supported versions:**
 
-| 2026.11.12 |
-| :---: |
+| 2026.11.12 | 2026.12.04 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2478,12 +2478,12 @@
 
 **Supported versions:**
 
-| 1.1.6 | 1.1.8 |
+| 1.1.8 | 1.1.10 |
 | :---: | :---: |
 
 | Patch | Details |
 |---|---|
-| <a id="monet-launcher-increase-displayed-cards-limit"></a>[**Increase displayed cards limit**](patches/src/main/kotlin/app/morphe/patches/monet/layout/cards/IncreaseCardLimitPatch.kt) | Raises the Displayed cards maximum of media rows from 20 to 100. |
+| <a id="monet-launcher-increase-displayed-cards-limit"></a>[**Increase displayed cards limit**](patches/src/main/kotlin/app/morphe/patches/monet/layout/cards/IncreaseCardLimitPatch.kt) | Raises the maximum number of cards in media rows from 20 to 100. |
 | <a id="monet-launcher-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/monet/misc/premium/UnlockPremiumPatch.kt) | Unlocks Monet Premium. |
 
 ---
@@ -2512,8 +2512,8 @@
 
 **Supported versions:**
 
-| 1.3.6 |
-| :---: |
+| 1.3.6 | 1.3.13 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2627,7 +2627,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.1.5.0 | 1.1.7.0 |
+| 1.1.7.0 | 1.1.8.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2702,7 +2702,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 1.4.0 | 1.5.0 |
+| 1.5.0 | 2.0.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2718,7 +2718,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 2.0.1 | 2.0.2 |
+| 2.0.2 | 2.0.3 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2963,7 +2963,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 0.5.239 | 0.5.278 |
+| 0.5.278 | 0.5.359 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3499,8 +3499,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 0.654.2 |
-| :---: |
+| 0.654.2 | 1.0.17 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -3792,8 +3792,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 8.1 |
-| :---: |
+| 8.1 | 9.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|

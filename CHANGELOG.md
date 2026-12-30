@@ -1,3 +1,45 @@
+## [1.118.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.4...v1.118.0-dev.5) (2026-12-30)
+
+### Bug Fixes
+
+* **MangaTime:** lower the minSdk of `1.28.0` to 24 ([9e726eb](https://github.com/hxreborn/morphe-patches/commit/9e726eb1192b25cb84747e2ffeb4b23f6b723798))
+* **Shared - Patches menu:** show picked language before restart ([c73fd11](https://github.com/hxreborn/morphe-patches/commit/c73fd1120f4f909b6cc32474b45e99d191ec873d))
+
+### Updated App Support
+
+* **Aloa:** add support for `1.3.8` ([107ffff](https://github.com/hxreborn/morphe-patches/commit/107ffff8709f89ff0be01bd85a946c1dedf8b2a5))
+* **Arc Player:** add support for `1.5.2.149` ([747239e](https://github.com/hxreborn/morphe-patches/commit/747239e7422250dd5dfbefdab5cb7988e67f2958))
+* **ArduinoDroid:** add support for `9.9.2` ([8e4c4c3](https://github.com/hxreborn/morphe-patches/commit/8e4c4c3ad47d5047d6c5895f9eb6783c397c8da6))
+* **AT Theme Studio:** add support for `2.0.0` ([de11622](https://github.com/hxreborn/morphe-patches/commit/de116222450cba3104a92fb4eabdce19aa94c745))
+* **AtloMaps:** add support for `2.1.0` ([c044c93](https://github.com/hxreborn/morphe-patches/commit/c044c9330e6fffb858694d6cb5a87dbbc8fafc87))
+* **ATV Launcher:** add support for `0.1.44-sideload` ([db94dbf](https://github.com/hxreborn/morphe-patches/commit/db94dbf5d35a37123797f4793651d5847705c6f9))
+* **blockit:** add support for `2.3.9` ([bb859cf](https://github.com/hxreborn/morphe-patches/commit/bb859cf07198f57b5c70411bb1d7f66cc04ba406))
+* **Brain Out:** add support for `3.5.5` ([bdfc7d2](https://github.com/hxreborn/morphe-patches/commit/bdfc7d2f078de92c98906d5f63ff39f924116abb))
+* **Chipolo:** add support for `5.14.1` ([72cb9d4](https://github.com/hxreborn/morphe-patches/commit/72cb9d49eef06ac4769d7c77605019c2b70671f8))
+* **Clone App:** add support for `4.2.7` ([cfe7342](https://github.com/hxreborn/morphe-patches/commit/cfe734203b5ba8323f9894f1123f07eecd317437))
+* **Cubasis LE 3:** add support for `3.9` ([07b10f3](https://github.com/hxreborn/morphe-patches/commit/07b10f3f072205ae3d76e18ae013fb6f4f8fff6c))
+* **DepthPix:** add support for `1.0.44` ([36447dc](https://github.com/hxreborn/morphe-patches/commit/36447dcb7c851e60bcb255f4632ac22ee65cfdaa))
+* **Desh Telugu Keyboard:** add support for `17.7.7` ([c35acec](https://github.com/hxreborn/morphe-patches/commit/c35acec49b6f09d88538b45e2b08599289a669ee))
+* **Echo Equalizer:** add support for `10.8` ([0507327](https://github.com/hxreborn/morphe-patches/commit/0507327727d839923e42fa38c1b334970b0bf3dd))
+* **ExifTool for photo and video:** add support for `5.1.10-gms` ([fdd722b](https://github.com/hxreborn/morphe-patches/commit/fdd722beabacfb185d5a75574448a5163e3e8a4d))
+* **Fddb:** add support for `v7.11.3-Build-1-gms-release` ([aadb314](https://github.com/hxreborn/morphe-patches/commit/aadb314010c386a8498e9a6ce21eb5eff702d7f9))
+* **Flights25:** add support for `2.0.0` ([c6d71cc](https://github.com/hxreborn/morphe-patches/commit/c6d71cc4d272fd97b7de8d81824fdb670f9bdf90))
+* **FV File Explorer:** add support for `2.0.0.2612280933` ([156c54f](https://github.com/hxreborn/morphe-patches/commit/156c54f601de49263cdd8506b52431cffba47ffa))
+* **Ground News:** add support for `5.4.0` ([22ee49d](https://github.com/hxreborn/morphe-patches/commit/22ee49d6f01c4131ab9ae314d37405a032ab4d31))
+* **Ink Craft:** add support for `1.10.0` ([361e4d2](https://github.com/hxreborn/morphe-patches/commit/361e4d24d86051da19ce6b88bf645af38042112e))
+* **Joyn Austria:** add support for `6.10.1-AOS-JOYN_AT-2348723` ([fc978d1](https://github.com/hxreborn/morphe-patches/commit/fc978d1392a36cdd39b9fdc1daeca00db2e8d477))
+* **Klassik Radio+:** add support for `p5.12.5` ([9918511](https://github.com/hxreborn/morphe-patches/commit/9918511580c978d1c9fc0cb2da30a478cd5008e0))
+* **MangaTime:** add support for `1.28.0` ([6841ec2](https://github.com/hxreborn/morphe-patches/commit/6841ec28a67ce95ab4ac7b96938dd4aca669136b))
+* **Margins:** add support for `2026.12.04` ([0d1bacb](https://github.com/hxreborn/morphe-patches/commit/0d1bacbb023daeaae31ead3dd9a117388c604773))
+* **Monet Launcher:** add support for `1.1.10` ([e98a187](https://github.com/hxreborn/morphe-patches/commit/e98a18759ff446c26a83f406d936ac8d8ed6cc11))
+* **Motu:** add support for `1.3.13` ([53fc293](https://github.com/hxreborn/morphe-patches/commit/53fc293219f1f4de2b0f78055113a9a86fb1a2ef))
+* **Muviz Widgets:** add support for `1.1.8.0` ([03a171b](https://github.com/hxreborn/morphe-patches/commit/03a171b7264450a69972ca3cf5897508cfc3bb2a))
+* **MyMoveset:** add support for `2.0.0` ([c59da50](https://github.com/hxreborn/morphe-patches/commit/c59da50b1188bd0b1922220b7dd4c9fc5ed65c3f))
+* **MyScript Math:** add support for `2.0.3` ([a7aaa57](https://github.com/hxreborn/morphe-patches/commit/a7aaa570aa1a9f1a993ba74b6bd900cd74922f9b))
+* **One4Home Launcher:** add support for `0.5.359` ([e5ca4b8](https://github.com/hxreborn/morphe-patches/commit/e5ca4b871cab0d081bd459ea7dea3427b3cd880c))
+* **Privacy Notes:** add support for `1.0.17` ([d89c6f3](https://github.com/hxreborn/morphe-patches/commit/d89c6f3f1bf722f4f1a4b5dc9acbfc69e60f46d1))
+* **Punto:** add support for `9.0` ([7196c7e](https://github.com/hxreborn/morphe-patches/commit/7196c7e7ca553d87b62421559421d595616aecdd))
+
 ## [1.118.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.3...v1.118.0-dev.4) (2026-12-29)
 
 ### Updated App Support
