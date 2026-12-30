@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T07:49:30",
-  "description": "## [1.118.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.5...v1.118.0-dev.6) (2026-12-30)\n\n### Bug Fixes\n\n* **MovieBox, MovieBox TV:** load 1080p and 4K at first try ([d1cf62f](https://github.com/hxreborn/morphe-patches/commit/d1cf62faafa43912344f96eac863b9479607a1ea)), closes [#1772](https://github.com/hxreborn/morphe-patches/issues/1772)\n* **Muviz Widgets - Fix weather:** load weather with newer patcher ([c5e4bbf](https://github.com/hxreborn/morphe-patches/commit/c5e4bbfbee6217b53cd949addbb711f3b787e420))\n* **NetworkFlow - Unlock pro:** open `3.2.0` from APKMirror ([62b3a05](https://github.com/hxreborn/morphe-patches/commit/62b3a05dfdfd4203972740e3706a5341bf4690e1))\n* **Shared - Patches menu:** show applied patch count with newer patcher ([cae1366](https://github.com/hxreborn/morphe-patches/commit/cae1366050dbc76374eb04ce0b5ddb89c1a765f9)), closes [#1765](https://github.com/hxreborn/morphe-patches/issues/1765)",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.118.0-dev.6/patches-1.118.0-dev.6.mpp",
+  "created_at": "2026-12-30T08:34:23",
+  "description": "## [1.118.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.6...v1.118.0-dev.7) (2026-12-30)\n\n### Bug Fixes\n\n* **DeepSeek, DSeek:** Custom instructions: show only question in edit box ([9c39b2d](https://github.com/hxreborn/morphe-patches/commit/9c39b2da78700163a68867f061168a6f10fc5b02))\n* **DeepSeek, DSeek:** Lift edit and regenerate limits: show notice only once ([a349694](https://github.com/hxreborn/morphe-patches/commit/a349694a9577114dc3edafd3b43eea7d27518a79))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.118.0-dev.7/patches-1.118.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.118.0-dev.6"
+  "version": "1.118.0-dev.7"
 }
