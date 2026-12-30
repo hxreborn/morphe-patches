@@ -10,7 +10,7 @@
   <img alt="Add to Morphe" src="https://img.shields.io/badge/Morphe-Add%20this%20source-00A8FF?style=for-the-badge" height="32"/>
 </a>
 
-AMOLED themes, ad and tracking removal and settings tweaks for 200+ Android apps.
+AMOLED themes, ad and tracking removal and settings tweaks for 250+ Android apps.
 
 <!-- INDEX_START -->
 <p align="center"><a href="PATCHES.md"><img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/showcase-1000.gif" width="600" alt="Animated tour of the patches: liquid glass and Material 3 navbars, Material You colors, M3E controls, account swipe, AMOLED black and DeepSeek emoji rain"></a></p>
