@@ -312,8 +312,8 @@ public final class WebsiteFilesTest {
 
         // then
         Assertions.assertThat(this.server.lastHeadersOn(PLAY))
-            .contains("x-fetc-url: h5sec\u00a0", "x-fetch-thief: everyday\u00a0", "sec-fetch-site: same-origin",
-                    "x-vip-restrict: 0");
+            .contains("x-fetc-url: h5sec\u00a0", "x-fetch-thief: everyday\u00a0", "x-fetch-thief1: everyday1\u00a0",
+                    "sec-fetch-site: same-origin", "x-vip-restrict: 0");
     }
 
     @Test

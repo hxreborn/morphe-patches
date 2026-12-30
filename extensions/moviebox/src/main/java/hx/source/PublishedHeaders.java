@@ -40,8 +40,8 @@ final class PublishedHeaders {
     static final String ADDRESS = "https://raw.githubusercontent.com/hxreborn/morphe-patches/"
             + "moviebox-headers/moviebox-headers.json";
 
-    static final List<String> BUILT_IN = Collections
-        .unmodifiableList(Arrays.asList("x-fetc-url: h5sec\u00a0", "x-fetch-thief: everyday\u00a0"));
+    static final List<String> BUILT_IN = Collections.unmodifiableList(Arrays.asList("x-fetc-url: h5sec\u00a0",
+            "x-fetch-thief: everyday\u00a0", "x-fetch-thief1: everyday1\u00a0"));
 
     private static final long REFRESH_INTERVAL_MS = 600000L;
 
