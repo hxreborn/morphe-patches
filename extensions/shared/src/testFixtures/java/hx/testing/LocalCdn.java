@@ -74,6 +74,8 @@ public final class LocalCdn implements AutoCloseable {
 
     private final Map<String, List<String>> headers = new ConcurrentHashMap<>();
 
+    private final Map<String, String> queries = new ConcurrentHashMap<>();
+
     private final Map<String, List<String>> ranges = new ConcurrentHashMap<>();
 
     private final AtomicInteger active = new AtomicInteger();
@@ -134,6 +136,10 @@ public final class LocalCdn implements AutoCloseable {
 
     public List<String> lastHeadersOn(String path) {
         return this.headers.getOrDefault(path, Collections.emptyList());
+    }
+
+    public String lastQueryOn(String path) {
+        return this.queries.getOrDefault(path, "");
     }
 
     public void ignoreRanges() {
@@ -218,6 +224,7 @@ public final class LocalCdn implements AutoCloseable {
             }
             if (requestLine != null) {
                 this.headers.put(pathOf(requestLine), received);
+                this.queries.put(pathOf(requestLine), queryOf(requestLine));
                 answer(connection.getOutputStream(), pathOf(requestLine), range, cookie, received);
             }
         } catch (IOException ex) {
@@ -314,10 +321,20 @@ public final class LocalCdn implements AutoCloseable {
         }
     }
 
+    private static String targetOf(String requestLine) {
+        return requestLine.split(" ")[1];
+    }
+
     private static String pathOf(String requestLine) {
-        String target = requestLine.split(" ")[1];
+        String target = targetOf(requestLine);
         int query = target.indexOf('?');
         return (query >= 0) ? target.substring(0, query) : target;
+    }
+
+    private static String queryOf(String requestLine) {
+        String target = targetOf(requestLine);
+        int query = target.indexOf('?');
+        return (query >= 0) ? target.substring(query + 1) : "";
     }
 
     private static void respond(OutputStream out, String status, byte[] body, String header) throws IOException {

@@ -49,7 +49,7 @@ final class WebsiteHeaders {
 
     static List<String> required(String referer, List<String> siteHeaders) {
         List<String> headers = new ArrayList<>(Arrays.asList("Accept: application/json", "Referer: " + referer));
-        headers.addAll(siteHeaders);
+        headers.addAll(PublishedHeaders.withoutPlayQuery(siteHeaders));
         return headers;
     }
 

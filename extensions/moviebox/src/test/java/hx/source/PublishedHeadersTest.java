@@ -71,6 +71,20 @@ public final class PublishedHeadersTest {
     }
 
     @Test
+    public void keepsTheBuiltInHeadersWhenThePublishedQueryIsNotAllowed() {
+        for (String query : new String[] { "", "a=b c", "a=b#c", "a=b\\r\\nCookie: a" }) {
+            // given
+            publish("{\"x-play-query\":\"" + query + "\"}");
+
+            // when
+            List<String> headers = start().refresh();
+
+            // then
+            Assertions.assertThat(headers).as(query).isEqualTo(PublishedHeaders.BUILT_IN);
+        }
+    }
+
+    @Test
     public void readsThePublishedHeadersOnceForSeveralRefusals() {
         // given
         PublishedHeaders published = start();

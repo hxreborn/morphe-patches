@@ -398,11 +398,12 @@ final class WebsiteFiles {
 
     private static WebsiteAnswer requestPlay(String key, String playUrl, Uri page, List<String> siteHeaders)
             throws IOException {
-        String playerUrl = playUrl + playerQueryOf(page);
+        String siteUrl = playUrl + PublishedHeaders.playQueryIn(siteHeaders);
+        String playerUrl = siteUrl + playerQueryOf(page);
         WebsiteAnswer answer = request(key, playerUrl,
                 WebsiteHeaders.ofPlayer(new URL(playerUrl), new URL(page.toString()), siteHeaders), page.getHost());
         return isRefused(answer)
-                ? request(key, playUrl, WebsiteHeaders.required(page.toString(), siteHeaders), page.getHost()) : answer;
+                ? request(key, siteUrl, WebsiteHeaders.required(page.toString(), siteHeaders), page.getHost()) : answer;
     }
 
     private static String playerQueryOf(Uri page) {

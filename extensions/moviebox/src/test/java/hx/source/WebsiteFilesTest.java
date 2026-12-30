@@ -302,7 +302,7 @@ public final class WebsiteFilesTest {
     }
 
     @Test
-    public void sendsTheHeadersOfTheSitePlayer() throws IOException, JSONException {
+    public void sendsTheHeadersAndQueryOfTheSitePlayer() throws IOException, JSONException {
         // given
         putSubject(this.server.url("/detail/moana-abc"));
         putPlay(ONE_STREAM);
@@ -313,7 +313,10 @@ public final class WebsiteFilesTest {
         // then
         Assertions.assertThat(this.server.lastHeadersOn(PLAY))
             .contains("x-fetc-url: h5sec\u00a0", "x-fetch-thief: everyday\u00a0", "x-fetch-thief1: everyday1\u00a0",
-                    "sec-fetch-site: same-origin", "x-vip-restrict: 0");
+                    "sec-fetch-site: same-origin", "x-vip-restrict: 0")
+            .noneMatch((header) -> header.startsWith("x-play-query"));
+        Assertions.assertThat(this.server.lastQueryOn(PLAY))
+            .isEqualTo("subjectId=77&se=0&ep=0&seep=all&detailPath=moana-abc&streamSignType=1");
     }
 
     @Test
@@ -599,6 +602,7 @@ public final class WebsiteFilesTest {
         Assertions.assertThat(this.server.lastHeadersOn(PLAY))
             .contains("x-fetch-thief: everyday\u00a0")
             .noneMatch((header) -> header.startsWith("User-Agent:"));
+        Assertions.assertThat(this.server.lastQueryOn(PLAY)).isEqualTo("subjectId=77&se=0&ep=0&seep=all");
     }
 
     @Test
@@ -617,6 +621,23 @@ public final class WebsiteFilesTest {
         Assertions.assertThat(this.server.lastHeadersOn(PLAY))
             .contains("x-new-check: open\u00a0")
             .noneMatch((header) -> header.startsWith("x-fetch-thief"));
+    }
+
+    @Test
+    public void asksWithThePublishedQueryAfterARefusal() {
+        // given
+        putSubject(this.server.url("/detail/moana-abc"));
+        putPlay(ONE_STREAM);
+        this.server.requireReferer(PLAY, "https://refused.example", PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+        publish("{\"x-new-check\":\"open\",\"x-play-query\":\"part=1&kind=full\"}");
+
+        // when
+        Throwable refusal = Assertions.catchThrowable(() -> this.websiteFiles.fetchStreams("77", 0, 0));
+
+        // then
+        Assertions.assertThat(refusal).hasMessageContaining("HTTP 403");
+        Assertions.assertThat(this.server.lastQueryOn(PLAY)).isEqualTo("subjectId=77&se=0&ep=0&part=1&kind=full");
+        Assertions.assertThat(this.server.lastHeadersOn(PLAY)).contains("x-new-check: open");
     }
 
     @Test

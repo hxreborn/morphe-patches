@@ -44,7 +44,7 @@ final class PublishedHeaders {
             + "moviebox-headers/moviebox-headers.json";
 
     static final List<String> BUILT_IN = Collections.unmodifiableList(Arrays.asList("x-fetc-url: h5sec\u00a0",
-            "x-fetch-thief: everyday\u00a0", "x-fetch-thief1: everyday1\u00a0"));
+            "x-fetch-thief: everyday\u00a0", "x-fetch-thief1: everyday1\u00a0", "x-play-query: seep=all"));
 
     static final String PREFERENCES = "hx_website_headers";
 
@@ -54,6 +54,10 @@ final class PublishedHeaders {
 
     private static final String NAME_END = ": ";
 
+    private static final String PLAY_QUERY = "x-play-query";
+
+    private static final String PLAY_QUERY_START = PLAY_QUERY + NAME_END;
+
     private static final long REFRESH_INTERVAL_MS = 600000L;
 
     private static final int MAX_HEADERS = 10;
@@ -61,6 +65,8 @@ final class PublishedHeaders {
     private static final Pattern NAME = Pattern.compile("x-[a-z0-9-]{1,40}");
 
     private static final Pattern VALUE = Pattern.compile("[\\x20-\\x7e\\xa0]{0,200}");
+
+    private static final Pattern QUERY = Pattern.compile("[\\w.%=&-]{1,200}");
 
     private final String address;
 
@@ -117,6 +123,25 @@ final class PublishedHeaders {
         }
     }
 
+    static List<String> withoutPlayQuery(List<String> headers) {
+        List<String> sent = new ArrayList<>();
+        for (String header : headers) {
+            if (!header.startsWith(PLAY_QUERY_START)) {
+                sent.add(header);
+            }
+        }
+        return sent;
+    }
+
+    static String playQueryIn(List<String> headers) {
+        for (String header : headers) {
+            if (header.startsWith(PLAY_QUERY_START)) {
+                return "&" + header.substring(PLAY_QUERY_START.length());
+            }
+        }
+        return "";
+    }
+
     private List<String> saved() {
         if (this.saved == null) {
             this.saved = readSaved();
@@ -159,7 +184,8 @@ final class PublishedHeaders {
         while (names.hasNext()) {
             String name = names.next();
             String value = published.getString(name);
-            if (!NAME.matcher(name).matches() || !VALUE.matcher(value).matches()) {
+            Pattern allowed = PLAY_QUERY.equals(name) ? QUERY : VALUE;
+            if (!NAME.matcher(name).matches() || !allowed.matcher(value).matches()) {
                 throw new IOException("published header is not allowed");
             }
             headers.add(name + NAME_END + value);
