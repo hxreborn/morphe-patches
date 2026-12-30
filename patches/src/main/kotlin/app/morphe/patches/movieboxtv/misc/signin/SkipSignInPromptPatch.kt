@@ -20,7 +20,9 @@ private const val SETTINGS_SCREEN = "Lcom/transsion/subroom/fragment/SettingsFra
 
 private object SignInPromptStateFingerprint : Fingerprint(
     definingClass = SETTINGS_SCREEN,
-    name = "onCreate",
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
     filters = listOf(
         string("settings_entry_login_consumed"),
         fieldAccess(definingClass = SETTINGS_SCREEN, type = "Z", opcode = Opcode.IPUT_BOOLEAN),

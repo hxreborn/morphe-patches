@@ -24,7 +24,6 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val VIEW = "Landroid/view/View;"
 private const val VIEW_GROUP = "Landroid/view/ViewGroup;"
-private const val KEY_EVENT = "Landroid/view/KeyEvent;"
 private const val CLICK_LISTENER = "Landroid/view/View\$OnClickListener;"
 private const val KEYCODE_DPAD_DOWN = 0x14
 private const val KEYCODE_DPAD_CENTER = 0x17
@@ -41,9 +40,8 @@ internal fun enableTouchSelection() {
     val getSettingType = panel.method("getCurrentSettingType")
     val settingType = getSettingType.returnType
     val currentSettingType = getSettingType.firstFieldRead(Opcode.IGET_OBJECT)
-    val switchSettingType = panel.method("switchSettingType")
-    val handleKey = panel.method("handleKey")
-    val focusLevel = panel.fields.single { it.type.endsWith("\$FocusLevel;") }
+    val (focusLevelRead) = HandlePanelKeyFingerprint.instructionMatches
+    val focusLevel = focusLevelRead.fieldReference
     val optionIndex = ConfirmOptionFingerprint.method.firstFieldRead(Opcode.IGET)
     val controlBar = panel.fields.single { it.type.endsWith("/TvPlayerControlBar;") }
     val controlBarClass = classDefBy(controlBar.type)
@@ -72,7 +70,7 @@ internal fun enableTouchSelection() {
             invoke-virtual { v0, v2 }, $VIEW->dispatchKeyEvent($KEY_EVENT)Z
             const/4 v2, 0x0
             iput-object v2, p0, ${descriptor(currentSettingType)}
-            invoke-virtual { p0, v1 }, ${descriptor(switchSettingType)}
+            invoke-virtual { p0, v1 }, ${descriptor(SwitchSettingTypeFingerprint.method)}
             return-void
             :option
             invoke-virtual { p1 }, $VIEW->getParent()Landroid/view/ViewParent;
@@ -85,7 +83,7 @@ internal fun enableTouchSelection() {
             iput-object v0, p0, ${descriptor(focusLevel)}
             const/16 v0, $KEYCODE_DPAD_CENTER
             const/4 v1, 0x0
-            invoke-virtual { p0, v0, v1 }, ${descriptor(handleKey)}
+            invoke-virtual { p0, v0, v1 }, ${descriptor(HandlePanelKeyFingerprint.method)}
             return-void
         """,
     )

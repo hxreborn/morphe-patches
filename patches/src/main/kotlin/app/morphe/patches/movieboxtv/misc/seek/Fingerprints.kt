@@ -12,10 +12,13 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 internal const val FULL_SCREEN_FRAGMENT = "Lcom/transsion/tvui/fragment/FullScreenFragment;"
 internal const val PLAYER_CONTROLLER = "Lcom/transsion/tvplayer/TvPlayerController;"
+internal const val CONTEXT = "Landroid/content/Context;"
+internal const val FRAGMENT = "Landroidx/fragment/app/Fragment;"
 internal const val STRING = "Ljava/lang/String;"
 internal const val LIST = "Ljava/util/List;"
 internal const val STOCK_SKIP_LENGTH_SECONDS = 10
@@ -26,6 +29,17 @@ private const val PLAYER_VIEW = "Lcom/transsion/tvplayer/TvPlayerView;"
 private const val STOCK_SKIP_LENGTH_MILLIS = STOCK_SKIP_LENGTH_SECONDS.toLong() * MILLIS_PER_SECOND
 private const val NORMAL_SPEED_LABEL = "tv_player_speed_1x"
 private const val SPEED_TAB = "SPEED"
+
+internal object RequireContextFingerprint : Fingerprint(
+    definingClass = FRAGMENT,
+    isStatic = false,
+    returnType = CONTEXT,
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(definingClass = FRAGMENT, parameters = listOf(), returnType = CONTEXT),
+        string(" not attached to a context."),
+    ),
+)
 
 internal object PlayerViewFieldFingerprint : Fingerprint(
     definingClass = PLAYER_CONTROLLER,

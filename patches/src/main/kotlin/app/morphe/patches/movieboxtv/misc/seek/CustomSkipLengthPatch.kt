@@ -30,10 +30,8 @@ private val skipLengths = listOf(
     "Skip 10m" to 600,
 )
 
-private const val CONTEXT = "Landroid/content/Context;"
 private const val PREFERENCES_TYPE = "Landroid/content/SharedPreferences;"
 private const val EDITOR = "Landroid/content/SharedPreferences\$Editor;"
-private const val FRAGMENT = "Landroidx/fragment/app/Fragment;"
 
 private val openPreferences = """
     const-string v1, "$PREFERENCES"
@@ -106,6 +104,7 @@ val customSkipLengthPatch = patch(
         val fragment = SettingSelectedFingerprint.classDef
         val refreshSpeedOptions = refreshSpeedOptionsFingerprint(SpeedOptionsFingerprint.method.name).method
 
+        val (getContext) = RequireContextFingerprint.instructionMatches
         val withSkipLengths = fragment.addStaticMethod(
             "withSkipLengths",
             listOf(FRAGMENT, LIST),
@@ -114,7 +113,7 @@ val customSkipLengthPatch = patch(
             """
                 new-instance v9, Ljava/util/ArrayList;
                 invoke-direct { v9, p1 }, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
-                invoke-virtual { p0 }, $FRAGMENT->getContext()$CONTEXT
+                invoke-virtual { p0 }, ${descriptor(getContext.methodReference)}
                 move-result-object v0
                 if-eqz v0, :done
                 $readSkipSeconds
@@ -154,7 +153,7 @@ val customSkipLengthPatch = patch(
                 move-result-object v3
                 invoke-static { v3 }, Ljava/lang/Integer;->parseInt($STRING)I
                 move-result v3
-                invoke-virtual { p0 }, $FRAGMENT->requireContext()$CONTEXT
+                invoke-virtual { p0 }, ${descriptor(RequireContextFingerprint.method)}
                 move-result-object v0
                 move-object v6, v0
                 $openPreferences
