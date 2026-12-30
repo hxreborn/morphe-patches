@@ -9,6 +9,7 @@ package app.morphe.patches.hypic.misc.upselling
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -42,6 +43,18 @@ internal object ProfileProEntranceFingerprint : Fingerprint(
     definingClass = "Lcom/xt/retouch/subscribe/impl/pay/SubscribeGlobalBridgeProcessor;",
     name = "getEditConfig",
     filters = subscriptionsEnabledReadBefore("vip_entrance_enable"),
+)
+
+internal object LynxExperimentRequestFingerprint : Fingerprint(
+    definingClass = "Lcom/xt/retouch/lynx/impl/common/processor/LynxGlobalBridgeProcessor;",
+    name = "getLibraryConfig",
+    filters = listOf(
+        methodCall(definingClass = "Lcom/lynx/react/bridge/JavaOnlyMap;", name = "getString"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        checkCast("Ljava/lang/String;"),
+        methodCall(definingClass = "Ljava/lang/String;", name = "length", location = MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+    ),
 )
 
 internal object LynxAppFetchFingerprint : Fingerprint(
