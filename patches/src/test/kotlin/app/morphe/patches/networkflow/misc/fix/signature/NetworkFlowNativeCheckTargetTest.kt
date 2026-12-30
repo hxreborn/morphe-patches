@@ -7,17 +7,22 @@
  */
 package app.morphe.patches.networkflow.misc.fix.signature
 
+import app.morphe.patches.shared.misc.AbiTarget
 import app.morphe.patches.shared.misc.NativeCheck
+import app.morphe.patches.shared.misc.arm64.Arm64
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import java.io.File
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 internal class NetworkFlowNativeCheckTargetTest {
-    private val targets = NetworkFlowNativeCheckTarget.ALL
+    private val targets = NetworkFlowNativeCheckTarget.targetsByVersionCode
     private val noise: Byte = 0x2A
-    private val siteSpacing = targets.flatMap { it.checks }.maxOf { it.pattern.size } * 2
+    private val siteSpacing = targets.values.flatMap { it.checks }.maxOf { it.pattern.size } * 2
 
     private fun siteOf(index: Int) = siteSpacing * (index + 1)
 
@@ -33,12 +38,21 @@ internal class NetworkFlowNativeCheckTargetTest {
         return File(configured!!).readBytes()
     }
 
+    private fun givenStockTarget(): AbiTarget {
+        val versionCode = System.getenv("NETWORKFLOW_VERSION_CODE")
+        assumeTrue(versionCode != null, "NETWORKFLOW_VERSION_CODE is not set")
+        return targets.getValue(versionCode!!.toInt())
+    }
+
     private fun sitesOf(library: ByteArray, needle: ByteArray) =
         (0..library.size - needle.size).filter { at -> needle.indices.all { library[at + it] == needle[it] } }
 
+    private fun instructionAt(library: ByteArray, at: Int) =
+        ByteBuffer.wrap(library, at, Int.SIZE_BYTES).order(ByteOrder.LITTLE_ENDIAN).int
+
     @Test
     fun `replaces every check pattern in one library`() {
-        targets.forEach { target ->
+        targets.values.forEach { target ->
             // given
             val library = givenLibraryWithEveryPattern(target.checks)
 
@@ -58,16 +72,17 @@ internal class NetworkFlowNativeCheckTargetTest {
     }
 
     @Test
-    fun `matches only the build whose patterns the library has`() {
-        targets.forEach { target ->
+    fun `makes the library report the version code of its build`() {
+        targets.forEach { (versionCode, target) ->
             // given
             val library = givenLibraryWithEveryPattern(target.checks)
 
             // when
-            val matching = targets.filter { it.matches(library) }
+            target.applyTo(library)
 
             // then
-            assertEquals(listOf(target), matching)
+            val site = siteOf(target.checks.indexOfFirst { it.name == "versionCode" })
+            assertTrue(Arm64.isMoveWideZeroW(instructionAt(library, site), versionCode))
         }
     }
 
@@ -75,7 +90,7 @@ internal class NetworkFlowNativeCheckTargetTest {
     fun `matches each check pattern exactly once in the stock library`() {
         // given
         val library = givenStockLibrary()
-        val target = targets.single { it.matches(library) }
+        val target = givenStockTarget()
 
         // when
         val sitesByCheck = target.checks.associateWith { sitesOf(library, it.pattern) }
@@ -90,7 +105,7 @@ internal class NetworkFlowNativeCheckTargetTest {
     fun `writes each check replacement over its pattern in the stock library`() {
         // given
         val library = givenStockLibrary()
-        val target = targets.single { it.matches(library) }
+        val target = givenStockTarget()
         val siteByCheck = target.checks.associateWith { sitesOf(library, it.pattern).single() }
 
         // when

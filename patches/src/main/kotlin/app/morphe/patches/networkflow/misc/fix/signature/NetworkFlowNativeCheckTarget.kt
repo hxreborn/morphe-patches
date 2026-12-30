@@ -12,8 +12,15 @@ import app.morphe.patches.shared.misc.NativeCheck
 
 internal const val ENGINE_LIBRARY_PATH = "lib/arm64-v8a/libengine.so"
 
+private const val MOVZ_W0 = 0x52800000
+private const val MOVZ_IMMEDIATE_SHIFT = 5
+private const val RETURN = "c0 03 5f d6"
+
 internal object NetworkFlowNativeCheckTarget {
-    val BUILD_118 = AbiTarget(
+    val targetsByVersionCode =
+        listOf(118, 119).associateWith(::targetBefore120) + listOf(120).associateWith(::targetSince120)
+
+    private fun targetBefore120(versionCode: Int) = AbiTarget(
         ENGINE_LIBRARY_PATH,
         listOf(
             NativeCheck(
@@ -38,15 +45,11 @@ internal object NetworkFlowNativeCheckTarget {
                 "d3 00 00 34 60 6e 8c 52",
                 "06 00 00 14 60 6e 8c 52",
             ),
-            NativeCheck(
-                "versionCode",
-                "08 01 00 90 09 e2 84 52",
-                "c0 0e 80 52 c0 03 5f d6",
-            ),
+            versionCodeCheck("08 01 00 90 09 e2 84 52", versionCode),
         ),
     )
 
-    val BUILD_120 = AbiTarget(
+    private fun targetSince120(versionCode: Int) = AbiTarget(
         ENGINE_LIBRARY_PATH,
         listOf(
             NativeCheck(
@@ -91,13 +94,13 @@ internal object NetworkFlowNativeCheckTarget {
                 "01 10 00 54 e0 03 15 2a ff 83 11 91",
                 "01 10 00 54 e0 03 1f 2a ff 83 11 91",
             ),
-            NativeCheck(
-                "versionCode",
-                "28 01 00 90 09 e2 84 52",
-                "00 0f 80 52 c0 03 5f d6",
-            ),
+            versionCodeCheck("28 01 00 90 09 e2 84 52", versionCode),
         ),
     )
 
-    val ALL = listOf(BUILD_118, BUILD_120)
+    private fun versionCodeCheck(pattern: String, versionCode: Int): NativeCheck {
+        val moveToResult = MOVZ_W0 or (versionCode shl MOVZ_IMMEDIATE_SHIFT)
+        val moveToResultHex = "%08x".format(Integer.reverseBytes(moveToResult)).chunked(2).joinToString(" ")
+        return NativeCheck("versionCode", pattern, "$moveToResultHex $RETURN")
+    }
 }
