@@ -138,6 +138,9 @@ internal object AppCompatibilities {
         packageName = "psyberia.alpinequest.free",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x0057BD,
+        signatures = setOf(
+            "996376d9a3c60df13ac82f5477905b36b5870b5f29d3367323302dad3ad133e8",
+        ),
         targets = listOf(
             AppTarget(version = "2.4.1", versionCode = 414, minSdk = 7),
             AppTarget(version = "2.4.1b", versionCode = 416, minSdk = 7),
@@ -240,6 +243,9 @@ internal object AppCompatibilities {
         packageName = "com.atlogis.atlomaps",
         apkFileType = ApkFileType.XAPK,
         appIconColor = 0x0683DF,
+        signatures = setOf(
+            "1baaafcba015bf426728f81f2aae050df2d20a567383d8f2a278561d531134b3",
+        ),
         targets = listOf(
             AppTarget(version = "2.0.4", versionCode = 181, minSdk = 29),
             AppTarget(version = "2.1.0", versionCode = 184, minSdk = 26),
@@ -265,6 +271,9 @@ internal object AppCompatibilities {
         packageName = "dev.vodik7.atvtools",
         apkFileType = ApkFileType.XAPK_REQUIRED,
         appIconColor = 0x2F2F2F,
+        signatures = setOf(
+            "27c97c3fe97f85b061ee5683cc95d4f024c35909a38d2f72965ecef2b013c672",
+        ),
         targets = listOf(
             AppTarget(version = "1.3.2", versionCode = 49, minSdk = 26),
             AppTarget(version = "2.0.0", versionCode = 53, minSdk = 26),
@@ -276,6 +285,9 @@ internal object AppCompatibilities {
         packageName = "com.audible.application",
         apkFileType = ApkFileType.APK,
         appIconColor = 0xF8991C,
+        signatures = setOf(
+            "57901d5c9f6744f28636f98f68ae5a3248571c0ef610470c09b08b34b6b3a80f",
+        ),
         targets = listOf(
             AppTarget(version = "26.49.03", versionCode = 2090264903, minSdk = 28),
             AppTarget(version = "26.51.02", versionCode = 2090265102, minSdk = 28),
@@ -740,6 +752,9 @@ internal object AppCompatibilities {
         packageName = "com.cxinventor.file.explorer",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x5167F6,
+        signatures = setOf(
+            "26a41539862a721906efc29d786cfdb3eebed7349d349f97c3871e0e748c906d",
+        ),
         targets = listOf(
             AppTarget(version = "2.8.1", versionCode = 281, minSdk = 21),
             AppTarget(version = "2.8.3", versionCode = 2831, minSdk = 32),
@@ -751,6 +766,9 @@ internal object AppCompatibilities {
         packageName = "ru.iiec.cxxdroid",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x51596D,
+        signatures = setOf(
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718",
+        ),
         targets = listOf(
             AppTarget(version = "5.6_arm64", versionCode = 1074, minSdk = 21),
             AppTarget(version = "6.0_arm64", versionCode = 1075, minSdk = 24),
@@ -925,6 +943,9 @@ internal object AppCompatibilities {
         packageName = "com.etsy.android",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0xF1641E,
+        signatures = setOf(
+            "c6edc602bd5132e723c24e4571bdeadcf0d1d9dbe1cf7fa16e3bb34d37589c9c",
+        ),
         targets = listOf(
             AppTarget(version = "8.6.0", versionCode = 80600112, minSdk = 28),
             AppTarget(version = "8.8.0", versionCode = 80800134, minSdk = 28),
@@ -1053,6 +1074,9 @@ internal object AppCompatibilities {
         packageName = "com.myvitale.forus",
         apkFileType = ApkFileType.APKS_REQUIRED,
         appIconColor = 0x0772BA,
+        signatures = setOf(
+            "441726a9e32e66ad9acff03596d2c4eecf984e9ebbaf1ec3ba3eab015abc1a0b",
+        ),
         targets = listOf(
             AppTarget(version = "3.0.18", versionCode = 99, minSdk = 26),
             AppTarget(version = "3.0.20", versionCode = 102, minSdk = 26),
@@ -1101,6 +1125,9 @@ internal object AppCompatibilities {
         packageName = "com.gamma.scan",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x2196F3,
+        signatures = setOf(
+            "48ecff8f95a8b8c35100c2adb87d3ad1635555c02a6a7e90fed912833b112042",
+        ),
         targets = listOf(
             AppTarget(version = "2.2.227", versionCode = 227, minSdk = 24),
             AppTarget(version = "2.2.229", versionCode = 229, minSdk = 24),
@@ -1352,6 +1379,9 @@ internal object AppCompatibilities {
         packageName = "ru.iiec.jvdroid",
         apkFileType = ApkFileType.APK,
         appIconColor = 0xE76F00,
+        signatures = setOf(
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718",
+        ),
         targets = listOf(
             AppTarget(version = "2.8", versionCode = 1041, minSdk = 21),
             AppTarget(version = "2.9", versionCode = 1042, minSdk = 21),
@@ -1401,6 +1431,7 @@ internal object AppCompatibilities {
         packageName = KICK.packageName!!,
         apkFileType = KICK.apkFileType,
         appIconColor = KICK.appIconColor,
+        signatures = KICK.signatures,
     )
 
     val KEEPA = Compatibility(
@@ -1422,6 +1453,9 @@ internal object AppCompatibilities {
         packageName = "de.klassikradio.app",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x000000,
+        signatures = setOf(
+            "6f5a15a28766d182828dada7dfa171d9effd0fe63f521906322e1f417c72d860",
+        ),
         targets = listOf(
             AppTarget(version = "p5.12.4", versionCode = 50150, minSdk = 24),
             AppTarget(version = "p5.12.5", versionCode = 50156, minSdk = 24),
@@ -1758,6 +1792,9 @@ internal object AppCompatibilities {
         packageName = "com.soulbreakers.mymoveset",
         apkFileType = ApkFileType.XAPK,
         appIconColor = 0x9F1C3B,
+        signatures = setOf(
+            "43e77121ec866a36c6d70bdd70d7f2694011461cbf4cf8daad5d3992282ff429",
+        ),
         targets = listOf(
             AppTarget(version = "1.5.0", versionCode = 17, minSdk = 24),
             AppTarget(version = "2.0.0", versionCode = 18, minSdk = 24),
@@ -1895,6 +1932,10 @@ internal object AppCompatibilities {
         packageName = "com.streetwriters.notesnook",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x008837,
+        signatures = setOf(
+            "23afc1f8ed5fbbd0852a37222ddce06f92927102f0126f996a5623f52774c690",
+            "c10c44cdadb5e3c1dd0f6191bc12f0ca2c7521f2d62a672f4af1cfca9715213e",
+        ),
         targets = listOf(
             AppTarget(version = "3.4.17", minSdk = 24),
             AppTarget(version = "3.4.18", minSdk = 24),
@@ -1957,6 +1998,9 @@ internal object AppCompatibilities {
         packageName = "com.handmark.expressweather",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x089AED,
+        signatures = setOf(
+            "fdf0b5b94b447660951e9a02c1cc9b3a4f07331c82571a317668d94e2aab9727",
+        ),
         targets = listOf(
             AppTarget(version = "13.1.0", versionCode = 130010, minSdk = 26),
             AppTarget(version = "12.9.3", versionCode = 120093, minSdk = 26),
@@ -2175,6 +2219,9 @@ internal object AppCompatibilities {
         packageName = "ai.perplexity.app.android",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x20808D,
+        signatures = setOf(
+            "b5c7a5c959b1626fb0e77bc5b72e8c394ab5c2671702a8ddf10b9bdbb0bf6d18",
+        ),
         targets = listOf(
             AppTarget(version = "2.107.0", versionCode = 260688, minSdk = 26),
             AppTarget(version = "2.109.2", versionCode = 260697, minSdk = 26),
@@ -2487,6 +2534,9 @@ internal object AppCompatibilities {
         packageName = "ru.iiec.pydroid3",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x3776AB,
+        signatures = setOf(
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718",
+        ),
         targets = listOf(
             AppTarget(version = "8.6_arm64", versionCode = 1133, minSdk = 23),
             AppTarget(version = "8.72_arm64", versionCode = 1136, minSdk = 23),
@@ -2539,6 +2589,9 @@ internal object AppCompatibilities {
         packageName = "com.sry.rateglance",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x0D192C,
+        signatures = setOf(
+            "b865be2e0fb2fe30724931b1faaaf0d6114c7864ecbf103a106cd2fdc6e2ea3b",
+        ),
         targets = listOf(
             AppTarget(version = "1.19.3", versionCode = 328, minSdk = 26),
             AppTarget(version = "1.19.4", versionCode = 330, minSdk = 26),
@@ -2592,6 +2645,9 @@ internal object AppCompatibilities {
         packageName = "org.readera",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x0061BD,
+        signatures = setOf(
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852",
+        ),
         targets = listOf(
             AppTarget(version = "26.05.20+2300", versionCode = 2300, minSdk = 21),
             AppTarget(version = "26.11.06+2360", versionCode = 2360, minSdk = 23),
@@ -2603,6 +2659,9 @@ internal object AppCompatibilities {
         packageName = "com.realme.link",
         apkFileType = ApkFileType.XAPK_REQUIRED,
         appIconColor = 0x3575C4,
+        signatures = setOf(
+            "eb8d65ac4944a775c9995855d0ec61ef53c1eee12db3588057f80e0f27623bb7",
+        ),
         targets = listOf(AppTarget(version = "5.8.811.2814", versionCode = 530214, minSdk = 33)),
     )
 
@@ -2634,6 +2693,9 @@ internal object AppCompatibilities {
         packageName = "ringtonemaker.musiccutter.customringtones.freeringtonemaker",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x243ECA,
+        signatures = setOf(
+            "010beed294280c08688eb91719cff9b89fbd7d12a7ba4a27cfd255fb185533fd",
+        ),
         targets = listOf(AppTarget(version = "1.02.04.1124", versionCode = 10169, minSdk = 24)),
     )
 
@@ -2651,6 +2713,9 @@ internal object AppCompatibilities {
         packageName = "com.risesci.nyx",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0x8E58FF,
+        signatures = setOf(
+            "b306d030cfac46c9ae5ab545fd50e2e326e7a69db1604531abe1bfe7affda15d",
+        ),
         targets = listOf(
             AppTarget(version = "Android V1.79.4", versionCode = 1793822252, minSdk = 26),
             AppTarget(version = "Android V1.79.5", versionCode = 1795548828, minSdk = 26),
@@ -2673,6 +2738,9 @@ internal object AppCompatibilities {
         packageName = "app.rubberbands.fit",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0xFD8700,
+        signatures = setOf(
+            "e66839d12891cbd85c2e662a9b715d8a30ffea48432a0e1c14d4f839349dd7dd",
+        ),
         targets = listOf(
             AppTarget(version = "3.22", versionCode = 309, minSdk = 26),
             AppTarget(version = "4.0", versionCode = 310, minSdk = 26),
@@ -2734,6 +2802,9 @@ internal object AppCompatibilities {
         packageName = "com.michaldrabik.showly2",
         apkFileType = ApkFileType.APK,
         appIconColor = 0xF44336,
+        signatures = setOf(
+            "2bc4414d63ced4faa2bfbc3ff1155d4c705ce567973b7198b416f27604f895e4",
+        ),
         targets = listOf(
             AppTarget(version = "3.72.0", versionCode = 843, minSdk = 28),
             AppTarget(version = "3.73.0", versionCode = 844, minSdk = 28),
@@ -2854,6 +2925,9 @@ internal object AppCompatibilities {
         packageName = "app.symfonik.music.player",
         apkFileType = ApkFileType.APKS,
         appIconColor = 0xE22728,
+        signatures = setOf(
+            "dc5cf52ed4390dbe5c35418dcb5e67d466058fba53f26c9dbe2e42f6ea029e62",
+        ),
         targets = listOf(
             AppTarget(version = "15.0.1", versionCode = 127798, minSdk = 26),
             AppTarget(version = "15.1.0", versionCode = 127812, minSdk = 26),
@@ -2918,6 +2992,9 @@ internal object AppCompatibilities {
         packageName = "com.thetrainline",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x00A88F,
+        signatures = setOf(
+            "4e1540c4fea723e6bca69abefb7f1b32b36836e7a0e1ff198960b98cc65e0896",
+        ),
         targets = listOf(
             AppTarget(version = "443.0.0.186294", versionCode = 1286294, minSdk = 26),
             AppTarget(version = "445.0.0.187228", versionCode = 1287228, minSdk = 26),
@@ -3047,6 +3124,9 @@ internal object AppCompatibilities {
         packageName = "com.darinsoft.vimo",
         apkFileType = ApkFileType.APKS_REQUIRED,
         appIconColor = 0xF02050,
+        signatures = setOf(
+            "eb63e8cb2226e33c60d969edca722f782774fbe1927d260018282b8da9074b5b",
+        ),
         targets = listOf(
             AppTarget(version = "14.0.2", versionCode = 140002, minSdk = 29),
         ),
@@ -3081,6 +3161,9 @@ internal object AppCompatibilities {
         packageName = "com.free.vpn.super.hotspot.open",
         apkFileType = ApkFileType.APKS_REQUIRED,
         appIconColor = 0x007DFF,
+        signatures = setOf(
+            "bc875fdc241ce53e99e5353cf1cf188e0fb56492d2482cce2f53da60b332348a",
+        ),
         targets = listOf(
             AppTarget(version = "2.36.0", versionCode = 23600, minSdk = 29),
             AppTarget(version = "2.38.0", versionCode = 23800, minSdk = 29),
@@ -3241,6 +3324,9 @@ internal object AppCompatibilities {
         packageName = "com.yunyi.smartcamera",
         apkFileType = ApkFileType.XAPK_REQUIRED,
         appIconColor = 0x38D880,
+        signatures = setOf(
+            "176126c3eff9d5e80d90cdc01afd3ca32c5125ec6df71f71fae83dfeca4f4283",
+        ),
         targets = listOf(
             AppTarget(version = "5.2.2_20261124", versionCode = 3804, minSdk = 24),
             AppTarget(version = "5.2.3_20261208", versionCode = 3805, minSdk = 24),
