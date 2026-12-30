@@ -1,3 +1,9 @@
+## [1.118.0-dev.11](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.10...v1.118.0-dev.11) (2026-12-30)
+
+### Bug Fixes
+
+* **MovieBox:** find taller files for 480p series ([c47d693](https://github.com/hxreborn/morphe-patches/commit/c47d6936888289b11d1f24f9efa88579c6e8323b))
+
 ## [1.118.0-dev.10](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.9...v1.118.0-dev.10) (2026-12-30)
 
 ### Bug Fixes
