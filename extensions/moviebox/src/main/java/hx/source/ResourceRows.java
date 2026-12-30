@@ -22,6 +22,7 @@ package hx.source;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,6 +34,14 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 final class ResourceRows {
+
+    private static final long LOWEST_BITRATE_OF_720P = 400_000L;
+
+    private static final int LOWEST_SIZE_PERCENT_OF_720P = 150;
+
+    private static final int BITS_PER_BYTE = 8;
+
+    private static final int WHOLE_PERCENT = 100;
 
     private ResourceRows() {
     }
@@ -68,7 +77,8 @@ final class ResourceRows {
         List<JSONObject> added = new ArrayList<>();
         for (Map.Entry<String, List<JSONObject>> episode : rowsByEpisode.entrySet()) {
             List<JSONObject> episodeRows = episode.getValue();
-            for (JSONObject stream : groupOf(websiteStreams, episode.getKey())) {
+            List<JSONObject> episodeStreams = groupOf(websiteStreams, episode.getKey());
+            for (JSONObject stream : (listHeight == 0) ? withoutRepeatedFiles(episodeStreams) : episodeStreams) {
                 int height = stream.optInt("resolutions");
                 if ((listHeight == 0 || height == listHeight) && !hasHeight(episodeRows, "resolution", height)
                         && !hasHeight(groupOf(addedByEpisode, episode.getKey()), "resolution", height)) {
@@ -92,7 +102,7 @@ final class ResourceRows {
         }
         Map<Integer, List<JSONObject>> websiteHeights = new TreeMap<>();
         for (List<JSONObject> streams : websiteStreams.values()) {
-            for (JSONObject stream : streams) {
+            for (JSONObject stream : withoutRepeatedFiles(streams)) {
                 addToGroup(websiteHeights, stream.optInt("resolutions"), stream);
             }
         }
@@ -123,11 +133,55 @@ final class ResourceRows {
         List<JSONObject> added = new ArrayList<>();
         for (JSONObject candidate : candidates) {
             if (!hasHeight(streams, "resolutions", candidate.optInt("resolutions"))) {
+                removeSameFile(streams, candidate);
                 streams.add(candidate);
                 added.add(candidate);
             }
         }
         return added;
+    }
+
+    static List<JSONObject> withoutRepeatedFiles(List<JSONObject> streams) {
+        Map<Object, JSONObject> byFile = new LinkedHashMap<>();
+        for (JSONObject stream : streams) {
+            long size = stream.optLong("size");
+            Object file = (size > 0) ? (Object) size : stream;
+            JSONObject sameFile = byFile.get(file);
+            if (sameFile == null || hasFittingHeight(stream, sameFile, streams)) {
+                byFile.put(file, stream);
+            }
+        }
+        return new ArrayList<>(byFile.values());
+    }
+
+    private static boolean hasFittingHeight(JSONObject stream, JSONObject sameFile, List<JSONObject> streams) {
+        boolean taller = stream.optInt("resolutions") > sameFile.optInt("resolutions");
+        return taller == isLargeEnoughFor720p(stream, streams);
+    }
+
+    private static boolean isLargeEnoughFor720p(JSONObject file, List<JSONObject> streams) {
+        long size = file.optLong("size");
+        long seconds = file.optLong("duration");
+        if (seconds > 0 && size * BITS_PER_BYTE / seconds >= LOWEST_BITRATE_OF_720P) {
+            return true;
+        }
+        long smallest = size;
+        for (JSONObject stream : streams) {
+            long streamSize = stream.optLong("size");
+            if (streamSize > 0 && stream.optString("codecName").equals(file.optString("codecName"))) {
+                smallest = Math.min(smallest, streamSize);
+            }
+        }
+        return size * WHOLE_PERCENT >= smallest * LOWEST_SIZE_PERCENT_OF_720P;
+    }
+
+    private static void removeSameFile(List<JSONObject> streams, JSONObject candidate) {
+        long size = candidate.optLong("size");
+        for (Iterator<JSONObject> remaining = streams.iterator(); size > 0 && remaining.hasNext();) {
+            if (remaining.next().optLong("size") == size) {
+                remaining.remove();
+            }
+        }
     }
 
     static boolean hasHeightAbove(List<JSONObject> items, String heightField, int height) {

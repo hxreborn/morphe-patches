@@ -302,6 +302,25 @@ public final class TvPlayInfoTest {
     }
 
     @Test
+    public void replacesPhoneStreamsBelow1080WithTheTallerWebsiteFile() throws Exception {
+        // given
+        putWebsite2160();
+        JSONObject playInfo = new JSONObject(
+                signedPlayInfo("https://cdn.example.com/dash/77_2_5_480/", EPISODE_SECONDS));
+        JSONArray streams = playInfo.getJSONObject("data").getJSONArray("streams");
+        streams.getJSONObject(0).put("resolutions", "720,480");
+        streams.put(streams.getJSONObject(0));
+
+        // when
+        byte[] rewritten = TvPlayInfo.rewrite(REQUEST, ORIGINAL, (path, acceptance) -> playInfo.toString(),
+                this.source);
+
+        // then
+        Assertions.assertThat(urlsOf(dataOf(rewritten).getJSONArray("resources")))
+            .containsExactly(DashServer.buildCdnUrl("77", 2, 5, "web2160-idw4k.mp4"));
+    }
+
+    @Test
     public void servesTheWebsiteFilesOnAFreePortWhenTheLoopbackPortIsTaken() throws Exception {
         // given
         putEpisodeFiles(UPLOAD_SIZE);

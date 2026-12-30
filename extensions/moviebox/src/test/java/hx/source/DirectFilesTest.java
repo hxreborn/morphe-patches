@@ -89,6 +89,11 @@ public final class DirectFilesTest {
     private static final String FULL_PLAY_INFO = "{\"data\":{\"streams\":[{\"url\":"
             + "\"https://cdn.example.com/dash/77_0_0_360_h265_977/index_web.mpd\",\"duration\":6261}]}}";
 
+    private static final String SHARED_480_AND_720_FILE = "{\"data\":{\"streams\":["
+            + "{\"id\":\"w4\",\"url\":\"https://bcdnxw.example.com/a.mp4\",\"resolutions\":\"480\","
+            + "\"size\":\"115323855\",\"duration\":2608},{\"id\":\"w7\",\"url\":\"https://bcdnxw.example.com/a.mp4\","
+            + "\"resolutions\":\"720\",\"size\":\"115323855\",\"duration\":2608}]}}";
+
     private static final long TIME_LEFT_MS = 1500L;
 
     private LocalCdn server;
@@ -474,6 +479,43 @@ public final class DirectFilesTest {
         Assertions.assertThat(tabs.getJSONObject(0).getInt("epNum")).isEqualTo(40);
         Assertions.assertThat(tabs.getJSONObject(1).getInt("resolution")).isEqualTo(2160);
         Assertions.assertThat(tabs.getJSONObject(1).getString("averageSize")).isEqualTo("5233");
+    }
+
+    @Test
+    public void addsAFileSharedByTwoHeightsOnceToAListOfEveryHeight() throws JSONException {
+        // given
+        putWebsite(SHARED_480_AND_720_FILE);
+        String list = "{\"data\":{\"subjectId\":\"77\",\"resolution\":0,\"collectionResolutions\":["
+                + "{\"resolution\":360,\"epNum\":40}],\"list\":[{\"se\":1,\"ep\":2,\"resolution\":360,"
+                + "\"resourceId\":\"a3\",\"resourceLink\":\"" + ORIGIN + "\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONObject data = new JSONObject(filled).getJSONObject("data");
+        JSONArray items = data.getJSONArray("list");
+        Assertions.assertThat(items.length()).isEqualTo(2);
+        Assertions.assertThat(items.getJSONObject(1).getInt("resolution")).isEqualTo(480);
+        JSONArray tabs = data.getJSONArray("collectionResolutions");
+        Assertions.assertThat(tabs.length()).isEqualTo(2);
+        Assertions.assertThat(tabs.getJSONObject(1).getInt("resolution")).isEqualTo(480);
+    }
+
+    @Test
+    public void keepsTheEpisodeOfASharedFileInTheTabTheAppOpens() throws JSONException {
+        // given
+        putWebsite(SHARED_480_AND_720_FILE);
+        String list = "{\"data\":{\"subjectId\":\"77\",\"resolution\":720,\"list\":[{\"se\":1,\"ep\":2,"
+                + "\"resolution\":720,\"resourceId\":\"0\",\"resourceLink\":\"\"}]}}";
+
+        // when
+        String filled = this.directFiles.withSizes(list);
+
+        // then
+        JSONArray items = new JSONObject(filled).getJSONObject("data").getJSONArray("list");
+        Assertions.assertThat(items.length()).isEqualTo(1);
+        Assertions.assertThat(items.getJSONObject(0).getString("resourceId")).isEqualTo("w7");
     }
 
     @Test
@@ -938,7 +980,7 @@ public final class DirectFilesTest {
     }
 
     private PlayAnswer limitOf(String playInfo) {
-        return this.streamLimits.find(PlayAnswer.unlimited(playInfo, "77", 1, 2), WithoutCookies.INSTANCE);
+        return this.streamLimits.find(PlayAnswer.unlimited(playInfo, "77", 1, 2), (manifest) -> 0);
     }
 
     private static String episodeListing(int durationSeconds) {

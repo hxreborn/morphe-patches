@@ -216,9 +216,8 @@ public final class MovieBoxSource implements DashFileSource {
     }
 
     public PlayAnswer findLimit(PlayAnswer answer) {
-        SignedResource signed = SignedResource.fromPlayInfo(answer.playInfo);
-        return this.streamLimits.find(answer, (signed != null)
-                ? new PinnedCookies(signed, answer.subjectId, answer.season, answer.episode) : WithoutCookies.INSTANCE);
+        return this.streamLimits.find(answer, (manifest) -> DashFile.readTallestHeight(manifest.manifestUrl,
+                new PinnedCookies(manifest, answer.subjectId, answer.season, answer.episode)));
     }
 
     public String directFilePlayInfo(PlayAnswer limited, long reservedMs) {
