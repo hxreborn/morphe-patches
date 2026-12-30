@@ -620,30 +620,39 @@ public final class WebsiteFilesTest {
     }
 
     @Test
-    public void keepsTheBuiltInHeadersWhenAPublishedValueHoldsALineBreak() {
+    public void asksWithTheAcceptedHeadersFirstAfterARestart() throws IOException, JSONException {
         // given
-        publish("{\"x-new-check\":\"open\\r\\nCookie: a\"}");
+        putSubject(this.server.url("/detail/moana-abc"));
+        putPlay(ONE_STREAM);
+        this.server.requireHeader(PLAY, "x-new-check: open\u00a0", PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+        publish("{\"x-new-check\":\"open\\u00a0\"}");
+        this.websiteFiles.fetchStreams("77", 0, 0);
+        int requestsBeforeRestart = this.server.hitsOn(PLAY);
 
         // when
-        List<String> headers = new PublishedHeaders(this.server.url(PUBLISHED)).refresh();
+        List<JSONObject> streams = websiteFilesWithFallback(this.server.url("")).fetchStreams("77", 0, 0);
 
         // then
-        Assertions.assertThat(headers).isEqualTo(PublishedHeaders.BUILT_IN);
+        Assertions.assertThat(streams).hasSize(1);
+        Assertions.assertThat(this.server.hitsOn(PLAY)).isEqualTo(requestsBeforeRestart + 1);
+        Assertions.assertThat(this.server.hitsOn(PUBLISHED)).isEqualTo(1);
     }
 
     @Test
-    public void readsThePublishedHeadersOnceForSeveralRefusals() {
+    public void forgetsRefusedPublishedHeadersAfterARestart() {
         // given
-        PublishedHeaders published = new PublishedHeaders(this.server.url(PUBLISHED));
-        publish("{\"x-new-check\":\"open\"}");
+        putSubject(this.server.url("/detail/moana-abc"));
+        putPlay(ONE_STREAM);
+        this.server.requireHeader(PLAY, "x-new-check: open", PLAY_V2_REQUIRED.getBytes(StandardCharsets.UTF_8));
+        publish("{\"x-new-check\":\"wrong\"}");
 
         // when
-        published.refresh();
-        List<String> headers = published.refresh();
+        Throwable refusal = Assertions.catchThrowable(() -> this.websiteFiles.fetchStreams("77", 0, 0));
 
         // then
-        Assertions.assertThat(headers).containsExactly("x-new-check: open");
-        Assertions.assertThat(this.server.hitsOn(PUBLISHED)).isEqualTo(1);
+        Assertions.assertThat(refusal).hasMessageContaining("HTTP 403");
+        Assertions.assertThat(new PublishedHeaders(this.server.url(PUBLISHED)).latest())
+            .isEqualTo(PublishedHeaders.BUILT_IN);
     }
 
     private void publish(String json) {

@@ -382,12 +382,16 @@ final class WebsiteFiles {
         if (isRefused(answer)) {
             List<String> published = this.publishedHeaders.refresh();
             if (!published.equals(siteHeaders)) {
-                answer = requestPlay(key, playUrl, page, published);
+                siteHeaders = published;
+                answer = requestPlay(key, playUrl, page, siteHeaders);
             }
         }
         String reason = reasonOf(answer.body);
         if (answer.code != HttpURLConnection.HTTP_OK || UPGRADE_NOTICE.equals(reason)) {
             throw new IOException("HTTP " + answer.code + suffixOf(reason) + " for " + Uri.parse(playUrl).getPath());
+        }
+        if (!VIP_LOCKED.equals(reason)) {
+            this.publishedHeaders.saveAccepted(siteHeaders);
         }
         return answer.body;
     }
