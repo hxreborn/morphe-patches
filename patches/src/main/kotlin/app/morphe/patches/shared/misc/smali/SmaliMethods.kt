@@ -32,6 +32,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
+import com.android.tools.smali.util.StringUtils.escapeString
 import java.nio.ByteBuffer
 
 internal fun descriptor(method: MethodReference): String = DexFormatter.INSTANCE.getMethodDescriptor(method)
@@ -206,6 +207,14 @@ internal fun MutableClass.replaceMethod(original: Method, registers: Int, smali:
         ),
     )
 }
+
+internal fun MutableMethod.returnString(value: String) = addInstructions(
+    0,
+    """
+        const-string v0, "${escapeString(value)}"
+        return-object v0
+    """,
+)
 
 internal fun MutableClass.replaceArrayStub(name: String, elementType: String, width: Int, literals: List<String>) =
     replaceStub(name, 1, buildString {

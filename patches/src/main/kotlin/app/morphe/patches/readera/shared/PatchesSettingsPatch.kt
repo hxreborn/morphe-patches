@@ -14,7 +14,6 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.readera.misc.fullscreen.RootPreferencesFingerprint
 import app.morphe.patches.readera.misc.highlightcolors.QuoteColorIconFingerprint
 import app.morphe.patches.readera.misc.highlightcolors.prefsReloadFingerprint
@@ -26,6 +25,7 @@ import app.morphe.patches.shared.misc.hostedcomponents.addStyle
 import app.morphe.patches.shared.misc.hostedcomponents.replaceThemeStub
 import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.smali.replaceMethod
+import app.morphe.patches.shared.misc.smali.returnString
 import app.morphe.util.asSequence
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
@@ -144,7 +144,7 @@ internal val patchesSettingsPatch = patch {
 
     finalize {
         mutableClassDefBy(READERA_SETTINGS).methods.single { it.name == "appliedPatches" }
-            .returnEarly(appliedExplanations.entries.joinToString("\\n") { (name, explanation) -> "$name\\t$explanation" })
+            .returnString(appliedExplanations.entries.joinToString("\n") { (name, explanation) -> "$name\t$explanation" })
     }
 }
 

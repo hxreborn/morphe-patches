@@ -16,7 +16,6 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.netanalyzerFeaturesExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedActivityCallbacksAdapterExtensionPatch
@@ -33,10 +32,10 @@ import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
+import app.morphe.patches.shared.misc.smali.returnString
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.util.StringUtils.escapeString
 import org.w3c.dom.Element
 
 internal const val FEATURES_CLASS = "Lapp/hxreborn/extension/netanalyzer/features/Features;"
@@ -152,7 +151,7 @@ internal val patchesMenuPatch = patch {
 
         val encodedPatches = appliedPatches.mapNotNull { it.name }.distinct().sorted().joinToString(APPLIED_NAME_SEPARATOR)
         mutableClassDefBy(APPLIED_PATCHES_CLASS).methods.single { it.name == APPLIED_PATCHES_METHOD }
-            .returnEarly(escapeString(encodedPatches))
+            .returnString(encodedPatches)
 
         val headerMatch = HeaderRowFingerprint.match()
         val rowMatch = ClickableRowFingerprint.match()

@@ -18,7 +18,7 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.ijiami.ExtensionDex
 import app.morphe.patches.shared.misc.smali.forwardStub
-import com.android.tools.smali.util.StringUtils.escapeString
+import app.morphe.patches.shared.misc.smali.returnString
 
 private const val ABOUT_INFO_CLASS = "Lapp/hxreborn/extension/shared/patchesmenu/about/AboutInfo;"
 private const val MENU_ABOUT_ROWS_CLASS = "Lapp/hxreborn/extension/shared/patchesmenu/MenuAboutRows;"
@@ -124,7 +124,7 @@ internal fun fillAboutInfo(
         ?: throw PatchException("Compatibility $name has no package name for its patch catalog")
     val entries = patchCatalog(packageName)
 
-    fun fill(method: String, value: String) = methods.single { it.name == method }.returnEarly(escapeString(value))
+    fun fill(method: String, value: String) = methods.single { it.name == method }.returnString(value)
 
     fill("appName", name)
     fill("bundleVersion", patchesBundleVersion())
