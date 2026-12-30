@@ -753,11 +753,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.118.1-dev.2"
         - "1.118.1-dev.1"
         - "1.118.0-dev.12"
         - "1.118.0-dev.11"
         - "1.118.0-dev.10"
-        - "1.118.0-dev.9"
         - "1.118.0"
         - "Older than these"
         # /generated
@@ -1123,9 +1123,7 @@ body:
         - "DeepSeek \u00b7 Save chat as Markdown file"
         - "DeepSeek \u00b7 Show chat statistics"
         - "DeepSeek \u00b7 Show copy button on code in reasoning"
-        - "DeepSeek \u00b7 Show Expert and Vision models"
         - "DeepSeek \u00b7 Show message details"
-        - "DeepSeek \u00b7 Show model name on replies"
         - "DeepSeek \u00b7 Show standard home greeting"
         - "DeepSeek \u00b7 Spinning home whale logo"
         - "DeepSeek \u00b7 Swipe to open settings"
@@ -1173,9 +1171,7 @@ body:
         - "DSeek \u00b7 Save chat as Markdown file"
         - "DSeek \u00b7 Show chat statistics"
         - "DSeek \u00b7 Show copy button on code in reasoning"
-        - "DSeek \u00b7 Show Expert and Vision models"
         - "DSeek \u00b7 Show message details"
-        - "DSeek \u00b7 Show model name on replies"
         - "DSeek \u00b7 Show standard home greeting"
         - "DSeek \u00b7 Spinning home whale logo"
         - "DSeek \u00b7 Swipe to open settings"

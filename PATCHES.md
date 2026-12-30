@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.118.1-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1010 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.118.1-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1008 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1212,11 +1212,9 @@
 | <a id="deepseek-remove-attachment-prompt-suggestions"></a>**Remove attachment prompt suggestions** | Removes the suggested prompts above the message box after you attach an image or file. |
 | <a id="deepseek-remove-model-switch-suggestions"></a>**Remove model switch suggestions** | Removes banners that suggest switching to another model. |
 | <a id="deepseek-save-chat-as-markdown-file"></a>**Save chat as Markdown file** | Adds a Save chat row to the long-press menu of a message. Saves the open chat as a Markdown file you choose, or copies it as Markdown. Leaves out reasoning and attachments. |
-| <a id="deepseek-show-expert-and-vision-models"></a>**Show Expert and Vision models** | Lists the Expert and Vision models in the model picker. |
 | <a id="deepseek-show-chat-statistics"></a>**Show chat statistics** | Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known. |
 | <a id="deepseek-show-copy-button-on-code-in-reasoning"></a>**Show copy button on code in reasoning** | Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section. |
 | <a id="deepseek-show-message-details"></a>**Show message details** | Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons. |
-| <a id="deepseek-show-model-name-on-replies"></a>**Show model name on replies** | Shows below a reply which model wrote it. Names the model only on replies this app receives after patching, except in voice calls. |
 | <a id="deepseek-show-standard-home-greeting"></a>**Show standard home greeting** | Shows the standard heading on the empty chat home instead of the rotating greetings. |
 | <a id="deepseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. Turn it on in the patches menu. |
 | <a id="deepseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
@@ -1332,11 +1330,9 @@
 | <a id="dseek-remove-attachment-prompt-suggestions"></a>**Remove attachment prompt suggestions** | Removes the suggested prompts above the message box after you attach an image or file. |
 | <a id="dseek-remove-model-switch-suggestions"></a>**Remove model switch suggestions** | Removes banners that suggest switching to another model. |
 | <a id="dseek-save-chat-as-markdown-file"></a>**Save chat as Markdown file** | Adds a Save chat row to the long-press menu of a message. Saves the open chat as a Markdown file you choose, or copies it as Markdown. Leaves out reasoning and attachments. |
-| <a id="dseek-show-expert-and-vision-models"></a>**Show Expert and Vision models** | Lists the Expert and Vision models in the model picker. |
 | <a id="dseek-show-chat-statistics"></a>**Show chat statistics** | Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known. |
 | <a id="dseek-show-copy-button-on-code-in-reasoning"></a>**Show copy button on code in reasoning** | Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section. |
 | <a id="dseek-show-message-details"></a>**Show message details** | Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons. |
-| <a id="dseek-show-model-name-on-replies"></a>**Show model name on replies** | Shows below a reply which model wrote it. Names the model only on replies this app receives after patching, except in voice calls. |
 | <a id="dseek-show-standard-home-greeting"></a>**Show standard home greeting** | Shows the standard heading on the empty chat home instead of the rotating greetings. |
 | <a id="dseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. Turn it on in the patches menu. |
 | <a id="dseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |

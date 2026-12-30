@@ -1,3 +1,11 @@
+## [1.118.1-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.118.1-dev.1...v1.118.1-dev.2) (2026-12-30)
+
+### Bug Fixes
+
+* **DeepSeek, DSeek:** remove Expert and Vision choices and model name label ([92e0471](https://github.com/hxreborn/morphe-patches/commit/92e0471308e37f7c8a9bac0c4a1ed2d89ecc3c61))
+* **Hypic - Hide upgrade promotions:** hide new Pro card on Me tab ([3e6846a](https://github.com/hxreborn/morphe-patches/commit/3e6846ae1e342e0ea0517fe7daf33ad8de1d3872))
+* **Hypic - Unlock premium:** show filters in countries without Pro ([b6191a1](https://github.com/hxreborn/morphe-patches/commit/b6191a137200ccd1a1d5706d567fc57d88e2a04f)), closes [#1781](https://github.com/hxreborn/morphe-patches/issues/1781)
+
 ## [1.118.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.118.0...v1.118.1-dev.1) (2026-12-30)
 
 ### Bug Fixes
