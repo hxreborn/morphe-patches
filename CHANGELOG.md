@@ -1,3 +1,9 @@
+## [1.118.0-dev.8](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.7...v1.118.0-dev.8) (2026-12-30)
+
+### Bug Fixes
+
+* **MovieBox, MovieBox TV:** remember updated website headers ([d96953b](https://github.com/hxreborn/morphe-patches/commit/d96953bed9f3353eb9de2b8812f21641cb99faa4))
+
 ## [1.118.0-dev.7](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.6...v1.118.0-dev.7) (2026-12-30)
 
 ### Bug Fixes
