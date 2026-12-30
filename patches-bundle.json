@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T11:33:50",
-  "description": "## [1.118.0-dev.10](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.9...v1.118.0-dev.10) (2026-12-30)\n\n### Bug Fixes\n\n* **DeepSeek, DSeek:** Lift edit and regenerate limits: regenerate silently ([ae5faa1](https://github.com/hxreborn/morphe-patches/commit/ae5faa15c656650a75722dd6e44c87239f0b7bbd))\n* **MovieBox:** adapt to 30/12/2026 changes for 1080p and 4K ([fead34c](https://github.com/hxreborn/morphe-patches/commit/fead34c75af4de77a1ee5c2e72c6efa8c2a1c94c))",
-  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.118.0-dev.10/patches-1.118.0-dev.10.mpp",
+  "created_at": "2026-12-30T12:29:23",
+  "description": "## [1.118.0-dev.11](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.10...v1.118.0-dev.11) (2026-12-30)\n\n### Bug Fixes\n\n* **MovieBox:** find taller files for 480p series ([c47d693](https://github.com/hxreborn/morphe-patches/commit/c47d6936888289b11d1f24f9efa88579c6e8323b))",
+  "download_url": "https://github.com/hxreborn/morphe-patches/releases/download/v1.118.0-dev.11/patches-1.118.0-dev.11.mpp",
   "signature_download_url": "",
-  "version": "1.118.0-dev.10"
+  "version": "1.118.0-dev.11"
 }
