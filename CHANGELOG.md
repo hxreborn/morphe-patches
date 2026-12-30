@@ -1,3 +1,11 @@
+## [1.118.0-dev.12](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.11...v1.118.0-dev.12) (2026-12-30)
+
+### New Features
+
+* **DeepSeek, DSeek:** AMOLED dark theme: turn Settings pages black ([716a274](https://github.com/hxreborn/morphe-patches/commit/716a27475d23f5ae58dbb2c6e9d74fa9258535b6))
+* **DeepSeek, DSeek:** show model name under each new reply ([1a597a8](https://github.com/hxreborn/morphe-patches/commit/1a597a8b5770a914f89ee6f083136fcd02a921c2))
+* **TradingView - Unlock chart features:** add custom minutes and hours ([40fc882](https://github.com/hxreborn/morphe-patches/commit/40fc882e961eb3abd52f39eee6d7b567e7d392a5))
+
 ## [1.118.0-dev.11](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.10...v1.118.0-dev.11) (2026-12-30)
 
 ### Bug Fixes

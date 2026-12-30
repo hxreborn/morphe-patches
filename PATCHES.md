@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.118.0-dev.11** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1009 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.118.0-dev.12** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1010 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1182,7 +1182,7 @@
 
 | Patch | Details |
 |---|---|
-| <a id="deepseek-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves in-app Settings pages dark grey. The dark launch screen is black too. |
+| <a id="deepseek-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme page background with pure black on the chat, drawer, welcome and Settings pages, with dark grey cards in Settings. The dark launch screen is black too. |
 | <a id="deepseek-animated-reply-text-wave"></a>**Animated reply text wave** | Sweeps a moving light band across neutral-colored chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off. Turn it on in the patches menu. |
 | <a id="deepseek-attach-long-pasted-text-as-a-file"></a>**Attach long pasted text as a file** | Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or more and within the model input limit. |
 | <a id="deepseek-chat-wallpaper"></a>**Chat wallpaper** | Shows a picture of your choice behind the chat and sign-in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. In-app Settings pages keep their solid color. |
@@ -1216,6 +1216,7 @@
 | <a id="deepseek-show-chat-statistics"></a>**Show chat statistics** | Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known. |
 | <a id="deepseek-show-copy-button-on-code-in-reasoning"></a>**Show copy button on code in reasoning** | Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section. |
 | <a id="deepseek-show-message-details"></a>**Show message details** | Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons. |
+| <a id="deepseek-show-model-name-on-replies"></a>**Show model name on replies** | Shows below a reply which model wrote it. Names the model only on replies this app receives after patching, except in voice calls. |
 | <a id="deepseek-show-standard-home-greeting"></a>**Show standard home greeting** | Shows the standard heading on the empty chat home instead of the rotating greetings. |
 | <a id="deepseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. Turn it on in the patches menu. |
 | <a id="deepseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
@@ -1301,7 +1302,7 @@
 
 | Patch | Details |
 |---|---|
-| <a id="dseek-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme page background with pure black on the chat, drawer and welcome pages and leaves in-app Settings pages dark grey. The dark launch screen is black too. |
+| <a id="dseek-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme page background with pure black on the chat, drawer, welcome and Settings pages, with dark grey cards in Settings. The dark launch screen is black too. |
 | <a id="dseek-animated-reply-text-wave"></a>**Animated reply text wave** | Sweeps a moving light band across neutral-colored chat text such as replies. Adds a Wave speed row with Slow, Normal and Fast. Stops in battery saver and when animations are off. Turn it on in the patches menu. |
 | <a id="dseek-attach-long-pasted-text-as-a-file"></a>**Attach long pasted text as a file** | Attaches text pasted into the message box as a TXT file chip when it is 10,000 characters or more and within the model input limit. |
 | <a id="dseek-chat-wallpaper"></a>**Chat wallpaper** | Shows a picture of your choice behind the chat and sign-in pages. A visibility slider blends it with the page color and a fit row places it on the full screen, the top half or the bottom half. On tablets the sidebar sits on the picture too. In-app Settings pages keep their solid color. |
@@ -1335,6 +1336,7 @@
 | <a id="dseek-show-chat-statistics"></a>**Show chat statistics** | Adds a patches menu row that counts the chats, messages, characters in your messages, replies and reasoning, and the oldest chat stored on this device. Counts only chats that were opened on this device. Names each account by its email or masked phone number when known. |
 | <a id="dseek-show-copy-button-on-code-in-reasoning"></a>**Show copy button on code in reasoning** | Shows the language label, Copy and full screen buttons on code blocks inside the reasoning section. |
 | <a id="dseek-show-message-details"></a>**Show message details** | Adds a Details row to the long-press menu of a message. Opens a dialog with the sent time, message ID, parent ID, role, status, thinking flag and token count, with Copy and Close buttons. |
+| <a id="dseek-show-model-name-on-replies"></a>**Show model name on replies** | Shows below a reply which model wrote it. Names the model only on replies this app receives after patching, except in voice calls. |
 | <a id="dseek-show-standard-home-greeting"></a>**Show standard home greeting** | Shows the standard heading on the empty chat home instead of the rotating greetings. |
 | <a id="dseek-spinning-home-whale-logo"></a>**Spinning home whale logo** | Rotates the whale logo on the empty chat home at the speed you choose. Leaves the lying whale and model icons still. Turn it on in the patches menu. |
 | <a id="dseek-swipe-to-open-settings"></a>**Swipe to open settings** | Opens DeepSeek settings when you swipe left from the right side of the chat. Ignored while the sidebar or the keyboard is open. |
@@ -4454,7 +4456,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="tradingview-skip-sign-up-screen"></a>[**Skip sign-up screen**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/onboarding/SkipSignUpPatch.kt) | Opens the app without signing in. Sign in later from the menu. |
 | <a id="tradingview-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/tradingview/misc/fix/signature/SpoofSignaturePatch.kt) | Enables push notifications for alerts. |
 | <a id="tradingview-start-tab"></a>[**Start tab**](patches/src/main/kotlin/app/morphe/patches/tradingview/layout/starttab/StartTabPatch.kt) | Opens the app on the tab you choose in the Patches menu. Watchlist until you change it. |
-| <a id="tradingview-unlock-chart-features"></a>[**Unlock chart features**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/UnlockChartFeaturesPatch.kt) | Unlocks layouts with up to 8 charts, more than 3 indicators and 30 drawings per chart, bar replay on intraday timeframes and the Renko, Kagi, Point &amp; Figure, Line break, Range, Volume candles and HLC area chart types. Alerts, watchlists, profile indicators and second or tick intervals follow your plan. Live charts refresh every second, or at a slower speed you pick in the Patches menu. |
+| <a id="tradingview-unlock-chart-features"></a>[**Unlock chart features**](patches/src/main/kotlin/app/morphe/patches/tradingview/chart/UnlockChartFeaturesPatch.kt) | Unlocks layouts with up to 8 charts, more than 3 indicators and 30 drawings per chart, bar replay on intraday timeframes and the Renko, Kagi, Point &amp; Figure, Line break, Range, Volume candles and HLC area chart types. Any minute or hour interval works, such as 2 minutes or 7 hours, with most built-in indicators. Alerts, watchlists, profile indicators and second or tick intervals follow your plan. Live charts refresh every second, or at a slower speed you pick in the Patches menu. |
 
 ---
 
