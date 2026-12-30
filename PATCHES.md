@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.118.0-dev.9** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1009 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.118.0-dev.10** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1009 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1206,7 +1206,7 @@
 | <a id="deepseek-gmscore-support"></a>**GmsCore support** | Opens DeepSeek on phones without Google Play Services and signs in with Google through MicroG. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
 | <a id="deepseek-keep-chats-out-of-model-training"></a>**Keep chats out of model training** | Turns off the Data controls option that lets DeepSeek use your chats to train its models and keeps it from being turned back on. The opt-out is sent when you open Data controls. Requires a signed-in account. |
 | <a id="deepseek-lift-attachment-limits"></a>**Lift attachment limits** | Raises the app limits on attachment count and size and can accept any file type. Adds rows in the Message box section for each. A value lower than the server limit keeps the server limit. The server may still refuse a file. |
-| <a id="deepseek-lift-edit-and-regenerate-limits"></a>**Lift edit and regenerate limits** | Lets you edit a message and regenerate a reply past six versions. From the seventh on, Regenerate sends your question again as a new version of it. |
+| <a id="deepseek-lift-edit-and-regenerate-limits"></a>**Lift edit and regenerate limits** | Lets you edit a message and regenerate a reply past six versions. From the seventh on, Regenerate sends your question again as a new version of it, without options such as More concise. |
 | <a id="deepseek-local-api"></a>**Local API** | Lets other apps on this phone use your DeepSeek account, at an address and with a key that work like the OpenAI API. Turn it on in the patches menu. Only apps on this phone can reach it, and requests count toward your account's limits. |
 | <a id="deepseek-open-patches-from-sign-in"></a>**Open patches from sign-in** | Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you sign in. The button appears on that screen only. |
 | <a id="deepseek-remove-attachment-prompt-suggestions"></a>**Remove attachment prompt suggestions** | Removes the suggested prompts above the message box after you attach an image or file. |
@@ -1325,7 +1325,7 @@
 | <a id="dseek-gmscore-support"></a>**GmsCore support** | Opens DeepSeek on phones without Google Play Services and signs in with Google through MicroG. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
 | <a id="dseek-keep-chats-out-of-model-training"></a>**Keep chats out of model training** | Turns off the Data controls option that lets DeepSeek use your chats to train its models and keeps it from being turned back on. The opt-out is sent when you open Data controls. Requires a signed-in account. |
 | <a id="dseek-lift-attachment-limits"></a>**Lift attachment limits** | Raises the app limits on attachment count and size and can accept any file type. Adds rows in the Message box section for each. A value lower than the server limit keeps the server limit. The server may still refuse a file. |
-| <a id="dseek-lift-edit-and-regenerate-limits"></a>**Lift edit and regenerate limits** | Lets you edit a message and regenerate a reply past six versions. From the seventh on, Regenerate sends your question again as a new version of it. |
+| <a id="dseek-lift-edit-and-regenerate-limits"></a>**Lift edit and regenerate limits** | Lets you edit a message and regenerate a reply past six versions. From the seventh on, Regenerate sends your question again as a new version of it, without options such as More concise. |
 | <a id="dseek-local-api"></a>**Local API** | Lets other apps on this phone use your DeepSeek account, at an address and with a key that work like the OpenAI API. Turn it on in the patches menu. Only apps on this phone can reach it, and requests count toward your account's limits. |
 | <a id="dseek-open-patches-from-sign-in"></a>**Open patches from sign-in** | Adds a Patches button at the top left of the first sign-in screen that opens the patches menu before you sign in. The button appears on that screen only. |
 | <a id="dseek-remove-attachment-prompt-suggestions"></a>**Remove attachment prompt suggestions** | Removes the suggested prompts above the message box after you attach an image or file. |

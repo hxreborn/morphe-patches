@@ -1,3 +1,10 @@
+## [1.118.0-dev.10](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.9...v1.118.0-dev.10) (2026-12-30)
+
+### Bug Fixes
+
+* **DeepSeek, DSeek:** Lift edit and regenerate limits: regenerate silently ([ae5faa1](https://github.com/hxreborn/morphe-patches/commit/ae5faa15c656650a75722dd6e44c87239f0b7bbd))
+* **MovieBox:** adapt to 30/12/2026 changes for 1080p and 4K ([fead34c](https://github.com/hxreborn/morphe-patches/commit/fead34c75af4de77a1ee5c2e72c6efa8c2a1c94c))
+
 ## [1.118.0-dev.9](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.8...v1.118.0-dev.9) (2026-12-30)
 
 ### New Features

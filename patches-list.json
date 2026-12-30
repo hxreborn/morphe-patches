@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.118.0-dev.9",
+  "version": "1.118.0-dev.10",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -94,7 +94,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#5167F6",
-          "signatures": null,
+          "signatures": [
+            "26a41539862a721906efc29d786cfdb3eebed7349d349f97c3871e0e748c906d"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -382,7 +384,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#51596D",
-          "signatures": null,
+          "signatures": [
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -429,7 +433,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#E76F00",
-          "signatures": null,
+          "signatures": [
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -464,7 +470,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#3776AB",
-          "signatures": null,
+          "signatures": [
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -637,7 +645,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#53FC18",
-          "signatures": null,
+          "signatures": [
+            "b12320227268c9c37e190b493120a7f6ce83c0e9a761f9213df677b58d095b73"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -698,7 +708,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#20808D",
-          "signatures": null,
+          "signatures": [
+            "b5c7a5c959b1626fb0e77bc5b72e8c394ab5c2671702a8ddf10b9bdbb0bf6d18"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -1034,7 +1046,9 @@
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": "#3575C4",
-          "signatures": null,
+          "signatures": [
+            "eb8d65ac4944a775c9995855d0ec61ef53c1eee12db3588057f80e0f27623bb7"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -1445,7 +1459,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#F44336",
-          "signatures": null,
+          "signatures": [
+            "2bc4414d63ced4faa2bfbc3ff1155d4c705ce567973b7198b416f27604f895e4"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -1668,7 +1684,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -2678,7 +2696,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -2862,7 +2882,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -2940,7 +2962,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#F1641E",
-          "signatures": null,
+          "signatures": [
+            "c6edc602bd5132e723c24e4571bdeadcf0d1d9dbe1cf7fa16e3bb34d37589c9c"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -3064,7 +3088,9 @@
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": "#3575C4",
-          "signatures": null,
+          "signatures": [
+            "eb8d65ac4944a775c9995855d0ec61ef53c1eee12db3588057f80e0f27623bb7"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -3552,7 +3578,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -3972,7 +4000,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -4832,7 +4862,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -5334,7 +5366,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -5742,7 +5776,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#5167F6",
-          "signatures": null,
+          "signatures": [
+            "26a41539862a721906efc29d786cfdb3eebed7349d349f97c3871e0e748c906d"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -5878,7 +5914,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -5922,7 +5960,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -6066,7 +6106,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#00A88F",
-          "signatures": null,
+          "signatures": [
+            "4e1540c4fea723e6bca69abefb7f1b32b36836e7a0e1ff198960b98cc65e0896"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -6652,7 +6694,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#F44336",
-          "signatures": null,
+          "signatures": [
+            "2bc4414d63ced4faa2bfbc3ff1155d4c705ce567973b7198b416f27604f895e4"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -7960,7 +8004,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#8E58FF",
-          "signatures": null,
+          "signatures": [
+            "b306d030cfac46c9ae5ab545fd50e2e326e7a69db1604531abe1bfe7affda15d"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -8995,7 +9041,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#2196F3",
-          "signatures": null,
+          "signatures": [
+            "48ecff8f95a8b8c35100c2adb87d3ad1635555c02a6a7e90fed912833b112042"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -9199,7 +9247,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#51596D",
-          "signatures": null,
+          "signatures": [
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -9246,7 +9296,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#E76F00",
-          "signatures": null,
+          "signatures": [
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -9281,7 +9333,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#3776AB",
-          "signatures": null,
+          "signatures": [
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -9565,7 +9619,9 @@
           "description": null,
           "apkFileType": "XAPK",
           "appIconColor": "#9F1C3B",
-          "signatures": null,
+          "signatures": [
+            "43e77121ec866a36c6d70bdd70d7f2694011461cbf4cf8daad5d3992282ff429"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -9829,7 +9885,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#089AED",
-          "signatures": null,
+          "signatures": [
+            "fdf0b5b94b447660951e9a02c1cc9b3a4f07331c82571a317668d94e2aab9727"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -9919,7 +9977,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#20808D",
-          "signatures": null,
+          "signatures": [
+            "b5c7a5c959b1626fb0e77bc5b72e8c394ab5c2671702a8ddf10b9bdbb0bf6d18"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -10375,7 +10435,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#00A88F",
-          "signatures": null,
+          "signatures": [
+            "4e1540c4fea723e6bca69abefb7f1b32b36836e7a0e1ff198960b98cc65e0896"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -10647,7 +10709,9 @@
           "description": null,
           "apkFileType": "APKS_REQUIRED",
           "appIconColor": "#F02050",
-          "signatures": null,
+          "signatures": [
+            "eb63e8cb2226e33c60d969edca722f782774fbe1927d260018282b8da9074b5b"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -12348,7 +12412,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#8E58FF",
-          "signatures": null,
+          "signatures": [
+            "b306d030cfac46c9ae5ab545fd50e2e326e7a69db1604531abe1bfe7affda15d"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -12530,7 +12596,9 @@
           "description": null,
           "apkFileType": "APKS_REQUIRED",
           "appIconColor": "#007DFF",
-          "signatures": null,
+          "signatures": [
+            "bc875fdc241ce53e99e5353cf1cf188e0fb56492d2482cce2f53da60b332348a"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -16834,7 +16902,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#F44336",
-          "signatures": null,
+          "signatures": [
+            "2bc4414d63ced4faa2bfbc3ff1155d4c705ce567973b7198b416f27604f895e4"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -17142,7 +17212,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -19091,7 +19163,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#20808D",
-          "signatures": null,
+          "signatures": [
+            "b5c7a5c959b1626fb0e77bc5b72e8c394ab5c2671702a8ddf10b9bdbb0bf6d18"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -19942,7 +20016,9 @@
           "description": null,
           "apkFileType": "APKS_REQUIRED",
           "appIconColor": "#007DFF",
-          "signatures": null,
+          "signatures": [
+            "bc875fdc241ce53e99e5353cf1cf188e0fb56492d2482cce2f53da60b332348a"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -20760,7 +20836,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#20808D",
-          "signatures": null,
+          "signatures": [
+            "b5c7a5c959b1626fb0e77bc5b72e8c394ab5c2671702a8ddf10b9bdbb0bf6d18"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -21192,7 +21270,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#089AED",
-          "signatures": null,
+          "signatures": [
+            "fdf0b5b94b447660951e9a02c1cc9b3a4f07331c82571a317668d94e2aab9727"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -21396,7 +21476,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#089AED",
-          "signatures": null,
+          "signatures": [
+            "fdf0b5b94b447660951e9a02c1cc9b3a4f07331c82571a317668d94e2aab9727"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -21440,7 +21522,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#089AED",
-          "signatures": null,
+          "signatures": [
+            "fdf0b5b94b447660951e9a02c1cc9b3a4f07331c82571a317668d94e2aab9727"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -21530,7 +21614,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#089AED",
-          "signatures": null,
+          "signatures": [
+            "fdf0b5b94b447660951e9a02c1cc9b3a4f07331c82571a317668d94e2aab9727"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -21949,7 +22035,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#F1641E",
-          "signatures": null,
+          "signatures": [
+            "c6edc602bd5132e723c24e4571bdeadcf0d1d9dbe1cf7fa16e3bb34d37589c9c"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -21993,7 +22081,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#2196F3",
-          "signatures": null,
+          "signatures": [
+            "48ecff8f95a8b8c35100c2adb87d3ad1635555c02a6a7e90fed912833b112042"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -22581,7 +22671,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#00A88F",
-          "signatures": null,
+          "signatures": [
+            "4e1540c4fea723e6bca69abefb7f1b32b36836e7a0e1ff198960b98cc65e0896"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -22751,7 +22843,9 @@
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": "#38D880",
-          "signatures": null,
+          "signatures": [
+            "176126c3eff9d5e80d90cdc01afd3ca32c5125ec6df71f71fae83dfeca4f4283"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -22795,7 +22889,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#20808D",
-          "signatures": null,
+          "signatures": [
+            "b5c7a5c959b1626fb0e77bc5b72e8c394ab5c2671702a8ddf10b9bdbb0bf6d18"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -24632,7 +24728,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#F8991C",
-          "signatures": null,
+          "signatures": [
+            "57901d5c9f6744f28636f98f68ae5a3248571c0ef610470c09b08b34b6b3a80f"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -25410,7 +25508,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#089AED",
-          "signatures": null,
+          "signatures": [
+            "fdf0b5b94b447660951e9a02c1cc9b3a4f07331c82571a317668d94e2aab9727"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -25721,7 +25821,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#20808D",
-          "signatures": null,
+          "signatures": [
+            "b5c7a5c959b1626fb0e77bc5b72e8c394ab5c2671702a8ddf10b9bdbb0bf6d18"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -25811,7 +25913,9 @@
           "description": null,
           "apkFileType": "APKS_REQUIRED",
           "appIconColor": "#007DFF",
-          "signatures": null,
+          "signatures": [
+            "bc875fdc241ce53e99e5353cf1cf188e0fb56492d2482cce2f53da60b332348a"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -25935,7 +26039,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#089AED",
-          "signatures": null,
+          "signatures": [
+            "fdf0b5b94b447660951e9a02c1cc9b3a4f07331c82571a317668d94e2aab9727"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -26246,7 +26352,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#20808D",
-          "signatures": null,
+          "signatures": [
+            "b5c7a5c959b1626fb0e77bc5b72e8c394ab5c2671702a8ddf10b9bdbb0bf6d18"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -26720,7 +26828,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#20808D",
-          "signatures": null,
+          "signatures": [
+            "b5c7a5c959b1626fb0e77bc5b72e8c394ab5c2671702a8ddf10b9bdbb0bf6d18"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -26810,7 +26920,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#089AED",
-          "signatures": null,
+          "signatures": [
+            "fdf0b5b94b447660951e9a02c1cc9b3a4f07331c82571a317668d94e2aab9727"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -26934,7 +27046,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -28326,7 +28440,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -28370,7 +28486,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -28464,7 +28582,7 @@
     },
     {
       "name": "Lift edit and regenerate limits",
-      "description": "Lets you edit a message and regenerate a reply past six versions. From the seventh on, Regenerate sends your question again as a new version of it.",
+      "description": "Lets you edit a message and regenerate a reply past six versions. From the seventh on, Regenerate sends your question again as a new version of it, without options such as More concise.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -29167,7 +29285,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -29845,7 +29965,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -31436,7 +31558,10 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#008837",
-          "signatures": null,
+          "signatures": [
+            "23afc1f8ed5fbbd0852a37222ddce06f92927102f0126f996a5623f52774c690",
+            "c10c44cdadb5e3c1dd0f6191bc12f0ca2c7521f2d62a672f4af1cfca9715213e"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -31550,7 +31675,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -31686,7 +31813,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#51596D",
-          "signatures": null,
+          "signatures": [
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -31733,7 +31862,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#E76F00",
-          "signatures": null,
+          "signatures": [
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -31768,7 +31899,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#3776AB",
-          "signatures": null,
+          "signatures": [
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -32125,7 +32258,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -32203,7 +32338,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#F8991C",
-          "signatures": null,
+          "signatures": [
+            "57901d5c9f6744f28636f98f68ae5a3248571c0ef610470c09b08b34b6b3a80f"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -32811,7 +32948,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -32969,7 +33108,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -33013,7 +33154,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -33186,7 +33329,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -33706,7 +33851,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#2196F3",
-          "signatures": null,
+          "signatures": [
+            "48ecff8f95a8b8c35100c2adb87d3ad1635555c02a6a7e90fed912833b112042"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -33784,7 +33931,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -34631,7 +34780,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -34675,7 +34826,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -34719,7 +34872,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -34763,7 +34918,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -39379,7 +39536,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -40025,7 +40184,9 @@
           "description": null,
           "apkFileType": "XAPK",
           "appIconColor": "#0683DF",
-          "signatures": null,
+          "signatures": [
+            "1baaafcba015bf426728f81f2aae050df2d20a567383d8f2a278561d531134b3"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -40069,7 +40230,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#2196F3",
-          "signatures": null,
+          "signatures": [
+            "48ecff8f95a8b8c35100c2adb87d3ad1635555c02a6a7e90fed912833b112042"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -40460,7 +40623,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#243ECA",
-          "signatures": null,
+          "signatures": [
+            "010beed294280c08688eb91719cff9b89fbd7d12a7ba4a27cfd255fb185533fd"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -40710,7 +40875,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#F1641E",
-          "signatures": null,
+          "signatures": [
+            "c6edc602bd5132e723c24e4571bdeadcf0d1d9dbe1cf7fa16e3bb34d37589c9c"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -42434,7 +42601,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -42478,7 +42647,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -42915,7 +43086,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#00A88F",
-          "signatures": null,
+          "signatures": [
+            "4e1540c4fea723e6bca69abefb7f1b32b36836e7a0e1ff198960b98cc65e0896"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -43194,7 +43367,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#F1641E",
-          "signatures": null,
+          "signatures": [
+            "c6edc602bd5132e723c24e4571bdeadcf0d1d9dbe1cf7fa16e3bb34d37589c9c"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -45657,7 +45832,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -46229,7 +46406,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -46273,7 +46452,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -46540,7 +46721,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -47621,7 +47804,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0061BD",
-          "signatures": null,
+          "signatures": [
+            "a3b29668ba532a0ceb0c61392a026ab9534278ba2248fdb6130a6326c21bb852"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -50503,7 +50688,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#0057BD",
-          "signatures": null,
+          "signatures": [
+            "996376d9a3c60df13ac82f5477905b36b5870b5f29d3367323302dad3ad133e8"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -50949,7 +51136,9 @@
           "description": null,
           "apkFileType": "XAPK",
           "appIconColor": "#0683DF",
-          "signatures": null,
+          "signatures": [
+            "1baaafcba015bf426728f81f2aae050df2d20a567383d8f2a278561d531134b3"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -50993,7 +51182,9 @@
           "description": null,
           "apkFileType": "XAPK_REQUIRED",
           "appIconColor": "#2F2F2F",
-          "signatures": null,
+          "signatures": [
+            "27c97c3fe97f85b061ee5683cc95d4f024c35909a38d2f72965ecef2b013c672"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -51907,7 +52098,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#5167F6",
-          "signatures": null,
+          "signatures": [
+            "26a41539862a721906efc29d786cfdb3eebed7349d349f97c3871e0e748c906d"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -52538,7 +52731,9 @@
           "description": null,
           "apkFileType": "APKS_REQUIRED",
           "appIconColor": "#0772BA",
-          "signatures": null,
+          "signatures": [
+            "441726a9e32e66ad9acff03596d2c4eecf984e9ebbaf1ec3ba3eab015abc1a0b"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -52941,7 +53136,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#51596D",
-          "signatures": null,
+          "signatures": [
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -52988,7 +53185,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#E76F00",
-          "signatures": null,
+          "signatures": [
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -53023,7 +53222,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#3776AB",
-          "signatures": null,
+          "signatures": [
+            "51e9dd37a2a6ac1efa2f3fe597d483f394ddcb75a96f5f8babd29998311f6718"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -53402,7 +53603,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#000000",
-          "signatures": null,
+          "signatures": [
+            "6f5a15a28766d182828dada7dfa171d9effd0fe63f521906322e1f417c72d860"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -54227,7 +54430,9 @@
           "description": null,
           "apkFileType": "XAPK",
           "appIconColor": "#9F1C3B",
-          "signatures": null,
+          "signatures": [
+            "43e77121ec866a36c6d70bdd70d7f2694011461cbf4cf8daad5d3992282ff429"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -54605,7 +54810,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#089AED",
-          "signatures": null,
+          "signatures": [
+            "fdf0b5b94b447660951e9a02c1cc9b3a4f07331c82571a317668d94e2aab9727"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -55326,7 +55533,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#0D192C",
-          "signatures": null,
+          "signatures": [
+            "b865be2e0fb2fe30724931b1faaaf0d6114c7864ecbf103a106cd2fdc6e2ea3b"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -55414,7 +55623,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#243ECA",
-          "signatures": null,
+          "signatures": [
+            "010beed294280c08688eb91719cff9b89fbd7d12a7ba4a27cfd255fb185533fd"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -55446,7 +55657,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#8E58FF",
-          "signatures": null,
+          "signatures": [
+            "b306d030cfac46c9ae5ab545fd50e2e326e7a69db1604531abe1bfe7affda15d"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -55490,7 +55703,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#FD8700",
-          "signatures": null,
+          "signatures": [
+            "e66839d12891cbd85c2e662a9b715d8a30ffea48432a0e1c14d4f839349dd7dd"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -55602,7 +55817,9 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#F44336",
-          "signatures": null,
+          "signatures": [
+            "2bc4414d63ced4faa2bfbc3ff1155d4c705ce567973b7198b416f27604f895e4"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -55772,7 +55989,9 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#E22728",
-          "signatures": null,
+          "signatures": [
+            "dc5cf52ed4390dbe5c35418dcb5e67d466058fba53f26c9dbe2e42f6ea029e62"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -56115,7 +56334,9 @@
           "description": null,
           "apkFileType": "APKS_REQUIRED",
           "appIconColor": "#F02050",
-          "signatures": null,
+          "signatures": [
+            "eb63e8cb2226e33c60d969edca722f782774fbe1927d260018282b8da9074b5b"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -56229,7 +56450,9 @@
           "description": null,
           "apkFileType": "APKS_REQUIRED",
           "appIconColor": "#007DFF",
-          "signatures": null,
+          "signatures": [
+            "bc875fdc241ce53e99e5353cf1cf188e0fb56492d2482cce2f53da60b332348a"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -56988,7 +57211,10 @@
           "description": null,
           "apkFileType": "APKS",
           "appIconColor": "#008837",
-          "signatures": null,
+          "signatures": [
+            "23afc1f8ed5fbbd0852a37222ddce06f92927102f0126f996a5623f52774c690",
+            "c10c44cdadb5e3c1dd0f6191bc12f0ca2c7521f2d62a672f4af1cfca9715213e"
+          ],
           "formFactor": "MOBILE",
           "targets": [
             {
