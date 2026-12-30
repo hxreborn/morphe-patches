@@ -1,3 +1,12 @@
+## [1.118.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.5...v1.118.0-dev.6) (2026-12-30)
+
+### Bug Fixes
+
+* **MovieBox, MovieBox TV:** load 1080p and 4K at first try ([d1cf62f](https://github.com/hxreborn/morphe-patches/commit/d1cf62faafa43912344f96eac863b9479607a1ea)), closes [#1772](https://github.com/hxreborn/morphe-patches/issues/1772)
+* **Muviz Widgets - Fix weather:** load weather with newer patcher ([c5e4bbf](https://github.com/hxreborn/morphe-patches/commit/c5e4bbfbee6217b53cd949addbb711f3b787e420))
+* **NetworkFlow - Unlock pro:** open `3.2.0` from APKMirror ([62b3a05](https://github.com/hxreborn/morphe-patches/commit/62b3a05dfdfd4203972740e3706a5341bf4690e1))
+* **Shared - Patches menu:** show applied patch count with newer patcher ([cae1366](https://github.com/hxreborn/morphe-patches/commit/cae1366050dbc76374eb04ce0b5ddb89c1a765f9)), closes [#1765](https://github.com/hxreborn/morphe-patches/issues/1765)
+
 ## [1.118.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.118.0-dev.4...v1.118.0-dev.5) (2026-12-30)
 
 ### Bug Fixes
