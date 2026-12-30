@@ -753,11 +753,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.118.1-dev.3"
         - "1.118.1-dev.2"
         - "1.118.1-dev.1"
         - "1.118.0-dev.12"
         - "1.118.0-dev.11"
-        - "1.118.0-dev.10"
         - "1.118.0"
         - "Older than these"
         # /generated

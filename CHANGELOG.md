@@ -1,3 +1,9 @@
+## [1.118.1-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.118.1-dev.2...v1.118.1-dev.3) (2026-12-30)
+
+### Bug Fixes
+
+* **Viber - Hide Viber Out and channel promotions:** keep contact filters ([a345f9e](https://github.com/hxreborn/morphe-patches/commit/a345f9ee046fe107885503fd9c7151863bf46b02)), closes [#1784](https://github.com/hxreborn/morphe-patches/issues/1784)
+
 ## [1.118.1-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.118.1-dev.1...v1.118.1-dev.2) (2026-12-30)
 
 ### Bug Fixes
