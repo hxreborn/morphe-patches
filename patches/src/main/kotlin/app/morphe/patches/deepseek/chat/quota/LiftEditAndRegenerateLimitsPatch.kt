@@ -13,7 +13,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
@@ -41,8 +40,6 @@ private const val MESSAGE_LIMITS_CLASS = "Lapp/hxreborn/extension/deepseek/quota
 
 private const val CONTINUATION_ARGUMENT = 10
 
-private const val OPTIONS_ARGUMENT = 5
-
 private class MessageReads(message: ClassDef) {
     val type = message.type
     val id = MessageRecordFingerprint.instructionMatches[0].methodReference
@@ -60,7 +57,8 @@ private class MessageReads(message: ClassDef) {
 val liftEditAndRegenerateLimitsPatch: Patch = patch(
     name = "Lift edit and regenerate limits",
     description = "Lets you edit a message and regenerate a reply past six versions. " +
-        "From the seventh on, Regenerate sends your question again as a new version of it.",
+        "From the seventh on, Regenerate sends your question again as a new version of it, " +
+        "without options such as More concise.",
 ) {
     compatibleWith(*AppCompatibilities.DEEPSEEK_APPS)
     dependsOn(deepseekQuotaExtensionPatch, patchesSettingsPatch)
@@ -113,14 +111,6 @@ private fun MutableMethod.hookQuotaReads(
     }
 
 private fun routeRegenerate(message: MessageReads) {
-    val request = RegenerateRequestFingerprint.instructionMatches.last().methodReference
-    val options = classDefBy(request.parameterTypes[OPTIONS_ARGUMENT].toString())
-    val chosenOption = options.instanceFields.joinToString("\n") {
-        """
-            iget-object v2, v1, ${descriptor(it)}
-            if-nez v2, :chosen
-        """
-    }
     val versionCount = MessageVersionCountFingerprint.method
     val (chatMessages) = MessageVersionCountFingerprint.instructionMatches
     routeRequest(
@@ -136,16 +126,7 @@ private fun routeRegenerate(message: MessageReads) {
             if-eqz v0, :stock
             invoke-static { v0, p1 }, ${descriptor(versionCount)}
             move-result v0
-            move-object/from16 v1, p6
-            if-eqz v1, :unchanged
-            $chosenOption
-            :unchanged
-            const/4 v2, 0x0
-            goto :ask
-            :chosen
-            const/4 v2, 0x1
-            :ask
-            invoke-static { v0, v2 }, $MESSAGE_LIMITS_CLASS->resendQuestion(IZ)Z
+            invoke-static { v0 }, $MESSAGE_LIMITS_CLASS->resendQuestion(I)Z
             move-result v0
             if-eqz v0, :stock
             invoke-virtual { p2 }, ${descriptor(MessageTextFingerprint.method)}

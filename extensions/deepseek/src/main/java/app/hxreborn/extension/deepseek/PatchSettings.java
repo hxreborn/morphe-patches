@@ -123,10 +123,6 @@ public final class PatchSettings {
 
     public static final String LIFT_EDIT_AND_REGENERATE_LIMITS = "lift_edit_and_regenerate_limits";
 
-    public static final String RESEND_NOTICE_SHOWN = "resend_notice_shown";
-
-    public static final String RESEND_WITHOUT_OPTION_NOTICE_SHOWN = "resend_without_option_notice_shown";
-
     public static final String SHOW_EXPERT_AND_VISION_MODELS = "show_expert_and_vision_models";
 
     public static final String ACCEPT_EVERY_FILE_TYPE = "accept_every_file_type";

@@ -20,13 +20,7 @@
  */
 package app.hxreborn.extension.deepseek.quota;
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import android.widget.Toast;
-
 import app.hxreborn.extension.deepseek.PatchSettings;
-import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 
 @SuppressWarnings("unused")
 public final class MessageLimits {
@@ -56,12 +50,8 @@ public final class MessageLimits {
         return pastQuota(versions, editQuota);
     }
 
-    public static boolean resendQuestion(int versions, boolean optionChosen) {
-        if (!pastQuota(versions, regenerateQuota)) {
-            return false;
-        }
-        new Handler(Looper.getMainLooper()).post(() -> showResent(optionChosen));
-        return true;
+    public static boolean resendQuestion(int versions) {
+        return pastQuota(versions, regenerateQuota);
     }
 
     private static boolean pastQuota(int versions, int quota) {
@@ -74,26 +64,6 @@ public final class MessageLimits {
 
     private static Integer lifted(Integer quota) {
         return PatchSettings.liftEditAndRegenerateLimits() ? NO_QUOTA : quota;
-    }
-
-    private static void showResent(boolean optionChosen) {
-        if (optionChosen) {
-            showOnce(PatchSettings.RESEND_WITHOUT_OPTION_NOTICE_SHOWN, "hx_deepseek_question_resent_without_option",
-                    "Regeneration limit reached. Sending your question again as a new version, "
-                            + "without the option you chose");
-        } else {
-            showOnce(PatchSettings.RESEND_NOTICE_SHOWN, "hx_deepseek_question_resent",
-                    "Regeneration limit reached. Sending your question again as a new version");
-        }
-    }
-
-    private static void showOnce(String noticeKey, String stringName, String english) {
-        if (PatchSettings.isEnabled(noticeKey, false)) {
-            return;
-        }
-        PatchSettings.setEnabled(noticeKey, true);
-        Context context = PatchSettings.applicationContext();
-        Toast.makeText(context, MenuStrings.text(context, stringName, english), Toast.LENGTH_LONG).show();
     }
 
 }

@@ -226,8 +226,6 @@
   <string name="hx_patch_description_custom_instructions">在新对话中加入你的文字</string>
   <string name="hx_patch_name_lift_edit_and_regenerate_limits">解除修改和重新生成限制</string>
   <string name="hx_patch_description_lift_edit_and_regenerate_limits">超过六个版本后仍可修改和重新生成</string>
-  <string name="hx_deepseek_question_resent">已达到重新生成上限，正在将你的问题作为新版本重新发送</string>
-  <string name="hx_deepseek_question_resent_without_option">已达到重新生成上限，正在将你的问题作为新版本重新发送，不包含你选择的选项</string>
   <string name="hx_patch_name_show_expert_and_vision_models">显示专家和识图模式</string>
   <string name="hx_patch_description_show_expert_and_vision_models">模型选择中列出专家模式和识图模式</string>
   <string name="hx_patch_name_lift_attachment_limits">解除附件限制</string>
@@ -316,7 +314,7 @@
   <string name="hx_deepseek_section_summary_accounts">已保存的账号、本地 API</string>
   <string name="hx_deepseek_section_summary_updates">屏蔽应用更新提示</string>
   <string name="hx_patch_risk_lift_attachment_limits">这些限制由 DeepSeek 设定。它可能会拒收远超限制的文件</string>
-  <string name="hx_patch_risk_lift_edit_and_regenerate_limits">生成六次回复后，重新生成会将你的问题作为新版本重新发送。到一定次数后，DeepSeek 仍可能会让你停下</string>
+  <string name="hx_patch_risk_lift_edit_and_regenerate_limits">生成六次回复后，重新生成会将你的问题作为新版本重新发送，不包含你选择的选项。到一定次数后，DeepSeek 仍可能会让你停下</string>
   <string name="hx_patch_risk_show_expert_and_vision_models">这些模型可能还没有向你的账号开放。DeepSeek 可能会再次关闭它们</string>
   <string name="hx_patch_risk_continue_paused_replies_automatically">自动替你点按「继续生成」，每条回复最多五次。发出的请求会比平时多</string>
   <string name="hx_patch_risk_local_api">其他应用可以通过你的账号聊天。只把密钥交给你信任的应用</string>
