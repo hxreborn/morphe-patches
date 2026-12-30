@@ -8,35 +8,20 @@
 package app.morphe.patches.deepseek.chat.models
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
 import app.morphe.patches.deepseek.shared.ModelConfigDecoderFingerprint
+import app.morphe.patches.deepseek.shared.fieldAssignedFrom
 import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.deepseek.shared.modelConfigParameter
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.deepseekModelsExtensionPatch
 import app.morphe.patches.shared.misc.smali.descriptor
-import app.morphe.patches.shared.misc.smali.parameterRegisterNumber
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val MODEL_PICKER_CLASS = "Lapp/hxreborn/extension/deepseek/models/ModelPicker;"
-
-private fun MutableMethod.fieldAssignedFrom(element: String): FieldReference {
-    val parameter = parameterRegisterNumber(modelConfigParameter(element))
-    return instructions.firstOrNull {
-        it is TwoRegisterInstruction && it.registerA == parameter &&
-            (it.opcode == Opcode.IPUT_OBJECT || it.opcode == Opcode.IPUT_BOOLEAN)
-    }?.getReference<FieldReference>()
-        ?: throw PatchException("Model config constructor does not store $element")
-}
 
 @Suppress("unused")
 val showExpertAndVisionModelsPatch: Patch = patch(
@@ -51,8 +36,8 @@ val showExpertAndVisionModelsPatch: Patch = patch(
 
         val (constructorCall) = ModelConfigDecoderFingerprint.instructionMatches
         val constructor = constructorCall.getMethodCalled()
-        val modelType = descriptor(constructor.fieldAssignedFrom("model_type"))
-        val switchable = descriptor(constructor.fieldAssignedFrom("switchable"))
+        val modelType = descriptor(constructor.fieldAssignedFrom(modelConfigParameter("model_type")))
+        val switchable = descriptor(constructor.fieldAssignedFrom(modelConfigParameter("switchable")))
         constructor.addInstructions(
             constructor.indexOfFirstInstructionOrThrow(Opcode.RETURN_VOID),
             """

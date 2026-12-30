@@ -36,6 +36,8 @@ enum SwitchSetting implements PatchSwitch {
             PatchSettings.COPY_REPLY_REASONING, "copy_reasoning", RestartPolicy.REQUIRED),
     MESSAGE_DETAILS(SettingSection.REPLIES, AppliedPatches.MESSAGE_DETAILS, PatchSettings.MESSAGE_DETAILS,
             "message_details", RestartPolicy.REQUIRED),
+    SHOW_MODEL_NAME_ON_REPLIES(SettingSection.REPLIES, AppliedPatches.SHOW_MODEL_NAME_ON_REPLIES,
+            PatchSettings.SHOW_MODEL_NAME_ON_REPLIES, "model_label", RestartPolicy.REQUIRED),
     SAVE_CHAT_AS_MARKDOWN(SettingSection.REPLIES, AppliedPatches.SAVE_CHAT_AS_MARKDOWN,
             PatchSettings.SAVE_CHAT_AS_MARKDOWN, "save_markdown", RestartPolicy.REQUIRED),
     CONTINUE_IN_NEW_CHAT(SettingSection.REPLIES, AppliedPatches.CONTINUE_IN_NEW_CHAT,

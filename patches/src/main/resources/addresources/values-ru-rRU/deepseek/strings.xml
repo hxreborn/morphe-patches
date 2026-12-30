@@ -229,6 +229,8 @@
   <string name="hx_patch_description_lift_edit_and_regenerate_limits">Правка и перегенерация после шести версий</string>
   <string name="hx_patch_name_show_expert_and_vision_models">Показать модели Expert и Vision</string>
   <string name="hx_patch_description_show_expert_and_vision_models">Добавляет Expert и Vision в список выбора модели</string>
+  <string name="hx_patch_name_show_model_name_on_replies">Показывать модель у ответов</string>
+  <string name="hx_patch_description_show_model_name_on_replies">Подписывает модель под новыми ответами</string>
   <string name="hx_patch_name_lift_attachment_limits">Снять лимит вложений</string>
   <string name="hx_patch_description_lift_attachment_limits">Увеличивает допустимое число и размер файлов</string>
   <string name="hx_deepseek_attachments_default">Как в приложении</string>

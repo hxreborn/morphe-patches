@@ -228,6 +228,8 @@
   <string name="hx_patch_description_lift_edit_and_regenerate_limits">超過六個版本後仍可編輯和重新生成</string>
   <string name="hx_patch_name_show_expert_and_vision_models">顯示專家與識圖模式</string>
   <string name="hx_patch_description_show_expert_and_vision_models">在模型選單列出專家模式和識圖模式</string>
+  <string name="hx_patch_name_show_model_name_on_replies">在回覆上顯示模型名稱</string>
+  <string name="hx_patch_description_show_model_name_on_replies">在新回覆下方標出所用模型</string>
   <string name="hx_patch_name_lift_attachment_limits">解除附件限制</string>
   <string name="hx_patch_description_lift_attachment_limits">提高附件數量與大小上限</string>
   <string name="hx_deepseek_attachments_default">App 預設</string>
