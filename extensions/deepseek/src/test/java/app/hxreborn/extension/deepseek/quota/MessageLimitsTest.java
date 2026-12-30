@@ -111,6 +111,20 @@ public final class MessageLimitsTest {
                 + "without the option you chose", ShadowToast.getTextOfLatestToast());
     }
 
+    @Test
+    public void saySoOnlyOnceForEachNotice() {
+        MessageLimits.resendQuestion(6, false);
+        MessageLimits.resendQuestion(6, true);
+        ShadowLooper.idleMainLooper();
+        ShadowToast.reset();
+
+        Assert.assertTrue(MessageLimits.resendQuestion(6, false));
+        Assert.assertTrue(MessageLimits.resendQuestion(6, true));
+
+        ShadowLooper.idleMainLooper();
+        Assert.assertNull(ShadowToast.getLatestToast());
+    }
+
     @Implements(AppliedPatches.class)
     @SuppressWarnings("unused")
     public static final class AppliedLiftLimits {

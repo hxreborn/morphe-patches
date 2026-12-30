@@ -77,6 +77,12 @@ public final class MessageLimits {
     }
 
     private static void showResent(boolean optionChosen) {
+        String noticeKey = optionChosen ? PatchSettings.RESEND_WITHOUT_OPTION_NOTICE_SHOWN
+                : PatchSettings.RESEND_NOTICE_SHOWN;
+        if (PatchSettings.isEnabled(noticeKey, false)) {
+            return;
+        }
+        PatchSettings.setEnabled(noticeKey, true);
         Context context = PatchSettings.applicationContext();
         String text = optionChosen ? MenuStrings.text(context, "hx_deepseek_question_resent_without_option",
                 "Regeneration limit reached. Sending your question again as a new version, "
