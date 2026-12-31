@@ -72,6 +72,8 @@ public abstract class SettingsStyle {
 
     public static final int BACK_TOUCH_TARGET_DP = 48;
 
+    public static final int DOT_DP = 8;
+
     static final int APP_BAR_EDGE_PADDING_DP = 12;
 
     private static final int SCROLLBAR_WIDTH_DP = 4;
@@ -213,6 +215,14 @@ public abstract class SettingsStyle {
 
     public boolean usesHostDialogs() {
         return false;
+    }
+
+    public final Drawable dot() {
+        GradientDrawable dot = new GradientDrawable();
+        dot.setShape(GradientDrawable.OVAL);
+        dot.setColor(this.accent);
+        dot.setSize(dp(DOT_DP), dp(DOT_DP));
+        return dot;
     }
 
     public int dp(float value) {

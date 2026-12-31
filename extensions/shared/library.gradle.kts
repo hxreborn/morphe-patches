@@ -4,6 +4,7 @@ val generatorSources = "src/generator/java"
 val aboutSources = "src/main/java/app/hxreborn/extension/shared/patchesmenu/about"
 
 extensions.configure<com.android.build.api.dsl.LibraryExtension> {
+    buildFeatures.buildConfig = true
     testFixtures.enable = true
     lint.ignoreTestFixturesSources = true
     sourceSets.getByName("test").java.srcDir(generatorSources)

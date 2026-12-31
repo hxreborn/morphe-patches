@@ -37,6 +37,10 @@ final class TestSectionedDialog extends PatchesSettingsDialogBase {
 
     final List<TestSwitch> chatSwitches = new ArrayList<>();
 
+    boolean singleRowSection;
+
+    boolean lastChatRowUsable = true;
+
     View hiddenPanel;
 
     private final SettingsStyle style;
@@ -90,6 +94,12 @@ final class TestSectionedDialog extends PatchesSettingsDialogBase {
         SectionCards<TestSection> cards = new SectionCards<>(this, TestSection.class);
         for (TestSwitch chatSwitch : this.chatSwitches) {
             cards.addSwitch(TestSection.CHATS, chatSwitch);
+        }
+        if (!this.lastChatRowUsable) {
+            this.rows.requires(SettingsRows.lastRow(cards.card(TestSection.CHATS)), "Chat option 0", false);
+        }
+        if (this.singleRowSection) {
+            cards.addSwitch(TestSection.EMPTY, new TestSwitch("Lone option", true));
         }
         cards.addSwitch(TestSection.PRIVACY, new TestSwitch("Hide typing", true));
         cards.addSwitch(TestSection.PRIVACY, new TestSwitch("Hide views", true));

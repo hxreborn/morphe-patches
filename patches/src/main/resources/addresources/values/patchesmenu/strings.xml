@@ -184,6 +184,7 @@
   <string name="hx_menu_search">Search settings</string>
   <string name="hx_menu_clear_search">Clear search</string>
   <string name="hx_menu_no_results">No settings match \"%1$s\"</string>
+  <string name="hx_menu_new">New</string>
   <string name="hx_menu_replaced_by">Replaced by %1$s</string>
   <string name="hx_menu_changelog_summary">Notes for every release</string>
   <string name="hx_menu_report_bug_summary">Open an issue on GitHub</string>

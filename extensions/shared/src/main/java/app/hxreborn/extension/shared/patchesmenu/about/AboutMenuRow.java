@@ -20,7 +20,6 @@
  */
 package app.hxreborn.extension.shared.patchesmenu.about;
 
-import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 import android.widget.LinearLayout;
 
@@ -37,8 +36,6 @@ public final class AboutMenuRow implements CheckListener<CheckResult>, View.OnAt
 
     static final String UPDATE_AVAILABLE = "update available";
 
-    private static final int DOT_DP = 8;
-
     private static final int DOT_START_MARGIN_DP = 16;
 
     private final AboutContent content;
@@ -54,12 +51,10 @@ public final class AboutMenuRow implements CheckListener<CheckResult>, View.OnAt
         this.row = IconRow.create(host, AboutIcons.info(style.primaryText), content.text("hx_menu_about", TITLE),
                 content.appLabel(), versionLine(content));
         this.dot = new View(host.activity());
-        GradientDrawable dotShape = new GradientDrawable();
-        dotShape.setShape(GradientDrawable.OVAL);
-        dotShape.setColor(style.accent);
-        this.dot.setBackground(dotShape);
+        this.dot.setBackground(style.dot());
         this.dot.setVisibility(View.GONE);
-        LinearLayout.LayoutParams dotParams = new LinearLayout.LayoutParams(style.dp(DOT_DP), style.dp(DOT_DP));
+        LinearLayout.LayoutParams dotParams = new LinearLayout.LayoutParams(style.dp(SettingsStyle.DOT_DP),
+                style.dp(SettingsStyle.DOT_DP));
         dotParams.setMarginStart(style.dp(DOT_START_MARGIN_DP));
         this.row.addView(this.dot, dotParams);
         IconRow.addTrailingIcon(host, this.row, AboutIcons.chevron(style.secondaryText));

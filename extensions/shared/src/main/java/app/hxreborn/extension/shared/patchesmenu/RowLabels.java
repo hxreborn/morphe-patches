@@ -25,10 +25,12 @@ import java.util.List;
 
 import android.content.Context;
 import android.graphics.Typeface;
+import android.text.BidiFormatter;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.StyleSpan;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -36,6 +38,8 @@ import android.widget.TextView;
 
 @SuppressWarnings("ViewConstructor")
 public final class RowLabels extends LinearLayout {
+
+    private static final int DOT_START_MARGIN_DP = 8;
 
     private final SettingsStyle style;
 
@@ -62,6 +66,8 @@ public final class RowLabels extends LinearLayout {
     private Runnable page;
 
     private String pageIcon;
+
+    private boolean isNew;
 
     RowLabels(Context context, SettingsStyle style, String key, String title, float titleSp, String text,
             float textSp) {
@@ -104,6 +110,36 @@ public final class RowLabels extends LinearLayout {
 
     String title() {
         return this.title;
+    }
+
+    void showNew(boolean shown) {
+        if (this.isNew == shown) {
+            return;
+        }
+        this.isNew = shown;
+        String spoken = this.title + ", " + MenuStrings.text(getContext(), "hx_menu_new", "New");
+        boolean isRightToLeft = BidiFormatter.getInstance().isRtl(this.title);
+        LayoutParams titleParams = (LayoutParams) this.titleView.getLayoutParams();
+        titleParams.width = LayoutParams.WRAP_CONTENT;
+        titleParams.gravity = isRightToLeft ? Gravity.RIGHT : Gravity.LEFT;
+        this.titleView.setLayoutDirection(isRightToLeft ? LAYOUT_DIRECTION_RTL : LAYOUT_DIRECTION_LTR);
+        this.titleView.setCompoundDrawablePadding(this.style.dp(DOT_START_MARGIN_DP));
+        this.titleView.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, shown ? this.style.dot() : null,
+                null);
+        this.titleView.setContentDescription(shown ? spoken : null);
+        replaceSpokenTitle((View) getParent(), shown ? this.title : spoken, shown ? spoken : this.title);
+    }
+
+    private void replaceSpokenTitle(View view, String from, String to) {
+        CharSequence spoken = view.getContentDescription();
+        if (view != this.titleView && spoken != null && spoken.toString().startsWith(from)) {
+            view.setContentDescription(to + spoken.subSequence(from.length(), spoken.length()));
+        }
+        if (view instanceof ViewGroup group) {
+            for (int index = 0; index < group.getChildCount(); index++) {
+                replaceSpokenTitle(group.getChildAt(index), from, to);
+            }
+        }
     }
 
     String description() {

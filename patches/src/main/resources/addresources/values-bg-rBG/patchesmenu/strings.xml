@@ -184,6 +184,7 @@
   <string name="hx_menu_search">Търсене в настройките</string>
   <string name="hx_menu_clear_search">Изчистване на търсенето</string>
   <string name="hx_menu_no_results">Няма настройки за \"%1$s\"</string>
+  <string name="hx_menu_new">Ново</string>
   <string name="hx_menu_replaced_by">Заменено от \"%1$s\"</string>
   <string name="hx_menu_changelog_summary">Бележки за всяка версия</string>
   <string name="hx_menu_report_bug_summary">Подайте сигнал в GitHub</string>
