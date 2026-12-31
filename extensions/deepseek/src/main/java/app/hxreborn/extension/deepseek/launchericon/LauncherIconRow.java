@@ -63,7 +63,7 @@ public final class LauncherIconRow {
         ImageView preview = ChoicePreview.create(activity, menu.style(), LauncherIcons.preview(activity, current),
                 ROW_PREVIEW_DP);
         TextView value = menu.rows()
-            .valueActionRow(card, ICON, title,
+            .valueActionRow(card, setting.key(), ICON, title,
                     MenuStrings.patchDescription(activity, name,
                             AppliedPatches.description(AppliedPatches.CHOOSE_LAUNCHER_ICON)),
                     preview, () -> choose(menu, title, () -> {

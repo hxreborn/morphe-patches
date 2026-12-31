@@ -42,7 +42,8 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     void choiceRow(LinearLayout card, String iconName, String title, String description, String value,
             RestartSetting change, ChoiceSelection action) {
         int position = card.getChildCount();
-        actionRow(card, iconName, title, description, () -> action.show(card.getChildAt(position), change));
+        actionRow(card, change.key(), iconName, title, description,
+                () -> action.show(card.getChildAt(position), change));
         addTrailingValue((LinearLayout) card.getChildAt(position)).setText(value);
     }
 

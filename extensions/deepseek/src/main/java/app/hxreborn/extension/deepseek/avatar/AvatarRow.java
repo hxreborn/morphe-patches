@@ -58,20 +58,20 @@ public final class AvatarRow {
         };
         String title = MenuStrings.patchName(activity, name);
         TextView value = menu.rows()
-            .valueActionRow(card, AVATAR_ICON, title,
+            .valueActionRow(card, setting.key(), AVATAR_ICON, title,
                     MenuStrings.patchDescription(activity, name,
                             AppliedPatches.description(AppliedPatches.CUSTOM_ASSISTANT_AVATAR)),
                     () -> new AvatarDialog(activity, menu.style()).show(title, changed));
         value.setText(AvatarDialog.label(activity, mode));
         menu.rows().showAsDefault(value, !mode.showsAvatar());
         menu.rows()
-            .actionRow(card, CHOOSE_ICON,
+            .actionRow(card, PatchSettings.ASSISTANT_AVATAR_CHOOSE, CHOOSE_ICON,
                     MenuStrings.text(activity, "hx_deepseek_avatar_choose_title", "Choose avatar picture"),
                     MenuStrings.text(activity, "hx_deepseek_avatar_choose_summary", "Pick an image to crop"),
                     () -> AvatarPicker.pick(activity));
         if (AvatarImage.hasSavedPicture()) {
             menu.rows()
-                .actionRow(card, REMOVE_ICON,
+                .actionRow(card, PatchSettings.ASSISTANT_AVATAR_REMOVE, REMOVE_ICON,
                         MenuStrings.text(activity, "hx_deepseek_avatar_remove_title", "Remove avatar picture"),
                         MenuStrings.text(activity, "hx_deepseek_avatar_remove_summary", "Delete the saved picture"),
                         () -> removePicture(activity, changed));

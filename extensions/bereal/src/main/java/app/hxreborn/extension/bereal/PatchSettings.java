@@ -76,6 +76,20 @@ public final class PatchSettings {
 
     public static final StringSetting BACKUP_LAST_COUNT = new StringSetting("bereal_backup_last_count", "");
 
+    public static final String UPDATE_PROMPTS = "bereal_update_prompts";
+
+    public static final String NOTIFICATION_CAMERA = "bereal_notification_camera";
+
+    public static final String SPONSORED_POSTS = "bereal_sponsored_posts";
+
+    public static final String YEARLY_RECAP = "bereal_yearly_recap";
+
+    public static final String DATA_COLLECTION = "bereal_data_collection";
+
+    public static final String CONTACTS_PERMISSION = "bereal_contacts_permission";
+
+    public static final String MEMORIES_BACKUP = "bereal_memories_backup";
+
     private PatchSettings() {
     }
 

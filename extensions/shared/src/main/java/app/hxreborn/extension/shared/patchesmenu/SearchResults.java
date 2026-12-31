@@ -225,7 +225,7 @@ final class SearchResults {
         LinearLayout card = this.rows.card();
         List<SearchMatch> matches = new ArrayList<>();
         for (SearchTarget target : pageTargets) {
-            LinearLayout row = this.rows.valuePageRow(card, page.pageIcon(), target.labels.title(),
+            LinearLayout row = this.rows.valuePageRow(card, target.labels.key(), page.pageIcon(), target.labels.title(),
                     target.labels.description(), shownValue(target.labels), () -> openAt(page, target.labels.title()));
             RowLabels labels = RowLabels.of(row);
             if (labels.value() != null) {
@@ -266,8 +266,8 @@ final class SearchResults {
         View status = patchStatusRow();
         LinearLayout card = this.rows.card();
         for (SearchMatch match : matches) {
-            LinearLayout row = this.rows.pageRow(card, null, match.entry.title, match.entry.description,
-                    status::performClick);
+            LinearLayout row = this.rows.pageRow(card, match.entry.title, null, match.entry.title,
+                    match.entry.description, status::performClick);
             RowLabels.of(row).showMatch(match.titleRanges, match.descriptionRanges);
         }
         this.column.addView(

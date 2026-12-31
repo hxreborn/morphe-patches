@@ -39,6 +39,8 @@ public final class RowLabels extends LinearLayout {
 
     private final SettingsStyle style;
 
+    private final String key;
+
     private final String title;
 
     private final TextView titleView;
@@ -61,10 +63,12 @@ public final class RowLabels extends LinearLayout {
 
     private String pageIcon;
 
-    RowLabels(Context context, SettingsStyle style, String title, float titleSp, String text, float textSp) {
+    RowLabels(Context context, SettingsStyle style, String key, String title, float titleSp, String text,
+            float textSp) {
         super(context);
         setOrientation(VERTICAL);
         this.style = style;
+        this.key = key;
         this.title = title;
         this.titleView = style.text(title, titleSp, style.primaryText, null);
         this.supportingView = style.text("", textSp, style.secondaryText, null);
@@ -92,6 +96,10 @@ public final class RowLabels extends LinearLayout {
         this.description = (description != null) ? description : "";
         this.summary = (summary != null) ? summary : "";
         showDescription(this.summary);
+    }
+
+    public String key() {
+        return this.key;
     }
 
     String title() {

@@ -57,8 +57,8 @@ public final class LauncherIconRow {
                 () -> LauncherIcons.current(activity));
         LinearLayout card = activity.rows().card();
         activity.rows()
-            .valueActionRow(card, PatchesIcons.APPS, MailSettings.chooseLauncherIconName(), DESCRIPTION,
-                    preview(activity, current, PREVIEW_DP), () -> new LauncherIconDialog(activity, () -> {
+            .valueActionRow(card, LauncherIcons.SETTING_KEY, PatchesIcons.APPS, MailSettings.chooseLauncherIconName(),
+                    DESCRIPTION, preview(activity, current, PREVIEW_DP), () -> new LauncherIconDialog(activity, () -> {
                         activity.recreateContent();
                         setting.changed();
                     }).show())
@@ -69,8 +69,8 @@ public final class LauncherIconRow {
     private static View unavailableRow(PatchesSettingsActivity activity) {
         LinearLayout card = activity.rows().card();
         activity.rows()
-            .valueActionRow(card, PatchesIcons.APPS, MailSettings.chooseLauncherIconName(), DISCREET_ICON_DESCRIPTION,
-                    () -> {
+            .valueActionRow(card, LauncherIcons.SETTING_KEY, PatchesIcons.APPS, MailSettings.chooseLauncherIconName(),
+                    DISCREET_ICON_DESCRIPTION, () -> {
                     });
         View row = detach(card);
         row.setAlpha(PatchesSettingsActivity.DISABLED_ROW_ALPHA);

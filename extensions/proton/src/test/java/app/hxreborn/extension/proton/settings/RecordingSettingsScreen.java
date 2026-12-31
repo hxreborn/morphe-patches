@@ -123,7 +123,7 @@ public final class RecordingSettingsScreen implements SettingsScreen {
     }
 
     @Override
-    public View pageRow(String iconName, String title, String summary, Runnable open) {
+    public View pageRow(String key, String iconName, String title, String summary, Runnable open) {
         return record(iconName, title);
     }
 

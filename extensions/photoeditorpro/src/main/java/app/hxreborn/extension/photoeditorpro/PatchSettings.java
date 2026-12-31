@@ -48,6 +48,8 @@ public final class PatchSettings {
 
     public static final StringSetting RUN_HISTORY = new StringSetting("pep_run_history", "");
 
+    public static final String AI_REQUESTS = "pep_ai_requests";
+
     private PatchSettings() {
     }
 

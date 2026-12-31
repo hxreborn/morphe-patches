@@ -46,6 +46,8 @@ import org.robolectric.util.ReflectionHelpers;
 @Config(sdk = { 23, 36 }, manifest = Config.NONE, qualifiers = "w360dp-h640dp")
 public final class RiskMarkTest {
 
+    private static final String KEY = "row_key";
+
     private static final double MARK_CONTRAST = 4.4;
 
     private static final String RISK = "The app may refuse the files or restrict your account";
@@ -67,7 +69,7 @@ public final class RiskMarkTest {
         this.activity = Robolectric.buildActivity(Activity.class).setup().get();
         this.rows = new SettingsRows(this.activity, SettingsRowsTest.style(this.activity));
         this.card = this.rows.card();
-        this.row = this.rows.createSwitchRow(this.card, 0, "Lift limits", "Raises file caps", true,
+        this.row = this.rows.createSwitchRow(this.card, KEY, 0, "Lift limits", "Raises file caps", true,
                 (enabled) -> this.switched++);
         mark(this.row);
         ScrollView scroll = new ScrollView(this.activity);
@@ -102,7 +104,7 @@ public final class RiskMarkTest {
 
     @Test
     public void rowWithAPageOpensTheTextOnLongPress() {
-        LinearLayout page = this.rows.pageRow(this.card, "", "Local API", "Lets apps chat", () -> this.opened++);
+        LinearLayout page = this.rows.pageRow(this.card, KEY, "", "Local API", "Lets apps chat", () -> this.opened++);
         mark(page);
 
         Assert.assertTrue(page.performLongClick());
@@ -113,8 +115,8 @@ public final class RiskMarkTest {
 
     @Test
     public void rowWithoutATextHasNoMark() {
-        LinearLayout plain = this.rows.patchSwitchRow(this.card, 0, "Hide ads", "Hides banners", true, null,
-                (enabled) -> {
+        LinearLayout plain = this.rows.patchSwitchRow(this.card, 0, "Hide ads", "Hides banners", true,
+                SettingsRowsTest.liveSetting(), (enabled) -> {
                 });
 
         Assert.assertFalse(plain.isLongClickable());

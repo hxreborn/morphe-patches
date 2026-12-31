@@ -25,6 +25,8 @@ import java.util.Objects;
 
 public final class RestartSetting {
 
+    private final String key;
+
     private final RestartReminder reminder;
 
     private final RestartPolicy policy;
@@ -35,12 +37,18 @@ public final class RestartSetting {
 
     private Serializable observed;
 
-    RestartSetting(RestartReminder reminder, RestartPolicy policy, Serializable original, SettingValue value) {
+    RestartSetting(String key, RestartReminder reminder, RestartPolicy policy, Serializable original,
+            SettingValue value) {
+        this.key = key;
         this.reminder = reminder;
         this.policy = policy;
         this.original = original;
         this.value = value;
         this.observed = value.read();
+    }
+
+    public String key() {
+        return this.key;
     }
 
     void observe(SettingValue value) {

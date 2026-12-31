@@ -76,7 +76,7 @@ public final class PatchesMenuActivity extends PatchesSettingsActivityBase {
             }
             final NetanalyzerSection section = NetanalyzerSection.titled(this, fields[SECTION]);
             final String activity = fields[ACTIVITY];
-            rows().pageRow(cards.card(section), fields[TITLE], fields[TITLE], "",
+            rows().pageRow(cards.card(section), activity, fields[TITLE], fields[TITLE], "",
                     () -> startActivity(new Intent().setClassName(this, activity)));
         }
         return createSectionedContent(cards.sections(), null);

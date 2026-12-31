@@ -145,8 +145,8 @@ public final class MailSettings implements AppSettings {
     @Override
     public void generalRows(SettingsScreen screen, List<View> rows) {
         if (swipeToSwitchAccounts() || accountNotifications()) {
-            rows.add(screen.pageRow(PatchesIcons.SUPERVISOR_ACCOUNT, AccountsPage.TITLE, accountsSummary(),
-                    () -> new AccountsPage(screen).open()));
+            rows.add(screen.pageRow(AccountsPage.KEY, PatchesIcons.SUPERVISOR_ACCOUNT, AccountsPage.TITLE,
+                    accountsSummary(), () -> new AccountsPage(screen).open()));
         }
         if (swipeToSwitchAccounts()) {
             screen.reportPatchState(swipeToSwitchAccountsName(), true);
@@ -164,8 +164,8 @@ public final class MailSettings implements AppSettings {
                     MessageOrder::setNewestFirst));
         }
         if (entireMessage()) {
-            rows.add(screen.patchSwitchRow(PatchesIcons.UNFOLD_MORE, entireMessageName(),
-                    "Opens long messages in full", EntireMessage.isShown(),
+            rows.add(screen.patchSwitchRow(PatchesIcons.UNFOLD_MORE, entireMessageName(), "Opens long messages in full",
+                    EntireMessage.isShown(),
                     screen.setting(EntireMessage.KEY, RestartPolicy.LIVE, EntireMessage::isShown),
                     EntireMessage::setShown));
         }

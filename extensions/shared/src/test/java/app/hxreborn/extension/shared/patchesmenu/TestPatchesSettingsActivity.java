@@ -32,6 +32,8 @@ import android.widget.TextView;
 
 public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBase {
 
+    private static final String KEY = "row_key";
+
     static boolean screenShownOnResume;
 
     boolean enabled = true;
@@ -92,21 +94,21 @@ public final class TestPatchesSettingsActivity extends PatchesSettingsActivityBa
         addSection(column, "Appearance", appearance);
 
         LinearLayout about = rows().card();
-        rows().actionRow(about, resetIconId(), "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
+        rows().actionRow(about, KEY, resetIconId(), "Reset to defaults", PatchesMenuText.RESET_DESCRIPTION,
                 this::confirmReset);
-        rows().valueRow(about, infoIconId(), "App version", appVersion());
-        rows().valueRow(about, patchesIconId(), "Patch bundle", bundleVersion());
+        rows().valueRow(about, KEY, infoIconId(), "App version", appVersion());
+        rows().valueRow(about, KEY, patchesIconId(), "Patch bundle", bundleVersion());
         addSection(column, "About", about);
 
         LinearLayout applied = rows().card();
-        rows().patchRow(applied, primaryPatchTitle(), settingDescription());
+        rows().patchRow(applied, KEY, 0, primaryPatchTitle(), settingDescription());
         if (optionalPatchApplied()) {
-            rows().patchRow(applied, optionalPatchTitle(), optionalPatchDescription());
+            rows().patchRow(applied, KEY, 0, optionalPatchTitle(), optionalPatchDescription());
         }
         addSection(column, "Applied patches", applied);
 
         LinearLayout pages = rows().card();
-        rows().actionRow(pages, infoIconId(), "Open page", "", this::openTestPage);
+        rows().actionRow(pages, KEY, infoIconId(), "Open page", "", this::openTestPage);
         PageRoutes.opener(pages.getChildAt(0), "test");
         addSection(column, "Pages", pages);
         return column;

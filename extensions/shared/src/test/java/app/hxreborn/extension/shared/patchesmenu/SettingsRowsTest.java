@@ -44,6 +44,8 @@ import org.robolectric.annotation.Config;
 @Config(sdk = { 23, 36 }, manifest = Config.NONE)
 public final class SettingsRowsTest {
 
+    private static final String KEY = "row_key";
+
     private static final int TEXT_COLOR = android.R.color.black;
 
     private static final String LONG_VALUE = "Answer in short sentences. ".repeat(40);
@@ -78,9 +80,9 @@ public final class SettingsRowsTest {
     public void rowWaitingForAnotherSettingIsHiddenUntilItApplies() {
         SettingsRows rows = rows();
         LinearLayout card = rows.card();
-        rows.actionRow(card, 0, "Wave", "", () -> {
+        rows.actionRow(card, KEY, 0, "Wave", "", () -> {
         });
-        rows.actionRow(card, 0, "Wave speed", "", () -> {
+        rows.actionRow(card, KEY, 0, "Wave speed", "", () -> {
         });
         View dependent = card.getChildAt(1);
 
@@ -97,7 +99,7 @@ public final class SettingsRowsTest {
     public void patchDescriptionShowsItsFirstSentence() {
         SettingsRows rows = rows();
         LinearLayout card = rows.card();
-        rows.patchRow(card, "Hide ads", "Hides banners. Needs a restart.");
+        rows.patchRow(card, KEY, 0, "Hide ads", "Hides banners. Needs a restart.");
 
         RowLabels labels = RowLabels.of(card);
         Assert.assertEquals("Hides banners", ((TextView) labels.getChildAt(1)).getText().toString());
@@ -108,7 +110,7 @@ public final class SettingsRowsTest {
     public void textWrittenForARowStaysWhole() {
         SettingsRows rows = rows();
         LinearLayout card = rows.card();
-        rows.actionRow(card, 0, "Account", "Can't be opened. Sign in again.", () -> {
+        rows.actionRow(card, KEY, 0, "Account", "Can't be opened. Sign in again.", () -> {
         });
 
         TextView shown = (TextView) RowLabels.of(card).getChildAt(1);
@@ -118,7 +120,7 @@ public final class SettingsRowsTest {
     @Test
     public void switchRowTellsScreenReadersItsState() {
         SettingsRows rows = rows();
-        LinearLayout row = rows.createSwitchRow(rows.card(), 0, "Hide ads", "", true, (enabled) -> {
+        LinearLayout row = rows.createSwitchRow(rows.card(), KEY, 0, "Hide ads", "", true, (enabled) -> {
         });
 
         Assert.assertTrue(row.createAccessibilityNodeInfo().isCheckable());
@@ -145,7 +147,7 @@ public final class SettingsRowsTest {
             }
         };
 
-        LinearLayout row = rows.createSwitchRow(rows.card(), 0, "Hide ads", "", true, (enabled) -> {
+        LinearLayout row = rows.createSwitchRow(rows.card(), KEY, 0, "Hide ads", "", true, (enabled) -> {
         });
 
         Assert.assertTrue(row.createAccessibilityNodeInfo().isCheckable());
@@ -155,7 +157,7 @@ public final class SettingsRowsTest {
     public void switchReturnsToItsStateWhenSavingFails() {
         SettingsRows rows = rows();
         int[] saves = new int[1];
-        LinearLayout row = rows.savedPatchSwitchRow(rows.card(), "", "Hide ads", "", true, null, (enabled) -> {
+        LinearLayout row = rows.savedPatchSwitchRow(rows.card(), "", "Hide ads", "", true, liveSetting(), (enabled) -> {
             saves[0]++;
             return false;
         });
@@ -174,7 +176,7 @@ public final class SettingsRowsTest {
         SettingsRows rows = rows();
         LinearLayout card = rows.card();
 
-        TextView value = rows.valueActionRow(card, 0, "Start folder", "Opens first", () -> {
+        TextView value = rows.valueActionRow(card, KEY, 0, "Start folder", "Opens first", () -> {
         });
 
         Assert.assertSame(RowLabels.of(card), value.getParent());
@@ -210,7 +212,7 @@ public final class SettingsRowsTest {
     private static TextView laidOutValue(String text) {
         SettingsRows rows = rows();
         LinearLayout card = rows.card();
-        TextView value = rows.valueActionRow(card, 0, "Custom instructions", "Adds your text to new chats", () -> {
+        TextView value = rows.valueActionRow(card, KEY, 0, "Custom instructions", "Adds your text to new chats", () -> {
         });
         value.setText(text);
         int width = card.getResources().getDisplayMetrics().widthPixels;
@@ -233,6 +235,12 @@ public final class SettingsRowsTest {
                 return 0;
             }
         };
+    }
+
+    static RestartSetting liveSetting() {
+        return new RestartReminder((prompt) -> {
+        }, () -> {
+        }).setting("theme", RestartPolicy.LIVE, () -> true);
     }
 
 }

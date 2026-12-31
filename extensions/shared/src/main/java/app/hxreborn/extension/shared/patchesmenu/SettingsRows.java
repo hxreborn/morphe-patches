@@ -248,7 +248,7 @@ public class SettingsRows {
 
     public LinearLayout switchRow(LinearLayout card, int iconId, String title, String description, boolean checked,
             RestartSetting setting, SwitchChangeListener listener) {
-        return createSwitchRow(card, iconId, title, description, checked, (enabled) -> {
+        return createSwitchRow(card, setting.key(), iconId, title, description, checked, (enabled) -> {
             listener.onChanged(enabled);
             setting.changed();
         });
@@ -256,7 +256,7 @@ public class SettingsRows {
 
     public LinearLayout switchRow(LinearLayout card, String iconName, String title, String description, boolean checked,
             RestartSetting setting, SwitchChangeListener listener) {
-        return createSwitchRow(card, iconName, title, description, checked, (enabled) -> {
+        return createSwitchRow(card, setting.key(), iconName, title, description, checked, (enabled) -> {
             listener.onChanged(enabled);
             setting.changed();
         });
@@ -266,8 +266,8 @@ public class SettingsRows {
             boolean checked, RestartSetting setting, SwitchSaveListener listener) {
         this.patchStates.trackSwitch(patchName, setting);
         LinearLayout[] created = new LinearLayout[1];
-        created[0] = createSwitchRow(card, iconName, MenuStrings.patchName(this.context, patchName), description,
-                checked, (enabled) -> save(created[0], enabled, setting, listener));
+        created[0] = createSwitchRow(card, setting.key(), iconName, MenuStrings.patchName(this.context, patchName),
+                description, checked, (enabled) -> save(created[0], enabled, setting, listener));
         return summarized(created[0], patchName, description);
     }
 
@@ -331,17 +331,18 @@ public class SettingsRows {
 
     public void choiceRow(LinearLayout card, int iconId, String title, String description, RestartSetting setting,
             ChoiceAction action) {
-        actionRow(card, iconId, title, description, () -> action.show(setting));
+        actionRow(card, setting.key(), iconId, title, description, () -> action.show(setting));
     }
 
     public void choiceRow(LinearLayout card, String iconName, String title, String description, RestartSetting setting,
             ChoiceAction action) {
-        actionRow(card, iconName, title, description, () -> action.show(setting));
+        actionRow(card, setting.key(), iconName, title, description, () -> action.show(setting));
     }
 
     public TextView choiceRow(LinearLayout card, int iconId, String title, String description, String value,
             RestartSetting setting, ChoiceAction action) {
-        TextView valueView = valueActionRow(card, iconId, title, description, () -> action.show(setting));
+        TextView valueView = valueActionRow(card, setting.key(), iconId, title, description,
+                () -> action.show(setting));
         valueView.setText(value);
         return valueView;
     }
@@ -378,16 +379,16 @@ public class SettingsRows {
         };
     }
 
-    protected LinearLayout createSwitchRow(LinearLayout card, String iconName, String title, String description,
-            boolean checked, SwitchChangeListener listener) {
-        return createSwitchRow(card, this.style.iconResource(iconName), title, description, checked, listener);
+    protected LinearLayout createSwitchRow(LinearLayout card, String key, String iconName, String title,
+            String description, boolean checked, SwitchChangeListener listener) {
+        return createSwitchRow(card, key, this.style.iconResource(iconName), title, description, checked, listener);
     }
 
     @SuppressWarnings("SameParameterValue")
-    protected LinearLayout createSwitchRow(LinearLayout card, int iconId, String title, String description,
+    protected LinearLayout createSwitchRow(LinearLayout card, String key, int iconId, String title, String description,
             boolean checked, SwitchChangeListener listener) {
         LinearLayout row = baseRow(card, iconId);
-        addTitleAndDescription(row, title, description);
+        addTitleAndDescription(row, key, title, description);
         LinearLayout.LayoutParams params = switchLayoutParams();
         params.setMarginStart(this.style.dp(TRAILING_START_MARGIN_DP));
         row.setAccessibilityDelegate(new SwitchRowAccessibility());
@@ -402,36 +403,39 @@ public class SettingsRows {
     }
 
     @SuppressWarnings("SameParameterValue")
-    public LinearLayout actionRow(LinearLayout card, int iconId, String title, String description, Runnable action) {
+    public LinearLayout actionRow(LinearLayout card, String key, int iconId, String title, String description,
+            Runnable action) {
         LinearLayout row = baseRow(card, iconId);
-        addTitleAndDescription(row, title, description);
+        addTitleAndDescription(row, key, title, description);
         row.setOnClickListener((view) -> action.run());
         return row;
     }
 
-    public LinearLayout actionRow(LinearLayout card, String iconName, String title, String description,
+    public LinearLayout actionRow(LinearLayout card, String key, String iconName, String title, String description,
             Runnable action) {
-        return actionRow(card, this.style.iconResource(iconName), title, description, action);
+        return actionRow(card, key, this.style.iconResource(iconName), title, description, action);
     }
 
-    public TextView valueActionRow(LinearLayout card, String iconName, String title, String description,
+    public TextView valueActionRow(LinearLayout card, String key, String iconName, String title, String description,
             Runnable action) {
-        return valueActionRow(card, this.style.iconResource(iconName), title, description, action);
+        return valueActionRow(card, key, this.style.iconResource(iconName), title, description, action);
     }
 
-    public TextView valueActionRow(LinearLayout card, int iconId, String title, String description, Runnable action) {
-        return valueActionRow(card, iconId, title, description, null, action);
+    public TextView valueActionRow(LinearLayout card, String key, int iconId, String title, String description,
+            Runnable action) {
+        return valueActionRow(card, key, iconId, title, description, null, action);
     }
 
-    public TextView valueActionRow(LinearLayout card, String iconName, String title, String description,
+    public TextView valueActionRow(LinearLayout card, String key, String iconName, String title, String description,
             View leadingValueView, Runnable action) {
-        return valueActionRow(card, this.style.iconResource(iconName), title, description, leadingValueView, action);
+        return valueActionRow(card, key, this.style.iconResource(iconName), title, description, leadingValueView,
+                action);
     }
 
-    public TextView valueActionRow(LinearLayout card, int iconId, String title, String description,
+    public TextView valueActionRow(LinearLayout card, String key, int iconId, String title, String description,
             View leadingValueView, Runnable action) {
         LinearLayout row = baseRow(card, iconId);
-        addTitleAndDescription(row, title, description);
+        addTitleAndDescription(row, key, title, description);
         TextView value = addTrailingValue(row);
         if (leadingValueView != null) {
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(leadingValueView.getLayoutParams());
@@ -442,21 +446,22 @@ public class SettingsRows {
         return value;
     }
 
-    public LinearLayout pageRow(LinearLayout card, String iconName, String title, String description, Runnable open) {
-        return valuePageRow(card, iconName, title, description, null, open);
+    public LinearLayout pageRow(LinearLayout card, String key, String iconName, String title, String description,
+            Runnable open) {
+        return valuePageRow(card, key, iconName, title, description, null, open);
     }
 
-    public LinearLayout patchPageRow(LinearLayout card, String iconName, String patchName, String title,
+    public LinearLayout patchPageRow(LinearLayout card, String key, String iconName, String patchName, String title,
             String description, Runnable open) {
-        LinearLayout row = pageRow(card, iconName, title, description, open);
+        LinearLayout row = pageRow(card, key, iconName, title, description, open);
         markRisk(row, patchName);
         return row;
     }
 
-    LinearLayout valuePageRow(LinearLayout card, String iconName, String title, String description, String value,
-            Runnable open) {
+    LinearLayout valuePageRow(LinearLayout card, String key, String iconName, String title, String description,
+            String value, Runnable open) {
         LinearLayout row = baseRow(card, (iconName != null) ? this.style.iconResource(iconName) : 0);
-        addTitleAndDescription(row, title, description);
+        addTitleAndDescription(row, key, title, description);
         if (hasText(value)) {
             addTrailingValue(row).setText(value);
         }
@@ -465,19 +470,19 @@ public class SettingsRows {
         return row;
     }
 
-    public LinearLayout searchablePageRow(LinearLayout card, String iconName, String title, String description,
-            Runnable open) {
-        LinearLayout row = pageRow(card, iconName, title, description, open);
+    public LinearLayout searchablePageRow(LinearLayout card, String key, String iconName, String title,
+            String description, Runnable open) {
+        LinearLayout row = pageRow(card, key, iconName, title, description, open);
         RowLabels.of(row).opensPage(open, iconName);
         return row;
     }
 
-    public void valueRow(LinearLayout card, int iconId, String label, String value) {
-        addTitleAndText(baseRow(card, iconId), label, value, valueSizeSp());
+    public void valueRow(LinearLayout card, String key, int iconId, String label, String value) {
+        addTitleAndText(baseRow(card, iconId), key, label, value, valueSizeSp());
     }
 
-    public void valueRow(LinearLayout card, String iconName, String label, String value) {
-        valueRow(card, this.style.iconResource(iconName), label, value);
+    public void valueRow(LinearLayout card, String key, String iconName, String label, String value) {
+        valueRow(card, key, this.style.iconResource(iconName), label, value);
     }
 
     public void addAboutSection(LinearLayout column, List<View> aboutRows) {
@@ -494,17 +499,13 @@ public class SettingsRows {
         column.addView(about, params);
     }
 
-    public LinearLayout patchRow(LinearLayout card, String title, String description) {
-        return patchRow(card, 0, title, description);
+    public LinearLayout patchRow(LinearLayout card, String key, String iconName, String title, String description) {
+        return patchRow(card, key, this.style.iconResource(iconName), title, description);
     }
 
-    public LinearLayout patchRow(LinearLayout card, String iconName, String title, String description) {
-        return patchRow(card, this.style.iconResource(iconName), title, description);
-    }
-
-    public LinearLayout patchRow(LinearLayout card, int iconId, String title, String description) {
+    public LinearLayout patchRow(LinearLayout card, String key, int iconId, String title, String description) {
         LinearLayout row = baseRow(card, iconId);
-        addTitleAndText(row, title, description, rowDescriptionSizeSp()).describe(description,
+        addTitleAndText(row, key, title, description, rowDescriptionSizeSp()).describe(description,
                 RowSummary.of(description));
         return row;
     }
@@ -518,7 +519,7 @@ public class SettingsRows {
         heading.setGravity(Gravity.CENTER_VERTICAL);
         addLeadingIcon(heading, this.style.iconResource(slider.iconName()));
         String title = slider.title(this.context);
-        addTitleAndDescription(heading, title, slider.description(this.context));
+        addTitleAndDescription(heading, setting.key(), title, slider.description(this.context));
         TextView value = addTrailingValue(heading);
         row.addView(heading);
 
@@ -712,13 +713,13 @@ public class SettingsRows {
         row.addView(icon(drawable), iconParams);
     }
 
-    private void addTitleAndDescription(LinearLayout row, String title, String description) {
-        addTitleAndText(row, title, description, rowDescriptionSizeSp()).describe(description,
+    private void addTitleAndDescription(LinearLayout row, String key, String title, String description) {
+        addTitleAndText(row, key, title, description, rowDescriptionSizeSp()).describe(description,
                 (description != null) ? RowSummary.withoutPeriod(description) : null);
     }
 
-    private RowLabels addTitleAndText(LinearLayout row, String title, String text, float textSizeSp) {
-        RowLabels labels = new RowLabels(this.context, this.style, title, TITLE_SP, text, textSizeSp);
+    private RowLabels addTitleAndText(LinearLayout row, String key, String title, String text, float textSizeSp) {
+        RowLabels labels = new RowLabels(this.context, this.style, key, title, TITLE_SP, text, textSizeSp);
         row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         return labels;
     }

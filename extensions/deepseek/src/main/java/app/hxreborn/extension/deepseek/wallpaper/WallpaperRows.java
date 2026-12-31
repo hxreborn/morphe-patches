@@ -93,7 +93,7 @@ public final class WallpaperRows {
                 WallpaperRows::savedPicture);
         String title = MenuStrings.patchName(activity, name);
         TextView value = menu.rows()
-            .valueActionRow(card, PICTURE_ICON, title,
+            .valueActionRow(card, picture.key(), PICTURE_ICON, title,
                     MenuStrings.patchDescription(activity, name,
                             AppliedPatches.description(AppliedPatches.CHAT_WALLPAPER)),
                     () -> openPicture(menu, picture, title, hasPicture, refresh));

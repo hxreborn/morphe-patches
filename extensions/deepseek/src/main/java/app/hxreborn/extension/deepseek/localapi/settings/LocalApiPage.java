@@ -56,6 +56,12 @@ final class LocalApiPage {
 
     private static final String COPY_ICON = "hx_deepseek_ic_copy";
 
+    private static final String STATUS_KEY = "local_api_status";
+
+    private static final String ADDRESS_KEY = "local_api_address";
+
+    private static final String REPLACE_KEY = "local_api_replace_key";
+
     private static final String ADDRESS_PREFIX = "http://127.0.0.1:";
 
     private static final String ADDRESS_SUFFIX = "/v1";
@@ -119,7 +125,7 @@ final class LocalApiPage {
                 this.settings.isSwitchedOn(),
                 this.menu.setting(PatchSettings.LOCAL_API, RestartPolicy.LIVE, this.settings::isSwitchedOn),
                 this::saveSwitch);
-        rows.valueRow(card, STATUS_ICON, text("status", "Status"), "");
+        rows.valueRow(card, STATUS_KEY, STATUS_ICON, text("status", "Status"), "");
         View status = SettingsRows.lastRow(card);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         this.statusLabels = RowLabels.of(status);
@@ -131,12 +137,13 @@ final class LocalApiPage {
         SettingsRows rows = this.menu.rows();
         LinearLayout card = rows.card();
         String addressTitle = text("address", "Address");
-        this.addressLabels = addCopyRow(card, ADDRESS_ICON, addressTitle,
+        this.addressLabels = addCopyRow(card, ADDRESS_KEY, ADDRESS_ICON, addressTitle,
                 () -> this.clipboard.copy(addressTitle, address(LocalApiControls.get().status().port)));
         String keyTitle = text("key", "Key");
-        this.keyLabels = addCopyRow(card, KEY_ICON, keyTitle, () -> copyKey(keyTitle));
+        this.keyLabels = addCopyRow(card, PatchSettings.LOCAL_API_KEY, KEY_ICON, keyTitle, () -> copyKey(keyTitle));
         showKey();
-        rows.actionRow(card, REPLACE_ICON, text("replace_key", "Replace key"), null, this::confirmReplaceKey);
+        rows.actionRow(card, REPLACE_KEY, REPLACE_ICON, text("replace_key", "Replace key"), null,
+                this::confirmReplaceKey);
         String portTitle = text("port", "Port");
         this.portValue = rows.choiceRow(card, PORT_ICON, portTitle, null, "",
                 this.menu.setting(PatchSettings.LOCAL_API_PORT, RestartPolicy.LIVE, this.settings::port),
@@ -150,9 +157,9 @@ final class LocalApiPage {
         this.column.addView(card);
     }
 
-    private RowLabels addCopyRow(LinearLayout card, String icon, String title, Runnable copy) {
+    private RowLabels addCopyRow(LinearLayout card, String key, String icon, String title, Runnable copy) {
         SettingsStyle style = this.menu.style();
-        LinearLayout row = this.menu.rows().actionRow(card, icon, title, null, copy);
+        LinearLayout row = this.menu.rows().actionRow(card, key, icon, title, null, copy);
         ImageView mark = new ImageView(this.activity);
         mark.setImageDrawable(style.hostIcon(COPY_ICON, style.secondaryText));
         mark.setContentDescription(text("copy", "Copy"));

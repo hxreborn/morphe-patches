@@ -158,7 +158,7 @@ final class SectionedMenu {
                 MenuSection.detach(section.onlyRow());
                 this.rows.addRow(this.indexCard, section.onlyRow());
             } else {
-                this.rows.pageRow(this.indexCard, section.iconName, section.title, section.summary,
+                this.rows.pageRow(this.indexCard, section.title, section.iconName, section.title, section.summary,
                         () -> open(section));
             }
         }

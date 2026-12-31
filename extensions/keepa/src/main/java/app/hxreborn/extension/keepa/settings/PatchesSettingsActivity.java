@@ -108,7 +108,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private void addScreenRow(LinearLayout card, String icon, String patchKey, String title, String description,
             String activity) {
-        rows().patchPageRow(card, icon, AppliedPatches.name(patchKey), title, description, () -> openScreen(activity));
+        rows().patchPageRow(card, patchKey, icon, AppliedPatches.name(patchKey), title, description,
+                () -> openScreen(activity));
     }
 
     private void openScreen(String activity) {

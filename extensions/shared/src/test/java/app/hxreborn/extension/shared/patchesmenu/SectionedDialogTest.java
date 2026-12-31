@@ -69,6 +69,14 @@ public class SectionedDialogTest {
     }
 
     @Test
+    public void menuTestsRejectTwoRowsWithOneKey() {
+        TestSectionedDialog menu = show(FEW_ROWS);
+        menu.chatSwitches.add(menu.chatSwitches.get(0));
+
+        Assertions.assertThatThrownBy(menu::refresh).hasMessageContaining("Chat option 0");
+    }
+
+    @Test
     public void refreshKeepsTheOpenSectionWithItsNewRows() {
         TestSectionedDialog menu = show(MANY_ROWS);
         click(menu, "Chats");

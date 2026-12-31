@@ -46,7 +46,7 @@ public final class NavigationBarRows {
                         () -> FloatingNavigationBar.isEnabledInSettings(activity)),
                 (checked) -> FloatingNavigationBar.setEnabledInSettings(activity, checked));
         NavigationBarPage.register(activity, activity, List.of(GlassSetting.values()));
-        final View pageRow = activity.pageRow(PatchesIcons.BLUR_ON, NavigationBarPage.TITLE,
+        final View pageRow = activity.pageRow(NavigationBarPage.PAGE_KEY, PatchesIcons.BLUR_ON, NavigationBarPage.TITLE,
                 NavigationBarPage.summary(activity),
                 () -> new NavigationBarPage.Builder(activity).style(activity.style())
                     .rows(activity.rows())

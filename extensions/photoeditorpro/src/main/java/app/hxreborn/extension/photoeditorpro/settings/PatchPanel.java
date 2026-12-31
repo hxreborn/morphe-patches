@@ -449,7 +449,7 @@ public final class PatchPanel extends PatchesSettingsDialogBase {
     }
 
     private void addRequestsRow(LinearLayout card, List<Runnable> dependants) {
-        this.rows.pageRow(card, ICON_AI_REQUESTS, TRACE_ROW_TITLE, RequestLog.summary(),
+        this.rows.pageRow(card, PatchSettings.AI_REQUESTS, ICON_AI_REQUESTS, TRACE_ROW_TITLE, RequestLog.summary(),
                 () -> RequestLog.show(this.activity));
         RowLabels labels = RowLabels.of(SettingsRows.lastRow(card));
         dependants.add(() -> labels.describe(RequestLog.summary(), RequestLog.summary()));

@@ -61,6 +61,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String DEBUG_ICON = "hx_moviebox_ic_debug";
 
+    private static final String DEBUG_KEY = "debug_info";
+
     private static final String PREMIUM_PATCH = "Unlock premium";
 
     private static final String HOME_ITEMS_PATCH = "Hide Home categories and rows";
@@ -140,7 +142,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
 
         if (DebugInfo.isInstalled()) {
-            this.rows.actionRow(cards.card(SettingSection.SUPPORT), DEBUG_ICON, DebugReport.LABEL,
+            this.rows.actionRow(cards.card(SettingSection.SUPPORT), DEBUG_KEY, DEBUG_ICON, DebugReport.LABEL,
                     DEBUG_INFO_DESCRIPTION, () -> DebugReport.copyAndShare(this.activity));
         }
 

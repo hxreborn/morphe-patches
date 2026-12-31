@@ -37,6 +37,10 @@ public final class QuickPromptsPage {
 
     private static final String PROMPT_ICON = "hx_outlook_ic_quick_prompts";
 
+    private static final String PROMPT_KEY_PREFIX = "quick_prompt_";
+
+    private static final String ADD_KEY = "quick_prompt_add";
+
     private final PatchesMenuScreen screen;
 
     private final SummaryStrings strings;
@@ -78,12 +82,13 @@ public final class QuickPromptsPage {
             QuickPrompt prompt = prompts.get(index);
             int position = index;
             this.screen.rows()
-                .actionRow(this.card, PROMPT_ICON, prompt.label(), prompt.text(), () -> edit(position, prompt));
+                .actionRow(this.card, PROMPT_KEY_PREFIX + index, PROMPT_ICON, prompt.label(), prompt.text(),
+                        () -> edit(position, prompt));
         }
         if (prompts.size() < ProviderSettings.MAX_QUICK_PROMPTS) {
             this.screen.rows()
-                .actionRow(this.card, PROMPT_ICON, this.strings.quickPromptAdd(), this.strings.quickPromptsSummary(),
-                        this::add);
+                .actionRow(this.card, ADD_KEY, PROMPT_ICON, this.strings.quickPromptAdd(),
+                        this.strings.quickPromptsSummary(), this::add);
         }
     }
 
