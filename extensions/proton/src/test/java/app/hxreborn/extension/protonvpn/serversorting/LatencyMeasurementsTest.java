@@ -26,9 +26,11 @@ import java.time.Duration;
 import java.util.ArrayDeque;
 import java.util.Queue;
 
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.shadows.ShadowSystemClock;
 
 @RunWith(RobolectricTestRunner.class)
@@ -43,6 +45,12 @@ public final class LatencyMeasurementsTest {
     private final LatencyMeasurements measurements = new LatencyMeasurements((address) -> this.answers[this.attempts++],
             Runnable::run, () -> {
             });
+
+    @Before
+    public void setUp() {
+        DirectConnection.start(RuntimeEnvironment.getApplication());
+        this.measurements.useCurrentNetwork(RuntimeEnvironment.getApplication());
+    }
 
     @Test
     public void unmeasuredAddressIsUnknown() {
@@ -89,6 +97,7 @@ public final class LatencyMeasurementsTest {
         final LatencyMeasurements stopped = new LatencyMeasurements((address) -> this.answers[this.attempts++],
                 queued::add, () -> {
                 });
+        stopped.useCurrentNetwork(RuntimeEnvironment.getApplication());
         stopped.request(ADDRESS);
 
         stopped.stop();

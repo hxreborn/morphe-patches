@@ -21,12 +21,12 @@
 package app.hxreborn.extension.protonvpn.serversorting;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
 
 import android.content.Context;
-import android.net.Network;
 import android.os.SystemClock;
 
 final class LatencyMeasurements {
@@ -43,7 +43,9 @@ final class LatencyMeasurements {
 
     private final Runnable onResult;
 
-    private Network measuredNetwork;
+    private NetworkPath path;
+
+    private NetworkPath measuredPath;
 
     LatencyMeasurements(LatencyProbe probe, Executor executor, Runnable onResult) {
         this.probe = probe;
@@ -51,14 +53,26 @@ final class LatencyMeasurements {
         this.onResult = onResult;
     }
 
-    boolean useCurrentNetwork(Context context) {
-        final Network network = NetworkPath.directNetwork(context);
-        if (network != null && !network.equals(this.measuredNetwork)) {
-            this.measuredNetwork = network;
+    void useCurrentNetwork(Context context) {
+        this.path = NetworkPath.current(context);
+        if (this.path != null && !this.path.isSameNetwork(this.measuredPath)) {
+            this.measuredPath = this.path;
             this.requests.clear();
             this.latencies.clear();
         }
-        return network != null;
+    }
+
+    private boolean isMeasurable(String address) {
+        return this.path != null && this.path.isDirect(address);
+    }
+
+    boolean isAnyAvailable(List<String> addresses) {
+        for (String address : addresses) {
+            if (this.latencies.containsKey(address) || isMeasurable(address)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     boolean isDue(String address) {
@@ -67,7 +81,7 @@ final class LatencyMeasurements {
     }
 
     void request(String address) {
-        if (isDue(address)) {
+        if (isDue(address) && isMeasurable(address)) {
             final Long requestedAt = SystemClock.elapsedRealtimeNanos();
             this.latencies.remove(address);
             this.requests.put(address, requestedAt);

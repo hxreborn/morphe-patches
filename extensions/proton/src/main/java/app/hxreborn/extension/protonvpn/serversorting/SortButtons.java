@@ -40,7 +40,7 @@ final class SortButtons {
 
     static void show(Context context, boolean latencyAvailable, boolean belowInfoCard, Object composer) {
         final String latencyLabel = latencyAvailable ? "hx_protonvpn_sort_lowest_latency"
-                : "hx_protonvpn_sort_latency_needs_disconnect";
+                : "hx_protonvpn_sort_latency_vpn_on";
         final boolean byLatency = latencyAvailable && ServerSortingSettings.isByLatency();
         showRow(Arrays.asList(button(context, "hx_protonvpn_sort_lowest_load", false, !byLatency, false),
                 button(context, latencyLabel, true, byLatency, !latencyAvailable)),

@@ -37,7 +37,13 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import android.content.Context;
 import android.net.ConnectivityManager;
+import android.net.IpPrefix;
+import android.net.LinkProperties;
+import android.net.Network;
 import android.net.NetworkCapabilities;
+import android.net.NetworkInfo;
+import android.net.RouteInfo;
+import android.os.Process;
 import android.provider.Settings;
 
 import org.junit.After;
@@ -48,8 +54,11 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowLooper;
+import org.robolectric.shadows.ShadowNetwork;
 import org.robolectric.shadows.ShadowNetworkCapabilities;
+import org.robolectric.shadows.ShadowNetworkInfo;
 import org.robolectric.shadows.ShadowSystemClock;
+import org.robolectric.util.ReflectionHelpers;
 
 import app.hxreborn.extension.proton.PatchSettings;
 import app.hxreborn.extension.proton.PatchedBuild;
@@ -57,6 +66,8 @@ import app.hxreborn.extension.proton.PatchedBuild;
 @RunWith(RobolectricTestRunner.class)
 @Config(shadows = { PatchedHostServers.class })
 public final class ServerSortingTest {
+
+    private static final int OTHER_APP_UID = 12_345;
 
     private static final String HEADER = "Servers (4)";
 
@@ -85,12 +96,7 @@ public final class ServerSortingTest {
     @Before
     public void setUp() {
         this.context = PatchedBuild.useApplicationContext();
-        final ConnectivityManager connectivity = this.context.getSystemService(ConnectivityManager.class);
-        final NetworkCapabilities direct = ShadowNetworkCapabilities.newInstance();
-        Shadows.shadowOf(direct).addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN);
-        Shadows.shadowOf(direct).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
-        Shadows.shadowOf(direct).addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
-        Shadows.shadowOf(connectivity).setNetworkCapabilities(connectivity.getActiveNetwork(), direct);
+        DirectConnection.start(this.context);
         this.latencies.put(SLOW.address, 80);
         this.latencies.put(FAST.address, 12);
         this.latencies.put(SILENT.address, LatencyProbe.NO_ANSWER);
@@ -183,13 +189,39 @@ public final class ServerSortingTest {
     }
 
     @Test
-    public void activeVpnKeepsServersUnmeasured() {
+    public void ownVpnKeepsServersUnmeasured() {
         ServerSortingSettings.setByLatency(true);
-        final ConnectivityManager connectivity = this.context.getSystemService(ConnectivityManager.class);
-        final NetworkCapabilities vpn = connectivity.getNetworkCapabilities(connectivity.getActiveNetwork());
-        Shadows.shadowOf(vpn).addTransportType(NetworkCapabilities.TRANSPORT_VPN);
+        startVpn(Process.myUid(), "198.51.100.0/24");
 
         assertEquals(BY_LOAD, shownItems());
+        assertNull(ServerSorting.caption(FAST, null));
+        assertTrue(this.queuedMeasurements.isEmpty());
+    }
+
+    @Test
+    public void otherVpnThatCarriesTheServersKeepsThemUnmeasured() {
+        ServerSortingSettings.setByLatency(true);
+        startVpn(OTHER_APP_UID, "0.0.0.0/0");
+
+        assertEquals(BY_LOAD, shownItems());
+        assertNull(ServerSorting.caption(FAST, null));
+        assertTrue(this.queuedMeasurements.isEmpty());
+    }
+
+    @Test
+    public void otherVpnForAnotherSubnetLetsServersBeMeasured() {
+        startVpn(OTHER_APP_UID, "198.51.100.0/24");
+
+        assertEquals("… ms", ServerSorting.caption(FAST, null));
+        assertEquals(1, this.queuedMeasurements.size());
+    }
+
+    @Test
+    public void vpnWithoutLinkPropertiesKeepsServersUnmeasured() {
+        startVpn(OTHER_APP_UID, "198.51.100.0/24");
+        final ConnectivityManager connectivity = this.context.getSystemService(ConnectivityManager.class);
+        Shadows.shadowOf(connectivity).setLinkProperties(connectivity.getActiveNetwork(), null);
+
         assertNull(ServerSorting.caption(FAST, null));
         assertTrue(this.queuedMeasurements.isEmpty());
     }
@@ -237,6 +269,26 @@ public final class ServerSortingTest {
         ServerSorting.sortedItems(Arrays.asList(HEADER, FAST, neighbour), this.scrolling);
 
         assertEquals(1, this.queuedMeasurements.size());
+    }
+
+    private void startVpn(int ownerUid, String destination) {
+        final ConnectivityManager connectivity = this.context.getSystemService(ConnectivityManager.class);
+        final Network vpn = ShadowNetwork.newInstance(ConnectivityManager.TYPE_VPN);
+        final NetworkCapabilities capabilities = ShadowNetworkCapabilities.newInstance();
+        Shadows.shadowOf(capabilities).addTransportType(NetworkCapabilities.TRANSPORT_VPN);
+        ReflectionHelpers.callInstanceMethod(capabilities, "setOwnerUid",
+                ReflectionHelpers.ClassParameter.from(int.class, ownerUid));
+        final LinkProperties properties = new LinkProperties();
+        final IpPrefix covered = ReflectionHelpers.callConstructor(IpPrefix.class,
+                ReflectionHelpers.ClassParameter.from(String.class, destination));
+        properties.addRoute(ReflectionHelpers.callConstructor(RouteInfo.class,
+                ReflectionHelpers.ClassParameter.from(IpPrefix.class, covered)));
+        final NetworkInfo info = ShadowNetworkInfo.newInstance(NetworkInfo.DetailedState.CONNECTED,
+                ConnectivityManager.TYPE_VPN, 0, true, NetworkInfo.State.CONNECTED);
+        Shadows.shadowOf(connectivity).addNetwork(vpn, info);
+        Shadows.shadowOf(connectivity).setNetworkCapabilities(vpn, capabilities);
+        Shadows.shadowOf(connectivity).setLinkProperties(vpn, properties);
+        Shadows.shadowOf(connectivity).setActiveNetworkInfo(info);
     }
 
     private List<?> shownItems() {

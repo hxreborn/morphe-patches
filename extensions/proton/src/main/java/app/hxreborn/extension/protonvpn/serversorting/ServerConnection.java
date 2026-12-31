@@ -29,7 +29,6 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-import android.net.Network;
 import app.morphe.extension.shared.Utils;
 
 final class ServerConnection implements LatencyProbe {
@@ -44,12 +43,12 @@ final class ServerConnection implements LatencyProbe {
 
     @Override
     public int connectMs(String address) {
-        final Network network = NetworkPath.directNetwork(Utils.getContext());
-        if (network == null) {
+        final NetworkPath path = NetworkPath.current(Utils.getContext());
+        if (path == null || !path.isDirect(address)) {
             return UNKNOWN;
         }
         final int latencyMs = timedConnect(address);
-        return network.equals(NetworkPath.directNetwork(Utils.getContext())) ? latencyMs : UNKNOWN;
+        return path.equals(NetworkPath.current(Utils.getContext())) ? latencyMs : UNKNOWN;
     }
 
     static Executor threads() {

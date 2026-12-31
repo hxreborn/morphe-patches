@@ -53,7 +53,7 @@ public final class ServerSorting {
 
     static {
         setProbe(new ServerConnection(), ServerConnection.threads());
-        NetworkPath.watch(Utils.getContext(), () -> MAIN_THREAD.post(ServerSorting::restart));
+        NetworkPathCallback.register(Utils.getContext(), () -> MAIN_THREAD.post(ServerSorting::restart));
     }
 
     private ServerSorting() {
@@ -78,7 +78,8 @@ public final class ServerSorting {
             return items;
         }
         final boolean byLatency = ServerSortingSettings.isByLatency();
-        if (measurements.useCurrentNetwork(Utils.getContext()) && byLatency) {
+        measurements.useCurrentNetwork(Utils.getContext());
+        if (byLatency) {
             for (String address : openList.addresses()) {
                 measurements.request(address);
             }
@@ -92,9 +93,9 @@ public final class ServerSorting {
     public static void addSortButtons(Object header, Object composer) {
         LIST.observe();
         if (openList.isBelow(header)) {
-            final boolean latencyAvailable = measurements.useCurrentNetwork(Utils.getContext())
-                    || !Collections.disjoint(measurements.results().keySet(), openList.addresses());
-            SortButtons.show(Utils.getContext(), latencyAvailable, !openList.startsWithHeader(), composer);
+            measurements.useCurrentNetwork(Utils.getContext());
+            SortButtons.show(Utils.getContext(), measurements.isAnyAvailable(openList.addresses()),
+                    !openList.startsWithHeader(), composer);
         }
     }
 
@@ -106,7 +107,8 @@ public final class ServerSorting {
             return original;
         }
         final Context context = Utils.getContext();
-        if (measurements.isDue(address) && measurements.useCurrentNetwork(context)) {
+        if (measurements.isDue(address)) {
+            measurements.useCurrentNetwork(context);
             measurements.request(address);
         }
         final int latencyMs = measurements.latencyMs(address);

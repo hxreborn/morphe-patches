@@ -20,72 +20,100 @@
  */
 package app.hxreborn.extension.protonvpn.serversorting;
 
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.net.ConnectivityManager;
+import android.net.LinkProperties;
 import android.net.Network;
 import android.net.NetworkCapabilities;
-import android.os.Build;
+import android.net.RouteInfo;
 import android.provider.Settings;
 
 import app.hxreborn.extension.protonvpn.connection.VpnNetworks;
 
 @SuppressLint("MissingPermission")
-final class NetworkPath extends ConnectivityManager.NetworkCallback {
+final class NetworkPath {
 
     static final String LOCKDOWN_SETTING = "always_on_vpn_lockdown";
 
-    private final Context context;
+    private final Network network;
 
-    private final Runnable onChange;
+    private final List<RouteInfo> vpnRoutes;
 
-    private Network direct;
-
-    private NetworkPath(Context context, Runnable onChange) {
-        this.context = context;
-        this.onChange = onChange;
-        this.direct = directNetwork(context);
+    private NetworkPath(Network network, List<RouteInfo> vpnRoutes) {
+        this.network = network;
+        this.vpnRoutes = vpnRoutes;
     }
 
-    static void watch(Context context, Runnable onChange) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            connectivity(context).registerDefaultNetworkCallback(new NetworkPath(context, onChange));
-        }
-    }
-
-    static Network directNetwork(Context context) {
+    static NetworkPath current(Context context) {
         if (Settings.Secure.getInt(context.getContentResolver(), LOCKDOWN_SETTING, 0) != 0
-                || VpnNetworks.isAnyPresent(context)) {
+                || VpnNetworks.isOwnPresent(context)) {
             return null;
         }
-        final Network active = connectivity(context).getActiveNetwork();
-        final NetworkCapabilities capabilities = connectivity(context).getNetworkCapabilities(active);
-        return (capabilities != null && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED))
-                ? active : null;
+        final ConnectivityManager connectivity = (ConnectivityManager) context
+            .getSystemService(Context.CONNECTIVITY_SERVICE);
+        final Network active = connectivity.getActiveNetwork();
+        final NetworkCapabilities capabilities = connectivity.getNetworkCapabilities(active);
+        if (capabilities == null) {
+            return null;
+        }
+        if (!capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) {
+            return isValidated(capabilities) ? new NetworkPath(active, Collections.emptyList()) : null;
+        }
+        final Network underlying = networkBelow(capabilities, connectivity);
+        final LinkProperties vpn = connectivity.getLinkProperties(active);
+        return (underlying != null && vpn != null) ? new NetworkPath(underlying, vpn.getRoutes()) : null;
     }
 
-    @Override
-    public void onCapabilitiesChanged(Network network, NetworkCapabilities capabilities) {
-        reportChange();
+    boolean isSameNetwork(NetworkPath other) {
+        return other != null && this.network.equals(other.network);
     }
 
-    @Override
-    public void onLost(Network network) {
-        reportChange();
-    }
-
-    private void reportChange() {
-        final Network current = directNetwork(this.context);
-        if (!Objects.equals(current, this.direct)) {
-            this.direct = current;
-            this.onChange.run();
+    boolean isDirect(String address) {
+        try {
+            final InetAddress destination = InetAddress.getByName(address);
+            for (RouteInfo route : this.vpnRoutes) {
+                if (route.matches(destination)) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (UnknownHostException ex) {
+            return false;
         }
     }
 
-    private static ConnectivityManager connectivity(Context context) {
-        return (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+    private static Network networkBelow(NetworkCapabilities vpn, ConnectivityManager connectivity) {
+        final boolean onWifi = vpn.hasTransport(NetworkCapabilities.TRANSPORT_WIFI);
+        for (Network network : connectivity.getAllNetworks()) {
+            final NetworkCapabilities capabilities = connectivity.getNetworkCapabilities(network);
+            if (capabilities != null && !capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+                    && isValidated(capabilities)
+                    && capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == onWifi) {
+                return network;
+            }
+        }
+        return null;
+    }
+
+    private static boolean isValidated(NetworkCapabilities capabilities) {
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        return other instanceof NetworkPath path && isSameNetwork(path) && this.vpnRoutes.equals(path.vpnRoutes);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.network, this.vpnRoutes);
     }
 
 }
