@@ -17,14 +17,16 @@ import org.w3c.dom.Element
 private const val MOBILE_ADS_INIT_PROVIDER = "com.google.android.gms.ads.MobileAdsInitProvider"
 
 val removeMobileAdsInitProviderPatch = patch {
-    execute {
-        document("AndroidManifest.xml").use { document ->
-            val providers = document.getElementsByTagName("provider")
-            val initProvider = providers.asSequence()
-                .filterIsInstance<Element>()
-                .singleOrNull { it.getAttribute("android:name") == MOBILE_ADS_INIT_PROVIDER }
-                ?: throw PatchException("Expected exactly one $MOBILE_ADS_INIT_PROVIDER in the manifest")
-            initProvider.removeFromParent()
-        }
+    execute { removeMobileAdsInitProvider() }
+}
+
+internal fun removeMobileAdsInitProvider() {
+    document("AndroidManifest.xml").use { document ->
+        val providers = document.getElementsByTagName("provider")
+        val initProvider = providers.asSequence()
+            .filterIsInstance<Element>()
+            .singleOrNull { it.getAttribute("android:name") == MOBILE_ADS_INIT_PROVIDER }
+            ?: throw PatchException("Expected exactly one $MOBILE_ADS_INIT_PROVIDER in the manifest")
+        initProvider.removeFromParent()
     }
 }

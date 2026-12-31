@@ -23,3 +23,19 @@ internal object RewardedInterstitialAdLoadFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "V",
 )
+
+internal object NextGenFullScreenAdLoadFingerprint : Fingerprint(
+    name = "load",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(
+        "Lcom/google/android/libraries/ads/mobile/sdk/common/AdRequest;",
+        "Lcom/google/android/libraries/ads/mobile/sdk/common/AdLoadCallback;",
+    ),
+)
+
+internal object NextGenBannerLoadAdFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/libraries/ads/mobile/sdk/banner/AdView;",
+    name = "loadAd",
+    returnType = "V",
+)
