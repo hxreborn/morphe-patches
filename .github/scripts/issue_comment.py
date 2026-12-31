@@ -43,6 +43,14 @@ UPDATE_DEMAND = re.compile(
     re.I,
 )
 RESOLVED = re.compile(r"\b(work(s|ing)? (fine|perfectly|great|now|as expected)|now (it )?works|it works|fixed now|solved)\b", re.I)
+ANNOUNCEMENT = re.compile(r"\b(fix(ed|ing)|added|supported|back|now)\b", re.I)
+INSTRUCTION = re.compile(
+    r"\b(logs?|logcat|please|try|use|send|share|paste|attach|post|check|confirm|install|update|repatch|enable|disable"
+    r"|turn\s+(on|off)|tell\s+me|let\s+me\s+know|ask|steps\s+to)\b",
+    re.I,
+)
+PROMISE = re.compile(r"\bi('?ll|\s+will|\s+can|\s+need\s+to)\b|^\s*will\b", re.I)
+QUESTION = re.compile(r"\?(?=\s|$)")
 QUOTED = re.compile(r"^[ \t]*>.*$", re.M)
 MENTION = re.compile(r"@[\w-]+")
 OWNER_MENTION = re.compile(rf"@{re.escape(REPO.split('/')[0])}\b", re.I)
@@ -132,8 +140,12 @@ def reported_app(title, body, patches_list):
     return named.pop() if len(named) == 1 else targeted_app(title, apps)
 
 
+def own_text(comment):
+    return CODE.sub("", QUOTED.sub("", comment))
+
+
 def is_request(comment):
-    own = CODE.sub("", QUOTED.sub("", comment))
+    own = own_text(comment)
     return bool(REQUEST.search(own)) and not RESOLVED.search(own)
 
 
@@ -148,7 +160,7 @@ def is_closing_comment(issue, comment):
 
 def is_fix_follow_up(issue, comment):
     labels = {label["name"] for label in issue.get("labels") or []}
-    own = CODE.sub("", QUOTED.sub("", comment["body"] or ""))
+    own = own_text(comment["body"] or "")
     closed_at = issue.get("closed_at")
     return (
         bool(labels & {"bug", "feature", "enhancement"})
@@ -205,7 +217,7 @@ def is_status_ping(comment):
 
 
 def is_release_question(comment):
-    own = CODE.sub("", QUOTED.sub("", comment))
+    own = own_text(comment)
     return is_status_ping(comment) or bool(RELEASE_QUESTION.search(own))
 
 
@@ -233,6 +245,28 @@ def answers_needs_info(issue, comment):
         and comment["user"]["type"] != "Bot"
         and comment["author_association"] not in COLLABORATORS
     )
+
+
+def asks_reporter(issue, comment):
+    own = own_text(comment["body"] or "")
+    mentioned = {name[1:].lower() for name in MENTION.findall(own)}
+    return (
+        issue["state"] == "open"
+        and issue["author_association"] not in COLLABORATORS
+        and issue["user"]["type"] != "Bot"
+        and (not mentioned or issue["user"]["login"].lower() in mentioned)
+        and bool(QUESTION.search(own) or (
+            INSTRUCTION.search(own) and not ANNOUNCEMENT.search(own) and not PROMISE.search(own)
+        ))
+    )
+
+
+def needs_info_change(issue, comment):
+    if comment["author_association"] not in COLLABORATORS:
+        return "remove" if answers_needs_info(issue, comment) else ""
+    if asks_reporter(issue, comment):
+        return "add"
+    return "remove" if ANNOUNCEMENT.search(own_text(comment["body"] or "")) else ""
 
 
 def ping_reply(issue):
@@ -282,7 +316,8 @@ if __name__ == "__main__":
     issue, comment = event["issue"], event["comment"]
     body = comment["body"] or ""
     if "--needs-info" in flags:
-        sys.exit(0 if answers_needs_info(issue, comment) else NO_REPLY)
+        print(needs_info_change(issue, comment))
+        sys.exit()
     if issue["state"] == "open":
         if not gets_ping_reply(issue, comment):
             sys.exit(NO_REPLY)

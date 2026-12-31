@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from issue_comment import (
-    answers_needs_info, timestamp, CLOSED_MARKER, PING_MARKER, UNRELEASED_MARKER, gets_ping_reply,
+    answers_needs_info, needs_info_change, timestamp, CLOSED_MARKER, PING_MARKER, UNRELEASED_MARKER, gets_ping_reply,
     is_release_question, is_request, is_status_ping, ping_reply, closed_issue_reply, unreleased_reply,
 )
 
@@ -365,12 +365,15 @@ args = sys.argv[1:]
 state = json.load(open(os.environ["FAKE_STATE"]))
 state["calls"].append(args)
 json.dump(state, open(os.environ["FAKE_STATE"], "w"))
+if args == ["issue", "view", "7", "--repo", "hxreborn/morphe-patches", "--json", "state,author,comments"]:
+    print(json.dumps(state["live"]))
+    sys.exit(0)
 flags = {"--repo", "--remove-label", "--add-label"}
 valid = (
     args[:2] == ["issue", "edit"] and len(args) >= 3 and re.fullmatch(r"\d+", args[2])
     and all(a in flags or args[i - 1] in flags for i, a in enumerate(args[3:], 3))
     and "--repo" in args and re.fullmatch(r"[\w.-]+/[\w.-]+", args[args.index("--repo") + 1])
-    and "--remove-label" in args and args[args.index("--remove-label") + 1] != ""
+    and args[-2] in {"--remove-label", "--add-label"} and args[-1] != ""
 )
 sys.exit(0 if valid else 1)
 '''
@@ -384,21 +387,28 @@ def job_script(name):
     return "\n".join(line[10:] for line in lines[begin:end])
 
 
-def run_needs_info(state, author="reporter", commenter="reporter", commenter_type="User", association="NONE", labels=("bug", "needs info")):
+def run_needs_info(state, author="reporter", commenter="reporter", commenter_type="User", association="NONE",
+                   labels=("bug", "needs info"), body="here is the log", live_state="OPEN", later_comments=()):
     event = {
-        "issue": {"number": 7, "state": state, "user": {"login": author},
+        "issue": {"number": 7, "state": state, "user": {"login": author, "type": "User"},
+                  "author_association": "OWNER" if author == "hxreborn" else "NONE",
                   "labels": [{"name": label} for label in labels]},
-        "comment": {"user": {"login": commenter, "type": commenter_type}, "author_association": association, "body": "here is the log"},
+        "comment": {"user": {"login": commenter, "type": commenter_type}, "author_association": association, "body": body},
     }
+    commented_at = "2026-12-31T10:00:00Z"
+    comments = [{"author": {"login": commenter}, "createdAt": commented_at},
+                *({"author": {"login": login}, "createdAt": "2026-12-31T10:00:09Z"} for login in later_comments)]
+    live = {"state": live_state, "author": {"login": author}, "comments": comments}
     with tempfile.TemporaryDirectory() as temp:
         temp = Path(temp)
         (temp / "bin").mkdir()
         (temp / "bin" / "gh").write_text(FAKE_GH)
         (temp / "bin" / "gh").chmod(0o755)
-        (temp / "state.json").write_text(json.dumps({"calls": []}))
+        (temp / "state.json").write_text(json.dumps({"calls": [], "live": live}))
         (temp / "event.json").write_text(json.dumps(event))
         env = {"PATH": f"{temp / 'bin'}:{os.environ['PATH']}", "FAKE_STATE": str(temp / "state.json"),
-               "GITHUB_EVENT_PATH": str(temp / "event.json"), "ISSUE": "7", "REPO": "hxreborn/morphe-patches"}
+               "GITHUB_EVENT_PATH": str(temp / "event.json"), "ISSUE": "7", "REPO": "hxreborn/morphe-patches",
+               "COMMENTED_AT": commented_at, "LABELED": str("needs info" in labels).lower()}
         done = subprocess.run(["bash", "-eo", "pipefail", "-c", job_script("needs-info")], env=env, cwd=HERE.parent.parent, capture_output=True, text=True)
         return done.returncode, json.loads((temp / "state.json").read_text())["calls"]
 
@@ -417,6 +427,66 @@ for name, kwargs, calls in NEEDS_INFO_CASES:
     ok = status == 0 and seen == calls
     record(ok)
     print(f"{'ok  ' if ok else 'FAIL'} needs info: {name}")
+
+ADD = [["issue", "edit", "7", "--repo", "hxreborn/morphe-patches", "--add-label", "needs info"]]
+QUESTION = "what error do you get?"
+for name, kwargs, edits in (
+    ("a maintainer's question adds the label", dict(body=QUESTION), ADD),
+    ("a second maintainer comment keeps the question's label", dict(body=QUESTION, later_comments=("hxreborn",)), ADD),
+    ("a question the reporter already answered adds nothing", dict(body=QUESTION, later_comments=("reporter",)), []),
+    ("a question on a labeled issue changes nothing", dict(body=QUESTION, labels=("needs info",)), []),
+    ("a reply sent with a close adds nothing", dict(body="use the foss version", live_state="CLOSED"), []),
+    ("a fix announcement adds nothing", dict(body="should be fixed now"), []),
+    ("a fix announcement removes the label", dict(body="should be fixed now", labels=("needs info",)), REMOVE),
+):
+    status, seen = run_needs_info(**{**dict(state="open", commenter="hxreborn", association="OWNER", labels=("bug",)), **kwargs})
+    ok = status == 0 and [call for call in seen if call[1] == "edit"] == edits
+    record(ok)
+    print(f"{'ok  ' if ok else 'FAIL'} needs info: {name}")
+
+REPORT = {"state": "open", "author_association": "NONE", "user": {"login": "reporter", "type": "User"}, "labels": []}
+MAINTAINER = {"author_association": "OWNER", "user": {"login": "hxreborn", "type": "User"}}
+MAINTAINER_REPLIES = {
+    "add": [
+        "that apkmirror file patches fine here, you sure yours wasn't already patched?",
+        "the App Check token option is empty. steps to get one: https://github.com/hxreborn/morphe-patches/blob/main/PATCHES.md#yuka-ioyukaandroid",
+        "ask viber to reset your number here, it worked for someone with the same error in #620",
+        "which patches version are you on? the fix is in 1.118.0",
+        "can't reproduce on 6.106.7 with 1.96.0 from a fresh install. logs please",
+        "thanks, attach a log of one crash",
+        "@reporter use build 53",
+    ],
+    "remove": [
+        "should be fixed now",
+        "added, you can select Show Privacy Chat in notifications when patching",
+        "moviebox tv 1.2.5 is supported now",
+        "update to the latest pre-release and repatch, 1080p should work now",
+        "found it, fixing it",
+    ],
+    "": [
+        "looking at it",
+        "confirmed, i can reproduce it",
+        "good idea, this is on my list",
+        "will update once morphe microg 8.0 is stable",
+        "Ok I'll check it out",
+        "server-side",
+        "thanks for confirming",
+        "@someone-else which version did you use?",
+        "> which version?\n\nroger that",
+    ],
+}
+for change, replies in MAINTAINER_REPLIES.items():
+    for reply in replies:
+        ok = needs_info_change(REPORT, {**MAINTAINER, "body": reply}) == change
+        record(ok)
+        print(f"{'ok  ' if ok else 'FAIL'} needs info {change or 'unchanged'}: {reply[:70]!r}")
+for name, issue in (
+    ("a maintainer's own issue", {**REPORT, "author_association": "OWNER"}),
+    ("an issue a bot opened", {**REPORT, "user": {"login": "github-actions[bot]", "type": "Bot"}}),
+):
+    ok = needs_info_change(issue, {**MAINTAINER, "body": QUESTION}) == ""
+    record(ok)
+    print(f"{'ok  ' if ok else 'FAIL'} needs info unchanged: a question on {name}")
 
 FAKE_REPLY_GH = r'''#!/usr/bin/env python3
 import json, os, re, sys
