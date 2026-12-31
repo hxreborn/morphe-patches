@@ -2214,6 +2214,17 @@ internal object AppCompatibilities {
         PROMODESCUENTOS,
     )
 
+    val PEPPEDIA = Compatibility(
+        name = "PepPedia",
+        packageName = "org.peppedia.peppedia",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x0066FF,
+        signatures = setOf(
+            "424d734e4ef1c1dd966763caea3122028090c544c240fad0777b96bca629eee0",
+        ),
+        targets = listOf(AppTarget(version = "2.2.0", versionCode = 12, minSdk = 26)),
+    )
+
     val PERPLEXITY = Compatibility(
         name = "Perplexity",
         packageName = "ai.perplexity.app.android",
