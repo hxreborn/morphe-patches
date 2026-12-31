@@ -12,3 +12,7 @@ import app.morphe.patcher.patch.patch
 internal val peppediaUnlockPremiumExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/peppedia-unlock-premium.mpe")
 }
+
+internal val peppediaDisableTrackingExtensionPatch = patch {
+    extendWithLicensed("extensions/hxreborn/peppedia-disable-tracking.mpe")
+}
