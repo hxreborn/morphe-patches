@@ -76,14 +76,18 @@ internal fun isSwitchOn(register: String, settingKey: String) =
         move-result $register
     """
 
-internal fun MutableMethod.addInstructionsWhenSwitchOn(settingKey: String, instructions: String) = addInstructions(
-    0,
+internal fun MutableMethod.addInstructionsWhenSwitchOn(
+    settingKey: String,
+    instructions: String,
+    index: Int = 0,
+) = addInstructions(
+    index,
     """
         ${isSwitchOn("t0", settingKey)}
         if-eqz t0, :host
         $instructions
     """,
-    ExternalLabel("host", getInstruction(0)),
+    ExternalLabel("host", getInstruction(index)),
 )
 
 internal val patchesSettingsPatch = patch {

@@ -7,6 +7,7 @@
  */
 package app.morphe.patches.tradingview.misc.upselling
 
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
@@ -15,6 +16,9 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tradingview.misc.settings.addInstructionsWhenSwitchOn
 import app.morphe.patches.tradingview.misc.settings.markPatchApplied
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val HIDE_UPGRADE_PROMOTIONS_KEY = "hide_upgrade_promotions"
 private const val BANNER_MODEL_PACKAGE = "Lcom/tradingview/tradingviewapp/feature/banner/api/model"
@@ -37,6 +41,7 @@ private val NOTICES_BY_PAYWALL = mapOf(
     "MaxActiveWatchlistAlertsCountExceeded" to ALERT_LIMIT_NOTICE,
     "MaxOverallWatchlistAlertsCountExceeded" to ALERT_LIMIT_NOTICE,
 )
+private const val SCRIPT_TIME_LIMIT_PAYWALL = "scriptCalculationTime"
 private val PAYWALLS_WITHOUT_NOTICE = listOf("AdsFree", "FastDataFlow", "IdcFreeUser")
 
 @Suppress("unused")
@@ -53,6 +58,7 @@ val hideUpgradePromotionsPatch: Patch = patch(
     execute {
         markPatchApplied("hideUpgradePromotions", hideUpgradePromotionsPatch)
         PaywallEventPushFingerprint.method.showPlanLimitNoticeInsteadOfPaywall()
+        SupportedPaywallsFingerprint.method.keepScriptTimeLimitPaywallOffChartPage()
         GoProActionDispatchFingerprint.method.addWhenPromotionsHidden("return-void")
         FullscreenSalePromoFingerprint.method.returnNull()
         UpgradeButtonParamsFingerprint.method.returnStateFlowOfNull()
@@ -102,6 +108,20 @@ private fun MutableMethod.showPlanLimitNoticeInsteadOfPaywall() {
             sget-object t0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
             return-object t0
         """,
+    )
+}
+
+private fun MutableMethod.keepScriptTimeLimitPaywallOffChartPage() {
+    val returnIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_OBJECT)
+    val listRegister = getInstruction<OneRegisterInstruction>(returnIndex).registerA
+    addInstructionsWhenSwitchOn(
+        HIDE_UPGRADE_PROMOTIONS_KEY,
+        """
+            const-string t0, "$SCRIPT_TIME_LIMIT_PAYWALL"
+            invoke-static { v$listRegister, t0 }, Lkotlin/collections/CollectionsKt;->plus(Ljava/util/Collection;Ljava/lang/Object;)Ljava/util/List;
+            move-result-object v$listRegister
+        """,
+        returnIndex,
     )
 }
 

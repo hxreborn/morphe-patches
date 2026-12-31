@@ -15,6 +15,13 @@ internal object PaywallEventPushFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
 )
 
+internal object SupportedPaywallsFingerprint : Fingerprint(
+    definingClass = "Lcom/tradingview/paywalls/impl/service/PaywallsServiceImpl;",
+    name = "getSupportedPaywallsFeatures",
+    returnType = "Ljava/util/List;",
+    parameters = listOf(),
+)
+
 internal object GoProActionDispatchFingerprint : Fingerprint(
     definingClass = "Lcom/tradingview/tradingviewapp/gopro/impl/core/interactor/GoProTypeInteractorImpl;",
     name = "dispatchAction",
