@@ -44,6 +44,7 @@ import hx.downloads.VideosAtOnce;
 import hx.laboratory.LaboratoryCountry;
 import hx.menu.SettingsEntry;
 import hx.platform.PatchSwitches;
+import hx.subtitles.DefaultSubtitleLanguage;
 import hx.tabs.HiddenHomeItems;
 import hx.tabs.HomeCache;
 
@@ -68,6 +69,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final String HOME_ITEMS_PATCH = "Hide Home categories and rows";
 
     private static final String BUZZBOX_PATCH = "Hide BuzzBox";
+
+    private static final String DEFAULT_SUBTITLE_PATCH = "Default subtitle language";
 
     private static final String CATEGORIES_ICON = "hx_moviebox_ic_category";
 
@@ -142,6 +145,16 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         }
 
         cards.addSwitch(SettingSection.SUBTITLES, MenuSwitch.OPEN_SUBTITLE_FILES);
+        SubtitleLanguagePicker languages = new SubtitleLanguagePicker(this.activity, this.style,
+                () -> refreshContent(this.scroll));
+        if (applied.contains(DEFAULT_SUBTITLE_PATCH)) {
+            this.rows.choiceRow(cards.card(SettingSection.SUBTITLES), COUNTRY_ICON, languages.defaultTitle(),
+                    MenuStrings.text(this.activity, "hx_moviebox_default_subtitle_description",
+                            "Picked for every new video"),
+                    languages.defaultLabel(), setting(DefaultSubtitleLanguage.KEY, RestartPolicy.LIVE,
+                            () -> DefaultSubtitleLanguage.code(this.activity)),
+                    languages::showDefault);
+        }
 
         if (DebugInfo.isInstalled()) {
             this.rows.actionRow(cards.card(SettingSection.SUPPORT), DEBUG_KEY, DEBUG_ICON, DebugReport.LABEL,
@@ -166,6 +179,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             this.country.save(LaboratoryCountry.NO_COUNTRY);
         }
         resetVideosAtOnce();
+        if (AppliedPatches.names().contains(DEFAULT_SUBTITLE_PATCH)) {
+            DefaultSubtitleLanguage.save(this.activity, DefaultSubtitleLanguage.MOVIEBOX_CHOICE);
+        }
         if (PatchSettings.resetToDefaults() && AppliedPatches.names().contains(HOME_ITEMS_PATCH)) {
             HomeCache.applyHiddenItems(this.activity);
         }

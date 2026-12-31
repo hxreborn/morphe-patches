@@ -1,0 +1,91 @@
+/*
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
+ */
+package hx.settings;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import hx.subtitles.DefaultSubtitleLanguage;
+import hx.subtitles.SubtitleLanguage;
+
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
+import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
+
+final class SubtitleLanguagePicker {
+
+    private final Activity activity;
+
+    private final SettingsStyle style;
+
+    private final Runnable refreshMenu;
+
+    SubtitleLanguagePicker(Activity activity, SettingsStyle style, Runnable refreshMenu) {
+        this.activity = activity;
+        this.style = style;
+        this.refreshMenu = refreshMenu;
+    }
+
+    String defaultTitle() {
+        return text("hx_moviebox_default_subtitle", "Default subtitle language");
+    }
+
+    String defaultLabel() {
+        SubtitleLanguage language = SubtitleLanguage.withCode(DefaultSubtitleLanguage.code(this.activity));
+        return (language != null) ? language.name : appLanguageLabel();
+    }
+
+    void showDefault(RestartSetting setting) {
+        List<String> codes = new ArrayList<>();
+        List<String> labels = new ArrayList<>();
+        codes.add(DefaultSubtitleLanguage.MOVIEBOX_CHOICE);
+        labels.add(appLanguageLabel());
+        for (SubtitleLanguage language : SubtitleLanguage.OFFERED) {
+            codes.add(language.code);
+            labels.add(language.name);
+        }
+        int selected = Math.max(0, codes.indexOf(DefaultSubtitleLanguage.code(this.activity)));
+        this.style.styleDialog(new AlertDialog.Builder(this.activity, this.style.dialogTheme()).setTitle(defaultTitle())
+            .setSingleChoiceItems(labels.toArray(new String[0]), selected, (dialog, index) -> {
+                dialog.dismiss();
+                if (DefaultSubtitleLanguage.save(this.activity, codes.get(index))) {
+                    finishSaving(setting);
+                }
+            })
+            .setNegativeButton(text("hx_menu_cancel", "Cancel"), null)
+            .show());
+    }
+
+    private void finishSaving(RestartSetting setting) {
+        this.refreshMenu.run();
+        setting.changed();
+    }
+
+    private String appLanguageLabel() {
+        return text("hx_moviebox_default_subtitle_app", "App language");
+    }
+
+    private String text(String name, String english) {
+        return MenuStrings.text(this.activity, name, english);
+    }
+
+}

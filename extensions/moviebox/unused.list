@@ -148,6 +148,7 @@ hx/source/WebsiteHeaders
 hx/source/WebsitePage
 hx/source/WithoutCookies
 hx/subtitles/AssetConfig
+hx/subtitles/DefaultSubtitleLanguage
 hx/subtitles/DelayEntry
 hx/subtitles/DelayPanel
 hx/subtitles/HostSubtitles
@@ -161,6 +162,7 @@ hx/subtitles/SubtitleFileConfig
 hx/subtitles/SubtitleFileEntry
 hx/subtitles/SubtitleFilePicker
 hx/subtitles/SubtitleFiles
+hx/subtitles/SubtitleLanguage
 hx/subtitles/SubtitleLine
 hx/subtitles/SubtitleLines
 hx/subtitles/SubtitleSync
