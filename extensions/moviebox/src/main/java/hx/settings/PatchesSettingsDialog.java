@@ -21,6 +21,7 @@
 package hx.settings;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -45,6 +46,7 @@ import hx.laboratory.LaboratoryCountry;
 import hx.menu.SettingsEntry;
 import hx.platform.PatchSwitches;
 import hx.subtitles.DefaultSubtitleLanguage;
+import hx.subtitles.SearchLanguages;
 import hx.tabs.HiddenHomeItems;
 import hx.tabs.HomeCache;
 
@@ -71,6 +73,10 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final String BUZZBOX_PATCH = "Hide BuzzBox";
 
     private static final String DEFAULT_SUBTITLE_PATCH = "Default subtitle language";
+
+    private static final String SEARCH_LANGUAGES_PATCH = "Choose subtitle search languages";
+
+    private static final String SEARCH_ICON = "hx_moviebox_ic_search";
 
     private static final String CATEGORIES_ICON = "hx_moviebox_ic_category";
 
@@ -155,6 +161,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                             () -> DefaultSubtitleLanguage.code(this.activity)),
                     languages::showDefault);
         }
+        if (applied.contains(SEARCH_LANGUAGES_PATCH)) {
+            this.rows.choiceRow(cards.card(SettingSection.SUBTITLES), SEARCH_ICON, languages.searchTitle(),
+                    MenuStrings.text(this.activity, "hx_moviebox_search_languages_description",
+                            "Tabs in the player's subtitle search"),
+                    languages.searchLabel(), setting(SearchLanguages.HIDDEN_KEY, RestartPolicy.LIVE,
+                            () -> SearchLanguages.hidden(this.activity)),
+                    languages::showSearch);
+        }
 
         if (DebugInfo.isInstalled()) {
             this.rows.actionRow(cards.card(SettingSection.SUPPORT), DEBUG_KEY, DEBUG_ICON, DebugReport.LABEL,
@@ -181,6 +195,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         resetVideosAtOnce();
         if (AppliedPatches.names().contains(DEFAULT_SUBTITLE_PATCH)) {
             DefaultSubtitleLanguage.save(this.activity, DefaultSubtitleLanguage.MOVIEBOX_CHOICE);
+        }
+        if (AppliedPatches.names().contains(SEARCH_LANGUAGES_PATCH)) {
+            SearchLanguages.saveHidden(this.activity, Collections.emptySet());
         }
         if (PatchSettings.resetToDefaults() && AppliedPatches.names().contains(HOME_ITEMS_PATCH)) {
             HomeCache.applyHiddenItems(this.activity);

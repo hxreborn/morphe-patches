@@ -21,11 +21,14 @@
 package hx.settings;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import android.app.Activity;
 import android.app.AlertDialog;
 import hx.subtitles.DefaultSubtitleLanguage;
+import hx.subtitles.SearchLanguages;
 import hx.subtitles.SubtitleLanguage;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
@@ -54,6 +57,16 @@ final class SubtitleLanguagePicker {
         return (language != null) ? language.name : appLanguageLabel();
     }
 
+    String searchTitle() {
+        return text("hx_moviebox_search_languages", "Subtitle search languages");
+    }
+
+    String searchLabel() {
+        int hidden = SearchLanguages.hidden(this.activity).size();
+        return (hidden == 0) ? text("hx_moviebox_search_languages_all", "All")
+                : MenuStrings.text(this.activity, "hx_moviebox_hidden_count", "%1$d hidden", hidden);
+    }
+
     void showDefault(RestartSetting setting) {
         List<String> codes = new ArrayList<>();
         List<String> labels = new ArrayList<>();
@@ -68,6 +81,32 @@ final class SubtitleLanguagePicker {
             .setSingleChoiceItems(labels.toArray(new String[0]), selected, (dialog, index) -> {
                 dialog.dismiss();
                 if (DefaultSubtitleLanguage.save(this.activity, codes.get(index))) {
+                    finishSaving(setting);
+                }
+            })
+            .setNegativeButton(text("hx_menu_cancel", "Cancel"), null)
+            .show());
+    }
+
+    void showSearch(RestartSetting setting) {
+        List<SubtitleLanguage> languages = SearchLanguages.offered(this.activity);
+        Set<String> hidden = SearchLanguages.hidden(this.activity);
+        String[] labels = new String[languages.size()];
+        boolean[] shown = new boolean[labels.length];
+        for (int index = 0; index < labels.length; index++) {
+            labels[index] = languages.get(index).searchName;
+            shown[index] = !hidden.contains(languages.get(index).code);
+        }
+        this.style.styleDialog(new AlertDialog.Builder(this.activity, this.style.dialogTheme()).setTitle(searchTitle())
+            .setMultiChoiceItems(labels, shown, (dialog, index, checked) -> shown[index] = checked)
+            .setPositiveButton(text("hx_menu_save", "Save"), (dialog, which) -> {
+                Set<String> unticked = new HashSet<>();
+                for (int index = 0; index < shown.length; index++) {
+                    if (!shown[index]) {
+                        unticked.add(languages.get(index).code);
+                    }
+                }
+                if (SearchLanguages.saveHidden(this.activity, unticked)) {
                     finishSaving(setting);
                 }
             })

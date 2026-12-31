@@ -57,6 +57,7 @@ import hx.platform.ProcessName;
 import hx.rewrite.DashInterceptor;
 import hx.source.EpisodeLengths;
 import hx.source.MovieBoxSource;
+import hx.subtitles.SearchLanguages;
 import hx.subtitles.SubtitleFiles;
 import hx.subtitles.SubtitleSync;
 import hx.tabs.HomeInterceptor;
@@ -318,6 +319,7 @@ public final class AppPatch {
                 DebugInfo.installIfEnabled(context);
                 SubtitleSync.installIfEnabled(context);
                 SubtitleFiles.installIfEnabled(context);
+                SearchLanguages.installIfEnabled(context);
                 SettingsEntry.installIfEnabled(context);
                 StoppedWorkers.cancelIfEnabled(context);
                 return true;

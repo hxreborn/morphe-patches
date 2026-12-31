@@ -152,11 +152,13 @@ hx/subtitles/DefaultSubtitleLanguage
 hx/subtitles/DelayEntry
 hx/subtitles/DelayPanel
 hx/subtitles/HostSubtitles
+hx/subtitles/LanguageTable
 hx/subtitles/LinePicker
 hx/subtitles/PanelFinder
 hx/subtitles/PanelListener
 hx/subtitles/PanelWatcher
 hx/subtitles/PlayedVideo
+hx/subtitles/SearchLanguages
 hx/subtitles/SubtitleFile
 hx/subtitles/SubtitleFileConfig
 hx/subtitles/SubtitleFileEntry
