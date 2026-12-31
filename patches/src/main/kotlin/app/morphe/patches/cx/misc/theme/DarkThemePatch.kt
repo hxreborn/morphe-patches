@@ -32,6 +32,14 @@ private class DroppedResult(val callIndex: Int, val consumerIndex: Int)
 
 private val CONSTANT_OPCODES = setOf(Opcode.CONST_4, Opcode.CONST_16, Opcode.CONST, Opcode.CONST_HIGH16)
 
+internal fun Iterable<Instruction>.hasExtensionNightModeCall(): Boolean = any { instruction ->
+    val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference ?: return@any false
+    reference.definingClass == EXTENSION_CLASS &&
+        reference.name == "nightMode" &&
+        reference.returnType == "I" &&
+        reference.parameterTypes.singleOrNull()?.toString() == CONTEXT_CLASS
+}
+
 private fun List<Instruction>.findDroppedResult(reference: MethodReference): DroppedResult? {
     forEachIndexed { index, instruction ->
         if (instruction.opcode != Opcode.INVOKE_STATIC) return@forEachIndexed
@@ -66,11 +74,20 @@ val darkThemePatch = patch(
 
     execute {
         val (themePreference) = ThemePreferenceFingerprint.match().instructionMatches
+        val themeMethod = themePreference.getMethodCalled()
+
+        // The same patch bundle can be installed more than once. Skip re-applying when the night
+        // mode call has already been injected, otherwise the second run cannot find the startup
+        // call the first run already restored and fails with a misleading PatchException.
+        if (themeMethod.implementation?.instructions?.hasExtensionNightModeCall() == true) {
+            return@execute
+        }
+
         val nightMode = themePreference
             .getInstruction<ReferenceInstruction>()
             .reference as MethodReference
 
-        themePreference.getMethodCalled().addInstructions(
+        themeMethod.addInstructions(
             0,
             """
                 invoke-static { p0 }, $EXTENSION_CLASS->nightMode($CONTEXT_CLASS)I
