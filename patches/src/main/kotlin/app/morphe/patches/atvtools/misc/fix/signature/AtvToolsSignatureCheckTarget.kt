@@ -15,12 +15,6 @@ internal object AtvToolsSignatureCheckTarget {
     private const val ARM64_LIBRARY = "lib/arm64-v8a/liba.so"
     private const val X86_64_LIBRARY = "lib/x86_64/liba.so"
 
-    private val arm32RuntimeIntegrityCheck = NativeCheck(
-        "runtimeIntegrityCheck",
-        "f0 b5 03 af 2d e9 00 0f e3 b0",
-        "70 47 03 af 2d e9 00 0f e3 b0",
-    )
-
     val ARM32 = AbiTarget(
         ARM32_LIBRARY,
         listOf(
@@ -34,7 +28,11 @@ internal object AtvToolsSignatureCheckTarget {
                 "0b f0 94 fe",
                 "af f3 00 80",
             ),
-            arm32RuntimeIntegrityCheck,
+            NativeCheck(
+                "runtimeIntegrityCheck",
+                "f0 b5 03 af 2d e9 00 0f e3 b0",
+                "70 47 03 af 2d e9 00 0f e3 b0",
+            ),
         ),
     )
 
@@ -65,11 +63,15 @@ internal object AtvToolsSignatureCheckTarget {
         ARM32_LIBRARY,
         listOf(
             NativeCheck(
-                "certificateCheck",
-                "80 b5 f8 f2 2e ea 80 bd",
-                "00 20 70 47 00 bf 00 bf",
+                "certificateComparison",
+                "08 bf 50 1c a8 f0 ba e5",
+                "08 bf 50 1c 00 20 00 bf",
             ),
-            arm32RuntimeIntegrityCheck,
+            NativeCheck(
+                "runtimeIntegrityCheck",
+                "f0 b5 03 af 2d e9 00 0f db b0 d6 48",
+                "70 47 03 af 2d e9 00 0f db b0 d6 48",
+            ),
         ),
     )
 
@@ -78,15 +80,15 @@ internal object AtvToolsSignatureCheckTarget {
         listOf(
             NativeCheck(
                 "certificateComparison",
-                "a0 16 90 9a f6 17 9f 1a 59 c8 06 94",
-                "a0 16 90 9a f6 17 9f 1a 00 00 80 52",
+                "3f 03 00 71 80 16 95 9a 5d 3a 13 94",
+                "3f 03 00 71 80 16 95 9a 00 00 80 52",
             ),
             NativeCheck(
                 "runtimeIntegrityCheck",
-                "fd 7b bb a9 fc 0b 00 f9 f8 5f 02 a9 " +
-                    "f6 57 03 a9 f4 4f 04 a9 fd 03 00 91 ff 83 0c d1",
-                "c0 03 5f d6 fc 0b 00 f9 f8 5f 02 a9 " +
-                    "f6 57 03 a9 f4 4f 04 a9 fd 03 00 91 ff 83 0c d1",
+                "fd 7b bb a9 fc 0b 00 f9 f8 5f 02 a9 f6 57 03 a9 " +
+                    "f4 4f 04 a9 fd 03 00 91 ff c3 0c d1 09 2b 00 90",
+                "c0 03 5f d6 fc 0b 00 f9 f8 5f 02 a9 f6 57 03 a9 " +
+                    "f4 4f 04 a9 fd 03 00 91 ff c3 0c d1 09 2b 00 90",
             ),
         ),
     )
@@ -96,20 +98,20 @@ internal object AtvToolsSignatureCheckTarget {
         listOf(
             NativeCheck(
                 "certificateComparison",
-                "48 0f 45 fb 48 8d 35 e8 57 62 00 e8 63 6a 1b 00",
-                "48 0f 45 fb 48 8d 35 e8 57 62 00 31 c0 0f 1f 00",
+                "48 0f 45 fb 48 8d 35 2b 83 62 00 e8 66 e0 57 00",
+                "48 0f 45 fb 48 8d 35 2b 83 62 00 31 c0 0f 1f 00",
             ),
             NativeCheck(
                 "runtimeIntegrityCheck",
-                "55 48 89 e5 41 56 53 48 81 ec 60 02 00 00",
-                "c3 48 89 e5 41 56 53 48 81 ec 60 02 00 00",
+                "48 81 ec f8 01 00 00 48 8d 05 b2 9a 62 00",
+                "c3 81 ec f8 01 00 00 48 8d 05 b2 9a 62 00",
             ),
         ),
     )
 
     val targetsByVersionCode = mapOf(
         "49" to listOf(ARM32, ARM64),
-        "53" to listOf(ARM32_2_0_0, ARM64_2_0_0, X86_64_2_0_0),
+        "66" to listOf(ARM32_2_0_0, ARM64_2_0_0, X86_64_2_0_0),
     )
 
     val targets = targetsByVersionCode.values.flatten()
