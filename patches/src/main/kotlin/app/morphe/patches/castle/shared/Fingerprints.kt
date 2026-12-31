@@ -19,6 +19,11 @@ internal open class BeanFingerprint(val toStringPrefix: String) : Fingerprint(
     strings = listOf(toStringPrefix),
 )
 
+internal const val RETURN_BOXED_FALSE = """
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+    return-object v0
+"""
+
 internal open class BeanGetterFingerprint(
     val bean: BeanFingerprint,
     val field: String,
@@ -34,3 +39,8 @@ internal open class BeanGetterFingerprint(
 internal fun SecShellPayload.classOf(bean: BeanFingerprint) = methodUsingString(bean.toStringPrefix).definingClass
 
 internal fun SecShellPayload.method(getter: BeanGetterFingerprint) = fieldGetter(classOf(getter.bean), getter.field)
+
+internal object DeviceReportFingerprint : BeanFingerprint("InitAinitBean(guid=")
+
+internal object IsDeviceFlaggedFingerprint :
+    BeanGetterFingerprint(DeviceReportFingerprint, "inBlacklist", "Ljava/lang/Boolean;")

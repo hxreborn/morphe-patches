@@ -50,6 +50,13 @@ internal object ApplicationGuidFingerprint : Fingerprint(
     filters = listOf(string(GUID_PREFERENCE)),
 )
 
+internal object IsDeviceFlaggedFingerprint : Fingerprint(
+    definingClass = "Lcom/xunbai/daqiantvpro/bean/respon/InitAinitBean;",
+    name = "getInBlacklist",
+    returnType = "Ljava/lang/Boolean;",
+    parameters = listOf(),
+)
+
 internal object RequestSigningFingerprint : Fingerprint(
     name = "intercept",
     filters = listOf(string(REQUEST_SIGNING_LOG)),

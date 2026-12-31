@@ -12,6 +12,10 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.returnBoxedBooleanEarly
+import app.morphe.patches.castle.shared.IsDeviceFlaggedFingerprint
+import app.morphe.patches.castle.shared.RETURN_BOXED_FALSE
+import app.morphe.patches.castle.shared.method
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.baiduprotect.isBaiduProtectBuild
 import app.morphe.patches.shared.misc.baiduprotect.unpackBaiduProtectPatch
@@ -37,6 +41,7 @@ val spoofSignaturePatch = patch(
 
         if (isBaiduProtectBuild) {
             SignatureDigestFingerprint.method.useStockCertificate(certificate)
+            IsDeviceFlaggedFingerprint.method.returnBoxedBooleanEarly(false)
             return@execute
         }
 
@@ -50,6 +55,8 @@ val spoofSignaturePatch = patch(
                 }
                 digest.useStockCertificate(certificate)
             }
+
+            replaceBody(method(IsDeviceFlaggedFingerprint), registers = 2, smali = RETURN_BOXED_FALSE)
         }
     }
 }

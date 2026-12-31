@@ -17,9 +17,16 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.returnBoxedBooleanEarly
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patches.castle.shared.DEVICE_GUID_CLASS
+import app.morphe.patches.castle.shared.RETURN_BOXED_FALSE
 import app.morphe.patches.castle.shared.classOf
 import app.morphe.patches.castle.shared.method
+import app.morphe.patches.castle.shared.nativeKeysField
+import app.morphe.patches.castle.shared.observeResponseKey
+import app.morphe.patches.castle.shared.retryCheck
+import app.morphe.patches.castle.shared.useRegisteredGuid
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.baiduprotect.isBaiduProtectBuild
 import app.morphe.patches.shared.misc.baiduprotect.unpackBaiduProtectPatch
@@ -36,6 +43,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.function.Supplier
 
@@ -45,7 +53,6 @@ internal const val PLAYLIST_HEADER_ERROR = "Input does not start with the #EXTM3
 private const val EXTENSION_PACKAGE = "Lapp/hxreborn/extension/castle/"
 private const val PREVIEW_PLAYLIST_CLASS = "${EXTENSION_PACKAGE}playlist/PreviewPlaylist;"
 private const val FULL_HD_PLAYLIST_CLASS = "${EXTENSION_PACKAGE}playlist/FullHdPlaylist;"
-private const val DEVICE_GUID_CLASS = "${EXTENSION_PACKAGE}device/DeviceGuid;"
 internal const val GUID_GETTER_LOG = "getServiceOauthDeviceId Guid="
 internal const val REQUEST_SIGNING_LOG = "differenceTime==="
 internal const val RESPONSE_DECRYPT_LOG = "responseData==="
@@ -56,6 +63,7 @@ private const val REQUEST_CLASS = "Lokhttp3/Request;"
 private const val RESPONSE_CLASS = "Lokhttp3/Response;"
 private const val REAL_CHAIN_CLASS = "Lokhttp3/internal/http/RealInterceptorChain;"
 internal const val CHAIN_CLASS = "Lokhttp3/Interceptor${'$'}Chain;"
+private const val PHONE_CLIENT_TYPE = 1
 private val EXTENSION_DEXES = listOf(
     "extensions/hxreborn/castle-device-guid.mpe",
     "extensions/hxreborn/castle-full-hd-playlist.mpe",
@@ -74,20 +82,6 @@ private fun premiumVipInfo(vipInfoClass: String) = """
     move-result-object v4
     invoke-direct { v0, v1, v2, v3, v4 }, $vipInfoClass-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;)V
     return-object v0
-"""
-
-private const val NOT_PREVIEW = """
-    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-    return-object v0
-"""
-
-private const val USE_SWITCHED_GUID = """
-    invoke-static { }, $DEVICE_GUID_CLASS->switchedGuid()Ljava/lang/String;
-    move-result-object v0
-    if-eqz v0, :guid_not_switched
-    return-object v0
-    :guid_not_switched
-    nop
 """
 
 private const val REQUEST_HD_RESOLUTION = """
@@ -121,10 +115,10 @@ val unlockPremiumPatch = patch(
                 registers = 6,
                 smali = premiumVipInfo(VipInfosFingerprint.method.returnType),
             )
-            IsPreviewFingerprint.method.addInstructions(0, NOT_PREVIEW)
-            DeviceGuidFingerprint.method.addInstructions(0, USE_SWITCHED_GUID)
+            IsPreviewFingerprint.method.returnBoxedBooleanEarly(false)
+            DeviceGuidFingerprint.method.useRegisteredGuid()
             ResponseDecryptFingerprint.method.observeDecryptedResponse()
-            RequestSigningFingerprint.method.retrySignedRequests()
+            RequestSigningFingerprint.method.retrySignedRequests(nativeKeysField())
             RechargeCountdownFingerprint.classDef.methods.hideRechargeOffer()
             VideoBodyFingerprint.classDef.methods.filter { it.name == "<init>" }.requestHdResolution()
             PlaylistParserFingerprint.method.addInstructions(0, EXPAND_PREVIEW_PLAYLIST)
@@ -137,12 +131,12 @@ val unlockPremiumPatch = patch(
         editSecShellPayload {
             val vipInfos = method(VipInfosFingerprint)
             replaceBody(vipInfos, registers = 6, smali = premiumVipInfo(vipInfos.returnType))
-            replaceBody(method(IsPreviewFingerprint), registers = 2, smali = NOT_PREVIEW)
+            replaceBody(method(IsPreviewFingerprint), registers = 2, smali = RETURN_BOXED_FALSE)
             methodsUsingString(GUID_GETTER_LOG)
                 .single { it.parameterTypes.isEmpty() && it.returnType == STRING_CLASS }
-                .addInstructions(0, USE_SWITCHED_GUID)
+                .useRegisteredGuid()
             methodUsingString(RESPONSE_DECRYPT_LOG, firstParameter = CHAIN_CLASS).observeDecryptedResponse()
-            methodUsingString(REQUEST_SIGNING_LOG, firstParameter = CHAIN_CLASS).retrySignedRequests()
+            methodUsingString(REQUEST_SIGNING_LOG, firstParameter = CHAIN_CLASS).retrySignedRequests(nativeKeysField())
             methods(methodUsingString(RECHARGE_COUNTDOWN_COLOR).definingClass).hideRechargeOffer()
             methods(classOf(VideoBodyFingerprint), "<init>").requestHdResolution()
             val playlistParser = prependToMethodUsingString(
@@ -158,6 +152,7 @@ val unlockPremiumPatch = patch(
 }
 
 private fun MutableMethod.observeDecryptedResponse() {
+    observeResponseKey()
     val bodyCreation = indexOfFirstInstructionOrThrow {
         getReference<MethodReference>()?.let {
             it.definingClass == RESPONSE_BODY_COMPANION_CLASS &&
@@ -172,7 +167,7 @@ private fun MutableMethod.observeDecryptedResponse() {
     addInstruction(bodyCreation, "invoke-static { v$json }, $DEVICE_GUID_CLASS->observeResponse($STRING_CLASS)V")
 }
 
-private fun MutableMethod.retrySignedRequests() {
+private fun MutableMethod.retrySignedRequests(nativeKeys: FieldReference) {
     val proceedCalls = findInstructionIndicesReversed(
         anyInstruction(
             methodCall(definingClass = REAL_CHAIN_CLASS, parameters = listOf(REQUEST_CLASS), returnType = RESPONSE_CLASS),
@@ -189,8 +184,7 @@ private fun MutableMethod.retrySignedRequests() {
         addInstructions(
             index + 2,
             """
-                invoke-static { }, $DEVICE_GUID_CLASS->shouldRetry()Z
-                move-result t0
+                ${retryCheck(response, PHONE_CLIENT_TYPE, nativeKeys)}
                 if-eqz t0, :signed_once_$index
                 new-instance t0, $definingClass
                 invoke-direct { t0 }, $definingClass-><init>()V

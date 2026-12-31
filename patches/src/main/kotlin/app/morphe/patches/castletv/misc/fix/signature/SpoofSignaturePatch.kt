@@ -17,6 +17,12 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.returnBoxedBooleanEarly
+import app.morphe.patches.castle.shared.DEVICE_GUID_CLASS
+import app.morphe.patches.castle.shared.nativeKeysField
+import app.morphe.patches.castle.shared.observeResponseKey
+import app.morphe.patches.castle.shared.retryCheck
+import app.morphe.patches.castle.shared.useRegisteredGuid
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import app.morphe.util.findInstructionIndicesReversed
@@ -26,19 +32,11 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.formats.PackedSwitchPayload
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.extension.castleDeviceGuidExtensionPatch
 
-private const val DEVICE_GUID_CLASS = "Lapp/hxreborn/extension/castle/device/DeviceGuid;"
-
-private const val USE_SWITCHED_GUID = """
-    invoke-static { }, $DEVICE_GUID_CLASS->switchedGuid()Ljava/lang/String;
-    move-result-object v0
-    if-eqz v0, :guid_not_switched
-    return-object v0
-    :guid_not_switched
-    nop
-"""
+private const val TV_CLIENT_TYPE = 6
 
 private class SwitchCase(val key: Int, val range: IntRange)
 
@@ -76,10 +74,11 @@ private fun observeDecryptedResponses() {
             createResponseBody.index,
             "invoke-static { v$json }, $DEVICE_GUID_CLASS->observeResponse($STRING_CLASS)V",
         )
+        method.observeResponseKey()
     }
 }
 
-private fun MutableMethod.addSignedRequestRetry() {
+private fun MutableMethod.addSignedRequestRetry(nativeKeys: FieldReference) {
     val signerCase = signerSwitchCase()
     val signerRange = signerCase?.range ?: instructions.indices
     val constructSigner = signerCase?.let {
@@ -107,8 +106,7 @@ private fun MutableMethod.addSignedRequestRetry() {
         addInstructions(
             index + 2,
             """
-                invoke-static { }, $DEVICE_GUID_CLASS->shouldRetry()Z
-                move-result t0
+                ${retryCheck(response, TV_CLIENT_TYPE, nativeKeys)}
                 if-eqz t0, :signed_once_$index
                 invoke-interface { v$response }, Ljava/io/Closeable;->close()V
                 new-instance t0, $definingClass
@@ -144,10 +142,12 @@ val spoofSignaturePatch = patch(
         )
 
         listOf(RepositoryGuidFingerprint, ApplicationGuidFingerprint).forEach {
-            it.method.addInstructions(0, USE_SWITCHED_GUID)
+            it.method.useRegisteredGuid()
         }
 
+        IsDeviceFlaggedFingerprint.method.returnBoxedBooleanEarly(false)
+
         observeDecryptedResponses()
-        RequestSigningFingerprint.method.addSignedRequestRetry()
+        RequestSigningFingerprint.method.addSignedRequestRetry(nativeKeysField())
     }
 }
