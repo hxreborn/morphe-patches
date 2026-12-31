@@ -13,7 +13,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 private const val EDITOR_MODELS_DIRECTORY = "assets/MTAiModel/"
-private const val EDITOR_MODELS_SPLIT = "install_time_asset_pack"
 
 internal val requireEditorModelsPatch = patch {
     compatibleWith(AppCompatibilities.AIRBRUSH)
@@ -21,8 +20,8 @@ internal val requireEditorModelsPatch = patch {
     execute {
         if (listApkEntries(EDITOR_MODELS_DIRECTORY).isEmpty()) {
             throw PatchException(
-                "Airbrush file is incomplete: the photo editor models in $EDITOR_MODELS_DIRECTORY are missing. " +
-                    "Use a file that includes the $EDITOR_MODELS_SPLIT split",
+                "Airbrush file is incomplete. APKMirror's download has no photo editor files. " +
+                    "Download the same version from APKPure and patch that file.",
             )
         }
     }
