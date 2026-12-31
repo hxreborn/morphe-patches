@@ -188,7 +188,6 @@ val sortServersByLatencyPatch: Patch = patch(
     name = "Sort servers by latency",
     description = "Shows latency, load and server features in the lists of countries, cities and servers, sorted by latency, load or both with a tap on the titles. " +
         "Measures latency by connecting to the listed servers, only while the VPN is off.",
-    default = false,
 ) {
     compatibleWith(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)
     dependsOn(patchesSettingsPatch, snapshotStatesPatch, protonVpnServerSortingExtensionPatch, addResourcesPatch)
