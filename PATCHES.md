@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.119.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1010 patches** across **265 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.119.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1015 patches** across **265 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -691,7 +691,7 @@
 | Patch | Details |
 |---|---|
 | <a id="botim-disable-background-logging"></a>[**Disable background logging**](patches/src/main/kotlin/app/morphe/patches/botim/misc/logging/DisableBackgroundLoggingPatch.kt) | Stops the logging service and the extra background process the app starts at launch. |
-| <a id="botim-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/botim/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Adjust, MoEngage, Amplitude and botim's own screen and tap tracking. |
+| <a id="botim-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/botim/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Adjust, MoEngage, Amplitude, Huawei analytics, ad measurement and botim's own screen and tap tracking. |
 | <a id="botim-fix-sign-in"></a>[**Fix sign-in**](patches/src/main/kotlin/app/morphe/patches/botim/misc/signin/FixSignInPatch.kt) | Fixes sending the verification code when signing in with a phone number. |
 | <a id="botim-hide-all-tab"></a>[**Hide All tab**](patches/src/main/kotlin/app/morphe/patches/botim/layout/navigation/HideAllTabPatch.kt) | Hides the All tab from the bottom bar. Turn it on in the patches menu. |
 | <a id="botim-hide-home-tab"></a>[**Hide Home tab**](patches/src/main/kotlin/app/morphe/patches/botim/layout/navigation/HideHomeTabPatch.kt) | Hides the Home tab from the bottom bar and opens the app on Calls. Turn it on in the patches menu. |
@@ -1914,6 +1914,7 @@
 | <a id="imo-allow-story-recording-during-calls"></a>[**Allow story recording during calls**](patches/src/main/kotlin/app/morphe/patches/imo/misc/story/AllowStoryRecordingInCallPatch.kt) | Allows recording and posting stories while a call is active. |
 | <a id="imo-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/imo/misc/analytics/DisableAnalyticsPatch.kt) | Blocks usage statistics sent to imo, AppsFlyer, Firebase and Facebook, and the advertising ID upload. |
 | <a id="imo-disable-update-check"></a>[**Disable update check**](patches/src/main/kotlin/app/morphe/patches/imo/misc/update/DisableUpdateCheckPatch.kt) | Removes the forced update screen and the update prompts. |
+| <a id="imo-download-view-once-media"></a>[**Download view-once media**](patches/src/main/kotlin/app/morphe/patches/imo/misc/viewonce/DownloadViewOnceMediaPatch.kt) | Adds the Download button to view-once photos and videos. |
 | <a id="imo-enable-burn-after-read-messages"></a>[**Enable burn-after-read messages**](patches/src/main/kotlin/app/morphe/patches/imo/misc/burn/EnableBurnAfterReadPatch.kt) | Adds the burn-after-read option to voice messages in private and group chats. |
 | <a id="imo-enable-chat-search-results"></a>[**Enable chat search results**](patches/src/main/kotlin/app/morphe/patches/imo/misc/search/EnableChatSearchResultsPatch.kt) | Adds a results list to in-chat search. |
 | <a id="imo-enable-jump-to-first-unread"></a>[**Enable jump to first unread**](patches/src/main/kotlin/app/morphe/patches/imo/misc/unread/EnableJumpToUnreadPatch.kt) | Jumps to the first unread chat when the Chats tab is double-tapped. |
@@ -1923,6 +1924,7 @@
 | <a id="imo-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/imo/ads/HideAdsPatch.kt) | Removes splash, chat list, story and end-of-call ads, and skips the ad consent form. |
 | <a id="imo-hide-chat-list-call-button"></a>[**Hide chat list call button**](patches/src/main/kotlin/app/morphe/patches/imo/misc/calls/HideChatListCallButtonPatch.kt) | Hides the call button beside each chat in the chat list. Calls still start from inside a chat. |
 | <a id="imo-hide-invite-prompts"></a>[**Hide invite prompts**](patches/src/main/kotlin/app/morphe/patches/imo/misc/invite/HideInvitePromptsPatch.kt) | Hides the invite friends dialog, the invite entry in the chat list, the call sharing banner and the Invite to Official imo dialog for unregistered numbers. |
+| <a id="imo-keep-deleted-messages"></a>[**Keep deleted messages**](patches/src/main/kotlin/app/morphe/patches/imo/misc/deleted/KeepDeletedMessagesPatch.kt) | Keeps received messages and their media when the sender deletes them for everyone and marks them as deleted. Encrypted chats still delete them. |
 | <a id="imo-keep-screen-on-while-recording"></a>[**Keep screen on while recording**](patches/src/main/kotlin/app/morphe/patches/imo/misc/recording/KeepScreenOnWhileRecordingPatch.kt) | Keeps the screen on while recording a voice message. |
 | <a id="imo-prevent-screenshot-detection"></a>[**Prevent screenshot detection**](patches/src/main/kotlin/app/morphe/patches/imo/misc/screenshot/PreventScreenshotDetectionPatch.kt) | Stops chats and calls from reporting screenshots and screen recordings to the other person. |
 | <a id="imo-raise-gif-size-limit"></a>[**Raise GIF size limit**](patches/src/main/kotlin/app/morphe/patches/imo/misc/limits/RaiseGifSizeLimitPatch.kt) | Raises the size limit on GIFs picked for custom stickers to 100 MB. |
@@ -1961,6 +1963,7 @@
 | <a id="imo-hd-allow-story-recording-during-calls"></a>**Allow story recording during calls** | Allows recording and posting stories while a call is active. |
 | <a id="imo-hd-disable-analytics"></a>**Disable analytics** | Blocks usage statistics sent to imo, AppsFlyer, Firebase and Facebook, and the advertising ID upload. |
 | <a id="imo-hd-disable-update-check"></a>**Disable update check** | Removes the forced update screen and the update prompts. |
+| <a id="imo-hd-download-view-once-media"></a>**Download view-once media** | Adds the Download button to view-once photos and videos. |
 | <a id="imo-hd-enable-burn-after-read-messages"></a>**Enable burn-after-read messages** | Adds the burn-after-read option to voice messages in private and group chats. |
 | <a id="imo-hd-enable-chat-search-results"></a>**Enable chat search results** | Adds a results list to in-chat search. |
 | <a id="imo-hd-enable-jump-to-first-unread"></a>**Enable jump to first unread** | Jumps to the first unread chat when the Chats tab is double-tapped. |
@@ -1970,6 +1973,7 @@
 | <a id="imo-hd-hide-ads"></a>**Hide ads** | Removes splash, chat list, story and end-of-call ads, and skips the ad consent form. |
 | <a id="imo-hd-hide-chat-list-call-button"></a>**Hide chat list call button** | Hides the call button beside each chat in the chat list. Calls still start from inside a chat. |
 | <a id="imo-hd-hide-invite-prompts"></a>**Hide invite prompts** | Hides the invite friends dialog, the invite entry in the chat list, the call sharing banner and the Invite to Official imo dialog for unregistered numbers. |
+| <a id="imo-hd-keep-deleted-messages"></a>**Keep deleted messages** | Keeps received messages and their media when the sender deletes them for everyone and marks them as deleted. Encrypted chats still delete them. |
 | <a id="imo-hd-keep-screen-on-while-recording"></a>**Keep screen on while recording** | Keeps the screen on while recording a voice message. |
 | <a id="imo-hd-prevent-screenshot-detection"></a>**Prevent screenshot detection** | Stops chats and calls from reporting screenshots and screen recordings to the other person. |
 | <a id="imo-hd-raise-gif-size-limit"></a>**Raise GIF size limit** | Raises the size limit on GIFs picked for custom stickers to 100 MB. |
@@ -2532,12 +2536,15 @@
 
 | Patch | Details |
 |---|---|
+| <a id="moviebox-choose-subtitle-search-languages"></a>[**Choose subtitle search languages**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/subtitles/ChooseSubtitleSearchLanguagesPatch.kt) | Adds Persian to the player's subtitle search. You can hide the other languages in hxreborn patches. |
 | <a id="moviebox-copy-debug-info"></a>[**Copy debug info**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/debuginfo/CopyDebugInfoPatch.kt) | Adds a Debug info button to the player's top bar and, with Save downloads to phone, a Copy debug info row to Save to phone in Downloads. The report copies app, device and network details plus the source and server of each stream and download quality, leaves out IP addresses and opens the share sheet. |
+| <a id="moviebox-default-subtitle-language"></a>[**Default subtitle language**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/subtitles/DefaultSubtitleLanguagePatch.kt) | Adds a subtitle language to choose in hxreborn patches. New videos start with it, and with English when a video lacks it. |
 | <a id="moviebox-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/update/DisableUpdatePromptsPatch.kt) | Removes update prompts and forced updates. |
 | <a id="moviebox-hide-buzzbox"></a>[**Hide BuzzBox**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/buzzbox/HideBuzzBoxPatch.kt) | Removes the BuzzBox tabs from the bottom navigation bar and the home screen. |
 | <a id="moviebox-hide-home-categories-and-rows"></a>[**Hide Home categories and rows**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/homeitems/HideHomeItemsPatch.kt) | Hides the home screen categories and rows you pick in the patches menu. |
 | <a id="moviebox-hide-midnight-tab"></a>[**Hide Midnight tab**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/midnight/HideMidnightTabPatch.kt) | Removes the Midnight 18+ tab from the home screen. |
 | <a id="moviebox-hide-permanent-notification"></a>[**Hide permanent notification**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/permanentnotification/HidePermanentNotificationPatch.kt) | Hides the permanent notification. |
+| <a id="moviebox-open-subtitle-files"></a>[**Open subtitle files**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/subtitles/OpenSubtitleFilesPatch.kt) | Adds Open .srt file below the player's subtitle list. It loads a subtitle file from the phone, and MovieBox keeps it for that video. |
 | <a id="moviebox-reduce-background-activity"></a>[**Reduce background activity**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/background/ReduceBackgroundActivityPatch.kt) | Stops the push poller, the network report and the notification refresh service from waking MovieBox in the background. Downloads keep running. |
 | <a id="moviebox-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/moviebox/ads/RemoveAdsPatch.kt) | Removes ads. |
 | <a id="moviebox-save-downloads-to-phone"></a>[**Save downloads to phone**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/downloads/SaveDownloadsPatch.kt) | Adds Save to phone to Downloads. It copies finished movies and episodes to Movies/MovieBox, where any video player can open them. |
@@ -4395,7 +4402,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.30.5 | 4.31.0 |
+| 4.31.0 | 4.32.5 |
 | :---: | :---: |
 
 | Patch | Details |

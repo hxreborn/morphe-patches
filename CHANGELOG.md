@@ -1,3 +1,25 @@
+## [1.119.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.119.0-dev.1...v1.119.0-dev.2) (2026-12-31)
+
+### Bug Fixes
+
+* **Photo Editor Pro - Unlock premium:** offer restart when switched ([d861216](https://github.com/hxreborn/morphe-patches/commit/d86121613883610fca4c04370e2f396280692bdc))
+* **TradingView - Hide upgrade promotions:** cover slow script popup ([9aa373a](https://github.com/hxreborn/morphe-patches/commit/9aa373acc89bb508bac9afe5cb8a064ec561178a))
+
+### New Features
+
+* **botim - Disable tracking:** stop Huawei analytics and ad measurement ([27ffc1d](https://github.com/hxreborn/morphe-patches/commit/27ffc1dfc9c539d07558b1f677f9503171a0efee))
+* **imo, imo HD:** add Download view-once media patch ([93b2bee](https://github.com/hxreborn/morphe-patches/commit/93b2beef214b43d7845dadc92e07cd7926ee0baf))
+* **imo, imo HD:** add Keep deleted messages patch ([02e3e17](https://github.com/hxreborn/morphe-patches/commit/02e3e1702f3bb2168aac549ef746314fc2a145be))
+* **MovieBox - Choose subtitle search languages:** add Persian ([d2d156d](https://github.com/hxreborn/morphe-patches/commit/d2d156d50e4ae7ca1fa483c4bb89a43eedd01fa0))
+* **MovieBox - Default subtitle language:** set language for new videos ([4ecbb79](https://github.com/hxreborn/morphe-patches/commit/4ecbb792c99f90c24a770344127bc1cdf4262f55))
+* **MovieBox - Open subtitle files:** load .srt files from phone ([96df38a](https://github.com/hxreborn/morphe-patches/commit/96df38a16de54fbce346f1da24058b3371ef2bc7))
+* **Shared - Patches menu:** mark settings added by an update with a dot ([e4a4048](https://github.com/hxreborn/morphe-patches/commit/e4a4048c7e929e69c417eb4cc8dc1b76f268713f))
+* **TeraBox:** import from Google Drive with web login ([b5162f4](https://github.com/hxreborn/morphe-patches/commit/b5162f4f6a1739a51da1b18ec5dcbf239caba285)), closes [#1809](https://github.com/hxreborn/morphe-patches/issues/1809)
+
+### Updated App Support
+
+* **TeraBox:** add support for `4.32.5` ([fdde559](https://github.com/hxreborn/morphe-patches/commit/fdde55987de14de2b14e6396d66c8463daecc0a4)), closes [#1800](https://github.com/hxreborn/morphe-patches/issues/1800)
+
 ## [1.119.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.118.1...v1.119.0-dev.1) (2026-12-31)
 
 ### Bug Fixes
