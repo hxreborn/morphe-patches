@@ -756,11 +756,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.119.0-dev.3"
         - "1.119.0-dev.2"
         - "1.119.0-dev.1"
         - "1.118.1-dev.3"
         - "1.118.1-dev.2"
-        - "1.118.1-dev.1"
         - "1.118.1"
         - "Older than these"
         # /generated
@@ -1881,6 +1881,7 @@ body:
         - "Proton VPN (F-Droid) \u00b7 Reconnect when stuck"
         - "Proton VPN (F-Droid) \u00b7 Remove server change delay"
         - "Proton VPN (F-Droid) \u00b7 Show free server locations"
+        - "Proton VPN (F-Droid) \u00b7 Sort servers by latency"
         - "Proton VPN (F-Droid) \u00b7 Split tunneling rules"
         - "Proton VPN (F-Droid) \u00b7 Unlock connection preferences"
         - "Proton VPN (F-Droid) \u00b7 Unlock custom DNS"
@@ -1904,6 +1905,7 @@ body:
         - "Proton VPN \u00b7 Reconnect when stuck"
         - "Proton VPN \u00b7 Remove server change delay"
         - "Proton VPN \u00b7 Show free server locations"
+        - "Proton VPN \u00b7 Sort servers by latency"
         - "Proton VPN \u00b7 Split tunneling rules"
         - "Proton VPN \u00b7 Unlock connection preferences"
         - "Proton VPN \u00b7 Unlock custom DNS"

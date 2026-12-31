@@ -1,3 +1,16 @@
+## [1.119.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.119.0-dev.2...v1.119.0-dev.3) (2026-12-31)
+
+### Bug Fixes
+
+* **Proton VPN, Proton VPN (F-Droid):** Sort servers by latency: work alongside other VPNs ([6894a9d](https://github.com/hxreborn/morphe-patches/commit/6894a9d2d3b7a63135d72cc246ad0c0b2faf166b))
+
+### New Features
+
+* **Proton VPN, Proton VPN (F-Droid):** Sort servers by latency: show latency in server lists ([4ddad04](https://github.com/hxreborn/morphe-patches/commit/4ddad04991b7c4de57469163282c4ec574e47073)), closes [#1761](https://github.com/hxreborn/morphe-patches/issues/1761)
+* **Proton VPN, Proton VPN (F-Droid):** Sort servers by latency: show server tags ([42b6156](https://github.com/hxreborn/morphe-patches/commit/42b6156866e5be2a418493c6ce0394dba243d473))
+* **Proton VPN, Proton VPN (F-Droid):** Sort servers by latency: sort by latency and load ([e53c49a](https://github.com/hxreborn/morphe-patches/commit/e53c49a20eca769ae074a5498c320f9c62d70711))
+* **Proton VPN, Proton VPN (F-Droid):** Sort servers by latency: sort Countries page ([91910d4](https://github.com/hxreborn/morphe-patches/commit/91910d459e0005ab664ec0c975cc0ad2f66b6b41))
+
 ## [1.119.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.119.0-dev.1...v1.119.0-dev.2) (2026-12-31)
 
 ### Bug Fixes

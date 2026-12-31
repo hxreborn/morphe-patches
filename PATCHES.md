@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.119.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1015 patches** across **265 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.119.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1016 patches** across **265 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -3721,6 +3721,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-reconnect-when-stuck"></a>[**Reconnect when stuck**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/reconnect/ReconnectWhenStuckPatch.kt) | Connects again when the VPN hangs on Connecting for 20 seconds, up to three times per network. Traffic may bypass the VPN for about a second each time. |
 | <a id="proton-vpn-remove-server-change-delay"></a>[**Remove server change delay**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/delay/RemoveServerChangeDelayPatch.kt) | Removes the wait between server changes on free plans. |
 | <a id="proton-vpn-show-free-server-locations"></a>[**Show free server locations**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/freeservers/ShowFreeServerLocationsPatch.kt) | Lists free server locations in Countries and Search and connects to the one you pick. Applies only to free plans. |
+| <a id="proton-vpn-sort-servers-by-latency"></a>[**Sort servers by latency**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/serversorting/SortServersByLatencyPatch.kt) | Shows latency, load and server features in the lists of countries, cities and servers, sorted by latency, load or both with a tap on the titles. Measures latency by connecting to the listed servers, only while the VPN is off. |
 | <a id="proton-vpn-split-tunneling-rules"></a>[**Split tunneling rules**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/splittunneling/SplitTunnelingRulesPatch.kt) | Adds category and keyword rules that include or exclude matching apps in split tunneling, new installs included. Reconnect to apply a change. |
 | <a id="proton-vpn-unlock-lan-connections"></a>[**Unlock LAN connections**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/lan/UnlockLanConnectionsPatch.kt) | Unlocks LAN connections on free plans. |
 | <a id="proton-vpn-unlock-netshield"></a>[**Unlock NetShield**](patches/src/main/kotlin/app/morphe/patches/protonvpn/misc/netshield/UnlockNetShieldPatch.kt) | Unlocks NetShield ad and tracker blocking on free plans. |
@@ -3758,6 +3759,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="proton-vpn-f-droid-reconnect-when-stuck"></a>**Reconnect when stuck** | Connects again when the VPN hangs on Connecting for 20 seconds, up to three times per network. Traffic may bypass the VPN for about a second each time. |
 | <a id="proton-vpn-f-droid-remove-server-change-delay"></a>**Remove server change delay** | Removes the wait between server changes on free plans. |
 | <a id="proton-vpn-f-droid-show-free-server-locations"></a>**Show free server locations** | Lists free server locations in Countries and Search and connects to the one you pick. Applies only to free plans. |
+| <a id="proton-vpn-f-droid-sort-servers-by-latency"></a>**Sort servers by latency** | Shows latency, load and server features in the lists of countries, cities and servers, sorted by latency, load or both with a tap on the titles. Measures latency by connecting to the listed servers, only while the VPN is off. |
 | <a id="proton-vpn-f-droid-split-tunneling-rules"></a>**Split tunneling rules** | Adds category and keyword rules that include or exclude matching apps in split tunneling, new installs included. Reconnect to apply a change. |
 | <a id="proton-vpn-f-droid-unlock-lan-connections"></a>**Unlock LAN connections** | Unlocks LAN connections on free plans. |
 | <a id="proton-vpn-f-droid-unlock-netshield"></a>**Unlock NetShield** | Unlocks NetShield ad and tracker blocking on free plans. |
