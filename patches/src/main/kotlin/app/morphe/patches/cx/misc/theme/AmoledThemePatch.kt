@@ -16,12 +16,14 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.util.adoptChild
+import app.morphe.util.childElementsSequence
 import app.morphe.util.findElementByAttributeValueOrThrow
 import app.morphe.util.findMutableMethodOf
 import app.morphe.util.getNode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import app.morphe.patches.shared.misc.extension.cxAmoledDarkThemeExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
+import org.w3c.dom.Element
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/cx/theme/AmoledTheme;"
 private const val STRING_CLASS = "Ljava/lang/String;"
@@ -58,19 +60,30 @@ private fun extendsActivity(classDef: ClassDef) =
 private val amoledThemeResourcesPatch = patch {
     execute {
         document("res/values/styles.xml").use { document ->
-            document.getNode("resources").adoptChild("style") {
-                setAttribute("name", OVERLAY_STYLE)
+            val resources = document.getNode("resources")
+            val overlayExists = resources.childElementsSequence().any { it.getAttribute("name") == OVERLAY_STYLE }
+            if (!overlayExists) {
+                resources.adoptChild("style") {
+                    setAttribute("name", OVERLAY_STYLE)
 
-                OVERLAY_ITEMS.forEach { (name, value) ->
-                    adoptChild("item") {
-                        setAttribute("name", name)
-                        textContent = value
+                    OVERLAY_ITEMS.forEach { (name, value) ->
+                        adoptChild("item") {
+                            setAttribute("name", name)
+                            textContent = value
+                        }
                     }
                 }
             }
         }
 
         document("res/xml/settings.xml").use { document ->
+            val amoledAlreadyPresent = document.getElementsByTagName("CheckBoxPreference").let { nodes ->
+                (0 until nodes.length).any {
+                    (nodes.item(it) as? Element)?.getAttribute("android:key") == AMOLED_PREFERENCE_KEY
+                }
+            }
+            if (amoledAlreadyPresent) return@use
+
             val themePreference = document.getElementsByTagName("ListPreference")
                 .findElementByAttributeValueOrThrow("android:key", THEME_PREFERENCE_KEY)
 

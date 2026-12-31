@@ -153,6 +153,16 @@ internal val darkThemeResourcesPatch = patch {
             val themePreference = document.getElementsByTagName("ListPreference")
                 .findElementByAttributeValueOrThrow("android:key", THEME_PREFERENCE_KEY)
 
+            // Idempotent: if night_mode already sits in an Appearance category, leave it there so a
+            // re-application does not create a second, empty Appearance category.
+            val currentParent = themePreference.parentNode as? Element
+            if (currentParent != null &&
+                currentParent.tagName == "PreferenceCategory" &&
+                currentParent.getAttribute("android:title") == APPEARANCE_CATEGORY_TITLE
+            ) {
+                return@use
+            }
+
             val appearanceCategory = document.createElement("PreferenceCategory").apply {
                 setAttribute("android:title", APPEARANCE_CATEGORY_TITLE)
                 setAttribute("app:iconSpaceReserved", "false")
