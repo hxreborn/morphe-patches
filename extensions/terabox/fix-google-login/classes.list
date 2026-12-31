@@ -1,3 +1,5 @@
 app/hxreborn/extension/terabox/login/GoogleLoginChromeClient
 app/hxreborn/extension/terabox/login/GoogleLoginChromeClient$PopupChromeClient
 app/hxreborn/extension/terabox/login/GoogleLoginChromeClient$PopupViewClient
+app/hxreborn/extension/terabox/login/DriveImportSignIn
+app/hxreborn/extension/terabox/login/SignInWindow

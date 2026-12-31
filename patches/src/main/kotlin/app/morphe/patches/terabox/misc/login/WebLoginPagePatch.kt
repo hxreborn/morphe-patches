@@ -17,6 +17,7 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
+import app.morphe.patches.terabox.misc.driveimport.driveImportSignInPatch
 import app.morphe.patches.terabox.misc.fix.signature.spoofSignaturePatch
 import app.morphe.util.findElementByAttributeValueOrThrow
 import app.morphe.util.findInstructionIndicesReversed
@@ -46,7 +47,13 @@ private val loginLoadingIndicatorPatch = patch {
 }
 
 internal val webLoginPagePatch = patch {
-    dependsOn(sharedNightModeExtensionPatch, teraboxFixGoogleLoginExtensionPatch, loginLoadingIndicatorPatch, spoofSignaturePatch)
+    dependsOn(
+        sharedNightModeExtensionPatch,
+        teraboxFixGoogleLoginExtensionPatch,
+        loginLoadingIndicatorPatch,
+        spoofSignaturePatch,
+        driveImportSignInPatch,
+    )
 
     execute {
         NativeAccountPageFingerprint.method.returnEarly(false)

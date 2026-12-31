@@ -20,9 +20,7 @@
  */
 package app.hxreborn.extension.terabox.login;
 
-import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.graphics.Bitmap;
@@ -32,14 +30,12 @@ import android.os.Build;
 import android.os.Message;
 import android.view.View;
 import android.view.WindowInsetsController;
-import android.webkit.CookieManager;
 import android.webkit.JsPromptResult;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.json.JSONObject;
 
@@ -73,8 +69,6 @@ public class GoogleLoginChromeClient extends WebChromeClient {
             if(!c){var m=document.documentElement.outerHTML.match(/eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]+/);\
             if(m)c=m[0];}return c;})()\
             """;
-
-    private static final int DARK_BACKGROUND = Color.BLACK;
 
     private static final String DARK_THEME_SCRIPT = """
             (function(){var r=document.documentElement;if(!r||r.__tbDark)return;r.__tbDark=1;\
@@ -246,7 +240,7 @@ public class GoogleLoginChromeClient extends WebChromeClient {
     }
 
     private static void applyDarkTheme(WebView view) {
-        view.setBackgroundColor(DARK_BACKGROUND);
+        view.setBackgroundColor(SignInWindow.DARK_BACKGROUND);
         view.evaluateJavascript(DARK_THEME_SCRIPT, null);
 
         Activity activity = activityOf(view.getContext());
@@ -280,48 +274,21 @@ public class GoogleLoginChromeClient extends WebChromeClient {
         return openPopup(view, resultMsg);
     }
 
-    @SuppressLint("SetJavaScriptEnabled")
-    @SuppressWarnings("deprecation")
     private static boolean openPopup(WebView opener, Message resultMsg) {
         Activity activity = activityOf(opener.getContext());
         if (activity == null || activity.isFinishing()) {
             return false;
         }
 
-        WebView popup = new WebView(activity);
+        SignInWindow window = new SignInWindow(activity, opener.getSettings().getUserAgentString());
+        WebView popup = window.page();
         WebSettings settings = popup.getSettings();
-        settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
         settings.setSupportMultipleWindows(true);
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
-        settings.setUserAgentString(opener.getSettings().getUserAgentString());
-        CookieManager.getInstance().setAcceptThirdPartyCookies(popup, true);
-
-        boolean night = NightMode.isActive(activity);
-        if (night) {
-            popup.setBackgroundColor(DARK_BACKGROUND);
-        }
-
-        Dialog dialog = new Dialog(activity, (night) ? android.R.style.Theme_DeviceDefault_NoActionBar
-                : android.R.style.Theme_DeviceDefault_Light_NoActionBar);
-        FrameLayout container = new FrameLayout(activity);
-        if (night) {
-            container.setBackgroundColor(DARK_BACKGROUND);
-        }
-        container.setOnApplyWindowInsetsListener((v, insets) -> {
-            v.setPadding(0, insets.getSystemWindowInsetTop(), 0, insets.getSystemWindowInsetBottom());
-            return insets;
-        });
-        container.addView(popup);
-        dialog.setContentView(container);
-        dialog.setOnDismissListener((d) -> {
-            opener.evaluateJavascript(RESET_BUTTON_SCRIPT, null);
-            popup.destroy();
-        });
-        PopupViewClient viewClient = new PopupViewClient(opener, dialog);
+        PopupViewClient viewClient = new PopupViewClient(opener, window);
         popup.setWebViewClient(viewClient);
         popup.setWebChromeClient(new PopupChromeClient(viewClient));
-        dialog.show();
+        window.show(() -> opener.evaluateJavascript(RESET_BUTTON_SCRIPT, null));
 
         WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
         transport.setWebView(popup);
@@ -343,11 +310,11 @@ public class GoogleLoginChromeClient extends WebChromeClient {
 
         private final WebView opener;
 
-        private final Dialog dialog;
+        private final SignInWindow window;
 
-        PopupViewClient(WebView opener, Dialog dialog) {
+        PopupViewClient(WebView opener, SignInWindow window) {
             this.opener = opener;
-            this.dialog = dialog;
+            this.window = window;
         }
 
         @Override
@@ -385,21 +352,15 @@ public class GoogleLoginChromeClient extends WebChromeClient {
                 }
 
                 deliver(credential);
-                dismiss();
+                this.window.dismiss();
             });
         }
 
         void relayCapturedCredentialAndClose(WebView view) {
             view.evaluateJavascript(READ_CREDENTIAL_SCRIPT, (value) -> {
                 deliver(jwtOf(value));
-                dismiss();
+                this.window.dismiss();
             });
-        }
-
-        private void dismiss() {
-            if (this.dialog.isShowing()) {
-                this.dialog.dismiss();
-            }
         }
 
         private void deliver(String credential) {
@@ -417,7 +378,7 @@ public class GoogleLoginChromeClient extends WebChromeClient {
             }
 
             deliver(credentialOf(url));
-            dismiss();
+            this.window.dismiss();
             return true;
         }
 
