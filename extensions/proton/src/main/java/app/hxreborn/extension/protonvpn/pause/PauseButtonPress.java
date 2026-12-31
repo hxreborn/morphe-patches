@@ -33,6 +33,8 @@ import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import android.view.Window;
 
+import app.hxreborn.extension.protonvpn.compose.SnapshotStates;
+
 final class PauseButtonPress implements InvocationHandler {
 
     private static final String DISPATCH_TOUCH_EVENT = "dispatchTouchEvent";

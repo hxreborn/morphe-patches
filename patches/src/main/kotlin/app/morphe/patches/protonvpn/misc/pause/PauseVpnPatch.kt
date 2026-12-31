@@ -15,9 +15,9 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
+import app.morphe.patches.protonvpn.misc.compose.snapshotStatesPatch
 import app.morphe.patches.protonvpn.misc.connection.ConnectionManagerConnectFingerprint
 import app.morphe.patches.protonvpn.misc.connection.connectionDisconnectFingerprint
 import app.morphe.patches.protonvpn.misc.connection.disconnectTriggerType
@@ -40,7 +40,6 @@ private const val PAUSE_VPN = "Lapp/hxreborn/extension/protonvpn/pause/PauseVpn;
 private const val ON_CONNECT = "$PAUSE_VPN->onConnect(Ljava/lang/Object;Ljava/lang/Object;)V"
 private const val ON_RECEIVE =
     "$PAUSE_VPN->onReceive(Ljava/lang/Object;Landroid/content/Context;Landroid/content/Intent;)V"
-private const val SNAPSHOT_STATES = "Lapp/hxreborn/extension/protonvpn/pause/SnapshotStates;"
 private const val PAUSE_BUTTON_PRESS = "Lapp/hxreborn/extension/protonvpn/pause/PauseButtonPress;"
 private const val PAUSE_NOTIFICATION = "Lapp/hxreborn/extension/protonvpn/pause/PauseNotification;"
 private const val PAUSE_VPN_ROWS = "Lapp/hxreborn/extension/protonvpn/pause/PauseVpnRows;"
@@ -209,46 +208,6 @@ private fun addConnectionHooks() {
     hookNotificationReceiver(ON_RECEIVE)
 }
 
-private fun addSnapshotStates() {
-    val parcel = SnapshotStateParcelFingerprint.match()
-    val (valueRead, policyRead) = parcel.instructionMatches
-    val stateType = parcel.classDef.type
-    val constructor = SnapshotStateConstructorFingerprint.method
-    val setValue = SnapshotStateSetValueFingerprint.method
-
-    mutableClassDefBy(SNAPSHOT_STATES).apply {
-        replaceStub(
-            "create",
-            3,
-            """
-                new-instance v0, $stateType
-                const/4 v1, 0x0
-                sget-object v2, ${descriptor(policyRead.fieldReference)}
-                invoke-direct { v0, v1, v2 }, ${descriptor(constructor)}
-                return-object v0
-            """,
-        )
-        replaceStub(
-            "read",
-            1,
-            """
-                check-cast p0, $stateType
-                invoke-virtual { p0 }, ${descriptor(valueRead.methodReference)}
-                return-void
-            """,
-        )
-        replaceStub(
-            "write",
-            2,
-            """
-                check-cast p0, $stateType
-                invoke-virtual { p0, p1 }, ${descriptor(setValue)}
-                return-void
-            """,
-        )
-    }
-}
-
 @Suppress("unused")
 val pauseVpnPatch: Patch = patch(
     name = "Pause VPN",
@@ -257,14 +216,19 @@ val pauseVpnPatch: Patch = patch(
         "to the same location when the time is up.",
 ) {
     compatibleWith(AppCompatibilities.PROTON_VPN, AppCompatibilities.PROTON_VPN_FDROID)
-    dependsOn(patchesSettingsPatch, vpnConnectionPatch, protonPauseVpnExtensionPatch, addResourcesPatch)
+    dependsOn(
+        patchesSettingsPatch,
+        vpnConnectionPatch,
+        snapshotStatesPatch,
+        protonPauseVpnExtensionPatch,
+        addResourcesPatch,
+    )
 
     execute {
         addAppResources("protonvpn")
         markPatchApplied(VPN_SETTINGS_CLASS, "pauseVpn", pauseVpnPatch)
         addExactAlarmPermissions()
         addPauseButton()
-        addSnapshotStates()
         addConnectionHooks()
         mutableClassDefBy(PAUSE_NOTIFICATION).replaceResourceIdStubs(
             ResourceType.DRAWABLE,

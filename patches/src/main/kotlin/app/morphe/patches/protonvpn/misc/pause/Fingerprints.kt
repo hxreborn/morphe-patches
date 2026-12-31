@@ -23,7 +23,6 @@ private const val CONNECT_BUTTON_WINDOW = 30
 private const val CHANGE_SERVER_SPACER_WINDOW = 30
 private const val SPACER_CALL_WINDOW = 4
 private const val CONNECTION_CARD_TRIGGER = "connection card"
-private const val UNKNOWN_STATE_POLICY = "Only known types of MutableState's SnapshotMutationPolicy are supported"
 internal const val POINTER_INPUT_HANDLER = "Landroidx/compose/ui/input/pointer/PointerInputEventHandler;"
 
 internal object ConnectionCardButtonsFingerprint : Fingerprint(
@@ -75,35 +74,6 @@ internal object ConnectionCardTriggerFingerprint : Fingerprint(
         ),
         fieldAccess(opcode = Opcode.SPUT_OBJECT, definingClass = "this", location = MatchAfterWithin(SPACER_CALL_WINDOW)),
     ),
-)
-
-internal object SnapshotStateParcelFingerprint : Fingerprint(
-    name = "writeToParcel",
-    returnType = "V",
-    parameters = listOf("Landroid/os/Parcel;", "I"),
-    filters = listOf(
-        methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "this",
-            parameters = emptyList(),
-            returnType = "Ljava/lang/Object;",
-        ),
-        fieldAccess(opcode = Opcode.SGET_OBJECT),
-        string(UNKNOWN_STATE_POLICY),
-    ),
-)
-
-internal object SnapshotStateConstructorFingerprint : Fingerprint(
-    classFingerprint = SnapshotStateParcelFingerprint,
-    name = "<init>",
-    parameters = listOf("Ljava/lang/Object;", "L"),
-)
-
-internal object SnapshotStateSetValueFingerprint : Fingerprint(
-    classFingerprint = SnapshotStateParcelFingerprint,
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "V",
-    parameters = listOf("Ljava/lang/Object;"),
 )
 
 internal object PointerInputModifierFingerprint : Fingerprint(

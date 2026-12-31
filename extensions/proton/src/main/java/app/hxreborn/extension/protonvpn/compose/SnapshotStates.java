@@ -18,15 +18,15 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to
  * this code.
  */
-package app.hxreborn.extension.protonvpn.pause;
+package app.hxreborn.extension.protonvpn.compose;
 
-final class SnapshotStates {
+public final class SnapshotStates {
 
     private SnapshotStates() {
 
     }
 
-    static Object observe(Object state) {
+    public static Object observe(Object state) {
         final Object observed = (state != null) ? state : create();
         if (observed != null) {
             read(observed);
@@ -42,7 +42,7 @@ final class SnapshotStates {
 
     }
 
-    static void write(Object state, Object value) {
+    public static void write(Object state, Object value) {
 
     }
 

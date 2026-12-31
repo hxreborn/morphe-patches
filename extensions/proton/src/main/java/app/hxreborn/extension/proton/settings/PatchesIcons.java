@@ -114,6 +114,8 @@ public final class PatchesIcons {
 
     public static final String LOCATION_OFF = PREFIX + "location_off";
 
+    public static final String SORT = PREFIX + "sort";
+
     private static final String[] ACCOUNT_ICONS = { ACCOUNT_CIRCLE, FACE, PERSON, BADGE, SUPERVISOR_ACCOUNT };
 
     private PatchesIcons() {

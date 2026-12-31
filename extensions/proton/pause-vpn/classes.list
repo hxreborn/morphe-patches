@@ -12,4 +12,3 @@ app/hxreborn/extension/protonvpn/pause/PauseStrings
 app/hxreborn/extension/protonvpn/pause/PauseVpn
 app/hxreborn/extension/protonvpn/pause/PauseVpn$ClickHandler
 app/hxreborn/extension/protonvpn/pause/PauseVpnRows
-app/hxreborn/extension/protonvpn/pause/SnapshotStates

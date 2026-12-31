@@ -24,6 +24,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 
+import app.hxreborn.extension.protonvpn.compose.SnapshotStates;
+
 final class PauseCountdown {
 
     private static final long MILLIS_PER_SECOND = 1000L;
