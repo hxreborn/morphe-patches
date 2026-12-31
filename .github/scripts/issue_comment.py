@@ -247,26 +247,31 @@ def answers_needs_info(issue, comment):
     )
 
 
-def asks_reporter(issue, comment):
-    own = own_text(comment["body"] or "")
+def is_addressed_to_reporter(issue, own):
     mentioned = {name[1:].lower() for name in MENTION.findall(own)}
     return (
-        issue["state"] == "open"
-        and issue["author_association"] not in COLLABORATORS
+        issue["author_association"] not in COLLABORATORS
         and issue["user"]["type"] != "Bot"
         and (not mentioned or issue["user"]["login"].lower() in mentioned)
-        and bool(QUESTION.search(own) or (
-            INSTRUCTION.search(own) and not ANNOUNCEMENT.search(own) and not PROMISE.search(own)
-        ))
     )
 
 
 def needs_info_change(issue, comment):
     if comment["author_association"] not in COLLABORATORS:
         return "remove" if answers_needs_info(issue, comment) else ""
-    if asks_reporter(issue, comment):
-        return "add"
-    return "remove" if ANNOUNCEMENT.search(own_text(comment["body"] or "")) else ""
+    if issue["state"] != "open":
+        return ""
+    labeled = any(label["name"] == "needs info" for label in issue.get("labels") or [])
+    add, remove = ("", "remove") if labeled else ("add", "")
+    own = own_text(comment["body"] or "")
+    addressed = is_addressed_to_reporter(issue, own)
+    if addressed and QUESTION.search(own):
+        return add
+    if ANNOUNCEMENT.search(own):
+        return remove
+    if addressed and INSTRUCTION.search(own) and not PROMISE.search(own):
+        return add
+    return ""
 
 
 def ping_reply(issue):

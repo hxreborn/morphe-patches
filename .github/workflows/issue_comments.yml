@@ -21,6 +21,8 @@ jobs:
       github.event.comment.user.type != 'Bot' &&
       (contains(github.event.issue.labels.*.name, 'needs info') ||
       (contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+      !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) &&
+      github.event.issue.user.type != 'Bot' &&
       !contains(github.event.issue.labels.*.name, 'bot-wrong')))
     permissions:
       issues: write
@@ -41,14 +43,13 @@ jobs:
           ISSUE: ${{ github.event.issue.number }}
           REPO: ${{ github.repository }}
           COMMENTED_AT: ${{ github.event.comment.created_at }}
-          LABELED: ${{ contains(github.event.issue.labels.*.name, 'needs info') }}
         run: |
           change=$(python3 .github/scripts/issue_comment.py --needs-info "$GITHUB_EVENT_PATH")
-          case "$change:$LABELED" in
-            remove:true)
+          case "$change" in
+            remove)
               gh issue edit "$ISSUE" --repo "$REPO" --remove-label "needs info"
               ;;
-            add:false)
+            add)
               issue=$(gh issue view "$ISSUE" --repo "$REPO" --json state,author,comments)
               waiting=$(jq --arg since "$COMMENTED_AT" '.author.login as $reporter | .state == "OPEN" and
                 all(.comments[]; .author.login != $reporter or .createdAt <= $since)' <<< "$issue")

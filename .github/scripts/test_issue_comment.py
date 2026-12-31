@@ -408,7 +408,7 @@ def run_needs_info(state, author="reporter", commenter="reporter", commenter_typ
         (temp / "event.json").write_text(json.dumps(event))
         env = {"PATH": f"{temp / 'bin'}:{os.environ['PATH']}", "FAKE_STATE": str(temp / "state.json"),
                "GITHUB_EVENT_PATH": str(temp / "event.json"), "ISSUE": "7", "REPO": "hxreborn/morphe-patches",
-               "COMMENTED_AT": commented_at, "LABELED": str("needs info" in labels).lower()}
+               "COMMENTED_AT": commented_at}
         done = subprocess.run(["bash", "-eo", "pipefail", "-c", job_script("needs-info")], env=env, cwd=HERE.parent.parent, capture_output=True, text=True)
         return done.returncode, json.loads((temp / "state.json").read_text())["calls"]
 
@@ -476,8 +476,9 @@ MAINTAINER_REPLIES = {
     ],
 }
 for change, replies in MAINTAINER_REPLIES.items():
+    issue = {**REPORT, "labels": [{"name": "needs info"}] if change == "remove" else []}
     for reply in replies:
-        ok = needs_info_change(REPORT, {**MAINTAINER, "body": reply}) == change
+        ok = needs_info_change(issue, {**MAINTAINER, "body": reply}) == change
         record(ok)
         print(f"{'ok  ' if ok else 'FAIL'} needs info {change or 'unchanged'}: {reply[:70]!r}")
 for name, issue in (
