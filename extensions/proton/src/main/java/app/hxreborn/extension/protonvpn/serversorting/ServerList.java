@@ -20,28 +20,25 @@
  */
 package app.hxreborn.extension.protonvpn.serversorting;
 
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 final class ServerList {
 
     static final ServerList CLOSED = new ServerList(null, Collections.emptyList(), 0);
 
-    final List<?> servers;
-
-    private final WeakReference<Object> scrollState;
+    private final Object scrollState;
 
     private final List<?> items;
 
     private final int firstServer;
 
     private ServerList(Object scrollState, List<?> items, int firstServer) {
-        this.scrollState = new WeakReference<>(scrollState);
+        this.scrollState = scrollState;
         this.items = items;
         this.firstServer = firstServer;
-        this.servers = items.subList(firstServer, items.size());
     }
 
     static ServerList of(List<?> items, Object scrollState) {
@@ -50,7 +47,7 @@ final class ServerList {
                 return new ServerList(scrollState, items, index);
             }
         }
-        return null;
+        return CLOSED;
     }
 
     boolean isBelow(Object header) {
@@ -62,24 +59,24 @@ final class ServerList {
     }
 
     boolean isScrolling() {
-        final Object state = this.scrollState.get();
-        return state != null && HostServers.isScrolling(state);
+        return this.scrollState != null && HostServers.isScrolling(this.scrollState);
     }
 
-    List<Object> onlineFirst() {
-        final List<Object> online = new ArrayList<>(this.servers.size());
-        final List<Object> offline = new ArrayList<>();
-        for (Object row : this.servers) {
-            (HostServers.isOnline(HostServers.listedServer(row)) ? online : offline).add(row);
+    List<String> addresses() {
+        final List<String> addresses = new ArrayList<>();
+        for (Object row : this.items.subList(this.firstServer, this.items.size())) {
+            final String address = HostServers.listedAddress(row);
+            if (address != null) {
+                addresses.add(address);
+            }
         }
-        online.addAll(offline);
-        return online;
+        return addresses;
     }
 
-    List<Object> withServers(List<?> sortedServers) {
-        final List<Object> reordered = new ArrayList<>(this.items.subList(0, this.firstServer));
-        reordered.addAll(sortedServers);
-        return reordered;
+    List<Object> sorted(Comparator<Object> order) {
+        final List<Object> sorted = new ArrayList<>(this.items);
+        Collections.sort(sorted.subList(this.firstServer, sorted.size()), order);
+        return sorted;
     }
 
 }

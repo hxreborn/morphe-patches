@@ -33,7 +33,6 @@
   <string name="hx_protonvpn_sort_lowest_load">Lowest load</string>
   <string name="hx_protonvpn_sort_lowest_latency">Lowest latency</string>
   <string name="hx_protonvpn_sort_latency_needs_disconnect">Latency: disconnect to measure</string>
-  <string name="hx_protonvpn_sort_latency_unavailable">Latency unavailable</string>
   <string name="hx_protonvpn_latency">%1$d ms</string>
   <string name="hx_protonvpn_latency_measuring">… ms</string>
   <string name="hx_protonvpn_latency_no_answer">No answer</string>

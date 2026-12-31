@@ -20,20 +20,34 @@
  */
 package app.hxreborn.extension.protonvpn.serversorting;
 
-final class MeasuredRow implements Comparable<MeasuredRow> {
+import app.hxreborn.extension.proton.PatchSettings;
 
-    final Object item;
+final class ServerSortingSettings {
 
-    private final int latencyMs;
+    static final String KEY = "vpn_sort_servers";
 
-    MeasuredRow(Object item, int latencyMs) {
-        this.item = item;
-        this.latencyMs = (latencyMs > 0) ? latencyMs : Integer.MAX_VALUE;
+    static final String BY_LATENCY_KEY = "vpn_sort_servers_by_latency";
+
+    private ServerSortingSettings() {
+
     }
 
-    @Override
-    public int compareTo(MeasuredRow other) {
-        return Integer.compare(this.latencyMs, other.latencyMs);
+    static boolean isEnabled() {
+        return PatchSettings.isEnabled(KEY, true);
+    }
+
+    static void setEnabled(boolean enabled) {
+        PatchSettings.setEnabled(KEY, enabled);
+        ServerSorting.restart();
+    }
+
+    static boolean isByLatency() {
+        return PatchSettings.isEnabled(BY_LATENCY_KEY, false);
+    }
+
+    static void setByLatency(boolean byLatency) {
+        PatchSettings.setEnabled(BY_LATENCY_KEY, byLatency);
+        ServerSorting.restart();
     }
 
 }

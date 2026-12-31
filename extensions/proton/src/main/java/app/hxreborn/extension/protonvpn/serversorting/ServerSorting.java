@@ -20,225 +20,129 @@
  */
 package app.hxreborn.extension.protonvpn.serversorting;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Executor;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
 
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import app.morphe.extension.shared.Utils;
 
-import app.hxreborn.extension.proton.PatchSettings;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 
 @SuppressWarnings("unused")
 public final class ServerSorting {
 
-    static final String KEY = "vpn_sort_servers";
-
-    static final String ORDER_KEY = "vpn_server_order";
-
-    private static final int PARALLEL_MEASUREMENTS = 6;
-
-    private static final long IDLE_THREAD_SECONDS = 10L;
-
     private static final long RESULT_GROUP_MS = 300L;
-
-    private static final float PADDING_BELOW_INFO_CARD_DP = 12f;
 
     private static final Handler MAIN_THREAD = new Handler(Looper.getMainLooper());
 
     private static final Runnable SHOW_RESULTS = ServerSorting::showResults;
 
-    private static final RedrawSignal SETTINGS = new RedrawSignal();
+    private static final RedrawSignal LIST = new RedrawSignal();
 
-    private static final RedrawSignal RESULTS = new RedrawSignal();
+    private static final RedrawSignal CAPTIONS = new RedrawSignal();
 
-    private static final RedrawSignal ORDER = new RedrawSignal();
-
-    private static final NetworkPath NETWORK_PATH = new NetworkPath(ServerSorting::onNetworkReplaced,
-            ServerSorting::onPathChanged);
+    private static final RowOrder ROW_ORDER = new RowOrder();
 
     private static LatencyMeasurements measurements;
-
-    private static LatencyOrder latencyOrder;
-
-    private static boolean resultsScheduled;
 
     private static ServerList openList = ServerList.CLOSED;
 
     static {
-        setProbe(new ServerConnection(), measurementThreads());
+        setProbe(new ServerConnection(), ServerConnection.threads());
+        NetworkPath.watch(Utils.getContext(), () -> MAIN_THREAD.post(ServerSorting::restart));
     }
 
     private ServerSorting() {
 
     }
 
-    static boolean isEnabled() {
-        return PatchSettings.isEnabled(KEY, true);
-    }
-
-    static void setEnabled(boolean enabled) {
-        PatchSettings.setEnabled(KEY, enabled);
-        onSettingsChanged();
-    }
-
-    static ServerOrder order() {
-        return ServerOrder.LATENCY.name().equals(PatchSettings.getString(ORDER_KEY, null)) ? ServerOrder.LATENCY
-                : ServerOrder.LOAD;
-    }
-
-    static void setOrder(ServerOrder order) {
-        PatchSettings.setString(ORDER_KEY, order.name());
-        onSettingsChanged();
-    }
-
     static void setProbe(LatencyProbe probe, Executor executor) {
-        measurements = new LatencyMeasurements(probe, executor, () -> MAIN_THREAD.post(ServerSorting::onResult));
-        latencyOrder = new LatencyOrder(measurements);
+        measurements = new LatencyMeasurements(probe, executor, () -> MAIN_THREAD.post(ServerSorting::groupResults));
     }
 
     public static void onListChanged() {
         openList = ServerList.CLOSED;
         measurements.stop();
-        latencyOrder.reset();
+        ROW_ORDER.reset();
         MAIN_THREAD.removeCallbacks(SHOW_RESULTS);
-        resultsScheduled = false;
     }
 
     public static List<?> sortedItems(List<?> items, Object scrollState) {
-        SETTINGS.observe();
-        ORDER.observe();
-        final ServerList list = isEnabled() ? ServerList.of(items, scrollState) : null;
-        if (list == null) {
+        LIST.observe();
+        openList = ServerSortingSettings.isEnabled() ? ServerList.of(items, scrollState) : ServerList.CLOSED;
+        if (openList == ServerList.CLOSED) {
             return items;
         }
-        openList = list;
-        NETWORK_PATH.observe(Utils.getContext());
-        final List<Object> byLoad = list.onlineFirst();
-        if (order() == ServerOrder.LOAD) {
-            return list.withServers(byLoad);
-        }
-        if (NETWORK_PATH.isDirect(Utils.getContext())) {
-            for (Object row : list.servers) {
-                final String address = HostServers.listedAddress(row);
-                if (address != null) {
-                    measurements.request(address);
-                }
+        final boolean byLatency = ServerSortingSettings.isByLatency();
+        if (measurements.useCurrentNetwork(Utils.getContext()) && byLatency) {
+            for (String address : openList.addresses()) {
+                measurements.request(address);
             }
         }
-        return list.withServers(latencyOrder.sorted(byLoad));
+        if (!ROW_ORDER.isStarted()) {
+            ROW_ORDER.start(byLatency ? measurements.results() : Collections.emptyMap());
+        }
+        return openList.sorted(ROW_ORDER);
     }
 
     public static void addSortButtons(Object header, Object composer) {
-        SETTINGS.observe();
-        ORDER.observe();
-        final Context context = Utils.getContext();
-        if (!isEnabled() || !openList.isBelow(header)) {
-            return;
+        LIST.observe();
+        if (openList.isBelow(header)) {
+            final boolean latencyAvailable = measurements.useCurrentNetwork(Utils.getContext())
+                    || !Collections.disjoint(measurements.results().keySet(), openList.addresses());
+            SortButtons.show(Utils.getContext(), latencyAvailable, !openList.startsWithHeader(), composer);
         }
-        final SortButtons buttons = new SortButtons(context, order(), latencyAvailability(context));
-        buttons.show(openList.startsWithHeader() ? 0f : PADDING_BELOW_INFO_CARD_DP, composer);
     }
 
     public static String caption(Object rowItem, String original) {
-        SETTINGS.observe();
+        CAPTIONS.observe();
         final Object server = HostServers.server(rowItem);
-        final Context context = Utils.getContext();
-        if (server == null || original != null || !isEnabled()) {
+        final String address = (server != null) ? HostServers.entryAddress(server) : null;
+        if (address == null || original != null || !ServerSortingSettings.isEnabled()) {
             return original;
         }
-        final String address = HostServers.entryAddress(server);
-        if (address == null) {
-            return null;
-        }
-        RESULTS.observe();
-        NETWORK_PATH.observe(context);
-        final boolean direct = NETWORK_PATH.isDirect(context);
-        if (direct) {
+        final Context context = Utils.getContext();
+        if (measurements.isDue(address) && measurements.useCurrentNetwork(context)) {
             measurements.request(address);
         }
         final int latencyMs = measurements.latencyMs(address);
-        return (direct || latencyMs != LatencyProbe.UNKNOWN) ? latencyText(context, latencyMs) : null;
-    }
-
-    private static String latencyText(Context context, int latencyMs) {
         return switch (latencyMs) {
-            case LatencyProbe.UNKNOWN -> MenuStrings.text(context, "hx_protonvpn_latency_measuring", "… ms");
+            case LatencyProbe.UNKNOWN -> measurements.isDue(address) ? null
+                    : MenuStrings.text(context, "hx_protonvpn_latency_measuring", "… ms");
             case LatencyProbe.NO_ANSWER -> MenuStrings.text(context, "hx_protonvpn_latency_no_answer", "No answer");
             default -> MenuStrings.text(context, "hx_protonvpn_latency", "%1$d ms", latencyMs);
         };
     }
 
-    private static LatencyAvailability latencyAvailability(Context context) {
-        if (NETWORK_PATH.isDirect(context)) {
-            return LatencyAvailability.AVAILABLE;
-        }
-        for (Object row : openList.servers) {
-            final String address = HostServers.listedAddress(row);
-            if (address != null && measurements.latencyMs(address) != LatencyProbe.UNKNOWN) {
-                return LatencyAvailability.AVAILABLE;
-            }
-        }
-        return NETWORK_PATH.isDirectAfterDisconnecting(context) ? LatencyAvailability.NEEDS_DISCONNECT
-                : LatencyAvailability.UNAVAILABLE;
-    }
-
-    private static void onSettingsChanged() {
-        latencyOrder.reset();
-        if (!isEnabled()) {
-            measurements.stop();
-        }
-        SETTINGS.redraw();
-    }
-
-    private static void onNetworkReplaced() {
-        measurements.forgetResults();
-        onPathChanged();
-    }
-
-    private static void onPathChanged() {
+    static void restart() {
         measurements.stop();
-        latencyOrder.reset();
-        RESULTS.redraw();
-        ORDER.redraw();
+        measurements.useCurrentNetwork(Utils.getContext());
+        ROW_ORDER.reset();
+        LIST.redraw();
+        CAPTIONS.redraw();
     }
 
-    private static void onResult() {
-        latencyOrder.onResults();
-        showResultsSoon();
-    }
-
-    private static void showResultsSoon() {
-        if (!resultsScheduled) {
-            resultsScheduled = true;
-            MAIN_THREAD.postDelayed(SHOW_RESULTS, RESULT_GROUP_MS);
-        }
+    private static void groupResults() {
+        MAIN_THREAD.removeCallbacks(SHOW_RESULTS);
+        MAIN_THREAD.postAtTime(SHOW_RESULTS, (SystemClock.uptimeMillis() / RESULT_GROUP_MS + 1) * RESULT_GROUP_MS);
     }
 
     private static void showResults() {
-        resultsScheduled = false;
-        RESULTS.redraw();
-        if (!latencyOrder.isUpdateDue()) {
+        CAPTIONS.redraw();
+        if (!ServerSortingSettings.isByLatency() || !ROW_ORDER.isStarted()
+                || !(measurements.isFinished() || ROW_ORDER.isFirstUpdateDue())) {
             return;
         }
         if (openList.isScrolling()) {
-            showResultsSoon();
+            groupResults();
             return;
         }
-        latencyOrder.update(openList.servers);
-        ORDER.redraw();
-    }
-
-    private static Executor measurementThreads() {
-        final ThreadPoolExecutor threads = new ThreadPoolExecutor(PARALLEL_MEASUREMENTS, PARALLEL_MEASUREMENTS,
-                IDLE_THREAD_SECONDS, TimeUnit.SECONDS, new LinkedBlockingQueue<>());
-        threads.allowCoreThreadTimeOut(true);
-        return threads;
+        ROW_ORDER.update(measurements.results());
+        LIST.redraw();
     }
 
 }

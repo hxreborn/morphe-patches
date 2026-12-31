@@ -24,8 +24,12 @@ import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.Socket;
+import java.util.concurrent.Executor;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
+import android.net.Network;
 import app.morphe.extension.shared.Utils;
 
 final class ServerConnection implements LatencyProbe {
@@ -34,13 +38,25 @@ final class ServerConnection implements LatencyProbe {
 
     private static final int TIMEOUT_MS = 1_500;
 
+    private static final int PARALLEL = 6;
+
+    private static final long IDLE_SECONDS = 10L;
+
     @Override
     public int connectMs(String address) {
-        if (!NetworkPath.isDirectNow(Utils.getContext())) {
+        final Network network = NetworkPath.directNetwork(Utils.getContext());
+        if (network == null) {
             return UNKNOWN;
         }
         final int latencyMs = timedConnect(address);
-        return NetworkPath.isDirectNow(Utils.getContext()) ? latencyMs : UNKNOWN;
+        return network.equals(NetworkPath.directNetwork(Utils.getContext())) ? latencyMs : UNKNOWN;
+    }
+
+    static Executor threads() {
+        final ThreadPoolExecutor threads = new ThreadPoolExecutor(PARALLEL, PARALLEL, IDLE_SECONDS, TimeUnit.SECONDS,
+                new LinkedBlockingQueue<>());
+        threads.allowCoreThreadTimeOut(true);
+        return threads;
     }
 
     private static int timedConnect(String address) {

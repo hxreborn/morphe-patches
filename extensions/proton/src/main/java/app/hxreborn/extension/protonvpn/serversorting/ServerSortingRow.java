@@ -38,9 +38,9 @@ public final class ServerSortingRow {
 
     public static void add(SettingsScreen screen, List<View> rows) {
         rows.add(screen.patchSwitchRow(PatchesIcons.SORT, VpnSettings.sortServersName(),
-                VpnSettings.sortServersDescription(), ServerSorting.isEnabled(),
-                screen.setting(ServerSorting.KEY, RestartPolicy.LIVE, ServerSorting::isEnabled),
-                ServerSorting::setEnabled));
+                VpnSettings.sortServersDescription(), ServerSortingSettings.isEnabled(),
+                screen.setting(ServerSortingSettings.KEY, RestartPolicy.LIVE, ServerSortingSettings::isEnabled),
+                ServerSortingSettings::setEnabled));
     }
 
 }

@@ -20,121 +20,68 @@
  */
 package app.hxreborn.extension.protonvpn.serversorting;
 
-import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.ConcurrentHashMap;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
-import android.net.NetworkRequest;
-import android.os.Handler;
-import android.os.Looper;
+import android.os.Build;
 import android.provider.Settings;
+
+import app.hxreborn.extension.protonvpn.connection.VpnNetworks;
 
 @SuppressLint("MissingPermission")
 final class NetworkPath extends ConnectivityManager.NetworkCallback {
 
     static final String LOCKDOWN_SETTING = "always_on_vpn_lockdown";
 
-    private final Handler mainThread = new Handler(Looper.getMainLooper());
+    private final Context context;
 
-    private final Map<Network, NetworkCapabilities> networks = new ConcurrentHashMap<>();
+    private final Runnable onChange;
 
-    private final Runnable onNetworkReplaced;
+    private Network direct;
 
-    private final Runnable onPathChanged;
-
-    private boolean registered;
-
-    private Network directNetwork;
-
-    private Network measuredNetwork;
-
-    private boolean vpnActive;
-
-    NetworkPath(Runnable onNetworkReplaced, Runnable onPathChanged) {
-        this.onNetworkReplaced = onNetworkReplaced;
-        this.onPathChanged = onPathChanged;
+    private NetworkPath(Context context, Runnable onChange) {
+        this.context = context;
+        this.onChange = onChange;
+        this.direct = directNetwork(context);
     }
 
-    void observe(Context context) {
-        if (this.registered) {
-            return;
+    static void watch(Context context, Runnable onChange) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            connectivity(context).registerDefaultNetworkCallback(new NetworkPath(context, onChange));
         }
-        this.registered = true;
-        final ConnectivityManager connectivity = connectivity(context);
-        final Network active = connectivity.getActiveNetwork();
-        final NetworkCapabilities capabilities = connectivity.getNetworkCapabilities(active);
-        this.directNetwork = isDirect(capabilities) ? active : null;
-        this.measuredNetwork = this.directNetwork;
-        this.vpnActive = capabilities != null
-                && !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN);
-        connectivity.registerNetworkCallback(
-                new NetworkRequest.Builder().removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN).build(),
-                this);
     }
 
-    boolean isDirect(Context context) {
-        return this.directNetwork != null && !this.vpnActive && !isLockdownEnabled(context);
-    }
-
-    boolean isDirectAfterDisconnecting(Context context) {
-        return this.directNetwork != null && this.vpnActive && !isLockdownEnabled(context);
-    }
-
-    static boolean isDirectNow(Context context) {
-        if (context == null || isLockdownEnabled(context)) {
-            return false;
+    static Network directNetwork(Context context) {
+        if (Settings.Secure.getInt(context.getContentResolver(), LOCKDOWN_SETTING, 0) != 0
+                || VpnNetworks.isAnyPresent(context)) {
+            return null;
         }
-        final ConnectivityManager connectivity = connectivity(context);
-        return isDirect(connectivity.getNetworkCapabilities(connectivity.getActiveNetwork()));
+        final Network active = connectivity(context).getActiveNetwork();
+        final NetworkCapabilities capabilities = connectivity(context).getNetworkCapabilities(active);
+        return (capabilities != null && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED))
+                ? active : null;
     }
 
     @Override
     public void onCapabilitiesChanged(Network network, NetworkCapabilities capabilities) {
-        this.networks.put(network, capabilities);
-        this.mainThread.post(this::update);
+        reportChange();
     }
 
     @Override
     public void onLost(Network network) {
-        this.networks.remove(network);
-        this.mainThread.post(this::update);
+        reportChange();
     }
 
-    private void update() {
-        Network direct = null;
-        boolean vpn = false;
-        for (Map.Entry<Network, NetworkCapabilities> entry : this.networks.entrySet()) {
-            final NetworkCapabilities capabilities = entry.getValue();
-            vpn |= !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN);
-            if (isDirect(capabilities)
-                    && (direct == null || !capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR))) {
-                direct = entry.getKey();
-            }
+    private void reportChange() {
+        final Network current = directNetwork(this.context);
+        if (!Objects.equals(current, this.direct)) {
+            this.direct = current;
+            this.onChange.run();
         }
-        final boolean pathChanged = vpn != this.vpnActive || !Objects.equals(direct, this.directNetwork);
-        this.vpnActive = vpn;
-        this.directNetwork = direct;
-        if (direct != null && !direct.equals(this.measuredNetwork)) {
-            this.measuredNetwork = direct;
-            this.onNetworkReplaced.run();
-        } else if (pathChanged) {
-            this.onPathChanged.run();
-        }
-    }
-
-    private static boolean isDirect(NetworkCapabilities capabilities) {
-        return capabilities != null && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
-                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
-    }
-
-    private static boolean isLockdownEnabled(Context context) {
-        return Settings.Secure.getInt(context.getContentResolver(), LOCKDOWN_SETTING, 0) != 0;
     }
 
     private static ConnectivityManager connectivity(Context context) {

@@ -210,6 +210,7 @@ internal val protonVpnServerSortingExtensionPatch = patch {
     dependsOn(
         protonSettingsExtensionPatch,
         protonVpnSettingsExtensionPatch,
+        protonVpnConnectionExtensionPatch,
         protonVpnSnapshotStatesExtensionPatch,
         sharedProxyHandlerExtensionPatch,
     )

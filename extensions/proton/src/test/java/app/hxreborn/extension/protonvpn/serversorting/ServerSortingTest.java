@@ -111,7 +111,7 @@ public final class ServerSortingTest {
 
     @Test
     public void latencyOrderPutsTheFastestFirstAndUnansweredLast() {
-        ServerSorting.setOrder(ServerOrder.LATENCY);
+        ServerSortingSettings.setByLatency(true);
         shownItems();
 
         finishMeasurements();
@@ -122,7 +122,7 @@ public final class ServerSortingTest {
 
     @Test
     public void firstResultsMoveUpBeforeTheRestIsMeasured() {
-        ServerSorting.setOrder(ServerOrder.LATENCY);
+        ServerSortingSettings.setByLatency(true);
         shownItems();
 
         ShadowSystemClock.advanceBy(Duration.ofSeconds(1));
@@ -135,7 +135,7 @@ public final class ServerSortingTest {
 
     @Test
     public void rowsStayInPlaceDuringAScroll() {
-        ServerSorting.setOrder(ServerOrder.LATENCY);
+        ServerSortingSettings.setByLatency(true);
         shownItems();
         this.scrolling.set(true);
         finishMeasurements();
@@ -150,7 +150,7 @@ public final class ServerSortingTest {
 
     @Test
     public void closedListStopsItsMeasurements() {
-        ServerSorting.setOrder(ServerOrder.LATENCY);
+        ServerSortingSettings.setByLatency(true);
         shownItems();
 
         ServerSorting.onListChanged();
@@ -162,7 +162,7 @@ public final class ServerSortingTest {
 
     @Test
     public void reopenedListStartsWithTheMeasuredOrder() {
-        ServerSorting.setOrder(ServerOrder.LATENCY);
+        ServerSortingSettings.setByLatency(true);
         shownItems();
         finishMeasurements();
 
@@ -174,7 +174,7 @@ public final class ServerSortingTest {
 
     @Test
     public void lockdownKeepsServersUnmeasured() {
-        ServerSorting.setOrder(ServerOrder.LATENCY);
+        ServerSortingSettings.setByLatency(true);
         Settings.Secure.putInt(this.context.getContentResolver(), NetworkPath.LOCKDOWN_SETTING, 1);
 
         assertEquals(BY_LOAD, shownItems());
@@ -183,8 +183,20 @@ public final class ServerSortingTest {
     }
 
     @Test
+    public void activeVpnKeepsServersUnmeasured() {
+        ServerSortingSettings.setByLatency(true);
+        final ConnectivityManager connectivity = this.context.getSystemService(ConnectivityManager.class);
+        final NetworkCapabilities vpn = connectivity.getNetworkCapabilities(connectivity.getActiveNetwork());
+        Shadows.shadowOf(vpn).addTransportType(NetworkCapabilities.TRANSPORT_VPN);
+
+        assertEquals(BY_LOAD, shownItems());
+        assertNull(ServerSorting.caption(FAST, null));
+        assertTrue(this.queuedMeasurements.isEmpty());
+    }
+
+    @Test
     public void listWithoutServersStaysUntouched() {
-        ServerSorting.setOrder(ServerOrder.LATENCY);
+        ServerSortingSettings.setByLatency(true);
         final List<Object> cities = Arrays.asList("Cities (2)", "Oslo", "Bergen");
 
         assertSame(cities, ServerSorting.sortedItems(cities, this.scrolling));
@@ -192,8 +204,8 @@ public final class ServerSortingTest {
 
     @Test
     public void switchedOffKeepsTheHostListAndCaption() {
-        ServerSorting.setOrder(ServerOrder.LATENCY);
-        ServerSorting.setEnabled(false);
+        ServerSortingSettings.setByLatency(true);
+        ServerSortingSettings.setEnabled(false);
 
         assertSame(HOST_ITEMS, shownItems());
         assertNull(ServerSorting.caption(FAST, null));
@@ -219,19 +231,12 @@ public final class ServerSortingTest {
 
     @Test
     public void serversOnOneAddressAreMeasuredOnce() {
-        ServerSorting.setOrder(ServerOrder.LATENCY);
+        ServerSortingSettings.setByLatency(true);
         final ListedServer neighbour = new ListedServer("neighbour", FAST.address);
 
         ServerSorting.sortedItems(Arrays.asList(HEADER, FAST, neighbour), this.scrolling);
 
         assertEquals(1, this.queuedMeasurements.size());
-    }
-
-    @Test
-    public void unknownOrderFallsBackToLoad() {
-        PatchSettings.setString(ServerSorting.ORDER_KEY, "NAME");
-
-        assertEquals(ServerOrder.LOAD, ServerSorting.order());
     }
 
     private List<?> shownItems() {
