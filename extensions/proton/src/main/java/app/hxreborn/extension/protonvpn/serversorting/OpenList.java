@@ -22,7 +22,6 @@ package app.hxreborn.extension.protonvpn.serversorting;
 
 import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import app.morphe.extension.shared.Utils;
 
@@ -32,30 +31,33 @@ final class OpenList {
 
     private final RowOrder rowOrder = new RowOrder();
 
+    private final String placesOrderKey;
+
     private final int requestLimit;
 
     private ServerList rows = ServerList.CLOSED;
 
-    OpenList(int requestLimit) {
+    OpenList(String placesOrderKey, int requestLimit) {
+        this.placesOrderKey = placesOrderKey;
         this.requestLimit = requestLimit;
     }
 
     List<?> sorted(List<?> items, Object scrollState, LatencyMeasurements measurements) {
         this.redraw.observe();
-        final Set<String> previousAddresses = new HashSet<>(this.rows.addresses());
-        this.rows = ServerSortingSettings.isEnabled() ? ServerList.of(items, scrollState) : ServerList.CLOSED;
-        if (!previousAddresses.equals(new HashSet<>(this.rows.addresses()))) {
+        final List<String> previousAddresses = this.rows.addresses();
+        final boolean enabled = ServerSortingSettings.isEnabled();
+        if (enabled) {
+            measurements.useCurrentNetwork(Utils.getContext());
+        }
+        this.rows = enabled ? ServerList.of(items, scrollState) : ServerList.CLOSED;
+        if (!new HashSet<>(previousAddresses).equals(new HashSet<>(this.rows.addresses()))) {
             this.rowOrder.reset();
         }
         if (this.rows == ServerList.CLOSED) {
             return items;
         }
-        measurements.useCurrentNetwork(Utils.getContext());
-        final SortOrder order = order(measurements);
-        if (order == SortOrder.HOST) {
-            return items;
-        }
-        if (order == SortOrder.LATENCY) {
+        final SortOrder order = order(measurements.canSort(this.rows.addresses()));
+        if (order.isByLatency()) {
             measurements.request(this.rows.addresses(), this.requestLimit);
         }
         if (!this.rowOrder.isStarted()) {
@@ -64,31 +66,32 @@ final class OpenList {
         return this.rows.sorted(this.rowOrder);
     }
 
-    boolean addSortButtons(Object header, Object composer, LatencyMeasurements measurements) {
+    boolean showTitles(Object header, Object onOpenInfo, Object composer, LatencyMeasurements measurements) {
         this.redraw.observe();
         if (!this.rows.isBelow(header)) {
             return false;
         }
-        measurements.useCurrentNetwork(Utils.getContext());
-        SortButtons.show(Utils.getContext(), order(measurements), measurements.isAnyAvailable(this.rows.addresses()),
-                !this.rows.startsWith(header), composer);
+        final boolean latencyAvailable = measurements.canSort(this.rows.addresses());
+        new SortTitles(Utils.getContext(), orderKey(), order(latencyAvailable), latencyAvailable, composer).show(header,
+                onOpenInfo);
         return true;
     }
 
-    boolean showResults(LatencyMeasurements measurements) {
+    boolean showResultsUnlessScrolling(LatencyMeasurements measurements) {
         if (!this.rowOrder.isByLatency()) {
             return true;
         }
         final boolean requestsLeft = measurements.hasRequestsLeft(this.rows.addresses());
         final boolean updateDue = this.rowOrder.isFirstUpdateDue() || (!requestsLeft && measurements.pending() == 0);
-        final boolean scrolling = this.rows.isScrolling();
-        if (updateDue && !scrolling) {
+        final boolean held = updateDue && this.rows.isScrolling();
+        final boolean updated = updateDue && !held;
+        if (updated) {
             this.rowOrder.update(measurements.results());
         }
-        if (requestsLeft || (updateDue && !scrolling)) {
+        if (requestsLeft || updated) {
             redraw();
         }
-        return !(updateDue && scrolling);
+        return !held;
     }
 
     void redraw() {
@@ -100,12 +103,13 @@ final class OpenList {
         this.rowOrder.reset();
     }
 
-    private SortOrder order(LatencyMeasurements measurements) {
-        final SortOrder chosen = ServerSortingSettings.order();
-        if (chosen == SortOrder.LATENCY && measurements.isAnyAvailable(this.rows.addresses())) {
-            return SortOrder.LATENCY;
-        }
-        return (chosen == SortOrder.HOST && !this.rows.hasServerRows()) ? SortOrder.HOST : SortOrder.LOAD;
+    private SortOrder order(boolean latencyAvailable) {
+        final SortOrder chosen = ServerSortingSettings.order(orderKey());
+        return latencyAvailable ? chosen : chosen.withoutLatency();
+    }
+
+    private String orderKey() {
+        return this.rows.hasServerRows() ? ServerSortingSettings.SERVERS_ORDER_KEY : this.placesOrderKey;
     }
 
 }

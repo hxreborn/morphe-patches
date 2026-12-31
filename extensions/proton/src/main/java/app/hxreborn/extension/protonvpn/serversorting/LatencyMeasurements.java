@@ -66,13 +66,13 @@ final class LatencyMeasurements {
         return this.path != null && this.path.isDirect(address);
     }
 
-    boolean isAnyAvailable(List<String> addresses) {
+    boolean canSort(List<String> addresses) {
         for (String address : addresses) {
-            if (this.latencies.containsKey(address) || isMeasurable(address)) {
+            if (isMeasurable(address)) {
                 return true;
             }
         }
-        return false;
+        return !addresses.isEmpty() && this.latencies.keySet().containsAll(addresses);
     }
 
     boolean isDue(String address) {

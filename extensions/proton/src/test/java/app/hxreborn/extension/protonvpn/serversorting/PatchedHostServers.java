@@ -46,7 +46,7 @@ public final class PatchedHostServers {
 
     @Implementation
     protected static boolean isServerRow(Object rowItem) {
-        return ((ListedServer) rowItem).isServerRow;
+        return rowItem instanceof ListedServer && ((ListedServer) rowItem).isServerRow;
     }
 
     @Implementation

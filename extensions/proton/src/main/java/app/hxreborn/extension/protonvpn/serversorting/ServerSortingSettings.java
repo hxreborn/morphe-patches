@@ -26,7 +26,11 @@ final class ServerSortingSettings {
 
     static final String KEY = "vpn_sort_servers";
 
-    static final String ORDER_KEY = "vpn_server_order";
+    static final String COUNTRIES_ORDER_KEY = "vpn_countries_order";
+
+    static final String CITIES_ORDER_KEY = "vpn_cities_order";
+
+    static final String SERVERS_ORDER_KEY = "vpn_servers_order";
 
     private ServerSortingSettings() {
 
@@ -41,13 +45,25 @@ final class ServerSortingSettings {
         ServerSorting.restart();
     }
 
-    static SortOrder order() {
-        return SortOrder.valueOf(PatchSettings.getString(ORDER_KEY, SortOrder.HOST.name()));
+    static SortOrder order(String orderKey) {
+        return new SortOrder(direction(latencyKey(orderKey)), direction(loadKey(orderKey)));
     }
 
-    static void setOrder(SortOrder order) {
-        PatchSettings.setString(ORDER_KEY, order.name());
+    static String latencyKey(String orderKey) {
+        return orderKey + "_latency";
+    }
+
+    static String loadKey(String orderKey) {
+        return orderKey + "_load";
+    }
+
+    static void setDirection(String key, SortDirection direction) {
+        PatchSettings.setString(key, direction.name());
         ServerSorting.restart();
+    }
+
+    private static SortDirection direction(String key) {
+        return SortDirection.valueOf(PatchSettings.getString(key, SortDirection.LOWEST_FIRST.name()));
     }
 
 }

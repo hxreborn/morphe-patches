@@ -21,13 +21,32 @@
 package app.hxreborn.extension.protonvpn.serversorting;
 
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.TreeSet;
 
 import android.os.SystemClock;
 
 final class RowOrder implements Comparator<Object> {
 
     private static final long FIRST_UPDATE_MS = 1_000L;
+
+    private static final int SIMILAR_LATENCY_MS = 20;
+
+    private static final int SIMILAR_LOAD_PERCENT = 10;
+
+    private static final int UNMEASURED_MS = 1_000_000;
+
+    private static final int AVAILABLE = 0;
+
+    private static final int UNMEASURED = 1;
+
+    private static final int OFFLINE = 2;
+
+    private final Map<Integer, TreeSet<Integer>> loadGroups = new HashMap<>();
+
+    private TreeSet<Integer> latencyGroups;
 
     private SortOrder order;
 
@@ -40,7 +59,7 @@ final class RowOrder implements Comparator<Object> {
     }
 
     boolean isByLatency() {
-        return this.order == SortOrder.LATENCY;
+        return this.order != null && this.order.isByLatency();
     }
 
     void start(SortOrder order, Map<String, Integer> latencies) {
@@ -64,19 +83,79 @@ final class RowOrder implements Comparator<Object> {
 
     @Override
     public int compare(Object first, Object second) {
-        return Integer.compare(rank(first), rank(second));
+        if (!this.order.isByLatency() && !this.order.isByLoad()) {
+            return 0;
+        }
+        final int byAvailability = Integer.compare(availability(first), availability(second));
+        if (byAvailability != 0) {
+            return byAvailability;
+        }
+        final int byLatencyGroup = this.order.latency.compare(latencyGroup(first), latencyGroup(second));
+        if (byLatencyGroup != 0) {
+            return byLatencyGroup;
+        }
+        final int byLoadGroup = this.order.load.compare(loadGroup(first), loadGroup(second));
+        if (byLoadGroup != 0) {
+            return byLoadGroup;
+        }
+        final int byLatency = this.order.latency.compare(latencyMs(first), latencyMs(second));
+        return (byLatency != 0) ? byLatency : this.order.load.compare(load(first), load(second));
     }
 
-    private int rank(Object row) {
+    void groupSimilar(List<?> rows) {
+        final TreeSet<Integer> latenciesMs = new TreeSet<>();
+        for (Object row : rows) {
+            latenciesMs.add(latencyMs(row));
+        }
+        this.latencyGroups = groupStarts(latenciesMs, SIMILAR_LATENCY_MS);
+        final Map<Integer, TreeSet<Integer>> loads = new HashMap<>();
+        for (Object row : rows) {
+            final int latencyGroup = latencyGroup(row);
+            if (!loads.containsKey(latencyGroup)) {
+                loads.put(latencyGroup, new TreeSet<>());
+            }
+            loads.get(latencyGroup).add(load(row));
+        }
+        this.loadGroups.clear();
+        for (Map.Entry<Integer, TreeSet<Integer>> group : loads.entrySet()) {
+            this.loadGroups.put(group.getKey(), groupStarts(group.getValue(), SIMILAR_LOAD_PERCENT));
+        }
+    }
+
+    private static TreeSet<Integer> groupStarts(TreeSet<Integer> values, int similar) {
+        final TreeSet<Integer> starts = new TreeSet<>();
+        for (Integer start = values.first(); start != null; start = values.higher(start + similar)) {
+            starts.add(start);
+        }
+        return starts;
+    }
+
+    private int latencyGroup(Object row) {
+        return this.latencyGroups.floor(latencyMs(row));
+    }
+
+    private int loadGroup(Object row) {
+        final int load = load(row);
+        return this.order.isLowestFirst() ? this.loadGroups.get(latencyGroup(row)).floor(load) : load;
+    }
+
+    private int availability(Object row) {
         final Object server = HostServers.listedServer(row);
         if (server == null || !HostServers.isOnline(server)) {
-            return Integer.MAX_VALUE;
+            return OFFLINE;
         }
-        if (this.order == SortOrder.LOAD) {
-            return Math.round(HostServers.load(server));
-        }
-        final Integer latencyMs = this.latencies.get(HostServers.entryAddress(server));
-        return (latencyMs != null && latencyMs > 0) ? latencyMs : Integer.MAX_VALUE - 1;
+        return (this.order.isByLatency() && latencyMs(row) == UNMEASURED_MS) ? UNMEASURED : AVAILABLE;
+    }
+
+    private int latencyMs(Object row) {
+        final Object server = HostServers.listedServer(row);
+        final Integer latencyMs = (server != null) ? this.latencies.get(HostServers.entryAddress(server)) : null;
+        return (latencyMs != null && latencyMs > 0) ? latencyMs : UNMEASURED_MS;
+    }
+
+    private static int load(Object row) {
+        final Object server = HostServers.listedServer(row);
+        return (server != null) ? Math.round(HostServers.load(server)) : 0;
     }
 
 }

@@ -22,7 +22,6 @@ package app.hxreborn.extension.protonvpn.serversorting;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 
 final class ServerList {
@@ -35,10 +34,13 @@ final class ServerList {
 
     private final int firstServer;
 
+    private final List<String> addresses;
+
     private ServerList(Object scrollState, List<?> items, int firstServer) {
         this.scrollState = scrollState;
         this.items = items;
         this.firstServer = firstServer;
+        this.addresses = listedAddresses();
     }
 
     static ServerList of(List<?> items, Object scrollState) {
@@ -55,10 +57,6 @@ final class ServerList {
         return this.items.subList(0, this.firstServer).contains(header);
     }
 
-    boolean startsWith(Object header) {
-        return this.items.get(0) == header;
-    }
-
     boolean hasServerRows() {
         return HostServers.isServerRow(HostServers.rowItem(this.items.get(this.firstServer)));
     }
@@ -68,6 +66,10 @@ final class ServerList {
     }
 
     List<String> addresses() {
+        return this.addresses;
+    }
+
+    private List<String> listedAddresses() {
         final List<String> addresses = new ArrayList<>();
         for (Object row : this.items.subList(this.firstServer, this.items.size())) {
             final String address = HostServers.listedAddress(row);
@@ -78,9 +80,11 @@ final class ServerList {
         return addresses;
     }
 
-    List<Object> sorted(Comparator<Object> order) {
+    List<Object> sorted(RowOrder order) {
         final List<Object> sorted = new ArrayList<>(this.items);
-        Collections.sort(sorted.subList(this.firstServer, sorted.size()), order);
+        final List<Object> rows = sorted.subList(this.firstServer, sorted.size());
+        order.groupSimilar(rows);
+        Collections.sort(rows, order);
         return sorted;
     }
 

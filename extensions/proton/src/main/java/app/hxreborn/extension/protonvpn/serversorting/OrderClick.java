@@ -22,19 +22,33 @@ package app.hxreborn.extension.protonvpn.serversorting;
 
 import java.lang.reflect.Method;
 
+import app.morphe.extension.shared.Utils;
+
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.proxy.ProxyHandler;
 
 final class OrderClick extends ProxyHandler {
 
-    private final SortOrder order;
+    private final String key;
 
-    OrderClick(SortOrder order) {
-        this.order = order;
+    private final SortDirection direction;
+
+    private final boolean available;
+
+    OrderClick(String key, SortDirection direction, boolean available) {
+        this.key = key;
+        this.direction = direction;
+        this.available = available;
     }
 
     @Override
     protected Object handle(Method method, Object[] args) {
-        ServerSortingSettings.setOrder(this.order);
+        if (this.available) {
+            ServerSortingSettings.setDirection(this.key, this.direction);
+        } else {
+            Utils.showToastShort(MenuStrings.text(Utils.getContext(), "hx_protonvpn_sort_latency_unavailable",
+                    "Latency needs a connection without VPN"));
+        }
         return null;
     }
 

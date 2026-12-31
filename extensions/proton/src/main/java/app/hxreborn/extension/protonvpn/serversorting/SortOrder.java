@@ -20,8 +20,31 @@
  */
 package app.hxreborn.extension.protonvpn.serversorting;
 
-enum SortOrder {
+final class SortOrder {
 
-    HOST, LOAD, LATENCY
+    final SortDirection latency;
+
+    final SortDirection load;
+
+    SortOrder(SortDirection latency, SortDirection load) {
+        this.latency = latency;
+        this.load = load;
+    }
+
+    boolean isByLatency() {
+        return this.latency != SortDirection.OFF;
+    }
+
+    boolean isByLoad() {
+        return this.load != SortDirection.OFF;
+    }
+
+    boolean isLowestFirst() {
+        return this.latency == SortDirection.LOWEST_FIRST && this.load == SortDirection.LOWEST_FIRST;
+    }
+
+    SortOrder withoutLatency() {
+        return new SortOrder(SortDirection.OFF, this.load);
+    }
 
 }

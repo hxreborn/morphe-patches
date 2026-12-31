@@ -12,15 +12,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.protonvpn.misc.anchors.ServerGroupToStringFingerprint
+import app.morphe.patches.protonvpn.misc.anchors.findPropertyField
 import app.morphe.patches.protonvpn.misc.compose.snapshotStatesPatch
 import app.morphe.patches.protonvpn.misc.restrictions.SERVER
 import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
@@ -29,7 +27,6 @@ import app.morphe.patches.shared.misc.extension.protonVpnServerSortingExtensionP
 import app.morphe.patches.shared.misc.fillAppliedPatch
 import app.morphe.patches.shared.misc.proton.VPN_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.smali.addPublicField
-import app.morphe.patches.shared.misc.smali.argumentRegister
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.forwardStub
 import app.morphe.patches.shared.misc.smali.parameterRegister
@@ -39,14 +36,11 @@ import app.morphe.util.cloneMutable
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
-private const val SERVER_SORTING_PACKAGE = "Lapp/hxreborn/extension/protonvpn/serversorting/"
-private const val SERVER_SORTING = "${SERVER_SORTING_PACKAGE}ServerSorting;"
+internal const val SERVER_SORTING_PACKAGE = "Lapp/hxreborn/extension/protonvpn/serversorting/"
+internal const val SERVER_SORTING = "${SERVER_SORTING_PACKAGE}ServerSorting;"
 private const val CONNECTING_DOMAIN = "Lcom/protonvpn/android/servers/api/ConnectingDomain;"
 private const val PROTOCOL_SELECTION = "Lcom/protonvpn/android/vpn/ProtocolSelection;"
 private const val OMITTED_PARAMETERS_PARAMETER = 10
-private const val HEADER_ARGUMENT = 0
-private const val COMPOSER_ARGUMENT = 3
-private const val PADDING_BELOW_BUTTONS_DP = 4f
 
 private fun keepServerInRowItems(rowItemType: String): String {
     val serverField = mutableClassDefBy(rowItemType).addPublicField("hxServer", SERVER)
@@ -159,98 +153,22 @@ private fun returnValue(type: String, getter: String) = """
     return p0
 """
 
-private fun replaceSortButtonStubs() {
-    val filterButton = FilterButtonToStringFingerprint.originalClassDef
-    val constructor = filterButton.methods.single { it.name == "<init>" }
-    val (filterType, _, _, _, clickType) = constructor.parameterTypes.map(CharSequence::toString)
-    val header = headerRowFingerprint().match()
-    val (modifier, padding) = header.instructionMatches
-    val composerType = header.originalMethod.parameterTypes[COMPOSER_ARGUMENT]
-
-    mutableClassDefBy("${SERVER_SORTING_PACKAGE}SortButtons;").apply {
-        replaceStub("filterType", 1, "const-class v0, $filterType\nreturn-object v0")
-        replaceStub("clickType", 1, "const-class v0, $clickType\nreturn-object v0")
-        replaceStub(
-            "filterButton",
-            11,
-            """
-                new-instance v0, ${filterButton.type}
-                move-object v1, p0
-                check-cast v1, $filterType
-                move v2, p1
-                move v3, p2
-                move v4, p3
-                move-object v5, p4
-                check-cast v5, $clickType
-                invoke-direct/range { v0 .. v5 }, ${descriptor(constructor)}
-                return-object v0
-            """,
-        )
-        replaceStub(
-            "showRow",
-            9,
-            """
-                sget-object v0, ${descriptor(modifier.fieldReference)}
-                const/4 v1, 0x0
-                move v2, p1
-                const/4 v3, 0x0
-                const v4, ${PADDING_BELOW_BUTTONS_DP.toRawBits()}
-                const/4 v5, 0x0
-                invoke-static/range { v0 .. v5 }, ${descriptor(padding.methodReference)}
-                move-result-object v0
-                check-cast p2, $composerType
-                invoke-static { v5, p2, v0, p0 }, ${descriptor(filterButtonsRowFingerprint().originalMethod)}
-                return-void
-            """,
-        )
-    }
-}
-
 private fun stopMeasuringWhenSheetChanges() = OpenListSetterFingerprint.method.addInstruction(
     0,
     "invoke-static { }, $SERVER_SORTING->onSheetChanged()V",
 )
-
-private fun addSortButtons() = listItemFingerprint().match().run {
-    val headerCall = instructionMatches.last()
-    val header = headerCall.instruction.argumentRegister(HEADER_ARGUMENT)
-    val composer = headerCall.instruction.argumentRegister(COMPOSER_ARGUMENT)
-    method.addInstructions(
-        headerCall.index,
-        "invoke-static { v$header, v$composer }, " +
-            "$SERVER_SORTING->addSortButtons(Ljava/lang/Object;Ljava/lang/Object;)V",
-    )
-}
 
 private fun sortListedRows() = ServerGroupItemsListFingerprint.match().run {
     val (itemsCopy, _, scrollStateCopy, _, defaultsEnd) = instructionMatches
     val items = itemsCopy.getInstruction<TwoRegisterInstruction>().registerA
     val scrollState = scrollStateCopy.getInstruction<TwoRegisterInstruction>().registerA
     val omitted = method.parameterRegister(OMITTED_PARAMETERS_PARAMETER)
-    val free = method.findFreeRegister(defaultsEnd.index + 1, items, scrollState)
     method.addInstructions(
         defaultsEnd.index + 1,
         """
-            move/from16 v$free, $omitted
-            invoke-static { v$items, v$scrollState, v$free }, $SERVER_SORTING->sortedItems(Ljava/util/List;Ljava/lang/Object;I)Ljava/util/List;
+            move/from16 t0, $omitted
+            invoke-static { v$items, v$scrollState, t0 }, $SERVER_SORTING->sortedItems(Ljava/util/List;Ljava/lang/Object;I)Ljava/util/List;
             move-result-object v$items
-        """,
-    )
-}
-
-private fun showLatencyBelowServerName() = rowCaptionFingerprint().match().run {
-    val (_, serverCheck, _, captionCheck) = instructionMatches
-    val rowItem = serverCheck.getInstruction<TwoRegisterInstruction>().registerB
-    val caption = captionCheck.getInstruction<OneRegisterInstruction>().registerA
-    val free = method.findFreeRegister(captionCheck.index, rowItem, caption)
-    if (rowItem > 15 || free > 15) throw PatchException("No low registers for the caption in ${descriptor(method)}")
-    method.addInstructionsAtControlFlowLabel(
-        captionCheck.index,
-        """
-            move-object/from16 v$free, v$caption
-            invoke-static { v$rowItem, v$free }, $SERVER_SORTING->caption(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
-            move-result-object v$free
-            move-object/from16 v$caption, v$free
         """,
     )
 }
@@ -258,7 +176,7 @@ private fun showLatencyBelowServerName() = rowCaptionFingerprint().match().run {
 @Suppress("unused")
 val sortServersByLatencyPatch: Patch = patch(
     name = "Sort servers by latency",
-    description = "Shows latency and load in the lists of countries, cities and servers, and adds buttons to sort by either. " +
+    description = "Shows latency and load in the lists of countries, cities and servers, sorted by latency, load or both with a tap on the titles. " +
         "Measures latency by connecting to the listed servers, only while the VPN is off.",
     default = false,
 ) {
@@ -272,10 +190,8 @@ val sortServersByLatencyPatch: Patch = patch(
         forwardStub(VPN_SETTINGS_CLASS, "addServerSortingRow", "${SERVER_SORTING_PACKAGE}ServerSortingRow;")
 
         replaceServerStubs(rowItemType, keepServerInRowItems(rowItemType))
-        replaceSortButtonStubs()
         sortListedRows()
         stopMeasuringWhenSheetChanges()
-        addSortButtons()
-        showLatencyBelowServerName()
+        showColumns()
     }
 }
