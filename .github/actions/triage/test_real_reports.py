@@ -34,6 +34,7 @@ PATCHES = {"version": "1.89.0-dev.5", "patches": [{"compatiblePackages": [
     package("Duolingo", "com.duolingo", "6.106.6"),
     package("Proton VPN", "ch.protonvpn.android", "5.21.57.0"),
     package("YouTube Music", "com.google.android.apps.youtube.music", "9.30.53"),
+    package("Airbrush", "com.magicv.airbrush", "8.22.0", "8.23.0"),
     package("Audiomack", "com.audiomack", "8.11.4"),
     package("Cx File Explorer", "com.cxinventor.file.explorer", "2.8.1", "2.8.3"),
 ]}]}
@@ -798,6 +799,22 @@ class RealReports(unittest.TestCase):
         for text in ("4.0.03.1020.03", "4.0.04.1127.03", "app update request"):
             self.assertIn(text, result["comment"])
         self.assertNotIn("after an hour", result["comment"])
+
+    def test_send_an_incomplete_airbrush_file_to_apkpure(self):
+        body = (HERE / "fixtures" / "airbrush-1810.txt").read_text()
+        without_log = body[:body.index("### Error logs")]
+        for name, report in (("error", body), ("APKMirror link without a log", without_log)):
+            with self.subTest(name):
+                result = self.triage(report)
+                self.assertEqual("close", result["verdict"])
+                self.assertIn("Download the version Manager suggests from [APKPure]", result["comment"])
+                self.assertNotIn("app update request", result["comment"])
+        other_error = body.replace("Airbrush file is incomplete", "Failed to match the fingerprint")
+        from_apkpure = without_log.replace("www.apkmirror.com", "apkpure.com")
+        crash = without_log + "### What does not work\n\nThe app opens, then crashes\n"
+        for name, report in (("another error", other_error), ("APKPure link", from_apkpure), ("crash", crash)):
+            with self.subTest(name):
+                self.assertNotIn("incomplete", self.triage(report)["comment"])
 
     def test_never_close_a_bug_over_a_missing_screenshot(self):
         for name, body in (("1074", MOVIEBOX_15_MINUTES_1074), ("933", MOVIEBOX_WHITE_SCREEN_933)):

@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).parents[2] / "scripts"))
 from fields import (asks_for_additional_feature, asks_for_feature, code_span, contradicting_app, field, has_any, has_image, has_media,
                     is_placeholder, normalize, parse_fields, placeholder_answers, thin_answers, word_count)
 from versions import BUILD_TAG, compare, prerelease_words, same_variant
-from replies import (APK_SOURCES, BROKEN_FORMS, CLOSED_FOOTER, LOG_GUIDE, MOVIEBOX_REPRODUCTION, bundle, closed,
+from replies import (AIRBRUSH_INCOMPLETE, APK_SOURCES, BROKEN_FORMS, CLOSED_FOOTER, LOG_GUIDE, MOVIEBOX_REPRODUCTION, bundle, closed,
                      code_list, missing, supported_downloads)
 
 MIN_WORDS = 3
@@ -427,6 +427,15 @@ elif stock.startswith(OPTION_NOT_TRIED):
 
 if log_guide:
     (flags if "Error logs" in answer_fields else notes).append(log_guide)
+
+if (matched and matched[0] == "Airbrush" and not contradicted
+        and ("Airbrush file is incomplete" in evidence_text
+             or not report_attached and not failure.startswith(OPTIONS_CRASH)
+             and any(h.endswith("apkmirror.com") for h in source_hosts))):
+    blockers = [AIRBRUSH_INCOMPLETE]
+    compatibility = []
+    flags = []
+    log_guide = ""
 
 if blockers:
     verdict = "close"

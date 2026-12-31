@@ -29,6 +29,9 @@ ALL_FORMS = form_list(*FORMS)
 APK_SOURCES = ("[APKMirror](https://www.apkmirror.com/), [APKPure](https://apkpure.com/), "
                "[Uptodown](https://www.uptodown.com/), [APKCombo](https://apkcombo.com/) "
                "or [APKCube](https://apkcube.com/)")
+AIRBRUSH_INCOMPLETE = ("This Airbrush file is incomplete. APKMirror's download has no photo editor files. "
+                       "Download the version Manager suggests from "
+                       "[APKPure](https://apkpure.com/search?q=com.magicv.airbrush) and patch that file.")
 MOVIEBOX_REPRODUCTION = "\n  - ".join((
     "After the problem happens, tap **Debug info** at the top of the player, or open **Downloads → Save to phone → "
     "Copy debug info**, and paste the report here. Both need the Copy debug info patch. If the button is missing or "
