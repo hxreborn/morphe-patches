@@ -29,10 +29,7 @@ final class ScopeMatcher {
 
     private static final Pattern SCOPED_ENTRY = Pattern.compile("^\\*\\*(.+?):\\*\\* (.*)$");
 
-    private static final String VERSION = "(?:`[^`]+`|\\d[^`\\s,]*)";
-
-    private static final Pattern SUPPORT_TEXT = Pattern
-        .compile("^add support for (" + VERSION + "(?:(?:, and|,| and) " + VERSION + ")*)");
+    private static final String CODE_MARK = "`";
 
     private static final String SCOPE_SEPARATOR = ", ";
 
@@ -59,8 +56,7 @@ final class ScopeMatcher {
     private static ChangeEntry entry(String scope, ChangeType type, String text, String sha, CheckScope checkScope) {
         for (String app : checkScope.appScopes) {
             if (scope.equals(app)) {
-                String appText = (type == ChangeType.BUMP) ? supportText(app, text) : capitalize(text);
-                return new ChangeEntry(type, null, appText, sha);
+                return new ChangeEntry(type, null, unscopedText(type, text), sha);
             }
             String patch = patchAfter(scope, app);
             if (patch != null) {
@@ -69,8 +65,7 @@ final class ScopeMatcher {
         }
         for (String family : checkScope.familyScopes) {
             if (scope.equals(family) && !family.equals(SHARED_SCOPE)) {
-                String familyText = (type == ChangeType.BUMP) ? supportText(family, text) : capitalize(text);
-                return new ChangeEntry(type, null, familyText, sha);
+                return new ChangeEntry(type, null, unscopedText(type, text), sha);
             }
             String patch = patchAfter(scope, family);
             if (patch != null && checkScope.patchNames.contains(patch)) {
@@ -85,12 +80,8 @@ final class ScopeMatcher {
         return scope.startsWith(prefix) ? scope.substring(prefix.length()) : null;
     }
 
-    private static String supportText(String app, String text) {
-        Matcher support = SUPPORT_TEXT.matcher(text);
-        if (support.find()) {
-            return app + " " + support.group(1).replace("`", "");
-        }
-        return capitalize(text.replace("`", ""));
+    private static String unscopedText(ChangeType type, String text) {
+        return capitalize((type == ChangeType.BUMP) ? text.replace(CODE_MARK, "") : text);
     }
 
     private static String capitalize(String text) {

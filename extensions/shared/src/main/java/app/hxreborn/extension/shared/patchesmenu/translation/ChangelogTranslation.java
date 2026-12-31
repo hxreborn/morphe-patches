@@ -37,7 +37,6 @@ import app.hxreborn.extension.shared.patchesmenu.MenuLanguage;
 import app.hxreborn.extension.shared.patchesmenu.PatchNameLookup;
 import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangeEntry;
-import app.hxreborn.extension.shared.patchesmenu.update.ChangeType;
 import app.hxreborn.extension.shared.patchesmenu.update.ChangelogRelease;
 import app.hxreborn.extension.shared.patchesmenu.update.CheckListener;
 import app.hxreborn.extension.shared.patchesmenu.update.MainThreadExecutor;
@@ -58,11 +57,6 @@ public final class ChangelogTranslation {
     private static final Executor WORKER = RepositoryFiles.worker("hxPatchesTranslate");
 
     private static final int REQUEST_CHARS = 4000;
-
-    private static final String NAME_OR_VERSION = "(?:\\p{Lu}\\S*|\\S*\\d\\S*|and)";
-
-    private static final Pattern APP_VERSIONS = Pattern
-        .compile("(?=.*\\d)" + NAME_OR_VERSION + "(?: " + NAME_OR_VERSION + ")*");
 
     private static final Pattern NEW_PATCH = Pattern.compile("Add `?(.+?)`? patch");
 
@@ -133,8 +127,7 @@ public final class ChangelogTranslation {
         for (ChangelogRelease release : releases) {
             List<ChangeEntry> changes = new ArrayList<>();
             for (ChangeEntry change : release.changes) {
-                String source = source(change);
-                String text = (source != null) ? texts.get(source) : change.text;
+                String text = texts.get(source(change));
                 if (text == null) {
                     changes.add(change);
                     continue;
@@ -212,21 +205,14 @@ public final class ChangelogTranslation {
         Set<String> sources = new LinkedHashSet<>();
         for (ChangelogRelease release : releases) {
             for (ChangeEntry change : release.changes) {
-                String source = source(change);
-                if (source != null) {
-                    sources.add(source);
-                }
+                sources.add(source(change));
             }
         }
         return sources;
     }
 
     private String source(ChangeEntry change) {
-        if (newPatchName(change) != null) {
-            return NEW_PATCH_SOURCE;
-        }
-        boolean appVersions = change.type == ChangeType.BUMP && APP_VERSIONS.matcher(change.text).matches();
-        return appVersions ? null : change.text;
+        return (newPatchName(change) != null) ? NEW_PATCH_SOURCE : change.text;
     }
 
     private String newPatchName(ChangeEntry change) {

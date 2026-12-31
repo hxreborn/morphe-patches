@@ -18,6 +18,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val PROMOTION_SLOT_PATH = "/commerce/v1/resource_position"
+private const val PRO_CARD_EXPERIMENT = "hypic_subscription_flow_config"
 
 @Suppress("unused")
 val hideUpgradePromotionsPatch = patch(
@@ -38,6 +39,25 @@ val hideUpgradePromotionsPatch = patch(
         }
         SettingsPlansRowFingerprint.treatSubscriptionsAsDisabled()
         ProfileProEntranceFingerprint.treatSubscriptionsAsDisabled()
+
+        LynxExperimentRequestFingerprint.match().let { match ->
+            val (_, experimentName, experimentConfig, _, configLength) = match.instructionMatches
+            val nameRegister = experimentName.getInstruction<OneRegisterInstruction>().registerA
+            val configRegister = experimentConfig.getInstruction<OneRegisterInstruction>().registerA
+            val lengthRegister = configLength.getInstruction<OneRegisterInstruction>().registerA
+            val configRead = experimentConfig.index + 1
+            match.method.addInstructions(
+                configRead,
+                """
+                    const-string v$lengthRegister, "$PRO_CARD_EXPERIMENT"
+                    invoke-virtual { v$nameRegister, v$lengthRegister }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+                    move-result v$lengthRegister
+                    if-eqz v$lengthRegister, :other_experiment
+                    const-string v$configRegister, ""
+                """,
+                ExternalLabel("other_experiment", match.method.getInstruction(configRead)),
+            )
+        }
 
         val appFetch = LynxAppFetchFingerprint.method
         appFetch.addInstructions(

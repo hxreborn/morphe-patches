@@ -38,9 +38,9 @@ val hidePromotionsPatch: Patch = patch(
             val (_, _, sectionVisible, _) = instructionMatches
             method.addFilterCallAfter(sectionVisible.index, SHOW_PROMOTION)
         }
-        ViberOutBannerVisibilityFingerprint.match().apply {
-            val (_, banner2Visible, _, bannerVisible, _) = instructionMatches
-            listOf(bannerVisible, banner2Visible).forEach { method.addFilterCallAfter(it.index, SHOW_PROMOTION) }
+        ShowViberOutBannerFingerprint.match().apply {
+            val (_, bannerVisible, _) = instructionMatches
+            method.addFilterCallAfter(bannerVisible.index, SHOW_PROMOTION)
         }
         KeypadPromoAttachFingerprint.method.returnWhenEnabled("$VIBER_SETTINGS_CLASS->hidePromotions()Z")
         CallsIntroFingerprint.match().apply {

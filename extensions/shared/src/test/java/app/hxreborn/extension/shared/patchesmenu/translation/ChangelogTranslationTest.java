@@ -198,31 +198,52 @@ public final class ChangelogTranslationTest {
     }
 
     @Test
-    public void appNameWithVersionsIsNeverSent() {
-        List<ChangelogRelease> releases = releases(bump("Viber 29.10.1"), bump("Proton VPN 5.21.57.0"),
-                bump("Aurora 2.1.4-nogms"), bump("Proton VPN v7.9.0-Build-1-gms-release"),
-                bump("Pepper 8.22.05, 8.23.01 and 8.24"), SCROLL_EDGES);
+    public void versionLineIsTranslatedWithItsVersionsUnchanged() {
+        List<ChangelogRelease> releases = releases(bump("Add support for 2.11.1"),
+                bump("Add support for 5.20.39.0 and 5.20.57.0"), bump("Add experimental support for 2.3"),
+                bump("Add support for v7.11.1-Build-1-gms-release"));
+        this.answers.put("Add support for 2.11.1", "Добавить поддержку 2.11.1");
+        this.answers.put("Add support for 5.20.39.0 and 5.20.57.0", "Добавить поддержку 5.20.39.0 и 5.20.57.0");
+        this.answers.put("Add experimental support for 2.3", "Добавить экспериментальную поддержку 2.3");
+        this.answers.put("Add support for v7.11.1-Build-1-gms-release",
+                "Добавить поддержку v7.11.1-Build-1-gms-release");
 
-        fetch(translation("ru"), releases);
+        Assertions.assertThat(fetch(translation("ru"), releases)).isTrue();
 
-        Assertions.assertThat(this.requests).containsExactly(Collections.singletonList("Fade the scroll edges"));
         Assertions.assertThat(texts(translation("ru").translated(releases).releases))
-            .containsExactly("Viber 29.10.1", "Proton VPN 5.21.57.0", "Aurora 2.1.4-nogms",
-                    "Proton VPN v7.9.0-Build-1-gms-release", "Pepper 8.22.05, 8.23.01 and 8.24",
-                    "ru Fade the scroll edges");
+            .containsExactly("Добавить поддержку 2.11.1", "Добавить поддержку 5.20.39.0 и 5.20.57.0",
+                    "Добавить экспериментальную поддержку 2.3", "Добавить поддержку v7.11.1-Build-1-gms-release");
     }
 
     @Test
-    public void supportEntryWithProseIsSent() {
-        fetch(translation("ru"), releases(bump("Add support for the F-Droid build of 5.22.3.0")));
+    public void versionLineWhoseAnswerChangesAVersionStaysEnglish() {
+        List<ChangelogRelease> releases = releases(bump("Add support for 2.11.1"),
+                bump("Add support for 5.20.39.0 and 5.20.57.0"), SCROLL_EDGES);
+        this.answers.put("Add support for 2.11.1", "إضافة دعم ٢.١١.١");
+        this.answers.put("Add support for 5.20.39.0 and 5.20.57.0", "إضافة دعم 5.20.39.0 و5.20.57");
 
-        Assertions.assertThat(this.requests)
-            .containsExactly(Collections.singletonList("Add support for the F-Droid build of 5.22.3.0"));
+        fetch(translation("ar"), releases);
+
+        Assertions.assertThat(texts(translation("ar").translated(releases).releases))
+            .containsExactly("Add support for 2.11.1", "Add support for 5.20.39.0 and 5.20.57.0",
+                    "ar Fade the scroll edges");
+    }
+
+    @Test
+    public void savedTranslationOfTheOldVersionLineIsNotShownOnTheNewOne() {
+        fetch(translation("ru"), releases(bump("DeepSeek 2.11.1")));
+
+        List<ChangelogRelease> releases = releases(bump("Add support for 2.11.1"));
+
+        Assertions.assertThat(translation("ru").translated(releases).complete).isFalse();
+        Assertions.assertThat(translation("ru").translated(releases).releases).isEqualTo(releases);
+        fetch(translation("ru"), releases);
+        Assertions.assertThat(texts(translation("ru").translated(releases).releases))
+            .containsExactly("ru Add support for 2.11.1");
     }
 
     @Test
     public void translationIsNotOfferedWhenNothingNeedsSending() {
-        Assertions.assertThat(translation("ru").isOffered(releases(bump("Viber 29.10.1")))).isFalse();
         Assertions.assertThat(translation("ru").isOffered(Collections.<ChangelogRelease>emptyList())).isFalse();
     }
 

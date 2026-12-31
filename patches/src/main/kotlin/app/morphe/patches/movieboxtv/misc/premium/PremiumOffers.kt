@@ -61,14 +61,13 @@ private fun focusFirstVisibleHeaderButton() {
 }
 
 private fun hidePremiumShortcut() {
-    val shortcutSetup = PremiumShortcutFingerprint.matchOrNull() ?: return
-    val (shortcutRead, _, setupCall) = shortcutSetup.instructionMatches
+    val (shortcutRead, _, setupCall) = PremiumShortcutFingerprint.instructionMatches
     val focusOrder = shortcutFocusOrderFingerprint(shortcutRead.fieldReference)
     val (_, rootView, addToOrder) = focusOrder.instructionMatches
     focusOrder.method.removeInstruction(addToOrder.index)
 
     val shortcut = shortcutRead.getInstruction<TwoRegisterInstruction>().registerA
-    shortcutSetup.method.addInstructions(
+    PremiumShortcutFingerprint.method.addInstructions(
         setupCall.index + 1,
         """
             invoke-virtual { v$shortcut }, ${descriptor(rootView.methodReference)}

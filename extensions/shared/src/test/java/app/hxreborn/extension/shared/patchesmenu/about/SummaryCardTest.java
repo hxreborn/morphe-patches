@@ -61,7 +61,7 @@ public final class SummaryCardTest {
     private static final List<ChangeEntry> CHANGES = Arrays.asList(
             new ChangeEntry(ChangeType.NEW, "Floating navigation bar", "Add a glass search bar option", null),
             new ChangeEntry(ChangeType.FIX, "Floating navigation bar", "Fill the strip behind the bar", null),
-            new ChangeEntry(ChangeType.BUMP, null, "Pepper 8.23.01", null));
+            new ChangeEntry(ChangeType.BUMP, null, "Add support for 8.23.01", null));
 
     @After
     public void forgetTheTranslationChoice() {
@@ -224,7 +224,7 @@ public final class SummaryCardTest {
 
         List<String> texts = AboutFixtures.visibleTexts(card);
         Assertions.assertThat(texts).contains("1.94.0-dev.11 available", "3 changes for Pepper", "Open Morphe Manager");
-        Assertions.assertThat(texts).doesNotContain("Pepper 8.23.01", "New", "Fix", "Bump");
+        Assertions.assertThat(texts).doesNotContain("Add support for 8.23.01", "New", "Fix", "Bump");
     }
 
     @Test
@@ -245,13 +245,13 @@ public final class SummaryCardTest {
         header.performClick();
 
         Assertions.assertThat(AboutFixtures.visibleTexts(card))
-            .contains("New", "Fix", "Bump", "Pepper 8.23.01", "Floating navigation bar",
+            .contains("New", "Fix", "Bump", "Add support for 8.23.01", "Floating navigation bar",
                     "Add a glass search bar option");
         Assertions.assertThat(header.getContentDescription().toString()).endsWith("Expanded.");
 
         header.performClick();
 
-        Assertions.assertThat(AboutFixtures.visibleTexts(card)).doesNotContain("New", "Pepper 8.23.01");
+        Assertions.assertThat(AboutFixtures.visibleTexts(card)).doesNotContain("New", "Add support for 8.23.01");
         Assertions.assertThat(header.getContentDescription().toString()).endsWith("Collapsed.");
     }
 
@@ -274,7 +274,7 @@ public final class SummaryCardTest {
 
         card.show(new CheckResult(UpdateStatus.AVAILABLE, "1.94.0-dev.11", CHANGES, true));
 
-        Assertions.assertThat(AboutFixtures.visibleTexts(card)).contains("Pepper 8.23.01");
+        Assertions.assertThat(AboutFixtures.visibleTexts(card)).contains("Add support for 8.23.01");
     }
 
     @Test
@@ -401,7 +401,8 @@ public final class SummaryCardTest {
         tapNewVersion(card);
 
         Assertions.assertThat(AboutFixtures.visibleTexts(card))
-            .contains("ru Add a glass search bar option", "ru Fill the strip behind the bar", "Pepper 8.23.01");
+            .contains("ru Add a glass search bar option", "ru Fill the strip behind the bar",
+                    "ru Add support for 8.23.01");
         Assertions.assertThat(russian.requests).hasSize(1);
     }
 

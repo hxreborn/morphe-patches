@@ -84,6 +84,30 @@ public final class TranslatableTextTest {
     }
 
     @Test
+    public void realVersionLineIsTranslatedOnlyWhenEveryVersionComesBackUnchanged() {
+        String joyn = "Add support for 6.10.1-AOS-JOYN_AT-2348723";
+        String fddb = "Add support for v7.11.3-Build-1-gms-release";
+        String viber = "Add support for 29.9.0.0 and 29.10.1-b.0";
+        String[][] kept = { { joyn, "Добавить поддержку 6.10.1-AOS-JOYN_AT-2348723" },
+                { fddb, "Добавить поддержку v7.11.3-Build-1-gms-release" },
+                { viber, "Добавить поддержку 29.9.0.0 и 29.10.1-b.0" } };
+        for (String[] pair : kept) {
+            Assertions.assertThat(TranslatableText.accept(pair[0], pair[1])).isEqualTo(pair[1]);
+        }
+        String[][] changed = { { joyn, "Добавить поддержку 6.10.1-AOS-JOYN_AT" },
+                { joyn, "Добавить поддержку 6.10.1-АОС-JOYN_AT-2348723" },
+                { joyn, "Добавить поддержку 6,10,1-AOS-JOYN_AT-2348723" },
+                { fddb, "Добавлена поддержка версии 7.11.3-Build-1-gms-release" },
+                { viber, "Добавить поддержку 29.9.0.0" }, { viber, "Ajouter 29.9.0.0 et 29.10.1-b. 0" },
+                { "Add support for 1.29.1", "Добавить поддержку 1,29,1" },
+                { "Add support for 1.29.1", "\u0625\u0636\u0627\u0641\u0629 \u0661.\u0662\u0669.\u0661" },
+                { "Add support for 1.29.1", "\u09E7.\u09E8\u09EF.\u09E7 \u09B8\u09AE\u09B0\u09CD\u09A5\u09A8" } };
+        for (String[] pair : changed) {
+            Assertions.assertThat(TranslatableText.accept(pair[0], pair[1])).as(pair[1]).isEqualTo(pair[0]);
+        }
+    }
+
+    @Test
     public void numberInsideALongerNumberCountsAsChanged() {
         Assertions.assertThat(TranslatableText.accept("Keep 1 message", "Оставить 10 сообщений"))
             .isEqualTo("Keep 1 message");

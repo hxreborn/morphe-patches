@@ -21,7 +21,7 @@
 const fs = require('fs');
 const assert = require('assert');
 const { test, mock } = require('node:test');
-const script = fs.readFileSync(__dirname + '/../../main/js/tradingview-plan-limits-webview.js', 'utf8');
+const script = ['built-chart', 'plan-limits'].map(name => fs.readFileSync(__dirname + `/../../main/js/tradingview-${name}-webview.js`, 'utf8')).join('');
 
 const LIVE = 'widgetdata.tradingview.com';
 const REPLAY = 'history-data.tradingview.com';
@@ -202,10 +202,10 @@ withTimers('replay keeps its own pace', () => {
 const localRange = (point, seconds) => `r,${point - seconds * 1500}:${point}`;
 
 function withTimers(name, body) {
-  test(name, () => {
+  test(name, async () => {
     mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'] });
     try {
-      body();
+      await body();
     } finally {
       mock.timers.reset();
     }
@@ -716,13 +716,15 @@ const MINUTE = 60;
 
 function dailyBarBuilder(resolution) {
   const length = resolution * 60000;
-  const day = time => time - time % 86400000;
-  const barStart = time => day(time) + Math.floor((time - day(time)) / length) * length;
+  const dayLength = 86400000;
+  let day = 0;
   return {
-    moveTo: () => {},
-    indexOfBar: barStart,
-    startOfBar: start => start,
-    endOfBar: start => Math.min(start + length, day(start) + 86400000),
+    moveTo: time => { day = time - time % dayLength; },
+    moveNext: () => { day += dayLength; },
+    indexOfBar: time => Math.floor((time - day) / length),
+    indexOfLastBarInSession: () => Math.ceil(dayLength / length) - 1,
+    startOfBar: index => day + index * length,
+    endOfBar: index => Math.min(day + (index + 1) * length, day + dayLength),
   };
 }
 
@@ -859,6 +861,7 @@ withTimers('drawings keep their time', () => {
   assert.deepStrictEqual(chart.take()[0].p[1].ps_1.plots.map(plot => plot.value), [[3], [7]]);
 });
 
+const REFUSAL = "This indicator only works on TradingView's free intervals, such as 1, 3 or 5 minutes";
 const TIMEFRAME_INPUTS = [{ id: 'in_0' }, { id: 'in_1', isMTFResolution: true }, { id: 'in_2', isMTFGaps: true }];
 const indicatorInputs = (timeframe, gaps) => ({ text: 'x', in_0: { v: 14 }, in_1: { v: timeframe }, in_2: { v: gaps } });
 
@@ -907,7 +910,130 @@ withTimers('an indicator the shown interval cannot give correctly says so', () =
   chart.take();
   chart.receive('du', 'cs_1', { st_zigzag: { st: [{ i: 0, v: [DAY, 1] }], t: 't1_st1' } });
   chart.receive('study_completed', 'cs_1', 'st_zigzag', 't1_st1');
-  assert.deepStrictEqual(chart.take(), [{ m: 'study_error', p: ['cs_1', 'st_zigzag', 't1_st1', "This indicator isn't available on this interval", ''] }]);
+  assert.deepStrictEqual(chart.take(), [{ m: 'study_error', p: ['cs_1', 'st_zigzag', 't1_st1', REFUSAL, ''] }]);
+});
+
+const ICHIMOKU = 'STD;Ichimoku%1Cloud';
+const PIVOTS = 'STD;Pivot%1Points%1Standard';
+const settle = () => new Promise(resolve => setImmediate(resolve));
+
+function answerPineService(answers) {
+  const requests = [];
+  global.fetch = async (url, { body } = {}) => {
+    requests.push([url.replace('https://pine-facade.tradingview.com/pine-facade/', ''), body && body.get('source')]);
+    const answer = answers.shift();
+    return { ok: !!answer, status: answer ? 200 : 500, json: async () => answer };
+  };
+  return requests;
+}
+
+const PINE_SOURCE = { source: '//@version=6\nindicator("Ichimoku", overlay=true)\nplot(close)' };
+const COMPILED = { success: true, result: { metaInfo: {
+  inputs: [{ id: 'pineFeatures', defval: '{}' }, { id: 'in_0' }, ...TIMEFRAME_INPUTS.slice(1)],
+  defaults: { inputs: { text: 'with timeframe' } },
+} } };
+const ichimokuInputs = { text: 'original', pineId: ICHIMOKU, pineVersion: '36.0', in_0: { v: 9 } };
+const ichimokuOn = timeframe => ({
+  ...ichimokuInputs, text: 'with timeframe', pineFeatures: { v: '{}', f: true, t: 'text' },
+  in_1: { v: timeframe, f: true, t: 'resolution' }, in_2: { v: false, f: true, t: 'bool' },
+});
+
+function openWithIchimoku() {
+  const chart = openBuiltChart('2');
+  chart.send('create_study', 'cs_1', 'st_ichimoku', 'st1', 'sds_1', 'Script@tv-scripting-101!', ichimokuInputs);
+  chart.load(minutes(DAY, 4), 0);
+  chart.take();
+  chart.calculate = (turnaround, values) => {
+    const { st_ichimoku: rows } = indicatorRows('st_ichimoku', values.map((value, i) => [DAY + i * MINUTE, value]));
+    chart.receive('du', 'cs_1', { st_ichimoku: { ...rows, t: turnaround } });
+    chart.receive('study_completed', 'cs_1', 'st_ichimoku', turnaround);
+  };
+  return chart;
+}
+
+withTimers('a built-in indicator without a timeframe gets one and never shows the values of the finer candles', async () => {
+  const requests = answerPineService([PINE_SOURCE, COMPILED]);
+  const chart = openWithIchimoku();
+  assert.deepStrictEqual(chart.sent('create_study')[0].p[5], ichimokuInputs);
+  chart.calculate('t1_st1', [1, 2, 3, 4]);
+  assert.deepStrictEqual(chart.take(), []);
+  await settle();
+  assert.deepStrictEqual(requests, [
+    ['get/STD%3BIchimoku%251Cloud/36.0', undefined],
+    ['translate_source/2', '//@version=6\nindicator("Ichimoku", overlay=true, timeframe="", timeframe_gaps=false)\nplot(close)'],
+  ]);
+  assert.deepStrictEqual(chart.sent('modify_study').map(message => message.p), [['cs_1', 'st_ichimoku', 'st1_hx_timeframe', ichimokuOn('2')]]);
+  chart.calculate('t1_st1_hx_timeframe', [0, 20, 20, 40]);
+  const [update, completed] = chart.take();
+  assert.deepStrictEqual([update.p[1].st_ichimoku.st.map(row => row.v), update.p[1].st_ichimoku.t], [[[DAY, 20], [DAY + 120, 40]], 't1_st1']);
+  assert.deepStrictEqual(completed.p, ['cs_1', 'st_ichimoku', 't1_st1']);
+});
+
+withTimers('another built interval reuses the compiled indicator and a free one gets the original back', async () => {
+  const requests = answerPineService([PINE_SOURCE, COMPILED]);
+  const chart = openWithIchimoku();
+  await settle();
+  chart.send('modify_series', 'cs_1', 'sds_1', 't2', 'sym_1', '4', '');
+  chart.send('modify_series', 'cs_1', 'sds_1', 't3', 'sym_1', '5', '');
+  assert.deepStrictEqual(chart.sent('modify_study').slice(1).map(message => message.p.slice(2)), [['st1_hx_timeframe', ichimokuOn('4')], ['st1', ichimokuInputs]]);
+  assert.strictEqual(requests.length, 2);
+});
+
+withTimers('an indicator the Pine service cannot compile keeps the refusal', async () => {
+  answerPineService([]);
+  const chart = openWithIchimoku();
+  await settle();
+  assert.deepStrictEqual(chart.sent('modify_study').map(message => message.p.slice(2)), [['st1', ichimokuInputs]]);
+  chart.calculate('t1_st1', [1, 2, 3, 4]);
+  assert.deepStrictEqual(chart.take(), [{ m: 'study_error', p: ['cs_1', 'st_ichimoku', 't1_st1', REFUSAL, ''] }]);
+});
+
+withTimers('an indicator removed while it is compiled is not asked for again', async () => {
+  answerPineService([PINE_SOURCE, COMPILED]);
+  const chart = openWithIchimoku();
+  chart.send('remove_study', 'cs_1', 'st_ichimoku');
+  await settle();
+  assert.deepStrictEqual(chart.sent('modify_study'), []);
+});
+
+function openWithPivots(resolution, usesDailyData = true) {
+  const chart = openBuiltChart(resolution);
+  showIndicator(window, 'st_pivots', [{ id: 'in_3', name: 'Use daily-based values' }]);
+  chart.send('create_study', 'cs_1', 'st_pivots', 'st1', 'sds_1', 'Script@tv-scripting-101!', { text: 'x', pineId: PIVOTS, in_3: { v: usesDailyData } });
+  chart.draw = indexes => chart.receive('du', 'cs_1', { st_pivots: { st: [], ns: { d: 'lines', indexes }, t: 't1_st1' } });
+  return chart;
+}
+
+const pivotDrawings = messages => messages.filter(message => message.p[1].st_pivots).map(message => message.p[1].st_pivots.ns);
+
+withTimers('pivot lines keep their bars when older candles load', () => {
+  const chart = openWithPivots('2');
+  chart.load(minutes(DAY + 600, 4), 0);
+  chart.take();
+  chart.draw([-4, 1, 3, 9]);
+  assert.deepStrictEqual(pivotDrawings(chart.take()), [{ d: 'lines', indexes: [-2, 0, 1, 4] }]);
+  chart.receive('du', 'cs_1', chart.finer([DAY + 840], 4));
+  assert.deepStrictEqual(pivotDrawings(chart.take()), []);
+  chart.load([DAY + 240, DAY + 360, DAY + 480, DAY + 540], -4);
+  assert.deepStrictEqual(pivotDrawings(chart.take()), [{ d: '{"indexes_replace":true}', indexes: [-3, 0, 1, 4] }]);
+});
+
+withTimers('a pivot line ends on the right future bar when the day has a short last bar', () => {
+  const chart = openWithPivots('420');
+  chart.load(minutes(DAY, 6, 60), 0);
+  chart.take();
+  chart.draw([5, 6, 23, 24, 48, 55]);
+  assert.deepStrictEqual(pivotDrawings(chart.take())[0].indexes, [0, 0, 3, 4, 8, 9]);
+});
+
+withTimers('pivots that would differ on the finer candles are refused', () => {
+  for (const [resolution, usesDailyData, isRefused] of [['2', true, false], ['420', true, false], ['20', true, true], ['2', false, true]]) {
+    const chart = openWithPivots(resolution, usesDailyData);
+    chart.load(minutes(DAY, 4), 0);
+    chart.take();
+    chart.receive('study_completed', 'cs_1', 'st_pivots', 't1_st1');
+    assert.deepStrictEqual(chart.take()[0].m, isRefused ? 'study_error' : 'study_completed', resolution + ' ' + usesDailyData);
+  }
 });
 
 withTimers('volume is added up and averaged over the shown bars', () => {

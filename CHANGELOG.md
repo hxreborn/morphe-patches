@@ -1,3 +1,29 @@
+## [1.118.1-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.118.1-dev.2...v1.118.1-dev.3) (2026-12-30)
+
+### Bug Fixes
+
+* **Viber - Hide Viber Out and channel promotions:** keep contact filters ([a345f9e](https://github.com/hxreborn/morphe-patches/commit/a345f9ee046fe107885503fd9c7151863bf46b02)), closes [#1784](https://github.com/hxreborn/morphe-patches/issues/1784)
+
+## [1.118.1-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.118.1-dev.1...v1.118.1-dev.2) (2026-12-30)
+
+### Bug Fixes
+
+* **DeepSeek, DSeek:** remove Expert and Vision choices and model name label ([92e0471](https://github.com/hxreborn/morphe-patches/commit/92e0471308e37f7c8a9bac0c4a1ed2d89ecc3c61))
+* **Hypic - Hide upgrade promotions:** hide new Pro card on Me tab ([3e6846a](https://github.com/hxreborn/morphe-patches/commit/3e6846ae1e342e0ea0517fe7daf33ad8de1d3872))
+* **Hypic - Unlock premium:** show filters in countries without Pro ([b6191a1](https://github.com/hxreborn/morphe-patches/commit/b6191a137200ccd1a1d5706d567fc57d88e2a04f)), closes [#1781](https://github.com/hxreborn/morphe-patches/issues/1781)
+
+## [1.118.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.118.0...v1.118.1-dev.1) (2026-12-30)
+
+### Bug Fixes
+
+* **Shared - Patches menu:** show changelog entries as plain text ([4fc0663](https://github.com/hxreborn/morphe-patches/commit/4fc06637b2f37c83848d2962129aaae8055d71a2))
+* **Shared - Patches menu:** write out supported versions in changelog ([9bcfce6](https://github.com/hxreborn/morphe-patches/commit/9bcfce66d3a723e3a4dbbdee8487ab3725c2b7b2))
+* **TradingView - Unlock chart features:** show more indicators on 2m ([e126514](https://github.com/hxreborn/morphe-patches/commit/e126514e80ab5620f0ed0c6cd508e225786133d7))
+
+### Updated App Support
+
+* **MovieBox TV:** add support for `1.2.5.1228.03` ([09c0314](https://github.com/hxreborn/morphe-patches/commit/09c03146ceb043ebbe82f31834262e98df2f7551))
+
 ## [1.118.0](https://github.com/hxreborn/morphe-patches/compare/v1.117.0...v1.118.0) (2026-12-30)
 
 ### Bug Fixes

@@ -28,6 +28,7 @@ val unlockPremiumPatch = patch(
 
     execute {
         AccountVipCheckFingerprint.method.returnEarly(true)
+        SubscriptionsEnabledFingerprint.method.returnEarly(true)
 
         VipStateUpdateFingerprint.match().let { match ->
             val (stateWrite) = match.instructionMatches

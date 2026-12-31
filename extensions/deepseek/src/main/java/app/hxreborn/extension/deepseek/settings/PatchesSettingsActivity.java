@@ -191,8 +191,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         }
         LinearLayout replies = cards.card(SettingSection.REPLIES);
         addSwitches(cards, SwitchSetting.COPY_REPLY_AS_MARKDOWN, SwitchSetting.COPY_REPLY_REASONING,
-                SwitchSetting.MESSAGE_DETAILS, SwitchSetting.SHOW_MODEL_NAME_ON_REPLIES,
-                SwitchSetting.SAVE_CHAT_AS_MARKDOWN, SwitchSetting.CONTINUE_IN_NEW_CHAT,
+                SwitchSetting.MESSAGE_DETAILS, SwitchSetting.SAVE_CHAT_AS_MARKDOWN, SwitchSetting.CONTINUE_IN_NEW_CHAT,
                 SwitchSetting.THINKING_CODE_COPY, SwitchSetting.AUTO_CONTINUE);
         if (AppliedPatches.isApplied(AppliedPatches.BACKGROUND_REPLIES)) {
             addBackgroundRepliesRow(replies, this);
@@ -213,7 +212,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             addCustomInstructionsRow(messageBox, this, this::refreshContent);
         }
         addSwitches(cards, SwitchSetting.REMOVE_ATTACHMENT_PROMPT_SUGGESTIONS,
-                SwitchSetting.REMOVE_MODEL_SWITCH_SUGGESTIONS, SwitchSetting.SHOW_EXPERT_AND_VISION_MODELS);
+                SwitchSetting.REMOVE_MODEL_SWITCH_SUGGESTIONS);
         LinearLayout home = cards.card(SettingSection.HOME);
         LinearLayout standardGreeting = cards.addSwitch(SettingSection.HOME, SwitchSetting.STANDARD_HOME_GREETING);
         if (standardGreeting != null && AppliedPatches.isApplied(AppliedPatches.CUSTOM_GREETING)) {

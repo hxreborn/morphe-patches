@@ -47,7 +47,7 @@ public final class RepositoryCacheTest {
     private static final String SHA = "0123456789abcdef0123456789abcdef01234567";
 
     private static final List<ChangeEntry> CHANGES = Arrays.asList(new ChangeEntry(ChangeType.FIX, "Menu", "Fade", SHA),
-            new ChangeEntry(ChangeType.BUMP, null, "Pepper 8.23.01", null));
+            new ChangeEntry(ChangeType.BUMP, null, "Add support for 8.23.01", null));
 
     private final SharedPreferences preferences = RuntimeEnvironment.getApplication()
         .getSharedPreferences("repository-cache-test", Context.MODE_PRIVATE);

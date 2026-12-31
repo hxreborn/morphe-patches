@@ -90,13 +90,13 @@ public class NewChangesCollectorTest {
     }
 
     @Test
-    public void realExcerptTurnsSupportLinesIntoAppAndVersion() throws IOException {
+    public void realExcerptShowsSupportLinesAsSentences() throws IOException {
         List<ChangeEntry> changes = readExcerpt("1.93.0", "1.94.0", checkScope("Albo"));
 
         Assert.assertEquals(1, changes.size());
         Assert.assertEquals(ChangeType.BUMP, changes.get(0).type);
         Assert.assertNull(changes.get(0).scope);
-        Assert.assertEquals("Albo 1.28.2", changes.get(0).text);
+        Assert.assertEquals("Add support for 1.28.2", changes.get(0).text);
     }
 
     @Test
@@ -104,7 +104,7 @@ public class NewChangesCollectorTest {
         List<ChangeEntry> changes = readExcerpt("1.93.0", "1.94.0", checkScope("LingoDeer"));
 
         Assert.assertNull(changes.get(0).scope);
-        Assert.assertEquals("LingoDeer 2.99.426", changes.get(0).text);
+        Assert.assertEquals("Add support for 2.99.426", changes.get(0).text);
     }
 
     @Test
@@ -214,6 +214,55 @@ public class NewChangesCollectorTest {
 
         Assert.assertEquals("Menu", changes.get(0).scope);
         Assert.assertEquals("Align rows", changes.get(0).text);
+    }
+
+    @Test
+    public void realEntryWithAnIssueLinkShowsOnlyTheTextAndKeepsTheCommit() throws IOException {
+        ChangeEntry change = realChange("DeepSeek",
+                "* **DeepSeek, DSeek:** add Russian translation ([#1740](" + REPOSITORY + "/issues/1740)) ([f28b292]("
+                        + REPOSITORY + "/commit/f28b2929f2971c370af5027bfca5a0466da401b5))");
+
+        Assert.assertEquals("Add Russian translation", change.text);
+        Assert.assertEquals("f28b2929f2971c370af5027bfca5a0466da401b5", change.sha);
+    }
+
+    @Test
+    public void entryWithSeveralIssueLinksShowsOnlyTheText() throws IOException {
+        String issues = " ([#1736](" + REPOSITORY + "/issues/1736), [#1740](" + REPOSITORY + "/issues/1740)) ([#1751]("
+                + REPOSITORY + "/issues/1751))";
+
+        Assert.assertEquals("Show toast after each browse task",
+                realChange("AliExpress", entry("AliExpress - Collect daily coins",
+                        "show toast after each browse task" + issues, "dd4256b")).text);
+        Assert.assertEquals("Show toast after each browse task", realChange("AliExpress",
+                "* **AliExpress - Collect daily coins:** show toast after each browse task" + issues).text);
+    }
+
+    @Test
+    public void realEntryClosingSeveralIssuesShowsOnlyTheText() throws IOException {
+        ChangeEntry change = realChange("Proton VPN",
+                "* **Proton VPN:** remove Frosted glass ([cc7a5ff](" + REPOSITORY
+                        + "/commit/cc7a5ff7b98e1a87fd3a4665474ba99dd990c169)), closes [#713](" + REPOSITORY
+                        + "/issues/713) [#765](" + REPOSITORY + "/issues/765)");
+
+        Assert.assertEquals("Remove Frosted glass", change.text);
+        Assert.assertEquals("cc7a5ff7b98e1a87fd3a4665474ba99dd990c169", change.sha);
+    }
+
+    @Test
+    public void realSentenceWithAHashtagLinkKeepsTheHashtag() throws IOException {
+        Assert.assertEquals("Replace #tags on Receive tab",
+                realChange("LocalSend",
+                        "* **LocalSend - Show full IP addresses:** replace [#tags](" + REPOSITORY
+                                + "/issues/tags) on Receive tab ([a1f4aef](" + REPOSITORY
+                                + "/commit/a1f4aef1fa195decf2d8e445fd666f0cdb10e486))").text);
+    }
+
+    private static ChangeEntry realChange(String app, String line) throws IOException {
+        List<ChangeEntry> changes = read(changelog("## [1.2.0](x) (d)", "", "### New Features", "", line), "1.1.0",
+                "1.2.0", checkScope(app));
+        Assert.assertEquals(1, changes.size());
+        return changes.get(0);
     }
 
     @Test
