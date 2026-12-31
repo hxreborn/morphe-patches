@@ -30,13 +30,16 @@ final class PanelFinder implements ViewTreeObserver.OnWindowFocusChangeListener 
 
     private final Activity activity;
 
-    private final SubtitleSyncConfig config;
+    private final int panelId;
+
+    private final PanelListener listener;
 
     private WeakReference<View> watched = new WeakReference<>(null);
 
-    PanelFinder(Activity activity, SubtitleSyncConfig config) {
+    PanelFinder(Activity activity, int panelId, PanelListener listener) {
         this.activity = activity;
-        this.config = config;
+        this.panelId = panelId;
+        this.listener = listener;
     }
 
     @Override
@@ -45,10 +48,9 @@ final class PanelFinder implements ViewTreeObserver.OnWindowFocusChangeListener 
             return;
         }
         for (View root : WindowRoots.all()) {
-            if (root != this.watched.get() && root.findViewById(this.config.panelId) != null) {
+            if (root != this.watched.get() && root.findViewById(this.panelId) != null) {
                 this.watched = new WeakReference<>(root);
-                DelayPanel panel = new DelayPanel(this.activity, this.config, root);
-                root.getViewTreeObserver().addOnGlobalLayoutListener(panel::place);
+                this.listener.onOpened(this.activity, root);
             }
         }
     }

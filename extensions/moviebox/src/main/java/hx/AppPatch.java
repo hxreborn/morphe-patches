@@ -57,6 +57,7 @@ import hx.platform.ProcessName;
 import hx.rewrite.DashInterceptor;
 import hx.source.EpisodeLengths;
 import hx.source.MovieBoxSource;
+import hx.subtitles.SubtitleFiles;
 import hx.subtitles.SubtitleSync;
 import hx.tabs.HomeInterceptor;
 import hx.tabs.HomeTabs;
@@ -316,6 +317,7 @@ public final class AppPatch {
                 VideosAtOnceKeeper.installIfEnabled(context);
                 DebugInfo.installIfEnabled(context);
                 SubtitleSync.installIfEnabled(context);
+                SubtitleFiles.installIfEnabled(context);
                 SettingsEntry.installIfEnabled(context);
                 StoppedWorkers.cancelIfEnabled(context);
                 return true;

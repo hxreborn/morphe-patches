@@ -32,12 +32,17 @@ public final class Streams {
     }
 
     public static byte[] readAll(InputStream in) throws IOException {
+        return readAll(in, Integer.MAX_VALUE);
+    }
+
+    public static byte[] readAll(InputStream in, int maxBytes) throws IOException {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         byte[] buffer = new byte[BUFFER_BYTES];
-        int count = in.read(buffer);
-        while (count != -1) {
+        for (int count = in.read(buffer); count != -1; count = in.read(buffer)) {
             bytes.write(buffer, 0, count);
-            count = in.read(buffer);
+            if (bytes.size() > maxBytes) {
+                throw new IOException("content is larger than " + maxBytes + " bytes");
+            }
         }
         return bytes.toByteArray();
     }

@@ -141,6 +141,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             addCountryRow(cards.card(SettingSection.CONTENT));
         }
 
+        cards.addSwitch(SettingSection.SUBTITLES, MenuSwitch.OPEN_SUBTITLE_FILES);
+
         if (DebugInfo.isInstalled()) {
             this.rows.actionRow(cards.card(SettingSection.SUPPORT), DEBUG_KEY, DEBUG_ICON, DebugReport.LABEL,
                     DEBUG_INFO_DESCRIPTION, () -> DebugReport.copyAndShare(this.activity));

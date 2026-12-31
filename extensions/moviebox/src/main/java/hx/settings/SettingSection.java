@@ -27,6 +27,8 @@ enum SettingSection implements SettingsSection {
 
     PATCHES("Patches", "Tabs, Home items and downloads", "hx_moviebox_ic_tune"),
     CONTENT("Content", "Country for titles and dubs", "hx_moviebox_ic_language"),
+    SUBTITLES("Subtitles", "Own files", "hx_moviebox_ic_subtitles"),
+
     SUPPORT("Support", "Debug info to share", "hx_moviebox_ic_debug");
 
     private final SectionInfo info;
