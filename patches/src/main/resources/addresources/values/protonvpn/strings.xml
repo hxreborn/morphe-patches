@@ -35,5 +35,6 @@
   <string name="hx_protonvpn_sort_latency_vpn_on">Latency: turn off VPN first</string>
   <string name="hx_protonvpn_latency">%1$d ms</string>
   <string name="hx_protonvpn_latency_measuring">… ms</string>
+  <string name="hx_protonvpn_load">Load %1$d%%</string>
   <string name="hx_protonvpn_latency_no_answer">No answer</string>
 </resources>

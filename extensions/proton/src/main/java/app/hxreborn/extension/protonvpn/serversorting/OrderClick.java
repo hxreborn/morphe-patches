@@ -26,15 +26,15 @@ import app.hxreborn.extension.shared.proxy.ProxyHandler;
 
 final class OrderClick extends ProxyHandler {
 
-    private final boolean byLatency;
+    private final SortOrder order;
 
-    OrderClick(boolean byLatency) {
-        this.byLatency = byLatency;
+    OrderClick(SortOrder order) {
+        this.order = order;
     }
 
     @Override
     protected Object handle(Method method, Object[] args) {
-        ServerSortingSettings.setByLatency(this.byLatency);
+        ServerSortingSettings.setOrder(this.order);
         return null;
     }
 

@@ -80,8 +80,26 @@ final class LatencyMeasurements {
         return requestedAt == null || SystemClock.elapsedRealtimeNanos() - requestedAt >= FRESH_NS;
     }
 
+    void request(List<String> addresses, int limit) {
+        for (String address : addresses) {
+            if (pending() >= limit) {
+                return;
+            }
+            request(address);
+        }
+    }
+
+    boolean hasRequestsLeft(List<String> addresses) {
+        for (String address : addresses) {
+            if (isRequestable(address)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     void request(String address) {
-        if (isDue(address) && isMeasurable(address)) {
+        if (isRequestable(address)) {
             final Long requestedAt = SystemClock.elapsedRealtimeNanos();
             this.latencies.remove(address);
             this.requests.put(address, requestedAt);
@@ -98,8 +116,8 @@ final class LatencyMeasurements {
         return new HashMap<>(this.latencies);
     }
 
-    boolean isFinished() {
-        return this.latencies.keySet().containsAll(this.requests.keySet());
+    int pending() {
+        return this.requests.size() - this.latencies.size();
     }
 
     void stop() {
@@ -124,6 +142,10 @@ final class LatencyMeasurements {
             this.latencies.put(address, fastest);
         }
         this.onResult.run();
+    }
+
+    private boolean isRequestable(String address) {
+        return isDue(address) && isMeasurable(address);
     }
 
     private boolean isCurrent(String address, Long requestedAt) {

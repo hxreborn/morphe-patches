@@ -29,15 +29,22 @@ final class RowOrder implements Comparator<Object> {
 
     private static final long FIRST_UPDATE_MS = 1_000L;
 
+    private SortOrder order;
+
     private Map<String, Integer> latencies;
 
     private long firstUpdateAt;
 
     boolean isStarted() {
-        return this.latencies != null;
+        return this.order != null;
     }
 
-    void start(Map<String, Integer> latencies) {
+    boolean isByLatency() {
+        return this.order == SortOrder.LATENCY;
+    }
+
+    void start(SortOrder order, Map<String, Integer> latencies) {
+        this.order = order;
         this.latencies = latencies;
         this.firstUpdateAt = SystemClock.elapsedRealtime() + FIRST_UPDATE_MS;
     }
@@ -52,7 +59,7 @@ final class RowOrder implements Comparator<Object> {
     }
 
     void reset() {
-        this.latencies = null;
+        this.order = null;
     }
 
     @Override
@@ -64,6 +71,9 @@ final class RowOrder implements Comparator<Object> {
         final Object server = HostServers.listedServer(row);
         if (server == null || !HostServers.isOnline(server)) {
             return Integer.MAX_VALUE;
+        }
+        if (this.order == SortOrder.LOAD) {
+            return Math.round(HostServers.load(server));
         }
         final Integer latencyMs = this.latencies.get(HostServers.entryAddress(server));
         return (latencyMs != null && latencyMs > 0) ? latencyMs : Integer.MAX_VALUE - 1;

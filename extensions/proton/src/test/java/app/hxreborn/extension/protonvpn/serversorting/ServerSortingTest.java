@@ -27,7 +27,9 @@ import static org.junit.Assert.assertTrue;
 
 import java.time.Duration;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -67,23 +69,35 @@ import app.hxreborn.extension.proton.PatchedBuild;
 @Config(shadows = { PatchedHostServers.class })
 public final class ServerSortingTest {
 
+    private static final int SHEET = 0;
+
+    private static final int PAGE = 0x4;
+
     private static final int OTHER_APP_UID = 12_345;
 
     private static final String HEADER = "Servers (4)";
 
-    private static final ListedServer SLOW = new ListedServer("slow", "192.0.2.1");
+    private static final ListedServer SLOW = ListedServer.server("slow", "192.0.2.1", 30);
 
-    private static final ListedServer FAST = new ListedServer("fast", "192.0.2.2");
+    private static final ListedServer FAST = ListedServer.server("fast", "192.0.2.2", 40);
 
-    private static final ListedServer SILENT = new ListedServer("silent", "192.0.2.3");
+    private static final ListedServer SILENT = ListedServer.server("silent", "192.0.2.3", 20);
 
-    private static final ListedServer OFFLINE = new ListedServer("offline", null);
+    private static final ListedServer OFFLINE = ListedServer.server("offline", null, 10);
 
     private static final List<Object> HOST_ITEMS = Arrays.asList(HEADER, OFFLINE, SILENT, SLOW, FAST);
 
     private static final List<Object> BY_LOAD = Arrays.asList(HEADER, SILENT, SLOW, FAST, OFFLINE);
 
     private static final List<Object> BY_LATENCY = Arrays.asList(HEADER, FAST, SLOW, SILENT, OFFLINE);
+
+    private static final ListedServer AUSTRIA = ListedServer.country("Austria", "192.0.2.4", 70);
+
+    private static final ListedServer BELGIUM = ListedServer.country("Belgium", "192.0.2.5", 20);
+
+    private static final ListedServer CHILE = ListedServer.country("Chile", null, 10);
+
+    private static final List<Object> COUNTRIES = Arrays.asList("Countries (3)", "Banner", AUSTRIA, CHILE, BELGIUM);
 
     private final Queue<Runnable> queuedMeasurements = new ArrayDeque<>();
 
@@ -100,8 +114,10 @@ public final class ServerSortingTest {
         this.latencies.put(SLOW.address, 80);
         this.latencies.put(FAST.address, 12);
         this.latencies.put(SILENT.address, LatencyProbe.NO_ANSWER);
+        this.latencies.put(AUSTRIA.address, 25);
+        this.latencies.put(BELGIUM.address, 90);
         ServerSorting.setProbe(this.latencies::get, this.queuedMeasurements::add);
-        ServerSorting.onListChanged();
+        ServerSorting.onSheetChanged();
     }
 
     @After
@@ -117,7 +133,7 @@ public final class ServerSortingTest {
 
     @Test
     public void latencyOrderPutsTheFastestFirstAndUnansweredLast() {
-        ServerSortingSettings.setByLatency(true);
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
         shownItems();
 
         finishMeasurements();
@@ -128,7 +144,7 @@ public final class ServerSortingTest {
 
     @Test
     public void firstResultsMoveUpBeforeTheRestIsMeasured() {
-        ServerSortingSettings.setByLatency(true);
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
         shownItems();
 
         ShadowSystemClock.advanceBy(Duration.ofSeconds(1));
@@ -141,7 +157,7 @@ public final class ServerSortingTest {
 
     @Test
     public void rowsStayInPlaceDuringAScroll() {
-        ServerSortingSettings.setByLatency(true);
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
         shownItems();
         this.scrolling.set(true);
         finishMeasurements();
@@ -156,10 +172,10 @@ public final class ServerSortingTest {
 
     @Test
     public void closedListStopsItsMeasurements() {
-        ServerSortingSettings.setByLatency(true);
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
         shownItems();
 
-        ServerSorting.onListChanged();
+        ServerSorting.onSheetChanged();
         this.latencies.clear();
         finishMeasurements();
 
@@ -168,11 +184,11 @@ public final class ServerSortingTest {
 
     @Test
     public void reopenedListStartsWithTheMeasuredOrder() {
-        ServerSortingSettings.setByLatency(true);
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
         shownItems();
         finishMeasurements();
 
-        ServerSorting.onListChanged();
+        ServerSorting.onSheetChanged();
 
         assertEquals(BY_LATENCY, shownItems());
         assertTrue(this.queuedMeasurements.isEmpty());
@@ -180,7 +196,7 @@ public final class ServerSortingTest {
 
     @Test
     public void lockdownKeepsServersUnmeasured() {
-        ServerSortingSettings.setByLatency(true);
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
         Settings.Secure.putInt(this.context.getContentResolver(), NetworkPath.LOCKDOWN_SETTING, 1);
 
         assertEquals(BY_LOAD, shownItems());
@@ -190,7 +206,7 @@ public final class ServerSortingTest {
 
     @Test
     public void ownVpnKeepsServersUnmeasured() {
-        ServerSortingSettings.setByLatency(true);
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
         startVpn(Process.myUid(), "198.51.100.0/24");
 
         assertEquals(BY_LOAD, shownItems());
@@ -200,7 +216,7 @@ public final class ServerSortingTest {
 
     @Test
     public void otherVpnThatCarriesTheServersKeepsThemUnmeasured() {
-        ServerSortingSettings.setByLatency(true);
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
         startVpn(OTHER_APP_UID, "0.0.0.0/0");
 
         assertEquals(BY_LOAD, shownItems());
@@ -228,15 +244,15 @@ public final class ServerSortingTest {
 
     @Test
     public void listWithoutServersStaysUntouched() {
-        ServerSortingSettings.setByLatency(true);
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
         final List<Object> cities = Arrays.asList("Cities (2)", "Oslo", "Bergen");
 
-        assertSame(cities, ServerSorting.sortedItems(cities, this.scrolling));
+        assertSame(cities, ServerSorting.sortedItems(cities, this.scrolling, SHEET));
     }
 
     @Test
     public void switchedOffKeepsTheHostListAndCaption() {
-        ServerSortingSettings.setByLatency(true);
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
         ServerSortingSettings.setEnabled(false);
 
         assertSame(HOST_ITEMS, shownItems());
@@ -263,12 +279,82 @@ public final class ServerSortingTest {
 
     @Test
     public void serversOnOneAddressAreMeasuredOnce() {
-        ServerSortingSettings.setByLatency(true);
-        final ListedServer neighbour = new ListedServer("neighbour", FAST.address);
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
+        final ListedServer neighbour = ListedServer.server("neighbour", FAST.address, 50);
 
-        ServerSorting.sortedItems(Arrays.asList(HEADER, FAST, neighbour), this.scrolling);
+        ServerSorting.sortedItems(Arrays.asList(HEADER, FAST, neighbour), this.scrolling, SHEET);
 
         assertEquals(1, this.queuedMeasurements.size());
+    }
+
+    @Test
+    public void countriesKeepTheHostOrderUntilAnOrderIsChosen() {
+        assertSame(COUNTRIES, shownCountries());
+        assertTrue(this.queuedMeasurements.isEmpty());
+    }
+
+    @Test
+    public void countriesSortByLoad() {
+        ServerSortingSettings.setOrder(SortOrder.LOAD);
+
+        assertEquals(Arrays.asList("Countries (3)", "Banner", BELGIUM, AUSTRIA, CHILE), shownCountries());
+    }
+
+    @Test
+    public void countriesSortByLatency() {
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
+        shownCountries();
+
+        finishMeasurements();
+        showGroupedResults();
+
+        assertEquals(Arrays.asList("Countries (3)", "Banner", AUSTRIA, BELGIUM, CHILE), shownCountries());
+    }
+
+    @Test
+    public void otherFilterSortsByTheLatenciesKnownByThen() {
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
+        shownCountries();
+        ServerSorting.caption(FAST, null);
+        ServerSorting.caption(SLOW, null);
+        finishMeasurements();
+        final List<Object> filtered = Arrays.asList("Countries (2)", SLOW, FAST);
+
+        assertEquals(Arrays.asList("Countries (2)", FAST, SLOW),
+                ServerSorting.sortedItems(filtered, this.scrolling, PAGE));
+    }
+
+    @Test
+    public void countryCaptionShowsLatencyAndLoad() {
+        assertEquals("Load 70%, … ms", ServerSorting.caption(AUSTRIA, null));
+        finishMeasurements();
+
+        assertEquals("Load 70%, 25 ms", ServerSorting.caption(AUSTRIA, null));
+        assertNull(ServerSorting.caption(CHILE, null));
+    }
+
+    @Test
+    public void countryCaptionKeepsTheLoadWhileTheVpnIsOn() {
+        startVpn(Process.myUid(), "0.0.0.0/0");
+
+        assertEquals("Load 70%", ServerSorting.caption(AUSTRIA, null));
+    }
+
+    @Test
+    public void countriesAreMeasuredInSmallGroups() {
+        ServerSortingSettings.setOrder(SortOrder.LATENCY);
+        final List<Object> countries = new ArrayList<>(Collections.singletonList("Countries (40)"));
+        for (int host = 1; host <= 40; host++) {
+            countries.add(ListedServer.country("country " + host, "198.51.100." + host, 50));
+        }
+
+        ServerSorting.sortedItems(countries, this.scrolling, PAGE);
+
+        assertEquals(12, this.queuedMeasurements.size());
+    }
+
+    private List<?> shownCountries() {
+        return ServerSorting.sortedItems(COUNTRIES, this.scrolling, PAGE);
     }
 
     private void startVpn(int ownerUid, String destination) {
@@ -292,7 +378,7 @@ public final class ServerSortingTest {
     }
 
     private List<?> shownItems() {
-        return ServerSorting.sortedItems(HOST_ITEMS, this.scrolling);
+        return ServerSorting.sortedItems(HOST_ITEMS, this.scrolling, SHEET);
     }
 
     private void finishMeasurements() {

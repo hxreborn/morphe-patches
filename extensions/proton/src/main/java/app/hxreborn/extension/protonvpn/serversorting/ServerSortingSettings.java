@@ -26,7 +26,7 @@ final class ServerSortingSettings {
 
     static final String KEY = "vpn_sort_servers";
 
-    static final String BY_LATENCY_KEY = "vpn_sort_servers_by_latency";
+    static final String ORDER_KEY = "vpn_server_order";
 
     private ServerSortingSettings() {
 
@@ -41,12 +41,12 @@ final class ServerSortingSettings {
         ServerSorting.restart();
     }
 
-    static boolean isByLatency() {
-        return PatchSettings.isEnabled(BY_LATENCY_KEY, false);
+    static SortOrder order() {
+        return SortOrder.valueOf(PatchSettings.getString(ORDER_KEY, SortOrder.HOST.name()));
     }
 
-    static void setByLatency(boolean byLatency) {
-        PatchSettings.setEnabled(BY_LATENCY_KEY, byLatency);
+    static void setOrder(SortOrder order) {
+        PatchSettings.setString(ORDER_KEY, order.name());
         ServerSorting.restart();
     }
 

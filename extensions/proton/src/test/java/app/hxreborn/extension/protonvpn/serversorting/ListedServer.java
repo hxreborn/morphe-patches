@@ -26,9 +26,23 @@ final class ListedServer {
 
     final String address;
 
-    ListedServer(String name, String address) {
+    final float load;
+
+    final boolean isServerRow;
+
+    private ListedServer(String name, String address, float load, boolean isServerRow) {
         this.name = name;
         this.address = address;
+        this.load = load;
+        this.isServerRow = isServerRow;
+    }
+
+    static ListedServer server(String name, String address, float load) {
+        return new ListedServer(name, address, load, true);
+    }
+
+    static ListedServer country(String name, String address, float load) {
+        return new ListedServer(name, address, load, false);
     }
 
     @Override

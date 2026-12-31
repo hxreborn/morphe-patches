@@ -20,7 +20,6 @@
  */
 package app.hxreborn.extension.protonvpn.serversorting;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Executor;
 
@@ -37,19 +36,21 @@ public final class ServerSorting {
 
     private static final long RESULT_GROUP_MS = 300L;
 
+    private static final int PAGE_REQUESTS = 12;
+
+    private static final int OMITTED_SCROLL_STATE = 0x4;
+
     private static final Handler MAIN_THREAD = new Handler(Looper.getMainLooper());
 
     private static final Runnable SHOW_RESULTS = ServerSorting::showResults;
 
-    private static final RedrawSignal LIST = new RedrawSignal();
-
     private static final RedrawSignal CAPTIONS = new RedrawSignal();
 
-    private static final RowOrder ROW_ORDER = new RowOrder();
+    private static final OpenList PAGE = new OpenList(PAGE_REQUESTS);
+
+    private static final OpenList SHEET = new OpenList(Integer.MAX_VALUE);
 
     private static LatencyMeasurements measurements;
-
-    private static ServerList openList = ServerList.CLOSED;
 
     static {
         setProbe(new ServerConnection(), ServerConnection.threads());
@@ -64,49 +65,42 @@ public final class ServerSorting {
         measurements = new LatencyMeasurements(probe, executor, () -> MAIN_THREAD.post(ServerSorting::groupResults));
     }
 
-    public static void onListChanged() {
-        openList = ServerList.CLOSED;
+    public static void onSheetChanged() {
+        SHEET.reset();
         measurements.stop();
-        ROW_ORDER.reset();
-        MAIN_THREAD.removeCallbacks(SHOW_RESULTS);
+        PAGE.redraw();
+        CAPTIONS.redraw();
     }
 
-    public static List<?> sortedItems(List<?> items, Object scrollState) {
-        LIST.observe();
-        openList = ServerSortingSettings.isEnabled() ? ServerList.of(items, scrollState) : ServerList.CLOSED;
-        if (openList == ServerList.CLOSED) {
-            return items;
-        }
-        final boolean byLatency = ServerSortingSettings.isByLatency();
-        measurements.useCurrentNetwork(Utils.getContext());
-        if (byLatency) {
-            for (String address : openList.addresses()) {
-                measurements.request(address);
-            }
-        }
-        if (!ROW_ORDER.isStarted()) {
-            ROW_ORDER.start(byLatency ? measurements.results() : Collections.emptyMap());
-        }
-        return openList.sorted(ROW_ORDER);
+    public static List<?> sortedItems(List<?> items, Object scrollState, int omittedParameters) {
+        final OpenList list = ((omittedParameters & OMITTED_SCROLL_STATE) != 0) ? PAGE : SHEET;
+        return list.sorted(items, scrollState, measurements);
     }
 
     public static void addSortButtons(Object header, Object composer) {
-        LIST.observe();
-        if (openList.isBelow(header)) {
-            measurements.useCurrentNetwork(Utils.getContext());
-            SortButtons.show(Utils.getContext(), measurements.isAnyAvailable(openList.addresses()),
-                    !openList.startsWithHeader(), composer);
+        if (!SHEET.addSortButtons(header, composer, measurements)) {
+            PAGE.addSortButtons(header, composer, measurements);
         }
     }
 
     public static String caption(Object rowItem, String original) {
         CAPTIONS.observe();
         final Object server = HostServers.server(rowItem);
-        final String address = (server != null) ? HostServers.entryAddress(server) : null;
-        if (address == null || original != null || !ServerSortingSettings.isEnabled()) {
+        if (server == null || original != null || !HostServers.isOnline(server) || !ServerSortingSettings.isEnabled()) {
             return original;
         }
         final Context context = Utils.getContext();
+        final String address = HostServers.entryAddress(server);
+        final String latency = (address != null) ? latency(address, context) : null;
+        if (HostServers.isServerRow(rowItem)) {
+            return latency;
+        }
+        final String load = MenuStrings.text(context, "hx_protonvpn_load", "Load %1$d%%",
+                Math.round(HostServers.load(server)));
+        return (latency != null) ? load + ", " + latency : load;
+    }
+
+    private static String latency(String address, Context context) {
         if (measurements.isDue(address)) {
             measurements.useCurrentNetwork(context);
             measurements.request(address);
@@ -123,8 +117,10 @@ public final class ServerSorting {
     static void restart() {
         measurements.stop();
         measurements.useCurrentNetwork(Utils.getContext());
-        ROW_ORDER.reset();
-        LIST.redraw();
+        SHEET.reset();
+        PAGE.reset();
+        SHEET.redraw();
+        PAGE.redraw();
         CAPTIONS.redraw();
     }
 
@@ -135,16 +131,10 @@ public final class ServerSorting {
 
     private static void showResults() {
         CAPTIONS.redraw();
-        if (!ServerSortingSettings.isByLatency() || !ROW_ORDER.isStarted()
-                || !(measurements.isFinished() || ROW_ORDER.isFirstUpdateDue())) {
-            return;
-        }
-        if (openList.isScrolling()) {
+        final boolean sheetShown = SHEET.showResults(measurements);
+        if (!PAGE.showResults(measurements) || !sheetShown) {
             groupResults();
-            return;
         }
-        ROW_ORDER.update(measurements.results());
-        LIST.redraw();
     }
 
 }

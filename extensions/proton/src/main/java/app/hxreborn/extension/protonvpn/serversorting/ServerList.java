@@ -44,18 +44,23 @@ final class ServerList {
     static ServerList of(List<?> items, Object scrollState) {
         for (int index = 1; index < items.size(); index++) {
             if (HostServers.listedServer(items.get(index)) != null) {
-                return new ServerList(scrollState, items, index);
+                return HostServers.isSearchResult(HostServers.rowItem(items.get(index))) ? CLOSED
+                        : new ServerList(scrollState, items, index);
             }
         }
         return CLOSED;
     }
 
     boolean isBelow(Object header) {
-        return this.firstServer > 0 && this.items.get(this.firstServer - 1) == header;
+        return this.items.subList(0, this.firstServer).contains(header);
     }
 
-    boolean startsWithHeader() {
-        return this.firstServer == 1;
+    boolean startsWith(Object header) {
+        return this.items.get(0) == header;
+    }
+
+    boolean hasServerRows() {
+        return HostServers.isServerRow(HostServers.rowItem(this.items.get(this.firstServer)));
     }
 
     boolean isScrolling() {

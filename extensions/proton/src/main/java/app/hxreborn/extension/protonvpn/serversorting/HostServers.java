@@ -23,10 +23,25 @@ package app.hxreborn.extension.protonvpn.serversorting;
 import java.util.Collections;
 import java.util.List;
 
-final class HostServers {
+@SuppressWarnings("unused")
+public final class HostServers {
 
     private HostServers() {
 
+    }
+
+    public static Object bestScored(List<?> servers) {
+        Object best = null;
+        for (Object server : servers) {
+            if (best == null || isPreferred(server, best)) {
+                best = server;
+            }
+        }
+        return best;
+    }
+
+    private static boolean isPreferred(Object server, Object other) {
+        return (isOnline(server) == isOnline(other)) ? score(server) < score(other) : isOnline(server);
     }
 
     static String entryAddress(Object server) {
@@ -62,6 +77,22 @@ final class HostServers {
 
     static Object server(Object rowItem) {
         return null;
+    }
+
+    static boolean isServerRow(Object rowItem) {
+        return false;
+    }
+
+    static boolean isSearchResult(Object rowItem) {
+        return false;
+    }
+
+    static double score(Object server) {
+        return 0;
+    }
+
+    static float load(Object server) {
+        return 0;
     }
 
     static boolean isOnline(Object server) {

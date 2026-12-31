@@ -23,6 +23,8 @@ import app.morphe.patches.protonvpn.misc.restrictions.SERVER
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
+private const val LIST_GROUP_KEY = -0x5d81bc5d
+
 internal object ServerItemToStringFingerprint : ToStringFingerprint("Server(countryId=")
 
 internal object HeaderToStringFingerprint : ToStringFingerprint("Header(labelRes=")
@@ -31,6 +33,9 @@ internal object FilterButtonToStringFingerprint : ToStringFingerprint("FilterBut
 
 internal val serverItemType
     get() = ServerItemToStringFingerprint.originalClassDef.type
+
+internal val searchMatchType
+    get() = serverItemFingerprint().originalMethod.parameterTypes.last().toString()
 
 private val headerType
     get() = HeaderToStringFingerprint.originalClassDef.type
@@ -42,6 +47,24 @@ internal fun serverItemFingerprint() = Fingerprint(
         newInstance(serverItemType),
         opcode(Opcode.RETURN_OBJECT),
     ),
+)
+
+internal fun countryItemFingerprint() = Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    parameters = listOf("Ljava/util/List;", "Ljava/lang/String;", "Ljava/lang/String;", searchMatchType),
+    returnType = "L",
+)
+
+internal fun cityItemFingerprint() = Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    parameters = listOf(
+        "Lcom/protonvpn/android/redesign/countries/TranslationsData;",
+        "Z",
+        "Ljava/lang/String;",
+        "Ljava/util/List;",
+        searchMatchType,
+    ),
+    returnType = "L",
 )
 
 internal fun headerRowFingerprint() = Fingerprint(
@@ -71,6 +94,18 @@ internal object ServerGroupItemsListFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("L", "Ljava/util/List;", "L", "L", "L", "L", "L", "F", "L", "I", "I"),
+    filters = listOf(
+        opcode(Opcode.MOVE_OBJECT_FROM16),
+        literal(LIST_GROUP_KEY),
+        opcode(Opcode.MOVE_OBJECT),
+        opcode(Opcode.MOVE, MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = emptyList(),
+            returnType = "V",
+            location = MatchAfterImmediately(),
+        ),
+    ),
 )
 
 internal fun rowCaptionFingerprint() = Fingerprint(

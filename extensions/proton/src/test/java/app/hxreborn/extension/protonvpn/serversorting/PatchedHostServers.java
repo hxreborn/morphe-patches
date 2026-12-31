@@ -40,6 +40,16 @@ public final class PatchedHostServers {
     }
 
     @Implementation
+    protected static float load(Object server) {
+        return ((ListedServer) server).load;
+    }
+
+    @Implementation
+    protected static boolean isServerRow(Object rowItem) {
+        return ((ListedServer) rowItem).isServerRow;
+    }
+
+    @Implementation
     protected static boolean isScrolling(Object scrollState) {
         return ((AtomicBoolean) scrollState).get();
     }

@@ -3,6 +3,7 @@ app/hxreborn/extension/protonvpn/serversorting/LatencyMeasurements
 app/hxreborn/extension/protonvpn/serversorting/LatencyProbe
 app/hxreborn/extension/protonvpn/serversorting/NetworkPath
 app/hxreborn/extension/protonvpn/serversorting/NetworkPathCallback
+app/hxreborn/extension/protonvpn/serversorting/OpenList
 app/hxreborn/extension/protonvpn/serversorting/OrderClick
 app/hxreborn/extension/protonvpn/serversorting/RedrawSignal
 app/hxreborn/extension/protonvpn/serversorting/RowOrder
@@ -12,3 +13,4 @@ app/hxreborn/extension/protonvpn/serversorting/ServerSorting
 app/hxreborn/extension/protonvpn/serversorting/ServerSortingRow
 app/hxreborn/extension/protonvpn/serversorting/ServerSortingSettings
 app/hxreborn/extension/protonvpn/serversorting/SortButtons
+app/hxreborn/extension/protonvpn/serversorting/SortOrder

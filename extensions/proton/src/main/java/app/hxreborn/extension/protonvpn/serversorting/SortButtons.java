@@ -38,20 +38,21 @@ final class SortButtons {
 
     }
 
-    static void show(Context context, boolean latencyAvailable, boolean belowInfoCard, Object composer) {
+    static void show(Context context, SortOrder shown, boolean latencyAvailable, boolean belowInfoCard,
+            Object composer) {
         final String latencyLabel = latencyAvailable ? "hx_protonvpn_sort_lowest_latency"
                 : "hx_protonvpn_sort_latency_vpn_on";
-        final boolean byLatency = latencyAvailable && ServerSortingSettings.isByLatency();
-        showRow(Arrays.asList(button(context, "hx_protonvpn_sort_lowest_load", false, !byLatency, false),
-                button(context, latencyLabel, true, byLatency, !latencyAvailable)),
+        showRow(Arrays.asList(button(context, "hx_protonvpn_sort_lowest_load", SortOrder.LOAD, shown, false),
+                button(context, latencyLabel, SortOrder.LATENCY, shown, !latencyAvailable)),
                 belowInfoCard ? PADDING_BELOW_INFO_CARD_DP : 0f, composer);
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    private static Object button(Context context, String label, boolean byLatency, boolean selected, boolean dimmed) {
+    private static Object button(Context context, String label, SortOrder order, SortOrder shown, boolean dimmed) {
+        final boolean selected = order == shown;
         final Object filter = Enum.valueOf((Class) filterType(), UNFILTERED);
         final Object onClick = Proxy.newProxyInstance(SortButtons.class.getClassLoader(),
-                new Class<?>[] { clickType() }, new OrderClick(byLatency));
+                new Class<?>[] { clickType() }, new OrderClick(selected ? SortOrder.HOST : order));
         final int labelId = ResourceUtils.getIdentifier(context, ResourceType.STRING, label);
         return filterButton(filter, labelId, selected, dimmed, onClick);
     }
