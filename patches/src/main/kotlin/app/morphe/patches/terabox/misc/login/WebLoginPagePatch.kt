@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getReference
@@ -28,6 +29,8 @@ import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
 import app.morphe.patches.shared.misc.extension.teraboxFixGoogleLoginExtensionPatch
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/login/GoogleLoginChromeClient;"
+
+private const val WEB_LOGIN_PAGE_MODE = 0
 
 private const val LOADING_INDICATOR_SIZE = "64.0dp"
 
@@ -57,6 +60,9 @@ internal val webLoginPagePatch = patch {
 
     execute {
         NativeAccountPageFingerprint.method.returnEarly(false)
+        if (packageMetadata.versionName != "4.31.0") {
+            LoginPageModeFingerprint.method.returnEarly(WEB_LOGIN_PAGE_MODE)
+        }
         mutableClassDefBy(EXTENSION_CLASS).replaceResourceIdStubs(
             ResourceType.ID,
             mapOf("backButtonId" to "left_button"),

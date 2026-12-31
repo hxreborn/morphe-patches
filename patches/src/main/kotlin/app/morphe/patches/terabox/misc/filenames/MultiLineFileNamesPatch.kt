@@ -13,6 +13,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.PublicXmlManager
@@ -23,10 +24,12 @@ import app.morphe.patches.shared.misc.smali.replaceArrayStub
 import app.morphe.patches.terabox.misc.settings.markPatchApplied
 import app.morphe.patches.terabox.misc.settings.patchesSettingsPatch
 import app.morphe.util.findElementByAttributeValueOrThrow
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/files/MultiLineFileNames;"
+private const val CONSTRAINT_LAYOUT = "Landroidx/constraintlayout/widget/ConstraintLayout;"
 private const val FILE_NAME_LINES = "3"
 private const val FIXED_HEIGHT_ROW_LAYOUT = "layout_file_item_linear"
 private const val LIST_ITEM_FACTORIES = 2
@@ -71,6 +74,9 @@ val multiLineFileNamesPatch: Patch = patch(
         }
         ROW_ADAPTERS.forEach { rowInflateFingerprint(it).match().chooseRowLayout() }
         ListItemInflateFingerprint.matchAll(LIST_ITEM_FACTORIES..LIST_ITEM_FACTORIES).forEach { it.chooseRowLayout() }
+        if (packageMetadata.versionName != "4.31.0") {
+            FilesRowHeightFingerprint.match().growWithFileName()
+        }
 
         GROWING_ROW_LAYOUTS.forEach { layout ->
             document("res/layout/${multiLine(layout)}.xml").use { it.elementWithId("text1").wrapFileName() }
@@ -111,6 +117,20 @@ private fun Match.chooseRowLayout() {
         """
             invoke-static { v$layout }, $EXTENSION_CLASS->rowLayout(I)I
             move-result v$layout
+        """,
+    )
+}
+
+private fun Match.growWithFileName() {
+    val setHeight = instructionMatches.last()
+    val height = setHeight.getInstruction<TwoRegisterInstruction>().registerA
+    method.addInstructions(
+        setHeight.index,
+        """
+            check-cast p1, $CONSTRAINT_LAYOUT
+            invoke-virtual { p1, v$height }, $CONSTRAINT_LAYOUT->setMinHeight(I)V
+            invoke-static { v$height }, $EXTENSION_CLASS->rowHeight(I)I
+            move-result v$height
         """,
     )
 }

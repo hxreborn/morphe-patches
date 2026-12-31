@@ -22,6 +22,7 @@ package app.hxreborn.extension.terabox.files;
 
 import android.content.Context;
 import android.text.TextUtils;
+import android.view.ViewGroup;
 import android.widget.TextView;
 import app.morphe.extension.shared.Utils;
 
@@ -56,6 +57,8 @@ public final class MultiLineFileNamesTest {
 
     private static final int WRAPPED_LINES = 3;
 
+    private static final int STOCK_ROW_HEIGHT = 180;
+
     @Before
     public void setContext() {
         Utils.setContext(RuntimeEnvironment.getApplication());
@@ -87,6 +90,14 @@ public final class MultiLineFileNamesTest {
 
         Assert.assertEquals(SEARCH_ROW, MultiLineFileNames.rowLayout(SEARCH_ROW));
         Assert.assertEquals(FILES_ROW, MultiLineFileNames.rowLayout(FILES_ROW));
+    }
+
+    @Test
+    public void rowsGrowWithTheNameOnlyWhenEnabled() {
+        Assert.assertEquals(ViewGroup.LayoutParams.WRAP_CONTENT, MultiLineFileNames.rowHeight(STOCK_ROW_HEIGHT));
+
+        PatchSettings.setEnabled(AppliedPatches.MULTI_LINE_FILE_NAMES, false);
+        Assert.assertEquals(STOCK_ROW_HEIGHT, MultiLineFileNames.rowHeight(STOCK_ROW_HEIGHT));
     }
 
     @Test

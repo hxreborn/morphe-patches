@@ -18,6 +18,14 @@ internal object NativeAccountPageFingerprint : Fingerprint(
     strings = listOf("na_native_account_switch"),
 )
 
+internal object LoginPageModeFingerprint : Fingerprint(
+    definingClass = "Lcom/dubox/drive/login/sdk/TeraLoginSdkSupport;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "I",
+    parameters = emptyList(),
+    strings = listOf("na_passport_sdk_login_home_mode"),
+)
+
 internal object OfflinePackageManifestFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Lcom/dubox/drive/login/model/OfflinePkgManifestItem;",
