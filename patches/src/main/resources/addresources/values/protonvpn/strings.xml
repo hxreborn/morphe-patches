@@ -34,6 +34,10 @@
   <string name="hx_protonvpn_title_load">Load</string>
   <string name="hx_protonvpn_sort">Sort</string>
   <string name="hx_protonvpn_sort_latency_unavailable">Latency needs a connection without VPN</string>
+  <string name="hx_protonvpn_tag_best_scored">Proton\'s pick</string>
+  <string name="hx_protonvpn_tag_streaming">Streaming</string>
+  <string name="hx_protonvpn_tag_ipv4">IPv4</string>
+  <string name="hx_protonvpn_tag_ipv6">IPv6</string>
   <string name="hx_protonvpn_latency">%1$d ms</string>
   <string name="hx_protonvpn_latency_measuring">… ms</string>
   <string name="hx_protonvpn_latency_unknown">–</string>

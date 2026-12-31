@@ -94,6 +94,10 @@ final class OpenList {
         return !held;
     }
 
+    boolean isBestScored(Object server) {
+        return this.rows.isBestScored(server);
+    }
+
     void redraw() {
         this.redraw.redraw();
     }

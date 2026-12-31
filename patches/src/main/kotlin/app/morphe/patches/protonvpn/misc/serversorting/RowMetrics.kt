@@ -40,6 +40,7 @@ private const val LATENCY_TEXT = "$ROW_METRICS->latencyText(I)I"
 private const val COMPOSER_PARAMETER = 3
 private const val SIGNAL_ICONS = 5
 private const val WIDEST_LATENCY_MS = 999
+private const val TAG_RADIUS_DP = 8f
 private const val CLICKABLE_DEFAULTS = 0xd
 private const val OVERFLOW_ELLIPSIS = 2
 private const val TEXT_DEFAULTS = 0x1aff8
@@ -125,6 +126,17 @@ private fun Match.copyLoad(
     }
 }
 
+private fun Match.copyFeaturesAndLoadAsTagRow(startGroup: String, endGroup: String): String {
+    val (features, _, _, loadCall) = instructionMatches.drop(2)
+    return copyComposable("hxTagRow", startGroup, endGroup) {
+        replaceInstruction(
+            loadCall.index,
+            "invoke-static { p0, p$COMPOSER_PARAMETER }, $SERVER_SORTING->fillTagRow(Ljava/lang/Object;Ljava/lang/Object;)V",
+        )
+        removeInstructions(features.index, loadCall.index - features.index)
+    }
+}
+
 private fun Match.showServerMetrics() {
     val (load, loadCall) = instructionMatches.drop(4)
     method.addInstructionsWithLabels(
@@ -138,14 +150,16 @@ private fun Match.showServerMetrics() {
     )
 }
 
-private fun Match.showPlaceMetrics() {
+private fun Match.showTagsAndPlaceMetrics() {
     val (endName, afterName, afterNameColumn) = instructionMatches.drop(3)
     val rowItem = afterName.getInstruction<TwoRegisterInstruction>().registerB
     val composer = endName.instruction.argumentRegister(0)
-    method.addInstructionsAtControlFlowLabel(
-        afterNameColumn.index,
-        "invoke-static { v$rowItem, v$composer }, $SERVER_SORTING->showPlaceMetrics(Ljava/lang/Object;Ljava/lang/Object;)V",
-    )
+    listOf(afterNameColumn to "showPlaceMetrics", afterName to "showTags").forEach { (position, show) ->
+        method.addInstructionsAtControlFlowLabel(
+            position.index,
+            "invoke-static { v$rowItem, v$composer }, $SERVER_SORTING->$show(Ljava/lang/Object;Ljava/lang/Object;)V",
+        )
+    }
 }
 
 private fun Match.showTitles() {
@@ -168,12 +182,13 @@ private fun replaceHostUiStubs(
     latency: String,
     load: String,
     loadWithoutBar: String,
+    tagRow: String,
 ) {
     val info = InfoButtonFingerprint.match().instructionMatches
     val (clickable, _, typography, readLocal, titleStyle) = info
     val colors = info[5]
     val (text, infoIcon, size) = info.drop(7)
-    val (_, badgeStyle) = labelBadgeFingerprint(text.methodReference).match().instructionMatches
+    val (_, badgeStyle, background) = labelBadgeFingerprint(text.methodReference).match().instructionMatches
     val (_, painter, icon) = rowIconFingerprint().match().instructionMatches
     val (modifier, padding, _, headerInfo) = header.instructionMatches
     val (headerType, onOpenInfo, modifierType, composerType) = header.originalMethod.parameterTypes.map(CharSequence::toString)
@@ -183,6 +198,7 @@ private fun replaceHostUiStubs(
     val isDark = classDefBy(colorsType).methods.single { it.returnType == "Z" && it.parameterTypes.isEmpty() }
     val openInfo = classDefBy(onOpenInfo).methods.single()
     val serverLoad = ServerLoadInfoFingerprint.originalClassDef.run { fields.single { it.type == type } }
+    val shape = ThemeShapesFingerprint.match().instructionMatches.single().methodReference
     val composer = readLocal.methodReference.definingClass
 
     mutableClassDefBy("${SERVER_SORTING_PACKAGE}HostUi;").apply {
@@ -232,6 +248,19 @@ private fun replaceHostUiStubs(
             """
                 check-cast p0, $modifierType
                 invoke-static { p0, p1 }, ${descriptor(size.methodReference)}
+                move-result-object p0
+                return-object p0
+            """,
+        )
+        replaceStub(
+            "background",
+            4,
+            """
+                check-cast p0, $modifierType
+                const/high16 v0, ${TAG_RADIUS_DP.toRawBits()}
+                invoke-static { v0 }, ${descriptor(shape)}
+                move-result-object v0
+                invoke-static { p0, p1, p2, v0 }, ${descriptor(background.methodReference)}
                 move-result-object p0
                 return-object p0
             """,
@@ -315,6 +344,21 @@ private fun replaceHostUiStubs(
         replaceStub("load", 4, showNumber(load, modifierType, composerType))
         replaceStub("loadWithoutBar", 4, showNumber(loadWithoutBar, modifierType, composerType))
         replaceStub(
+            "tagRow",
+            7,
+            """
+                move-object v0, p0
+                check-cast v0, $serverItemType
+                const/4 v1, 0x0
+                const/4 v2, 0x0
+                move-object v3, p1
+                check-cast v3, $composerType
+                const/4 v4, 0x0
+                invoke-static/range { v0 .. v4 }, $tagRow
+                return-void
+            """,
+        )
+        replaceStub(
             "info",
             1,
             """
@@ -371,8 +415,9 @@ internal fun showColumns() {
         load.copyLoad("hxLoadWithoutBar", startGroup, endGroup) {
             replaceInstruction(load.instructionMatches[4].index, "nop")
         },
+        featuresAndLoad.copyFeaturesAndLoadAsTagRow(startGroup, endGroup),
     )
-    row.showPlaceMetrics()
+    row.showTagsAndPlaceMetrics()
     featuresAndLoad.showServerMetrics()
     header.showTitles()
 }

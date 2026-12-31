@@ -100,6 +100,17 @@ public final class ServerSorting {
         return shown;
     }
 
+    public static void showTags(Object rowItem, Object composer) {
+        if (HostServers.isServerRow(rowItem) && showsMetrics(rowItem)) {
+            HostUi.tagRow(rowItem, composer);
+        }
+    }
+
+    public static void fillTagRow(Object rowItem, Object composer) {
+        final Object server = HostServers.server(rowItem);
+        ServerTags.show(server, SHEET.isBestScored(server), composer);
+    }
+
     static RowMetrics metrics(Object server) {
         final String address = HostServers.entryAddress(server);
         return new RowMetrics(Math.round(HostServers.load(server)),

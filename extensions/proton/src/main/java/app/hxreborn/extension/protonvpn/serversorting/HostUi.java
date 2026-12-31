@@ -61,6 +61,10 @@ final class HostUi {
         return null;
     }
 
+    static Object background(Object modifier, long color) {
+        return null;
+    }
+
     static Object clickable(Object modifier, String label, Object onClick) {
         return null;
     }
@@ -78,6 +82,10 @@ final class HostUi {
     }
 
     static void load(int loadPercent, Object modifier, Object composer) {
+
+    }
+
+    static void tagRow(Object serverRowItem, Object composer) {
 
     }
 

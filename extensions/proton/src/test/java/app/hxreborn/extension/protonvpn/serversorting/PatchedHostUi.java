@@ -34,6 +34,11 @@ public final class PatchedHostUi {
     static final List<String> TEXTS = new ArrayList<>();
 
     @Implementation
+    protected static void tagRow(Object serverRowItem, Object composer) {
+        ServerSorting.fillTagRow(serverRowItem, composer);
+    }
+
+    @Implementation
     protected static void text(String text, Object modifier, long color, boolean small, Object composer) {
         TEXTS.add(text);
     }

@@ -88,6 +88,15 @@ private fun replaceServerStubs(rowItemType: String, serverField: String) {
         replaceStub("isServerRow", 1, "instance-of p0, p0, $serverItemType\nreturn p0")
         replaceStub("isScrolling", 1, returnValue(isScrolling.definingClass, descriptor(isScrolling)))
         replaceStub(
+            "isAvailable",
+            1,
+            """
+                check-cast p0, ${serverGroup.type}
+                iget-boolean p0, p0, ${descriptor(findPropertyField(ServerGroupToStringFingerprint, "available"))}
+                return p0
+            """,
+        )
+        replaceStub(
             "isSearchResult",
             1,
             """
@@ -108,6 +117,7 @@ private fun replaceServerStubs(rowItemType: String, serverField: String) {
                 return-wide v0
             """,
         )
+        replaceStub("features", 1, returnValue(SERVER, "$SERVER->getFeatures()I"))
         replaceStub("load", 1, returnValue(SERVER, "$SERVER->getLoad()F"))
         replaceStub("isOnline", 1, returnValue(SERVER, "$SERVER->getOnline()Z"))
         replaceStub(
@@ -176,7 +186,7 @@ private fun sortListedRows() = ServerGroupItemsListFingerprint.match().run {
 @Suppress("unused")
 val sortServersByLatencyPatch: Patch = patch(
     name = "Sort servers by latency",
-    description = "Shows latency and load in the lists of countries, cities and servers, sorted by latency, load or both with a tap on the titles. " +
+    description = "Shows latency, load and server features in the lists of countries, cities and servers, sorted by latency, load or both with a tap on the titles. " +
         "Measures latency by connecting to the listed servers, only while the VPN is off.",
     default = false,
 ) {

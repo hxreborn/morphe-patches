@@ -87,6 +87,14 @@ public final class HostServers {
         return false;
     }
 
+    static boolean isAvailable(Object listItem) {
+        return false;
+    }
+
+    static int features(Object server) {
+        return 0;
+    }
+
     static double score(Object server) {
         return 0;
     }

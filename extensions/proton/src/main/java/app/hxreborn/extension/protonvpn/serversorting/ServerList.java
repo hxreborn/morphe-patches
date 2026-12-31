@@ -34,12 +34,15 @@ final class ServerList {
 
     private final int firstServer;
 
+    private final Object bestScored;
+
     private final List<String> addresses;
 
     private ServerList(Object scrollState, List<?> items, int firstServer) {
         this.scrollState = scrollState;
         this.items = items;
         this.firstServer = firstServer;
+        this.bestScored = HostServers.bestScored(availableServers());
         this.addresses = listedAddresses();
     }
 
@@ -61,8 +64,23 @@ final class ServerList {
         return HostServers.isServerRow(HostServers.rowItem(this.items.get(this.firstServer)));
     }
 
+    boolean isBestScored(Object server) {
+        return server == this.bestScored;
+    }
+
     boolean isScrolling() {
         return this.scrollState != null && HostServers.isScrolling(this.scrollState);
+    }
+
+    private List<Object> availableServers() {
+        final List<Object> servers = new ArrayList<>();
+        for (Object row : this.items.subList(this.firstServer, this.items.size())) {
+            final Object server = HostServers.listedServer(row);
+            if (server != null && HostServers.isAvailable(row)) {
+                servers.add(server);
+            }
+        }
+        return servers;
     }
 
     List<String> addresses() {

@@ -45,6 +45,21 @@ public final class PatchedHostServers {
     }
 
     @Implementation
+    protected static int features(Object server) {
+        return ((ListedServer) server).features;
+    }
+
+    @Implementation
+    protected static double score(Object server) {
+        return ((ListedServer) server).score;
+    }
+
+    @Implementation
+    protected static boolean isAvailable(Object listItem) {
+        return listItem instanceof ListedServer && ((ListedServer) listItem).isAvailable;
+    }
+
+    @Implementation
     protected static boolean isServerRow(Object rowItem) {
         return rowItem instanceof ListedServer && ((ListedServer) rowItem).isServerRow;
     }

@@ -284,6 +284,26 @@ public final class ServerSortingTest {
     }
 
     @Test
+    public void serverRowsShowTheirTags() {
+        final ListedServer locked = ListedServer.server("locked", "192.0.2.6", 10)
+            .with(ServerTags.STREAMING, 0.1, false);
+        final ListedServer best = ListedServer.server("best", "192.0.2.7", 20)
+            .with(ServerTags.STREAMING | ServerTags.IPV6, 0.2, true);
+        final ListedServer plain = ListedServer.server("plain", "192.0.2.8", 30).with(0, 0.3, true);
+        ServerSorting.sortedItems(Arrays.asList(HEADER, locked, best, plain), this.scrolling, SHEET);
+
+        assertEquals(Arrays.asList("Streaming", "IPv4"), shownTags(locked));
+        assertEquals(Arrays.asList("Proton's pick", "Streaming", "IPv4", "IPv6"), shownTags(best));
+        assertEquals(Collections.singletonList("IPv4"), shownTags(plain));
+    }
+
+    @Test
+    public void placesAndOfflineServersShowNoTags() {
+        assertEquals(Collections.emptyList(), shownTags(AUSTRIA));
+        assertEquals(Collections.emptyList(), shownTags(OFFLINE));
+    }
+
+    @Test
     public void lowerLatencyLightsMoreSignalBars() {
         final int[] latencies = { LatencyProbe.UNKNOWN, 201, 200, 120, 50 };
 
@@ -524,6 +544,12 @@ public final class ServerSortingTest {
     private static void chooseOrder(String orderKey, SortDirection latency, SortDirection load) {
         ServerSortingSettings.setDirection(ServerSortingSettings.latencyKey(orderKey), latency);
         ServerSortingSettings.setDirection(ServerSortingSettings.loadKey(orderKey), load);
+    }
+
+    private static List<String> shownTags(ListedServer server) {
+        PatchedHostUi.reset();
+        ServerSorting.showTags(server, null);
+        return new ArrayList<>(PatchedHostUi.TEXTS);
     }
 
     private static int shownLatencyMs(ListedServer server) {

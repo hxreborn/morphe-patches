@@ -30,6 +30,12 @@ final class ListedServer {
 
     final boolean isServerRow;
 
+    int features;
+
+    double score = 1;
+
+    boolean isAvailable = true;
+
     private ListedServer(String name, String address, float load, boolean isServerRow) {
         this.name = name;
         this.address = address;
@@ -43,6 +49,13 @@ final class ListedServer {
 
     static ListedServer country(String name, String address, float load) {
         return new ListedServer(name, address, load, false);
+    }
+
+    ListedServer with(int features, double score, boolean isAvailable) {
+        this.features = features;
+        this.score = score;
+        this.isAvailable = isAvailable;
+        return this;
     }
 
     @Override

@@ -226,6 +226,14 @@ internal fun labelBadgeFingerprint(text: MethodReference) = Fingerprint(
     ),
 )
 
+private object ShapesToStringFingerprint : ToStringFingerprint("ProtonShapes(small=")
+
+internal object ThemeShapesFingerprint : Fingerprint(
+    classFingerprint = ShapesToStringFingerprint,
+    name = "<init>",
+    filters = listOf(methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("F"), returnType = "L")),
+)
+
 internal object ServerLoadInfoFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
     parameters = emptyList(),
