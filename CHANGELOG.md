@@ -1,3 +1,23 @@
+## [1.119.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.118.1...v1.119.0-dev.1) (2026-12-31)
+
+### Bug Fixes
+
+* **Airbrush - Unlock premium:** show paid filters in the video editor ([59554d1](https://github.com/hxreborn/morphe-patches/commit/59554d1a1192e80fc9f5aa2854f64c05dab9edfb))
+* **Castle, Castle for TV:** play videos on blocked devices ([3a4981b](https://github.com/hxreborn/morphe-patches/commit/3a4981bd5285edb003920d53d36be020eae9d480))
+* **Hypic - Unlock premium:** apply Pro edits for signed-in users ([060ce86](https://github.com/hxreborn/morphe-patches/commit/060ce863d04117b0f8f154fdd6a8db7a7995e8cd))
+
+### New Features
+
+* **PepPedia:** add Disable tracking patch ([5fb2151](https://github.com/hxreborn/morphe-patches/commit/5fb2151bd54657fa66be0b933d7627bcba7e22cb))
+* **PepPedia:** add Unlock premium patch ([bacdcb5](https://github.com/hxreborn/morphe-patches/commit/bacdcb5a53363eac210e0669a492cba9009a3743))
+
+### Updated App Support
+
+* **Airbrush:** add support for `8.24.0` ([a808e11](https://github.com/hxreborn/morphe-patches/commit/a808e11d47ac1af64fe0573234c49fbf11000de0)), closes [#1770](https://github.com/hxreborn/morphe-patches/issues/1770)
+* **atvTools:** add support for `2.0.0` build 66 ([49f731c](https://github.com/hxreborn/morphe-patches/commit/49f731c071a39b3929bce997a19b004333d79d20)), closes [#1618](https://github.com/hxreborn/morphe-patches/issues/1618)
+* **Hidden Settings:** add support for `7.51` ([92e5919](https://github.com/hxreborn/morphe-patches/commit/92e5919a387995172a7b561525e89846701826cb)), closes [#1786](https://github.com/hxreborn/morphe-patches/issues/1786)
+* **TunnelDOOM VPN:** add support for `4.3.8` ([3eeaf52](https://github.com/hxreborn/morphe-patches/commit/3eeaf528918a74d4d85fb4e7acfff7764fc00624)), closes [#1767](https://github.com/hxreborn/morphe-patches/issues/1767)
+
 ## [1.118.1](https://github.com/hxreborn/morphe-patches/compare/v1.118.0...v1.118.1) (2026-12-31)
 
 ### Bug Fixes

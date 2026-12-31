@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.118.1** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1008 patches** across **264 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.119.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1010 patches** across **265 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -95,7 +95,7 @@
 
 **Supported versions:**
 
-| 8.22.0 | 8.23.0 |
+| 8.23.0 | 8.24.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1776,7 +1776,7 @@
 
 **Supported versions:**
 
-| 7.47 | 7.50 |
+| 7.50 | 7.51 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3093,6 +3093,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="pcapdroid-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/pcapdroid/misc/premium/UnlockPremiumPatch.kt) | Unlocks the firewall, malware detection and Pcapng format. Hides paid feature and donation links. |
+
+---
+
+## PepPedia (org.peppedia.peppedia)
+
+<img src="https://publicmetadata.co.uk/org.peppedia.peppedia" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2.2.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="peppedia-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/peppedia/misc/tracking/DisableTrackingPatch.kt) | Stops PostHog and Google Analytics from collecting usage data. |
+| <a id="peppedia-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/peppedia/misc/premium/UnlockPremiumPatch.kt) | Unlocks unlimited protocols and inventory, the active level chart, saved calculations and data export. The server still locks the audit log, AI insights, lab reports, Protocol Builder and progress photos. |
 
 ---
 
@@ -4496,8 +4512,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.3.5 |
-| :---: |
+| 4.3.5 | 4.3.8 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
