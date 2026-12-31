@@ -1578,6 +1578,21 @@ public final class ChatClientTest {
     }
 
     @Test
+    public void modelListDropsEntriesTypedAsAnotherKindOfModel() throws JSONException {
+        // given
+        String json = "{\"data\":[" + "{\"id\":\"glm-5.3-flash\",\"type\":\"text\"},"
+                + "{\"id\":\"an-image-model\",\"type\":\"image\"}," + "{\"id\":\"a-video-model\",\"type\":\"video\"},"
+                + "{\"id\":\"an-audio-model\",\"type\":\"audio\"},"
+                + "{\"id\":\"an-embedding-model\",\"type\":\"embeddings\"}]}";
+
+        // when
+        ModelList models = ChatFixtures.parsedModels(json);
+
+        // then
+        assertEquals(Arrays.asList("glm-5.3-flash"), models.ids);
+    }
+
+    @Test
     public void emptyModelListIsASuccess() {
         // given
         this.server.respondWith(200, "{\"data\":[]}");

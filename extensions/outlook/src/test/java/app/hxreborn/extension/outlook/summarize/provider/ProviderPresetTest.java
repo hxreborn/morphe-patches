@@ -61,6 +61,9 @@ public final class ProviderPresetTest {
         assertEquals("AI/ML API", ProviderPreset.AIMLAPI.label());
         assertEquals("https://api.aimlapi.com/v1", ProviderPreset.AIMLAPI.baseUrl());
         assertEquals(ProviderPreset.OPENCODE_GO.ordinal() + 1, ProviderPreset.AIMLAPI.ordinal());
+        assertEquals("AI API (aiapi.network)", ProviderPreset.AIAPI_NETWORK.label());
+        assertEquals("https://api.aiapi.network/v1", ProviderPreset.AIAPI_NETWORK.baseUrl());
+        assertEquals(ProviderPreset.AIMLAPI.ordinal() + 1, ProviderPreset.AIAPI_NETWORK.ordinal());
     }
 
     @Test
@@ -71,6 +74,15 @@ public final class ProviderPresetTest {
         assertNull(ProviderPreset.forBaseUrl("https://api.aimlapi.com.example.com/v1"));
         assertNull(ProviderPreset.forBaseUrl("https://aimlapi.com/v1"));
         assertNull(ProviderPreset.missingPathFor("https://api.aimlapi.com.example.com"));
+    }
+
+    @Test
+    public void aiapiNetworkMatchesOnlyItsOwnHostAndPath() {
+        // then
+        assertEquals(ProviderPreset.AIAPI_NETWORK, ProviderPreset.forBaseUrl("https://API.AIAPI.network/v1/"));
+        assertEquals(ProviderPreset.AIAPI_NETWORK, ProviderPreset.missingPathFor("https://api.aiapi.network"));
+        assertNull(ProviderPreset.forBaseUrl("https://api.aiapi.network.example.com/v1"));
+        assertNull(ProviderPreset.missingPathFor("https://api.aiapi.network.example.com"));
     }
 
 }

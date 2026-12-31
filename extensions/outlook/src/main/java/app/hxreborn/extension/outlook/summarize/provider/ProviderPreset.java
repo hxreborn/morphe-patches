@@ -34,6 +34,8 @@ public enum ProviderPreset {
 
     AIMLAPI("AI/ML API", "https://api.aimlapi.com/v1", false),
 
+    AIAPI_NETWORK("AI API (aiapi.network)", "https://api.aiapi.network/v1", false),
+
     GROQ("Groq", "https://api.groq.com/openai/v1", false),
 
     OLLAMA("Ollama", "http://localhost:11434/v1", true),

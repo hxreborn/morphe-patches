@@ -21,6 +21,7 @@
 package app.hxreborn.extension.outlook.summarize.chat;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
@@ -70,6 +71,10 @@ public final class ModelList {
     private static final String ENDPOINT_TYPE_SEPARATOR = "/";
 
     private static final String CHAT_COMPLETIONS_TYPE = "openai/chat-completions";
+
+    // AI API (aiapi.network) lists these beside its "text" models
+    private static final Set<String> OTHER_MODEL_TYPES = new HashSet<>(
+            Arrays.asList("image", "video", "audio", "embeddings"));
 
     final List<String> ids;
 
@@ -179,7 +184,10 @@ public final class ModelList {
     // AI/ML API lists one entry per model and endpoint, for example openai/image-generations
     private static boolean servesChatCompletions(JSONObject entry) {
         String type = entry.optString(TYPE_FIELD, "");
-        return !type.contains(ENDPOINT_TYPE_SEPARATOR) || CHAT_COMPLETIONS_TYPE.equals(type);
+        if (!type.contains(ENDPOINT_TYPE_SEPARATOR)) {
+            return !OTHER_MODEL_TYPES.contains(type);
+        }
+        return CHAT_COMPLETIONS_TYPE.equals(type);
     }
 
     private static boolean outputsOnlyText(JSONObject entry) {
