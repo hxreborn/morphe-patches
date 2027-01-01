@@ -2942,6 +2942,18 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "1.6.1", versionCode = 106001, minSdk = 26)),
     )
 
+    val SIMPLE_CALENDAR = Compatibility(
+        name = "Simple Calendar",
+        packageName = "com.simplemobiletools.calendar",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "6427443f0d9e3934f86275fdfbaefbe4ecf77ce5f8df94ef22392facb4151ce0",
+        ),
+        targets = listOf(
+            AppTarget(version = "6.1.6", versionCode = 241, minSdk = 26),
+        ),
+    )
+
     val SIRO = Compatibility(
         name = "Siro: Data Usage Monitor",
         packageName = "com.mosh.siro",
@@ -3255,6 +3267,7 @@ internal object AppCompatibilities {
         FONTS_AA,
         MUSIC_CUTTER,
         PIXEL_4D,
+        SIMPLE_CALENDAR,
     )
 
     val VPNIFY = Compatibility(
