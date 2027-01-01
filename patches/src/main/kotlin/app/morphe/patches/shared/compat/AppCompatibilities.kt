@@ -3344,6 +3344,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val VOLUME_BOOSTER = Compatibility(
+        name = "Volume Booster for Android",
+        packageName = "com.abrar.volumeboost",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "684cd4985bf76f31d1b1821e2a854d8e49f6fbf5625b7243b7fda2bf8e6be3a2",
+        ),
+        targets = listOf(
+            AppTarget(version = "13.3.12", versionCode = 878, minSdk = 26),
+        ),
+    )
+
     val ZIPOAPPS_APPS = arrayOf(
         COLOR_WIDGETS,
         DRAWING_PAD_LITE,
@@ -3359,6 +3371,7 @@ internal object AppCompatibilities {
         SIMPLE_GALLERY,
         SIMPLE_MUSIC_PLAYER,
         SIMPLE_VOICE_RECORDER,
+        VOLUME_BOOSTER,
     )
 
     val VPNIFY = Compatibility(
