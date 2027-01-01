@@ -969,6 +969,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val EDGE_LIGHTING_BORDERLIGHT = Compatibility(
+        name = "Edge Lighting - Borderlight",
+        packageName = "com.pixelkraft.edgelighting",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "62446b202cdb8613c762a53b26e42a4f080daf684544167e5299a948d28b1031",
+        ),
+        targets = listOf(
+            AppTarget(version = "3.3.26", versionCode = 671, minSdk = 26),
+        ),
+    )
+
     val ETSY = Compatibility(
         name = "Etsy",
         packageName = "com.etsy.android",
@@ -3203,6 +3215,7 @@ internal object AppCompatibilities {
     val ZIPOAPPS_APPS = arrayOf(
         COLOR_WIDGETS,
         DRAWING_PAD_LITE,
+        EDGE_LIGHTING_BORDERLIGHT,
     )
 
     val VPNIFY = Compatibility(
