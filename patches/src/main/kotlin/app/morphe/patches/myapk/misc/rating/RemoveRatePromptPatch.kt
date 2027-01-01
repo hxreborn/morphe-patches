@@ -8,12 +8,9 @@
 package app.morphe.patches.myapk.misc.rating
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
-
-private const val NO_PROMPT_CONSTANT = "NONE"
+import app.morphe.patches.shared.misc.zipoapps.noPromptConstant
 
 @Suppress("unused")
 val removeRatePromptPatch = patch(
@@ -24,16 +21,11 @@ val removeRatePromptPatch = patch(
 
     execute {
         val decision = RatePromptDecisionFingerprint.method
-        val prompt = decision.returnType
-
-        if (classDefBy(prompt).fields.none { it.name == NO_PROMPT_CONSTANT && it.type == prompt }) {
-            throw PatchException("Could not find $NO_PROMPT_CONSTANT in the rate prompt type $prompt")
-        }
 
         decision.addInstructions(
             0,
             """
-                sget-object v0, $prompt->$NO_PROMPT_CONSTANT:$prompt
+                sget-object v0, ${noPromptConstant(decision.returnType)}
                 return-object v0
             """,
         )
