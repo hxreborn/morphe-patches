@@ -14,18 +14,34 @@ import app.morphe.patches.snapseed.shared.forceServerFlags
 @Suppress("unused")
 val unlockHiddenFeaturesPatch = patch(
     name = "Unlock hidden features",
-    description = "Adds color palettes, separate export and save settings, last edits for several photos at once " +
-        "and full photo data from HEIC files.",
+    description = "Adds more Layouts tools, camera focus peaking and denoise, recent photos, star ratings, frames " +
+        "outside the photo, color palettes, export settings, last edits for several photos and full HEIC photo data.",
 ) {
     compatibleWith(AppCompatibilities.SNAPSEED)
 
     execute {
         forceServerFlags(
             enabled = true,
+            "getEnableOneUpReviewMode",
+            "getEnableScrollableOneUp",
             "isAlternativeUiThemesEnabled",
             "isApplyLastEditsEnabled",
+            "isCameraDenoiseEnabled",
+            "isCameraFocusPeakingEnabled",
+            "isCameraQuickSettingsTileEnabled",
+            "isCollageAdditionalMaskShapes",
+            "isCollageAutoSaveToggleEnabled",
+            "isCollageBackgroundGrainEnabled",
+            "isCollageClipToLayerBelowEnabled",
+            "isCollageExtraFontsEnabled",
+            "isCollageFreehandEnabled",
+            "isCollageMyTemplatesMenuEnabled",
+            "isCollageShapeStickersEnabled",
             "isConfigurableSaveSettingsEnabled",
+            "isFramesOutsideOptionsEnabled",
             "isHeifFullExifEnabled",
+            "isRecentPhotosEnabled",
+            "isRichTextEnabled",
         )
     }
 }
