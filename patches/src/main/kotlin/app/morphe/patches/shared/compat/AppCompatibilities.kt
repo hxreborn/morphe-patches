@@ -23,9 +23,18 @@ internal object AppCompatibilities {
             "6e3434746912534281a97d9db0c05d02b7c87b9c4486aa534658bd42fda43a1d",
         ),
         targets = listOf(
-            AppTarget(version = "2.9.5", versionCode = 2009500, minSdk = 21),
             AppTarget(version = "2.9.6", versionCode = 2009600, minSdk = 21),
+            AppTarget(version = "2.9.8", versionCode = 2009800, minSdk = 23),
         ),
+    )
+
+    val ACALENDAR_INEXACT_REMINDERS = Compatibility(
+        name = ACALENDAR.name!!,
+        packageName = ACALENDAR.packageName!!,
+        apkFileType = ACALENDAR.apkFileType,
+        appIconColor = ACALENDAR.appIconColor,
+        signatures = ACALENDAR.signatures,
+        targets = ACALENDAR.targets.filterNot { it.version == "2.9.8" },
     )
 
     val AFTERLIGHT = Compatibility(
