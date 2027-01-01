@@ -45,6 +45,7 @@ private const val SETTINGS_ACTIVITY = "app.hxreborn.extension.snapseed.settings.
 private const val SETTINGS_ROW_TITLE = "hxreborn patches"
 private const val ON_CLICK_CLASS = "Lkotlin/jvm/functions/Function0;"
 
+internal const val FILE_BROWSER = "file_browser"
 internal const val RECENT_PHOTOS = "recent_photos"
 internal const val AUTO_BUTTON = "auto_button"
 internal const val HIDDEN_FEATURES = "hidden_features"

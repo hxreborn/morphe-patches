@@ -25,7 +25,7 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsSection;
 
 enum SettingSection implements SettingsSection {
 
-    PHOTOS(new SectionInfo("Photos", "Recent photos", "hx_snapseed_ic_folder_open")),
+    PHOTOS(new SectionInfo("Photos", "File browser, recent photos", "hx_snapseed_ic_folder_open")),
     EDITOR(new SectionInfo("Editor", "Auto button", "hx_snapseed_ic_crop")),
     EXPORT(new SectionInfo("Export", "Folder under Pictures", "hx_snapseed_ic_folder")),
     APP(new SectionInfo("App", "Features, font, prompts, analytics", "hx_snapseed_ic_hidden_features"));

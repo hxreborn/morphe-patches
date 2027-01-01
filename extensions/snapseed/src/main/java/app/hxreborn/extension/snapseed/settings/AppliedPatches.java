@@ -25,6 +25,8 @@ import java.util.List;
 @SuppressWarnings("unused")
 public final class AppliedPatches {
 
+    static final String FILE_BROWSER = "fileBrowser";
+
     static final String EXPORT_FOLDER = "exportFolder";
 
     static final String HIDDEN_FEATURES = "hiddenFeatures";
@@ -37,8 +39,8 @@ public final class AppliedPatches {
 
     static final String DISABLE_ANALYTICS = "disableAnalytics";
 
-    private static final List<String> KEYS = List.of(EXPORT_FOLDER, HIDDEN_FEATURES, MISSING_FEATURES, PLAIN_FONT,
-            DISABLE_PROMPTS, DISABLE_ANALYTICS);
+    private static final List<String> KEYS = List.of(FILE_BROWSER, EXPORT_FOLDER, HIDDEN_FEATURES, MISSING_FEATURES,
+            PLAIN_FONT, DISABLE_PROMPTS, DISABLE_ANALYTICS);
 
     private AppliedPatches() {
     }

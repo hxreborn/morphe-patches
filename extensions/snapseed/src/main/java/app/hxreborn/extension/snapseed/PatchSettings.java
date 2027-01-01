@@ -29,6 +29,8 @@ public final class PatchSettings {
 
     public static final String LOG_TAG = "hxSnapseed";
 
+    public static final String FILE_BROWSER = "file_browser";
+
     public static final String RECENT_PHOTOS = "recent_photos";
 
     public static final String AUTO_BUTTON = "auto_button";
