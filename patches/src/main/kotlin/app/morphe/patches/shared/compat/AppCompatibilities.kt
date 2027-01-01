@@ -727,6 +727,18 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "2.3.11", versionCode = 164, minSdk = 30)),
     )
 
+    val COLOR_WIDGETS = Compatibility(
+        name = "Color Widgets",
+        packageName = "com.blueskysoft.colorwidgets",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "1fdc54a27e8ce0d39c29e037a23fc4682c4f23b2804bebc041dcb38adc842789",
+        ),
+        targets = listOf(
+            AppTarget(version = "1.12.8", versionCode = 324, minSdk = 26),
+        ),
+    )
+
     val CONNECTED2 = Compatibility(
         name = "Connected2.me",
         packageName = "com.connected2.ozzy.c2m",
@@ -3174,6 +3186,10 @@ internal object AppCompatibilities {
             AppTarget(version = "5.2.4", versionCode = 339, minSdk = 24),
             AppTarget(version = "5.3.2", versionCode = 350, minSdk = 24),
         ),
+    )
+
+    val ZIPOAPPS_APPS = arrayOf(
+        COLOR_WIDGETS,
     )
 
     val VPNIFY = Compatibility(
