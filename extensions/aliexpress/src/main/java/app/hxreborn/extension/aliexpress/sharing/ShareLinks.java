@@ -32,6 +32,8 @@ public final class ShareLinks {
         .compile("(?:https?:)?//(?:[\\w-]+\\.)*aliexpress\\.[a-z.]+/(?:[^/?#]+/)*(?:item|i)/(?:[^/?#]+/)?(\\d+)\\.html"
                 + "(?:[?#].*)?");
 
+    private static final String BLANK_TITLE = " ";
+
     private ShareLinks() {
     }
 
@@ -39,15 +41,16 @@ public final class ShareLinks {
         return PatchSettings.sanitizeSharingLinks() ? sanitize(serverLink, content) : serverLink;
     }
 
+    public static String messageTextIfEnabled(ShareContent content) {
+        return PatchSettings.sanitizeSharingLinks() ? productLink(content.patch_getContentUrl()) : null;
+    }
+
     static String sanitize(String serverLink, ShareContent content) {
-        String openedLink = content.patch_getContentUrl();
-        String productLink = productLink(openedLink);
+        String productLink = productLink(content.patch_getContentUrl());
         if (productLink == null) {
             return serverLink;
         }
-        content.patch_setContent(replaceLinks(content.patch_getContent(), productLink, serverLink, openedLink));
-        content.patch_setOriginalContent(
-                replaceLinks(content.patch_getOriginalContent(), productLink, serverLink, openedLink));
+        content.patch_setTitle(BLANK_TITLE);
         return productLink;
     }
 
@@ -57,19 +60,6 @@ public final class ShareLinks {
         }
         Matcher matcher = PRODUCT_LINK.matcher(link);
         return matcher.matches() ? "https://www.aliexpress.com/item/" + matcher.group(1) + ".html" : null;
-    }
-
-    private static String replaceLinks(String text, String productLink, String... links) {
-        if (text == null) {
-            return null;
-        }
-        String replaced = text;
-        for (String link : links) {
-            if (link != null && !link.isEmpty()) {
-                replaced = replaced.replace(link, productLink);
-            }
-        }
-        return replaced;
     }
 
 }

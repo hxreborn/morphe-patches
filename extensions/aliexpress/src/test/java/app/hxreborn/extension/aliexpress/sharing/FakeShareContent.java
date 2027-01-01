@@ -24,14 +24,15 @@ final class FakeShareContent implements ShareContent {
 
     private final String contentUrl;
 
-    private String content;
+    private String title;
 
-    private String originalContent;
-
-    FakeShareContent(String contentUrl, String text) {
+    FakeShareContent(String contentUrl, String title) {
         this.contentUrl = contentUrl;
-        this.content = text;
-        this.originalContent = text;
+        this.title = title;
+    }
+
+    String title() {
+        return this.title;
     }
 
     @Override
@@ -40,23 +41,8 @@ final class FakeShareContent implements ShareContent {
     }
 
     @Override
-    public String patch_getContent() {
-        return this.content;
-    }
-
-    @Override
-    public void patch_setContent(String content) {
-        this.content = content;
-    }
-
-    @Override
-    public String patch_getOriginalContent() {
-        return this.originalContent;
-    }
-
-    @Override
-    public void patch_setOriginalContent(String content) {
-        this.originalContent = content;
+    public void patch_setTitle(String title) {
+        this.title = title;
     }
 
 }

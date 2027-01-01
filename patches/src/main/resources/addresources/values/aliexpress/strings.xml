@@ -71,7 +71,7 @@
   <string name="hx_patch_description_remove_promotional_notifications">Stops notifications that AliExpress marks as promotions. Order, delivery and seller messages still arrive.</string>
   <string name="hx_patch_description_remove_promotional_popups">Stops coupon offers opening over Home and search results.</string>
   <string name="hx_patch_description_remove_sponsored_items">Removes paid placements from search results and product feeds.</string>
-  <string name="hx_patch_description_sanitize_sharing_links">Shares and copies the plain product link instead of a tracked short link.</string>
+  <string name="hx_patch_description_sanitize_sharing_links">Shares and copies only the plain product link, without tracking or added text.</string>
   <string name="hx_patch_description_skip_splash_promotions">Skips the full-screen promotion shown at launch.</string>
   <string name="hx_patch_description_spoof_signature">Restores product loading on patched installs.</string>
   <string name="hx_patch_description_use_daily_spin">Uses the free daily spin in Play &amp; Earn when you open or return to the app. Can also check on a timer. Starts after you turn it on in the Patches menu.</string>
