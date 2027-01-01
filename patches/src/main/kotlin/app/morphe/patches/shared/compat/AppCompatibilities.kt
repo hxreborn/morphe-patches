@@ -2966,6 +2966,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val SIMPLE_CONTACTS = Compatibility(
+        name = "Simple Contacts",
+        packageName = "com.simplemobiletools.contacts",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "98cc6bef10cf53a79ade855846d27cd9984b578d01e526c80ece547bc2d5a059",
+        ),
+        targets = listOf(
+            AppTarget(version = "6.1.5.1", versionCode = 135, minSdk = 26),
+        ),
+    )
+
     val SIRO = Compatibility(
         name = "Siro: Data Usage Monitor",
         packageName = "com.mosh.siro",
@@ -3281,6 +3293,7 @@ internal object AppCompatibilities {
         PIXEL_4D,
         SIMPLE_CALENDAR,
         SIMPLE_CAMERA,
+        SIMPLE_CONTACTS,
     )
 
     val VPNIFY = Compatibility(
