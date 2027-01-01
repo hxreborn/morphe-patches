@@ -20,17 +20,23 @@
  */
 package app.hxreborn.extension.snapseed.settings;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
+import java.util.Set;
 
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.LinearLayout;
 
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
+import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
 import app.hxreborn.extension.shared.patchesmenu.PatchesSettingsActivityBase;
 import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 import app.hxreborn.extension.shared.patchesmenu.RestartSetting;
@@ -38,6 +44,7 @@ import app.hxreborn.extension.shared.patchesmenu.SectionCards;
 import app.hxreborn.extension.snapseed.PatchSettings;
 import app.hxreborn.extension.snapseed.export.ExportFolder;
 import app.hxreborn.extension.snapseed.export.ExportFolderDialog;
+import app.hxreborn.extension.snapseed.export.ExportSizes;
 
 @SuppressWarnings("unused")
 public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
@@ -89,6 +96,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         if (AppliedPatches.isApplied(AppliedPatches.EXPORT_FOLDER)) {
             addExportFolderRow(cards.card(SettingSection.EXPORT));
         }
+        if (AppliedPatches.isApplied(AppliedPatches.EXPORT_SIZES)) {
+            addExportSizesRow(cards.card(SettingSection.EXPORT));
+        }
         return createSectionedContent(cards.sections(), this::confirmReset);
     }
 
@@ -109,6 +119,43 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                         (change) -> new ExportFolderDialog(this, style()).show(patchName, () -> applyChoice(change))),
                 unchanged);
         rows().patchStates().report(patchName, !unchanged);
+    }
+
+    private void addExportSizesRow(LinearLayout card) {
+        String patchName = AppliedPatches.name(AppliedPatches.EXPORT_SIZES);
+        Set<String> added = ExportSizes.added(this);
+        List<String> shown = new ArrayList<>(ExportSizes.OFFERED);
+        shown.retainAll(added);
+        rows().choiceRow(card, "hx_snapseed_ic_export_sizes", patchName,
+                shown.isEmpty() ? "Adds the image sizes you choose" : TextUtils.join(", ", shown) + " px",
+                setting(PatchSettings.EXPORT_SIZES, RestartPolicy.LIVE, () -> ExportSizes.added(this)),
+                (change) -> showExportSizes(patchName, change));
+        rows().patchStates().report(patchName, !shown.isEmpty());
+    }
+
+    private void showExportSizes(String title, RestartSetting change) {
+        List<String> offered = ExportSizes.OFFERED;
+        Set<String> added = ExportSizes.added(this);
+        String[] labels = new String[offered.size()];
+        boolean[] checked = new boolean[labels.length];
+        for (int index = 0; index < labels.length; index++) {
+            labels[index] = offered.get(index) + " px";
+            checked[index] = added.contains(offered.get(index));
+        }
+        showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(title)
+            .setMultiChoiceItems(labels, checked, (dialog, index, selected) -> {
+                if (selected) {
+                    added.add(offered.get(index));
+                } else {
+                    added.remove(offered.get(index));
+                }
+            })
+            .setPositiveButton(MenuStrings.text(this, "hx_menu_save", "Save"), (dialog, button) -> {
+                if (ExportSizes.save(this, added)) {
+                    applyChoice(change);
+                }
+            })
+            .setNegativeButton(MenuStrings.text(this, "hx_menu_cancel", "Cancel"), null));
     }
 
     private void applyChoice(RestartSetting change) {

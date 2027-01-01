@@ -8,8 +8,12 @@
 package app.morphe.patches.snapseed.misc.export
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.opcode
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 
 internal object ExportRequestFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.SYNTHETIC, AccessFlags.CONSTRUCTOR),
@@ -23,4 +27,13 @@ internal object CameraFolderFingerprint : Fingerprint(
 
 internal object SaveLayoutFingerprint : Fingerprint(
     filters = listOf(string("Snapseed"), string("snapseed_collage_")),
+)
+
+internal object ExportSizeListFingerprint : Fingerprint(
+    filters = listOf(
+        resourceLiteral(ResourceType.ARRAY, "photo_editor_export_settings_size_names"),
+        opcode(Opcode.MOVE_RESULT_OBJECT),
+        resourceLiteral(ResourceType.ARRAY, "photo_editor_export_settings_size_values"),
+        opcode(Opcode.MOVE_RESULT_OBJECT),
+    ),
 )

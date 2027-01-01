@@ -113,6 +113,7 @@ internal val patchesSettingsPatch = patch {
                 "hx_snapseed_ic_analytics.xml",
                 "hx_snapseed_ic_auto.xml",
                 "hx_snapseed_ic_crop.xml",
+                "hx_snapseed_ic_export_sizes.xml",
                 "hx_snapseed_ic_folder.xml",
                 "hx_snapseed_ic_folder_open.xml",
                 "hx_snapseed_ic_font.xml",

@@ -1,6 +1,7 @@
 app/hxreborn/extension/snapseed/PatchSettings
 app/hxreborn/extension/snapseed/export/ExportFolder
 app/hxreborn/extension/snapseed/export/ExportFolderDialog
+app/hxreborn/extension/snapseed/export/ExportSizes
 app/hxreborn/extension/snapseed/settings/AppliedPatches
 app/hxreborn/extension/snapseed/settings/PatchToggle
 app/hxreborn/extension/snapseed/settings/PatchesMenu

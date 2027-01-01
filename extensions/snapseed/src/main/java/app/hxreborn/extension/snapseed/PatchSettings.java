@@ -37,6 +37,8 @@ public final class PatchSettings {
 
     public static final String EXPORT_FOLDER = "export_folder";
 
+    public static final String EXPORT_SIZES = "export_sizes";
+
     public static final String HIDDEN_FEATURES = "hidden_features";
 
     public static final String MISSING_FEATURES = "missing_features";
