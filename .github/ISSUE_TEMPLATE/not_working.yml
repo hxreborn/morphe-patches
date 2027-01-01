@@ -352,8 +352,8 @@ body:
         - "Liftoff 2.18.7"
         - "Liftoff 2.19.2"
         - "Liftoff (another version, type it below)"
-        - "LingoDeer 2.99.426"
         - "LingoDeer 2.99.428"
+        - "LingoDeer 2.99.434"
         - "LingoDeer (another version, type it below)"
         - "LocalSend 1.19.0"
         - "LocalSend 1.19.1"
@@ -658,8 +658,8 @@ body:
         - "Trainline (another version, type it below)"
         - "Transparent clock & weather 9.19.0"
         - "Transparent clock & weather (another version, type it below)"
-        - "TunnelDOOM VPN 4.3.5"
         - "TunnelDOOM VPN 4.3.8"
+        - "TunnelDOOM VPN 4.4.1"
         - "TunnelDOOM VPN (another version, type it below)"
         - "U Dictionary 6.7.7"
         - "U Dictionary (another version, type it below)"
@@ -756,11 +756,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.119.0-dev.4"
         - "1.119.0-dev.3"
         - "1.119.0-dev.2"
         - "1.119.0-dev.1"
         - "1.118.1-dev.3"
-        - "1.118.1-dev.2"
         - "1.118.1"
         - "Older than these"
         # /generated
@@ -1456,6 +1456,7 @@ body:
         - "Motu \u00b7 Unlock Gold"
         - "MovieBox TV \u00b7 Custom skip length"
         - "MovieBox TV \u00b7 Disable update prompts"
+        - "MovieBox TV \u00b7 Fix empty search results"
         - "MovieBox TV \u00b7 Fix quality selection"
         - "MovieBox TV \u00b7 Fix region selection"
         - "MovieBox TV \u00b7 Prefer highest resolution"

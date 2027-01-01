@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.119.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1016 patches** across **265 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.119.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1017 patches** across **265 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1924,7 +1924,7 @@
 | <a id="imo-hide-ads"></a>[**Hide ads**](patches/src/main/kotlin/app/morphe/patches/imo/ads/HideAdsPatch.kt) | Removes splash, chat list, story and end-of-call ads, and skips the ad consent form. |
 | <a id="imo-hide-chat-list-call-button"></a>[**Hide chat list call button**](patches/src/main/kotlin/app/morphe/patches/imo/misc/calls/HideChatListCallButtonPatch.kt) | Hides the call button beside each chat in the chat list. Calls still start from inside a chat. |
 | <a id="imo-hide-invite-prompts"></a>[**Hide invite prompts**](patches/src/main/kotlin/app/morphe/patches/imo/misc/invite/HideInvitePromptsPatch.kt) | Hides the invite friends dialog, the invite entry in the chat list, the call sharing banner and the Invite to Official imo dialog for unregistered numbers. |
-| <a id="imo-keep-deleted-messages"></a>[**Keep deleted messages**](patches/src/main/kotlin/app/morphe/patches/imo/misc/deleted/KeepDeletedMessagesPatch.kt) | Keeps received messages and their media when the sender deletes them for everyone and marks them as deleted. Encrypted chats still delete them. |
+| <a id="imo-keep-deleted-messages"></a>[**Keep deleted messages**](patches/src/main/kotlin/app/morphe/patches/imo/misc/deleted/KeepDeletedMessagesPatch.kt) | Keeps received messages and their media when the sender deletes them for everyone and marks them as deleted. |
 | <a id="imo-keep-screen-on-while-recording"></a>[**Keep screen on while recording**](patches/src/main/kotlin/app/morphe/patches/imo/misc/recording/KeepScreenOnWhileRecordingPatch.kt) | Keeps the screen on while recording a voice message. |
 | <a id="imo-prevent-screenshot-detection"></a>[**Prevent screenshot detection**](patches/src/main/kotlin/app/morphe/patches/imo/misc/screenshot/PreventScreenshotDetectionPatch.kt) | Stops chats and calls from reporting screenshots and screen recordings to the other person. |
 | <a id="imo-raise-gif-size-limit"></a>[**Raise GIF size limit**](patches/src/main/kotlin/app/morphe/patches/imo/misc/limits/RaiseGifSizeLimitPatch.kt) | Raises the size limit on GIFs picked for custom stickers to 100 MB. |
@@ -1973,7 +1973,7 @@
 | <a id="imo-hd-hide-ads"></a>**Hide ads** | Removes splash, chat list, story and end-of-call ads, and skips the ad consent form. |
 | <a id="imo-hd-hide-chat-list-call-button"></a>**Hide chat list call button** | Hides the call button beside each chat in the chat list. Calls still start from inside a chat. |
 | <a id="imo-hd-hide-invite-prompts"></a>**Hide invite prompts** | Hides the invite friends dialog, the invite entry in the chat list, the call sharing banner and the Invite to Official imo dialog for unregistered numbers. |
-| <a id="imo-hd-keep-deleted-messages"></a>**Keep deleted messages** | Keeps received messages and their media when the sender deletes them for everyone and marks them as deleted. Encrypted chats still delete them. |
+| <a id="imo-hd-keep-deleted-messages"></a>**Keep deleted messages** | Keeps received messages and their media when the sender deletes them for everyone and marks them as deleted. |
 | <a id="imo-hd-keep-screen-on-while-recording"></a>**Keep screen on while recording** | Keeps the screen on while recording a voice message. |
 | <a id="imo-hd-prevent-screenshot-detection"></a>**Prevent screenshot detection** | Stops chats and calls from reporting screenshots and screen recordings to the other person. |
 | <a id="imo-hd-raise-gif-size-limit"></a>**Raise GIF size limit** | Raises the size limit on GIFs picked for custom stickers to 100 MB. |
@@ -2278,7 +2278,7 @@
 
 **Supported versions:**
 
-| 2.99.426 | 2.99.428 |
+| 2.99.428 | 2.99.434 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2569,6 +2569,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 |---|---|
 | <a id="moviebox-tv-custom-skip-length"></a>[**Custom skip length**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/seek/CustomSkipLengthPatch.kt) | Adds skip lengths from 10 seconds to 10 minutes to the player's speed settings. |
 | <a id="moviebox-tv-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/update/DisableUpdatePromptsPatch.kt) | Removes update prompts and forced updates. |
+| <a id="moviebox-tv-fix-empty-search-results"></a>[**Fix empty search results**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/search/FixEmptySearchResultsPatch.kt) | Finds movies and series that the search leaves out, such as titles with the word "classroom". |
 | <a id="moviebox-tv-fix-quality-selection"></a>[**Fix quality selection**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/quality/FixQualitySelectionPatch.kt) | Makes the quality choices in the player switch the stream to 480p, 720p or 1080p, by remote or by touch. |
 | <a id="moviebox-tv-fix-region-selection"></a>[**Fix region selection**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/region/FixRegionSelectionPatch.kt) | Makes a new Region setting show its titles without a restart, also on devices with a SIM card. |
 | <a id="moviebox-tv-prefer-highest-resolution"></a>[**Prefer highest resolution**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/quality/PreferHighestResolutionPatch.kt) | Starts videos at the highest available quality until you pick one in the player. |
@@ -4521,7 +4522,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 4.3.5 | 4.3.8 |
+| 4.3.8 | 4.4.1 |
 | :---: | :---: |
 
 | Patch | Details |

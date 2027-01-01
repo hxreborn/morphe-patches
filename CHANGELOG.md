@@ -1,3 +1,23 @@
+## [1.119.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.119.0-dev.3...v1.119.0-dev.4) (2027-01-01)
+
+### Bug Fixes
+
+* **Airbrush:** say where to get a complete APK when patching fails ([6c1e445](https://github.com/hxreborn/morphe-patches/commit/6c1e44548d4e10bf9ebdf8d5620d372442c9dcef))
+* **imo, imo HD:** Disable analytics: block all statistics uploads ([8cc04c2](https://github.com/hxreborn/morphe-patches/commit/8cc04c2ffcbfd9b780254237e36802f09788eaef))
+* **imo, imo HD:** Hide ads: block ad server requests ([0e3dffc](https://github.com/hxreborn/morphe-patches/commit/0e3dffc05a4f104a72af9e4ec5e8f4c0a5380af5))
+* **imo, imo HD:** Keep deleted messages: keep Privacy Chat and view-once media ([aa3dae7](https://github.com/hxreborn/morphe-patches/commit/aa3dae7854a8f254c6a8b03a1bb7930a668707a2)), closes [#1793](https://github.com/hxreborn/morphe-patches/issues/1793)
+* **Proton VPN, Proton VPN (F-Droid):** scroll long server lists to the end ([59e3bbc](https://github.com/hxreborn/morphe-patches/commit/59e3bbcc8985ccd13fb0e73d55c15dc07c300678)), closes [#1821](https://github.com/hxreborn/morphe-patches/issues/1821)
+
+### New Features
+
+* **MovieBox TV - Fix empty search results:** find more movies and shows ([f5cd47c](https://github.com/hxreborn/morphe-patches/commit/f5cd47c152c8a70dedd0cb158a97eabbab723ca4)), closes [#1820](https://github.com/hxreborn/morphe-patches/issues/1820)
+* **Proton VPN, Proton VPN (F-Droid):** Sort servers by latency: enable by default ([d6de858](https://github.com/hxreborn/morphe-patches/commit/d6de858411c80e358f0ae2db3b06b77c24df45e4))
+
+### Updated App Support
+
+* **LingoDeer:** add support for `2.99.434` ([1677817](https://github.com/hxreborn/morphe-patches/commit/16778178fab3f571cfeaad84a32c79da72cca0c4)), closes [#1766](https://github.com/hxreborn/morphe-patches/issues/1766)
+* **TunnelDOOM VPN:** add support for `4.4.1` ([7995ad3](https://github.com/hxreborn/morphe-patches/commit/7995ad3399b90be189bbbc7392df69beb28e29a4))
+
 ## [1.119.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.119.0-dev.2...v1.119.0-dev.3) (2026-12-31)
 
 ### Bug Fixes
