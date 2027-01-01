@@ -200,7 +200,9 @@ CHANGES = {
         ("feat(Viber - Clone app)!: use new package name", "", "Viber"),
         ("feat(Proton Pass and VPN - Floating navigation bar)!: drop old style", "", f"{PASS}, {VPN}"),
         ("perf(Viber - Clone app): start faster", "", "Viber"), ("fix: keep Viber calls alive", "", UNNAMED),
-        ("fix: receive push notifications in six apps", "", UNNAMED), ("feat: update to Patcher 2.9.1", "", UNNAMED),
+        ("fix: receive push notifications in six apps", "", UNNAMED),
+        ("feat: update to Patcher", "", UNNAMED), ("feat: update to Patcher 2.9.1 in Viber", "", UNNAMED),
+        ("feat(Vibre): update to Patcher 2.9.1", "", UNNAMED),
         ("fix(Viber): share links with Yuka", "", "Viber"),
     ),
 }
@@ -340,6 +342,11 @@ class ChangelogAppsTest(unittest.TestCase):
         for scope, line in UNCLEAR_LINES:
             with self.subTest(scope=scope):
                 self.assertEqual(self.note(commit, f"fix({scope}): dim"), (line, [f"* **{scope}:** dim"]))
+
+    def test_patcher_update_needs_no_app(self):
+        commit = self.checkout.commit("feat: update to Patcher 2.9.1")
+        self.assertEqual(self.refused(), {})
+        self.assertEqual(self.note(commit, "feat: update to Patcher 2.9.1"), ("update to Patcher 2.9.1", []))
 
     def test_refusal_says_what_to_write(self):
         for scope in MESSAGES:
