@@ -2990,6 +2990,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val SIMPLE_FLASHLIGHT = Compatibility(
+        name = "Simple Flashlight",
+        packageName = "com.simplemobiletools.flashlight",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "c5762587d908c1c1c3e5156df76db3cda4b04402bdf6c37d3662a3c2cf2110e3",
+        ),
+        targets = listOf(
+            AppTarget(version = "6.1.3", versionCode = 126, minSdk = 26),
+        ),
+    )
+
     val SIRO = Compatibility(
         name = "Siro: Data Usage Monitor",
         packageName = "com.mosh.siro",
@@ -3307,6 +3319,7 @@ internal object AppCompatibilities {
         SIMPLE_CAMERA,
         SIMPLE_CONTACTS,
         SIMPLE_FILE_MANAGER,
+        SIMPLE_FLASHLIGHT,
     )
 
     val VPNIFY = Compatibility(
