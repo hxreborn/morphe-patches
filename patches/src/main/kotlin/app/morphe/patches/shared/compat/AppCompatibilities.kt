@@ -2954,6 +2954,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val SIMPLE_CAMERA = Compatibility(
+        name = "Simple Camera",
+        packageName = "com.simplemobiletools.camera",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "385aa3d9a95f231ba8d09d62c2f6a6befa42121a0dc3a7c60f21675b0a50614e",
+        ),
+        targets = listOf(
+            AppTarget(version = "6.1.1", versionCode = 112, minSdk = 29),
+        ),
+    )
+
     val SIRO = Compatibility(
         name = "Siro: Data Usage Monitor",
         packageName = "com.mosh.siro",
@@ -3268,6 +3280,7 @@ internal object AppCompatibilities {
         MUSIC_CUTTER,
         PIXEL_4D,
         SIMPLE_CALENDAR,
+        SIMPLE_CAMERA,
     )
 
     val VPNIFY = Compatibility(
