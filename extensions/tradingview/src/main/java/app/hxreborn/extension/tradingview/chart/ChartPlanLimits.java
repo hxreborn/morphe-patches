@@ -22,7 +22,6 @@ package app.hxreborn.extension.tradingview.chart;
 
 import android.util.Log;
 import android.webkit.WebView;
-import androidx.webkit.WebViewFeature;
 
 import app.hxreborn.extension.tradingview.WebAssets;
 
@@ -35,9 +34,9 @@ public final class ChartPlanLimits {
     }
 
     public static void addPlanLimitsScript(WebView view) {
-        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
-            ChartRefresh.addStartScript(view, WebAssets.TRADINGVIEW_BUILT_CHART_WEBVIEW);
-            ChartRefresh.addStartScript(view, WebAssets.TRADINGVIEW_PLAN_LIMITS_WEBVIEW);
+        if (ChartRefresh.supportsStartScripts()) {
+            ChartRefresh.addStartScript(view, WebAssets.TRADINGVIEW_BUILT_CHART_WEBVIEW, ChartRefresh.ANY_ORIGIN_RULES);
+            ChartRefresh.addStartScript(view, WebAssets.TRADINGVIEW_PLAN_LIMITS_WEBVIEW, ChartRefresh.ANY_ORIGIN_RULES);
             ChartRefresh.attach(view);
             return;
         }

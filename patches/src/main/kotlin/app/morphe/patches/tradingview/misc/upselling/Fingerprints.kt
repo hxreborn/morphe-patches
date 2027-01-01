@@ -8,15 +8,18 @@
 package app.morphe.patches.tradingview.misc.upselling
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.methodCall
+import com.android.tools.smali.dexlib2.Opcode
 
 internal object PaywallEventPushFingerprint : Fingerprint(
-    definingClass = "Lcom/tradingview/paywalls/impl/service/PaywallEventsDelegate;",
+    definingClass = "/PaywallServiceImpl;",
     name = "push",
     returnType = "Ljava/lang/Object;",
+    parameters = listOf("L", "L", "L", "L"),
 )
 
 internal object SupportedPaywallsFingerprint : Fingerprint(
-    definingClass = "Lcom/tradingview/paywalls/impl/service/PaywallsServiceImpl;",
+    definingClass = "/PaywallsServiceImpl;",
     name = "getSupportedPaywallsFeatures",
     returnType = "Ljava/util/List;",
     parameters = listOf(),
@@ -32,8 +35,22 @@ internal object GoProActionDispatchFingerprint : Fingerprint(
 internal object UpgradeButtonParamsFingerprint : Fingerprint(
     definingClass = "Lcom/tradingview/tradingviewapp/gopro/impl/upgradebutton/UpgradeParamsInteractorImpl;",
     name = "getParamsFlow",
-    returnType = "Lkotlinx/coroutines/flow/Flow;",
     parameters = listOf("Lcom/tradingview/tradingviewapp/gopro/api/view/upgradebutton/HostScreen;"),
+)
+
+internal object PaywallStoreStateFlowFingerprint : Fingerprint(
+    definingClass = "/PaywallStoreImpl;",
+    name = "<init>",
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("Ljava/lang/Object;"), returnType = "L"),
+    ),
+)
+
+internal object MenuBannerSelectionFingerprint : Fingerprint(
+    definingClass = "Lcom/tradingview/tradingviewapp/gopro/impl/profilebanner/GoProProfileBannerInteractorImpl;",
+    name = "selectBanner",
+    returnType = "L",
+    parameters = listOf(),
 )
 
 internal object MenuBannerContentFingerprint : Fingerprint(
@@ -50,12 +67,11 @@ internal object MenuProfileItemsFingerprint : Fingerprint(
 internal object WatchlistBannerUpdateFingerprint : Fingerprint(
     definingClass = "Lcom/tradingview/tradingviewapp/watchlist/impl/module/symbols/service/WatchlistBannerServiceImpl;",
     name = "updateBanner",
-    returnType = "V",
 )
 
 internal object FullscreenSalePromoFingerprint : Fingerprint(
     definingClass = "Lcom/tradingview/tradingviewapp/gopro/impl/promo/ForcePromoInteractorImpl;",
     name = "getForcePromoRoundOrNull",
     returnType = "Ljava/lang/Object;",
-    parameters = listOf("Lkotlin/coroutines/Continuation;"),
+    parameters = listOf("L"),
 )

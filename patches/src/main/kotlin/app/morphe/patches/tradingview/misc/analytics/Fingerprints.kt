@@ -9,16 +9,11 @@ package app.morphe.patches.tradingview.misc.analytics
 
 import app.morphe.patcher.Fingerprint
 
-internal object NetworkTelemetryClassFingerprint : Fingerprint(
-    returnType = "V",
-    strings = listOf("oneThreadScope", "singleThreadIOScope"),
-)
-
 internal object NetworkTelemetryInitializationFingerprint : Fingerprint(
-    classFingerprint = NetworkTelemetryClassFingerprint,
+    definingClass = "Lcom/tradingview/tradingviewapp/plugin/telemetry/data/NetworkTelemetryWrapperImpl;",
+    name = "initMeterIfNeed",
     returnType = "V",
     parameters = listOf("Z"),
-    isStatic = false,
 )
 
 internal object SnowPlowTrackerInitializationFingerprint : Fingerprint(

@@ -29,7 +29,7 @@ val unlockChartFeaturesPatch: Patch = patch(
 ) {
     dependsOn(tradingviewUnlockChartFeaturesExtensionPatch)
     compatibleWith(AppCompatibilities.TRADINGVIEW)
-    dependsOn(patchesSettingsPatch)
+    dependsOn(patchesSettingsPatch, startScriptsPatch)
     execute {
         markPatchApplied("unlockChartFeatures", unlockChartFeaturesPatch)
         InitWebViewFingerprint.method.addInstructions(

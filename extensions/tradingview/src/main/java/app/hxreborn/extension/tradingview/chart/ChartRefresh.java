@@ -26,13 +26,12 @@ import java.util.WeakHashMap;
 
 import android.content.Context;
 import android.webkit.WebView;
-import androidx.webkit.WebViewCompat;
 
 import app.hxreborn.extension.tradingview.PatchSettings;
 
 public final class ChartRefresh {
 
-    private static final Set<String> ANY_ORIGIN_RULES = Collections.singleton("*");
+    static final Set<String> ANY_ORIGIN_RULES = Collections.singleton("*");
 
     private static final Set<WebView> PAGES = Collections.newSetFromMap(new WeakHashMap<>());
 
@@ -41,19 +40,22 @@ public final class ChartRefresh {
 
     static void attach(WebView page) {
         PAGES.add(page);
-        addStartScript(page, PatchSettings.chartRefreshRate(page.getContext()).script());
+        addStartScript(page, PatchSettings.chartRefreshRate(page.getContext()).script(), ANY_ORIGIN_RULES);
     }
 
     public static void applySavedRate(Context context) {
         String script = PatchSettings.chartRefreshRate(context).script();
         for (WebView page : PAGES) {
-            addStartScript(page, script);
+            addStartScript(page, script, ANY_ORIGIN_RULES);
             page.evaluateJavascript(script, null);
         }
     }
 
-    static void addStartScript(WebView page, String script) {
-        WebViewCompat.addDocumentStartJavaScript(page, script, ANY_ORIGIN_RULES);
+    public static boolean supportsStartScripts() {
+        return false;
+    }
+
+    public static void addStartScript(WebView page, String script, Set<String> originRules) {
     }
 
 }

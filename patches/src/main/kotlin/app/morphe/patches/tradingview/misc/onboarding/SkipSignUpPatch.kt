@@ -8,6 +8,7 @@
 package app.morphe.patches.tradingview.misc.onboarding
 
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tradingview.misc.settings.addInstructionsWhenSwitchOn
@@ -15,6 +16,8 @@ import app.morphe.patches.tradingview.misc.settings.markPatchApplied
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
 
 private const val SKIP_SIGN_UP_KEY = "skip_sign_up"
+private const val WELCOME_SCREEN_FORM =
+    "Lcom/tradingview/tradingviewapp/feature/onboarding/api/model/WelcomeScreenForm;"
 
 @Suppress("unused")
 val skipSignUpPatch: Patch = patch(
@@ -26,12 +29,19 @@ val skipSignUpPatch: Patch = patch(
 
     execute {
         markPatchApplied("skipSignUp", skipSignUpPatch)
-        OnboardingAvailabilityFingerprint.method.addInstructionsWhenSwitchOn(
-            SKIP_SIGN_UP_KEY,
-            """
-                sget-object t0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-                return-object t0
-            """,
-        )
+        val startupSignInCheck = if (classDefByOrNull(WELCOME_SCREEN_FORM) != null) {
+            StartupSignInRequiredFingerprint.method
+        } else {
+            null
+        }
+        listOfNotNull(OnboardingAvailabilityFingerprint.method, startupSignInCheck).forEach { signUpCheck ->
+            signUpCheck.addInstructionsWhenSwitchOn(
+                SKIP_SIGN_UP_KEY,
+                """
+                    sget-object t0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+                    return-object t0
+                """,
+            )
+        }
     }
 }

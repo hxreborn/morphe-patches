@@ -13,5 +13,5 @@ internal object LaunchRatingPromptFingerprint : Fingerprint(
     definingClass = "Lcom/tradingview/tradingviewapp/interactors/InAppScenariosInteractorImpl;",
     name = "checkForRateUsShouldBeShown",
     returnType = "Ljava/lang/Object;",
-    parameters = listOf("Lkotlin/coroutines/Continuation;"),
+    parameters = listOf("L"),
 )

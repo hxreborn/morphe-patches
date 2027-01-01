@@ -21,6 +21,9 @@ internal const val PANEL_BUTTON_ITEM = "$NATIVE_PANEL_PACKAGE/ChartNativePanelPr
 internal const val PANEL_ITEM_TYPE = "$NATIVE_PANEL_PACKAGE/ChartNativePanelPresentationItemType;"
 internal const val TRADING_PANEL_ITEM = "$NATIVE_PANEL_PACKAGE/ChartNativePanelPresentationItemType\$Trading;"
 internal const val ORDER_PANEL_ITEM = "$NATIVE_PANEL_PACKAGE/ChartNativePanelPresentationItemType\$OrderPanel;"
+private const val CHART_MENU_MODEL_PACKAGE =
+    "Lcom/tradingview/tradingviewapp/feature/chartnativemenu/impl/module/settings/model"
+internal const val CHART_MENU_BUTTON = "$CHART_MENU_MODEL_PACKAGE/ListChartMenuButtonItem;"
 private const val MARKET_FRAGMENT = "Lcom/tradingview/tradingviewapp/feature/market/module/feed/view/MarketFragment;"
 
 internal object BrokersListModeFingerprint : Fingerprint(
@@ -28,6 +31,25 @@ internal object BrokersListModeFingerprint : Fingerprint(
     name = "getBrokersListMode",
     returnType = BROKERS_LIST_MODE,
     parameters = listOf(),
+)
+
+internal object BrokersListOpenFingerprint : Fingerprint(
+    definingClass = "Lcom/tradingview/tradingviewapp/feature/brokers/list/impl/shared/interactor/BrokersEventsInteractorImpl;",
+    name = "openBrokersList",
+    returnType = "V",
+)
+
+internal object ChartMenuOrderRowFingerprint : Fingerprint(
+    definingClass = "$CHART_MENU_MODEL_PACKAGE/ListChartMenuItemKt;",
+    name = "isAddOrder",
+    returnType = "Z",
+    parameters = listOf(CHART_MENU_BUTTON),
+)
+
+internal object ChartMenuStateFingerprint : Fingerprint(
+    definingClass = "$CHART_MENU_MODEL_PACKAGE/MenuState;",
+    name = "<init>",
+    parameters = listOf("Ljava/util/List;", "Z"),
 )
 
 internal object MarketBrokersBlockFingerprint : Fingerprint(
@@ -60,8 +82,8 @@ internal object SymbolTradeButtonFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(
         "Lcom/tradingview/tradingviewapp/symbol/curtain/impl/symbol/SymbolScreenViewModel;",
-        "Lcom/tradingview/tradingviewapp/symbol/curtain/impl/utils/animator/AnimationSync;",
-        "Landroidx/compose/runtime/Composer;",
+        "L",
+        "L",
         "I",
     ),
 )

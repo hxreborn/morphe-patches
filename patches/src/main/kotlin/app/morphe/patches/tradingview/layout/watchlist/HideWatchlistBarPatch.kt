@@ -17,6 +17,7 @@ import app.morphe.patches.shared.misc.extension.tradingviewHideWatchlistBarExten
 import app.morphe.patches.tradingview.misc.settings.markPatchApplied
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/tradingview/watchlist/WatchlistBar;"
@@ -69,18 +70,17 @@ val hideWatchlistBarPatch: Patch = patch(
         )
 
         WatchlistCatalogCollectorFingerprint.match().let { match ->
-            val (_, adapterUpdate) = match.instructionMatches
-            val fragmentField = match.classDef.fields.single { it.type == WATCHLIST_FRAGMENT }.name
+            val (_, chipsResult, fragmentRead) = match.instructionMatches
             match.method.apply {
-                val chipsRegister = getInstruction<FiveRegisterInstruction>(adapterUpdate.index).registerD
+                val chipsRegister = getInstruction<OneRegisterInstruction>(chipsResult.index).registerA
+                val fragmentRegister = getInstruction<TwoRegisterInstruction>(fragmentRead.index).registerA
                 addInstructions(
-                    adapterUpdate.index + 1,
+                    fragmentRead.index + 1,
                     """
                         invoke-static { v$chipsRegister }, $EXTENSION_CLASS->setChips(Ljava/util/List;)V
-                        iget-object t0, p0, ${match.classDef.type}->$fragmentField:$WATCHLIST_FRAGMENT
                         invoke-static { }, $EXTENSION_CLASS->isEditing()Z
-                        move-result t1
-                        invoke-static { t0, t1 }, ${ChipsEditableModeAccessorFingerprint.method}
+                        move-result t0
+                        invoke-static { v$fragmentRegister, t0 }, ${ChipsEditableModeAccessorFingerprint.method}
                     """,
                 )
             }

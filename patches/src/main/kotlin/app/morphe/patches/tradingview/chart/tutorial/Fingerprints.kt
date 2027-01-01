@@ -25,3 +25,10 @@ internal object UpdatedUserTutorialFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf(),
 )
+
+internal object ChartTourOfferFingerprint : Fingerprint(
+    definingClass =
+    "Lcom/tradingview/tradingviewapp/feature/chart/impl/module/chart/view/ToolbarTutorialStateMachine;",
+    name = "onChartDataChanged",
+    returnType = "Ljava/util/List;",
+)

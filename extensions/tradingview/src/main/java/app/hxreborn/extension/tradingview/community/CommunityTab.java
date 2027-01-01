@@ -20,9 +20,13 @@
  */
 package app.hxreborn.extension.tradingview.community;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import android.view.View;
 
 import app.hxreborn.extension.tradingview.PatchSettings;
+import app.hxreborn.extension.tradingview.settings.PatchSwitch;
 
 @SuppressWarnings("unused")
 public final class CommunityTab {
@@ -34,6 +38,15 @@ public final class CommunityTab {
         if (tab != null && PatchSettings.isEnabled(tab.getContext(), PatchSettings.HIDE_COMMUNITY_TAB)) {
             tab.setVisibility(View.GONE);
         }
+    }
+
+    public static List<Object> withoutHidden(List<Object> tabs, Object communityTab) {
+        if (!PatchSwitch.isOn(PatchSettings.HIDE_COMMUNITY_TAB)) {
+            return tabs;
+        }
+        List<Object> shown = new ArrayList<>(tabs);
+        shown.remove(communityTab);
+        return shown;
     }
 
 }

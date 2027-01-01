@@ -18,6 +18,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.PublicXmlManager
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resource.hasResourceId
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.sharedGlassNavigationExtensionPatch
@@ -29,6 +30,7 @@ import app.morphe.patches.shared.misc.smali.replaceIntStub
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.toJavaClassName
 import app.morphe.patches.tradingview.layout.community.BottomTabViewInitViewsFingerprint
+import app.morphe.patches.tradingview.misc.settings.addInstructionsWhenSwitchOn
 import app.morphe.patches.tradingview.misc.settings.markPatchApplied
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
 import app.morphe.util.ResourceGroup
@@ -37,6 +39,7 @@ import app.morphe.util.findElementByAttributeValueOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import org.w3c.dom.Element
 
 private const val ANDROID_ICON_ID = 0x01020006
@@ -47,9 +50,8 @@ private const val RESERVE_SPACE = "$EXTENSION_CLASS->reserveSpace(Landroid/view/
 private const val DIVIDER_VIEW = "com.tradingview.tradingviewapp.core.view.custom.DividerView"
 private const val DIVIDER_ID = "hx_tradingview_navigation_divider"
 private const val PILL_DRAWABLE = "hx_tradingview_glass_navigation"
+private const val LEGACY_FILL_ATTRIBUTE = "colorBackground"
 private const val CONTENT_ID = "main_fl_content_container"
-private const val SNACKBAR_VIEW = "$SNACKBAR_CLASS->view:Lcom/google/android/material/snackbar/BaseTransientBottomBar\$SnackbarBaseLayout;"
-private const val VIEW_HOLDER_ITEM = "Landroidx/recyclerview/widget/RecyclerView\$ViewHolder;->itemView:Landroid/view/View;"
 
 @Suppress("unused")
 val floatingNavigationBarPatch: Patch = patch(
@@ -69,6 +71,16 @@ val floatingNavigationBarPatch: Patch = patch(
             offersStyle = true,
         )
         copyResources("tradingview", ResourceGroup("drawable", "$PILL_DRAWABLE.xml"))
+        if (!hasResourceId(ResourceType.ATTR, LEGACY_FILL_ATTRIBUTE)) {
+            document("res/drawable/$PILL_DRAWABLE.xml").use { document ->
+                mapOf(
+                    "solid" to "?dsBackgroundColorPrimaryInverse",
+                    "stroke" to "?dsBorderColorPrimaryNeutralExtraLight",
+                ).forEach { (tag, color) ->
+                    (document.getElementsByTagName(tag).item(0) as Element).setAttribute("android:color", color)
+                }
+            }
+        }
         document("res/layout/fragment_main.xml").use { document ->
             val elements = document.getElementsByTagName("*")
             val overlay = elements.findElementByAttributeValueOrThrow("android:id", "@id/main_cbo_bottom")
@@ -129,19 +141,30 @@ val floatingNavigationBarPatch: Patch = patch(
             addInstructions(
                 returnIndex,
                 """
-                    iget-object t0, v$holder, $VIEW_HOLDER_ITEM
+                    iget-object t0, v$holder, $returnType->itemView:Landroid/view/View;
                     invoke-static { t0 }, $RESERVE_SPACE
+                """,
+            )
+        }
+        if (hasFloatingTabBar()) {
+            HostFloatingTabBarFingerprint.method.addInstructionsWhenSwitchOn(
+                "floating_navigation_bar",
+                """
+                    const/4 t0, 0x0
+                    return t0
                 """,
             )
         }
         ChartInsetsFingerprint.method.addInstruction(0, "invoke-static { p1 }, $RESERVE_SPACE")
         SnackbarMarginsFingerprint.method.apply {
-            val insetIndex = SnackbarMarginsFingerprint.instructionMatches.first().index
+            val matches = SnackbarMarginsFingerprint.instructionMatches
+            val snackbarView = getInstruction<ReferenceInstruction>(matches.first().index).reference
+            val insetIndex = matches.last().index
             val inset = getInstruction<OneRegisterInstruction>(insetIndex).registerA
             addInstructions(
                 insetIndex + 1,
                 """
-                    iget-object t0, p0, $SNACKBAR_VIEW
+                    iget-object t0, p0, $snackbarView
                     invoke-static { t0, v$inset }, $EXTENSION_CLASS->snackbarBottomInset(Landroid/view/View;I)I
                     move-result v$inset
                 """,

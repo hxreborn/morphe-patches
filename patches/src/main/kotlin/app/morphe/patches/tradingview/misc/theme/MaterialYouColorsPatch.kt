@@ -22,8 +22,10 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.tradingviewMaterialYouColorsExtensionPatch
+import app.morphe.patches.shared.misc.smali.argumentRegisters
 import app.morphe.patches.shared.misc.smali.replaceArrayStub
 import app.morphe.patches.tradingview.chart.InitWebViewFingerprint
+import app.morphe.patches.tradingview.chart.startScriptsPatch
 import app.morphe.patches.tradingview.misc.settings.markPatchApplied
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
 import app.morphe.util.asSequence
@@ -33,6 +35,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/tradingview/theme/MaterialYouColors;"
@@ -48,7 +51,8 @@ private const val ACCENT_GETTER = "getPrimaryAccent-"
 private val COMPOSE_GRAY_PREFIXES = listOf("coldGray", "main")
 private val PALETTE_COLOR_PREFIXES = listOf("cold_gray_", "tv_blue_", "tvblue_", "main_white", "white_transparent")
 private val PALETTE_COLORS = setOf("white", "black", "main_black", "black_transparent_10_percent")
-private val THEME_STYLES = setOf("DsAppTheme", "DsAppTheme.Dark", "AppTheme", "AppTheme.Dark")
+private val LITERAL_COLOR_STYLES = setOf("DsAppColors.Light", "DsAppColors.Dark")
+private val THEME_STYLES = setOf("DsAppTheme", "DsAppTheme.Dark", "AppTheme", "AppTheme.Dark") + LITERAL_COLOR_STYLES
 
 private enum class ColorRole(val idsStub: String, val attributes: Set<String>) {
     CONTROL(
@@ -62,6 +66,7 @@ private enum class ColorRole(val idsStub: String, val attributes: Set<String>) {
         ),
     ),
     CONTAINER("containerColorIds", setOf("colorBackgroundChip")),
+    PALETTE("paletteColorIds", emptySet()),
     ;
 
     companion object {
@@ -70,7 +75,7 @@ private enum class ColorRole(val idsStub: String, val attributes: Set<String>) {
 }
 
 private data class ColorAlias(val role: ColorRole, val hostReference: String) {
-    val name = "hx_tradingview_${role.name.lowercase()}_${hostReference.removePrefix(COLOR_REFERENCE)}"
+    val name = "hx_tradingview_${role.name.lowercase()}_${hostReference.removePrefix(COLOR_REFERENCE).removePrefix("#")}"
 }
 
 @Suppress("unused")
@@ -80,7 +85,7 @@ val materialYouColorsPatch: Patch = patch(
         "Requires Android 12 or later. Starts after you pick a style in the Patches menu.",
 ) {
     compatibleWith(AppCompatibilities.TRADINGVIEW)
-    dependsOn(patchesSettingsPatch, tradingviewMaterialYouColorsExtensionPatch)
+    dependsOn(patchesSettingsPatch, startScriptsPatch, tradingviewMaterialYouColorsExtensionPatch)
 
     execute {
         markPatchApplied("materialYouColors", materialYouColorsPatch)
@@ -93,9 +98,10 @@ val materialYouColorsPatch: Patch = patch(
                 .map { resourceId(ResourceType.COLOR, it).toInt() }
                 .toList()
         }
+        val literalIds = aliasIds[ColorRole.PALETTE].orEmpty()
         PaletteColorIdsFingerprint.classDef.apply {
-            replaceColorIds("paletteColorIds", paletteIds)
-            aliasIds.forEach { (role, ids) -> replaceColorIds(role.idsStub, ids) }
+            replaceColorIds(ColorRole.PALETTE.idsStub, paletteIds + literalIds)
+            (aliasIds - ColorRole.PALETTE).forEach { (role, ids) -> replaceColorIds(role.idsStub, ids) }
         }
 
         ApplicationOnCreateFingerprint.method.addInstructions(
@@ -103,26 +109,19 @@ val materialYouColorsPatch: Patch = patch(
             "invoke-static { p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Application;)V",
         )
         DesignPaletteFingerprint.method.recolorGrays()
-        listOf(
-            LightDesignColorsFingerprint,
-            DarkDesignColorsFingerprint,
-            LightAppColorsFingerprint,
-            DarkAppColorsFingerprint,
-        ).forEach { fingerprint ->
-            if (fingerprint.method.recolorGetterResults(RECOLOR) { !it.readsPaletteGray() } == 0) {
-                throw PatchException("${fingerprint.method.name} reads no palette colors")
-            }
+        val accentFields = if (LightDesignColorsFingerprint.methodOrNull != null) {
+            recolorColorBuilders()
+            emptyList()
+        } else {
+            recolorColorClasses()
         }
-        recolorField(DESIGN_COLORS_CLASS, "buttonBrandBackgroundColor", RECOLOR_CONTROL)
-        recolorField(DESIGN_FILL_CLASS, "primaryNeutralExtraHeavy", RECOLOR_CONTROL)
-        recolorField(APP_COLORS_CLASS, "settingsCardColor", RECOLOR_CARD)
         listOfNotNull(
             OrderSideTextFingerprint.method,
             OrderSubmitButtonFingerprint.method,
             CompactOrderSideButtonFingerprint.matchOrNull()?.method,
             ReplayTradingPanelFingerprint.method,
             TradingActivityBarFingerprint.method,
-        ).forEach { it.restoreBuyBlue() }
+        ).forEach { it.restoreBuyBlue(accentFields) }
         InitWebViewFingerprint.method.addInstructions(
             0,
             "invoke-static { p1 }, $EXTENSION_CLASS->addChartFrameStyle(Landroid/webkit/WebView;)V",
@@ -130,14 +129,74 @@ val materialYouColorsPatch: Patch = patch(
     }
 }
 
+private fun recolorColorBuilders() {
+    listOf(
+        LightDesignColorsFingerprint,
+        DarkDesignColorsFingerprint,
+        LightAppColorsFingerprint,
+        DarkAppColorsFingerprint,
+    ).forEach { fingerprint ->
+        val results = fingerprint.method.getterResultIndices { !it.readsPaletteGray() }
+        if (results.isEmpty()) {
+            throw PatchException("${fingerprint.method.name} reads no palette colors")
+        }
+        fingerprint.method.recolorResults(results, RECOLOR)
+    }
+    recolorField(DESIGN_COLORS_CLASS, "buttonBrandBackgroundColor", RECOLOR_CONTROL)
+    recolorField(DESIGN_FILL_CLASS, "primaryNeutralExtraHeavy", RECOLOR_CONTROL)
+    recolorField(APP_COLORS_CLASS, "settingsCardColor", RECOLOR_CARD)
+}
+
+private fun recolorColorClasses(): List<FieldReference> {
+    val fill = DesignFillColorsTextFingerprint.method
+    val content = DesignContentColorsTextFingerprint.method
+    recolorField(
+        fill.definingClass,
+        fill.fieldPrintedAfter(", primaryNeutralExtraHeavy=").name,
+        RECOLOR_CONTROL,
+    )
+    return listOf(
+        fill.fieldPrintedAfter("Fill(primaryAccent="),
+        content.fieldPrintedAfter("Content(primaryAccent="),
+    )
+}
+
+private fun MutableMethod.fieldPrintedAfter(label: String): FieldReference {
+    val values = mutableMapOf<Int, Any>()
+    val printed = mutableListOf<Any>()
+    var formatted: Any? = null
+    instructions.forEach { instruction ->
+        val reference = (instruction as? ReferenceInstruction)?.reference
+        val register = (instruction as? OneRegisterInstruction)?.registerA
+        when {
+            reference is StringReference -> values[register!!] = reference.string
+            instruction.opcode == Opcode.IGET_WIDE -> values[register!!] = reference as FieldReference
+            reference is MethodReference && reference.parameterTypes.map(CharSequence::toString) == listOf("J") ->
+                formatted = values[instruction.argumentRegisters().first()]
+            reference is MethodReference -> instruction.argumentRegisters().mapNotNullTo(printed, values::get)
+            instruction.opcode == Opcode.MOVE_RESULT_OBJECT -> formatted?.let { values[register!!] = it }
+            instruction is TwoRegisterInstruction && instruction.opcode.name.startsWith("move-object") ->
+                values[instruction.registerB]?.let { values[instruction.registerA] = it }
+        }
+    }
+    return printed.getOrNull(printed.indexOf(label) + 1) as? FieldReference
+        ?: throw PatchException("$definingClass does not print a color after \"$label\"")
+}
+
 private fun addColorAliases(): Map<ColorRole, List<Int>> {
     val aliases = document(STYLES_FILE).use { styles ->
         styles.getElementsByTagName("item").asSequence().filterIsInstance<Element>()
-            .filter { (it.parentNode as Element).getAttribute("name") in THEME_STYLES }
             .mapNotNull { item ->
-                ColorRole.of(item.getAttribute("name"))?.let { role ->
-                    ColorAlias(role, item.textContent).also { item.textContent = COLOR_REFERENCE + it.name }
+                val style = (item.parentNode as Element).getAttribute("name")
+                val value = item.textContent
+                val isLiteral = value.startsWith("#")
+                if (style !in THEME_STYLES || !(isLiteral || value.startsWith(COLOR_REFERENCE))) {
+                    return@mapNotNull null
                 }
+                val role = ColorRole.of(item.getAttribute("name"))
+                    ?: ColorRole.PALETTE.takeIf { isLiteral && style in LITERAL_COLOR_STYLES }
+                    ?: return@mapNotNull null
+                ColorAlias(role, value).also { item.textContent = COLOR_REFERENCE + it.name }
             }
             .toSet()
     }
@@ -161,35 +220,45 @@ private fun addColorAliases(): Map<ColorRole, List<Int>> {
 private fun MutableClass.replaceColorIds(stub: String, ids: List<Int>) = replaceArrayStub(stub, "I", Int.SIZE_BYTES, ids.map(Int::toString))
 
 private fun MutableMethod.recolorGrays() {
-    instructions.withIndex()
-        .filter { (_, instruction) ->
-            val field = (instruction as? ReferenceInstruction)?.reference as? FieldReference
-            instruction.opcode == Opcode.SPUT_WIDE && field != null &&
-                COMPOSE_GRAY_PREFIXES.any(field.name::startsWith)
-        }
+    val colorWrites = instructions.withIndex()
+        .filter { (_, instruction) -> instruction.opcode == Opcode.SPUT_WIDE }
+    val namedGrays = colorWrites.filter { (_, instruction) ->
+        val field = (instruction as ReferenceInstruction).reference as FieldReference
+        COMPOSE_GRAY_PREFIXES.any(field.name::startsWith)
+    }
+    namedGrays.ifEmpty { colorWrites }
         .map { it.index }
         .asReversed()
         .forEach { recolorRegister(it, getInstruction<OneRegisterInstruction>(it).registerA) }
 }
 
-private fun MutableMethod.recolorGetterResults(hook: String, isColorGetter: (MethodReference) -> Boolean): Int {
-    val results = instructions.withIndex()
+private fun MutableMethod.getterResultIndices(isColorGetter: (MethodReference) -> Boolean) =
+    instructions.withIndex()
         .filter { (index, instruction) ->
             val getter = (instruction as? ReferenceInstruction)?.reference as? MethodReference
             getter != null && getter.returnType == "J" && getter.parameterTypes.isEmpty() && isColorGetter(getter) &&
                 getInstruction(index + 1).opcode == Opcode.MOVE_RESULT_WIDE
         }
         .map { it.index + 1 }
-    results.asReversed().forEach { recolorRegister(it + 1, getInstruction<OneRegisterInstruction>(it).registerA, hook) }
-    return results.size
-}
+
+private fun MutableMethod.fieldReadIndices(fields: List<FieldReference>) =
+    instructions.withIndex()
+        .filter { (_, instruction) ->
+            instruction.opcode == Opcode.IGET_WIDE && (instruction as ReferenceInstruction).reference in fields
+        }
+        .map { it.index }
+
+private fun MutableMethod.recolorResults(indices: List<Int>, hook: String) =
+    indices.asReversed().forEach { recolorRegister(it + 1, getInstruction<OneRegisterInstruction>(it).registerA, hook) }
 
 private fun MethodReference.readsPaletteGray() = COMPOSE_GRAY_PREFIXES.any { name.startsWith("get" + it.replaceFirstChar(Char::uppercase)) }
 
-private fun MutableMethod.restoreBuyBlue() {
-    if (recolorGetterResults(RESTORE_BUY_BLUE) { it.name.startsWith(ACCENT_GETTER) } != 1) {
+private fun MutableMethod.restoreBuyBlue(accentFields: List<FieldReference>) {
+    val reads = getterResultIndices { it.name.startsWith(ACCENT_GETTER) } + fieldReadIndices(accentFields)
+    if (reads.size != 1) {
         throw PatchException("$definingClass->$name does not read the accent color exactly once")
     }
+    recolorResults(reads, RESTORE_BUY_BLUE)
 }
 
 private fun MutableMethod.recolorRegister(index: Int, register: Int, hook: String = RECOLOR) = addInstructions(

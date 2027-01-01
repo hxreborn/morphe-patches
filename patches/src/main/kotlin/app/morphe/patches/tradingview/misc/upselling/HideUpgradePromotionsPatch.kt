@@ -7,10 +7,13 @@
  */
 package app.morphe.patches.tradingview.misc.upselling
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tradingview.misc.settings.addInstructionsWhenSwitchOn
@@ -19,15 +22,19 @@ import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val HIDE_UPGRADE_PROMOTIONS_KEY = "hide_upgrade_promotions"
 private const val BANNER_MODEL_PACKAGE = "Lcom/tradingview/tradingviewapp/feature/banner/api/model"
 private const val PAYMENT_ERROR_BANNER = "$BANNER_MODEL_PACKAGE/ProfileBanner\$PaymentErrorBanner;"
-private const val GO_PRO_WATCHLIST_BANNER = "$BANNER_MODEL_PACKAGE/GoProWatchlistBanner;"
+private const val PROMO_HEADER_BANNER = "$BANNER_MODEL_PACKAGE/WatchlistBanner\$PromoHeader;"
 private const val BLACK_FRIDAY_TEASER_BANNER = "$BANNER_MODEL_PACKAGE/WatchlistBanner\$BlackFridayTeaserHeader;"
 private const val REFER_FRIEND_ITEM = "Lcom/tradingview/tradingviewapp/feature/menu/impl/state/MenuItem\$ReferFriend;"
+private const val PROFILE_BANNER_PREFIX = "Lcom/tradingview/tradingviewapp/gopro/impl/profilebanner/GoProProfileBanner\$"
+private const val STATE_FLOW_CLASS = "Lkotlinx/coroutines/flow/StateFlowKt;"
+private const val STATE_FLOW_FACTORY = "$STATE_FLOW_CLASS->" +
+    "MutableStateFlow(Ljava/lang/Object;)Lkotlinx/coroutines/flow/MutableStateFlow;"
 private const val PLAN_LIMIT_NOTICE_CLASS = "Lapp/hxreborn/extension/tradingview/upselling/PlanLimitNotice;"
-private const val PAYWALL_CLASS_PREFIX = "Lcom/tradingview/paywalls/api/model/Paywall\$"
 private const val ALERT_LIMIT_NOTICE = "You've reached your plan's alert limit"
 private const val DEFAULT_NOTICE = "Your plan doesn't include this"
 private val NOTICES_BY_PAYWALL = mapOf(
@@ -41,7 +48,6 @@ private val NOTICES_BY_PAYWALL = mapOf(
     "MaxActiveWatchlistAlertsCountExceeded" to ALERT_LIMIT_NOTICE,
     "MaxOverallWatchlistAlertsCountExceeded" to ALERT_LIMIT_NOTICE,
 )
-private const val SCRIPT_TIME_LIMIT_PAYWALL = "scriptCalculationTime"
 private val PAYWALLS_WITHOUT_NOTICE = listOf("AdsFree", "FastDataFlow", "IdcFreeUser")
 
 @Suppress("unused")
@@ -61,14 +67,24 @@ val hideUpgradePromotionsPatch: Patch = patch(
         SupportedPaywallsFingerprint.method.keepScriptTimeLimitPaywallOffChartPage()
         GoProActionDispatchFingerprint.method.addWhenPromotionsHidden("return-void")
         FullscreenSalePromoFingerprint.method.returnNull()
-        UpgradeButtonParamsFingerprint.method.returnStateFlowOfNull()
-        MenuBannerContentFingerprint.method
-            .returnNullUnlessFirstParameterIsInstanceOf(PAYMENT_ERROR_BANNER)
-        MenuProfileItemsFingerprint.match().let { match ->
-            match.method.returnOnlyReferFriend(match.classDef.type)
+        val stateFlowFactory = if (classDefByOrNull(STATE_FLOW_CLASS) != null) {
+            STATE_FLOW_FACTORY
+        } else {
+            PaywallStoreStateFlowFingerprint.instructionMatches.first().instruction
+                .getReference<MethodReference>().toString()
+        }
+        UpgradeButtonParamsFingerprint.method.returnStateFlowOfNull(stateFlowFactory)
+        val menuBannerContent = MenuBannerContentFingerprint.methodOrNull
+        if (menuBannerContent != null) {
+            menuBannerContent.returnNullUnlessFirstParameterIsInstanceOf(PAYMENT_ERROR_BANNER)
+            MenuProfileItemsFingerprint.match().let { match ->
+                match.method.returnOnlyReferFriend(match.classDef.type)
+            }
+        } else {
+            MenuBannerSelectionFingerprint.method.keepOnlyPaymentErrorBanners()
         }
         WatchlistBannerUpdateFingerprint.method.nullFirstParameterIfInstanceOf(
-            GO_PRO_WATCHLIST_BANNER,
+            classDefBy(PROMO_HEADER_BANNER).interfaces.single(),
             BLACK_FRIDAY_TEASER_BANNER,
         )
     }
@@ -85,6 +101,8 @@ private fun MutableMethod.returnNull() = addWhenPromotionsHidden(
 )
 
 private fun MutableMethod.showPlanLimitNoticeInsteadOfPaywall() {
+    val paywallPrefix = parameterTypes.first().toString().removeSuffix(";") + "$"
+    fun paywallType(name: String) = classDefBy("$paywallPrefix$name;").type
     val skipPaywallsWithoutNotice = PAYWALLS_WITHOUT_NOTICE.joinToString("\n") { paywall ->
         "instance-of t0, p1, ${paywallType(paywall)}\nif-nez t0, :skip"
     }
@@ -105,7 +123,7 @@ private fun MutableMethod.showPlanLimitNoticeInsteadOfPaywall() {
             :show
             invoke-static { t0 }, $PLAN_LIMIT_NOTICE_CLASS->show(Ljava/lang/String;)V
             :skip
-            sget-object t0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+            const/4 t0, 0x0
             return-object t0
         """,
     )
@@ -114,23 +132,19 @@ private fun MutableMethod.showPlanLimitNoticeInsteadOfPaywall() {
 private fun MutableMethod.keepScriptTimeLimitPaywallOffChartPage() {
     val returnIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_OBJECT)
     val listRegister = getInstruction<OneRegisterInstruction>(returnIndex).registerA
-    addInstructionsWhenSwitchOn(
-        HIDE_UPGRADE_PROMOTIONS_KEY,
+    addInstructions(
+        returnIndex,
         """
-            const-string t0, "$SCRIPT_TIME_LIMIT_PAYWALL"
-            invoke-static { v$listRegister, t0 }, Lkotlin/collections/CollectionsKt;->plus(Ljava/util/Collection;Ljava/lang/Object;)Ljava/util/List;
+            invoke-static { v$listRegister }, $PLAN_LIMIT_NOTICE_CLASS->withScriptTimeLimitPaywall(Ljava/util/List;)Ljava/util/List;
             move-result-object v$listRegister
         """,
-        returnIndex,
     )
 }
 
-private fun paywallType(name: String) = classDefBy("$PAYWALL_CLASS_PREFIX$name;").type
-
-private fun MutableMethod.returnStateFlowOfNull() = addWhenPromotionsHidden(
+private fun MutableMethod.returnStateFlowOfNull(factory: String) = addWhenPromotionsHidden(
     """
         const/4 t0, 0x0
-        invoke-static { t0 }, Lkotlinx/coroutines/flow/StateFlowKt;->MutableStateFlow(Ljava/lang/Object;)Lkotlinx/coroutines/flow/MutableStateFlow;
+        invoke-static { t0 }, $factory
         move-result-object t0
         return-object t0
     """,
@@ -153,6 +167,22 @@ private fun MutableMethod.returnOnlyReferFriend(stateType: String) = addWhenProm
         return-object t0
     """,
 )
+
+private fun MutableMethod.keepOnlyPaymentErrorBanners() {
+    val returnIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_OBJECT)
+    val bannerRegister = getInstruction<OneRegisterInstruction>(returnIndex).registerA
+    addInstructionsWhenSwitchOn(
+        HIDE_UPGRADE_PROMOTIONS_KEY,
+        """
+            instance-of t0, v$bannerRegister, ${classDefBy("${PROFILE_BANNER_PREFIX}GracePeriod;").type}
+            if-nez t0, :host
+            instance-of t0, v$bannerRegister, ${classDefBy("${PROFILE_BANNER_PREFIX}HoldPeriod;").type}
+            if-nez t0, :host
+            const/4 v$bannerRegister, 0x0
+        """,
+        returnIndex,
+    )
+}
 
 private fun MutableMethod.nullFirstParameterIfInstanceOf(vararg types: String) {
     val clearWhenMatched = types.joinToString("\n") { type -> "instance-of t0, p1, $type\nif-nez t0, :clear" }

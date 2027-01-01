@@ -31,10 +31,9 @@ import android.content.res.loader.ResourcesLoader;
 import android.os.Build;
 import android.util.Log;
 import android.webkit.WebView;
-import androidx.webkit.WebViewCompat;
-import androidx.webkit.WebViewFeature;
 
 import app.hxreborn.extension.tradingview.PatchSettings;
+import app.hxreborn.extension.tradingview.chart.ChartRefresh;
 
 @SuppressWarnings("unused")
 public final class MaterialYouColors {
@@ -80,11 +79,11 @@ public final class MaterialYouColors {
         if (mapper == null) {
             return;
         }
-        if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+        if (!ChartRefresh.supportsStartScripts()) {
             Log.w(PatchSettings.LOG_TAG, "WebView does not support document start scripts, chart frame not recolored");
             return;
         }
-        WebViewCompat.addDocumentStartJavaScript(view, ChartFrameStyle.script(mapper), CHART_ORIGINS);
+        ChartRefresh.addStartScript(view, ChartFrameStyle.script(mapper), CHART_ORIGINS);
     }
 
     @TargetApi(Build.VERSION_CODES.S)

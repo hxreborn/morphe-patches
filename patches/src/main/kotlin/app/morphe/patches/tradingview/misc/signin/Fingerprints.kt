@@ -10,7 +10,6 @@ package app.morphe.patches.tradingview.misc.signin
 import app.morphe.patcher.Fingerprint
 
 internal object GoogleSignInEnabledFingerprint : Fingerprint(
-    definingClass = "Lcom/tradingview/tradingviewapp/feature/auth/impl/base/interactor/GoogleSignInInteractorImpl;",
+    definingClass = "/GoogleSignInInteractorImpl;",
     name = "isGoogleSignInEnabled",
-    returnType = "Z",
 )
