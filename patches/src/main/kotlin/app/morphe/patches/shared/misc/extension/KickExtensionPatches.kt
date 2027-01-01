@@ -27,3 +27,8 @@ internal val kickAmoledThemeExtensionPatch = patch {
     dependsOn(kickSettingsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/kick-amoled-theme.mpe")
 }
+
+internal val kickDownloadVideosExtensionPatch = patch {
+    dependsOn(kickSettingsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/kick-download-videos.mpe")
+}

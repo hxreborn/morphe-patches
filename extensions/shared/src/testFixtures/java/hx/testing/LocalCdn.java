@@ -70,6 +70,8 @@ public final class LocalCdn implements AutoCloseable {
 
     private final Map<String, String> redirects = new ConcurrentHashMap<>();
 
+    private final Map<String, AtomicInteger> droppedRequests = new ConcurrentHashMap<>();
+
     private final Map<String, AtomicInteger> hits = new ConcurrentHashMap<>();
 
     private final Map<String, List<String>> headers = new ConcurrentHashMap<>();
@@ -123,6 +125,10 @@ public final class LocalCdn implements AutoCloseable {
 
     public void redirect(String path, String location) {
         this.redirects.put(path, location);
+    }
+
+    public void dropRequests(String path, int count) {
+        this.droppedRequests.put(path, new AtomicInteger(count));
     }
 
     public String url(String path) {
@@ -235,6 +241,10 @@ public final class LocalCdn implements AutoCloseable {
     private void answer(OutputStream out, String path, String range, String cookie, List<String> received)
             throws IOException {
         this.hits.computeIfAbsent(path, (key) -> new AtomicInteger()).incrementAndGet();
+        AtomicInteger dropped = this.droppedRequests.get(path);
+        if (dropped != null && dropped.getAndDecrement() > 0) {
+            return;
+        }
         byte[] body = this.files.get(path);
         String requiredHeader = this.requiredHeaders.get(path);
         String location = this.redirects.get(path);

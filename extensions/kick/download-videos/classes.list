@@ -1,0 +1,8 @@
+app/hxreborn/extension/kick/download/DownloadRow
+app/hxreborn/extension/kick/download/DownloadService
+app/hxreborn/extension/kick/download/HostVideo
+app/hxreborn/extension/kick/download/MovieFile
+app/hxreborn/extension/kick/download/Playlist
+app/hxreborn/extension/kick/download/Segment
+app/hxreborn/extension/kick/download/StoragePrompt
+app/hxreborn/extension/kick/download/VideoDownload

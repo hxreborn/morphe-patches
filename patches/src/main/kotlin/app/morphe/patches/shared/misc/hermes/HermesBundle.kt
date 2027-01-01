@@ -11,13 +11,13 @@ import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.all.misc.hermes.HERMES_BUNDLE_PATH
 import java.security.MessageDigest
 
-private const val SHA1_LENGTH = 20
+internal const val SHA1_LENGTH = 20
 
-internal fun editHermesBundle(edit: (ByteArray) -> Unit) {
+internal fun editHermesBundle(edit: (ByteArray) -> Unit) = replaceHermesBundle { it.also(edit) }
+
+internal fun replaceHermesBundle(edit: (ByteArray) -> ByteArray) {
     val file = resourceFile(HERMES_BUNDLE_PATH, true)
-    val bundle = file.readBytes()
-
-    edit(bundle)
+    val bundle = edit(file.readBytes())
 
     val footerStart = bundle.size - SHA1_LENGTH
     MessageDigest.getInstance("SHA-1")
