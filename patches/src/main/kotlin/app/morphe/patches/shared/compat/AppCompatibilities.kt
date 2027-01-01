@@ -3026,6 +3026,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val SIMPLE_VOICE_RECORDER = Compatibility(
+        name = "Simple Voice Recorder",
+        packageName = "com.simplemobiletools.voicerecorder",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "45b349aee24ddcade7b4112ec0956a77532fb7d2807edfd4e0b3efc629dab4be",
+        ),
+        targets = listOf(
+            AppTarget(version = "6.1.6.1", versionCode = 111, minSdk = 26),
+        ),
+    )
+
     val SIRO = Compatibility(
         name = "Siro: Data Usage Monitor",
         packageName = "com.mosh.siro",
@@ -3346,6 +3358,7 @@ internal object AppCompatibilities {
         SIMPLE_FLASHLIGHT,
         SIMPLE_GALLERY,
         SIMPLE_MUSIC_PLAYER,
+        SIMPLE_VOICE_RECORDER,
     )
 
     val VPNIFY = Compatibility(
