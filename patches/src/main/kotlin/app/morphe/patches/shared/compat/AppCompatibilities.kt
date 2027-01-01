@@ -816,6 +816,18 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "2.11.1", versionCode = 314, minSdk = 24)),
     )
 
+    val DRAWING_PAD_LITE = Compatibility(
+        name = "Drawing Pad Lite",
+        packageName = "com.raed.drawing",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "b2c6d7f937c6c28f0ff35cbeaeb7162c45dfc1375aaf45a25e93494f4d2f5632",
+        ),
+        targets = listOf(
+            AppTarget(version = "2.6.3", versionCode = 30227, minSdk = 26),
+        ),
+    )
+
     val DSEEK = Compatibility(
         name = "DSeek",
         packageName = "com.deepseek.chat.nov",
@@ -3190,6 +3202,7 @@ internal object AppCompatibilities {
 
     val ZIPOAPPS_APPS = arrayOf(
         COLOR_WIDGETS,
+        DRAWING_PAD_LITE,
     )
 
     val VPNIFY = Compatibility(
