@@ -20,21 +20,16 @@
  */
 package app.hxreborn.extension.aliexpress.rewards;
 
-import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import android.app.Application;
+import android.content.Context;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class LaunchRewards {
-
-    private static final Executor worker = Executors
-        .newSingleThreadExecutor((runnable) -> new Thread(runnable, "hxLaunchRewards"));
-
-    private static final AtomicBoolean queued = new AtomicBoolean();
 
     private static final AtomicBoolean watchingReturns = new AtomicBoolean();
 
@@ -42,24 +37,22 @@ public final class LaunchRewards {
     }
 
     public static void runOnLaunch() {
-        watchReturns();
-        if (queued.compareAndSet(false, true)) {
-            worker.execute(LaunchRewards::collect);
-        }
-    }
-
-    private static void watchReturns() {
         if (PatchSettings.applicationContext() instanceof Application application
                 && watchingReturns.compareAndSet(false, true)) {
-            application.registerActivityLifecycleCallbacks(new ActivityReturns());
+            RewardChecks checks = new RewardChecks(
+                    Executors.newSingleThreadExecutor((runnable) -> new Thread(runnable, "hxLaunchRewards")),
+                    LaunchRewards::collect);
+            application.registerActivityLifecycleCallbacks(checks);
+            application.getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE)
+                .registerOnSharedPreferenceChangeListener(checks);
         }
     }
 
     private static void collect() {
-        queued.set(false);
         collectDailyCoins();
         useDailySpin();
         claimGoGoMatchCheckIn();
+        RewardToast.ofRewardCheck().show();
     }
 
     private static void collectDailyCoins() {

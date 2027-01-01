@@ -299,7 +299,10 @@ public class SettingsRows {
     }
 
     private void markRisk(LinearLayout row, String patchName) {
-        String risk = MenuStrings.patchRisk(this.context, patchName);
+        addRiskMark(row, MenuStrings.patchRisk(this.context, patchName));
+    }
+
+    public void addRiskMark(LinearLayout row, String risk) {
         if (risk != null && row.getChildAt(0) instanceof ImageView) {
             new RiskMark(this.context, this.style, risk).addTo(row);
         }

@@ -20,13 +20,10 @@
  */
 package app.hxreborn.extension.aliexpress.coins;
 
-import java.util.Collections;
 import java.util.Map;
 
 import android.app.ActivityManager;
 import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Process;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -37,10 +34,10 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
-import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
+import app.hxreborn.extension.aliexpress.rewards.FakeRewardRequests;
 import app.hxreborn.extension.aliexpress.rewards.RequestFailure;
 import app.hxreborn.extension.aliexpress.settings.AppliedPatches;
 import app.hxreborn.extension.aliexpress.settings.FakeHostStyle;
@@ -62,18 +59,8 @@ public class BrowseTasksTest {
 
     @Test
     public void passInTheBackgroundPausesWithoutReplacingTheStoredResult() {
-        Context application = RuntimeEnvironment.getApplication();
-        PackageInfo info = new PackageInfo();
-        info.packageName = application.getPackageName();
-        info.versionName = "8.180.1";
-        Shadows.shadowOf(application.getPackageManager()).installPackage(info);
-        ActivityManager.RunningAppProcessInfo process = new ActivityManager.RunningAppProcessInfo();
-        process.pid = Process.myPid();
-        process.importance = ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED;
-        Shadows.shadowOf((ActivityManager) application.getSystemService(Context.ACTIVITY_SERVICE))
-            .setProcesses(Collections.singletonList(process));
-        PatchSettings.initialize(application);
-        PatchSettings.setEnabled(AppliedPatches.COLLECT_DAILY_COINS, true);
+        FakeRewardRequests.start(AppliedPatches.COLLECT_DAILY_COINS);
+        FakeRewardRequests.setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED);
 
         RequestFailure stop = BrowseTasks.completeAll();
 

@@ -61,11 +61,14 @@ public final class AppliedPatches {
 
     public static final String CLAIM_GOGO_MATCH_CHECK_IN = "Claim GoGo Match check-in";
 
+    public static final String SHOW_REWARD_MESSAGES = "Show reward messages";
+
     public static final List<String> SWITCH_KEYS = Collections.unmodifiableList(
             Arrays.asList(REMOVE_SPONSORED_ITEMS, REMOVE_BUNDLE_DEALS, HIDE_SUPER_DEALS, DISABLE_ANALYTICS,
                     DISABLE_UPDATE_PROMPTS, ENABLE_IMAGE_SAVING, REMOVE_PROMOTIONAL_POPUPS, SKIP_SPLASH_PROMOTIONS,
-                    COLLECT_DAILY_COINS, USE_DAILY_SPIN, CLAIM_GOGO_MATCH_CHECK_IN, FLOATING_NAVIGATION_BAR,
-                    SANITIZE_SHARING_LINKS, REMOVE_PROMOTIONAL_NOTIFICATIONS, FIX_BACK_NAVIGATION));
+                    COLLECT_DAILY_COINS, USE_DAILY_SPIN, CLAIM_GOGO_MATCH_CHECK_IN, SHOW_REWARD_MESSAGES,
+                    FLOATING_NAVIGATION_BAR, SANITIZE_SHARING_LINKS, REMOVE_PROMOTIONAL_NOTIFICATIONS,
+                    FIX_BACK_NAVIGATION));
 
     private static final List<String> KEYS = Collections
         .unmodifiableList(Arrays.asList("collectDailyCoins", "disableAnalytics", "disableUpdatePrompts",

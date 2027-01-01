@@ -128,7 +128,7 @@ public final class RewardRequests {
         return (response != null) ? response : RequestFailure.CONNECTION;
     }
 
-    private static boolean awaitForeground() {
+    public static boolean awaitForeground() {
         if (inForeground()) {
             return true;
         }
@@ -159,7 +159,7 @@ public final class RewardRequests {
         return false;
     }
 
-    public static boolean inForeground() {
+    static boolean inForeground() {
         ActivityManager.RunningAppProcessInfo state = new ActivityManager.RunningAppProcessInfo();
         ActivityManager.getMyMemoryState(state);
         return state.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND;

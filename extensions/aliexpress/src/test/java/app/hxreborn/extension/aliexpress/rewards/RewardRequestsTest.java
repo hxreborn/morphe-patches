@@ -20,12 +20,10 @@
  */
 package app.hxreborn.extension.aliexpress.rewards;
 
-import java.util.Collections;
 import java.util.HashMap;
 
 import android.app.ActivityManager;
 import android.content.Context;
-import android.os.Process;
 
 import org.junit.After;
 import org.junit.Assert;
@@ -33,7 +31,6 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
-import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
@@ -53,39 +50,30 @@ public class RewardRequestsTest {
             .commit();
     }
 
-    private static void setImportance(int importance) {
-        ActivityManager.RunningAppProcessInfo process = new ActivityManager.RunningAppProcessInfo();
-        process.pid = Process.myPid();
-        process.importance = importance;
-        ActivityManager activityManager = (ActivityManager) RuntimeEnvironment.getApplication()
-            .getSystemService(Context.ACTIVITY_SERVICE);
-        Shadows.shadowOf(activityManager).setProcesses(Collections.singletonList(process));
-    }
-
     @Test
     public void appOnScreenIsInForeground() {
-        setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND);
+        FakeRewardRequests.setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND);
 
         Assert.assertTrue(RewardRequests.inForeground());
     }
 
     @Test
     public void appBehindAnotherAppIsNotInForeground() {
-        setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED);
+        FakeRewardRequests.setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED);
 
         Assert.assertFalse(RewardRequests.inForeground());
     }
 
     @Test
     public void appWithOnlyAServiceRunningIsNotInForeground() {
-        setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_SERVICE);
+        FakeRewardRequests.setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_SERVICE);
 
         Assert.assertFalse(RewardRequests.inForeground());
     }
 
     @Test
     public void rewardSwitchedOffSendsNothing() {
-        setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND);
+        FakeRewardRequests.setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND);
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
 
         PatchSettings.setEnabled(AppliedPatches.COLLECT_DAILY_COINS, false);
@@ -99,7 +87,7 @@ public class RewardRequestsTest {
 
     @Test
     public void browseRequestInTheBackgroundPausesAfterTheReturnGrace() {
-        setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED);
+        FakeRewardRequests.setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED);
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
         PatchSettings.setEnabled(AppliedPatches.COLLECT_DAILY_COINS, true);
 
@@ -111,7 +99,7 @@ public class RewardRequestsTest {
 
     @Test
     public void browseRequestInFrontStillHonoursTheSwitch() {
-        setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND);
+        FakeRewardRequests.setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND);
         PatchSettings.initialize(RuntimeEnvironment.getApplication());
         PatchSettings.setEnabled(AppliedPatches.COLLECT_DAILY_COINS, false);
 

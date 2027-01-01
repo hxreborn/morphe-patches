@@ -58,22 +58,27 @@ public final class GoGoMatchCheckIn {
     }
 
     public static void checkIn() {
-        if (!PatchSettings.claimGoGoMatchCheckIn() || !checkInStarted.compareAndSet(false, true)) {
+        if (!PatchSettings.claimGoGoMatchCheckIn()
+                || PatchSettings.confirmedToday(AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN)
+                || !checkInStarted.compareAndSet(false, true)) {
             return;
         }
-        String result = checkInUnlessDone(RewardRequests.languageAndCountry());
-        Log.i(PatchSettings.LOG_TAG, "GoGo Match check-in: " + result);
-        boolean stopped = RequestFailure.isStop(result);
-        if (stopped) {
+        try {
+            String result = checkInUnlessDone(RewardRequests.languageAndCountry());
+            Log.i(PatchSettings.LOG_TAG, "GoGo Match check-in: " + result);
+            boolean stopped = RequestFailure.isStop(result);
+            boolean confirmed = ALREADY_CHECKED_IN.equals(result) || GoGoMatchResponses.CHECKED_IN.equals(result);
+            PatchSettings.saveLastResult(AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN, result, confirmed);
+            if (confirmed) {
+                RewardToast.forgetProblem(AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN);
+            }
+            if (GoGoMatchResponses.CHECKED_IN.equals(result)) {
+                RewardToast.ofRewardCheck().addCollected(AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN, result);
+            } else if (!confirmed && !RequestFailure.SIGN_IN_NEEDED.summary.equals(result) && !stopped) {
+                RewardToast.ofRewardCheck().addProblem(AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN, result);
+            }
+        } finally {
             checkInStarted.set(false);
-        }
-        boolean confirmed = ALREADY_CHECKED_IN.equals(result) || GoGoMatchResponses.CHECKED_IN.equals(result);
-        if (!confirmed && PatchSettings.confirmedToday(AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN)) {
-            return;
-        }
-        PatchSettings.saveLastResult(AppliedPatches.CLAIM_GOGO_MATCH_CHECK_IN, result, confirmed);
-        if (!ALREADY_CHECKED_IN.equals(result) && !RequestFailure.SIGN_IN_NEEDED.summary.equals(result) && !stopped) {
-            RewardToast.show("GoGo Match: " + result);
         }
     }
 

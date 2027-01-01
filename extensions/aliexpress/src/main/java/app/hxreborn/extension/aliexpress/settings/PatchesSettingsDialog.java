@@ -29,6 +29,7 @@ import java.util.Set;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.DialogInterface;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
@@ -62,6 +63,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final String HIDE_NAVIGATION_BUTTONS_ICON = "hx_aliexpress_ic_bottom_navigation";
 
     private static final String CHECKOUT_CURRENCY_ICON = "hx_aliexpress_ic_currency";
+
+    private static final String REWARD_CHECKS_ICON = "hx_aliexpress_ic_timer";
 
     private final Activity activity;
 
@@ -136,6 +139,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 addNavigationBarRow(this, cards.card(toggle.section), row);
             }
         }
+        LinearLayout rewards = cards.card(SettingSection.REWARDS);
+        if (rewards.getChildCount() > 0) {
+            addRewardChecksRow(rewards);
+            addRewardMessagesSwitch(rewards);
+        }
         if (AppliedPatches.isApplied(HIDE_NAVIGATION_BUTTONS_PATCH)) {
             addHiddenTabsRow(cards.card(SettingSection.NAVIGATION));
         }
@@ -197,10 +205,16 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         for (int index = 0; index < labels.length; index++) {
             labels[index] = checkoutCurrencyLabel(currencies.get(index));
         }
-        AlertDialog selection = new AlertDialog.Builder(this.activity, this.style.dialogTheme())
-            .setTitle(MenuStrings.patchName(this.activity, AppliedPatches.name(CHECKOUT_CURRENCY_PATCH)))
-            .setSingleChoiceItems(labels, currencies.indexOf(PatchSettings.checkoutCurrency()), (shown, index) -> {
-                PatchSettings.setCheckoutCurrency(currencies.get(index));
+        showChoices(change, MenuStrings.patchName(this.activity, AppliedPatches.name(CHECKOUT_CURRENCY_PATCH)), labels,
+                currencies.indexOf(PatchSettings.checkoutCurrency()),
+                (shown, index) -> PatchSettings.setCheckoutCurrency(currencies.get(index)));
+    }
+
+    private void showChoices(RestartSetting change, String title, String[] labels, int checked,
+            DialogInterface.OnClickListener save) {
+        AlertDialog selection = new AlertDialog.Builder(this.activity, this.style.dialogTheme()).setTitle(title)
+            .setSingleChoiceItems(labels, checked, (shown, index) -> {
+                save.onClick(shown, index);
                 change.changed();
                 shown.dismiss();
                 refreshContent(this.scroll);
@@ -215,6 +229,59 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             return MenuStrings.text(this.activity, "hx_aliexpress_checkout_currency_app", "App currency");
         }
         return Currency.getInstance(currency).getDisplayName() + " (" + currency + ")";
+    }
+
+    private void addRewardChecksRow(LinearLayout card) {
+        int minutes = PatchSettings.rewardCheckMinutes();
+        boolean onReturn = minutes == PatchSettings.CHECK_ON_RETURN;
+        TextView value = this.rows.choiceRow(card, REWARD_CHECKS_ICON, rewardChecksTitle(),
+                MenuStrings.text(this.activity, "hx_aliexpress_reward_checks_summary",
+                        "Sets how often rewards are checked"),
+                onReturn ? MenuStrings.text(this.activity, "hx_aliexpress_reward_checks_on_open", "On open")
+                        : rewardChecksLabel(minutes),
+                setting(PatchSettings.REWARD_CHECK_MINUTES_KEY, RestartPolicy.LIVE, PatchSettings::rewardCheckMinutes),
+                this::showRewardChecksSelection);
+        this.rows.showAsDefault(value, onReturn);
+        if (!onReturn) {
+            this.rows.addRiskMark((LinearLayout) SettingsRows.lastRow(card),
+                    MenuStrings.text(this.activity, "hx_aliexpress_reward_checks_risk",
+                            "Checks for rewards by itself while the app is open. "
+                                    + "AliExpress may notice the regular requests, so a longer gap is safer"));
+        }
+    }
+
+    private void addRewardMessagesSwitch(LinearLayout card) {
+        String key = AppliedPatches.SHOW_REWARD_MESSAGES;
+        this.rows.switchRow(card, "hx_aliexpress_ic_messages",
+                MenuStrings.text(this.activity, "hx_aliexpress_reward_messages", "Show reward messages"),
+                MenuStrings.text(this.activity, "hx_aliexpress_reward_messages_summary",
+                        "Shows a short message when rewards are collected"),
+                PatchSettings.isEnabled(key), setting(key, RestartPolicy.LIVE, () -> PatchSettings.isEnabled(key)),
+                (checked) -> PatchSettings.setEnabled(key, checked));
+    }
+
+    private void showRewardChecksSelection(RestartSetting change) {
+        List<Integer> choices = PatchSettings.REWARD_CHECK_MINUTES;
+        String[] labels = new String[choices.size()];
+        for (int index = 0; index < labels.length; index++) {
+            labels[index] = rewardChecksLabel(choices.get(index));
+        }
+        showChoices(change, rewardChecksTitle(), labels, choices.indexOf(PatchSettings.rewardCheckMinutes()),
+                (shown, index) -> PatchSettings.setRewardCheckMinutes(choices.get(index)));
+    }
+
+    private String rewardChecksTitle() {
+        return MenuStrings.text(this.activity, "hx_aliexpress_reward_checks", "Check for rewards");
+    }
+
+    private String rewardChecksLabel(int minutes) {
+        return switch (minutes) {
+            case PatchSettings.CHECK_ON_RETURN -> MenuStrings.text(this.activity, "hx_aliexpress_reward_checks_return",
+                    "When the app opens or comes back");
+            case 1 -> MenuStrings.text(this.activity, "hx_aliexpress_reward_checks_minute", "Every minute");
+            default ->
+                MenuStrings.text(this.activity, "hx_aliexpress_reward_checks_minutes", "Every %1$s minutes", minutes);
+        };
     }
 
     private void showHiddenTabSelection(RestartSetting change) {

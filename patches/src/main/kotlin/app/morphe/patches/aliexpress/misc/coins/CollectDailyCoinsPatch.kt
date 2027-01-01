@@ -28,7 +28,8 @@ private fun Fingerprint.apiVersion() =
 @Suppress("unused")
 val collectDailyCoinsPatch: Patch = patch(
     name = "Collect daily coins",
-    description = "Checks in for Daily coins and completes browse tasks when the app opens. " +
+    description = "Checks in for Daily coins and completes browse tasks when you open or return to the app. " +
+        "Can also check on a timer. " +
         "Browse tasks pause when you leave the app and resume when you return. " +
         "Starts after you turn it on in the Patches menu.",
 ) {
