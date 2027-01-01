@@ -2242,6 +2242,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val PIXEL_4D = Compatibility(
+        name = "Pixel 4D Live Wallpapers",
+        packageName = "helectronsoft.com.live.wallpaper.pixel4d",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "de23e444a2cd83eb80283694555c80e17423dc782bc275fffffbb57b99f200d8",
+        ),
+        targets = listOf(
+            AppTarget(version = "3.4.12", versionCode = 475, minSdk = 26),
+        ),
+    )
+
     val PREISJAEGER = Compatibility(
         name = "Preisjäger",
         packageName = "com.preisjaeger",
@@ -3242,6 +3254,7 @@ internal object AppCompatibilities {
         EDGE_LIGHTING_BORDERLIGHT,
         FONTS_AA,
         MUSIC_CUTTER,
+        PIXEL_4D,
     )
 
     val VPNIFY = Compatibility(
