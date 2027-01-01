@@ -25,7 +25,7 @@ private const val SAVE_DOWNLOADS_ASSET = "assets/hx_save_downloads"
 val saveDownloadsPatch: Patch = patch(
     name = "Save downloads to phone",
     description = "Adds Save to phone to Downloads. It copies finished movies and episodes to " +
-        "Movies/MovieBox, where any video player can open them.",
+        "Movies/MovieBox or a folder you pick, where any video player can open them.",
 ) {
     compatibleWith(AppCompatibilities.MOVIEBOX)
     dependsOn(playbackPatch, patchesSettingsPatch)

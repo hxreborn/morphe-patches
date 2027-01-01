@@ -12,3 +12,4 @@ hx/settings/ConnectionsListener
 hx/settings/SettingsStyle
 hx/settings/MenuSwitch
 hx/settings/SubtitleLanguagePicker
+hx/settings/DownloadFolderPicker

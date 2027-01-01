@@ -127,7 +127,7 @@ final class DownloadsSheet implements ExportProgress {
 
     void show() {
         List<DownloadRow> finished = DownloadTable.readFinished(this.activity);
-        this.savedNames = new MovieExport(this.activity.getContentResolver()).savedNames();
+        this.savedNames = new MovieExport(this.activity).savedNames();
         LinearLayout sheet = new LinearLayout(this.activity);
         sheet.setOrientation(LinearLayout.VERTICAL);
         sheet.setBackground(sheetBackground());

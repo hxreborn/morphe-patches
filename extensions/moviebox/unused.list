@@ -32,6 +32,7 @@ hx/downloads/DefaultDownloadKey
 hx/downloads/DefaultKeyNames
 hx/downloads/DownloadCipher
 hx/downloads/DownloadConnections
+hx/downloads/DownloadFolder
 hx/downloads/DownloadRow
 hx/downloads/DownloadsSheet
 hx/downloads/DownloadsSheet$1

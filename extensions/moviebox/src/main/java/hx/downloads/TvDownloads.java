@@ -44,7 +44,7 @@ public final class TvDownloads {
 
     private static final String NO_VIDEO = "No video to download yet";
 
-    private static final String STARTED = "Downloading to " + MovieExport.FOLDER;
+    private static final String STARTED = "Downloading to " + DownloadFolder.DEFAULT;
 
     private static final String NOT_STARTED = "Download failed";
 
@@ -120,7 +120,7 @@ public final class TvDownloads {
                 .setMimeType("video/mp4")
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                 .setDestinationInExternalPublicDir(Environment.DIRECTORY_MOVIES,
-                        MovieExport.SUBFOLDER + "/" + fileName);
+                        DownloadFolder.SUBFOLDER + "/" + fileName);
             request.allowScanningByMediaScanner();
             long id = ((DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE)).enqueue(request);
             if (DashServer.isLoopbackUrl(url)) {

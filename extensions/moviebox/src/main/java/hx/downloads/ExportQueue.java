@@ -77,17 +77,18 @@ final class ExportQueue {
     }
 
     private void export(Context application, ClassLoader hostLoader, DownloadRow row, DefaultDownloadKey defaultKey) {
+        MovieExport movies = new MovieExport(application);
         try {
             DownloadCipher cipher = null;
             if (row.isEncrypted()) {
                 byte[] key = row.usesStoredKey() ? row.storedKey() : defaultKey.read(hostLoader);
                 cipher = new DownloadCipher(key, row.iv(), row.sizeBytes());
             }
-            new MovieExport(application.getContentResolver()).save(row, cipher, this::publish);
+            movies.save(row, cipher, this::publish);
             publish(row.path(), IDLE);
-            Notices.show("Saved " + row.fileName() + " to " + MovieExport.FOLDER);
+            Notices.show("Saved " + row.fileName() + " to " + movies.folderLabel());
         } catch (IOException | GeneralSecurityException | ReflectiveOperationException | RuntimeException ex) {
-            Log.e(Logs.TAG, "cannot save a download to " + MovieExport.FOLDER, ex);
+            Log.e(Logs.TAG, "cannot save a download to " + movies.folderLabel(), ex);
             publish(row.path(), FAILED);
             Notices.show("Cannot save " + row.fileName());
         }
