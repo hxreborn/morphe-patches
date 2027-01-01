@@ -1,3 +1,24 @@
+## [1.119.0-dev.6](https://github.com/hxreborn/morphe-patches/compare/v1.119.0-dev.5...v1.119.0-dev.6) (2027-01-01)
+
+### Bug Fixes
+
+* **AliExpress - Remove bundle deals:** hide bundle labels on Home feed ([026febc](https://github.com/hxreborn/morphe-patches/commit/026febc3351834421cfa7b6f064233b1fc1b9468))
+* **AliExpress:** collect daily rewards once and add check interval ([#1763](https://github.com/hxreborn/morphe-patches/issues/1763)) ([2a0bf86](https://github.com/hxreborn/morphe-patches/commit/2a0bf86bd02f19c08d71c0669b6f9c30ffa396af))
+* **Realme Link - AMOLED dark theme:** apply in Manager pre-releases ([af33b68](https://github.com/hxreborn/morphe-patches/commit/af33b68b09186be538f9f91c2de012de4159a912))
+* **X-plore File Manager - GmsCore support:** check MicroG version ([ba902b1](https://github.com/hxreborn/morphe-patches/commit/ba902b1c10333670738aa97eb928106000326e5a))
+
+### New Features
+
+* **AliExpress - Sanitize sharing links:** share only product link ([f06a5e0](https://github.com/hxreborn/morphe-patches/commit/f06a5e09fface9d1e1ee62ab7d6a10ada263c2ff))
+* update to Patcher 2.9.2 ([889cb0c](https://github.com/hxreborn/morphe-patches/commit/889cb0cc7b532234edd3a6a845b2b474962fa138))
+
+### Updated App Support
+
+* **aCalendar:** add support for `2.9.8` ([4cad5d2](https://github.com/hxreborn/morphe-patches/commit/4cad5d22c201a20d784e9aede3fdead83885a105))
+* **MyScript Notes:** add support for `7.5.2` ([b5e00f9](https://github.com/hxreborn/morphe-patches/commit/b5e00f983c7cf5e979217110f2da6e486b60cc7a))
+* **TradingView:** add support for `1.20.89.0.1002655` ([5dec8c1](https://github.com/hxreborn/morphe-patches/commit/5dec8c1107e545aee40e540be12b1b46190f2896))
+* **what3words:** add support for `5.12` ([0c13ead](https://github.com/hxreborn/morphe-patches/commit/0c13ead62df9d34b97e46f32151decbe663361c6))
+
 ## [1.119.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.119.0-dev.4...v1.119.0-dev.5) (2027-01-01)
 
 ### Bug Fixes
