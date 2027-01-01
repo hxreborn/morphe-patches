@@ -59,4 +59,26 @@ public final class DefaultSubtitleLanguageTest {
         Assertions.assertThat(selection.getString(DefaultSubtitleLanguage.SELECTED_NAME, null)).isEqualTo("English");
     }
 
+    @Test
+    public void offIsStoredAsTheAppsOwnValueAndRemovedWithIt() {
+        // given
+        Context context = RuntimeEnvironment.getApplication();
+        SharedPreferences download = MMKV.mmkvWithID(DefaultSubtitleLanguage.DOWNLOAD_STORE);
+        SharedPreferences selection = MMKV.mmkvWithID(Laboratory.MMKV_APP_ID);
+
+        // when
+        DefaultSubtitleLanguage.save(context, DefaultSubtitleLanguage.OFF);
+
+        // then
+        Assertions.assertThat(download.getString(DefaultSubtitleLanguage.DOWNLOADED_CODE, null)).isEqualTo("off");
+        Assertions.assertThat(selection.getString(DefaultSubtitleLanguage.SELECTED_NAME, null)).isEqualTo("off");
+
+        // when
+        DefaultSubtitleLanguage.save(context, DefaultSubtitleLanguage.MOVIEBOX_CHOICE);
+
+        // then
+        Assertions.assertThat(download.contains(DefaultSubtitleLanguage.DOWNLOADED_CODE)).isFalse();
+        Assertions.assertThat(selection.contains(DefaultSubtitleLanguage.SELECTED_NAME)).isFalse();
+    }
+
 }

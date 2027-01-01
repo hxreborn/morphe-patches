@@ -20,8 +20,6 @@
  */
 package hx.subtitles;
 
-import java.lang.reflect.Field;
-
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewParent;
@@ -29,9 +27,9 @@ import hx.util.Reflect;
 
 final class PlayedVideo {
 
-    private static final String DIALOG = "com.transsion.subtitle.dialog.SubtitleMainDialog2";
+    static final String VIDEO = "com.transsion.baselib.db.download.DownloadBean";
 
-    private static final String VIDEO = "com.transsion.baselib.db.download.DownloadBean";
+    private static final String DIALOG = "com.transsion.subtitle.dialog.SubtitleMainDialog2";
 
     private static final String RESOURCE = "resource";
 
@@ -65,20 +63,10 @@ final class PlayedVideo {
         for (ViewParent parent = panel.getParent(); parent instanceof View; parent = parent.getParent()) {
             Object fragment = ((View) parent).getTag(fragmentTagId);
             if (fragment != null && DIALOG.equals(fragment.getClass().getName())) {
-                return of(videoOf(fragment));
+                return of(Reflect.fieldOfType(fragment, VIDEO));
             }
         }
         throw new ReflectiveOperationException("the subtitle panel has no " + DIALOG);
-    }
-
-    private static Object videoOf(Object dialog) throws ReflectiveOperationException {
-        for (Field field : dialog.getClass().getDeclaredFields()) {
-            if (VIDEO.equals(field.getType().getName())) {
-                field.setAccessible(true);
-                return field.get(dialog);
-            }
-        }
-        throw new NoSuchFieldException(DIALOG + " has no " + VIDEO);
     }
 
     static PlayedVideo of(Object video) throws ReflectiveOperationException {
@@ -108,7 +96,7 @@ final class PlayedVideo {
         return saved;
     }
 
-    private static String text(Object video, String getter) throws ReflectiveOperationException {
+    static String text(Object video, String getter) throws ReflectiveOperationException {
         return Reflect.as(Reflect.call(video, getter), String.class);
     }
 

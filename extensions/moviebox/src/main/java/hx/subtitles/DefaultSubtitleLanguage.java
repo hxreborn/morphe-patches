@@ -33,11 +33,15 @@ public final class DefaultSubtitleLanguage {
 
     public static final String MOVIEBOX_CHOICE = "";
 
+    public static final String OFF = "off";
+
     static final String SELECTED_NAME = "k_subtitle_language";
 
     static final String DOWNLOAD_STORE = "kv_subtitle";
 
     static final String DOWNLOADED_CODE = "k_subtitle_select_lan";
+
+    private static final SubtitleLanguage NO_SUBTITLES = new SubtitleLanguage(OFF, OFF, OFF);
 
     private DefaultSubtitleLanguage() {
     }
@@ -47,8 +51,8 @@ public final class DefaultSubtitleLanguage {
     }
 
     public static boolean save(Context context, String code) {
-        SubtitleLanguage language = SubtitleLanguage.withCode(code);
-        SubtitleLanguage previous = SubtitleLanguage.withCode(code(context));
+        SubtitleLanguage language = storedAs(code);
+        SubtitleLanguage previous = storedAs(code(context));
         try {
             ClassLoader loader = context.getClassLoader();
             SharedPreferences download = Laboratory.openStore(loader, DOWNLOAD_STORE);
@@ -65,6 +69,10 @@ public final class DefaultSubtitleLanguage {
             return false;
         }
         return PatchSwitches.preferences(context).edit().putString(KEY, code).commit();
+    }
+
+    private static SubtitleLanguage storedAs(String code) {
+        return OFF.equals(code) ? NO_SUBTITLES : SubtitleLanguage.withCode(code);
     }
 
     private static void removeIfEqual(SharedPreferences store, String key, String value) {

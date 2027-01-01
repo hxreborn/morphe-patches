@@ -60,6 +60,7 @@ import hx.source.MovieBoxSource;
 import hx.subtitles.SearchLanguages;
 import hx.subtitles.SubtitleFiles;
 import hx.subtitles.SubtitleSync;
+import hx.subtitles.SubtitlesOff;
 import hx.tabs.HomeInterceptor;
 import hx.tabs.HomeTabs;
 import hx.util.Logs;
@@ -258,6 +259,9 @@ public final class AppPatch {
                 this.premiumUnlocked = AssetMarker.exists(AssetMarker.PREMIUM);
                 if (this.premiumUnlocked) {
                     Laboratory.unlock(manager.getClassLoader());
+                }
+                if (isMainProcess()) {
+                    SubtitlesOff.installIfEnabled(manager.getClassLoader());
                 }
                 this.laboratoryChecked = true;
             }

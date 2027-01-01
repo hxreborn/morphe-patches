@@ -80,6 +80,7 @@ final class SubtitleFileEntry {
             this.listEntry.setPaddingRelative(rowParams.getMarginStart(), 0, 0, 0);
             footers.addView(this.listEntry, footers.indexOfChild(footer) + 1, params);
         }
+        this.listEntry.setTextColor(((TextView) label).getTextColors());
     }
 
     private void placeBelowEmptyList() {

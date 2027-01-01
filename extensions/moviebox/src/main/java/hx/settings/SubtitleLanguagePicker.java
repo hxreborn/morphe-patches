@@ -53,7 +53,11 @@ final class SubtitleLanguagePicker {
     }
 
     String defaultLabel() {
-        SubtitleLanguage language = SubtitleLanguage.withCode(DefaultSubtitleLanguage.code(this.activity));
+        String code = DefaultSubtitleLanguage.code(this.activity);
+        if (DefaultSubtitleLanguage.OFF.equals(code)) {
+            return offLabel();
+        }
+        SubtitleLanguage language = SubtitleLanguage.withCode(code);
         return (language != null) ? language.name : appLanguageLabel();
     }
 
@@ -72,6 +76,8 @@ final class SubtitleLanguagePicker {
         List<String> labels = new ArrayList<>();
         codes.add(DefaultSubtitleLanguage.MOVIEBOX_CHOICE);
         labels.add(appLanguageLabel());
+        codes.add(DefaultSubtitleLanguage.OFF);
+        labels.add(offLabel());
         for (SubtitleLanguage language : SubtitleLanguage.OFFERED) {
             codes.add(language.code);
             labels.add(language.name);
@@ -121,6 +127,10 @@ final class SubtitleLanguagePicker {
 
     private String appLanguageLabel() {
         return text("hx_moviebox_default_subtitle_app", "App language");
+    }
+
+    private String offLabel() {
+        return text("hx_menu_off", "Off");
     }
 
     private String text(String name, String english) {

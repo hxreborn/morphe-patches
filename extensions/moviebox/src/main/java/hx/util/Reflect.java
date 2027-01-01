@@ -67,6 +67,16 @@ public final class Reflect {
         return field.get(target);
     }
 
+    public static Object fieldOfType(Object target, String type) throws ReflectiveOperationException {
+        for (Field field : target.getClass().getDeclaredFields()) {
+            if (type.equals(field.getType().getName())) {
+                field.setAccessible(true);
+                return field.get(target);
+            }
+        }
+        throw new NoSuchFieldException(target.getClass().getName() + " has no " + type);
+    }
+
     public static Object callDeclared(Object target, String name) throws ReflectiveOperationException {
         Method method = target.getClass().getDeclaredMethod(name);
         method.setAccessible(true);

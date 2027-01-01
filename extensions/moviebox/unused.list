@@ -177,6 +177,8 @@ hx/subtitles/SubtitleSync
 hx/subtitles/SubtitleSyncConfig
 hx/subtitles/SubtitleText
 hx/subtitles/SubtitleTrack
+hx/subtitles/SubtitlesOff
+hx/subtitles/SubtitlesOffConfig
 hx/subtitles/WindowRoots
 hx/tabs/HiddenHomeItems
 hx/tabs/HomeCache
