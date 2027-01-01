@@ -33,6 +33,7 @@ import android.content.res.Configuration;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 
 import app.hxreborn.extension.shared.hostedcomponents.HostedComponents;
 import app.hxreborn.extension.shared.patchesmenu.AppliedPatchNames;
@@ -153,6 +154,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
             .setPositiveButton(MenuStrings.text(this, "hx_menu_save", "Save"), (dialog, button) -> {
                 if (ExportSizes.save(this, added)) {
                     applyChoice(change);
+                } else {
+                    Toast
+                        .makeText(this,
+                                MenuStrings.text(this, "hx_menu_save_failed", "Couldn't save settings. Try again"),
+                                Toast.LENGTH_SHORT)
+                        .show();
                 }
             })
             .setNegativeButton(MenuStrings.text(this, "hx_menu_cancel", "Cancel"), null));
