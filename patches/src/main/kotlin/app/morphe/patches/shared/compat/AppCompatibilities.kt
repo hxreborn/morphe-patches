@@ -2415,6 +2415,17 @@ internal object AppCompatibilities {
         targets = PIXLR.targets.filterNot { it.version == "3.9.5" },
     )
 
+    val PLAYER_PRO = Compatibility(
+        name = "PlayerPro",
+        packageName = "com.tbig.playerprotrial",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x1C3024,
+        signatures = setOf(
+            "b47dd55fd8ae65646cffe81f8a2331f8329832b23f44e2c9ec9d752078fb95ca",
+        ),
+        targets = listOf(AppTarget(version = "6.2", versionCode = 260, minSdk = 24)),
+    )
+
     val PLECO = Compatibility(
         name = "Pleco",
         packageName = "com.pleco.chinesesystem",
