@@ -8,29 +8,13 @@
 package app.morphe.patches.etsy.layout.navigation
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.methodCall
 
 internal object YouTabEnabledFingerprint : Fingerprint(
     classFingerprint = Fingerprint(
         name = "<clinit>",
-        strings = listOf("isYouBottomNavRaw()Z", "getYouScreenV4VariantRaw()Ljava/lang/String;"),
+        strings = listOf("isYouBottomNavRaw()Z"),
     ),
     isStatic = false,
     returnType = "Z",
     parameters = emptyList(),
-)
-
-internal object OlderYouPageSettingsFingerprint : Fingerprint(
-    name = "<clinit>",
-    strings = listOf("isYouBottomNavRaw()Z", "getUseImprovedHelpSupport()Z"),
-)
-
-internal object YouPageOpensInTabFingerprint : Fingerprint(
-    classFingerprint = OlderYouPageSettingsFingerprint,
-    isStatic = false,
-    returnType = "Z",
-    parameters = emptyList(),
-    filters = listOf(
-        methodCall(definingClass = "Lcom/etsy/android/lib/core/", parameters = emptyList(), returnType = "Z"),
-    ),
 )
