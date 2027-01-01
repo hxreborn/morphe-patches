@@ -739,6 +739,17 @@ internal object AppCompatibilities {
         ),
     )
 
+    val CONCEPTS = Compatibility(
+        name = "Concepts",
+        packageName = "com.tophatch.concepts",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xFFFFFF,
+        signatures = setOf(
+            "5fbc1330ecb994d7c57e103b1c87c3f1ab49e6e6275336413b517cae164c0dba",
+        ),
+        targets = listOf(AppTarget(version = "2026.12.1", versionCode = 261210673, minSdk = 26)),
+    )
+
     val CONNECTED2 = Compatibility(
         name = "Connected2.me",
         packageName = "com.connected2.ozzy.c2m",
