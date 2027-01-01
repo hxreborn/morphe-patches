@@ -38,28 +38,28 @@ public final class ExportSizes {
 
     public static final List<String> OFFERED = List.of("8000", "6000", "5000", "3000", "2500", "1600", "1080");
 
-    private static final Set<String> DEFAULT = Set.of("3000", "2500");
+    private static final Set<String> DEFAULT_SELECTED = Set.of("3000", "2500");
 
     private ExportSizes() {
     }
 
     public static String[] values(String[] hostValues) {
-        return withAdded(hostValues, hostValues, added());
+        return withSelected(hostValues, hostValues, selected());
     }
 
     public static String[] names(String[] hostNames, String[] hostValues) {
-        return withAdded(hostNames, hostValues, added());
+        return withSelected(hostNames, hostValues, selected());
     }
 
-    static String[] withAdded(String[] hostTexts, String[] hostValues, Set<String> added) {
+    static String[] withSelected(String[] hostTexts, String[] hostValues, Set<String> selected) {
         List<String> texts = new ArrayList<>(Arrays.asList(hostTexts));
         List<String> values = new ArrayList<>(Arrays.asList(hostValues));
-        int lastHost = hostValues.length - 1;
+        int lastHostIndex = hostValues.length - 1;
         for (String size : OFFERED) {
-            if (added.contains(size) && !values.contains(size)) {
+            if (selected.contains(size) && !values.contains(size)) {
                 int index = insertionIndex(values, Integer.parseInt(size));
                 values.add(index, size);
-                texts.add(index, hostTexts[lastHost].replace(hostValues[lastHost], size));
+                texts.add(index, hostTexts[lastHostIndex].replace(hostValues[lastHostIndex], size));
             }
         }
         return texts.toArray(new String[0]);
@@ -73,17 +73,17 @@ public final class ExportSizes {
         return index;
     }
 
-    private static Set<String> added() {
+    private static Set<String> selected() {
         SharedPreferences preferences = PatchSettings.preferences();
-        return (preferences != null) ? added(preferences) : Collections.emptySet();
+        return (preferences != null) ? selected(preferences) : Collections.emptySet();
     }
 
-    public static HashSet<String> added(Context context) {
-        return added(PatchSettings.preferences(context));
+    public static HashSet<String> selected(Context context) {
+        return selected(PatchSettings.preferences(context));
     }
 
-    private static HashSet<String> added(SharedPreferences preferences) {
-        return new HashSet<>(preferences.getStringSet(PatchSettings.EXPORT_SIZES, DEFAULT));
+    private static HashSet<String> selected(SharedPreferences preferences) {
+        return new HashSet<>(preferences.getStringSet(PatchSettings.EXPORT_SIZES, DEFAULT_SELECTED));
     }
 
     @SuppressLint("ApplySharedPref")

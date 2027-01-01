@@ -33,9 +33,9 @@ public final class ExportFolder {
 
     static final String DEFAULT = "Snapseed";
 
-    private static final String NAME = "[^\\\\/:*?\"<>|.\\s][^\\\\/:*?\"<>|]*";
+    private static final String FOLDER_NAME = "[^\\\\/:*?\"<>|.\\s][^\\\\/:*?\"<>|]*";
 
-    private static final Pattern PATH = Pattern.compile(NAME + "(/" + NAME + ")*");
+    private static final Pattern PATH = Pattern.compile(FOLDER_NAME + "(/" + FOLDER_NAME + ")*");
 
     private ExportFolder() {
     }

@@ -30,7 +30,7 @@ val plainFontPatch: Patch = patch(
     dependsOn(patchesSettingsPatch)
 
     execute {
-        markPatchApplied("plainFont", plainFontPatch)
+        markPatchApplied(PLAIN_FONT, plainFontPatch)
         listOf(MenuFontFingerprint, SliderFontFingerprint).forEach {
             val font = it.instructionMatches.single()
             val register = "v${font.getInstruction<OneRegisterInstruction>().registerA}"

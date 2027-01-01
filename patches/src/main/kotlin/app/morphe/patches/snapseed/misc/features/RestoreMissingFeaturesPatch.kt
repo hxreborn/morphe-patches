@@ -25,7 +25,7 @@ val restoreMissingFeaturesPatch: Patch = patch(
     dependsOn(patchesSettingsPatch)
 
     execute {
-        markPatchApplied("missingFeatures", restoreMissingFeaturesPatch)
+        markPatchApplied(MISSING_FEATURES, restoreMissingFeaturesPatch)
         forceServerFlags(
             listOf(MISSING_FEATURES),
             enabled = true,

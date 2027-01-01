@@ -22,29 +22,15 @@ package app.hxreborn.extension.snapseed.settings;
 
 import java.util.List;
 
+import app.hxreborn.extension.snapseed.PatchSettings;
+
 @SuppressWarnings("unused")
 public final class AppliedPatches {
 
-    static final String FILE_BROWSER = "fileBrowser";
-
-    static final String CROP_RATIOS = "cropRatios";
-
-    static final String EXPORT_FOLDER = "exportFolder";
-
-    static final String EXPORT_SIZES = "exportSizes";
-
-    static final String HIDDEN_FEATURES = "hiddenFeatures";
-
-    static final String MISSING_FEATURES = "missingFeatures";
-
-    static final String PLAIN_FONT = "plainFont";
-
-    static final String DISABLE_PROMPTS = "disablePrompts";
-
-    static final String DISABLE_ANALYTICS = "disableAnalytics";
-
-    private static final List<String> KEYS = List.of(FILE_BROWSER, CROP_RATIOS, EXPORT_FOLDER, EXPORT_SIZES,
-            HIDDEN_FEATURES, MISSING_FEATURES, PLAIN_FONT, DISABLE_PROMPTS, DISABLE_ANALYTICS);
+    private static final List<String> KEYS = List.of(PatchSettings.FILE_BROWSER, PatchSettings.CROP_RATIOS,
+            PatchSettings.EXPORT_FOLDER, PatchSettings.EXPORT_SIZES, PatchSettings.HIDDEN_FEATURES,
+            PatchSettings.MISSING_FEATURES, PatchSettings.PLAIN_FONT, PatchSettings.DISABLE_PROMPTS,
+            PatchSettings.DISABLE_ANALYTICS);
 
     private AppliedPatches() {
     }

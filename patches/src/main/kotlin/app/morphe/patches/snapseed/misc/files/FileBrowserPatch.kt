@@ -19,13 +19,13 @@ import app.morphe.patches.snapseed.shared.forceServerFlags
 @Suppress("unused")
 val fileBrowserPatch: Patch = patch(
     name = "File browser",
-    description = "Opens the file browser when you add photos, so every folder and SD card can be reached.",
+    description = "Opens the file browser when you add photos, with every folder and SD card.",
 ) {
     compatibleWith(AppCompatibilities.SNAPSEED)
     dependsOn(patchesSettingsPatch)
 
     execute {
-        markPatchApplied("fileBrowser", fileBrowserPatch)
+        markPatchApplied(FILE_BROWSER, fileBrowserPatch)
         HasSystemPhotoPickerFingerprint.method.returnEarlyWhenOn(listOf(FILE_BROWSER), 0)
         PhotoPickerActivityFingerprint.method.returnEarlyWhenOn(listOf(FILE_BROWSER), 0, "return-object")
     }

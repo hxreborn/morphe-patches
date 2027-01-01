@@ -81,38 +81,38 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     @Override
     protected View createContent() {
         SectionCards<SettingSection> cards = new SectionCards<>(this, SettingSection.class);
-        LinearLayout hiddenFeatures = null;
+        LinearLayout hiddenFeaturesRow = null;
         for (PatchToggle toggle : PatchToggle.values()) {
             LinearLayout row = cards.addSwitch(toggle.section, toggle);
             if (toggle == PatchToggle.HIDDEN_FEATURES) {
-                hiddenFeatures = row;
+                hiddenFeaturesRow = row;
             }
         }
-        if (hiddenFeatures != null) {
+        if (hiddenFeaturesRow != null) {
             addFeatureRow(cards.card(SettingSection.PHOTOS), "hx_snapseed_ic_recent_photos", "Recent photos",
-                    "Shows your latest photos at app start", PatchSettings.RECENT_PHOTOS, hiddenFeatures);
+                    "Shows your latest photos at app start", PatchSettings.RECENT_PHOTOS, hiddenFeaturesRow);
             addFeatureRow(cards.card(SettingSection.EDITOR), "hx_snapseed_ic_auto", "Auto button",
-                    "Adds one-tap correction to the editor", PatchSettings.AUTO_BUTTON, hiddenFeatures);
+                    "Adds one-tap correction to the editor", PatchSettings.AUTO_BUTTON, hiddenFeaturesRow);
         }
-        if (AppliedPatches.isApplied(AppliedPatches.EXPORT_FOLDER)) {
+        if (AppliedPatches.isApplied(PatchSettings.EXPORT_FOLDER)) {
             addExportFolderRow(cards.card(SettingSection.EXPORT));
         }
-        if (AppliedPatches.isApplied(AppliedPatches.EXPORT_SIZES)) {
+        if (AppliedPatches.isApplied(PatchSettings.EXPORT_SIZES)) {
             addExportSizesRow(cards.card(SettingSection.EXPORT));
         }
         return createSectionedContent(cards.sections(), this::confirmReset);
     }
 
     private void addFeatureRow(LinearLayout card, String iconName, String title, String description, String key,
-            LinearLayout hiddenFeatures) {
+            LinearLayout hiddenFeaturesRow) {
         LinearLayout row = rows().switchRow(card, iconName, title, description, PatchSettings.isEnabled(this, key),
                 setting(key, RestartPolicy.REQUIRED, () -> PatchSettings.isEnabled(this, key)),
                 (enabled) -> PatchSettings.setEnabled(this, key, enabled));
-        rows().requires(row, hiddenFeatures);
+        rows().requires(row, hiddenFeaturesRow);
     }
 
     private void addExportFolderRow(LinearLayout card) {
-        String patchName = AppliedPatches.name(AppliedPatches.EXPORT_FOLDER);
+        String patchName = AppliedPatches.name(PatchSettings.EXPORT_FOLDER);
         boolean unchanged = ExportFolder.isDefault(this);
         rows().showAsDefault(
                 rows().choiceRow(card, "hx_snapseed_ic_folder", patchName, "Under Pictures", ExportFolder.path(this),
@@ -123,36 +123,36 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private void addExportSizesRow(LinearLayout card) {
-        String patchName = AppliedPatches.name(AppliedPatches.EXPORT_SIZES);
-        Set<String> added = ExportSizes.added(this);
+        String patchName = AppliedPatches.name(PatchSettings.EXPORT_SIZES);
+        Set<String> selectedSizes = ExportSizes.selected(this);
         List<String> shown = new ArrayList<>(ExportSizes.OFFERED);
-        shown.retainAll(added);
+        shown.retainAll(selectedSizes);
         rows().choiceRow(card, "hx_snapseed_ic_export_sizes", patchName,
                 shown.isEmpty() ? "Adds the image sizes you choose" : TextUtils.join(", ", shown) + " px",
-                setting(PatchSettings.EXPORT_SIZES, RestartPolicy.LIVE, () -> ExportSizes.added(this)),
+                setting(PatchSettings.EXPORT_SIZES, RestartPolicy.LIVE, () -> ExportSizes.selected(this)),
                 (change) -> showExportSizes(patchName, change));
         rows().patchStates().report(patchName, !shown.isEmpty());
     }
 
     private void showExportSizes(String title, RestartSetting change) {
         List<String> offered = ExportSizes.OFFERED;
-        Set<String> added = ExportSizes.added(this);
+        Set<String> selectedSizes = ExportSizes.selected(this);
         String[] labels = new String[offered.size()];
         boolean[] checked = new boolean[labels.length];
         for (int index = 0; index < labels.length; index++) {
             labels[index] = offered.get(index) + " px";
-            checked[index] = added.contains(offered.get(index));
+            checked[index] = selectedSizes.contains(offered.get(index));
         }
         showDialog(new AlertDialog.Builder(this, dialogTheme()).setTitle(title)
             .setMultiChoiceItems(labels, checked, (dialog, index, selected) -> {
                 if (selected) {
-                    added.add(offered.get(index));
+                    selectedSizes.add(offered.get(index));
                 } else {
-                    added.remove(offered.get(index));
+                    selectedSizes.remove(offered.get(index));
                 }
             })
             .setPositiveButton(MenuStrings.text(this, "hx_menu_save", "Save"), (dialog, button) -> {
-                if (ExportSizes.save(this, added)) {
+                if (ExportSizes.save(this, selectedSizes)) {
                     applyChoice(change);
                 } else {
                     Toast

@@ -8,12 +8,15 @@
 package app.morphe.patches.snapseed.misc.export
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+
+private const val ARRAY_LOAD_WINDOW = 1
 
 internal object ExportRequestFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.SYNTHETIC, AccessFlags.CONSTRUCTOR),
@@ -32,8 +35,8 @@ internal object SaveLayoutFingerprint : Fingerprint(
 internal object ExportSizeListFingerprint : Fingerprint(
     filters = listOf(
         resourceLiteral(ResourceType.ARRAY, "photo_editor_export_settings_size_names"),
-        opcode(Opcode.MOVE_RESULT_OBJECT),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterWithin(ARRAY_LOAD_WINDOW)),
         resourceLiteral(ResourceType.ARRAY, "photo_editor_export_settings_size_values"),
-        opcode(Opcode.MOVE_RESULT_OBJECT),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterWithin(ARRAY_LOAD_WINDOW)),
     ),
 )

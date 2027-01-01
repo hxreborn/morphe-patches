@@ -49,6 +49,8 @@ internal const val FILE_BROWSER = "file_browser"
 internal const val RECENT_PHOTOS = "recent_photos"
 internal const val CROP_RATIOS = "crop_ratios"
 internal const val AUTO_BUTTON = "auto_button"
+internal const val EXPORT_FOLDER = "export_folder"
+internal const val EXPORT_SIZES = "export_sizes"
 internal const val HIDDEN_FEATURES = "hidden_features"
 internal const val MISSING_FEATURES = "missing_features"
 internal const val PLAIN_FONT = "plain_font"
@@ -84,7 +86,7 @@ internal fun MutableMethod.returnEarlyWhenOn(settings: List<String>, value: Int,
 
 private fun addSettingsRow() {
     val method = ToolsSectionFingerprint.method
-    val row = ToolsSectionFingerprint.instructionMatches.last()
+    val (_, row) = ToolsSectionFingerprint.instructionMatches
     val title = row.getInstruction<RegisterRangeInstruction>().startRegister
     val rowMethod = row.instruction.getReference<MethodReference>()!!
     val onClick = title + rowMethod.parameterTypes.indexOfFirst { it.toString() == ON_CLICK_CLASS }

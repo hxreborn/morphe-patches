@@ -28,24 +28,22 @@ import app.hxreborn.extension.snapseed.PatchSettings;
 
 enum PatchToggle implements PatchSwitch {
 
-    FILE_BROWSER(SettingSection.PHOTOS, AppliedPatches.FILE_BROWSER, PatchSettings.FILE_BROWSER, RestartPolicy.LIVE,
-            "hx_snapseed_ic_folder_open", "Opens every folder and SD card"),
-    CROP_RATIOS(SettingSection.EDITOR, AppliedPatches.CROP_RATIOS, PatchSettings.CROP_RATIOS, RestartPolicy.LIVE,
-            "hx_snapseed_ic_crop", "Adds 65:24, 20:9 and 8:7"),
-    HIDDEN_FEATURES(SettingSection.APP, AppliedPatches.HIDDEN_FEATURES, PatchSettings.HIDDEN_FEATURES,
-            RestartPolicy.REQUIRED, "hx_snapseed_ic_hidden_features", "Shows unreleased Google tools"),
-    MISSING_FEATURES(SettingSection.APP, AppliedPatches.MISSING_FEATURES, PatchSettings.MISSING_FEATURES,
-            RestartPolicy.REQUIRED, "hx_snapseed_ic_missing_features", "Keeps Layouts, Denoise and RAW"),
-    PLAIN_FONT(SettingSection.APP, AppliedPatches.PLAIN_FONT, PatchSettings.PLAIN_FONT, RestartPolicy.REQUIRED,
-            "hx_snapseed_ic_font", "Replaces the typewriter font"),
-    DISABLE_PROMPTS(SettingSection.APP, AppliedPatches.DISABLE_PROMPTS, PatchSettings.DISABLE_PROMPTS,
-            RestartPolicy.REQUIRED, "hx_snapseed_ic_prompts", "Removes update and rating screens"),
-    DISABLE_ANALYTICS(SettingSection.APP, AppliedPatches.DISABLE_ANALYTICS, PatchSettings.DISABLE_ANALYTICS,
-            RestartPolicy.LIVE, "hx_snapseed_ic_analytics", "Stops usage and crash reports");
+    FILE_BROWSER(SettingSection.PHOTOS, PatchSettings.FILE_BROWSER, RestartPolicy.LIVE, "hx_snapseed_ic_folder_open",
+            "Shows every folder and SD card"),
+    CROP_RATIOS(SettingSection.EDITOR, PatchSettings.CROP_RATIOS, RestartPolicy.LIVE, "hx_snapseed_ic_crop",
+            "Adds 65:24, 20:9 and 8:7"),
+    HIDDEN_FEATURES(SettingSection.APP, PatchSettings.HIDDEN_FEATURES, RestartPolicy.REQUIRED,
+            "hx_snapseed_ic_hidden_features", "Shows unreleased Google tools"),
+    MISSING_FEATURES(SettingSection.APP, PatchSettings.MISSING_FEATURES, RestartPolicy.REQUIRED,
+            "hx_snapseed_ic_missing_features", "Keeps Layouts, Denoise and RAW"),
+    PLAIN_FONT(SettingSection.APP, PatchSettings.PLAIN_FONT, RestartPolicy.REQUIRED, "hx_snapseed_ic_font",
+            "Replaces the typewriter font"),
+    DISABLE_PROMPTS(SettingSection.APP, PatchSettings.DISABLE_PROMPTS, RestartPolicy.REQUIRED, "hx_snapseed_ic_prompts",
+            "Removes update and rating screens"),
+    DISABLE_ANALYTICS(SettingSection.APP, PatchSettings.DISABLE_ANALYTICS, RestartPolicy.LIVE,
+            "hx_snapseed_ic_analytics", "Stops usage and crash reports");
 
     final SettingSection section;
-
-    private final String patchKey;
 
     private final String key;
 
@@ -55,10 +53,8 @@ enum PatchToggle implements PatchSwitch {
 
     private final String description;
 
-    PatchToggle(SettingSection section, String patchKey, String key, RestartPolicy restartPolicy, String iconName,
-            String description) {
+    PatchToggle(SettingSection section, String key, RestartPolicy restartPolicy, String iconName, String description) {
         this.section = section;
-        this.patchKey = patchKey;
         this.key = key;
         this.restartPolicy = restartPolicy;
         this.iconName = iconName;
@@ -72,7 +68,7 @@ enum PatchToggle implements PatchSwitch {
 
     @Override
     public String patchName() {
-        return AppliedPatches.name(this.patchKey);
+        return AppliedPatches.name(this.key);
     }
 
     @Override

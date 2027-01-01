@@ -28,7 +28,7 @@ val unlockHiddenFeaturesPatch: Patch = patch(
     dependsOn(patchesSettingsPatch)
 
     execute {
-        markPatchApplied("hiddenFeatures", unlockHiddenFeaturesPatch)
+        markPatchApplied(HIDDEN_FEATURES, unlockHiddenFeaturesPatch)
         forceServerFlags(
             listOf(HIDDEN_FEATURES),
             enabled = true,

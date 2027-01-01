@@ -91,16 +91,16 @@ private fun showAddedButtons() {
 @Suppress("unused")
 val cropRatiosPatch: Patch = patch(
     name = "More crop ratios",
-    description = "Adds the crop ratios 65:24 (XPan), 20:9 and 8:7, each in landscape and portrait.",
+    description = "Adds crop ratios 65:24 (XPan), 20:9 and 8:7, each in landscape and portrait.",
 ) {
     compatibleWith(AppCompatibilities.SNAPSEED)
     dependsOn(patchesSettingsPatch)
 
     execute {
-        markPatchApplied("cropRatios", cropRatiosPatch)
+        markPatchApplied(CROP_RATIOS, cropRatiosPatch)
         showAddedButtons()
         extendRatioList()
-        val length = CropRatioNamesFingerprint.instructionMatches[1]
+        val (_, length) = CropRatioNamesFingerprint.instructionMatches
         CropRatioNamesFingerprint.method.replaceInstruction(
             length.index,
             "const/16 v${length.getInstruction<OneRegisterInstruction>().registerA}, $ratioCount",

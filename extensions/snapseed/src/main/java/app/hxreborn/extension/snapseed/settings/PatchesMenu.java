@@ -34,7 +34,7 @@ import app.hxreborn.extension.snapseed.PatchSettings;
 @SuppressWarnings("unused")
 public final class PatchesMenu {
 
-    public static final String SETTINGS_ROW_TITLE = "hxreborn patches";
+    private static final String SETTINGS_ROW_TITLE = "hxreborn patches";
 
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
 

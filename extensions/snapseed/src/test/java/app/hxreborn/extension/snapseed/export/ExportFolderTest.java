@@ -54,8 +54,12 @@ public class ExportFolderTest {
     }
 
     @Test
-    public void rejectsPathsOutsidePictures() {
+    public void acceptsFolderNamesWithSpaces() {
         Assert.assertTrue(ExportFolder.isValid("Edited 2027"));
+    }
+
+    @Test
+    public void rejectsTraversalAndEmptySegments() {
         Assert.assertFalse(ExportFolder.isValid("../DCIM"));
         Assert.assertFalse(ExportFolder.isValid("/Edited"));
         Assert.assertFalse(ExportFolder.isValid("Edited/"));

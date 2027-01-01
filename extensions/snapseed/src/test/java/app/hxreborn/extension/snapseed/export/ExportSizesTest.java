@@ -33,20 +33,20 @@ public class ExportSizesTest {
     private static final String[] NAMES = { "Do not resize", "4000 px", "2000 px", "800 px" };
 
     @Test
-    public void addedSizesSortBetweenHostSizes() {
+    public void selectedSizesSortBetweenHostSizes() {
         Assert.assertArrayEquals(new String[] { "0", "8000", "4000", "3000", "2000", "1080", "800" },
-                ExportSizes.withAdded(VALUES, VALUES, Set.of("3000", "1080", "8000")));
+                ExportSizes.withSelected(VALUES, VALUES, Set.of("3000", "1080", "8000")));
     }
 
     @Test
-    public void addedNamesKeepTheHostUnitAndOrder() {
+    public void selectedNamesKeepTheHostUnitAndOrder() {
         Assert.assertArrayEquals(new String[] { "Do not resize", "4000 px", "3000 px", "2500 px", "2000 px", "800 px" },
-                ExportSizes.withAdded(NAMES, VALUES, Set.of("3000", "2500")));
+                ExportSizes.withSelected(NAMES, VALUES, Set.of("3000", "2500")));
     }
 
     @Test
-    public void noAddedSizesKeepTheHostList() {
-        Assert.assertArrayEquals(NAMES, ExportSizes.withAdded(NAMES, VALUES, Collections.emptySet()));
+    public void emptySelectionKeepsTheHostList() {
+        Assert.assertArrayEquals(NAMES, ExportSizes.withSelected(NAMES, VALUES, Collections.emptySet()));
     }
 
 }

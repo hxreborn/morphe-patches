@@ -28,7 +28,7 @@ val disableAnalyticsPatch: Patch = patch(
     dependsOn(patchesSettingsPatch)
 
     execute {
-        markPatchApplied("disableAnalytics", disableAnalyticsPatch)
+        markPatchApplied(DISABLE_ANALYTICS, disableAnalyticsPatch)
         val method = SendLogEventFingerprint.method
         val (hasEvent, emptyEventStatus) = SendLogEventFingerprint.instructionMatches
         val event = hasEvent.getInstruction<OneRegisterInstruction>().registerA

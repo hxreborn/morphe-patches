@@ -51,9 +51,9 @@ public final class PatchSettings {
 
     public static final String DISABLE_ANALYTICS = "disable_analytics";
 
-    static final String PREFERENCES_NAME = "hx_snapseed_patches";
+    private static final String PREFERENCES_NAME = "hx_snapseed_patches";
 
-    private static volatile SharedPreferences hostPreferences;
+    private static volatile SharedPreferences cachedPreferences;
 
     private PatchSettings() {
     }
@@ -63,13 +63,13 @@ public final class PatchSettings {
     }
 
     public static SharedPreferences preferences() {
-        if (hostPreferences == null) {
+        if (cachedPreferences == null) {
             Context context = application();
             if (context != null) {
-                hostPreferences = preferences(context);
+                cachedPreferences = preferences(context);
             }
         }
-        return hostPreferences;
+        return cachedPreferences;
     }
 
     public static boolean isEnabled(String key) {

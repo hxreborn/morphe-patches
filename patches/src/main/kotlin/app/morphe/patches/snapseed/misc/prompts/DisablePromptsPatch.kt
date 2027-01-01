@@ -24,7 +24,7 @@ val disablePromptsPatch: Patch = patch(
     dependsOn(patchesSettingsPatch)
 
     execute {
-        markPatchApplied("disablePrompts", disablePromptsPatch)
+        markPatchApplied(DISABLE_PROMPTS, disablePromptsPatch)
         forceServerFlags(
             listOf(DISABLE_PROMPTS),
             enabled = false,

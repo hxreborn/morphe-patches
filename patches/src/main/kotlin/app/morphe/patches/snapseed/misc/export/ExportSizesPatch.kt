@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.snapseed.misc.settings.EXPORT_SIZES
 import app.morphe.patches.snapseed.misc.settings.SNAPSEED_EXTENSION_PACKAGE
 import app.morphe.patches.snapseed.misc.settings.markPatchApplied
 import app.morphe.patches.snapseed.misc.settings.patchesSettingsPatch
@@ -27,7 +28,7 @@ val exportSizesPatch: Patch = patch(
     dependsOn(patchesSettingsPatch)
 
     execute {
-        markPatchApplied("exportSizes", exportSizesPatch)
+        markPatchApplied(EXPORT_SIZES, exportSizesPatch)
         val (_, names, _, values) = ExportSizeListFingerprint.instructionMatches
         val nameRegister = "v${names.getInstruction<OneRegisterInstruction>().registerA}"
         val valueRegister = "v${values.getInstruction<OneRegisterInstruction>().registerA}"
