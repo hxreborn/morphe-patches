@@ -69,6 +69,7 @@ hx/gateway/HostCooldowns
 hx/gateway/LinkProfile
 hx/gateway/LinkProfiles
 hx/gateway/MillisClock
+hx/gateway/PhoneApi
 hx/gateway/PlayInfoAcceptance
 hx/gateway/PlayInfoLookup
 hx/gateway/SharedHeaders
@@ -117,11 +118,13 @@ hx/playback/ResourceListRewriter
 hx/premium/MemberInfoRewriter
 hx/quality/NoticeClip
 hx/quality/TvPlayInfo
-hx/quality/TvPlayInfo$Client
+hx/quality/TvPlayInfo$LoopbackSource
 hx/rewrite/DashInterceptor
 hx/rewrite/DashInterceptor$Endpoint
 hx/rewrite/JsonObjectRewrite
 hx/rewrite/JsonTree
+hx/search/PhoneSearch
+hx/search/TvSearchResults
 hx/source/DirectFiles
 hx/source/Endpoints
 hx/source/EpisodeLengths

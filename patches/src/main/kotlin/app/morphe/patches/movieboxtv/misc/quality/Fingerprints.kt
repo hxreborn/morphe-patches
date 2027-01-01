@@ -21,10 +21,6 @@ private const val SETTINGS_PANEL = "Lcom/transsion/tvplayer/TvPlayerSettingsPane
 private const val FOCUS_LEVEL = "Lcom/transsion/tvplayer/TvPlayerSettingsPanel\$FocusLevel;"
 internal const val KEY_EVENT = "Landroid/view/KeyEvent;"
 
-internal object CountryHeaderFingerprint : Fingerprint(
-    strings = listOf("CountryIsoCodeHeader"),
-)
-
 internal object BuildTagFingerprint : Fingerprint(
     returnType = STRING,
     parameters = listOf(),
@@ -40,16 +36,6 @@ internal object SavedBuildTagFingerprint : Fingerprint(
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
         string("X-Client-Build"),
     ),
-)
-
-internal object ResponseToStringFingerprint : Fingerprint(
-    name = "toString",
-    strings = listOf("Response{protocol="),
-)
-
-internal object RequestToStringFingerprint : Fingerprint(
-    name = "toString",
-    strings = listOf("Request{method="),
 )
 
 internal object DefaultStreamFingerprint : Fingerprint(

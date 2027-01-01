@@ -14,8 +14,8 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
-import app.morphe.patches.movieboxtv.misc.quality.CountryHeaderFingerprint
-import app.morphe.patches.movieboxtv.misc.quality.RequestToStringFingerprint
+import app.morphe.patches.movieboxtv.misc.response.CountryHeaderFingerprint
+import app.morphe.patches.movieboxtv.misc.response.RequestToStringFingerprint
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor

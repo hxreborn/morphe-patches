@@ -5,7 +5,7 @@
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
-package app.morphe.patches.movieboxtv.misc.quality
+package app.morphe.patches.movieboxtv.misc.response
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -13,10 +13,13 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.packageMetadata
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.getReference
+import app.morphe.patches.shared.misc.extension.licenseFilesPatch
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import app.morphe.patches.shared.misc.smali.addStaticMethod
+import app.morphe.util.inputStreamFromBundledResource
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -25,16 +28,26 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
-private const val PLAY_INFO_REWRITER = "Lhx/quality/TvPlayInfo;"
 private const val CERTIFICATE_ASSET = "assets/hx.cer"
+private const val STRING = "Ljava/lang/String;"
 private const val BYTE_ARRAY = "[B"
 private const val COUNTRY_INTERCEPTOR_RETURNS = 4
 private const val HTTP_OK = 200
 private const val HTTP_UNAUTHORIZED = 401
 
-internal fun installQualityStreams() {
-    resourceFile(CERTIFICATE_ASSET, copy = false).writeBytes(packageMetadata.stockSigningCertificate().encoded)
+internal val movieBoxExtensionPatch = patch {
+    dependsOn(licenseFilesPatch)
+    extendWith {
+        inputStreamFromBundledResource("moviebox", "dashhook.dex")
+            ?: throw PatchException("Missing bundled resource: moviebox/dashhook.dex")
+    }
 
+    execute {
+        resourceFile(CERTIFICATE_ASSET, copy = false).writeBytes(packageMetadata.stockSigningCertificate().encoded)
+    }
+}
+
+internal fun rewriteResponses(rewriter: String) {
     val response = ResponseToStringFingerprint.originalClassDef
     val request = RequestToStringFingerprint.originalClassDef
     val countryHeader = CountryHeaderFingerprint.classDef
@@ -48,11 +61,11 @@ internal fun installQualityStreams() {
         throw PatchException("Country header interceptor has ${returns.size} returns, expected $COUNTRY_INTERCEPTOR_RETURNS")
     }
     val rewrite = countryHeader.addStaticMethod(
-        "rewritePlayInfo",
+        "rewriteWith${rewriter.substringAfterLast('/').removeSuffix(";")}",
         listOf(response.type),
         response.type,
         5,
-        playbackResponseRewrite(response, request),
+        rewriteInstructions(response, request, rewriter),
     )
     returns.reversed().forEach { (index, instruction) ->
         val register = (instruction as OneRegisterInstruction).registerA
@@ -67,7 +80,7 @@ internal fun installQualityStreams() {
     }
 }
 
-private fun playbackResponseRewrite(response: ClassDef, request: ClassDef): String {
+private fun rewriteInstructions(response: ClassDef, request: ClassDef, rewriter: String): String {
     val responseBody = response.methods.map { it.returnType }.distinct().mapNotNull(::classDefByOrNull).single { classDef ->
         "Ljava/io/Closeable;" in classDef.interfaces && classDef.methods.any {
             it.name == "bytes" && it.parameterTypes.isEmpty() && it.returnType == BYTE_ARRAY
@@ -115,7 +128,7 @@ private fun playbackResponseRewrite(response: ClassDef, request: ClassDef): Stri
         move-result-object v0
         invoke-virtual { v0 }, Ljava/lang/Object;->toString()Ljava/lang/String;
         move-result-object v0
-        invoke-static { v0 }, $PLAY_INFO_REWRITER->isPlayInfo(Ljava/lang/String;)Z
+        invoke-static { v0 }, $rewriter->rewrites(Ljava/lang/String;)Z
         move-result v1
         if-eqz v1, :unchanged
         invoke-virtual { p0 }, $readCode
@@ -129,7 +142,7 @@ private fun playbackResponseRewrite(response: ClassDef, request: ClassDef): Stri
         move-result-object v2
         invoke-virtual { v1 }, $readBytes
         move-result-object v1
-        invoke-static { v0, v1 }, $PLAY_INFO_REWRITER->rewrite(Ljava/lang/String;[B)[B
+        invoke-static { v0, v1 }, $rewriter->rewrite(Ljava/lang/String;[B)[B
         move-result-object v3
         invoke-static { v3, v2 }, $createBody
         move-result-object v0

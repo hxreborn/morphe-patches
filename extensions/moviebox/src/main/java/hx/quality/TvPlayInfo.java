@@ -30,9 +30,7 @@ import java.util.TreeMap;
 
 import android.net.Uri;
 import android.util.Log;
-import hx.gateway.BuildTag;
-import hx.gateway.BuildTagFormat;
-import hx.gateway.CloudFrontPlayInfoClient;
+import hx.gateway.PhoneApi;
 import hx.gateway.PlayInfoLookup;
 import hx.loopback.DashServer;
 import hx.source.Endpoints;
@@ -55,8 +53,6 @@ public final class TvPlayInfo {
 
     private static final String MOBILE_PLAY_INFO_PATH = "/wefeed-mobile-bff/subject-api/play-info/v2";
 
-    private static final int MOBILE_PLAYBACK_VERSION = 50020132;
-
     private static final String NO_RESOURCE_ID = "0";
 
     private static final String HLS_FORMAT = "HLS";
@@ -70,12 +66,12 @@ public final class TvPlayInfo {
     private TvPlayInfo() {
     }
 
-    public static boolean isPlayInfo(String url) {
+    public static boolean rewrites(String url) {
         return PLAY_INFO_PATH.equals(Uri.parse(url).getPath());
     }
 
     public static byte[] rewrite(String url, byte[] body) {
-        return rewrite(url, body, Client.INSTANCE, Client.SOURCE);
+        return rewrite(url, body, PhoneApi.CLIENT, LoopbackSource.INSTANCE);
     }
 
     static byte[] rewrite(String url, byte[] body, PlayInfoLookup lookup, MovieBoxSource source) {
@@ -355,12 +351,10 @@ public final class TvPlayInfo {
         return hlsStreams;
     }
 
-    private static final class Client {
+    private static final class LoopbackSource {
 
-        private static final CloudFrontPlayInfoClient INSTANCE = new CloudFrontPlayInfoClient(
-                BuildTag.fromInstalledApp(BuildTagFormat.MICROS_WITH_NONCE), MOBILE_PLAYBACK_VERSION);
-
-        private static final MovieBoxSource SOURCE = startLoopbackServer(new MovieBoxSource(INSTANCE, INSTANCE));
+        private static final MovieBoxSource INSTANCE = startLoopbackServer(
+                new MovieBoxSource(PhoneApi.CLIENT, PhoneApi.CLIENT));
 
     }
 
