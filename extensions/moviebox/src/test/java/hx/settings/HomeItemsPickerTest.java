@@ -176,6 +176,36 @@ public final class HomeItemsPickerTest {
         Assertions.assertThat(tickedRows()).containsExactly("Hindi Dubbed");
     }
 
+    @Test
+    public void hidesTheBottomTabThatIsTicked() {
+        // given
+        loadTabs("{\"btTabCode\":\"HOME\",\"subTabs\":[" + TRENDING + "]}",
+                "{\"btTabCode\":\"NOVEL\",\"btTabType\":\"BT_NOVEL\",\"name\":\"NovelHub\"}",
+                "{\"btTabCode\":\"ME\",\"btTabType\":\"BT_ME\",\"name\":\"Me\"}");
+        openMenu();
+
+        // when
+        List<String> offered = openRow("Hide navigation buttons");
+        toggle("NovelHub");
+        save();
+
+        // then
+        Assertions.assertThat(offered).containsExactly("NovelHub");
+        Assertions.assertThat(HiddenHomeItems.bottomTabs(this.context)).containsExactly("NOVEL");
+    }
+
+    @Test
+    public void leavesTheNavigationRowOutWhenTheRegionHasNoSuchTab() {
+        // given
+        loadHome(TRENDING);
+
+        // when
+        openMenu();
+
+        // then
+        Assertions.assertThat(menuTexts()).contains("Hide Home categories").doesNotContain("Hide navigation buttons");
+    }
+
     private void openMenu() {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
         new PatchesSettingsDialog(activity, Color.BLACK).show();
@@ -187,7 +217,11 @@ public final class HomeItemsPickerTest {
     }
 
     private List<String> openCategories() {
-        View row = ViewTexts.find(this.menu.getWindow().getDecorView(), "Hide Home rows");
+        return openRow("Hide Home rows");
+    }
+
+    private List<String> openRow(String title) {
+        View row = ViewTexts.find(this.menu.getWindow().getDecorView(), title);
         while (!row.hasOnClickListeners()) {
             row = (View) row.getParent();
         }
@@ -242,9 +276,12 @@ public final class HomeItemsPickerTest {
     }
 
     private void loadHome(String... categories) {
+        loadTabs("{\"btTabCode\":\"HOME\",\"subTabs\":[" + String.join(",", categories) + "]}");
+    }
+
+    private void loadTabs(String... bottomTabs) {
         preferences(CATALOG).edit()
-            .putString("tabs",
-                    "{\"bottomTabs\":[{\"btTabCode\":\"HOME\",\"subTabs\":[" + String.join(",", categories) + "]}]}")
+            .putString("tabs", "{\"bottomTabs\":[" + String.join(",", bottomTabs) + "]}")
             .commit();
     }
 

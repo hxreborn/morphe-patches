@@ -21,8 +21,11 @@
 package hx.tabs;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -39,6 +42,8 @@ public final class HomeCatalog {
     private static final String TABS_KEY = "tabs";
 
     private static final String PAGE_KEY_PREFIX = "rows_";
+
+    private static final Set<String> HIDEABLE_BOTTOM_TABS = new HashSet<>(Arrays.asList("SHORTTV", "NOVEL"));
 
     private static final String LINE = "\n";
 
@@ -99,6 +104,23 @@ public final class HomeCatalog {
             }
         }
         return categories;
+    }
+
+    public List<HomeCategory> bottomTabs() {
+        JSONObject tabs = tabs();
+        JSONArray bottomTabs = (tabs != null) ? tabs.optJSONArray("bottomTabs") : null;
+        if (bottomTabs == null) {
+            return Collections.emptyList();
+        }
+        List<HomeCategory> hideable = new ArrayList<>();
+        for (int i = 0; i < bottomTabs.length(); i++) {
+            JSONObject tab = bottomTabs.optJSONObject(i);
+            String code = (tab != null) ? tab.optString(HomeTabs.BOTTOM_TAB_CODE) : "";
+            if (HIDEABLE_BOTTOM_TABS.contains(code)) {
+                hideable.add(new HomeCategory(code, "", tab.optString("name"), tab.optString("btTabType")));
+            }
+        }
+        return hideable;
     }
 
     public List<HomeRow> rows(String tabId) {

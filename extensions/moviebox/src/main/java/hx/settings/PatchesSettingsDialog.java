@@ -49,6 +49,7 @@ import hx.subtitles.DefaultSubtitleLanguage;
 import hx.subtitles.SearchLanguages;
 import hx.tabs.HiddenHomeItems;
 import hx.tabs.HomeCache;
+import hx.tabs.HomeCatalog;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
@@ -79,6 +80,8 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final String SEARCH_ICON = "hx_moviebox_ic_search";
 
     private static final String CATEGORIES_ICON = "hx_moviebox_ic_category";
+
+    private static final String BOTTOM_TABS_ICON = "hx_moviebox_ic_bottom_navigation";
 
     private static final String ROWS_ICON = "hx_moviebox_ic_view_agenda";
 
@@ -229,6 +232,14 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 hiddenRows, setting(HiddenHomeItems.ROWS_KEY, RestartPolicy.REQUIRED,
                         () -> HiddenHomeItems.savedRows(this.activity)),
                 picker::showRowCategories);
+        if (!new HomeCatalog(this.activity).bottomTabs().isEmpty()) {
+            this.rows.choiceRow(card, BOTTOM_TABS_ICON, picker.bottomTabsTitle(),
+                    MenuStrings.text(this.activity, "hx_moviebox_hide_bottom_tabs_description", "In the bottom bar"),
+                    picker.hiddenCount(HiddenHomeItems.bottomTabs(this.activity).size()),
+                    setting(HiddenHomeItems.BOTTOM_TABS_KEY, RestartPolicy.REQUIRED,
+                            () -> HiddenHomeItems.bottomTabs(this.activity)),
+                    picker::showBottomTabs);
+        }
     }
 
     private void addVideosAtOnceRow(LinearLayout card) {
