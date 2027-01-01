@@ -43,7 +43,8 @@ UPDATE_DEMAND = re.compile(
     re.I,
 )
 RESOLVED = re.compile(r"\b(work(s|ing)? (fine|perfectly|great|now|as expected)|now (it )?works|it works|fixed now|solved)\b", re.I)
-ANNOUNCEMENT = re.compile(r"\b(fix(ed|ing)|added|supported|back|now)\b", re.I)
+FIXING = re.compile(r"\bfixing\b", re.I)
+ANNOUNCEMENT = re.compile(r"\b(fixed|added|supported|back|now)\b", re.I)
 INSTRUCTION = re.compile(
     r"\b(logs?|logcat|please|try|use|send|share|paste|attach|post|check|confirm|install|update|repatch|enable|disable"
     r"|turn\s+(on|off)|tell\s+me|let\s+me\s+know|ask|steps\s+to)\b",
@@ -267,8 +268,10 @@ def needs_info_change(issue, comment):
     addressed = is_addressed_to_reporter(issue, own)
     if addressed and QUESTION.search(own):
         return add
-    if ANNOUNCEMENT.search(own):
+    if FIXING.search(own):
         return remove
+    if ANNOUNCEMENT.search(own):
+        return ""
     if addressed and INSTRUCTION.search(own) and not PROMISE.search(own):
         return add
     return ""

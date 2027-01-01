@@ -437,7 +437,8 @@ for name, kwargs, edits in (
     ("a question on a labeled issue changes nothing", dict(body=QUESTION, labels=("needs info",)), []),
     ("a reply sent with a close adds nothing", dict(body="use the foss version", live_state="CLOSED"), []),
     ("a fix announcement adds nothing", dict(body="should be fixed now"), []),
-    ("a fix announcement removes the label", dict(body="should be fixed now", labels=("needs info",)), REMOVE),
+    ("a fix announcement keeps the label", dict(body="should be fixed now", labels=("needs info",)), []),
+    ("a fix in progress removes the label", dict(body="found it, fixing it", labels=("needs info",)), REMOVE),
 ):
     status, seen = run_needs_info(**{**dict(state="open", commenter="hxreborn", association="OWNER", labels=("bug",)), **kwargs})
     ok = status == 0 and [call for call in seen if call[1] == "edit"] == edits
@@ -457,13 +458,13 @@ MAINTAINER_REPLIES = {
         "@reporter use build 53",
     ],
     "remove": [
+        "found it, fixing it",
+    ],
+    "": [
         "should be fixed now",
         "added, you can select Show Privacy Chat in notifications when patching",
         "moviebox tv 1.2.5 is supported now",
         "update to the latest pre-release and repatch, 1080p should work now",
-        "found it, fixing it",
-    ],
-    "": [
         "looking at it",
         "confirmed, i can reproduce it",
         "good idea, this is on my list",

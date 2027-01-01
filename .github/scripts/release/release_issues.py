@@ -15,11 +15,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "actions" / "triage
 from replies import release_notes
 
 PRERELEASE_LABEL = "in pre-release"
+NEEDS_INFO_LABEL = "needs info"
 ISSUES = """query($owner: String!, $name: String!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
     issues(first: 100, after: $endCursor) {
       pageInfo { hasNextPage endCursor }
-      nodes { number title state labels(first: 100) { nodes { name } } }
+      nodes { number title state author { login } labels(first: 100) { nodes { name } } }
     }
   }
 }"""
@@ -29,7 +30,7 @@ def issues(repo):
     owner, name = repo.split("/")
     result = subprocess.check_output([
         "gh", "api", "graphql", "--paginate", "-f", f"query={ISSUES}", "-f", f"owner={owner}", "-f", f"name={name}",
-        "--jq", ".data.repository.issues.nodes[] | {number,title,state,labels:[.labels.nodes[].name]} | @json",
+        "--jq", ".data.repository.issues.nodes[] | {number,title,state,author:.author.login,labels:[.labels.nodes[].name]} | @json",
     ], text=True)
     return [json.loads(row) for row in result.splitlines()]
 
@@ -111,21 +112,29 @@ def change_issue(repo, tag, number, apply, command, *args, body=None):
         subprocess.run(["gh", "issue", command, str(number), "--repo", repo, *args], input=body, text=True, check=True)
 
 
-def update_issue(repo, tag, issue, subjects, apply):
+def notify(repo, tag, issue, body, apply):
     number = issue["number"]
-    labelled = PRERELEASE_LABEL in issue["labels"]
-    change = functools.partial(change_issue, repo, tag, number, apply)
+    if already_notified(repo, number, tag):
+        return
+    change_issue(repo, tag, number, apply, "comment", "--body-file", "-", body=body)
+    if "-dev." in tag and NEEDS_INFO_LABEL not in issue["labels"] and issue["author"] != repo.split("/")[0]:
+        change_issue(repo, tag, number, apply, "edit", "--add-label", NEEDS_INFO_LABEL)
 
-    if not already_notified(repo, number, tag):
-        change("comment", "--body-file", "-", body=release_comment(issue, subjects, repo, tag))
+
+def update_issue(repo, tag, issue, subjects, apply):
+    labels = issue["labels"]
+    change = functools.partial(change_issue, repo, tag, issue["number"], apply)
+
+    notify(repo, tag, issue, release_comment(issue, subjects, repo, tag), apply)
     if "-dev." in tag:
-        if not labelled:
+        if PRERELEASE_LABEL not in labels:
             change("edit", "--add-label", PRERELEASE_LABEL)
         return
     if issue["state"] == "OPEN":
         change("close", "--reason", "completed")
-    if labelled:
-        change("edit", "--remove-label", PRERELEASE_LABEL)
+    for label in (PRERELEASE_LABEL, NEEDS_INFO_LABEL):
+        if label in labels:
+            change("edit", "--remove-label", label)
 
 
 def reconcile(repo, previous, tag, apply=False):
@@ -150,9 +159,8 @@ def reconcile(repo, previous, tag, apply=False):
                 if not prerelease and issue["state"] == "OPEN":
                     closing.append(number)
                 update_issue(repo, tag, issue, subjects, apply)
-            elif not subjects and number in referenced and issue["state"] == "OPEN" \
-                    and not already_notified(repo, number, tag):
-                change_issue(repo, tag, number, apply, "comment", "--body-file", "-", body=reference_comment(repo, tag))
+            elif not subjects and number in referenced and issue["state"] == "OPEN":
+                notify(repo, tag, issue, reference_comment(repo, tag), apply)
         except subprocess.CalledProcessError:
             failed.append(str(number))
     if failed:
