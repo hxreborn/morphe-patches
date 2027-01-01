@@ -54,6 +54,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.FPS_OVERLAY,
         AppCompatibilities.GLASS_WIDGETS,
         AppCompatibilities.GLASSIFY,
+        AppCompatibilities.GRAMMARLY,
         AppCompatibilities.HABITIFY,
         AppCompatibilities.HINDU_CALENDAR,
         AppCompatibilities.HOURLY_CHIME,

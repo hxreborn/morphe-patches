@@ -3429,6 +3429,15 @@ internal object AppCompatibilities {
         ),
     )
 
+    val GRAMMARLY = Compatibility(
+        name = "Grammarly",
+        packageName = "com.grammarly.android.keyboard",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x027E6F,
+        signatures = setOf("e89da9a7a69d24a9934f2cdf9637a5ab3425e01786c8f3c75fdc2514c016f14b"),
+        targets = listOf(AppTarget(version = "2.128.0", versionCode = 20128000, minSdk = 29)),
+    )
+
     val GRAPH_MESSENGER = Compatibility(
         name = "Graph Messenger",
         packageName = "ir.ilmili.telegraph",
