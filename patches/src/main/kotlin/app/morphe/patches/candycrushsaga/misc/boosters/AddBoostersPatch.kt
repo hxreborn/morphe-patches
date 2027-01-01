@@ -75,7 +75,7 @@ internal val candyCrushRewardsPatch = patch {
             """)
             val hashes = mapOf(
                 "gameSha256" to version.sha256Hex,
-                "extraMovesGameSha256" to version.extraMovesSha256Hex,
+                "editedGameSha256" to version.editedSha256Hex,
             )
             hashes.forEach { (name, hash) ->
                 replaceStub(name, 1, """
