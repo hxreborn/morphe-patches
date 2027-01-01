@@ -85,6 +85,8 @@ private class PremiumNames(
     val memberProvider: MemberProviderNames,
     val premiumProvider: PremiumProviderNames,
     val memberLoginHelper: String,
+    val speedUpOffer: String,
+    val showSpeedUpOffer: String,
     val onLogout: String,
 )
 
@@ -108,6 +110,8 @@ private val PREMIUM_NAMES = mapOf(
             daysLeft = "o",
         ),
         memberLoginHelper = "Lgy/a;",
+        speedUpOffer = "Lcom/transsion/player/longvideo/helper/w;",
+        showSpeedUpOffer = "f",
         onLogout = "onLogout",
     ),
 )
@@ -158,6 +162,7 @@ val unlockPremiumPatch: Patch = patch(
             method(MEMBER_RESOLUTION, "getVipResolutionTip").returnBoxed(false)
             method(OBSERVE_LOGIN_ACTION, names.onLogout).returnEarly()
             method(names.memberLoginHelper, SHOW_MEMBER_LOGIN_DIALOG).returnEarly(false)
+            method(names.speedUpOffer, names.showSpeedUpOffer).returnEarly()
 
             REQUIRE_MEMBER_TYPE_HOLDERS.forEach { method(it, "getRequireMemberType").returnNull() }
             method(DOWNLOAD_RESOLUTION_ITEM, "getRequireMemberType").returnEarly(FREE)
