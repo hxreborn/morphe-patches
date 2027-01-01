@@ -3002,6 +3002,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val SIMPLE_GALLERY = Compatibility(
+        name = "Simple Gallery",
+        packageName = "com.simplemobiletools.gallery",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "22adf97b856d9ad92e1372d8de2ef7f35b4b8150058c22b546f800d4186720ba",
+        ),
+        targets = listOf(
+            AppTarget(version = "6.1.16", versionCode = 370, minSdk = 26),
+        ),
+    )
+
     val SIRO = Compatibility(
         name = "Siro: Data Usage Monitor",
         packageName = "com.mosh.siro",
@@ -3320,6 +3332,7 @@ internal object AppCompatibilities {
         SIMPLE_CONTACTS,
         SIMPLE_FILE_MANAGER,
         SIMPLE_FLASHLIGHT,
+        SIMPLE_GALLERY,
     )
 
     val VPNIFY = Compatibility(
