@@ -2947,10 +2947,8 @@ internal object AppCompatibilities {
             "dc5cf52ed4390dbe5c35418dcb5e67d466058fba53f26c9dbe2e42f6ea029e62",
         ),
         targets = listOf(
-            AppTarget(version = "15.0.1", versionCode = 127798, minSdk = 26),
             AppTarget(version = "15.1.0", versionCode = 127812, minSdk = 26),
             AppTarget(version = "16.0.0", versionCode = 127962, minSdk = 26),
-            AppTarget(version = "14.0.0 TV", versionCode = 227708, minSdk = 28),
             AppTarget(version = "15.1.0 TV", versionCode = 227812, minSdk = 26),
         ),
     )

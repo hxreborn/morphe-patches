@@ -25,10 +25,6 @@ APK_VERSION_URLS = {
     ("com.gxnet.castle.indiatv", "1.1.5"): (
         "https://download.sxwon.com/CastleTV_v1.1.5_0929_19_30_official.apk"
     ),
-    ("app.symfonik.music.player", "14.0.0 TV"): (
-        "https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast-android-tv/"
-        "symfonium-music-player-cast-android-tv-14-0-0-tv-release/"
-    ),
     ("app.symfonik.music.player", "15.1.0 TV"): (
         "https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast-android-tv/"
         "symfonium-music-player-cast-android-tv-15-1-0-tv-release/"
