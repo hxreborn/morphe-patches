@@ -22,6 +22,7 @@ package hx.gateway;
 
 import java.io.IOException;
 import java.lang.reflect.Proxy;
+import java.net.SocketTimeoutException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -487,25 +488,107 @@ public final class ClientAddressInterceptorTest {
     }
 
     @Test
-    public void resendsToTheAppHostWhenTheCountryRequestCannotConnect() throws IOException {
+    public void keepsTheCountryOnAnotherHostWhenOneCannotConnect() throws IOException {
+        // given
+        this.laboratoryCountry = "in";
+        Interceptor interceptor = proxy(true);
+        Interceptor network = unreachable(CloudFrontPlayInfoClient.API_HOSTS[0]);
+
+        // when
+        send(HOME_FEED, interceptor, network);
+        send(post(SEARCH), interceptor, network);
+
+        // then
+        String indianAddress = CountryAddresses.addressIn("IN");
+        Assertions.assertThat(this.addressesSent).containsExactly(indianAddress, indianAddress, indianAddress);
+        Assertions.assertThat(this.urlsSent)
+            .containsExactly(HOME_FEED.replace("api.example.com", CloudFrontPlayInfoClient.API_HOSTS[0]),
+                    HOME_FEED.replace("api.example.com", CloudFrontPlayInfoClient.API_HOSTS[1]),
+                    SEARCH.replace("api.example.com", CloudFrontPlayInfoClient.API_HOSTS[1]));
+    }
+
+    @Test
+    public void startsWithTheHostThatAnsweredWhenTheAppUsesTheUnreachableOne() throws IOException {
+        // given
+        this.laboratoryCountry = "in";
+        Interceptor interceptor = proxy(true);
+        String silentHost = CloudFrontPlayInfoClient.API_HOSTS[0];
+        String answeringHost = CloudFrontPlayInfoClient.API_HOSTS[1];
+        String appUrl = HOME_FEED.replace("api.example.com", silentHost);
+        send(appUrl, interceptor, unreachable(silentHost));
+        this.urlsSent.clear();
+
+        // when
+        send(appUrl, interceptor, unreachable(silentHost));
+
+        // then
+        Assertions.assertThat(this.urlsSent).containsExactly(appUrl.replace(silentHost, answeringHost));
+    }
+
+    @Test
+    public void resendsToTheAppHostWhenNoCountryHostConnects() throws IOException {
         // given
         this.laboratoryCountry = "in";
 
         // when
-        Response response = send(HOME_FEED, true, unreachable(ClientAddressInterceptor.VIEWER_ADDRESS_HOST));
+        Response response = send(HOME_FEED, true, unreachable(CloudFrontPlayInfoClient.API_HOSTS));
 
         // then
         Assertions.assertThat(response.code()).isEqualTo(200);
         Assertions.assertThat(this.urlsSent).last().isEqualTo(HOME_FEED);
-        Assertions.assertThat(this.addressesSent).containsExactly(CountryAddresses.addressIn("IN"), APP_ADDRESS);
+        Assertions.assertThat(this.addressesSent).last().isEqualTo(APP_ADDRESS);
     }
 
     @Test
-    public void sendsAPostToTheAppHostAfterAGetFoundTheCountryHostUnreachable() throws IOException {
+    public void resendsToTheAppHostWithinTheRetryBudgetWhenCountryHostsStaySilent() throws IOException {
+        // given
+        this.laboratoryCountry = "in";
+        List<Integer> waitsMs = new ArrayList<>();
+        Interceptor silent = (chain) -> {
+            if (!Arrays.asList(CloudFrontPlayInfoClient.API_HOSTS).contains(chain.request().url().host())) {
+                return response(chain.request(), 200, FEED);
+            }
+            waitsMs.add(chain.connectTimeoutMillis());
+            this.nowMillis += chain.connectTimeoutMillis();
+            throw new SocketTimeoutException("timeout");
+        };
+        long startMillis = this.nowMillis;
+
+        // when
+        Response response = send(HOME_FEED, true, silent);
+
+        // then
+        Assertions.assertThat(response.code()).isEqualTo(200);
+        Assertions.assertThat(this.urlsSent).last().isEqualTo(HOME_FEED);
+        Assertions.assertThat(this.nowMillis - startMillis - waitsMs.get(0))
+            .isEqualTo(ClientAddressInterceptor.COUNTRY_HOST_RETRY_BUDGET_MS);
+    }
+
+    @Test
+    public void triesNoOtherHostAndKeepsTheCountryAfterACanceledCall() throws IOException {
         // given
         this.laboratoryCountry = "in";
         Interceptor interceptor = proxy(true);
-        Interceptor network = unreachable(ClientAddressInterceptor.VIEWER_ADDRESS_HOST);
+        Interceptor canceled = (chain) -> {
+            chain.call().cancel();
+            throw new IOException("Canceled");
+        };
+
+        // when
+        Assertions.assertThatThrownBy(() -> send(HOME_FEED, interceptor, canceled)).isInstanceOf(IOException.class);
+        send(HOME_FEED, interceptor, answering(200, FEED));
+
+        // then
+        String countryUrl = HOME_FEED.replace("api.example.com", CloudFrontPlayInfoClient.API_HOSTS[0]);
+        Assertions.assertThat(this.urlsSent).containsExactly(countryUrl, HOME_FEED, countryUrl);
+    }
+
+    @Test
+    public void sendsAPostToTheAppHostAfterAGetFoundEveryCountryHostUnreachable() throws IOException {
+        // given
+        this.laboratoryCountry = "in";
+        Interceptor interceptor = proxy(true);
+        Interceptor network = unreachable(CloudFrontPlayInfoClient.API_HOSTS);
         send(HOME_FEED, interceptor, network);
         this.urlsSent.clear();
 
@@ -522,7 +605,7 @@ public final class ClientAddressInterceptorTest {
         // given
         this.laboratoryCountry = "in";
         Interceptor interceptor = proxy(true);
-        send(HOME_FEED, interceptor, unreachable(ClientAddressInterceptor.VIEWER_ADDRESS_HOST));
+        send(HOME_FEED, interceptor, unreachable(CloudFrontPlayInfoClient.API_HOSTS));
         this.addressesSent.clear();
 
         // when
@@ -1234,9 +1317,9 @@ public final class ClientAddressInterceptorTest {
         };
     }
 
-    private static Interceptor unreachable(String host) {
+    private static Interceptor unreachable(String... hosts) {
         return (chain) -> {
-            if (host.equals(chain.request().url().host())) {
+            if (Arrays.asList(hosts).contains(chain.request().url().host())) {
                 throw new IOException("connection reset");
             }
             return response(chain.request(), 200, FEED);
