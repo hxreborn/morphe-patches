@@ -23,11 +23,10 @@ internal const val CHAT_IDENTITY = "Lcom/imo/android/imoim/im/domain/ChatIdentit
 internal const val TIMESTAMP_GETTER = "getTimestamp"
 
 private const val MESSAGE_LOOKUP_DISTANCE = 4
+private const val LOOKUP_RESULT_DISTANCE = 16
 
 internal object ApplySenderDeletionFingerprint : Fingerprint(
-    name = "call",
     returnType = "Ljava/lang/Object;",
-    parameters = emptyList(),
     filters = listOf(
         fieldAccess(definingClass = CHAT_IDENTITY, type = "Ljava/lang/String;", opcode = Opcode.IGET_OBJECT),
         methodCall(
@@ -35,7 +34,7 @@ internal object ApplySenderDeletionFingerprint : Fingerprint(
             parameters = listOf("J", "Ljava/lang/String;"),
             location = MatchAfterWithin(MESSAGE_LOOKUP_DISTANCE),
         ),
-        opcode(Opcode.CHECK_CAST, MatchAfterWithin(MESSAGE_LOOKUP_DISTANCE)),
+        opcode(Opcode.CHECK_CAST, MatchAfterWithin(LOOKUP_RESULT_DISTANCE)),
         opcode(Opcode.IF_EQZ, MatchAfterImmediately()),
         fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
     ),

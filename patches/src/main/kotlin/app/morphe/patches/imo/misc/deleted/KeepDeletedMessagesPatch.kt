@@ -7,6 +7,7 @@
  */
 package app.morphe.patches.imo.misc.deleted
 
+import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
@@ -39,19 +40,20 @@ private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/imo/deleted/KeptDel
 private const val KEEP_MESSAGE = "$EXTENSION_CLASS->keep(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z"
 private const val APPLICATION = "Lcom/imo/android/imoim/IMO;"
 private const val DELETED_LABEL = "Deleted"
+private val DELETION_HANDLERS = 3..3
 
 @Suppress("unused")
 val keepDeletedMessagesPatch = patch(
     name = "Keep deleted messages",
     description = "Keeps received messages and their media when the sender deletes them for everyone " +
-        "and marks them as deleted. Encrypted chats still delete them.",
+        "and marks them as deleted.",
 ) {
     dependsOn(imoKeepDeletedMessagesExtensionPatch)
     compatibleWith(AppCompatibilities.IMO, AppCompatibilities.IMO_HD)
 
     execute {
-        val applyDeletion = ApplySenderDeletionFingerprint.match()
-        val (chatIdRead, _, messageCast, stockDeletion, deleteTypeRead) = applyDeletion.instructionMatches
+        val senderDeletions = ApplySenderDeletionFingerprint.matchAll(DELETION_HANDLERS)
+        val (chatIdRead, _, messageCast, _, deleteTypeRead) = senderDeletions.first().instructionMatches
 
         val clockTime = ClockTimeFingerprint.match().originalMethod
         val timeLabels = messageTimeLabelFingerprint(clockTime).matchAll()
@@ -61,23 +63,9 @@ val keepDeletedMessagesPatch = patch(
 
         prepareExtension(messageType, chatIdRead.fieldReference)
 
-        val message = messageCast.getInstruction<OneRegisterInstruction>().registerA
-        val deletion = deleteTypeRead.getInstruction<TwoRegisterInstruction>().registerB
-        val deleteTypeField = deleteTypeRead.fieldReference
         val directionType = MessageDirectionFingerprint.originalMethod.definingClass
-        val directionField = classDefBy(deleteTypeField.definingClass).fields.single { it.type == directionType }
-        applyDeletion.method.addInstructions(
-            stockDeletion.index,
-            """
-                iget-object t0, v$deletion, ${descriptor(directionField)}
-                iget-object t1, v$deletion, ${descriptor(deleteTypeField)}
-                invoke-static { v$message, t0, t1 }, $KEEP_MESSAGE
-                move-result t0
-                if-eqz t0, :delete
-                return-object v$message
-            """,
-            ExternalLabel("delete", applyDeletion.method.getInstruction(stockDeletion.index)),
-        )
+        val directionField = classDefBy(deleteTypeRead.fieldReference.definingClass).fields.single { it.type == directionType }
+        senderDeletions.forEach { it.keepMessage(directionField) }
 
         SenderDeletionAppliedFingerprint.match().apply {
             val (_, _, keptMessageCast, _, afterRefresh) = instructionMatches
@@ -98,6 +86,24 @@ val keepDeletedMessagesPatch = patch(
                 .forEach { index -> label.method.markDeletedTime(index) }
         }
     }
+}
+
+private fun Match.keepMessage(directionField: FieldReference) {
+    val (_, _, messageCast, stockDeletion, deleteTypeRead) = instructionMatches
+    val message = messageCast.getInstruction<OneRegisterInstruction>().registerA
+    val deletion = deleteTypeRead.getInstruction<TwoRegisterInstruction>().registerB
+    method.addInstructions(
+        stockDeletion.index,
+        """
+            iget-object t0, v$deletion, ${descriptor(directionField)}
+            iget-object t1, v$deletion, ${descriptor(deleteTypeRead.fieldReference)}
+            invoke-static { v$message, t0, t1 }, $KEEP_MESSAGE
+            move-result t0
+            if-eqz t0, :delete
+            return-object v$message
+        """,
+        ExternalLabel("delete", method.getInstruction(stockDeletion.index)),
+    )
 }
 
 private fun prepareExtension(messageType: ClassDef, chatIdField: FieldReference) {
