@@ -7,34 +7,43 @@
  */
 package app.morphe.patches.snapseed.misc.export
 
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.stringOption
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.pepper.replaceStringConstants
+import app.morphe.patches.snapseed.misc.settings.SNAPSEED_EXTENSION_PACKAGE
+import app.morphe.patches.snapseed.misc.settings.markPatchApplied
+import app.morphe.patches.snapseed.misc.settings.patchesSettingsPatch
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-private const val FOLDER_NAME = """[^\\/:*?"<>|.][^\\/:*?"<>|]*"""
-private val FOLDER_PATH = Regex("$FOLDER_NAME(/$FOLDER_NAME)*")
+private const val EXPORT_FOLDER_CLASS = "${SNAPSEED_EXTENSION_PACKAGE}export/ExportFolder;"
+
+private fun Fingerprint.readFolderFrom(getter: String) {
+    val folder = instructionMatches.first()
+    val register = folder.getInstruction<OneRegisterInstruction>().registerA
+    method.addInstructions(
+        folder.index + 1,
+        """
+            invoke-static { }, $EXPORT_FOLDER_CLASS->$getter()Ljava/lang/String;
+            move-result-object v$register
+        """,
+    )
+}
 
 @Suppress("unused")
-val exportFolderPatch = patch(
+val exportFolderPatch: Patch = patch(
     name = "Export folder",
-    description = "Saves edited photos, camera shots and layouts to a folder of your choice under Pictures.",
-    default = false,
+    description = "Saves edited photos, camera shots and layouts to a folder under Pictures that you choose in the " +
+        "patches menu.",
 ) {
     compatibleWith(AppCompatibilities.SNAPSEED)
-
-    val folder by stringOption(
-        key = "folder",
-        default = "Snapseed",
-        title = "Folder",
-        description = "Folder under Pictures, such as Edited or Edited/Snapseed.",
-        required = true,
-        validator = { it != null && FOLDER_PATH.matches(it) },
-    )
+    dependsOn(patchesSettingsPatch)
 
     execute {
-        ExportRequestFingerprint.method.replaceStringConstants("Snapseed", folder!!)
-        SaveLayoutFingerprint.method.replaceStringConstants("Snapseed", folder!!)
-        CameraFolderFingerprint.method.replaceStringConstants("/Snapseed", "/$folder")
+        markPatchApplied("exportFolder", exportFolderPatch)
+        ExportRequestFingerprint.readFolderFrom("path")
+        SaveLayoutFingerprint.readFolderFrom("path")
+        CameraFolderFingerprint.readFolderFrom("pathFromPictures")
     }
 }

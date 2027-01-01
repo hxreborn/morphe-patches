@@ -54,6 +54,7 @@ internal class AppliedPatchMarkerTest {
         AppCompatibilities.REDREADER_ALPHA,
         AppCompatibilities.RIDMIK_KEYBOARD,
         AppCompatibilities.SHOWLY,
+        AppCompatibilities.SNAPSEED,
         AppCompatibilities.TERABOX,
         AppCompatibilities.TRADINGVIEW,
         AppCompatibilities.LOCALSEND,
