@@ -14,8 +14,9 @@ import app.morphe.patches.snapseed.shared.forceServerFlags
 @Suppress("unused")
 val unlockHiddenFeaturesPatch = patch(
     name = "Unlock hidden features",
-    description = "Adds more Layouts tools, camera focus peaking and denoise, recent photos, star ratings, frames " +
-        "outside the photo, color palettes, export settings, last edits for several photos and full HEIC photo data.",
+    description = "Adds a one-tap Auto button, more Layouts tools, camera focus peaking and denoise, recent photos, " +
+        "star ratings, frames outside the photo, color palettes, export settings, last edits for several photos " +
+        "and full HEIC photo data.",
 ) {
     compatibleWith(AppCompatibilities.SNAPSEED)
 
@@ -26,6 +27,7 @@ val unlockHiddenFeaturesPatch = patch(
             "getEnableScrollableOneUp",
             "isAlternativeUiThemesEnabled",
             "isApplyLastEditsEnabled",
+            "isAutoCorrectFavoritesToggleEnabled",
             "isCameraDenoiseEnabled",
             "isCameraFocusPeakingEnabled",
             "isCameraQuickSettingsTileEnabled",
