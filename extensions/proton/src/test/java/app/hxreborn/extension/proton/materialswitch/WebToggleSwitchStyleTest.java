@@ -56,7 +56,7 @@ public final class WebToggleSwitchStyleTest {
     @Before
     public void styleASwitch() {
         this.control = new Switch(RuntimeEnvironment.getApplication());
-        WebToggleSwitchStyle.apply(this.control);
+        WebToggleSwitchStyle.apply(this.control, 0xFF6D4AFF);
     }
 
     private static Drawable current(Drawable drawable, int[] state) {

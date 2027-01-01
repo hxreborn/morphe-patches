@@ -40,6 +40,8 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 @SuppressWarnings("unused")
 public final class MailSettings implements AppSettings {
 
+    private static final int DARK_BUTTON_COLOR = 0xFF7777F8;
+
     public static boolean removeSentFromSignature() {
         return false;
     }
@@ -202,6 +204,11 @@ public final class MailSettings implements AppSettings {
                     "Hides the picture or letter beside each message", MailListParts.SENDER_PICTURES,
                     RestartPolicy.LIVE));
         }
+    }
+
+    @Override
+    public int darkButtonColor() {
+        return DARK_BUTTON_COLOR;
     }
 
     @Override

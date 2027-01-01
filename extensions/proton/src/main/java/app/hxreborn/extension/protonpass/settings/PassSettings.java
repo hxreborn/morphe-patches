@@ -38,6 +38,8 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 @SuppressWarnings("unused")
 public final class PassSettings implements AppSettings {
 
+    private static final int DARK_BUTTON_COLOR = 0xFF6464CE;
+
     public static boolean hidePromotionalMessages() {
         return false;
     }
@@ -102,6 +104,11 @@ public final class PassSettings implements AppSettings {
                     screen.setting(NavigationBarAutoHide.KEY, RestartPolicy.LIVE, NavigationBarAutoHide::isEnabled),
                     NavigationBarAutoHide::setEnabled));
         }
+    }
+
+    @Override
+    public int darkButtonColor() {
+        return DARK_BUTTON_COLOR;
     }
 
     @Override

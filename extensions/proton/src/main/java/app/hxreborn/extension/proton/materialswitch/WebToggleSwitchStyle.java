@@ -34,11 +34,11 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.StateListDrawable;
+import android.os.Build;
 import android.util.StateSet;
 import android.view.Gravity;
 import android.widget.Switch;
 
-import app.hxreborn.extension.proton.accent.AccentColor;
 import app.hxreborn.extension.proton.theme.PatchesTheme;
 
 final class WebToggleSwitchStyle {
@@ -55,9 +55,9 @@ final class WebToggleSwitchStyle {
 
     private static final int ICON_DP = 16;
 
-    private static final String CHECKED_THUMB_COLOR = "text_inverted";
+    private static final float DARK_TRACK_LUMINANCE = 0.05f;
 
-    private static final int INTERACTION_NORM = 0xFF6D4AFF;
+    private static final String CHECKED_THUMB_COLOR = "text_inverted";
 
     private static final int DARK_OUTLINE = 0xFFA7A4B5;
 
@@ -75,14 +75,13 @@ final class WebToggleSwitchStyle {
 
     }
 
-    static void apply(Switch control) {
+    static void apply(Switch control, int accent) {
         final Context context = control.getContext();
         final boolean night = PatchesTheme.isAppNightMode(context);
         final int outline = night ? DARK_OUTLINE : LIGHT_OUTLINE;
         final int surface = night ? DARK_SURFACE : LIGHT_SURFACE;
         final int travel = dp(context, TRACK_WIDTH_DP - THUMB_DP - 2 * THUMB_INSET_DP);
         final int thumbOverhang = (dp(context, THUMB_DP) - travel) / 2;
-        final int accent = AccentColor.transformBrandColorArgb(INTERACTION_NORM);
 
         final StateListDrawable trackStates = new StateListDrawable();
         trackStates.addState(CHECKED, track(context, accent, 0, accent));
@@ -94,7 +93,7 @@ final class WebToggleSwitchStyle {
 
         final StateListDrawable thumb = new StateListDrawable();
         thumb.addState(CHECKED,
-                thumb(context, checkedThumbColor(context), new MarkDrawable(accent, true), thumbOverhang));
+                thumb(context, checkedThumbColor(context, accent), new MarkDrawable(accent, true), thumbOverhang));
         thumb.addState(StateSet.WILD_CARD, thumb(context, outline, new MarkDrawable(surface, false), thumbOverhang));
 
         control.setShowText(false);
@@ -106,7 +105,10 @@ final class WebToggleSwitchStyle {
     }
 
     @SuppressLint("DiscouragedApi")
-    private static int checkedThumbColor(Context context) {
+    private static int checkedThumbColor(Context context, int accent) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && Color.luminance(accent) < DARK_TRACK_LUMINANCE) {
+            return Color.WHITE;
+        }
         final Context themed = PatchesTheme.withNightMode(context);
         final int id = themed.getResources().getIdentifier(CHECKED_THUMB_COLOR, "color", context.getPackageName());
         return (id != 0) ? themed.getColor(id) : Color.WHITE;

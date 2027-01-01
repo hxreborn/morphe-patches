@@ -40,11 +40,14 @@ import org.robolectric.annotation.Config;
 
 import app.hxreborn.extension.proton.PatchSettings;
 import app.hxreborn.extension.proton.PatchedBuild;
+import app.hxreborn.extension.shared.patchesmenu.SettingsStyle;
 
 @RunWith(RobolectricTestRunner.class)
 public final class AccentColorTest {
 
     private static final int CHANNEL_TOLERANCE = 2;
+
+    private static final double MIN_CONTRAST_ON_BLACK = 2.9;
 
     private static final String ORANGE = "#E8710A";
 
@@ -234,10 +237,43 @@ public final class AccentColorTest {
     @Test
     public void lightAccentScalesItsOwnLightnessByTheSameRatio() {
         final float lightStockLightness = lab(AccentColor.STOCK_LIGHT_ACCENT)[0];
-        for (String preset : new String[] { ORANGE, "#34A853", "#D93025", "#2E7D32", "#00005F", "#FFFF00",
+        for (String preset : new String[] { ORANGE, "#34A853", "#D93025", "#2E7D32", "#0000FF", "#FFFF00",
                 "#FFE0E0" }) {
             assertEquals(preset, lightStockLightness * lightnessRatio(argb(preset)),
                     lab(AccentColor.resolveAccentColor(preset, false))[0], 2);
+        }
+    }
+
+    @Test
+    public void savedFullBrightnessPresetsKeepTheirAccents() {
+        assertChannelsNear(0xFF0000F2, AccentColor.resolveAccentColor("#0000FF", false));
+        assertChannelsNear(0xFF0039D2, AccentColor.resolveAccentColor("#0055FF", false));
+        assertChannelsNear(0xFFB60000, AccentColor.resolveAccentColor("#FF0000", false));
+        assertChannelsNear(0xFF542FFF, AccentColor.resolveAccentColor("#0000FF", true));
+        assertChannelsNear(0xFF0055FF, AccentColor.resolveAccentColor("#0055FF", true));
+        assertChannelsNear(0xFFFF0000, AccentColor.resolveAccentColor("#FF0000", true));
+    }
+
+    @Test
+    public void darkPresetsDarkenTheLightAccent() {
+        assertChannelsNear(0xFF000095, AccentColor.resolveAccentColor("#000080", false));
+        assertChannelsNear(0xFF001D7B, AccentColor.resolveAccentColor("#002A80", false));
+        assertChannelsNear(0xFF600000, AccentColor.resolveAccentColor("#800000", false));
+    }
+
+    @Test
+    public void everySliderColorKeepsTheDarkAccentReadableOnBlack() {
+        for (int hue = 0; hue < 360; hue += 15) {
+            for (float saturation : new float[] { 0.2f, 0.6f, 1 }) {
+                for (float brightness : new float[] { 0.5f, 0.75f, 1 }) {
+                    final String preset = hex(Color.HSVToColor(new float[] { hue, saturation, brightness }));
+                    final int accent = AccentColor.resolveAccentColor(preset, true);
+
+                    assertNotEquals(preset, AccentColor.STOCK_DARK_ACCENT, accent);
+                    assertTrue(preset + " " + hex(accent),
+                            SettingsStyle.contrastRatio(accent, Color.BLACK) >= MIN_CONTRAST_ON_BLACK);
+                }
+            }
         }
     }
 
@@ -454,6 +490,24 @@ public final class AccentColorTest {
     public void packedBrandColorIsReturnedUnchangedWhenNothingIsTransformed() {
         for (long packed : new long[] { 0L, 0xFF9292F9L << 32, (0xFF6D4AFFL << 32) | 0x7FL, -1L, Long.MIN_VALUE }) {
             assertEquals(packed, AccentColor.transformPackedBrandColor(packed));
+        }
+    }
+
+    @Test
+    @Config(shadows = { PatchedBuild.Amoled.class, PatchedBuild.Accent.class, PatchedBuild.Upselling.class,
+            PatchedBuild.Applied.class })
+    public void darkPresetDarkensFillsAndKeepsTextTonesReadable() {
+        // given
+        AccentColor.setPreset("#000080");
+
+        // then
+        for (int fill : new int[] { 0xFF6D4AFF, 0xFF7350FF, 0xFF453099 }) {
+            final int transformed = AccentColor.transformBrandColorArgb(fill);
+            assertTrue(hex(fill), SettingsStyle.contrastRatio(transformed, Color.WHITE) >= 14);
+        }
+        for (int text : new int[] { 0xFF6464CE, 0xFF7777F8, 0xFF8A6EFF, 0xFF9292F9 }) {
+            final int transformed = AccentColor.transformBrandColorArgb(text);
+            assertEquals(hex(text), 0.6 * lab(text)[0], lab(transformed)[0], 2);
         }
     }
 

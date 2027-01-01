@@ -63,7 +63,7 @@ public final class PatchesDialog {
         final LinearLayout contentLayout = new LinearLayout(activity);
         contentLayout.setOrientation(LinearLayout.VERTICAL);
         contentLayout.setBackground(PatchesTheme.createRoundedRectangle(activity,
-                PatchesTheme.backgroundSecondary(activity), BACKGROUND_RADIUS_DP));
+                PatchesTheme.dialogBackground(activity), BACKGROUND_RADIUS_DP));
         contentLayout.setPadding(dp(activity, PADDING_DP), dp(activity, PADDING_DP), dp(activity, PADDING_DP),
                 dp(activity, BOTTOM_PADDING_DP));
         return contentLayout;

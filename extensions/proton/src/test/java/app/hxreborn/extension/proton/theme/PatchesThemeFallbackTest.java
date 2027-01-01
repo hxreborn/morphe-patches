@@ -34,9 +34,28 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
+import org.robolectric.annotation.Implementation;
+import org.robolectric.annotation.Implements;
 
 @RunWith(RobolectricTestRunner.class)
 public final class PatchesThemeFallbackTest {
+
+    @Implements(value = PatchesTheme.class, isInAndroidSdk = false)
+    @SuppressWarnings("unused")
+    public static final class TranslucentSurfaces {
+
+        @Implementation
+        public static int backgroundNorm(Context context) {
+            return 0x00000000;
+        }
+
+        @Implementation
+        public static int backgroundSecondary(Context context) {
+            return 0x7F000000;
+        }
+
+    }
 
     private static final ContextWrapper NO_THEME = new ContextWrapper(null);
 
@@ -69,6 +88,12 @@ public final class PatchesThemeFallbackTest {
         for (int color : colors) {
             assertEquals(0xFF, color >>> 24);
         }
+    }
+
+    @Test
+    @Config(shadows = TranslucentSurfaces.class)
+    public void dialogBackgroundIsOpaqueOnTranslucentSurfaces() {
+        assertEquals(0xFF0E0D12, PatchesTheme.dialogBackground(application()));
     }
 
     @Test

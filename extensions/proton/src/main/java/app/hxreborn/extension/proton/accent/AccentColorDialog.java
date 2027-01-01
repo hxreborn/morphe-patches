@@ -46,6 +46,7 @@ import android.widget.Switch;
 import android.widget.TextView;
 
 import app.hxreborn.extension.proton.materialswitch.SwitchStyle;
+import app.hxreborn.extension.proton.settings.AppSettingsBinding;
 import app.hxreborn.extension.proton.settings.AppliedPatches;
 import app.hxreborn.extension.proton.settings.PatchesDialog;
 import app.hxreborn.extension.proton.theme.PatchesTheme;
@@ -83,6 +84,8 @@ final class AccentColorDialog {
 
     private static final int TRACK_RADIUS_DP = 6;
 
+    private static final int TRACK_PADDING_DP = 16;
+
     private static final int HUE_STOPS = 13;
 
     private static final int HUE_DEGREES = 360;
@@ -90,6 +93,8 @@ final class AccentColorDialog {
     private static final int PERCENT = 100;
 
     private static final int MIN_SATURATION = 20;
+
+    private static final int MIN_BRIGHTNESS = 50;
 
     private static final String STOCK_LABEL = "Proton purple";
 
@@ -129,6 +134,14 @@ final class AccentColorDialog {
         new Picker(activity, onChanged).show();
     }
 
+    private static int contrastColor(int background) {
+        return PatchesTheme.isDark(background) ? Color.WHITE : Color.BLACK;
+    }
+
+    private static int hsvToColor(float hue, float saturation, float value) {
+        return Color.HSVToColor(new float[] { hue, saturation, value });
+    }
+
     private static String hueToHexColor(int hueDegrees) {
         return hsvToHexColor(new float[] { hueDegrees, 1f, 1f });
     }
@@ -161,6 +174,8 @@ final class AccentColorDialog {
 
         private final GradientDrawable saturationTrack;
 
+        private final GradientDrawable brightnessTrack;
+
         private final TextView previewLink;
 
         private final Switch previewSwitch;
@@ -168,6 +183,8 @@ final class AccentColorDialog {
         private final TextView hueValueLabel;
 
         private final TextView saturationValueLabel;
+
+        private final TextView brightnessValueLabel;
 
         private final TextView applyButton;
 
@@ -177,11 +194,13 @@ final class AccentColorDialog {
 
         private final SeekBar saturationSlider;
 
+        private final SeekBar brightnessSlider;
+
         Picker(Activity activity, Runnable onChanged) {
             this.activity = activity;
             this.onChanged = onChanged;
 
-            this.dialogBackgroundColor = PatchesTheme.backgroundSecondary(activity);
+            this.dialogBackgroundColor = PatchesTheme.dialogBackground(activity);
             this.previewBackgroundColor = PatchesTheme.backgroundNorm(activity);
             this.textNormColor = PatchesTheme.textNorm(activity);
             this.textWeakColor = PatchesTheme.textWeak(activity);
@@ -194,15 +213,17 @@ final class AccentColorDialog {
             this.previewButtonBackground.setCornerRadius(dp(PREVIEW_RADIUS_DP));
             this.previewLink = createTextView(CUSTOM_LABEL, LABEL_SP, this.textNormColor);
             this.previewSwitch = new Switch(activity);
-            this.saturationTrack = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                    new int[] { Color.GRAY, Color.GRAY });
-            this.saturationTrack.setCornerRadius(dp(TRACK_RADIUS_DP));
+            this.saturationTrack = createTrack(Color.GRAY, Color.GRAY);
+            this.brightnessTrack = createTrack(Color.GRAY, Color.GRAY);
             this.hueValueLabel = createTextView("", LABEL_SP, this.textWeakColor);
             this.saturationValueLabel = createTextView("", LABEL_SP, this.textWeakColor);
+            this.brightnessValueLabel = createTextView("", LABEL_SP, this.textWeakColor);
             this.applyButton = createTextView("Apply", LABEL_SP, this.textNormColor);
             this.cancelButton = createTextView("Cancel", LABEL_SP, this.textNormColor);
             this.hueSlider = createSlider(HUE_DEGREES - 1, createHueGradient());
             this.saturationSlider = createSlider(PERCENT - MIN_SATURATION, this.saturationTrack);
+            this.brightnessSlider = createSlider(PERCENT - MIN_BRIGHTNESS, this.brightnessTrack);
+            setSliderProgressFromHsv();
         }
 
         void show() {
@@ -217,6 +238,8 @@ final class AccentColorDialog {
             content.addView(createSliderRow("Hue", this.hueValueLabel, this.hueSlider),
                     fullWidthLayoutParamsWithTopMargin(SECTION_GAP_DP));
             content.addView(createSliderRow("Saturation", this.saturationValueLabel, this.saturationSlider),
+                    fullWidthLayoutParamsWithTopMargin(ITEM_GAP_DP));
+            content.addView(createSliderRow("Brightness", this.brightnessValueLabel, this.brightnessSlider),
                     fullWidthLayoutParamsWithTopMargin(ITEM_GAP_DP));
 
             final ScrollView scroll = new ScrollView(this.activity);
@@ -342,6 +365,7 @@ final class AccentColorDialog {
             slider.setMax(max);
             slider.setProgressDrawable(new ColorDrawable(Color.TRANSPARENT));
             slider.setBackground(new InsetDrawable(track, 0, dp(TRACK_INSET_DP), 0, dp(TRACK_INSET_DP)));
+            slider.setPadding(dp(TRACK_PADDING_DP), 0, dp(TRACK_PADDING_DP), 0);
             slider.setLayoutParams(
                     new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(TOUCH_TARGET_DP)));
             slider.setOnSeekBarChangeListener(new SliderListener());
@@ -355,6 +379,10 @@ final class AccentColorDialog {
                         new float[] { index * (float) HUE_DEGREES / (colors.length - 1) % HUE_DEGREES, 1f, 1f });
             }
 
+            return createTrack(colors);
+        }
+
+        private GradientDrawable createTrack(int... colors) {
             final GradientDrawable track = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, colors);
             track.setCornerRadius(dp(TRACK_RADIUS_DP));
             return track;
@@ -364,20 +392,30 @@ final class AccentColorDialog {
             final boolean dark = PatchesTheme.isDark(this.dialogBackgroundColor);
             final int accent = AccentColor.resolveAccentColor(this.selectedPreset, dark);
 
-            this.previewButtonBackground.setColor(accent);
+            final int buttonColor = (dark)
+                    ? AccentColor.resolveBrandColor(this.selectedPreset, AppSettingsBinding.current().darkButtonColor())
+                    : accent;
+
+            this.previewButtonBackground.setColor(buttonColor);
             this.previewLink.setTextColor(accent);
-            SwitchStyle.apply(this.previewSwitch, accent);
+            SwitchStyle.apply(this.previewSwitch, accent, buttonColor);
             this.applyButton.setTextColor(accent);
             this.cancelButton.setTextColor(accent);
 
             this.hueSlider.setThumbTintList(ColorStateList.valueOf(accent));
             this.saturationSlider.setThumbTintList(ColorStateList.valueOf(accent));
-            this.saturationTrack.setColors(new int[] {
-                    Color.HSVToColor(new float[] { this.selectedHsv[0], MIN_SATURATION / (float) PERCENT, 1f }),
-                    Color.HSVToColor(new float[] { this.selectedHsv[0], 1f, 1f }), });
+            this.brightnessSlider
+                .setThumbTintList(ColorStateList.valueOf(contrastColor(Color.HSVToColor(this.selectedHsv))));
+            this.saturationTrack
+                .setColors(new int[] { hsvToColor(this.selectedHsv[0], MIN_SATURATION / (float) PERCENT, 1f),
+                        hsvToColor(this.selectedHsv[0], 1f, 1f), });
+            this.brightnessTrack.setColors(
+                    new int[] { hsvToColor(this.selectedHsv[0], this.selectedHsv[1], MIN_BRIGHTNESS / (float) PERCENT),
+                            hsvToColor(this.selectedHsv[0], this.selectedHsv[1], 1f), });
 
             this.hueValueLabel.setText(Math.round(this.selectedHsv[0]) + "°");
             this.saturationValueLabel.setText(Math.round(this.selectedHsv[1] * PERCENT) + "%");
+            this.brightnessValueLabel.setText(Math.round(this.selectedHsv[2] * PERCENT) + "%");
 
             for (SwatchCell cell : this.swatchCells) {
                 cell.setSelected(cell.preset.equals(this.selectedPreset));
@@ -387,6 +425,7 @@ final class AccentColorDialog {
         private void setSliderProgressFromHsv() {
             this.hueSlider.setProgress(Math.round(this.selectedHsv[0]));
             this.saturationSlider.setProgress(Math.max(0, Math.round(this.selectedHsv[1] * PERCENT) - MIN_SATURATION));
+            this.brightnessSlider.setProgress(Math.max(0, Math.round(this.selectedHsv[2] * PERCENT) - MIN_BRIGHTNESS));
         }
 
         private TextView createTextView(String value, int sizeSp, int color) {
@@ -418,8 +457,10 @@ final class AccentColorDialog {
 
                 if (bar == Picker.this.hueSlider) {
                     Picker.this.selectedHsv[0] = progress;
-                } else {
+                } else if (bar == Picker.this.saturationSlider) {
                     Picker.this.selectedHsv[1] = (progress + MIN_SATURATION) / (float) PERCENT;
+                } else {
+                    Picker.this.selectedHsv[2] = (progress + MIN_BRIGHTNESS) / (float) PERCENT;
                 }
                 Picker.this.selectedPreset = hsvToHexColor(Picker.this.selectedHsv);
                 updatePreviewAndSelection();
@@ -456,7 +497,7 @@ final class AccentColorDialog {
                 this.checkmark = new ImageView(Picker.this.activity);
                 this.checkmark
                     .setImageDrawable(PatchesTheme.drawable(Picker.this.activity, PatchesTheme.checkmarkDrawable()));
-                this.checkmark.setColorFilter((PatchesTheme.isDark(color)) ? Color.WHITE : Color.BLACK);
+                this.checkmark.setColorFilter(contrastColor(color));
                 this.checkmark.setScaleType(ImageView.ScaleType.FIT_CENTER);
 
                 this.selectionOutline = new GradientDrawable();

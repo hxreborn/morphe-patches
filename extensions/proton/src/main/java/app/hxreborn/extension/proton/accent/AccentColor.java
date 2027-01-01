@@ -40,9 +40,10 @@ public final class AccentColor {
 
     public static final int STOCK_DARK_ACCENT = 0xFF9292F9;
 
+    public static final int STOCK_LIGHT_ACCENT = 0xFF6D4AFF;
+
     static final String STOCK = "";
     static final String SYSTEM = "system";
-    static final int STOCK_LIGHT_ACCENT = 0xFF6D4AFF;
 
     static final String PREFERENCE_KEY = "accent_color";
 
@@ -55,6 +56,8 @@ public final class AccentColor {
     private static final double MIN_LIGHTNESS_SCALE = 0.6;
 
     private static final double MAX_LIGHTNESS_SCALE = 1.4;
+
+    private static final int LIGHTEST_FILL = 0xFF7350FF;
 
     private static final float MAX_LIGHTNESS = 100;
 
@@ -90,9 +93,12 @@ public final class AccentColor {
     }
 
     static int resolveAccentColor(String preset, boolean dark) {
-        final int stockAccent = (dark) ? STOCK_DARK_ACCENT : STOCK_LIGHT_ACCENT;
+        return resolveBrandColor(preset, (dark) ? STOCK_DARK_ACCENT : STOCK_LIGHT_ACCENT);
+    }
+
+    static int resolveBrandColor(String preset, int stockColor) {
         final LabAdjustment adjustment = computeLabAdjustment(preset);
-        return (adjustment != null) ? applyLabAdjustment(stockAccent, adjustment) : stockAccent;
+        return (adjustment != null) ? applyLabAdjustment(stockColor, adjustment) : stockColor;
     }
 
     static int resolvePresetColor(String preset) {
@@ -134,8 +140,7 @@ public final class AccentColor {
     }
 
     public static int transformedStockDarkAccent() {
-        final LabAdjustment adjustment = computeLabAdjustment(getPreset());
-        return (adjustment != null) ? applyLabAdjustment(STOCK_DARK_ACCENT, adjustment) : STOCK_DARK_ACCENT;
+        return resolveBrandColor(getPreset(), STOCK_DARK_ACCENT);
     }
 
     public static Map<Integer, Integer> transformedBrandColors() {
@@ -163,11 +168,14 @@ public final class AccentColor {
         }
 
         final double stockChroma = Math.hypot(stockLab[1], stockLab[2]);
+        final double lightnessScale = Math.min(MAX_LIGHTNESS_SCALE, pickedLab[0] / stockLab[0]);
         return new LabAdjustment(Math.atan2(pickedLab[2], pickedLab[1]),
-                Math.min(MAX_CHROMA_SCALE, pickedChroma / stockChroma),
-                (stockLab[0] != 0)
-                        ? Math.max(MIN_LIGHTNESS_SCALE, Math.min(MAX_LIGHTNESS_SCALE, pickedLab[0] / stockLab[0])) : 1,
-                stockChroma);
+                Math.min(MAX_CHROMA_SCALE, pickedChroma / stockChroma), Math.max(MIN_LIGHTNESS_SCALE, lightnessScale),
+                Math.max(MIN_LIGHTNESS_SCALE * brightness(picked), lightnessScale), stockChroma);
+    }
+
+    private static float brightness(int argb) {
+        return Math.max(Color.red(argb), Math.max(Color.green(argb), Color.blue(argb))) / 255f;
     }
 
     @TargetApi(Build.VERSION_CODES.S)
@@ -191,8 +199,9 @@ public final class AccentColor {
     @TargetApi(Build.VERSION_CODES.O)
     private static int applyLabAdjustment(int argb, LabAdjustment adjustment) {
         final float[] labComponents = argbToLab(argb);
-        final float lightness = (float) Math.max(0,
-                Math.min(MAX_LIGHTNESS, labComponents[0] * adjustment.lightnessScale));
+        final double lightnessScale = (labComponents[0] > argbToLab(LIGHTEST_FILL)[0]) ? adjustment.lightnessScale
+                : adjustment.fillLightnessScale;
+        final float lightness = (float) Math.max(0, Math.min(MAX_LIGHTNESS, labComponents[0] * lightnessScale));
         final double sourceChroma = Math.hypot(labComponents[1], labComponents[2]);
         final double boost = 1 + (adjustment.chromaScale - 1) * Math.min(1, sourceChroma / adjustment.stockChroma);
         final double requested = sourceChroma * boost;
@@ -255,12 +264,16 @@ public final class AccentColor {
 
         final double lightnessScale;
 
+        final double fillLightnessScale;
+
         final double stockChroma;
 
-        LabAdjustment(double hueRadians, double chromaScale, double lightnessScale, double stockChroma) {
+        LabAdjustment(double hueRadians, double chromaScale, double lightnessScale, double fillLightnessScale,
+                double stockChroma) {
             this.hueRadians = hueRadians;
             this.chromaScale = chromaScale;
             this.lightnessScale = lightnessScale;
+            this.fillLightnessScale = fillLightnessScale;
             this.stockChroma = stockChroma;
         }
 
