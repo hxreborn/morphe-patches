@@ -11,10 +11,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.terabox.misc.settings.TERABOX_PATCH_SETTINGS_CLASS
+import app.morphe.patches.terabox.misc.settings.ADS_HIDDEN
 import app.morphe.patches.terabox.misc.settings.markPatchApplied
+import app.morphe.patches.terabox.misc.settings.overrideWhenEnabled
 import app.morphe.patches.terabox.misc.settings.patchesSettingsPatch
 
 private const val PRIVILEGE_AD_FREE = 4
@@ -36,7 +38,7 @@ val hideAdsPatch: Patch = patch(
                 """
                     const/4 t0, $PRIVILEGE_AD_FREE
                     if-ne p0, t0, :check
-                    invoke-static {}, $TERABOX_PATCH_SETTINGS_CLASS->isAdsHidden()Z
+                    invoke-static {}, $ADS_HIDDEN
                     move-result t0
                     if-eqz t0, :check
                     const/4 t0, 0x1
@@ -45,5 +47,6 @@ val hideAdsPatch: Patch = patch(
                 ExternalLabel("check", getInstruction(0)),
             )
         }
+        HiddenAdPageStartFingerprint.method.overrideWhenEnabled(ADS_HIDDEN) { returnEarly() }
     }
 }

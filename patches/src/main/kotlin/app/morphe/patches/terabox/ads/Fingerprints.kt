@@ -21,3 +21,15 @@ internal object HasPrivilegeFingerprint : Fingerprint(
         methodCall(definingClass = "Lcom/dubox/drive/vip/domain/job/server/response/PrivilegeInfo;", name = "isValid"),
     ),
 )
+
+internal object HiddenAdPageStartFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        methodCall(
+            definingClass = "Lcom/mars/united/international/ads/init/H5InterstitialAdConfig;",
+            name = "getH5RefreshAdSwitch",
+        ),
+    ),
+)
