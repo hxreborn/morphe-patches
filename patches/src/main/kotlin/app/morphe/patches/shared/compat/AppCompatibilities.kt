@@ -1817,6 +1817,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val MUSIC_CUTTER = Compatibility(
+        name = "Music Cutter",
+        packageName = "com.fragileheart.musiccutter",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "56f6734f534a924857d5a953092177f2b30b4f33c56a1bb0c7291d24e46a3286",
+        ),
+        targets = listOf(
+            AppTarget(version = "3.7.1", versionCode = 295, minSdk = 26),
+        ),
+    )
+
     val MUSIXMATCH = Compatibility(
         name = "Musixmatch",
         packageName = "com.musixmatch.android.lyrify",
@@ -3229,6 +3241,7 @@ internal object AppCompatibilities {
         DRAWING_PAD_LITE,
         EDGE_LIGHTING_BORDERLIGHT,
         FONTS_AA,
+        MUSIC_CUTTER,
     )
 
     val VPNIFY = Compatibility(
