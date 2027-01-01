@@ -22,6 +22,8 @@ package hx.search;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Set;
 
 import android.net.Uri;
@@ -49,7 +51,8 @@ public final class TvSearchResults {
 
     private static final int SHORT_SERIES = 7;
 
-    private static final Set<Integer> PLAYABLE_TYPES = Set.of(FILM, SERIES, SHORT_SERIES);
+    private static final Set<Integer> PLAYABLE_TYPES = new HashSet<>(
+            Arrays.asList(FILM, SERIES, SHORT_SERIES));
 
     private static final String[] CARD_FIELDS = { "subjectId", "subjectType", "title", "cover", "corner", "ops" };
 
