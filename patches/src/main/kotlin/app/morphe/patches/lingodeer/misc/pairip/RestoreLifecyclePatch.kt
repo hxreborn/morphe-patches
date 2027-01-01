@@ -24,8 +24,12 @@ private const val APPLICATION_CLASS = "Lcom/lingo/app/LingoSkillApplication;"
 private const val MAIN_ACTIVITY_CLASS = "Lcom/lingo/main/ui/MainComposeActivity;"
 private const val REMINDER_DISMISS_RECEIVER_CLASS = "Lcom/lingo/notification/CoursePracticeReminderDismissReceiver;"
 private const val HIDDEN_ACTIVITY_CLASS = "Landroidx/credentials/playservices/controllers/identityauth/HiddenActivity;"
-private const val APPLICATION_REGISTER_COUNT = 13
+private const val ANNUAL_REVIEW_RECEIVER_CLASS = "Lcom/lingodeer/annualreview/AnnualReviewShareReceiver;"
+private const val PLAY_CORE_DIALOG_CLASS = "Lcom/google/android/play/core/common/PlayCoreDialogWrapperActivity;"
+private const val APPLICATION_428_REGISTER_COUNT = 13
+private const val APPLICATION_434_REGISTER_COUNT = 16
 private const val MAIN_ACTIVITY_REGISTER_COUNT = 8
+private const val ANNUAL_REVIEW_RECEIVER_REGISTER_COUNT = 13
 private const val HIDDEN_ACTIVITY_REGISTER_COUNT = 13
 private const val REMINDER_DISMISS_RECEIVER_REGISTER_COUNT = 8
 private const val FINISHING_ACTIVITY_REGISTER_COUNT = 2
@@ -33,6 +37,9 @@ private const val RESULT_RECEIVER = "Landroid/os/ResultReceiver;"
 private const val STRING_TYPE = "Ljava/lang/String;"
 private const val PROCESS_INFO = "Landroid/app/ActivityManager${'$'}RunningAppProcessInfo;"
 private const val BUILD_VERSION = "Landroid/os/Build${'$'}VERSION;"
+private const val PENDING_RESULT = "Landroid/content/BroadcastReceiver${'$'}PendingResult;"
+private const val PROCESS_LIFECYCLE_OWNER = "Landroidx/lifecycle/ProcessLifecycleOwner;"
+private const val PROCESS_LIFECYCLE_OWNER_COMPANION = "Landroidx/lifecycle/ProcessLifecycleOwner${'$'}Companion;"
 private const val EXCEPTION_HANDLER = "Ljava/lang/Thread${'$'}UncaughtExceptionHandler;"
 
 private val finishingActivityTypes = listOf(
@@ -42,13 +49,6 @@ private val finishingActivityTypes = listOf(
     "Lcom/android/billingclient/api/ProxyBillingActivityV2;",
     "Lcom/google/android/gms/auth/api/signin/internal/SignInHubActivity;",
     "Lcom/google/android/gms/common/api/GoogleApiActivity;",
-    "Lcom/google/android/play/core/common/PlayCoreDialogWrapperActivity;",
-)
-
-private val referencedTypes426 = listOf(
-    "Lfh9;", "Lyc8;", "Lr79;", "Lu73;", "Lhsf;", "Lzif;", "Lvue;", "Lml2;", "Lko3;", "Lla5;", "Lrd0;", "Li66;",
-    "Lbu9;", "Lcu9;", "Lt78;", "Ldf0;", "Lht4;", "Lze6;", "Lvyh;", "Lit4;", "Ltu6;", "Lzuh;", "Ls3f;", "Lbi0;",
-    "Lae9;", "Lp21;", "Ld33;", "Lefc;", "Lgme;", "Lpo3;", "Ler3;", "Lvq3;", "Lir3;", "Lnj7;", "Lndg;", "Ls1;", "Lo0g;",
 )
 
 private val referencedTypes428 = listOf(
@@ -56,6 +56,14 @@ private val referencedTypes428 = listOf(
     "Ly29;", "Lgi0;", "Lo05;", "Ljn6;", "Lpai;", "Lp05;", "Lb37;", "Loh0;", "Lvu8;", "Lk6i;", "Lpdf;", "Lc83;",
     "Lhnc;", "Lcwe;", "Lot3;", "Lcw3;", "Ltv3;", "Lgw3;", "Ljs7;", "Lwog;", "Lt1;", "Labg;", "Lkl0;", "Lcw8;",
     "Lrh0;",
+)
+
+private val referencedTypes434 = listOf(
+    "Lwh9;", "Lru8;", "Lyp9;", "Lei3;", "Lxfg;", "Ls6g;", "Lqhf;", "Lnd3;", "Lrxc;", "Lt8f;", "Lvz;", "Lmz;",
+    "Laz3;", "Ld55;", "Lqx9;", "Lgb8;", "Ljia;", "Lu14;", "Ll14;", "Ly14;", "Ld08;", "Lg2h;", "Lfz3;", "Lll6;",
+    "Lkg;", "Lqg;", "Lscf;", "Lsni;", "Llp0;", "Lt1;", "Lu;", "Lo75;", "Ljv9;", "Lzn;", "Lbv6;", "Laoi;",
+    "Ltk0;", "Lvp5;", "Lk1b;", "Lgza;", "Lwh6;", "Llb;", "Lso0;", "Lh49;", "Ls91;", "Lgd0;", "Lfd0;", "Ll46;",
+    "Lgv5;", "Le1b;", "Lof8;", "Lhk0;",
 )
 
 private class KoinTypes(
@@ -69,9 +77,9 @@ private class KoinTypes(
     val parameters: String,
 )
 
-private val koinTypes426 = KoinTypes("Lr79;", "Lu73;", "Lhsf;", "Lzif;", "Lvue;", "Ld33;", "Lefc;", "Lgme;")
-
 private val koinTypes428 = KoinTypes("Lhh9;", "Ltc3;", "Lq2g;", "Litf;", "Lr4f;", "Lc83;", "Lhnc;", "Lcwe;")
+
+private val koinTypes434 = KoinTypes("Lyp9;", "Lei3;", "Lxfg;", "Ls6g;", "Lqhf;", "Lnd3;", "Lrxc;", "Lt8f;")
 
 private fun koinInstance(types: KoinTypes, type: String, register: String) = """
     iget-object v0, v4, ${types.koinApplication}->a:${types.koin}
@@ -140,7 +148,7 @@ private val mainProcessCheck = """
 
 private fun koinStart(types: KoinTypes, module: String, moduleKind: Int, globalContext: String) = """
     new-instance v0, $module
-    const/4 v1, $moduleKind
+    const/16 v1, $moduleKind
     invoke-direct {v0, p0, v1}, $module-><init>(Ljava/lang/Object;B)V
     sget-object v3, $globalContext->d:$globalContext
     monitor-enter v3
@@ -317,84 +325,6 @@ private fun hiddenActivityOnCreate(activity: MutableClass): String {
     """
 }
 
-private val applicationOnCreate426 = """
-    $mainProcessCheck
-    ${koinStart(koinTypes426, "Lfh9;", 4, "Lyc8;")}
-    iget-object v6, p0, $APPLICATION_CLASS->a:Lko3;
-    const/4 v9, 0x3
-    iget-object v0, v4, Lr79;->a:Lu73;
-    new-instance v7, Lla5;
-    const/16 v8, 0x10
-    invoke-direct {v7, v0, v2, v8}, Lla5;-><init>(Ljava/lang/Object;Lpo3;B)V
-    invoke-static {v6, v2, v2, v7, v9}, Lml2;->f0(Ler3;Lvq3;Lir3;Lnj7;I)Lndg;
-    ${koinInstance(koinTypes426, "rd0", "v5")}
-    const/4 v8, 0x0
-    new-instance v7, Lbu9;
-    invoke-direct {v7, p0, v2, v8}, Lbu9;-><init>(Lcom/lingo/app/LingoSkillApplication;Lpo3;B)V
-    invoke-static {v6, v2, v2, v7, v9}, Lml2;->f0(Ler3;Lvq3;Lir3;Lnj7;I)Lndg;
-    new-instance v7, Lcu9;
-    invoke-direct {v7, v5, p0, v2, v8}, Lcu9;-><init>(Lrd0;Lcom/lingo/app/LingoSkillApplication;Lpo3;B)V
-    invoke-static {v6, v2, v2, v7, v9}, Lml2;->f0(Ler3;Lvq3;Lir3;Lnj7;I)Lndg;
-    new-instance v7, Lcu9;
-    const/4 v8, 0x1
-    invoke-direct {v7, v5, p0, v2, v8}, Lcu9;-><init>(Lrd0;Lcom/lingo/app/LingoSkillApplication;Lpo3;B)V
-    invoke-static {v6, v2, v2, v7, v9}, Lml2;->f0(Ler3;Lvq3;Lir3;Lnj7;I)Lndg;
-    ${koinInstance(koinTypes426, "i66", "v10")}
-    sget v0, $BUILD_VERSION->SDK_INT:I
-    const/16 v1, 0x1f
-    if-lt v0, v1, :no_night_mode
-    const-class v0, Landroid/app/UiModeManager;
-    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
-    move-result-object v0
-    check-cast v0, Landroid/app/UiModeManager;
-    if-eqz v0, :no_night_mode
-    new-instance v7, Lt78;
-    const/16 v8, 0xb
-    invoke-direct {v7, v8, v2, v10, v0}, Lt78;-><init>(BLpo3;Ljava/lang/Object;Ljava/lang/Object;)V
-    invoke-static {v6, v2, v2, v7, v9}, Lml2;->f0(Ler3;Lvq3;Lir3;Lnj7;I)Lndg;
-    :no_night_mode
-    ${koinInstance(koinTypes426, "i66", "v10")}
-    new-instance v0, Ldf0;
-    const/16 v8, 0xd
-    invoke-direct {v0, p0, v10, v8}, Ldf0;-><init>(Ljava/lang/Object;Ljava/lang/Object;B)V
-    invoke-static {}, Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler()$EXCEPTION_HANDLER
-    move-result-object v1
-    if-eqz v1, :keep_handler
-    new-instance v7, Lht4;
-    const/4 v8, 0x1
-    invoke-direct {v7, v1, v8}, Lht4;-><init>(${EXCEPTION_HANDLER}B)V
-    invoke-static {v7}, Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler($EXCEPTION_HANDLER)V
-    :keep_handler
-    new-instance v1, Ls1;
-    const/16 v7, 0x8
-    invoke-direct {v1, v0, v7}, Ls1;-><init>(Ljava/lang/Object;B)V
-    new-instance v0, Lo0g;
-    invoke-direct {v0, v1}, Lo0g;-><init>(Ls1;)V
-    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
-    invoke-static {}, Lze6;->l()V
-    invoke-static {}, Lze6;->m()V
-    invoke-static {}, Lze6;->n()V
-    invoke-static {}, Lvyh;->i()V
-    sget-object v0, Lit4;->a:Ljava/util/Set;
-    invoke-interface {v0, v11}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-    move-result v0
-    if-nez v0, :done
-    sget-object v0, Lvyh;->j:Ltu6;
-    sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-    iput-object v1, v0, Ltu6;->d:Ljava/lang/Object;
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-    move-result-wide v3
-    iput-wide v3, v0, Ltu6;->b:J
-    sget-object v0, Lvyh;->b:Ljava/util/concurrent/atomic/AtomicBoolean;
-    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
-    move-result v0
-    if-eqz v0, :done
-    sget-object v0, Lzuh;->a:Lzuh;
-    invoke-static {v0}, Ls3f;->a(Ljava/lang/Object;)Ljava/lang/Throwable;
-    :done
-    return-void
-"""
-
 private val applicationOnCreate428 = """
     $mainProcessCheck
     ${koinStart(koinTypes428, "Lnq9;", 6, "Lpc3;")}
@@ -469,66 +399,225 @@ private val applicationOnCreate428 = """
     return-void
 """
 
-private val mainActivityOnCreate426 = """
-    const/4 v0, 0x0
-    if-eqz p1, :no_state
-    const-string v1, "state_course_practice_session"
-    invoke-virtual {p1, v1}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+private const val LAUNCH_COROUTINE_434 = "Ljia;->W(Lu14;Ll14;Ly14;Ld08;I)Lg2h;"
+
+private val applicationOnCreate434 = """
+    $mainProcessCheck
+    ${koinStart(koinTypes434, "Lwh9;", 15, "Lru8;")}
+    sget-object v0, $PROCESS_LIFECYCLE_OWNER->Companion:$PROCESS_LIFECYCLE_OWNER_COMPANION
+    invoke-virtual {v0}, $PROCESS_LIFECYCLE_OWNER_COMPANION->get()Landroidx/lifecycle/LifecycleOwner;
+    move-result-object v0
+    invoke-interface {v0}, Landroidx/lifecycle/LifecycleOwner;->getLifecycle()Landroidx/lifecycle/Lifecycle;
+    move-result-object v5
+    ${koinInstance(koinTypes434, "vz", "v10")}
+    new-instance v0, Lmz;
+    invoke-direct {v0, v10}, Lmz;-><init>(Lvz;)V
+    invoke-virtual {v5, v0}, Landroidx/lifecycle/Lifecycle;->addObserver(Landroidx/lifecycle/LifecycleObserver;)V
+    iget-object v6, p0, $APPLICATION_CLASS->a:Laz3;
+    const/4 v9, 0x3
+    iget-object v0, v4, Lyp9;->a:Lei3;
+    new-instance v7, Ld55;
+    const/16 v8, 0x14
+    invoke-direct {v7, v0, v2, v8}, Ld55;-><init>(Ljava/lang/Object;Lfz3;B)V
+    invoke-static {v6, v2, v2, v7, v9}, $LAUNCH_COROUTINE_434
+    new-instance v7, Lqx9;
+    const/4 v8, 0x5
+    invoke-direct {v7, p0, v2, v8}, Lqx9;-><init>(Ljava/lang/Object;Lfz3;B)V
+    invoke-static {v6, v2, v2, v7, v9}, $LAUNCH_COROUTINE_434
+    ${koinInstance(koinTypes434, "ll6", "v10")}
+    sget v0, $BUILD_VERSION->SDK_INT:I
+    const/16 v1, 0x1f
+    if-lt v0, v1, :no_night_mode
+    const-class v0, Landroid/app/UiModeManager;
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object v0
+    check-cast v0, Landroid/app/UiModeManager;
+    if-eqz v0, :no_night_mode
+    new-instance v7, Lgb8;
+    const/16 v8, 0xd
+    invoke-direct {v7, v10, v0, v2, v8}, Lgb8;-><init>(Ljava/lang/Object;Ljava/lang/Object;Lfz3;B)V
+    invoke-static {v6, v2, v2, v7, v9}, $LAUNCH_COROUTINE_434
+    :no_night_mode
+    ${koinInstance(koinTypes434, "ll6", "v7")}
+    ${koinInstance(koinTypes434, "kg", "v8")}
+    ${koinInstance(koinTypes434, "sni", "v9")}
+    ${koinInstance(koinTypes434, "vz", "v10")}
+    new-instance v5, Llp0;
+    move-object v6, p0
+    invoke-direct/range {v5 .. v10}, Llp0;-><init>(${APPLICATION_CLASS}Lll6;Lkg;Lsni;Lvz;)V
+    move-object v11, v10
+    move-object v12, v5
+    check-cast v8, Lqg;
+    iget-object v13, v8, Lqg;->f:Lscf;
+    new-instance v14, Lt1;
+    const/16 v0, 0xd
+    invoke-direct {v14, v13, v0}, Lt1;-><init>(Ljava/lang/Object;B)V
+    move-object v5, v9
+    new-instance v3, Lu;
+    const/4 v4, 0x1
+    const-class v6, Lsni;
+    const-string v7, "setAccountIdentity"
+    const-string v8, "setAccountIdentity(Ljava/lang/String;)V"
+    const/4 v9, 0x0
+    const/16 v10, 0x19
+    invoke-direct/range {v3 .. v10}, Lu;-><init>(ILjava/lang/Object;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;IB)V
+    iget-object v0, v11, Lvz;->b:Ljava/lang/Object;
+    monitor-enter v0
+    :identity_start
+    iget-object v1, v11, Lvz;->a:Ljava/lang/Object;
+    monitor-enter v1
+    :identity_end
+    .catchall {:identity_start .. :identity_end} :release_identity
+    :source_start
+    iput-object v14, v11, Lvz;->f:Lt1;
+    monitor-exit v1
+    :source_end
+    .catchall {:source_start .. :source_end} :release_source
+    :sink_start
+    iput-object v3, v11, Lvz;->g:Lu;
+    iput-boolean v9, v11, Lvz;->h:Z
+    monitor-exit v0
+    :sink_end
+    .catchall {:sink_start .. :sink_end} :release_identity
+    goto :identity_ready
+    :release_source
+    move-exception v4
+    monitor-exit v1
+    :release_source_end
+    .catchall {:release_source .. :release_source_end} :release_identity
+    monitor-exit v0
+    throw v4
+    :release_identity
+    move-exception v4
+    monitor-exit v0
+    throw v4
+    :identity_ready
+    invoke-static {}, Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler()$EXCEPTION_HANDLER
+    move-result-object v1
+    if-eqz v1, :keep_handler
+    new-instance v7, Lo75;
+    const/4 v8, 0x1
+    invoke-direct {v7, v1, v8}, Lo75;-><init>(${EXCEPTION_HANDLER}B)V
+    invoke-static {v7}, Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler($EXCEPTION_HANDLER)V
+    :keep_handler
+    iget-object v6, v12, Llp0;->d:Ljv9;
+    invoke-interface {v6}, Ljv9;->getValue()Ljava/lang/Object;
+    move-result-object v6
+    check-cast v6, Lu14;
+    new-instance v7, Lzn;
+    const/4 v9, 0x3
+    invoke-direct {v7, v12, v13, v2, v9}, Lzn;-><init>(Ljava/lang/Object;Ljava/lang/Object;Lfz3;B)V
+    invoke-static {v6, v2, v2, v7, v9}, $LAUNCH_COROUTINE_434
+    invoke-static {}, Lbv6;->l()V
+    invoke-static {}, Lbv6;->m()V
+    invoke-static {}, Lbv6;->n()V
+    invoke-static {}, Laoi;->i()V
+    invoke-static {}, Laoi;->j()V
+    sget-object v0, Ltk0;->c:Ljava/util/concurrent/ScheduledThreadPoolExecutor;
+    invoke-static {p0, v2}, Lvp5;->k(Landroid/app/Application;Ljava/lang/String;)V
+    :done
+    return-void
+"""
+
+private val mainActivityOnCreate434 = """
+    if-eqz p1, :no_intents
+    const-string v1, "state_pending_intents"
+    sget v0, $BUILD_VERSION->SDK_INT:I
+    const/16 v2, 0x22
+    if-lt v0, v2, :untyped_intents
+    const-class v2, Landroid/content/Intent;
+    invoke-static {p1, v1, v2}, Llb;->k(Landroid/os/Bundle;Ljava/lang/String;Ljava/lang/Class;)Ljava/util/ArrayList;
+    move-result-object v1
+    goto :have_intents
+    :untyped_intents
+    invoke-virtual {p1, v1}, Landroid/os/Bundle;->getParcelableArrayList(Ljava/lang/String;)Ljava/util/ArrayList;
+    move-result-object v1
+    :have_intents
+    if-nez v1, :intents_ready
+    :no_intents
+    sget-object v1, Lwh6;->a:Lwh6;
+    :intents_ready
+    const/4 v2, 0x0
+    const/4 v3, 0x0
+    if-eqz p1, :launch_ready
+    const-string v4, "state_launch_owner"
+    invoke-virtual {p1, v4}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v2
+    const-string v4, "state_direct_link"
+    invoke-virtual {p1, v4}, Landroid/os/BaseBundle;->getBoolean(Ljava/lang/String;)Z
+    move-result v3
+    :launch_ready
+    new-instance v4, Lgza;
+    const/4 v5, 0x1
+    invoke-direct {v4, v5}, Lgza;-><init>(B)V
+    new-instance v0, Lk1b;
+    invoke-direct {v0, v1, v2, v3, v4}, Lk1b;-><init>(Ljava/util/List;Ljava/lang/String;ZLgza;)V
+    iput-object v0, p0, $MAIN_ACTIVITY_CLASS->P:Lk1b;
+    if-eqz p1, :new_launch
+    const-string v0, "state_course_practice_session"
+    invoke-virtual {p1, v0}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v1
     goto :have_session
-    :no_state
-    move-object v1, v0
-    :have_session
-    iput-object v1, p0, $MAIN_ACTIVITY_CLASS->Y:Ljava/lang/String;
-    iget-object v2, p0, $MAIN_ACTIVITY_CLASS->W:Lae9;
-    invoke-interface {v2}, Lae9;->getValue()Ljava/lang/Object;
-    move-result-object v2
-    check-cast v2, Lbi0;
-    if-eqz v1, :session_restored
-    iget-object v3, v2, Lbi0;->d:Lu73;
-    invoke-virtual {v2}, Lbi0;->c()Ljava/lang/String;
-    move-result-object v4
-    iget-object v5, v3, Lu73;->b:Ljava/lang/Object;
-    if-nez v5, :session_restored
-    invoke-static {v4, v1}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
-    move-result v4
-    if-nez v4, :session_restored
-    iput-object v1, v3, Lu73;->f:Ljava/lang/Object;
-    :session_restored
-    const/16 v2, 0xd
-    if-eqz p1, :from_intent
-    const-string v1, "state_force_relogin_host"
-    invoke-virtual {p1, v1}, Landroid/os/BaseBundle;->getBoolean(Ljava/lang/String;)Z
-    move-result v1
-    goto :have_relogin
-    :from_intent
+    :new_launch
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
-    move-result-object v1
-    const-string v3, "extra_app_login_source"
-    const/high16 v4, -0x80000000
-    invoke-virtual {v1, v3, v4}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
-    move-result v1
-    if-ne v1, v2, :not_relogin
-    const/4 v1, 0x1
-    goto :have_relogin
-    :not_relogin
+    move-result-object v0
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {p0, v0}, $MAIN_ACTIVITY_CLASS->O(Landroid/content/Intent;)V
     const/4 v1, 0x0
-    :have_relogin
-    iput-boolean v1, p0, $MAIN_ACTIVITY_CLASS->Q:Z
-    if-eqz p1, :uid_from_intent
-    const-string v1, "state_force_relogin_expected_uid"
-    invoke-virtual {p1, v1}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
-    move-result-object v1
-    if-nez v1, :have_uid
-    :uid_from_intent
-    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
-    move-result-object v1
-    const-string v2, "extra_force_relogin_expected_uid"
-    invoke-virtual {v1, v2}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
-    move-result-object v1
-    :have_uid
-    iput-object v1, p0, $MAIN_ACTIVITY_CLASS->R:Ljava/lang/String;
-    invoke-super {p0, p1}, Lp21;->onCreate(Landroid/os/Bundle;)V
+    :have_session
+    iput-object v1, p0, $MAIN_ACTIVITY_CLASS->Z:Ljava/lang/String;
+    iget-object v0, p0, $MAIN_ACTIVITY_CLASS->W:Ljv9;
+    invoke-interface {v0}, Ljv9;->getValue()Ljava/lang/Object;
+    move-result-object v0
+    check-cast v0, Lso0;
+    if-eqz v1, :session_ready
+    iget-object v2, v0, Lso0;->e:Lei3;
+    invoke-virtual {v0}, Lso0;->c()Ljava/lang/String;
+    move-result-object v0
+    iget-object v3, v2, Lei3;->b:Ljava/lang/Object;
+    if-nez v3, :session_ready
+    invoke-static {v0, v1}, Lh49;->q(Ljava/lang/Object;Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :session_ready
+    iput-object v1, v2, Lei3;->f:Ljava/lang/Object;
+    :session_ready
+    invoke-super {p0, p1}, Ls91;->onCreate(Landroid/os/Bundle;)V
+    return-void
+"""
+
+private val annualReviewOnReceive434 = """
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+    move-result-object v0
+    sget-object v1, $ANNUAL_REVIEW_RECEIVER_CLASS->a:Ljava/lang/String;
+    invoke-static {v0, v1}, Lh49;->q(Ljava/lang/Object;Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :done
+    const-string v0, "revision"
+    invoke-virtual {p2, v0}, Landroid/content/Intent;->hasExtra(Ljava/lang/String;)Z
+    move-result v1
+    if-eqz v1, :done
+    invoke-static {p2}, Lgd0;->c(Landroid/content/Intent;)Landroid/content/ComponentName;
+    move-result-object v6
+    if-eqz v6, :done
+    const-wide/16 v1, -0x1
+    invoke-virtual {p2, v0, v1, v2}, Landroid/content/Intent;->getLongExtra(Ljava/lang/String;J)J
+    move-result-wide v2
+    invoke-virtual {p0}, Landroid/content/BroadcastReceiver;->goAsync()$PENDING_RESULT
+    move-result-object v5
+    sget-object v0, Ll46;->a:Lgv5;
+    sget-object v0, Le1b;->a:Lof8;
+    iget-object v0, v0, Lof8;->d:Lof8;
+    invoke-static {v0}, Lhk0;->g(Ll14;)Laz3;
+    move-result-object v8
+    new-instance v0, Lfd0;
+    move-object v1, p0
+    move-object v4, p1
+    const/4 v7, 0x0
+    invoke-direct/range {v0 .. v7}, Lfd0;-><init>(${ANNUAL_REVIEW_RECEIVER_CLASS}JLandroid/content/Context;${PENDING_RESULT}Landroid/content/ComponentName;Lfz3;)V
+    const/4 v9, 0x3
+    invoke-static {v8, v7, v7, v0, v9}, $LAUNCH_COROUTINE_434
+    :done
     return-void
 """
 
@@ -589,20 +678,17 @@ private val reminderDismissOnReceive428 = """
     return-void
 """
 
-private class LifecycleBuild(val referencedTypes: List<String>, val restoredMethods: List<RestoredMethod>)
+private class LifecycleBuild(
+    val referencedTypes: List<String>,
+    val restoredMethods: List<RestoredMethod>,
+    val finishingActivityTypes: List<String>,
+)
 
 private val lifecycleBuildsByVersionCode = mapOf(
-    "690" to LifecycleBuild(
-        referencedTypes426,
-        listOf(
-            RestoredMethod(APPLICATION_CLASS, "onCreate", APPLICATION_REGISTER_COUNT, applicationOnCreate426),
-            RestoredMethod(MAIN_ACTIVITY_CLASS, "onCreate", MAIN_ACTIVITY_REGISTER_COUNT, mainActivityOnCreate426),
-        ),
-    ),
     "692" to LifecycleBuild(
         referencedTypes428,
         listOf(
-            RestoredMethod(APPLICATION_CLASS, "onCreate", APPLICATION_REGISTER_COUNT, applicationOnCreate428),
+            RestoredMethod(APPLICATION_CLASS, "onCreate", APPLICATION_428_REGISTER_COUNT, applicationOnCreate428),
             RestoredMethod(
                 REMINDER_DISMISS_RECEIVER_CLASS,
                 "onReceive",
@@ -610,6 +696,21 @@ private val lifecycleBuildsByVersionCode = mapOf(
                 reminderDismissOnReceive428,
             ),
         ),
+        finishingActivityTypes + PLAY_CORE_DIALOG_CLASS,
+    ),
+    "698" to LifecycleBuild(
+        referencedTypes434,
+        listOf(
+            RestoredMethod(APPLICATION_CLASS, "onCreate", APPLICATION_434_REGISTER_COUNT, applicationOnCreate434),
+            RestoredMethod(MAIN_ACTIVITY_CLASS, "onCreate", MAIN_ACTIVITY_REGISTER_COUNT, mainActivityOnCreate434),
+            RestoredMethod(
+                ANNUAL_REVIEW_RECEIVER_CLASS,
+                "onReceive",
+                ANNUAL_REVIEW_RECEIVER_REGISTER_COUNT,
+                annualReviewOnReceive434,
+            ),
+        ),
+        finishingActivityTypes,
     ),
 )
 
@@ -633,7 +734,7 @@ val restoreLifecyclePatch = patch {
             hiddenActivityOnCreate(hiddenActivity),
         )
 
-        finishingActivityTypes.forEach { type ->
+        build.finishingActivityTypes.forEach { type ->
             val activity = mutableClassDefBy(type)
             activity.replaceVirtualizedMethod(
                 "onCreate",
