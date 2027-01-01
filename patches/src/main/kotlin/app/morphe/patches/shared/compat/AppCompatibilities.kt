@@ -3014,6 +3014,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val SIMPLE_MUSIC_PLAYER = Compatibility(
+        name = "Simple Music Player",
+        packageName = "com.simplemobiletools.musicplayer",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "3666ce53d6402e9a343903a4c2b975d054032b95bd63eebfc101715b64dab73b",
+        ),
+        targets = listOf(
+            AppTarget(version = "6.1.3", versionCode = 188, minSdk = 23),
+        ),
+    )
+
     val SIRO = Compatibility(
         name = "Siro: Data Usage Monitor",
         packageName = "com.mosh.siro",
@@ -3333,6 +3345,7 @@ internal object AppCompatibilities {
         SIMPLE_FILE_MANAGER,
         SIMPLE_FLASHLIGHT,
         SIMPLE_GALLERY,
+        SIMPLE_MUSIC_PLAYER,
     )
 
     val VPNIFY = Compatibility(
