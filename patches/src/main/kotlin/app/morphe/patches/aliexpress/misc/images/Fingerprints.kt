@@ -30,7 +30,6 @@ internal object ImageSaveButtonFingerprint : Fingerprint(
     filters = listOf(
         string("hideSaveButton"),
         methodCall(
-            definingClass = "Landroid/os/Bundle;",
             name = "getBoolean",
             parameters = listOf("Ljava/lang/String;", "Z"),
             returnType = "Z",
