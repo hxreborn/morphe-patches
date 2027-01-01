@@ -2978,6 +2978,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val SIMPLE_FILE_MANAGER = Compatibility(
+        name = "Simple File Manager",
+        packageName = "com.simplemobiletools.filemanager",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "72ce71148e87ccf2efd504e78e56fdd65c1c49ce9e787b5c06e7c99f39fd2dc0",
+        ),
+        targets = listOf(
+            AppTarget(version = "5.4.8", versionCode = 142, minSdk = 26),
+        ),
+    )
+
     val SIRO = Compatibility(
         name = "Siro: Data Usage Monitor",
         packageName = "com.mosh.siro",
@@ -3294,6 +3306,7 @@ internal object AppCompatibilities {
         SIMPLE_CALENDAR,
         SIMPLE_CAMERA,
         SIMPLE_CONTACTS,
+        SIMPLE_FILE_MANAGER,
     )
 
     val VPNIFY = Compatibility(
