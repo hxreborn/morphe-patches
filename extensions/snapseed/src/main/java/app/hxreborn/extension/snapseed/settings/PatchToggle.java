@@ -30,6 +30,8 @@ enum PatchToggle implements PatchSwitch {
 
     FILE_BROWSER(SettingSection.PHOTOS, AppliedPatches.FILE_BROWSER, PatchSettings.FILE_BROWSER, RestartPolicy.LIVE,
             "hx_snapseed_ic_folder_open", "Opens every folder and SD card"),
+    CROP_RATIOS(SettingSection.EDITOR, AppliedPatches.CROP_RATIOS, PatchSettings.CROP_RATIOS, RestartPolicy.LIVE,
+            "hx_snapseed_ic_crop", "Adds 65:24, 20:9 and 8:7"),
     HIDDEN_FEATURES(SettingSection.APP, AppliedPatches.HIDDEN_FEATURES, PatchSettings.HIDDEN_FEATURES,
             RestartPolicy.REQUIRED, "hx_snapseed_ic_hidden_features", "Shows unreleased Google tools"),
     MISSING_FEATURES(SettingSection.APP, AppliedPatches.MISSING_FEATURES, PatchSettings.MISSING_FEATURES,

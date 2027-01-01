@@ -33,6 +33,8 @@ public final class PatchSettings {
 
     public static final String RECENT_PHOTOS = "recent_photos";
 
+    public static final String CROP_RATIOS = "crop_ratios";
+
     public static final String AUTO_BUTTON = "auto_button";
 
     public static final String EXPORT_FOLDER = "export_folder";
