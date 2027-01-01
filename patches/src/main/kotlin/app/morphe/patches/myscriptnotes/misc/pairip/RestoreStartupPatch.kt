@@ -71,6 +71,8 @@ internal val restoreStartupPatch = patch {
     dependsOn(removePairipVirtualizationPatch)
 
     execute {
+        if (classDefByOrNull("Lcom/pairip/VMRunner;") == null) return@execute
+
         val startupTargets = STARTUP_METHODS.map { it.method }
         val (collectionResult, _) = CollectionResultCallbackFingerprint.matchAll(2..2)
         val startupReplacements = mapOf(
@@ -88,7 +90,6 @@ internal val restoreStartupPatch = patch {
                 listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
             ),
         )
-        if (classDefByOrNull("Lcom/pairip/VMRunner;") == null) return@execute
         val targets = (startupTargets + ADDITIONAL_METHODS.map { it.method }).associateBy(::descriptor)
         val replacements = startupReplacements + mapOf(
             "Lstub/EditorObserver;" to EditorObserverFingerprint.method.definingClass,
