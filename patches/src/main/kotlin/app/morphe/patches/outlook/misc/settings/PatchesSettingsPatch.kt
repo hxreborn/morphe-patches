@@ -18,7 +18,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.numberOfParameterRegisters
+import app.morphe.patcher.util.p0Register
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.extension.outlookSettingsExtensionPatch
@@ -101,7 +101,7 @@ private val REGISTER_MOVES = setOf(
 
 private fun constructorParametersByField(constructor: Method): Map<String, Int> {
     val implementation = checkNotNull(constructor.implementation) { "${descriptor(constructor)} has no body" }
-    var register = implementation.registerCount - constructor.numberOfParameterRegisters
+    var register = constructor.p0Register
     val parameterOf = mutableMapOf<Int, Int>()
     constructor.parameterTypes.forEachIndexed { index, type ->
         parameterOf[++register] = index

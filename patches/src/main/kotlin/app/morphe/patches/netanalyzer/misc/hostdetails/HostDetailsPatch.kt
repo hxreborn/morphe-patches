@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.p0Register
 import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.ClickableModifierFingerprint
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
@@ -34,7 +35,6 @@ import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val ROW_ON_CLICK = "onClick"
 private const val CLICKABLE_ROW_METHOD = "hxClickableProbeRow"
@@ -115,7 +115,7 @@ val hostDetailsPatch: Patch = patch(
 
         val resultIndex = backgroundResult.index
         val modifierRegister = row.method.getInstruction<OneRegisterInstruction>(resultIndex).registerA
-        val probeRegister = row.method.implementation!!.registerCount - MethodUtil.getParameterRegisterCount(row.method) + probeIndex
+        val probeRegister = row.method.p0Register + probeIndex
         row.method.addInstructions(
             resultIndex + 1,
             """

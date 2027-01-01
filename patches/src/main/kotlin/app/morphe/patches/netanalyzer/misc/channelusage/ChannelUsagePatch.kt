@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.p0Register
 import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
@@ -29,7 +30,6 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
-import com.android.tools.smali.dexlib2.util.MethodUtil
 import app.morphe.patches.shared.misc.extension.netanalyzerChannelUsageActivityExtensionPatch
 import app.morphe.patches.shared.misc.extension.netanalyzerChartViewExtensionPatch
 
@@ -59,7 +59,7 @@ val channelUsagePatch: Patch = patch(
         if (method.parameterTypes.take(usagePageIndex).any { it.toString() == "J" || it.toString() == "D" }) {
             throw PatchException("$WIFI_PAGER_MENU has a wide parameter before $HAS_USAGE_PAGE")
         }
-        val usagePageRegister = method.implementation!!.registerCount - MethodUtil.getParameterRegisterCount(method) + usagePageIndex
+        val usagePageRegister = method.p0Register + usagePageIndex
         method.addInstruction(0, "const/4 v$usagePageRegister, $SHOW_USAGE_PAGE")
 
         val usageItem = ChannelUsageMenuItemFingerprint.match()

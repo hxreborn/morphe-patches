@@ -10,7 +10,7 @@ package app.morphe.patches.netanalyzer.shared
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import com.android.tools.smali.dexlib2.util.MethodUtil
+import app.morphe.patcher.util.p0Register
 
 private const val MENU_RUNNING = "running"
 private const val MENU_SCAN_INFO = "exportScanInfo"
@@ -37,7 +37,7 @@ internal val lanScanObserverPatch = patch {
         if (method.parameterTypes[runningIndex].toString() != BOOLEAN_TYPE) {
             throw PatchException("$LAN_SCAN_MENU $MENU_RUNNING is ${method.parameterTypes[runningIndex]}, expected $BOOLEAN_TYPE")
         }
-        val firstParameter = method.implementation!!.registerCount - MethodUtil.getParameterRegisterCount(method)
+        val firstParameter = method.p0Register
         method.addInstructions(
             0,
             """

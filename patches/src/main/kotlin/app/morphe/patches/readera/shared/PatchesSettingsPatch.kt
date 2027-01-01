@@ -26,7 +26,9 @@ import app.morphe.patches.shared.misc.hostedcomponents.replaceThemeStub
 import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.smali.replaceMethod
 import app.morphe.patches.shared.misc.smali.returnString
+import app.morphe.util.ResourceGroup
 import app.morphe.util.asSequence
+import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.readeraSettingsExtensionPatch
@@ -104,12 +106,7 @@ internal val patchesSettingsPatch = patch {
                 }
                 mutableClassDefBy(SETTINGS_ACTIVITY_TYPE)
                     .replaceThemeStub("menuTheme", addStyle(SETTINGS_STYLE, SETTINGS_THEME))
-                drawables.forEach { name ->
-                    val path = "readera/drawable/hx_readera_${name.lowercase()}.xml"
-                    SettingsResources::class.java.getResourceAsStream("/$path")!!.use { input ->
-                        resourceFile("res/drawable/hx_readera_${name.lowercase()}.xml").outputStream().use(input::copyTo)
-                    }
-                }
+                copyResources("readera", ResourceGroup("drawable", *drawables.map { "hx_readera_${it.lowercase()}.xml" }.toTypedArray()))
             }
         },
     )
@@ -147,5 +144,3 @@ internal val patchesSettingsPatch = patch {
             .returnString(appliedExplanations.entries.joinToString("\n") { (name, explanation) -> "$name\t$explanation" })
     }
 }
-
-private object SettingsResources

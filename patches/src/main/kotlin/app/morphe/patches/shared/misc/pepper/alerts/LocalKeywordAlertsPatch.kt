@@ -33,6 +33,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.util.StringUtils.escapeString
 import org.w3c.dom.Element
 
 private const val LOCAL_ALERTS = "Lapp/hxreborn/extension/pepper/alerts/LocalAlerts;"
@@ -223,7 +224,7 @@ private fun resolveHostValues() {
                 stub,
                 1,
                 """
-                    const-string v0, "${value.replace("\\", "\\\\").replace("\"", "\\\"")}"
+                    const-string v0, "${escapeString(value)}"
                     return-object v0
                 """,
             )

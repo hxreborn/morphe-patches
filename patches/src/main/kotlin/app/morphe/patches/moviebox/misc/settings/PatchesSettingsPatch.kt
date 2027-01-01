@@ -8,7 +8,6 @@
 package app.morphe.patches.moviebox.misc.settings
 
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
@@ -26,6 +25,8 @@ import app.morphe.patches.shared.misc.ijiami.ExtensionDex
 import app.morphe.patches.shared.misc.ijiami.installIjiamiExtension
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.patchesmenu.managerQueriesPatch
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 
 private const val SETTINGS_MENU_ASSET = "assets/hx_settings_menu"
 private const val APPLIED_PATCHES_ASSET = "assets/hx_applied_patches"
@@ -43,12 +44,10 @@ internal val MOVIEBOX_MENU_PAYLOADS = listOf(
     "extensions/hxreborn/moviebox-settings.mpe",
 )
 
-private val ICON_RESOURCES =
+private val ICON_FILES =
     listOf("back", "debug", "visibility_off", "download", "tune", "category", "view_agenda", "language", "speed",
         "subtitles", "search")
-        .map { "hx_moviebox_ic_$it" }
-
-private object MovieBoxBundleResources
+        .map { "hx_moviebox_ic_$it.xml" }.toTypedArray()
 
 private data class SettingsListNames(
     val itemInserter: String,
@@ -62,12 +61,6 @@ private val SETTINGS_LIST_NAMES = mapOf(
 
 private fun menuPayloads() = MOVIEBOX_MENU_PAYLOADS.map { payload -> openBundledResource(payload).use { it.readBytes() } }
 
-private fun copyIcon(name: String) {
-    val icon = MovieBoxBundleResources::class.java.getResourceAsStream("/moviebox/drawable/$name.xml")
-        ?: throw PatchException("Missing patch resource moviebox/drawable/$name.xml")
-    icon.use { input -> resourceFile("res/drawable/$name.xml").outputStream().use(input::copyTo) }
-}
-
 internal fun markPatchApplied(patch: Patch) {
     resourceFile(APPLIED_PATCHES_ASSET, copy = false)
         .appendText("${checkNotNull(patch.name) { "A patch marked applied needs a name" }}\n")
@@ -79,7 +72,7 @@ internal val patchesSettingsPatch = patch {
     execute {
         addAppResources("patchesmenu")
         addAppResources("moviebox")
-        ICON_RESOURCES.forEach(::copyIcon)
+        copyResources("moviebox", ResourceGroup("drawable", *ICON_FILES))
 
         val dex = ExtensionDex(menuPayloads())
         addAboutRow(dex, AppCompatibilities.MOVIEBOX)

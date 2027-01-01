@@ -9,17 +9,17 @@ package app.morphe.patches.liftoff.misc.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.reactnative.ScrollViewLayoutFingerprint
 import app.morphe.patches.shared.misc.revenuecat.InvalidateCustomerInfoCacheFingerprint
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import org.w3c.dom.Element
 import app.morphe.patches.shared.misc.extension.liftoffSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.morpheLibraryCoreExtensionPatch
@@ -32,7 +32,7 @@ private const val LIFTOFF_PATCH_CONTEXT_CLASS = "Lapp/hxreborn/extension/liftoff
 private const val LIFTOFF_PATCHES_MENU_CLASS = "Lapp/hxreborn/extension/liftoff/settings/PatchesMenu;"
 private const val LIFTOFF_APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/liftoff/settings/AppliedPatches;"
 private const val CACHE_INVALIDATION_REGISTERS = 0
-private val ICON_NAMES = listOf("back", "premium", "customizations", "entry")
+private val ICON_FILES = listOf("back", "premium", "customizations", "entry").map { "hx_liftoff_ic_$it.xml" }.toTypedArray()
 
 internal fun markPatchApplied(key: String, patch: Patch) =
     addAppliedPatchMetadata(LIFTOFF_APPLIED_PATCHES_CLASS, key, patch)
@@ -55,14 +55,7 @@ internal val patchesSettingsPatch = run {
                         }
                         applicationType = "L${resolvedName.replace('.', '/')};"
                     }
-                    ICON_NAMES.forEach { name ->
-                        val filename = "hx_liftoff_ic_$name.xml"
-                        val resource = LiftoffResources::class.java.getResourceAsStream("/liftoff/drawable/$filename")
-                            ?: throw PatchException("Missing patch icon $filename")
-                        resource.use { icon ->
-                            resourceFile("res/drawable/$filename").outputStream().use(icon::copyTo)
-                        }
-                    }
+                    copyResources("liftoff", ResourceGroup("drawable", *ICON_FILES))
                 }
             },
         )
@@ -88,5 +81,3 @@ internal val patchesSettingsPatch = run {
         }
     }
 }
-
-private object LiftoffResources

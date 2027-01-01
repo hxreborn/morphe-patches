@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.p0Register
 import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.EXTENSION_PACKAGE
 import app.morphe.patches.netanalyzer.shared.FEATURES_CLASS
@@ -22,7 +23,6 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val EXTERNAL_IP_ROW_IPV6 = "ipv6"
 private const val BUTTON_LABEL = "buttonLabel"
@@ -60,7 +60,7 @@ val externalIpDetailsPatch: Patch = patch(
         if (externalIpRow.composableParameters().firstOrNull() != EXTERNAL_IP_ROW_IPV6) {
             throw PatchException("$EXTERNAL_IP_ROW does not take $EXTERNAL_IP_ROW_IPV6 as its first parameter")
         }
-        val ipv6Register = method.implementation!!.registerCount - MethodUtil.getParameterRegisterCount(method)
+        val ipv6Register = method.p0Register
 
         method.addInstructions(
             callIndex,

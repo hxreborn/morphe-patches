@@ -11,22 +11,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val ACKNOWLEDGED_STATE = "SKU_STATE_PURCHASED_AND_ACKNOWLEDGED"
-
-private fun MutableMethod.requireFreeRegister() {
-    val receiver = if (AccessFlags.STATIC.isSet(accessFlags)) 0 else 1
-    if (implementation!!.registerCount <= parameterTypes.size + receiver) {
-        throw PatchException("No free register in $definingClass->$name")
-    }
-}
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -56,16 +47,13 @@ val unlockPremiumPatch = patch(
             throw PatchException("$stateType does not declare $ACKNOWLEDGED_STATE")
         }
 
-        stored.requireFreeRegister()
-        writer.requireFreeRegister()
-
         val loadAcknowledged = """
-            const-string v0, "$ACKNOWLEDGED_STATE"
-            invoke-static {v0}, $stateType->valueOf(Ljava/lang/String;)$stateType
-            move-result-object v0
+            const-string t0, "$ACKNOWLEDGED_STATE"
+            invoke-static {t0}, $stateType->valueOf(Ljava/lang/String;)$stateType
+            move-result-object t0
         """.trimIndent()
 
-        stored.addInstructions(0, "$loadAcknowledged\nreturn-object v0")
-        writer.addInstructions(0, "$loadAcknowledged\nmove-object p2, v0")
+        stored.addInstructions(0, "$loadAcknowledged\nreturn-object t0")
+        writer.addInstructions(0, "$loadAcknowledged\nmove-object p2, t0")
     }
 }

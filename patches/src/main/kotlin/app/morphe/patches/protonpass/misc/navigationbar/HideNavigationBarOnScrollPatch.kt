@@ -36,7 +36,6 @@ import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -44,7 +43,6 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val NAVIGATION_BAR_CLASS = "Lapp/hxreborn/extension/protonpass/navigationbar/NavigationBarAutoHide;"
 private const val FIRST_PARAMETER_STABILITY_BITS = 0b1110L
-private const val LAST_FIVE_REGISTER_INVOKE_REGISTER = 15
 private const val PADDING_BOTTOM_ARGUMENT = 4
 
 @Suppress("unused")
@@ -304,12 +302,5 @@ private fun registersOf(instruction: Instruction): List<Int> = when (instruction
 
 private fun MutableMethod.lowFreeRegisters(index: Int, count: Int, vararg excluded: Int): List<Int> {
     val provider = getFreeRegisterProvider(index, count, *excluded)
-    val registers = generateSequence { runCatching { provider.getFreeRegister() }.getOrNull() }
-        .filter { it <= LAST_FIVE_REGISTER_INVOKE_REGISTER }
-        .take(count)
-        .toList()
-    if (registers.size < count) {
-        throw PatchException("Found ${registers.size} of $count free registers below v16 at index $index in ${descriptor(this)}")
-    }
-    return registers
+    return List(count) { provider.getFreeRegister4Bit() }
 }

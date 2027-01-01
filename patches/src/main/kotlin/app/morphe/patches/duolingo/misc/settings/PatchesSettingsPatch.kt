@@ -15,7 +15,6 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -27,6 +26,8 @@ import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -73,9 +74,6 @@ internal fun markPatchApplied(
     key: String,
     patch: Patch,
 ) = addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch)
-
-private fun resource(path: String) = DuolingoBundleResources::class.java.getResourceAsStream(path)
-    ?: throw PatchException("Missing patch resource $path")
 
 private fun attachPatchContext() =
     mutableClassDefBy(APPLICATION_CLASS).methods
@@ -203,11 +201,7 @@ internal val patchesSettingsPatch = patch {
     dependsOn(
         patch {
             execute {
-                ICON_RESOURCES.forEach { name ->
-                    resource("/duolingo/drawable/$name.xml").use { icon ->
-                        resourceFile("res/drawable/$name.xml").outputStream().use(icon::copyTo)
-                    }
-                }
+                copyResources("duolingo", ResourceGroup("drawable", *ICON_RESOURCES.map { "$it.xml" }.toTypedArray()))
             }
         },
     )
@@ -245,5 +239,3 @@ private fun replaceSettingsStyleStubs() {
         replaceResourceIdStubs(ResourceType.DRAWABLE, mapOf("backIconDrawable" to "ic_arrow_back_black_24dp"))
     }
 }
-
-private object DuolingoBundleResources

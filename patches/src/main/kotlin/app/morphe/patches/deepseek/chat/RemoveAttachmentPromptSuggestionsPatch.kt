@@ -8,7 +8,6 @@
 package app.morphe.patches.deepseek.chat
 
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
@@ -32,9 +31,6 @@ val removeAttachmentPromptSuggestionsPatch: Patch = patch(
         val method = PromptTemplateSectionFingerprint.method
         val (hiddenFlag, stateRead) = PromptTemplateSectionFingerprint.instructionMatches.takeLast(2)
         val flagRegister = (hiddenFlag.instruction as OneRegisterInstruction).registerA
-        if (flagRegister > 15) {
-            throw PatchException("The prompt suggestion visibility flag moved above register v15")
-        }
 
         method.addInstructionsAtControlFlowLabel(
             stateRead.index,
