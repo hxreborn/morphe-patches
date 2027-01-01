@@ -35,6 +35,8 @@ public final class PatchSwitches {
 
     public static final String OPEN_SUBTITLE_FILES = "open_subtitle_files";
 
+    public static final String PORTRAIT_QUALITY = "portrait_quality";
+
     private PatchSwitches() {
     }
 

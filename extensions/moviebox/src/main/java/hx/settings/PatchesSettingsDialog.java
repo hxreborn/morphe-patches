@@ -140,6 +140,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         if (applied.contains(HOME_ITEMS_PATCH)) {
             addHomeItemRows(patches, applied.contains(BUZZBOX_PATCH));
         }
+        cards.addSwitch(SettingSection.PATCHES, MenuSwitch.PORTRAIT_QUALITY);
         cards.addSwitch(SettingSection.PATCHES, MenuSwitch.SAVE_DOWNLOADS);
         if (applied.contains(PREMIUM_PATCH)) {
             addVideosAtOnceRow(patches);

@@ -23,6 +23,8 @@ package hx.subtitles;
 import java.io.IOException;
 import java.io.InputStream;
 
+import hx.platform.AssetConfig;
+
 final class SubtitlesOffConfig {
 
     static final String ASSET = "hx_subtitles_off";

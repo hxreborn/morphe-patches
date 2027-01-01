@@ -109,10 +109,13 @@ hx/okhttp/ChainInterceptor
 hx/okhttp/ClientInterceptors
 hx/okhttp/ResponseBodies
 hx/platform/AppGuestAccount
+hx/platform/AssetConfig
 hx/platform/AssetMarker
 hx/platform/HostConfig
 hx/platform/HotPatches
 hx/platform/InstalledApp
+hx/platform/LayoutListenerFactory
+hx/platform/LayoutWatcher
 hx/platform/Notices
 hx/platform/PatchSwitches
 hx/platform/ProcessName
@@ -120,6 +123,8 @@ hx/playback/PlayInfoRewriter
 hx/playback/ResourceListRewriter
 hx/premium/MemberInfoRewriter
 hx/quality/NoticeClip
+hx/quality/PortraitQuality
+hx/quality/PortraitQualityButton
 hx/quality/TvPlayInfo
 hx/quality/TvPlayInfo$LoopbackSource
 hx/rewrite/DashInterceptor
@@ -153,7 +158,6 @@ hx/source/WebsiteFiles
 hx/source/WebsiteHeaders
 hx/source/WebsitePage
 hx/source/WithoutCookies
-hx/subtitles/AssetConfig
 hx/subtitles/DefaultSubtitleLanguage
 hx/subtitles/DelayEntry
 hx/subtitles/DelayPanel
@@ -173,12 +177,12 @@ hx/subtitles/SubtitleFiles
 hx/subtitles/SubtitleLanguage
 hx/subtitles/SubtitleLine
 hx/subtitles/SubtitleLines
+hx/subtitles/SubtitlesOff
+hx/subtitles/SubtitlesOffConfig
 hx/subtitles/SubtitleSync
 hx/subtitles/SubtitleSyncConfig
 hx/subtitles/SubtitleText
 hx/subtitles/SubtitleTrack
-hx/subtitles/SubtitlesOff
-hx/subtitles/SubtitlesOffConfig
 hx/subtitles/WindowRoots
 hx/tabs/HiddenHomeItems
 hx/tabs/HomeCache

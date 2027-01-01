@@ -46,7 +46,7 @@ internal val MOVIEBOX_MENU_PAYLOADS = listOf(
 
 private val ICON_FILES =
     listOf("back", "debug", "visibility_off", "download", "tune", "category", "view_agenda", "language", "speed",
-        "subtitles", "search")
+        "subtitles", "search", "video_quality")
         .map { "hx_moviebox_ic_$it.xml" }.toTypedArray()
 
 private data class SettingsListNames(
