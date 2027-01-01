@@ -40,7 +40,9 @@ import android.provider.MediaStore;
 @TargetApi(Build.VERSION_CODES.Q)
 final class MovieExport {
 
-    static final String FOLDER = Environment.DIRECTORY_MOVIES + "/MovieBox";
+    static final String SUBFOLDER = "MovieBox";
+
+    static final String FOLDER = Environment.DIRECTORY_MOVIES + "/" + SUBFOLDER;
 
     private static final String RELATIVE_PATH = FOLDER + "/";
 

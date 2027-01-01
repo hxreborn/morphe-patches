@@ -44,6 +44,9 @@ hx/downloads/MovieExport
 hx/downloads/SaveDownloads
 hx/downloads/SaveDownloadsConfig
 hx/downloads/SheetOpener
+hx/downloads/StoragePrompt
+hx/downloads/TvDownloads
+hx/downloads/TvVideo
 hx/downloads/VideosAtOnce
 hx/downloads/VideosAtOnceKeeper
 hx/gateway/BlockedGuestInterceptor

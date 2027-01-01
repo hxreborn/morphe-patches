@@ -187,7 +187,7 @@ public final class Endpoints {
         return tallest;
     }
 
-    static List<Integer> heightsIn(String resolutions) {
+    public static List<Integer> heightsIn(String resolutions) {
         List<Integer> heights = new ArrayList<>();
         Matcher height = HEIGHT.matcher(resolutions);
         while (height.find()) {
