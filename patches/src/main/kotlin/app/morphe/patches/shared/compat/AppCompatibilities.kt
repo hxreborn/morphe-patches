@@ -2872,6 +2872,15 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "3.0.1", versionCode = 100, minSdk = 29)),
     )
 
+    val SNAPSEED = Compatibility(
+        name = "Snapseed",
+        packageName = "com.niksoftware.snapseed",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x20C776,
+        signatures = setOf("3d12cc11f4c4be82235f70f90469be0b9c9629aec5fcb949cb32b1fa375bfc3e"),
+        targets = listOf(AppTarget(version = "4.2.6.1046503647", versionCode = 1913877, minSdk = 30)),
+    )
+
     val SPIKE_STATS = Compatibility(
         name = "Spike Stats - Valorant Tracker",
         packageName = "crocusgames.com.spikestats",
