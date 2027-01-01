@@ -22,7 +22,6 @@ package app.hxreborn.extension.aliexpress.coins;
 
 import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
 
 import android.util.Log;
 
@@ -53,10 +52,6 @@ public final class DailyCoins {
 
     private static final AtomicBoolean browseStarted = new AtomicBoolean();
 
-    private static final AtomicInteger browseCycle = new AtomicInteger();
-
-    private static volatile int browseCompletedCycle = -1;
-
     private DailyCoins() {
     }
 
@@ -65,43 +60,35 @@ public final class DailyCoins {
             return;
         }
         try {
-            CheckInOutcome outcome = collectCheckIn();
-            if (outcome == CheckInOutcome.COLLECTED) {
-                browseCycle.incrementAndGet();
+            if (!PatchSettings.confirmedToday(AppliedPatches.COLLECT_DAILY_COINS)) {
+                CheckInOutcome outcome = collectCheckIn();
+                if (outcome.stopped() || outcome == CheckInOutcome.NOT_SIGNED_IN) {
+                    return;
+                }
             }
-            if (!outcome.stopped() && outcome != CheckInOutcome.NOT_SIGNED_IN) {
-                startBrowseTasks();
-            }
+            startBrowseTasks();
         } finally {
             checkInStarted.set(false);
         }
     }
 
     private static void startBrowseTasks() {
-        if (!browseStarted.compareAndSet(false, true)) {
-            return;
+        if (!PatchSettings.confirmedToday(AppliedPatches.BROWSE_TASKS) && browseStarted.compareAndSet(false, true)) {
+            new Thread(DailyCoins::completeBrowseTasks, BROWSE_TASKS_THREAD).start();
         }
-        int cycle = browseCycle.get();
-        if (browseCompletedCycle == cycle) {
-            browseStarted.set(false);
-            return;
-        }
-        new Thread(() -> completeBrowseTasks(cycle), BROWSE_TASKS_THREAD).start();
     }
 
-    private static void completeBrowseTasks(int cycle) {
-        BrowseTasks.Result result;
+    private static void completeBrowseTasks() {
         try {
-            result = BrowseTasks.completeAll();
-            if (result.successful && browseCycle.get() == cycle) {
-                browseCompletedCycle = cycle;
+            BrowseTasks.startNewTotal();
+            RequestFailure stop;
+            do {
+                stop = BrowseTasks.completeAll();
             }
+            while (stop == RequestFailure.PAUSED && RewardRequests.awaitForeground()
+                    && PatchSettings.collectDailyCoins());
         } finally {
             browseStarted.set(false);
-        }
-        if (result.stop == RequestFailure.PAUSED && RewardRequests.inForeground()
-                && PatchSettings.collectDailyCoins()) {
-            startBrowseTasks();
         }
     }
 
@@ -111,30 +98,25 @@ public final class DailyCoins {
         CheckInOutcome outcome = CheckInOutcome.of(response);
         Log.i(PatchSettings.LOG_TAG, "Daily coins check-in: " + outcome);
         boolean confirmed = outcome == CheckInOutcome.COLLECTED || outcome == CheckInOutcome.ALREADY_COLLECTED;
-        if (!confirmed && PatchSettings.confirmedToday(AppliedPatches.COLLECT_DAILY_COINS)) {
-            RewardToast.clear(AppliedPatches.COLLECT_DAILY_COINS);
-            return outcome;
-        }
         String summary = outcome.summary;
-        String toast = (outcome == CheckInOutcome.COLLECTED) ? "Daily coins, collected " + COINS_EMOJI
-                : "Daily coins: " + summary;
+        String collected = summary;
         if (outcome == CheckInOutcome.COLLECTED) {
             Object signList = RewardRequests.request(AppliedPatches.COLLECT_DAILY_COINS, SIGN_LIST_API,
                     CHECK_IN_API_VERSION, signListParameters(RewardRequests.currency()), CHECK_IN_ASAC);
             int coins = CheckInRewards.collectedCoins(signList);
             if (coins > 0) {
                 summary = CheckInRewards.collectedSummary(coins, signList);
-                toast = "Daily coins, collected " + coins + " " + COINS_EMOJI;
+                collected = coins + " " + COINS_EMOJI;
             }
         }
         PatchSettings.saveLastResult(AppliedPatches.COLLECT_DAILY_COINS, summary, confirmed);
+        if (confirmed) {
+            RewardToast.forgetProblem(AppliedPatches.COLLECT_DAILY_COINS);
+        }
         if (outcome == CheckInOutcome.COLLECTED) {
-            RewardToast.clear(AppliedPatches.COLLECT_DAILY_COINS);
-            RewardToast.show(toast);
-        } else if (outcome == CheckInOutcome.ALREADY_COLLECTED) {
-            RewardToast.clear(AppliedPatches.COLLECT_DAILY_COINS);
-        } else if (outcome != CheckInOutcome.NOT_SIGNED_IN && !outcome.stopped()) {
-            RewardToast.showIfChanged(AppliedPatches.COLLECT_DAILY_COINS, toast);
+            RewardToast.ofRewardCheck().addCollected(AppliedPatches.COLLECT_DAILY_COINS, collected);
+        } else if (!confirmed && outcome != CheckInOutcome.NOT_SIGNED_IN && !outcome.stopped()) {
+            RewardToast.ofRewardCheck().addProblem(AppliedPatches.COLLECT_DAILY_COINS, summary);
         }
         return outcome;
     }

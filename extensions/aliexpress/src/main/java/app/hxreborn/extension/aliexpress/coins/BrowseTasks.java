@@ -107,6 +107,8 @@ final class BrowseTasks {
 
     private static final long MS_PER_SECOND = 1000;
 
+    private static int coinsBeforePause;
+
     private final String ttid;
 
     private int coins;
@@ -125,25 +127,42 @@ final class BrowseTasks {
         this.ttid = ttid;
     }
 
-    static Result completeAll() {
+    static void startNewTotal() {
+        coinsBeforePause = 0;
+    }
+
+    static RequestFailure completeAll() {
         String ttid = ttid();
         if (ttid == null) {
-            return new Result(null, false);
+            return null;
         }
         BrowseTasks tasks = new BrowseTasks(ttid);
+        tasks.coins = coinsBeforePause;
         tasks.completeRounds();
+        coinsBeforePause = (tasks.stop != null) ? tasks.coins : 0;
         String summary = tasks.summary();
         Log.i(PatchSettings.LOG_TAG, summary);
         boolean pausedBeforeAnyTask = tasks.stop == RequestFailure.PAUSED && tasks.progress == null;
         if (!pausedBeforeAnyTask) {
             PatchSettings.saveLastResult(AppliedPatches.BROWSE_TASKS, summary, tasks.failure == null);
         }
-        if (tasks.failure != null && tasks.stop == null) {
-            RewardToast.showIfChanged(AppliedPatches.BROWSE_TASKS, tasks.failure);
-        } else if (tasks.failure == null) {
-            RewardToast.clear(AppliedPatches.BROWSE_TASKS);
+        if (tasks.stop == null) {
+            tasks.showResult();
         }
-        return new Result(tasks.stop, tasks.failure == null && tasks.stop == null);
+        return tasks.stop;
+    }
+
+    private void showResult() {
+        RewardToast toast = new RewardToast();
+        if (this.coins > 0) {
+            toast.addCollected(AppliedPatches.BROWSE_TASKS, this.coins + " " + DailyCoins.COINS_EMOJI);
+        }
+        if (this.failure != null) {
+            toast.addProblem(AppliedPatches.BROWSE_TASKS, this.failure);
+        } else {
+            RewardToast.forgetProblem(AppliedPatches.BROWSE_TASKS);
+        }
+        toast.show();
     }
 
     private void completeRounds() {
@@ -183,7 +202,6 @@ final class BrowseTasks {
                 return;
             }
             this.coins += collected;
-            showTaskToast(task, run + 1, collected);
             reportProgress(task.progressAfter(run + 1));
         }
     }
@@ -230,7 +248,6 @@ final class BrowseTasks {
                 return;
             }
             this.coins += task.coinsPerRound;
-            showTaskToast(task, round, task.coinsPerRound);
             reportProgress(task.progressAfter(round));
         }
     }
@@ -353,14 +370,6 @@ final class BrowseTasks {
         this.stop = failure.stopped ? failure : null;
     }
 
-    private void showTaskToast(BrowseTask task, int round, int collected) {
-        String summary = "Browse tasks: " + task.progressAfter(round);
-        if (collected > 0) {
-            summary += ", collected " + collected + " " + DailyCoins.COINS_EMOJI;
-        }
-        RewardToast.show(summary);
-    }
-
     private void reportProgress(String progress) {
         this.progress = progress;
         PatchSettings.saveLastResult(AppliedPatches.BROWSE_TASKS, runningCheckpoint(progress), false);
@@ -381,7 +390,7 @@ final class BrowseTasks {
         if (this.failure != null) {
             return (this.coins > 0) ? this.failure + " after " + this.coins + " coins" : this.failure;
         }
-        if (!this.foundOpenTasks) {
+        if (!this.foundOpenTasks && this.coins == 0) {
             return NO_TASKS_OPEN;
         }
         return "Browse tasks collected " + this.coins + ((this.coins == 1) ? " coin" : " coins");
@@ -484,19 +493,6 @@ final class BrowseTasks {
             Log.w(PatchSettings.LOG_TAG, "Package info lookup failed for the browse task list", ex);
             return null;
         }
-    }
-
-    static final class Result {
-
-        final RequestFailure stop;
-
-        final boolean successful;
-
-        Result(RequestFailure stop, boolean successful) {
-            this.stop = stop;
-            this.successful = successful;
-        }
-
     }
 
 }

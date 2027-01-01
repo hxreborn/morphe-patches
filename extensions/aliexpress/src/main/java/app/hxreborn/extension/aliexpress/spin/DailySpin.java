@@ -61,7 +61,8 @@ public final class DailySpin {
     }
 
     public static void spin() {
-        if (!PatchSettings.useDailySpin() || !spinStarted.compareAndSet(false, true)) {
+        if (!PatchSettings.useDailySpin() || PatchSettings.confirmedToday(AppliedPatches.USE_DAILY_SPIN)
+                || !spinStarted.compareAndSet(false, true)) {
             return;
         }
         try {
@@ -69,16 +70,14 @@ public final class DailySpin {
             Log.i(PatchSettings.LOG_TAG, "Daily spin: " + result);
             boolean stopped = RequestFailure.isStop(result);
             boolean confirmed = NO_SPIN_LEFT.equals(result) || SpinResponses.isPrize(result);
-            if (!confirmed && PatchSettings.confirmedToday(AppliedPatches.USE_DAILY_SPIN)) {
-                RewardToast.clear(AppliedPatches.USE_DAILY_SPIN);
-                return;
-            }
             PatchSettings.saveLastResult(AppliedPatches.USE_DAILY_SPIN, result, confirmed);
             if (confirmed) {
-                RewardToast.clear(AppliedPatches.USE_DAILY_SPIN);
+                RewardToast.forgetProblem(AppliedPatches.USE_DAILY_SPIN);
             }
-            if (!NO_SPIN_LEFT.equals(result) && !RequestFailure.SIGN_IN_NEEDED.summary.equals(result) && !stopped) {
-                RewardToast.showIfChanged(AppliedPatches.USE_DAILY_SPIN, "Daily spin: " + result);
+            if (SpinResponses.isPrize(result)) {
+                RewardToast.ofRewardCheck().addCollected(AppliedPatches.USE_DAILY_SPIN, result);
+            } else if (!confirmed && !RequestFailure.SIGN_IN_NEEDED.summary.equals(result) && !stopped) {
+                RewardToast.ofRewardCheck().addProblem(AppliedPatches.USE_DAILY_SPIN, result);
             }
         } finally {
             spinStarted.set(false);

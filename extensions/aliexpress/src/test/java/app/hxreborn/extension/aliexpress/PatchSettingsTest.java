@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.aliexpress;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Set;
 
@@ -121,6 +122,37 @@ public class PatchSettingsTest {
 
         Assert.assertFalse(PatchSettings.isFeatureEnabled(true, AppliedPatches.REMOVE_PROMOTIONAL_POPUPS));
         Assert.assertTrue(PatchSettings.isFeatureEnabled(true, AppliedPatches.SKIP_SPLASH_PROMOTIONS));
+    }
+
+    private static long serverDay(String time) {
+        return PatchSettings.serverDay(Instant.parse(time).toEpochMilli());
+    }
+
+    @Test
+    public void serverDayStartsAtPacificMidnight() {
+        Assert.assertNotEquals(serverDay("2026-12-04T07:59:00Z"), serverDay("2026-12-04T08:01:00Z"));
+        Assert.assertNotEquals(serverDay("2026-07-04T06:59:00Z"), serverDay("2026-07-04T07:01:00Z"));
+    }
+
+    @Test
+    public void localMidnightElsewhereStartsNoServerDay() {
+        Assert.assertEquals(serverDay("2026-12-04T22:59:00Z"), serverDay("2026-12-04T23:01:00Z"));
+    }
+
+    @Test
+    public void unknownRewardCheckChoiceFallsBackToTheDefault() {
+        PatchSettings.setRewardCheckMinutes(7);
+
+        Assert.assertEquals(PatchSettings.CHECK_ON_RETURN, PatchSettings.rewardCheckMinutes());
+    }
+
+    @Test
+    public void resetClearsTheRewardCheckChoice() {
+        PatchSettings.setRewardCheckMinutes(5);
+
+        PatchSettings.resetToDefaults();
+
+        Assert.assertEquals(PatchSettings.CHECK_ON_RETURN, PatchSettings.rewardCheckMinutes());
     }
 
 }

@@ -20,6 +20,20 @@
   <string name="hx_aliexpress_tab_account">Account</string>
   <string name="hx_aliexpress_checkout_currency_summary">Used only for checkout and payment</string>
   <string name="hx_aliexpress_checkout_currency_app">App currency</string>
+  <string name="hx_aliexpress_reward_checks">Check for rewards</string>
+  <string name="hx_aliexpress_reward_checks_summary">Sets how often rewards are checked</string>
+  <string name="hx_aliexpress_reward_checks_on_open">On open</string>
+  <string name="hx_aliexpress_reward_checks_return">When the app opens or comes back</string>
+  <string name="hx_aliexpress_reward_checks_minutes">Every %1$s minutes</string>
+  <string name="hx_aliexpress_reward_checks_minute">Every minute</string>
+  <string name="hx_aliexpress_reward_checks_risk">Checks for rewards by itself while the app is open. AliExpress may notice the regular requests, so a longer gap is safer</string>
+  <string name="hx_aliexpress_reward_messages">Show reward messages</string>
+  <string name="hx_aliexpress_reward_messages_summary">Shows a short message when rewards are collected</string>
+  <string name="hx_aliexpress_reward_message_coins">Coins</string>
+  <string name="hx_aliexpress_reward_message_browse_tasks">Browse tasks</string>
+  <string name="hx_aliexpress_reward_message_spin">Spin</string>
+  <string name="hx_aliexpress_reward_message_gogo_match">GoGo Match</string>
+  <string name="hx_aliexpress_reward_message_unfinished">Not finished: %1$s</string>
   <string name="hx_aliexpress_restart_message">AliExpress must restart to apply the change</string>
   <string name="hx_patch_name_choose_checkout_currency">Choose checkout currency</string>
   <string name="hx_patch_name_claim_gogo_match_check_in">Claim GoGo Match check-in</string>
@@ -42,9 +56,9 @@
   <string name="hx_patch_name_spoof_signature">Spoof signature</string>
   <string name="hx_patch_name_use_daily_spin">Use daily spin</string>
   <string name="hx_patch_description_choose_checkout_currency">Sends checkout and payment requests in the currency you pick and keeps the rest of the app in yours. Starts after you pick one in the Patches menu.</string>
-  <string name="hx_patch_description_claim_gogo_match_check_in">Claims the GoGo Match daily check-in reward when the app opens. Starts after you turn it on in the Patches menu.</string>
+  <string name="hx_patch_description_claim_gogo_match_check_in">Claims the GoGo Match daily check-in reward when you open or return to the app. Can also check on a timer. Starts after you turn it on in the Patches menu.</string>
   <string name="hx_patch_description_clone_app">Changes the app package name to allow installing AliExpress multiple times. By default \".clone1\" is appended to the package name. Each cloned install must use a unique package name.</string>
-  <string name="hx_patch_description_collect_daily_coins">Checks in for Daily coins and completes browse tasks when the app opens. Browse tasks pause when you leave the app and resume when you return. Starts after you turn it on in the Patches menu.</string>
+  <string name="hx_patch_description_collect_daily_coins">Checks in for Daily coins and completes browse tasks when you open or return to the app. Can also check on a timer. Browse tasks pause when you leave the app and resume when you return. Starts after you turn it on in the Patches menu.</string>
   <string name="hx_patch_description_disable_analytics">Stops usage statistics and affiliate link reports.</string>
   <string name="hx_patch_description_disable_update_prompts">Removes automatic update dialogs. The Version row in Settings still checks manually.</string>
   <string name="hx_patch_description_enable_image_saving">Shows a save button on full-screen product and review photos.</string>
@@ -60,8 +74,8 @@
   <string name="hx_patch_description_sanitize_sharing_links">Shares and copies the plain product link instead of a tracked short link.</string>
   <string name="hx_patch_description_skip_splash_promotions">Skips the full-screen promotion shown at launch.</string>
   <string name="hx_patch_description_spoof_signature">Restores product loading on patched installs.</string>
-  <string name="hx_patch_description_use_daily_spin">Uses the free daily spin in Play &amp; Earn when the app opens. Starts after you turn it on in the Patches menu.</string>
-  <string name="hx_patch_risk_collect_daily_coins">Checks in and clicks products for you when the app opens. AliExpress may not count every coin</string>
-  <string name="hx_patch_risk_use_daily_spin">Uses your free spin when the app opens. AliExpress may not accept it every time</string>
-  <string name="hx_patch_risk_claim_gogo_match_check_in">Claims the check-in when the app opens, even if you don\'t play. It may not count every time</string>
+  <string name="hx_patch_description_use_daily_spin">Uses the free daily spin in Play &amp; Earn when you open or return to the app. Can also check on a timer. Starts after you turn it on in the Patches menu.</string>
+  <string name="hx_patch_risk_collect_daily_coins">Checks in and clicks products for you while the app is open. AliExpress may not count every coin</string>
+  <string name="hx_patch_risk_use_daily_spin">Uses your free spin while the app is open. AliExpress may not accept it every time</string>
+  <string name="hx_patch_risk_claim_gogo_match_check_in">Claims the check-in while the app is open, even if you don\'t play. It may not count every time</string>
 </resources>

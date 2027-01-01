@@ -112,6 +112,19 @@ public final class RiskMarkTest {
     }
 
     @Test
+    public void choiceRowOpensTheTextOnLongPressAndNotThePicker() {
+        this.rows.choiceRow(this.card, 0, "Check for rewards", "Sets how often rewards are checked", "Every minute",
+                null, (setting) -> this.opened++);
+        LinearLayout choice = (LinearLayout) SettingsRows.lastRow(this.card);
+        this.rows.addRiskMark(choice, RISK);
+
+        Assert.assertTrue(choice.performLongClick());
+
+        Assert.assertEquals(RISK, shownText());
+        Assert.assertEquals(0, this.opened);
+    }
+
+    @Test
     public void rowWithoutATextHasNoMark() {
         LinearLayout plain = this.rows.patchSwitchRow(this.card, 0, "Hide ads", "Hides banners", true, null,
                 (enabled) -> {

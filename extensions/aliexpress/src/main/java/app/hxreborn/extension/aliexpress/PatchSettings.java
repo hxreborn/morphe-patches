@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
+import java.util.TimeZone;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -49,11 +50,19 @@ public final class PatchSettings {
     public static final List<String> CHECKOUT_CURRENCIES = List.of(APP_CURRENCY, "EUR", "GBP", "JPY", "PLN", "SEK",
             "USD");
 
+    public static final String REWARD_CHECK_MINUTES_KEY = "reward_check_minutes";
+
+    public static final int CHECK_ON_RETURN = 0;
+
+    public static final List<Integer> REWARD_CHECK_MINUTES = List.of(CHECK_ON_RETURN, 15, 5, 1);
+
     private static final String RESULT_SUFFIX = ".result";
 
     private static final String RESULT_TIME_SUFFIX = ".result_time";
 
     private static final String CONFIRMED_TIME_SUFFIX = ".confirmed_time";
+
+    private static final TimeZone SERVER_TIME_ZONE = TimeZone.getTimeZone("America/Los_Angeles");
 
     private static final String HIDDEN_TAB_PREFIX = "hidden_navigation_tab_";
 
@@ -125,7 +134,12 @@ public final class PatchSettings {
 
     public static boolean confirmedToday(String key) {
         SharedPreferences stored = preferences;
-        return stored != null && DateUtils.isToday(stored.getLong(key + CONFIRMED_TIME_SUFFIX, 0));
+        return stored != null
+                && serverDay(stored.getLong(key + CONFIRMED_TIME_SUFFIX, 0)) == serverDay(System.currentTimeMillis());
+    }
+
+    static long serverDay(long timeMillis) {
+        return (timeMillis + SERVER_TIME_ZONE.getOffset(timeMillis)) / DateUtils.DAY_IN_MILLIS;
     }
 
     public static String lastResult(String key) {
@@ -288,6 +302,19 @@ public final class PatchSettings {
         }
     }
 
+    public static int rewardCheckMinutes() {
+        SharedPreferences stored = preferences;
+        int minutes = (stored != null) ? stored.getInt(REWARD_CHECK_MINUTES_KEY, CHECK_ON_RETURN) : CHECK_ON_RETURN;
+        return REWARD_CHECK_MINUTES.contains(minutes) ? minutes : CHECK_ON_RETURN;
+    }
+
+    public static void setRewardCheckMinutes(int minutes) {
+        SharedPreferences stored = preferences;
+        if (stored != null) {
+            stored.edit().putInt(REWARD_CHECK_MINUTES_KEY, minutes).apply();
+        }
+    }
+
     static boolean isFeatureEnabled(boolean applied, String key) {
         return applied && isEnabled(key);
     }
@@ -324,6 +351,7 @@ public final class PatchSettings {
         }
         editor.remove(CHECKOUT_CURRENCY_KEY);
         editor.remove(PAY_IN_USD_AT_CHECKOUT);
+        editor.remove(REWARD_CHECK_MINUTES_KEY);
         editor.apply();
         applyLive(AppliedPatches.DISABLE_ANALYTICS);
     }
