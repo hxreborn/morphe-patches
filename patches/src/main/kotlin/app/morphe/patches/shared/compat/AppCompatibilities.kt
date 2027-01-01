@@ -2339,6 +2339,17 @@ internal object AppCompatibilities {
         ),
     )
 
+    val PHONTO = Compatibility(
+        name = "Phonto",
+        packageName = "com.youthhr.phonto",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xCC0000,
+        signatures = setOf(
+            "8413f04fdba17b35b8f23bca582ef178c815476e7a21eaf38f2f9ae3a4adffeb",
+        ),
+        targets = listOf(AppTarget(version = "1.7.145", versionCode = 188, minSdk = 29)),
+    )
+
     val PHOTONE = Compatibility(
         name = "Photone",
         packageName = "io.lightray.photone",
