@@ -46,6 +46,10 @@ val disableAnalyticsPatch = patch(
                 """,
             )
         }
-        listOf(StatEventFingerprint, AdvertisingIdUploadFingerprint).forEach { it.method.returnEarly() }
+        listOf(StatEventFingerprint, AdvertisingIdUploadFingerprint, CrashStatFingerprint).forEach {
+            it.method.returnEarly()
+        }
+        StatTaskFingerprint.method.returnEarly(null)
+        NetworkReportRateFingerprint.method.returnEarly("0")
     }
 }
