@@ -8,6 +8,7 @@
 package app.morphe.patches.protonvpn.misc.serversorting
 
 import app.morphe.patcher.Match
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -77,6 +78,7 @@ private fun Match.copyComposable(
         replaceInstruction(shouldCompose.index + 1, "nop")
         replaceInstruction(shouldCompose.index, "const/4 v$composes, 0x1")
         replaceInstruction(start.index, "invoke-virtual { ${start.arguments} }, $startGroup")
+        addInstruction(start.index, "const v${start.instruction.argumentRegister(1)}, ${name.hashCode()}")
     }
     classDef.methods.add(copy)
     return descriptor(copy)
