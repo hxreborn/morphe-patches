@@ -33,6 +33,8 @@ enum PatchToggle implements PatchSwitch {
             "hx_aliexpress_ic_sponsored", RestartPolicy.LIVE),
     REMOVE_BUNDLE_DEALS(SettingSection.BROWSING, "removeBundleDeals", AppliedPatches.REMOVE_BUNDLE_DEALS,
             "hx_aliexpress_ic_bundles", RestartPolicy.LIVE),
+    SHOW_PRICE_RANGES(SettingSection.BROWSING, "showPriceRanges", AppliedPatches.SHOW_PRICE_RANGES,
+            "hx_aliexpress_ic_price", RestartPolicy.LIVE),
     REMOVE_PROMOTIONAL_POPUPS(SettingSection.BROWSING, "removePromotionalPopups",
             AppliedPatches.REMOVE_PROMOTIONAL_POPUPS, "hx_aliexpress_ic_promotions", RestartPolicy.LIVE),
     REMOVE_PROMOTIONAL_NOTIFICATIONS(SettingSection.BROWSING, "removePromotionalNotifications",

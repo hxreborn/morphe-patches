@@ -198,6 +198,10 @@ public final class PatchSettings {
         return isFeatureEnabled(AppliedPatches.isApplied("removeBundleDeals"), AppliedPatches.REMOVE_BUNDLE_DEALS);
     }
 
+    public static boolean showPriceRanges() {
+        return isFeatureEnabled(AppliedPatches.isApplied("showPriceRanges"), AppliedPatches.SHOW_PRICE_RANGES);
+    }
+
     public static boolean hideSuperDeals() {
         return isFeatureEnabled(AppliedPatches.isApplied("removeBundleDeals"), AppliedPatches.HIDE_SUPER_DEALS);
     }
