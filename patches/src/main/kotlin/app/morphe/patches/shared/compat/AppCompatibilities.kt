@@ -1112,6 +1112,18 @@ internal object AppCompatibilities {
         ),
     )
 
+    val FONTS_AA = Compatibility(
+        name = "Fonts Aa",
+        packageName = "com.neupanedinesh.fonts.fontskeyboard",
+        apkFileType = ApkFileType.APKS,
+        signatures = setOf(
+            "97ad17417ffc6efbaa159abe18f0fa9328b4207a0dc686fe402fe6cdf16c8c51",
+        ),
+        targets = listOf(
+            AppTarget(version = "18.4.8", versionCode = 167, minSdk = 26),
+        ),
+    )
+
     val FORUS = Compatibility(
         name = "ForusApp",
         packageName = "com.myvitale.forus",
@@ -3216,6 +3228,7 @@ internal object AppCompatibilities {
         COLOR_WIDGETS,
         DRAWING_PAD_LITE,
         EDGE_LIGHTING_BORDERLIGHT,
+        FONTS_AA,
     )
 
     val VPNIFY = Compatibility(
