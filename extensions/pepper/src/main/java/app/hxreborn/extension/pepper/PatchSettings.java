@@ -32,6 +32,8 @@ public final class PatchSettings {
 
     public static final String DEAL_CARD_DENSITY = "deal_card_density";
 
+    public static final String FILTER_DEALS = "filter_deals";
+
     public static final String MATERIAL3_SWITCHES = "material3_switches";
 
     public static final String MATERIAL3_LOADING_INDICATOR = "material3_loading_indicator";

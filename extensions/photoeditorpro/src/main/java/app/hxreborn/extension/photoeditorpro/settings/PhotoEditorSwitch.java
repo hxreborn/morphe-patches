@@ -83,7 +83,7 @@ enum PhotoEditorSwitch implements PatchSwitch {
 
     @Override
     public RestartPolicy restartPolicy() {
-        return RestartPolicy.LIVE;
+        return this.setting.rebootApp ? RestartPolicy.REQUIRED : RestartPolicy.LIVE;
     }
 
     @Override

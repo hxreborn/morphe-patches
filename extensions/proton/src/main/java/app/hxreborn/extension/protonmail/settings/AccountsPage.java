@@ -32,6 +32,8 @@ import app.hxreborn.extension.shared.patchesmenu.MenuLayout;
 
 final class AccountsPage {
 
+    static final String KEY = "accounts_page";
+
     static final String TITLE = "Accounts";
 
     private static final String SWIPE_SECTION = "Swipe to switch";

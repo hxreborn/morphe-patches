@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.CpuArchitecture
+import app.morphe.patches.candycrushsaga.shared.CandyCrushNativeEdit
 import app.morphe.patches.candycrushsaga.shared.candyCrushModifiersPatch
 import app.morphe.patches.candycrushsaga.shared.candyCrushNativeLibrary
 import app.morphe.patches.candycrushsaga.shared.candyCrushNativePatch
@@ -59,39 +60,25 @@ private val SODA_MOVES_BUILDS = mapOf(
     ),
 )
 
-private class ThumbEdit(val offset: Int, original: String, replacement: String) {
-    val original = original.hexToByteArray()
-    val replacement = replacement.hexToByteArray()
-}
-
 private val SODA_THUMB_MOVES_EDITS = mapOf(
     "0913d9aaace8e2a799f44a346c48221b519eb052fb65ca56f259b43cef415580" to listOf(
-        ThumbEdit(0x206f05e, "43f765f9", "fef758fa"),
-        ThumbEdit(0x206d512, "00bf00bf00bf00bf00bf00bf", "4b1d052bc8bf194644f707bf"),
-        ThumbEdit(0x1743ea2, "88460023", "fcf5a6fc"),
-        ThumbEdit(0x15407f2, "00bf00bf00bf00bf00bf00bf00bf", "88464a1d052ac8bf904600237047"),
+        CandyCrushNativeEdit(0x206f05e, "43f765f9", "fef758fa"),
+        CandyCrushNativeEdit(0x206d512, "00bf00bf00bf00bf00bf00bf", "4b1d052bc8bf194644f707bf"),
+        CandyCrushNativeEdit(0x1743ea2, "88460023", "fcf5a6fc"),
+        CandyCrushNativeEdit(0x15407f2, "00bf00bf00bf00bf00bf00bf00bf", "88464a1d052ac8bf904600237047"),
     ),
     "380d5726f68dc9a6ddc2988b36664bdd287f2c235b8cc443598f9c55906d5b9c" to listOf(
-        ThumbEdit(0x2150ca2, "2bf757fb", "fef756fa"),
-        ThumbEdit(0x214f152, "00bf00bf00bf00bf00bf00bf", "4b1d052bc8bf19462df7fbb8"),
-        ThumbEdit(0x17bc4a2, "88460023", "d8f69efd"),
-        ThumbEdit(0x1694fe2, "00bf00bf00bf00bf00bf00bf00bf", "88464a1d052ac8bf904600237047"),
+        CandyCrushNativeEdit(0x2150ca2, "2bf757fb", "fef756fa"),
+        CandyCrushNativeEdit(0x214f152, "00bf00bf00bf00bf00bf00bf", "4b1d052bc8bf19462df7fbb8"),
+        CandyCrushNativeEdit(0x17bc4a2, "88460023", "d8f69efd"),
+        CandyCrushNativeEdit(0x1694fe2, "00bf00bf00bf00bf00bf00bf00bf", "88464a1d052ac8bf904600237047"),
     ),
 )
 
 private fun applyThumbMovesEdits(bytes: ByteArray, sha256Hex: String) {
     val edits = SODA_THUMB_MOVES_EDITS[sha256Hex]
         ?: throw PatchException("Missing Soda extra moves profile for SHA-256 $sha256Hex")
-    edits.forEach { edit ->
-        val observed = bytes.copyOfRange(edit.offset, edit.offset + edit.original.size)
-        if (!observed.contentEquals(edit.original)) {
-            throw PatchException(
-                "Soda extra moves instructions mismatch at 0x${edit.offset.toString(16)}: " +
-                    "expected ${edit.original.toHexString()}, got ${observed.toHexString()}",
-            )
-        }
-        edit.replacement.copyInto(bytes, edit.offset)
-    }
+    edits.forEach { it.applyTo(bytes) }
 }
 
 private fun branch(from: Int, to: Int, link: Boolean = false): Int {

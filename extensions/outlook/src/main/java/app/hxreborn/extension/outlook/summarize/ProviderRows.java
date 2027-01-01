@@ -102,6 +102,16 @@ public final class ProviderRows {
 
     private static final String SYSTEM_PROMPT_SETTING = "ai_provider_system_prompt";
 
+    private static final String PROVIDER_KEY = "ai_provider_preset";
+
+    private static final String QUICK_PROMPTS_KEY = "ai_provider_quick_prompts";
+
+    private static final String TEST_KEY = "ai_provider_test";
+
+    private static final String LOG_KEY = "ai_provider_request_log";
+
+    private static final String SAVED_KEY = "ai_provider_saved_summaries";
+
     private static final int SENTENCE_MAX_LINES = 4;
 
     private static final int NOTE_TOP_MARGIN_DP = 12;
@@ -206,8 +216,8 @@ public final class ProviderRows {
         SettingsRows rows = this.screen.rows();
         rows.patchStates()
             .trackSwitch(AppliedPatches.name(AppliedPatches.SUMMARIZE_MESSAGES_WITH_AI), this.enabledSetting);
-        this.pageRowLabels = RowLabels
-            .of(rows.pageRow(card, SUMMARIZE_ICON, this.strings.pageTitle(), pageSummary(), this::openPage));
+        this.pageRowLabels = RowLabels.of(rows.pageRow(card, PatchSettings.SUMMARIZE_MESSAGES_WITH_AI, SUMMARIZE_ICON,
+                this.strings.pageTitle(), pageSummary(), this::openPage));
     }
 
     void openPage() {
@@ -246,23 +256,26 @@ public final class ProviderRows {
         this.dependentRows.clear();
         rows.switchRow(card, SUMMARIZE_ICON, this.strings.action(), this.strings.switchSummary(),
                 PatchSettings.summarizeMessagesWithAi(), this.enabledSetting, this::setEnabled);
-        this.presetSummary = dependentRow(card, PROVIDER_ICON, this.strings.providerTitle(), this::choosePreset);
-        this.baseUrlSummary = dependentRow(card, BASE_URL_ICON, this.strings.baseUrlTitle(), this::editBaseUrl);
-        this.modelSummary = dependentRow(card, MODEL_ICON, this.strings.modelTitle(), this::chooseModel);
-        this.apiKeySummary = dependentRow(card, API_KEY_ICON, this.strings.apiKeyTitle(), this::editApiKey);
-        this.systemPromptSummary = dependentRow(card, SYSTEM_PROMPT_ICON, this.strings.systemPromptTitle(),
-                this::editSystemPrompt);
-        this.instructionsSummary = dependentRow(card, INSTRUCTIONS_ICON, this.strings.instructionsTitle(),
-                this::editInstructions);
-        this.quickPromptsSummary = dependentRow(card, QUICK_PROMPTS_ICON, this.strings.quickPromptsTitle(),
-                this::openQuickPrompts);
-        showSentence(dependentRow(card, TEST_ICON, this.strings.testTitle(), this::testConnection),
+        this.presetSummary = dependentRow(card, PROVIDER_KEY, PROVIDER_ICON, this.strings.providerTitle(),
+                this::choosePreset);
+        this.baseUrlSummary = dependentRow(card, BASE_URL_SETTING, BASE_URL_ICON, this.strings.baseUrlTitle(),
+                this::editBaseUrl);
+        this.modelSummary = dependentRow(card, MODEL_SETTING, MODEL_ICON, this.strings.modelTitle(), this::chooseModel);
+        this.apiKeySummary = dependentRow(card, API_KEY_SETTING, API_KEY_ICON, this.strings.apiKeyTitle(),
+                this::editApiKey);
+        this.systemPromptSummary = dependentRow(card, SYSTEM_PROMPT_SETTING, SYSTEM_PROMPT_ICON,
+                this.strings.systemPromptTitle(), this::editSystemPrompt);
+        this.instructionsSummary = dependentRow(card, INSTRUCTIONS_SETTING, INSTRUCTIONS_ICON,
+                this.strings.instructionsTitle(), this::editInstructions);
+        this.quickPromptsSummary = dependentRow(card, QUICK_PROMPTS_KEY, QUICK_PROMPTS_ICON,
+                this.strings.quickPromptsTitle(), this::openQuickPrompts);
+        showSentence(dependentRow(card, TEST_KEY, TEST_ICON, this.strings.testTitle(), this::testConnection),
                 this.strings.testSummary());
         String logCount = RequestLogPage.summary(this.strings, this.backend.requestLog().size());
-        rows.actionRow(card, LOG_ICON, this.strings.logTitle(), logCount, this::showRequestLog);
+        rows.actionRow(card, LOG_KEY, LOG_ICON, this.strings.logTitle(), logCount, this::showRequestLog);
         this.logSummary = summaryOf(card.getChildAt(card.getChildCount() - 1), logCount);
         String savedCount = this.strings.savedCount(this.backend.savedSummaries().size());
-        rows.actionRow(card, SAVED_ICON, this.strings.savedTitle(), savedCount, this::confirmDeleteSaved);
+        rows.actionRow(card, SAVED_KEY, SAVED_ICON, this.strings.savedTitle(), savedCount, this::confirmDeleteSaved);
         this.savedSummary = summaryOf(card.getChildAt(card.getChildCount() - 1), savedCount);
         LinearLayout.LayoutParams noteParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -288,9 +301,9 @@ public final class ProviderRows {
         });
     }
 
-    private TextView dependentRow(LinearLayout card, String icon, String title, Runnable action) {
+    private TextView dependentRow(LinearLayout card, String key, String icon, String title, Runnable action) {
         String placeholder = title + "\n";
-        this.screen.rows().actionRow(card, icon, title, placeholder, () -> {
+        this.screen.rows().actionRow(card, key, icon, title, placeholder, () -> {
             if (PatchSettings.summarizeMessagesWithAi()) {
                 action.run();
             }

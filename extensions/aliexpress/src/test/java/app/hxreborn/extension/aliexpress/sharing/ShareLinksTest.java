@@ -31,6 +31,8 @@ public class ShareLinksTest {
 
     private static final String SHORT_LINK = "https://a.aliexpress.com/_EGoLH4g";
 
+    private static final String TITLE = "Phone case";
+
     @Test
     public void productLinkDropsTrackingParameters() {
         Assert.assertEquals(PRODUCT_LINK, ShareLinks.productLink(OPENED_LINK));
@@ -58,62 +60,31 @@ public class ShareLinksTest {
     }
 
     @Test
-    public void shortLinkInsideServerTextBecomesProductLink() {
-        FakeShareContent content = new FakeShareContent(OPENED_LINK, "Phone case " + SHORT_LINK + " 3.99");
+    public void productShareSendsProductLinkWithoutTitle() {
+        FakeShareContent content = new FakeShareContent(OPENED_LINK, TITLE);
 
         Assert.assertEquals(PRODUCT_LINK, ShareLinks.sanitize(SHORT_LINK, content));
 
-        Assert.assertEquals("Phone case " + PRODUCT_LINK + " 3.99", content.patch_getContent());
-        Assert.assertEquals("Phone case " + PRODUCT_LINK + " 3.99", content.patch_getOriginalContent());
+        Assert.assertEquals(" ", content.title());
     }
 
     @Test
-    public void serverTextWithoutLinkStaysUnchanged() {
-        FakeShareContent content = new FakeShareContent(OPENED_LINK, "Phone case");
-
-        Assert.assertEquals(PRODUCT_LINK, ShareLinks.sanitize(SHORT_LINK, content));
-
-        Assert.assertEquals("Phone case", content.patch_getContent());
-        Assert.assertEquals("Phone case", content.patch_getOriginalContent());
-    }
-
-    @Test
-    public void longLinkAfterServerErrorBecomesProductLink() {
-        String fallbackLink = OPENED_LINK + "&srcSns=sns_Copy&businessType=ProductDetail";
-        FakeShareContent content = new FakeShareContent(OPENED_LINK, "Phone case\n" + OPENED_LINK);
-
-        Assert.assertEquals(PRODUCT_LINK, ShareLinks.sanitize(fallbackLink, content));
-
-        Assert.assertEquals("Phone case\n" + PRODUCT_LINK, content.patch_getContent());
-    }
-
-    @Test
-    public void missingServerTextAndLinkStillGiveProductLink() {
-        FakeShareContent content = new FakeShareContent(OPENED_LINK, null);
-
-        Assert.assertEquals(PRODUCT_LINK, ShareLinks.sanitize(null, content));
-        Assert.assertEquals(PRODUCT_LINK, ShareLinks.sanitize("", content));
-
-        Assert.assertNull(content.patch_getContent());
-    }
-
-    @Test
-    public void storeShareKeepsServerLinkAndText() {
-        FakeShareContent content = new FakeShareContent("https://www.aliexpress.com/store/912345678",
-                "Store " + SHORT_LINK);
+    public void storeShareKeepsServerLinkAndTitle() {
+        FakeShareContent content = new FakeShareContent("https://www.aliexpress.com/store/912345678", TITLE);
 
         Assert.assertEquals(SHORT_LINK, ShareLinks.sanitize(SHORT_LINK, content));
 
-        Assert.assertEquals("Store " + SHORT_LINK, content.patch_getContent());
+        Assert.assertEquals(TITLE, content.title());
     }
 
     @Test
-    public void unappliedPatchKeepsServerLink() {
-        FakeShareContent content = new FakeShareContent(OPENED_LINK, SHORT_LINK);
+    public void unappliedPatchKeepsServerLinkTitleAndText() {
+        FakeShareContent content = new FakeShareContent(OPENED_LINK, TITLE);
 
         Assert.assertEquals(SHORT_LINK, ShareLinks.sanitizeIfEnabled(SHORT_LINK, content));
+        Assert.assertNull(ShareLinks.messageTextIfEnabled(content));
 
-        Assert.assertEquals(SHORT_LINK, content.patch_getContent());
+        Assert.assertEquals(TITLE, content.title());
     }
 
 }

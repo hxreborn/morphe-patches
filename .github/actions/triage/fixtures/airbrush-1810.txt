@@ -1,0 +1,69 @@
+### What happened
+
+Patching started and stopped with an error
+
+### Did this work before
+
+Yes, with an older patches release on the same app version
+
+### App and version
+
+Airbrush (another version, type it below)
+
+### Other version
+
+9.24.0
+
+### Patched with
+
+Morphe Manager
+
+### Manager, desktop or CLI version
+
+2.14.8-dev.8
+
+### APK source
+
+https://www.apkmirror.com/apk/pixocial-technology-singapore-pte-ltd/airbrush-easy-photo-editor/airbrush-face-photo-editor-8-24-0-release/airbrush-face-photo-editor-8-24-0-android-apk-download/
+
+### Architecture
+
+arm64-v8a
+
+### Bug description
+
+Happy New Year, bro! 🎄
+
+The patches are not being applied during the patching process, see the logs.
+
+
+
+### Error logs
+
+Приложение: Airbrush
+Пакет: com.magicv.airbrush
+Версия: 8.24.0
+Патчи: 3
+Сбойный патч: Disable tracking
+Источник: hxreborn's patches 1.119.0-dev.2
+Менеджер: 2.14.0-dev.8
+Патчер: 2.10.0-dev.4
+Библиотеки: удалены
+Android: 17 (API 37)
+Устройство: OnePlus CPH2649
+Память: 11.60 GB / 24.22 GB
+Хранилище: 510.73 GB / 1003.63 GB
+
+app.morphe.patcher.patch.PatchException: The patch "Disable tracking" depends on "SpoofSignaturePatch.spoofSignaturePatch", which raised an exception
+Caused by: app.morphe.patcher.patch.PatchException: The patch "SpoofSignaturePatch.spoofSignaturePatch" depends on "RequireEditorModelsPatch.requireEditorModelsPatch", which raised an exception
+Caused by: app.morphe.patcher.patch.PatchException: Airbrush file is incomplete: the photo editor models in assets/MTAiModel/ are missing. Use a file that includes the install_time_asset_pack split
+	at app.morphe.patches.airbrush.misc.models.RequireEditorModelsPatchKt.requireEditorModelsPatch$lambda$0$0(RequireEditorModelsPatch.kt:23)
+	at app.morphe.patcher.patch.ContextFreeBlock.invoke(Patch.kt:1014)
+	at app.morphe.patcher.patch.ContextFreeBlock.invoke(Patch.kt:1013)
+	at app.morphe.patcher.patch.Patch.execute(Patch.kt:168)
+	at app.morphe.patcher.patch.Patch.execute$morphe_patcher(Patch.kt:159)
+
+
+### Acknowledgements
+
+- [x] Nothing personal in my screenshots or logs.

@@ -171,11 +171,16 @@ internal val protonVpnConnectionExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/proton-vpn-connection.mpe")
 }
 
+internal val protonVpnSnapshotStatesExtensionPatch = patch {
+    extendWithLicensed("extensions/hxreborn/proton-vpn-snapshot-states.mpe")
+}
+
 internal val protonPauseVpnExtensionPatch = patch {
     dependsOn(
         protonSettingsExtensionPatch,
         protonVpnSettingsExtensionPatch,
         protonVpnConnectionExtensionPatch,
+        protonVpnSnapshotStatesExtensionPatch,
         sharedProxyHandlerExtensionPatch,
     )
     extendWithLicensed("extensions/hxreborn/proton-pause-vpn.mpe")
@@ -199,6 +204,17 @@ internal val protonVpnWifiConnectExtensionPatch = patch {
 internal val protonVpnReconnectExtensionPatch = patch {
     dependsOn(protonSettingsExtensionPatch, protonVpnSettingsExtensionPatch, protonVpnConnectionExtensionPatch)
     extendWithLicensed("extensions/hxreborn/proton-vpn-reconnect.mpe")
+}
+
+internal val protonVpnServerSortingExtensionPatch = patch {
+    dependsOn(
+        protonSettingsExtensionPatch,
+        protonVpnSettingsExtensionPatch,
+        protonVpnConnectionExtensionPatch,
+        protonVpnSnapshotStatesExtensionPatch,
+        sharedProxyHandlerExtensionPatch,
+    )
+    extendWithLicensed("extensions/hxreborn/proton-vpn-server-sorting.mpe")
 }
 
 internal val protonVpnPromptsExtensionPatch = patch {

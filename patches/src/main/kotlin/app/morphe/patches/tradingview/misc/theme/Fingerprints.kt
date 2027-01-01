@@ -9,6 +9,7 @@ package app.morphe.patches.tradingview.misc.theme
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import com.android.tools.smali.dexlib2.Opcode
 
 internal const val DESIGN_COLORS_CLASS =
@@ -32,8 +33,19 @@ internal object ApplicationOnCreateFingerprint : Fingerprint(
 )
 
 internal object DesignPaletteFingerprint : Fingerprint(
-    definingClass = "Lcom/tradingview/lib/design/system/tokens/compose/values/ColorsKt;",
     name = "<clinit>",
+    returnType = "V",
+    filters = listOf(literal(0xFFF9F9F9L)),
+)
+
+internal object DesignFillColorsTextFingerprint : Fingerprint(
+    name = "toString",
+    strings = listOf("Fill(primaryAccent=", ", primaryNeutralExtraHeavy="),
+)
+
+internal object DesignContentColorsTextFingerprint : Fingerprint(
+    name = "toString",
+    strings = listOf("Content(primaryAccent=", ", primaryNeutralExtraHeavy="),
 )
 
 internal object LightDesignColorsFingerprint : Fingerprint(

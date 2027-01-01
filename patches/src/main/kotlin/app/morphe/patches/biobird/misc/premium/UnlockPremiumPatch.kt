@@ -34,7 +34,7 @@ internal val ACTIVE_SUBSCRIPTION_PROVIDER_PROLOGUE_MASK =
 
 internal val CURRENT_ENTITLEMENT_PROVIDER_PROLOGUE =
     (
-        "fd79bfa9fd030faaef6100d1501f40f9ff0110eb69030054403740f900cc4cf970" +
+        "fd79bfa9fd030faaef6100d1502740f9ff0110eb69030054403740f900cc4cf970" +
         "2340f91f00106b81000054625f4091427041f9f9ad0c94705f4091107641f9be0b" +
         "40f9fec100a9e00100f9642f40f9326aff9701f05ff8217c4cd3f00300aae00301" +
         "aae10310aa1edc3fd1be7a7ef8c0033fd6ef031daa"
@@ -48,18 +48,9 @@ internal val CURRENT_ENTITLEMENT_PROVIDER_PROLOGUE_MASK =
         "ffffffffffff03c0ffffffffffffffffffffffffff"
     ).hexToByteArray()
 
-internal const val STACK_LIMIT_LOAD_OFFSET = 12
+internal val PCB_ENTITLEMENT_LOAD = "606f409100fc41f9".hexToByteArray()
 
-internal class DartBuild(stackLimitLoad: String, pcbEntitlementLoad: String) {
-    val stackLimitLoad = stackLimitLoad.hexToByteArray()
-    val pcbEntitlementLoad = pcbEntitlementLoad.hexToByteArray()
-    val returnPcbEntitlement = this.pcbEntitlementLoad + "c0035fd6".hexToByteArray()
-}
-
-internal val DART_BUILDS = listOf(
-    DartBuild(stackLimitLoad = "501f40f9", pcbEntitlementLoad = "606b409100f444f9"),
-    DartBuild(stackLimitLoad = "502740f9", pcbEntitlementLoad = "606f409100fc41f9"),
-)
+internal val RETURN_PCB_ENTITLEMENT = PCB_ENTITLEMENT_LOAD + "c0035fd6".hexToByteArray()
 
 internal val ENTITLEMENT_FETCH_SEQUENCE =
     ("e10303aa6203409142a441f900000094a00358f801f041b821801c8ba28358f800000094" +
@@ -145,17 +136,16 @@ val unlockPremiumPatch = patch(
             throw PatchException("Could not find the active subscription provider in $DART_AOT_LIBRARY")
         }
 
-        val build = DART_BUILDS.firstOrNull { build ->
-            val prologue = CURRENT_ENTITLEMENT_PROVIDER_PROLOGUE.copyOf()
-            build.stackLimitLoad.copyInto(prologue, STACK_LIMIT_LOAD_OFFSET)
-            library.replaceMasked(
-                prologue,
+        if (!library.replaceMasked(
+                CURRENT_ENTITLEMENT_PROVIDER_PROLOGUE,
                 CURRENT_ENTITLEMENT_PROVIDER_PROLOGUE_MASK,
-                mapOf(0 to build.returnPcbEntitlement),
+                mapOf(0 to RETURN_PCB_ENTITLEMENT),
             )
-        } ?: throw PatchException("Could not find the current entitlement provider in $DART_AOT_LIBRARY")
+        ) {
+            throw PatchException("Could not find the current entitlement provider in $DART_AOT_LIBRARY")
+        }
 
-        val callReplacement = mapOf(FETCH_USER_ENTITLEMENT_CALL_OFFSET to build.pcbEntitlementLoad)
+        val callReplacement = mapOf(FETCH_USER_ENTITLEMENT_CALL_OFFSET to PCB_ENTITLEMENT_LOAD)
         if (!library.replaceMasked(ENTITLEMENT_FETCH_SEQUENCE, ENTITLEMENT_FETCH_SEQUENCE_MASK, callReplacement)) {
             throw PatchException("Could not find the fetchUserEntitlement call in $DART_AOT_LIBRARY")
         }

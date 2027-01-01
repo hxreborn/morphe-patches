@@ -23,7 +23,7 @@ private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/viber/setting
 internal fun markPatchApplied(methodName: String, patch: Patch) =
     addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, methodName, patch)
 
-internal fun MutableMethod.returnWhenEnabled(settingCall: String, result: String? = null) {
+internal fun MutableMethod.returnWhenEnabled(settingCall: String, result: String? = null, argument: String = "") {
     val returned = result ?: when (returnType) {
         "V" -> "return-void"
         "Ljava/lang/Boolean;" -> "sget-object t0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;\nreturn-object t0"
@@ -33,7 +33,7 @@ internal fun MutableMethod.returnWhenEnabled(settingCall: String, result: String
     addInstructions(
         0,
         """
-            invoke-static {}, $settingCall
+            invoke-static { $argument }, $settingCall
             move-result t0
             if-eqz t0, :original
             $returned

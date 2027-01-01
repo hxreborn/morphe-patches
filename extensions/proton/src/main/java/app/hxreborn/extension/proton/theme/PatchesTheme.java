@@ -115,6 +115,11 @@ public final class PatchesTheme {
         return resolveColorAttribute(context, backgroundSecondaryAttribute(), FALLBACK_BACKGROUND_SECONDARY);
     }
 
+    public static int dialogBackground(Context context) {
+        return compositeOver(compositeOver(backgroundSecondary(context), backgroundNorm(context)),
+                FALLBACK_BACKGROUND_NORM);
+    }
+
     public static int textNorm(Context context) {
         return resolveColorAttribute(context, textNormAttribute(), FALLBACK_TEXT_NORM);
     }

@@ -184,6 +184,7 @@
   <string name="hx_menu_search">搜尋設定</string>
   <string name="hx_menu_clear_search">清除搜尋</string>
   <string name="hx_menu_no_results">沒有符合「%1$s」的設定</string>
+  <string name="hx_menu_new">新</string>
   <string name="hx_menu_replaced_by">已由「%1$s」取代</string>
   <string name="hx_menu_changelog_summary">每個版本的說明</string>
   <string name="hx_menu_report_bug_summary">在 GitHub 上提交 issue</string>

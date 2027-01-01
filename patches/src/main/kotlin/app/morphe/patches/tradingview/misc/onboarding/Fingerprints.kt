@@ -14,3 +14,9 @@ internal object OnboardingAvailabilityFingerprint : Fingerprint(
     name = "needShowOnboarding",
     returnType = "Ljava/lang/Object;",
 )
+
+internal object StartupSignInRequiredFingerprint : Fingerprint(
+    definingClass = "/InAppScenariosInteractorImpl;",
+    name = "isSignInRequired",
+    returnType = "Ljava/lang/Object;",
+)

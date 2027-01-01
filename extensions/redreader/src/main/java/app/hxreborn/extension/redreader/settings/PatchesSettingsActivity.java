@@ -149,7 +149,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
 
     private void addFilterRow(LinearLayout card, FilterRow row) {
         RestartSetting setting = setting(row.field.key(), RestartPolicy.LIVE, () -> PatchSettings.value(row.field));
-        rows().pageRow(card, row.iconName, row.title, row.description, () -> editRules(row, setting));
+        rows().pageRow(card, setting.key(), row.iconName, row.title, row.description, () -> editRules(row, setting));
     }
 
     @Override

@@ -64,18 +64,18 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     @Override
-    protected LinearLayout createSwitchRow(LinearLayout card, int iconId, String title, String description,
+    protected LinearLayout createSwitchRow(LinearLayout card, String key, int iconId, String title, String description,
             boolean checked, SwitchChangeListener listener) {
-        LinearLayout row = super.createSwitchRow(card, iconId, title, description, checked, listener);
+        LinearLayout row = super.createSwitchRow(card, key, iconId, title, description, checked, listener);
         row.setContentDescription(null);
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
         return row;
     }
 
     @Override
-    public LinearLayout actionRow(LinearLayout card, String iconName, String title, String description,
+    public LinearLayout actionRow(LinearLayout card, String key, String iconName, String title, String description,
             Runnable action) {
-        LinearLayout row = super.actionRow(card, iconName, title, description, action);
+        LinearLayout row = super.actionRow(card, key, iconName, title, description, action);
         row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override
             @SuppressWarnings("NullableProblems")

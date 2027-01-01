@@ -30,7 +30,9 @@ val hideSearchSuggestionsPatch: Patch = patch(
         markFeaturePatched(EXTENSION_CLASS_DESCRIPTOR, hideSearchSuggestionsPatch)
         val constructor = ExploreSectionConstructorFingerprint.method
         val (displayType, sectionType) = constructor.parameterTypes.slice(5..6).map { classDefBy(it.toString()) }
-        if (displayType.sourceFile != "ExploreSectionDisplayType.kt" || sectionType.sourceFile != "ExploreSectionType.kt") {
+        if (displayType.fields.none { it.name == "TWO_ROW_TOPIC_CAROUSEL" } ||
+            sectionType.fields.none { it.name == "SUGGESTED_CAMPAIGNS" }
+        ) {
             throw PatchException("Explore section constructor parameters are not the display type and section type")
         }
         constructor.addInstructions(

@@ -135,6 +135,13 @@ internal object SmartRecapPreferenceFingerprint : Fingerprint(
     filters = preferenceFilters("smart_recap_is_enabled"),
 )
 
+internal object AiFeatureFlagFingerprint : Fingerprint(
+    isStatic = false,
+    returnType = "Z",
+    parameters = listOf("Ljava/lang/String;"),
+    filters = listOf(string("core_ai_chatgptintegration")),
+)
+
 internal object AiFeaturesBannerPreferenceFingerprint : Fingerprint(
     filters = sharedKeyPreferenceFilters("general_ai_features_banner_dismissed_key"),
 )

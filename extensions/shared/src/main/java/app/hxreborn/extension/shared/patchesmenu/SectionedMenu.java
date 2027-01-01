@@ -21,6 +21,7 @@
 package app.hxreborn.extension.shared.patchesmenu;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import android.view.View;
@@ -60,6 +61,8 @@ final class SectionedMenu {
 
     private final View searchEntry;
 
+    private final NewSettings newSettings;
+
     private SearchField searchField;
 
     private int scrollBeforeSearch;
@@ -69,7 +72,7 @@ final class SectionedMenu {
     private View openPage;
 
     SectionedMenu(PatchesMenuScreen menu, MenuPages pages, List<MenuSection> sections, Runnable reset,
-            LargeTopAppBar appBar, ScrollView scroll) {
+            LargeTopAppBar appBar, ScrollView scroll, NewSettings newSettings) {
         this.menu = menu;
         this.pages = pages;
         this.style = menu.style();
@@ -82,6 +85,21 @@ final class SectionedMenu {
         this.indexCard = this.rows.card();
         this.results = new SearchResults(menu, pages, sections, reset);
         this.searchEntry = SearchField.entry(menu.activity(), this.style, this::openSearch);
+        this.newSettings = newSettings;
+        recordSettings();
+    }
+
+    private void recordSettings() {
+        List<String> settings = new ArrayList<>();
+        List<String> onFirstList = new ArrayList<>();
+        for (MenuSection section : this.sections) {
+            settings.addAll(section.keys());
+            if (section.onlyRow() != null) {
+                onFirstList.addAll(section.shownKeys());
+            }
+        }
+        this.newSettings.record(settings, System.currentTimeMillis());
+        this.newSettings.markSeen(onFirstList);
     }
 
     static boolean isUseful(List<MenuSection> sections) {
@@ -158,11 +176,19 @@ final class SectionedMenu {
                 MenuSection.detach(section.onlyRow());
                 this.rows.addRow(this.indexCard, section.onlyRow());
             } else {
-                this.rows.pageRow(this.indexCard, section.iconName, section.title, section.summary,
+                this.rows.pageRow(this.indexCard, section.title, section.iconName, section.title, section.summary,
                         () -> open(section));
             }
         }
         this.index.setVisibility(View.VISIBLE);
+        showNewSections();
+    }
+
+    private void showNewSections() {
+        for (int index = 0; index < this.sections.size(); index++) {
+            RowLabels.of(this.indexCard.getChildAt(index))
+                .showNew(!Collections.disjoint(this.newSettings.unopened(), this.sections.get(index).shownKeys()));
+        }
     }
 
     private void returnRowsToSections() {
@@ -176,11 +202,14 @@ final class SectionedMenu {
     }
 
     private void open(MenuSection section) {
+        this.newSettings.open(section.shownKeys());
         this.menu.openPage(createPage(section));
+        showNewSections();
     }
 
     private View createPage(MenuSection section) {
         LinearLayout content = MenuLayout.createColumn(this.menu.activity());
+        section.showNew(this.newSettings.opened());
         MenuSection.detach(section.card);
         content.addView(section.card);
         this.openSection = section;
@@ -206,6 +235,9 @@ final class SectionedMenu {
         this.searchEntry.setVisibility(View.GONE);
         this.scroll.scrollTo(0, 0);
         returnRowsToSections();
+        for (MenuSection section : this.sections) {
+            section.showNew(this.newSettings.unopened());
+        }
         this.results.index();
         showQuery(query);
     }

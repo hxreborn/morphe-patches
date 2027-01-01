@@ -29,9 +29,9 @@ import hx.util.Logs;
 
 public final class Laboratory {
 
-    private static final String MMKV_CLASS = "com.tencent.mmkv.MMKV";
+    public static final String MMKV_APP_ID = "kv_app";
 
-    private static final String MMKV_APP_ID = "kv_app";
+    private static final String MMKV_CLASS = "com.tencent.mmkv.MMKV";
 
     private static final String PASSWORD_TIME_KEY = "lab_enter_password_time";
 

@@ -22,3 +22,10 @@ internal object ConsentSdkAvailabilityFingerprint : Fingerprint(
     name = "hasCmpSDK",
     returnType = "Z",
 )
+
+internal object AdSdkStartFingerprint : Fingerprint(
+    definingClass = "Lcom/proxy/ad/adsdk/AdSDK;",
+    name = "start",
+    parameters = listOf("Landroid/app/Application;", "Lcom/proxy/ad/adsdk/InitParam;", "L"),
+    returnType = "Z",
+)

@@ -7,6 +7,7 @@
  */
 package app.morphe.patches.tradingview.misc.signin
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
@@ -24,6 +25,18 @@ val fixGoogleSignInPatch: Patch = patch(
 
     execute {
         markPatchApplied("fixGoogleSignIn", fixGoogleSignInPatch)
-        GoogleSignInEnabledFingerprint.method.returnEarly(false)
+        GoogleSignInEnabledFingerprint.method.apply {
+            if (returnType == "Z") {
+                returnEarly(false)
+            } else {
+                addInstructions(
+                    0,
+                    """
+                        sget-object t0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+                        return-object t0
+                    """,
+                )
+            }
+        }
     }
 }

@@ -24,7 +24,7 @@ val deliverRemindersOnTimePatch = patch(
     name = "Deliver reminders on time",
     description = "Shows event and task reminders at the set minute, even in deep sleep.",
 ) {
-    compatibleWith(AppCompatibilities.ACALENDAR)
+    compatibleWith(AppCompatibilities.ACALENDAR_INEXACT_REMINDERS)
 
     execute {
         val scheduleExactAlarm = addScheduleExactAlarm()

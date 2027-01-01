@@ -22,71 +22,61 @@ package app.hxreborn.extension.castle.device;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertNull;
 
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
 
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 28, manifest = Config.NONE)
 public final class DeviceGuidTest {
 
-    @Test
-    public void createsA36CharacterHexGuid() {
-        // when
-        String guid = DeviceGuid.newGuid();
+    private static final String RESPONSE_WITHOUT_ADDRESS = "Response{}";
 
-        // then
-        assertTrue(guid.matches("[0-9a-f]{36}"));
+    private SharedPreferences store;
+
+    @Before
+    public void openStore() {
+        store = RuntimeEnvironment.getApplication().getSharedPreferences("PhoneDataConfig", Context.MODE_PRIVATE);
+    }
+
+    @After
+    public void clearStore() {
+        store.edit().clear().commit();
     }
 
     @Test
-    public void createsADifferentGuidEachTime() {
-        // when
-        String first = DeviceGuid.newGuid();
-        String second = DeviceGuid.newGuid();
-
-        // then
-        assertNotEquals(first, second);
+    public void keepsTheHostGuidWhileNoneIsRegistered() {
+        assertNull(DeviceGuid.registeredGuid(store));
     }
 
     @Test
-    public void asksNoRetryWhenTheResponseIsNotBlacklisted() {
-        // given
+    public void usesTheRegisteredGuid() {
+        store.edit().putString("hx_registered_device_guid", "registered-guid").commit();
+
+        assertEquals("registered-guid", DeviceGuid.registeredGuid(store));
+    }
+
+    @Test
+    public void doesNotRetryAnUnflaggedResponse() {
         DeviceGuid.observeResponse("{\"inBlacklist\":false}");
 
-        // when
-        boolean retry = DeviceGuid.shouldRetry();
-
-        // then
-        assertFalse(retry);
+        assertFalse(DeviceGuid.shouldRetry(RESPONSE_WITHOUT_ADDRESS, "1", ""));
     }
 
     @Test
-    public void asksOneRetryWithANewGuidWhenTheResponseIsBlacklisted() {
-        // given
+    public void doesNotRetryWhenRegistrationFails() {
         DeviceGuid.observeResponse("{\"inBlacklist\":true}");
 
-        // when
-        boolean retry = DeviceGuid.shouldRetry();
-
-        // then
-        assertTrue(retry);
-        assertTrue(DeviceGuid.switchedGuid().matches("[0-9a-f]{36}"));
-        assertFalse(DeviceGuid.shouldRetry());
-    }
-
-    @Test
-    public void keepsTheGuidWhenTheRetryIsBlacklistedAgain() {
-        // given
-        DeviceGuid.observeResponse("{\"inBlacklist\":true}");
-        DeviceGuid.shouldRetry();
-        String switched = DeviceGuid.switchedGuid();
-
-        // when
-        DeviceGuid.observeResponse("{\"inBlacklist\":true}");
-
-        // then
-        assertFalse(DeviceGuid.shouldRetry());
-        assertEquals(switched, DeviceGuid.switchedGuid());
+        assertFalse(DeviceGuid.shouldRetry(RESPONSE_WITHOUT_ADDRESS, "1", ""));
     }
 
 }

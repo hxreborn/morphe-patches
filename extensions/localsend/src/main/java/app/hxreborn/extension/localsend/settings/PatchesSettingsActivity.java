@@ -118,14 +118,16 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private void addNetworkAddressesRow(LinearLayout card) {
-        rows().pageRow(card, "hx_localsend_ic_network", text("hx_localsend_menu_network", "Show all network addresses"),
+        rows().pageRow(card, AppliedPatches.NETWORK_ADDRESSES, "hx_localsend_ic_network",
+                text("hx_localsend_menu_network", "Show all network addresses"),
                 text("hx_localsend_menu_network_description",
                         "Shows this device's addresses with their port and network names"),
                 () -> startActivity(new Intent().setClassName(this, NETWORK_ACTIVITY)));
     }
 
     private void addHotspotRow(LinearLayout card) {
-        rows().pageRow(card, "hx_localsend_ic_hotspot", text("hx_localsend_menu_hotspot", "Share over hotspot"),
+        rows().pageRow(card, AppliedPatches.HOTSPOT_QR, "hx_localsend_ic_hotspot",
+                text("hx_localsend_menu_hotspot", "Share over hotspot"),
                 text("hx_localsend_menu_hotspot_description",
                         "Starts a hotspot and shows a code the other device scans to join"),
                 () -> startActivity(new Intent().setClassName(this, HOTSPOT_ACTIVITY)));

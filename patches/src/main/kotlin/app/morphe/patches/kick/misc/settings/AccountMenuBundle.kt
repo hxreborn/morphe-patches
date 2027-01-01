@@ -7,9 +7,8 @@
  */
 package app.morphe.patches.kick.misc.settings
 
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.shared.misc.arm64.MaskedPattern
-import app.morphe.patches.shared.readInt
+import app.morphe.patches.shared.misc.hermes.HermesStringTable
 import app.morphe.patches.shared.writeInt
 import app.morphe.util.byteArrayOf
 
@@ -17,13 +16,6 @@ internal const val PATCHES_ROW_TITLE = "hxreborn patches"
 internal const val PATCHES_ROW_LINK = "hx://menu"
 internal const val STAFF_ROW_TEST_ID = "Account-Menu-Dev-Settings"
 internal const val STAFF_ROW_LINK = "/dev-settings"
-
-private const val HEADER_LENGTH = 128
-private const val FUNCTION_COUNT_OFFSET = 40
-private const val FUNCTION_HEADER_LENGTH = 12
-private const val OVERFLOW_ENTRY_LENGTH = 8
-private const val STRING_LENGTH_SHIFT = 24
-private const val STRING_OFFSET_MASK = 0x7FFFFF
 
 private val supportRowsAndStaffRow = MaskedPattern(
     "Account support rows and staff row",
@@ -49,35 +41,6 @@ private const val STAFF_ROW_LABEL_OFFSET = 156
 private val showForEveryone = byteArrayOf("10 0C 0C")
 private val loadLongStringIntoLabel = byteArrayOf("91 19")
 private val setLabelAndSkipAnalytics = byteArrayOf("52 13 19 02 10 19 19 10 19 19 10 19 19 52 13 19 02")
-
-private class HermesStringTable(private val bundle: ByteArray) {
-    private val counts = List(5) { bundle.readInt(FUNCTION_COUNT_OFFSET + it * Int.SIZE_BYTES) }
-    private val entries = counts.let { (functions, kinds, identifiers) ->
-        HEADER_LENGTH + functions * FUNCTION_HEADER_LENGTH + (kinds + identifiers) * Int.SIZE_BYTES
-    }
-    private val storage = counts.let { (_, _, _, strings, overflows) ->
-        entries + strings * Int.SIZE_BYTES + overflows * OVERFLOW_ENTRY_LENGTH
-    }
-
-    fun idOf(value: String): Int {
-        val bytes = value.toByteArray(Charsets.US_ASCII)
-        return (0 until counts[3]).singleOrNull { id ->
-            val entry = bundle.readInt(entries + id * Int.SIZE_BYTES)
-            val start = storage + entry.storageOffset()
-            entry ushr STRING_LENGTH_SHIFT == bytes.size && entry and 1 == 0 &&
-                bytes.indices.all { bundle[start + it] == bytes[it] }
-        } ?: throw PatchException("Expected one \"$value\" in the JavaScript bundle")
-    }
-
-    fun storageOffsetOf(id: Int) = bundle.readInt(entries + id * Int.SIZE_BYTES).storageOffset()
-
-    fun store(id: Int, storageOffset: Int, value: String) {
-        value.toByteArray(Charsets.US_ASCII).copyInto(bundle, storage + storageOffset)
-        bundle.writeInt(entries + id * Int.SIZE_BYTES, (value.length shl STRING_LENGTH_SHIFT) or (storageOffset shl 1))
-    }
-
-    private fun Int.storageOffset() = this ushr 1 and STRING_OFFSET_MASK
-}
 
 internal fun addPatchesRow(bundle: ByteArray) {
     val rows = supportRowsAndStaffRow.singleIn(bundle)

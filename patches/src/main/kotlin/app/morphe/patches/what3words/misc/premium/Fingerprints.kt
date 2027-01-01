@@ -8,10 +8,9 @@
 package app.morphe.patches.what3words.misc.premium
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.methodCall
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.string
-
-private const val MUTABLE_STATE_FLOW = "Lkotlinx/coroutines/flow/MutableStateFlow;"
+import com.android.tools.smali.dexlib2.Opcode
 
 internal object SubscriptionRepositoryFingerprint : Fingerprint(
     filters = listOf(string("Fetch subscription error")),
@@ -23,7 +22,7 @@ internal object UpdatePlanInfoFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L"),
     filters = listOf(
-        string("planInfo"),
-        methodCall(definingClass = MUTABLE_STATE_FLOW, name = "compareAndSet"),
+        fieldAccess(opcode = Opcode.SGET_OBJECT, name = "FREE"),
+        fieldAccess(opcode = Opcode.SGET_OBJECT, name = "PRO_ANNUAL"),
     ),
 )

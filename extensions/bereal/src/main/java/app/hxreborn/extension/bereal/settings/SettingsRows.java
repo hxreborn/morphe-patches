@@ -74,9 +74,9 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
         return false;
     }
 
-    void alwaysOnRow(LinearLayout card, String iconName, String title, String description) {
+    void alwaysOnRow(LinearLayout card, String key, String iconName, String title, String description) {
         patchStates().report(title, true);
-        final LinearLayout row = patchRow(card, iconName, title, description);
+        final LinearLayout row = patchRow(card, key, iconName, title, description);
         final HostToggle toggle = displayToggle(true);
         toggle.setEnabled(false);
         final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,

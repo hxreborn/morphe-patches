@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.p0Register
 import app.morphe.patches.netanalyzer.shared.addAppliedPatch
 import app.morphe.patches.netanalyzer.shared.LAN_SCAN_MENU
 import app.morphe.patches.netanalyzer.shared.TOOLS_PING_MENU
@@ -36,7 +37,6 @@ import app.morphe.patches.shared.misc.smali.toJavaClassName
 import app.morphe.util.findMutableMethodOf
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val TOOLS_TRACEROUTE_MENU = "ToolsTracerouteMenu"
 private const val TOOLS_PORTSCAN_MENU = "ToolsPortscanMenu"
@@ -174,7 +174,7 @@ private fun observeWhoisResults() {
         whoisResult.definingClass.toJavaClassName(), whoisResult.name, rdapResult.definingClass.toJavaClassName(), rdapResult.name,
         address, useRdap,
     ).joinToString(REGISTRATION_SEPARATOR)
-    val firstParameter = method.implementation!!.registerCount - MethodUtil.getParameterRegisterCount(method)
+    val firstParameter = method.p0Register
     method.addInstructions(
         0,
         """

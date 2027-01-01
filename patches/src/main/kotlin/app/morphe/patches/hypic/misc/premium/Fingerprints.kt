@@ -8,8 +8,11 @@
 package app.morphe.patches.hypic.misc.premium
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -32,6 +35,16 @@ internal object SubscriptionsEnabledFingerprint : Fingerprint(
     returnType = "Z",
     parameters = emptyList(),
     strings = listOf("subscribeEnable, getFunctionConfig:"),
+)
+
+internal object ProFeatureCheckFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_STATIC, parameters = emptyList(), returnType = "Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_NEZ, location = MatchAfterImmediately()),
+        string("can not see subscribe entrance, success", location = MatchAfterImmediately()),
+    ),
 )
 
 internal object VipStateUpdateFingerprint : Fingerprint(

@@ -26,6 +26,7 @@ import java.util.Map;
 
 import android.view.View;
 
+import app.hxreborn.extension.proton.accent.AccentColor;
 import app.hxreborn.extension.proton.settings.AppSettings;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.SettingsScreen;
@@ -51,6 +52,11 @@ public final class AuthenticatorSettings implements AppSettings {
                     "Hides the promotion card at the top of Settings", SettingsSections.PASS_BANNER,
                     RestartPolicy.REQUIRED));
         }
+    }
+
+    @Override
+    public int darkButtonColor() {
+        return AccentColor.STOCK_LIGHT_ACCENT;
     }
 
     @Override

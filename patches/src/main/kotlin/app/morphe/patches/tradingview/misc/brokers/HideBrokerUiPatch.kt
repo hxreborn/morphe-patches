@@ -11,11 +11,13 @@ package app.morphe.patches.tradingview.misc.brokers
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.addMethod
+import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.patches.tradingview.misc.settings.isSwitchOn
 import app.morphe.patches.tradingview.misc.settings.markPatchApplied
 import app.morphe.patches.tradingview.misc.settings.patchesSettingsPatch
@@ -23,6 +25,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val HIDE_BROKER_UI_KEY = "hide_broker_ui"
+private const val CHART_MENU_CLASS = "Lapp/hxreborn/extension/tradingview/brokers/ChartMenu;"
 
 private fun MutableMethod.returnWhenBrokerUiHidden(result: String) {
     addInstructions(
@@ -47,12 +50,17 @@ val hideBrokerUiPatch: Patch = patch(
 
     execute {
         markPatchApplied("hideBrokerUi", hideBrokerUiPatch)
-        BrokersListModeFingerprint.method.returnWhenBrokerUiHidden(
-            """
-                sget-object t0, $BROKERS_LIST_MODE->Disabled:$BROKERS_LIST_MODE
-                return-object t0
-            """,
-        )
+        val listMode = BrokersListModeFingerprint.methodOrNull
+        if (listMode != null) {
+            listMode.returnWhenBrokerUiHidden(
+                """
+                    sget-object t0, $BROKERS_LIST_MODE->Disabled:$BROKERS_LIST_MODE
+                    return-object t0
+                """,
+            )
+        } else {
+            BrokersListOpenFingerprint.method.returnWhenBrokerUiHidden("return-void")
+        }
 
         MarketBrokersBlockFingerprint.method.returnWhenBrokerUiHidden(
             """
@@ -100,6 +108,27 @@ val hideBrokerUiPatch: Patch = patch(
         }
 
         SymbolTradeButtonFingerprint.method.returnWhenBrokerUiHidden("return-void")
+
+        mutableClassDefBy(CHART_MENU_CLASS).replaceStub(
+            "isOrder",
+            2,
+            """
+                instance-of v0, p0, $CHART_MENU_BUTTON
+                if-eqz v0, :other
+                check-cast p0, $CHART_MENU_BUTTON
+                invoke-static { p0 }, ${ChartMenuOrderRowFingerprint.method}
+                move-result v0
+                :other
+                return v0
+            """,
+        )
+        ChartMenuStateFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p1 }, $CHART_MENU_CLASS->withoutOrders(Ljava/util/List;)Ljava/util/List;
+                move-result-object p1
+            """,
+        )
 
         ChartPanelButtonVisibleFingerprint.method.returnWhenBrokerUiHidden(
             """

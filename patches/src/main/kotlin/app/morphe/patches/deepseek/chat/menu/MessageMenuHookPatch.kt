@@ -17,7 +17,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.numberOfParameterRegisters
+import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -236,7 +236,7 @@ private fun appendRowsBefore(builder: Fingerprint, entry: String, messageType: S
     if (messageIndex < 0 || sessionIndex < 0) {
         throw PatchException("${descriptor(method)} takes no message or session parameter")
     }
-    val firstParameterRegister = checkNotNull(method.implementation).registerCount - method.numberOfParameterRegisters
+    val firstParameterRegister = method.p0Register
     listOf(messageIndex, sessionIndex).forEach { index ->
         val register = firstParameterRegister + method.parameterPosition(index)
         if (writesRegister(method, register)) {

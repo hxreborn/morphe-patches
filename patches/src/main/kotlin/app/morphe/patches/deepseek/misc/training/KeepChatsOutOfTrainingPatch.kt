@@ -15,7 +15,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.numberOfParameterRegisters
+import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
@@ -39,7 +39,7 @@ private const val BOOLEAN = "Ljava/lang/Boolean;"
 private const val CALLBACK_PARAMETER_INDEX = 1
 
 private fun registerName(method: MutableMethod, register: Int): String {
-    val firstParameter = checkNotNull(method.implementation).registerCount - method.numberOfParameterRegisters
+    val firstParameter = method.p0Register
     return if (register >= firstParameter) "p${register - firstParameter}" else "v$register"
 }
 

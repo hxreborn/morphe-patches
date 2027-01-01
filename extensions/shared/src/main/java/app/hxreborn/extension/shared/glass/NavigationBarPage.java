@@ -57,6 +57,8 @@ public final class NavigationBarPage {
 
     public static final String TITLE = "Navigation bar";
 
+    public static final String PAGE_KEY = "navigation_bar_page";
+
     public static final String SUMMARY = "Glass, labels and size";
 
     public static final String STYLES_SUMMARY = "Style, labels and size";
@@ -70,6 +72,8 @@ public final class NavigationBarPage {
     private static final String CANCEL = "Cancel";
 
     private static final String GLASS_GROUP = "Glass";
+
+    private static final String PRESET_KEY = "navigation_bar_preset";
 
     private static final String PRESET_TITLE = "Preset";
 
@@ -168,7 +172,8 @@ public final class NavigationBarPage {
         Context context = menu.activity();
         register(menu, context, glassSettings);
         View row = menu.rows()
-            .searchablePageRow(card, iconName, NavigationBarText.text(context, "title", TITLE), summary(context), open);
+            .searchablePageRow(card, PAGE_KEY, iconName, NavigationBarText.text(context, "title", TITLE),
+                    summary(context), open);
         menu.rows().requires(row, floatingBarSwitch);
     }
 
@@ -225,7 +230,7 @@ public final class NavigationBarPage {
         addGlassGroup(barStyle);
         RestartSetting labels = setting(LabelsSetting.key(), () -> LabelsSetting.isShown(this.context));
         LinearLayout labelsGroup = this.rows.card();
-        this.rows.switchRow(labelsGroup, LabelsSetting.iconName(), text("labels_title", LABELS_TITLE),
+        this.rows.switchRow(labelsGroup, labels.key(), LabelsSetting.iconName(), text("labels_title", LABELS_TITLE),
                 text("labels_description", LABELS_DESCRIPTION), LabelsSetting.isShown(this.context),
                 savingThenNotifying((shown) -> LabelsSetting.setShown(this.context, shown), labels));
         this.settingsColumn.addView(this.rows.sectionHeader(text("group_labels", LABELS_GROUP)));
@@ -251,8 +256,9 @@ public final class NavigationBarPage {
     }
 
     private void addPresetRow(LinearLayout group) {
-        this.presetValue = this.rows.valueActionRow(group, FloatingBarSetting.iconPrefix() + PRESET_ICON_SUFFIX,
-                text("preset", PRESET_TITLE), text("preset_description", PRESET_DESCRIPTION), this::choosePreset);
+        this.presetValue = this.rows.valueActionRow(group, PRESET_KEY,
+                FloatingBarSetting.iconPrefix() + PRESET_ICON_SUFFIX, text("preset", PRESET_TITLE),
+                text("preset_description", PRESET_DESCRIPTION), this::choosePreset);
         showPreset();
     }
 
@@ -386,13 +392,14 @@ public final class NavigationBarPage {
                 continue;
             }
             if (!selection.isSupported()) {
-                this.rows.unsupportedSwitchRow(group, selection.iconName(), selection.title(this.context),
-                        selection.description(this.context));
+                this.rows.unsupportedSwitchRow(group, selection.key(), selection.iconName(),
+                        selection.title(this.context), selection.description(this.context));
                 continue;
             }
             RestartSetting restart = setting(selection.key(), () -> selection.isEnabled(this.context));
-            LinearLayout row = this.rows.switchRow(group, selection.iconName(), selection.title(this.context),
-                    selection.description(this.context), selection.isEnabled(this.context),
+            LinearLayout row = this.rows.switchRow(group, restart.key(), selection.iconName(),
+                    selection.title(this.context), selection.description(this.context),
+                    selection.isEnabled(this.context),
                     savingThenNotifying((enabled) -> saveSelection(selection, enabled), restart));
             if (selection.requiredSetting() != null) {
                 this.dependentRows.put(selection, row);

@@ -47,7 +47,7 @@ public final class GreetingRow {
         RestartSetting setting = menu.setting(PatchSettings.CUSTOM_GREETING, RestartPolicy.LIVE, CustomGreeting::saved);
         String title = MenuStrings.patchName(activity, name);
         TextView value = menu.rows()
-            .valueActionRow(card, ICON, title,
+            .valueActionRow(card, setting.key(), ICON, title,
                     MenuStrings.patchDescription(activity, name,
                             AppliedPatches.description(AppliedPatches.CUSTOM_GREETING)),
                     () -> new GreetingDialog(activity, menu.style()).show(title, () -> {

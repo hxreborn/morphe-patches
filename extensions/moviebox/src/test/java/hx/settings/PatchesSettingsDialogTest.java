@@ -27,6 +27,7 @@ import java.util.Set;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.graphics.Color;
 import hx.testing.ViewTexts;
 import org.assertj.core.api.Assertions;
 import org.junit.Test;
@@ -48,7 +49,7 @@ public final class PatchesSettingsDialogTest {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
 
         // when
-        new PatchesSettingsDialog(activity).show();
+        new PatchesSettingsDialog(activity, Color.BLACK).show();
         Dialog dialog = ShadowDialog.getLatestDialog();
         List<String> texts = ViewTexts.texts(dialog.getWindow().getDecorView());
 

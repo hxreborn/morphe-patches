@@ -10,6 +10,7 @@ package app.morphe.patches.aliexpress.misc.clone
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.decode
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.replaceStrings
@@ -33,9 +34,8 @@ import org.w3c.dom.Element
 
 private const val FACEBOOK_PROVIDER_PREFIX = "com.facebook.app.FacebookContentProvider"
 
-private val PACKAGE_BOUND_XML_FILES = listOf(
-    "res/xml/shortcuts.xml",
-    "res/xml-v22/shortcuts.xml",
+private val PACKAGE_BOUND_XML_FILES = arrayOf(
+    "res/xml*/shortcuts.xml",
     "res/xml/orderlist_searchable.xml",
 )
 
@@ -99,7 +99,7 @@ val cloneAppPatch: Patch = patch(
 
                 resourceXml("res/values/strings.xml").use { it.renameCloneStringResources(clone, stringReferences, renames) }
 
-                PACKAGE_BOUND_XML_FILES.forEach { path ->
+                decode(*PACKAGE_BOUND_XML_FILES).forEach { path ->
                     document(path).use { it.renameCloneAttributes(renames) }
                 }
             }

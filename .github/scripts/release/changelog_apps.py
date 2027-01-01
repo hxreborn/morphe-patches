@@ -17,6 +17,7 @@ APP_GROUP = re.compile(r"^    val (\w+)_APPS = arrayOf\((.+?)\)", re.MULTILINE |
 ENTRY = re.compile(
     r"^\* (?:\*\*(?P<scope>.+?):\*\* )?(?P<text>.+?)(?P<link> \(\[[0-9a-f]+\]\(\S*/commit/(?P<commit>[0-9a-f]+)\)\).*)?$")
 SUBJECT = re.compile(r"^(?P<kind>feat|fix|perf|bump)(?:\((?P<scope>.+?)\))?!?: (?P<text>.+)$")
+PATCHER_UPDATE = re.compile(r"update to Patcher \d+(\.\d+)+")
 ADDED_PATCH = re.compile(r"add `?(.+?)`? patch")
 SEPARATOR = " - "
 MENU = "Patches menu"
@@ -152,11 +153,15 @@ class Apps:
         return f"**{SHARED}{SEPARATOR}{shared_patch}:** {text}" if shared_patch in self.shared_patches else None
 
 
+def updates_patcher(entry):
+    return not entry["scope"] and PATCHER_UPDATE.fullmatch(entry["text"])
+
+
 def notes_with_apps(notes, apps):
     lines, unclear = [], []
     for line in notes.split("\n"):
         entry = ENTRY.match(line)
-        if entry:
+        if entry and not updates_patcher(entry):
             (app, patch), text, link = apps.split(entry["scope"] or ""), entry["text"], entry["link"] or ""
             named = apps.entry_with_apps(app, patch, text, entry["commit"])
             if not named or apps.undecided_apps(app, patch, text):
@@ -194,7 +199,7 @@ def unclear_commits(revisions):
     for row in git("log", "--no-merges", "--format=%H %s", *revisions).splitlines():
         commit, _, subject = row.partition(" ")
         entry = SUBJECT.match(subject)
-        if not entry:
+        if not entry or updates_patcher(entry):
             continue
         (app, patch), text = apps.split(entry["scope"] or ""), entry["text"]
         if several := apps.undecided_apps(app, patch, text):

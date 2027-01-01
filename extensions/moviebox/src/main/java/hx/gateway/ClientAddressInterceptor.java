@@ -69,6 +69,8 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
 
     static final long FULL_LENGTH_RETRY_BUDGET_MS = 5000L;
 
+    static final long COUNTRY_HOST_RETRY_BUDGET_MS = 5000L;
+
     static final long RETRY_TIMEOUT_MS = 2500L;
 
     private static final String VIEWER_ADDRESS_DOMAIN = ".aoneroom.com";
@@ -102,6 +104,8 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
     private volatile boolean deviceAddressBlocked;
 
     private volatile long countryRequestsPausedUntilMs;
+
+    private volatile String answeringCountryHost;
 
     public ClientAddressInterceptor(boolean premiumUnlocked, ChosenCountry chosenCountry, EpisodeLengths lengths) {
         this(premiumUnlocked, chosenCountry, lengths, System::currentTimeMillis);
@@ -299,7 +303,7 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
 
     private Object acceptedCountryResponseOrNull(Object chain, Object request, String country, String path)
             throws ReflectiveOperationException {
-        Object response = proceed(chain, withCountryAddress(request, country));
+        Object response = proceedOnAnsweringHost(chain, withCountryAddress(request, country), path);
         int code = (Integer) Reflect.call(response, "code");
         if (!isRefusal(code)) {
             return response;
@@ -313,6 +317,50 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         }
         Reflect.call(response, "close");
         return null;
+    }
+
+    private Object proceedOnAnsweringHost(Object chain, Object request, String path)
+            throws ReflectiveOperationException {
+        try {
+            return proceed(chain, request);
+        } catch (InvocationTargetException ex) {
+            rethrowUnlessIoFailure(ex);
+            if (!isSafeMethod(request)) {
+                throw ex;
+            }
+            return retryOnOtherHosts(chain, request, path, ex);
+        }
+    }
+
+    private Object retryOnOtherHosts(Object chain, Object request, String path, InvocationTargetException failure)
+            throws ReflectiveOperationException {
+        InvocationTargetException lastFailure = failure;
+        String unansweredHost = urlOf(request).getHost();
+        long deadlineMs = this.clock.nowMillis() + COUNTRY_HOST_RETRY_BUDGET_MS;
+        for (String host : CloudFrontPlayInfoClient.API_HOSTS) {
+            if (host.equals(unansweredHost)) {
+                continue;
+            }
+            long remainingMs = deadlineMs - this.clock.nowMillis();
+            if (remainingMs <= 0 || isCanceled(chain)) {
+                break;
+            }
+            Log.w(Logs.TAG, path + " got no answer, keeping the country on another host, " + host);
+            Object limitedChain = withTimeouts(chain, (int) Math.min(remainingMs, RETRY_TIMEOUT_MS));
+            try {
+                Object response = proceed(limitedChain, withHost(request, host));
+                this.answeringCountryHost = host;
+                return response;
+            } catch (InvocationTargetException ex) {
+                rethrowUnlessIoFailure(ex);
+                lastFailure = ex;
+            }
+        }
+        throw lastFailure;
+    }
+
+    private static boolean isCanceled(Object chain) throws ReflectiveOperationException {
+        return (Boolean) Reflect.call(Reflect.call(chain, "call"), "isCanceled");
     }
 
     private Object proceedWithDeviceAddress(Object chain, Object request, String path)
@@ -397,11 +445,13 @@ public final class ClientAddressInterceptor extends ChainInterceptor {
         return Reflect.call(builder, "build");
     }
 
-    private static Object withCountryAddress(Object request, String country) throws ReflectiveOperationException {
+    private Object withCountryAddress(Object request, String country) throws ReflectiveOperationException {
         Object builder = Reflect.call(request, "newBuilder");
         setHeader(builder, FORWARDED_FOR_HEADER, CountryAddresses.addressIn(country));
         setHeader(builder, VIEWER_ADDRESS_HEADER, CountryAddresses.viewerAddressIn(country));
-        return withViewerAddressHost(Reflect.call(builder, "build"));
+        Object located = Reflect.call(builder, "build");
+        String host = this.answeringCountryHost;
+        return (host != null) ? withHost(located, host) : withViewerAddressHost(located);
     }
 
     private static Object withViewerAddressHost(Object request) throws ReflectiveOperationException {

@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.patch
 
 
 internal val castleDeviceGuidExtensionPatch = patch {
+    dependsOn(sharedStreamsExtensionPatch)
     extendWithLicensed("extensions/hxreborn/castle-device-guid.mpe")
 }
 

@@ -58,9 +58,9 @@ public final class PatchSettings {
 
     public static final String AUTO_BACKUP_KEEP = "auto_backup_keep";
 
-    private static final String AUTO_BACKUP_TREE = "auto_backup_tree";
+    public static final String AUTO_BACKUP_TREE = "auto_backup_tree";
 
-    private static final String AUTO_BACKUP_LAST_TIME = "auto_backup_last_time";
+    public static final String AUTO_BACKUP_LAST_TIME = "auto_backup_last_time";
 
     private static final String AUTO_BACKUP_LAST_RESULT = "auto_backup_last_result";
 

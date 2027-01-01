@@ -52,6 +52,15 @@ import app.hxreborn.extension.aliexpress.PatchSettings;
 @SuppressWarnings({ "deprecation", "resource" })
 public class PatchesSettingsDialogTest {
 
+    private static final String REWARD_CHECKS_TITLE = "Check for rewards";
+
+    private static final String REWARD_CHECKS_MARK = "Risk of " + REWARD_CHECKS_TITLE;
+
+    private static final String ON_OPEN_VALUE = "On open";
+
+    private static final List<String> REWARD_CHECK_LABELS = List.of("When the app opens or comes back",
+            "Every 15 minutes", "Every 5 minutes", "Every minute");
+
     @Before
     public void initializePreferences() {
         Context application = RuntimeEnvironment.getApplication();
@@ -135,6 +144,126 @@ public class PatchesSettingsDialogTest {
         Assert.assertNotNull(
                 findText(menu, "Collects coins\n" + PatchSettings.lastResult(AppliedPatches.COLLECT_DAILY_COINS) + "\n"
                         + PatchSettings.lastResult(AppliedPatches.BROWSE_TASKS)));
+    }
+
+    @Test
+    @Config(shadows = { FakeHostStyle.class, RewardPatches.class })
+    public void rewardChecksRowDefaultsToOnOpenWithoutRiskMark() {
+        View menu = showMenu();
+
+        Assert.assertNotNull(findText(menu, REWARD_CHECKS_TITLE));
+        Assert.assertNotNull(findText(menu, ON_OPEN_VALUE));
+        Assert.assertNull(findDescribed(menu, REWARD_CHECKS_MARK));
+    }
+
+    @Test
+    @Config(shadows = { FakeHostStyle.class, NavigationPatches.class })
+    public void rewardChecksRowIsAbsentWithoutARewardPatch() {
+        View menu = showMenu();
+
+        Assert.assertNull(findText(menu, REWARD_CHECKS_TITLE));
+    }
+
+    @Test
+    @Config(shadows = { FakeHostStyle.class, RewardPatches.class })
+    public void timerChoiceIsSavedShownAndMarkedWithoutRestartPrompt() {
+        View menu = showMenu();
+
+        for (int index = 1; index < REWARD_CHECK_LABELS.size(); index++) {
+            AlertDialog selection = pickRewardChecks(menu, index);
+
+            Assert.assertEquals((int) PatchSettings.REWARD_CHECK_MINUTES.get(index),
+                    PatchSettings.rewardCheckMinutes());
+            Assert.assertNotNull(findText(menu, REWARD_CHECK_LABELS.get(index)));
+            Assert.assertNotNull(findDescribed(menu, REWARD_CHECKS_MARK));
+            Assert.assertFalse(selection.isShowing());
+            Assert.assertSame(selection, ShadowAlertDialog.getLatestAlertDialog());
+        }
+    }
+
+    @Test
+    @Config(shadows = { FakeHostStyle.class, RewardPatches.class })
+    public void returningToTheDefaultRemovesTheRiskMark() {
+        View menu = showMenu();
+        pickRewardChecks(menu, 3);
+
+        pickRewardChecks(menu, 0);
+
+        Assert.assertEquals(PatchSettings.CHECK_ON_RETURN, PatchSettings.rewardCheckMinutes());
+        Assert.assertNotNull(findText(menu, ON_OPEN_VALUE));
+        Assert.assertNull(findDescribed(menu, REWARD_CHECKS_MARK));
+    }
+
+    @Test
+    @Config(shadows = { FakeHostStyle.class, RewardPatches.class })
+    public void timerChoiceSurvivesRebuildingTheMenu() {
+        pickRewardChecks(showMenu(), 2);
+
+        View menu = showMenu();
+
+        Assert.assertNotNull(findText(menu, REWARD_CHECK_LABELS.get(2)));
+        Assert.assertNotNull(findDescribed(menu, REWARD_CHECKS_MARK));
+    }
+
+    @Test
+    @Config(shadows = { FakeHostStyle.class, RewardPatches.class })
+    @SuppressWarnings("DataFlowIssue")
+    public void resetReturnsRewardChecksToTheDefault() {
+        View menu = showMenu();
+        pickRewardChecks(menu, 3);
+
+        ((View) findText(menu, "Reset to defaults").getParent()).performClick();
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        Assert.assertEquals(PatchSettings.CHECK_ON_RETURN, PatchSettings.rewardCheckMinutes());
+        Assert.assertNotNull(findText(menu, ON_OPEN_VALUE));
+        Assert.assertNull(findDescribed(menu, REWARD_CHECKS_MARK));
+    }
+
+    @Test
+    @Config(shadows = { FakeHostStyle.class, RewardPatches.class })
+    @SuppressWarnings("DataFlowIssue")
+    public void rewardMessagesSwitchIsOnByDefaultAndTurnsOff() {
+        View menu = showMenu();
+        Assert.assertTrue(PatchSettings.isEnabled(AppliedPatches.SHOW_REWARD_MESSAGES));
+
+        ((View) findText(menu, AppliedPatches.SHOW_REWARD_MESSAGES).getParent().getParent()).performClick();
+
+        Assert.assertFalse(PatchSettings.isEnabled(AppliedPatches.SHOW_REWARD_MESSAGES));
+        Assert.assertNull(findDescribed(menu, "Risk of " + AppliedPatches.SHOW_REWARD_MESSAGES));
+    }
+
+    private static View showMenu() {
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        new PatchesSettingsDialog(activity, new TextView(activity)).show();
+        return ShadowDialog.getLatestDialog().getWindow().getDecorView();
+    }
+
+    @SuppressWarnings("DataFlowIssue")
+    private static AlertDialog pickRewardChecks(View menu, int index) {
+        ((View) findText(menu, REWARD_CHECKS_TITLE).getParent().getParent()).performClick();
+        AlertDialog selection = ShadowAlertDialog.getLatestAlertDialog();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        selection.getListView().performItemClick(null, index, index);
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        return selection;
+    }
+
+    private static View findDescribed(View view, String description) {
+        if (view.getContentDescription() != null && description.contentEquals(view.getContentDescription())) {
+            return view;
+        }
+        if (!(view instanceof ViewGroup group)) {
+            return null;
+        }
+        for (int index = 0; index < group.getChildCount(); index++) {
+            View found = findDescribed(group.getChildAt(index), description);
+            if (found != null) {
+                return found;
+            }
+        }
+        return null;
     }
 
     private static TextView findText(View view, String text) {

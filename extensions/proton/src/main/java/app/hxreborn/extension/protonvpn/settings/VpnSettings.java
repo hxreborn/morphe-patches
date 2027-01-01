@@ -26,6 +26,7 @@ import java.util.Map;
 
 import android.view.View;
 
+import app.hxreborn.extension.proton.accent.AccentColor;
 import app.hxreborn.extension.proton.settings.AppSettings;
 import app.hxreborn.extension.proton.settings.PatchesIcons;
 import app.hxreborn.extension.proton.settings.SettingsScreen;
@@ -104,6 +105,10 @@ public final class VpnSettings implements AppSettings {
     }
 
     public static boolean reconnectWhenStuck() {
+        return false;
+    }
+
+    public static boolean sortServers() {
         return false;
     }
 
@@ -195,6 +200,14 @@ public final class VpnSettings implements AppSettings {
         return null;
     }
 
+    public static String sortServersName() {
+        return null;
+    }
+
+    public static String sortServersDescription() {
+        return null;
+    }
+
     @Override
     public void generalRows(SettingsScreen screen, List<View> rows) {
         addSplitTunnelingRuleRows(screen, rows);
@@ -202,6 +215,7 @@ public final class VpnSettings implements AppSettings {
         addConnectOnWifiRows(screen, rows);
         addStuckReconnectRow(screen, rows);
         addDisconnectWarningRow(screen, rows);
+        addServerSortingRow(screen, rows);
         addPromptRows(screen, rows);
         addRealIpAddressRow(screen, rows);
         addCountryRows(screen, rows);
@@ -222,6 +236,9 @@ public final class VpnSettings implements AppSettings {
     public static void addDisconnectWarningRow(SettingsScreen screen, List<View> rows) {
     }
 
+    public static void addServerSortingRow(SettingsScreen screen, List<View> rows) {
+    }
+
     public static void addPromptRows(SettingsScreen screen, List<View> rows) {
     }
 
@@ -236,8 +253,13 @@ public final class VpnSettings implements AppSettings {
     }
 
     @Override
+    public int darkButtonColor() {
+        return AccentColor.STOCK_LIGHT_ACCENT;
+    }
+
+    @Override
     public String generalSummary() {
-        return "Split tunneling, pause, Wi-Fi, reconnect, disconnect warning, prompts, IP address and country";
+        return "Split tunneling, pause, Wi-Fi, reconnect, disconnect warning, servers, prompts, IP address and country";
     }
 
     @Override
@@ -306,6 +328,9 @@ public final class VpnSettings implements AppSettings {
         }
         if (reconnectWhenStuck()) {
             icons.put(reconnectWhenStuckName(), PatchesIcons.PROGRESS_ACTIVITY);
+        }
+        if (sortServers()) {
+            icons.put(sortServersName(), PatchesIcons.SORT);
         }
         return icons;
     }

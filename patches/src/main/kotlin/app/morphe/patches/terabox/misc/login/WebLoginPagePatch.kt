@@ -12,11 +12,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
+import app.morphe.patches.terabox.misc.driveimport.driveImportSignInPatch
 import app.morphe.patches.terabox.misc.fix.signature.spoofSignaturePatch
 import app.morphe.util.findElementByAttributeValueOrThrow
 import app.morphe.util.findInstructionIndicesReversed
@@ -27,6 +29,8 @@ import app.morphe.patches.shared.misc.extension.sharedNightModeExtensionPatch
 import app.morphe.patches.shared.misc.extension.teraboxFixGoogleLoginExtensionPatch
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/terabox/login/GoogleLoginChromeClient;"
+
+private const val WEB_LOGIN_PAGE_MODE = 0
 
 private const val LOADING_INDICATOR_SIZE = "64.0dp"
 
@@ -46,10 +50,19 @@ private val loginLoadingIndicatorPatch = patch {
 }
 
 internal val webLoginPagePatch = patch {
-    dependsOn(sharedNightModeExtensionPatch, teraboxFixGoogleLoginExtensionPatch, loginLoadingIndicatorPatch, spoofSignaturePatch)
+    dependsOn(
+        sharedNightModeExtensionPatch,
+        teraboxFixGoogleLoginExtensionPatch,
+        loginLoadingIndicatorPatch,
+        spoofSignaturePatch,
+        driveImportSignInPatch,
+    )
 
     execute {
         NativeAccountPageFingerprint.method.returnEarly(false)
+        if (packageMetadata.versionName != "4.31.0") {
+            LoginPageModeFingerprint.method.returnEarly(WEB_LOGIN_PAGE_MODE)
+        }
         mutableClassDefBy(EXTENSION_CLASS).replaceResourceIdStubs(
             ResourceType.ID,
             mapOf("backButtonId" to "left_button"),

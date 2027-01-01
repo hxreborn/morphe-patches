@@ -67,7 +67,7 @@ public final class RestartReminder {
         Objects.requireNonNull(policy);
         Objects.requireNonNull(value);
         if (!policy.tracksChanges()) {
-            return new RestartSetting(this, policy, value.read(), value);
+            return new RestartSetting(key, this, policy, value.read(), value);
         }
         RestartSetting existing = this.settings.get(key);
         if (existing != null) {
@@ -77,7 +77,7 @@ public final class RestartReminder {
         if (!this.originals.containsKey(key)) {
             this.originals.put(key, this.runningValues.running(key, value.read()));
         }
-        RestartSetting setting = new RestartSetting(this, policy, this.originals.get(key), value);
+        RestartSetting setting = new RestartSetting(key, this, policy, this.originals.get(key), value);
         this.settings.put(key, setting);
         return setting;
     }

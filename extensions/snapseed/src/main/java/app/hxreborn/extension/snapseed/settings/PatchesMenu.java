@@ -1,0 +1,78 @@
+/*
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to
+ * this code.
+ */
+package app.hxreborn.extension.snapseed.settings;
+
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
+
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+
+import app.hxreborn.extension.shared.proxy.ProxyHandler;
+import app.hxreborn.extension.snapseed.PatchSettings;
+
+@SuppressWarnings("unused")
+public final class PatchesMenu {
+
+    private static final String SETTINGS_ROW_TITLE = "hxreborn patches";
+
+    private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
+
+    private static volatile Object settingsRowOnClickProxy;
+
+    private PatchesMenu() {
+    }
+
+    public static Object settingsRowOnClick(Class<?> onClickType) {
+        if (settingsRowOnClickProxy == null) {
+            settingsRowOnClickProxy = Proxy.newProxyInstance(PatchesMenu.class.getClassLoader(),
+                    new Class<?>[] { onClickType }, new RowClickHandler());
+        }
+        return settingsRowOnClickProxy;
+    }
+
+    private static void show() {
+        Context context = PatchSettings.application();
+        if (context == null) {
+            Log.w(PatchSettings.LOG_TAG, "No application context to open the patches menu with");
+            return;
+        }
+        PatchesSettingsActivity.open(context);
+    }
+
+    private static final class RowClickHandler extends ProxyHandler {
+
+        @Override
+        protected String describe() {
+            return SETTINGS_ROW_TITLE;
+        }
+
+        @Override
+        protected Object handle(Method method, Object[] args) {
+            MAIN_HANDLER.post(PatchesMenu::show);
+            return null;
+        }
+
+    }
+
+}

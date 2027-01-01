@@ -26,6 +26,7 @@ import java.util.Locale;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.graphics.Color;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
@@ -58,7 +59,7 @@ public final class CountryPickerTest {
     public void showPicker() {
         Locale.setDefault(Locale.ENGLISH);
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
-        new CountryPicker(activity, new SettingsStyle(activity), "IN").show(this.chosen::add);
+        new CountryPicker(activity, new SettingsStyle(activity, Color.BLACK), "IN").show(this.chosen::add);
         this.dialog = (AlertDialog) ShadowAlertDialog.getLatestDialog();
         findViews(this.dialog.getWindow().getDecorView());
     }

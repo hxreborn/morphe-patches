@@ -109,6 +109,10 @@ public final class CloudFrontPlayInfoClient implements PlayInfoLookup, MobileApi
         return this.gateway.get(new URL(url));
     }
 
+    public String post(String pathAndQuery, String body) throws IOException {
+        return this.gateway.post(new URL(url(pathAndQuery)), body);
+    }
+
     private BlockingQueue<Answer> startLookups(List<String> hosts, String pathAndQuery, PlayInfoAcceptance acceptance,
             long startedMs) {
         BlockingQueue<Answer> answers = new LinkedBlockingQueue<>();

@@ -61,22 +61,26 @@ public final class DailySpin {
     }
 
     public static void spin() {
-        if (!PatchSettings.useDailySpin() || !spinStarted.compareAndSet(false, true)) {
+        if (!PatchSettings.useDailySpin() || PatchSettings.confirmedToday(AppliedPatches.USE_DAILY_SPIN)
+                || !spinStarted.compareAndSet(false, true)) {
             return;
         }
-        String result = spinWhenAvailable(RewardRequests.languageAndCountry(), RewardRequests.currency());
-        Log.i(PatchSettings.LOG_TAG, "Daily spin: " + result);
-        boolean stopped = RequestFailure.isStop(result);
-        if (stopped) {
+        try {
+            String result = spinWhenAvailable(RewardRequests.languageAndCountry(), RewardRequests.currency());
+            Log.i(PatchSettings.LOG_TAG, "Daily spin: " + result);
+            boolean stopped = RequestFailure.isStop(result);
+            boolean confirmed = NO_SPIN_LEFT.equals(result) || SpinResponses.isPrize(result);
+            PatchSettings.saveLastResult(AppliedPatches.USE_DAILY_SPIN, result, confirmed);
+            if (confirmed) {
+                RewardToast.forgetProblem(AppliedPatches.USE_DAILY_SPIN);
+            }
+            if (SpinResponses.isPrize(result)) {
+                RewardToast.ofRewardCheck().addCollected(AppliedPatches.USE_DAILY_SPIN, result);
+            } else if (!confirmed && !RequestFailure.SIGN_IN_NEEDED.summary.equals(result) && !stopped) {
+                RewardToast.ofRewardCheck().addProblem(AppliedPatches.USE_DAILY_SPIN, result);
+            }
+        } finally {
             spinStarted.set(false);
-        }
-        boolean confirmed = NO_SPIN_LEFT.equals(result) || SpinResponses.isPrize(result);
-        if (!confirmed && PatchSettings.confirmedToday(AppliedPatches.USE_DAILY_SPIN)) {
-            return;
-        }
-        PatchSettings.saveLastResult(AppliedPatches.USE_DAILY_SPIN, result, confirmed);
-        if (!NO_SPIN_LEFT.equals(result) && !RequestFailure.SIGN_IN_NEEDED.summary.equals(result) && !stopped) {
-            RewardToast.show("Daily spin: " + result);
         }
     }
 

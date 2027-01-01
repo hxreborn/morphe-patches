@@ -11,6 +11,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val WATCHLIST_PACKAGE = "Lcom/tradingview/tradingviewapp/watchlist/impl/module/symbols"
@@ -18,7 +19,6 @@ internal const val WATCHLIST_FRAGMENT = "$WATCHLIST_PACKAGE/view/WatchlistFragme
 private const val WATCHLIST_FRAGMENT_NESTED_CLASS_PREFIX = "$WATCHLIST_PACKAGE/view/WatchlistFragment\$"
 private const val WATCHLIST_CHIP = "$WATCHLIST_PACKAGE/view/WatchlistChip;"
 private const val ADD_LIST_CHIP = "Lcom/tradingview/tradingviewapp/chips/Chip\$AddListChip;"
-private const val CHIPS_DELEGATE = "Lcom/tradingview/tradingviewapp/chips/ChipsDelegate;"
 
 internal object PlanRestrictionsFingerprint : Fingerprint(
     definingClass = "$WATCHLIST_PACKAGE/presenter/WatchlistPresenter;",
@@ -37,7 +37,12 @@ internal object WatchlistChipsFingerprint : Fingerprint(
     parameters = listOf("Ljava/util/List;"),
     filters = listOf(
         fieldAccess(definingClass = ADD_LIST_CHIP, name = "INSTANCE", opcode = Opcode.SGET_OBJECT),
-        methodCall(definingClass = "Ljava/util/List;", name = "add", location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            name = "add",
+            parameters = listOf("Ljava/lang/Object;"),
+            returnType = "Z",
+            location = InstructionLocation.MatchAfterImmediately(),
+        ),
     ),
 )
 
@@ -48,7 +53,13 @@ internal object WatchlistCatalogCollectorFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
     filters = listOf(
         methodCall(definingClass = WATCHLIST_CHIP, name = "convert"),
-        methodCall(definingClass = CHIPS_DELEGATE, name = "updateWatchlistChipAdapter"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, InstructionLocation.MatchAfterImmediately()),
+        fieldAccess(
+            type = WATCHLIST_FRAGMENT,
+            opcode = Opcode.IGET_OBJECT,
+            location = InstructionLocation.MatchAfterImmediately(),
+        ),
+        methodCall(name = "updateWatchlistChipAdapter"),
     ),
 )
 

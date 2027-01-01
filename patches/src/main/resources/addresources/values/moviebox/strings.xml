@@ -31,6 +31,14 @@
   <string name="hx_moviebox_section_summary_patches">Tabs, Home items and downloads</string>
   <string name="hx_moviebox_section_summary_content">Country for titles and dubs</string>
   <string name="hx_moviebox_section_summary_support">Debug info to share</string>
+  <string name="hx_moviebox_section_subtitles">Subtitles</string>
+  <string name="hx_moviebox_section_summary_subtitles">Own files and languages</string>
+  <string name="hx_moviebox_default_subtitle">Default subtitle language</string>
+  <string name="hx_moviebox_default_subtitle_description">Picked for every new video</string>
+  <string name="hx_moviebox_default_subtitle_app">App language</string>
+  <string name="hx_moviebox_search_languages">Subtitle search languages</string>
+  <string name="hx_moviebox_search_languages_description">Tabs in the player\'s subtitle search</string>
+  <string name="hx_moviebox_search_languages_all">All</string>
   <string name="hx_moviebox_region">Region</string>
   <string name="hx_moviebox_region_description">Country for titles and dubs</string>
   <string name="hx_moviebox_region_automatic">Automatic</string>

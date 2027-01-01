@@ -14,7 +14,6 @@ internal const val BADGE_MODEL_PACKAGE = "Lcom/tradingview/tradingviewapp/featur
 internal object OwnBadgeFingerprint : Fingerprint(
     definingClass = "Lcom/tradingview/tradingviewapp/feature/profile/api/user/CurrentUser;",
     name = "getUserBadgeType",
-    returnType = "$BADGE_MODEL_PACKAGE/UserBadgeType;",
     parameters = listOf(),
     isStatic = false,
 )

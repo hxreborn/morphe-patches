@@ -21,3 +21,7 @@ internal val imoHideVoiceClubTabExtensionPatch = patch {
 internal val imoSendLongMessagesExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/imo-send-long-messages.mpe")
 }
+
+internal val imoKeepDeletedMessagesExtensionPatch = patch {
+    extendWithLicensed("extensions/hxreborn/imo-keep-deleted-messages.mpe")
+}

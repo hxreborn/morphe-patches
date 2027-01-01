@@ -136,13 +136,13 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
         LinearLayout card = cards.card(setting.section);
         switch (setting) {
             case KEEP_EDIT_HISTORY:
-                this.rows.searchablePageRow(card, setting.iconName(),
+                this.rows.searchablePageRow(card, setting.id, setting.iconName(),
                         MenuStrings.text(this, "hx_viber_edit_history_title", "Edit history"), MenuStrings.text(this,
                                 "hx_viber_edit_history_summary", "Exports, imports or clears saved versions"),
                         () -> openEditHistory(this));
                 break;
             case CHAT_BACKUP_TO_FILE:
-                this.rows.searchablePageRow(card, setting.iconName(),
+                this.rows.searchablePageRow(card, setting.id, setting.iconName(),
                         MenuStrings.text(this, "hx_viber_chat_backups_title", "Chat backups"),
                         MenuStrings.text(this, "hx_viber_chat_backups_summary",
                                 "Back up and restore chats, scheduled backups"),

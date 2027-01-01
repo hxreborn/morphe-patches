@@ -46,6 +46,10 @@ public final class BundleDeals {
 
     private static final String BUNDLE_CHANNEL = "channelProduct";
 
+    private static final String PRODUCT_LINK = "productDetailUrl";
+
+    private static final String PRODUCT_PAGE = "https://www.aliexpress.com/item/";
+
     private static final String FLOOR_LINK = "url";
 
     private static final String ROW_CELLS = "data";
@@ -141,7 +145,11 @@ public final class BundleDeals {
         if (!(value instanceof List<?> products)) {
             return;
         }
-        if (!containsBundleDeal(products) || !containsOtherProduct(products)) {
+        if (!containsBundleDeal(products)) {
+            return;
+        }
+        if (!containsOtherProduct(products)) {
+            showAsOrdinaryProducts(products);
             return;
         }
         List<Object> filtered = new ArrayList<>(products.size());
@@ -151,6 +159,17 @@ public final class BundleDeals {
             }
         }
         source.put(key, filtered);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void showAsOrdinaryProducts(List<?> products) {
+        for (Object item : products) {
+            if (isBundleDeal(item)) {
+                Map<String, Object> product = (Map<String, Object>) item;
+                product.remove(CHANNEL);
+                product.put(PRODUCT_LINK, PRODUCT_PAGE + product.get(PRODUCT_ID) + ".html");
+            }
+        }
     }
 
     private static boolean containsOtherProduct(List<?> products) {

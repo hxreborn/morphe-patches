@@ -332,9 +332,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     }
 
     @Override
-    public View pageRow(String iconName, String title, String summary, Runnable open) {
+    public View pageRow(String key, String iconName, String title, String summary, Runnable open) {
         final LinearLayout scratch = rows().card();
-        rows().pageRow(scratch, iconName, title, summary, open);
+        rows().pageRow(scratch, key, iconName, title, summary, open);
         return detach(scratch);
     }
 

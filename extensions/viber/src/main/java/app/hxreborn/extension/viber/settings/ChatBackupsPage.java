@@ -61,6 +61,10 @@ final class ChatBackupsPage {
 
     private static final String LAST_ICON = "hx_viber_ic_keep_edit_history";
 
+    private static final String BACK_UP_KEY = "back_up_chats";
+
+    private static final String RESTORE_KEY = "restore_chats";
+
     private final PatchesSettingsActivity activity;
 
     private final SettingsStyle style;
@@ -125,10 +129,10 @@ final class ChatBackupsPage {
         int inset = this.style.dp(SettingsStyle.SCREEN_INSET_DP);
         column.setPadding(inset, 0, inset, this.style.dp(CONTENT_BOTTOM_PADDING_DP));
         LinearLayout manual = this.rows.card();
-        this.rows.actionRow(manual, BACKUP_ICON, text("hx_viber_chat_backup_title", "Back up chats"),
+        this.rows.actionRow(manual, BACK_UP_KEY, BACKUP_ICON, text("hx_viber_chat_backup_title", "Back up chats"),
                 text("hx_viber_chat_backup_summary", "Saves messages to a file you choose"),
                 () -> PatchesSettingsActivity.backUpChats(this.activity));
-        this.rows.actionRow(manual, RESTORE_ICON, text("hx_viber_chat_restore_title", "Restore chats"),
+        this.rows.actionRow(manual, RESTORE_KEY, RESTORE_ICON, text("hx_viber_chat_restore_title", "Restore chats"),
                 text("hx_viber_chat_restore_summary", "Adds messages from a backup file"),
                 () -> PatchesSettingsActivity.restoreChats(this.activity));
         column.addView(this.rows.sectionHeader(text("hx_viber_chat_backups_manual", "Manual")));
@@ -172,7 +176,7 @@ final class ChatBackupsPage {
             return;
         }
         String folderName = BackupFolderLabel.of(this.activity, PatchSettings.autoBackupTree());
-        TextView folder = this.rows.valueActionRow(this.scheduled, FOLDER_ICON,
+        TextView folder = this.rows.valueActionRow(this.scheduled, PatchSettings.AUTO_BACKUP_TREE, FOLDER_ICON,
                 text("hx_viber_auto_backup_folder_title", "Folder"), folderSummary(folderName),
                 () -> PatchesSettingsActivity.chooseBackupFolder(this.activity, this::reload));
         if (this.usage != null) {
@@ -185,8 +189,8 @@ final class ChatBackupsPage {
                     .setting(PatchSettings.AUTO_BACKUP_KEEP, RestartPolicy.LIVE, PatchSettings::autoBackupKeep),
                 this::showKeepSelection);
         this.rows.showAsDefault(keep, PatchSettings.autoBackupKeep() == BackupKeep.DEFAULT);
-        this.rows.valueRow(this.scheduled, LAST_ICON, text("hx_viber_auto_backup_last_title", "Last backup"),
-                lastBackupText());
+        this.rows.valueRow(this.scheduled, PatchSettings.AUTO_BACKUP_LAST_TIME, LAST_ICON,
+                text("hx_viber_auto_backup_last_title", "Last backup"), lastBackupText());
     }
 
     private String folderSummary(String folderName) {

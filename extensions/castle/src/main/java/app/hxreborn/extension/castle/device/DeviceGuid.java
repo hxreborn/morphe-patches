@@ -20,92 +20,55 @@
  */
 package app.hxreborn.extension.castle.device;
 
-import java.lang.reflect.Method;
-import java.security.SecureRandom;
-import java.util.Locale;
+import android.content.SharedPreferences;
 
 @SuppressWarnings("unused")
 public final class DeviceGuid {
 
-    private static final String MMKV_CLASS = "com.tencent.mmkv.MMKV";
-
-    private static final String STORE = "PhoneDataConfig";
-
-    private static final String KEY = "hx_service_oauth_device_id";
-
-    private static final int MULTI_PROCESS_MODE = 2;
-
-    private static final int GUID_BYTES = 18;
+    private static final String GUID_KEY = "hx_registered_device_guid";
 
     private static final String BLACKLISTED = "\"inBlacklist\":true";
 
-    private static final ThreadLocal<Boolean> RETRY_PENDING = new ThreadLocal<>();
+    private static final ThreadLocal<Boolean> FLAGGED_REPLY = new ThreadLocal<>();
 
     private static final ThreadLocal<Boolean> RETRYING = new ThreadLocal<>();
 
-    private static volatile String guid;
+    private static volatile SharedPreferences deviceStore;
+
+    private static volatile byte[] responseKey;
 
     private DeviceGuid() {
 
     }
 
-    public static String switchedGuid() {
-        if (guid == null) {
-            guid = read();
-        }
-        return guid;
+    public static String registeredGuid(SharedPreferences store) {
+        deviceStore = store;
+        return store.getString(GUID_KEY, null);
+    }
+
+    public static void observeResponseKey(byte[] key) {
+        responseKey = key;
     }
 
     public static void observeResponse(String json) {
-        if (Boolean.TRUE.equals(RETRYING.get()) || json == null || !json.contains(BLACKLISTED)) {
-            return;
-        }
-        guid = newGuid();
-        write(guid);
-        RETRY_PENDING.set(Boolean.TRUE);
+        FLAGGED_REPLY.set(json != null && json.contains(BLACKLISTED));
     }
 
-    public static boolean shouldRetry() {
-        boolean retry = Boolean.TRUE.equals(RETRY_PENDING.get());
-        RETRY_PENDING.set(Boolean.FALSE);
+    public static boolean shouldRetry(Object response, String clientType, String reportKey) {
+        boolean flagged = Boolean.TRUE.equals(FLAGGED_REPLY.get()) && !Boolean.TRUE.equals(RETRYING.get());
+        FLAGGED_REPLY.remove();
+        boolean retry = flagged && replaceGuid(response.toString(), clientType, reportKey);
         RETRYING.set(retry);
         return retry;
     }
 
-    static String newGuid() {
-        byte[] bytes = new byte[GUID_BYTES];
-        new SecureRandom().nextBytes(bytes);
-        StringBuilder hex = new StringBuilder();
-        for (byte value : bytes) {
-            hex.append(String.format(Locale.ROOT, "%02x", value));
+    private static boolean replaceGuid(String response, String clientType, String reportKey) {
+        String guid = DeviceRegistration.register(response, clientType, reportKey, responseKey);
+        if (guid == null) {
+            return false;
         }
-        return hex.toString();
-    }
-
-    private static String read() {
-        try {
-            Object store = store();
-            Method decode = store.getClass().getMethod("decodeString", String.class);
-            return (String) decode.invoke(store, KEY);
-        } catch (ReflectiveOperationException | RuntimeException ex) {
-            return null;
-        }
-    }
-
-    @SuppressWarnings("UnnecessaryReturnStatement")
-    private static void write(String value) {
-        try {
-            Object store = store();
-            Method encode = store.getClass().getMethod("encode", String.class, String.class);
-            encode.invoke(store, KEY, value);
-        } catch (ReflectiveOperationException | RuntimeException ex) {
-            return;
-        }
-    }
-
-    private static Object store() throws ReflectiveOperationException {
-        Method open = Class.forName(MMKV_CLASS).getMethod("mmkvWithID", String.class, int.class);
-        return open.invoke(null, STORE, MULTI_PROCESS_MODE);
+        deviceStore.edit().putString(GUID_KEY, guid).apply();
+        return true;
     }
 
 }

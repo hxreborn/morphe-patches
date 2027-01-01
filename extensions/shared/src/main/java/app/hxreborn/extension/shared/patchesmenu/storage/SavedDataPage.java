@@ -42,6 +42,12 @@ import app.hxreborn.extension.shared.patchesmenu.SettingsRows;
 
 public final class SavedDataPage {
 
+    private static final String EXPORT_KEY = "data_export";
+
+    private static final String IMPORT_KEY = "data_import";
+
+    private static final String CLEAR_KEY = "data_clear";
+
     private final PatchesMenuScreen menu;
 
     private final SavedData data;
@@ -67,14 +73,14 @@ public final class SavedDataPage {
         SettingsRows rows = this.menu.rows();
         LinearLayout column = MenuLayout.createColumn(this.activity);
         LinearLayout backup = rows.card();
-        rows.actionRow(backup, this.labels.exportIcon(), text("hx_menu_data_export", "Export database"),
+        rows.actionRow(backup, EXPORT_KEY, this.labels.exportIcon(), text("hx_menu_data_export", "Export database"),
                 text("hx_menu_data_export_summary", "Saves everything to a file you choose"), this::chooseExportFile);
-        rows.actionRow(backup, this.labels.importIcon(), text("hx_menu_data_import", "Import database"),
+        rows.actionRow(backup, IMPORT_KEY, this.labels.importIcon(), text("hx_menu_data_import", "Import database"),
                 text("hx_menu_data_import_summary", "Adds the entries of an exported file"), this::chooseImportFile);
         column.addView(rows.sectionHeader(text("hx_menu_data_backup", "Backup")));
         column.addView(backup);
         LinearLayout dangerZone = rows.card();
-        this.size = rows.valueActionRow(dangerZone, this.labels.clearIcon(),
+        this.size = rows.valueActionRow(dangerZone, CLEAR_KEY, this.labels.clearIcon(),
                 text("hx_menu_data_clear", "Clear database"),
                 text("hx_menu_data_clear_summary", "Deletes everything saved here"), this::confirmClear);
         showSize();

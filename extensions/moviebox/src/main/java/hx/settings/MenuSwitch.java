@@ -31,7 +31,10 @@ enum MenuSwitch implements PatchSwitch {
     HIDE_MIDNIGHT_TAB("Hide Midnight tab", "Removes the Midnight 18+ tab", "hx_moviebox_ic_visibility_off",
             PatchSwitches.HIDE_MIDNIGHT_TAB),
     SAVE_DOWNLOADS("Save downloads to phone", "Adds Save to phone to Downloads", "hx_moviebox_ic_download",
-            PatchSwitches.SAVE_DOWNLOADS);
+            PatchSwitches.SAVE_DOWNLOADS),
+
+    OPEN_SUBTITLE_FILES("Open subtitle files", "Adds Open .srt file to the player", "hx_moviebox_ic_subtitles",
+            PatchSwitches.OPEN_SUBTITLE_FILES);
 
     private final String patchName;
 

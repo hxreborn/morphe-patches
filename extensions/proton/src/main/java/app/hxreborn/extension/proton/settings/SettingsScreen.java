@@ -42,7 +42,7 @@ public interface SettingsScreen extends PatchesMenuScreen {
 
     View layoutSwitchRow(String iconName, String title, String summary, String key, RestartPolicy policy);
 
-    View pageRow(String iconName, String title, String summary, Runnable open);
+    View pageRow(String key, String iconName, String title, String summary, Runnable open);
 
     void addSection(LinearLayout column, String title, List<View> sectionRows);
 

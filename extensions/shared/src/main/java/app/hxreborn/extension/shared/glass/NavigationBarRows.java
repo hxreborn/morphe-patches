@@ -40,9 +40,9 @@ final class NavigationBarRows extends SettingsRows {
         this.hostRows = hostRows;
     }
 
-    LinearLayout switchRow(LinearLayout group, String iconName, String title, String description, boolean checked,
-            SwitchChangeListener listener) {
-        return createSwitchRow(group, iconName, title, description, checked, listener);
+    LinearLayout switchRow(LinearLayout group, String key, String iconName, String title, String description,
+            boolean checked, SwitchChangeListener listener) {
+        return createSwitchRow(group, key, iconName, title, description, checked, listener);
     }
 
     void showAvailability(LinearLayout row, String title, String description, boolean available) {
@@ -58,8 +58,8 @@ final class NavigationBarRows extends SettingsRows {
         row.setAlpha(AVAILABLE_ROW_ALPHA);
     }
 
-    void unsupportedSwitchRow(LinearLayout group, String iconName, String title, String description) {
-        LinearLayout row = createSwitchRow(group, iconName, title, description, false, (enabled) -> {
+    void unsupportedSwitchRow(LinearLayout group, String key, String iconName, String title, String description) {
+        LinearLayout row = createSwitchRow(group, key, iconName, title, description, false, (enabled) -> {
         });
         showUnsupported(row, row.getChildAt(row.getChildCount() - 1));
     }

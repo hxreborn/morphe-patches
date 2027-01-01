@@ -35,5 +35,4 @@ internal object TradingButtonBesideBarFingerprint : Fingerprint(
     definingClass = "$NATIVE_PANEL_PACKAGE/ChartNativePanelRegularModeViewState;",
     name = "isAccountManagerInSlot",
     returnType = "Z",
-    parameters = listOf("$NATIVE_PANEL_PACKAGE/ChartNativePanelScreenInfo;", "Z"),
 )

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="15dp"
+    android:height="16dp"
+    android:viewportWidth="15"
+    android:viewportHeight="16">
+    <path
+        android:fillColor="@color/notification_success"
+        android:pathData="M0.5,10.5h2v4h-2z" />
+    <path
+        android:fillColor="@color/notification_success"
+        android:pathData="M4.5,7.5h2v7h-2z" />
+    <path
+        android:fillColor="@color/notification_success"
+        android:pathData="M8.5,4.5h2v10h-2z" />
+    <path
+        android:fillColor="@color/notification_success"
+        android:pathData="M12.5,1.5h2v13h-2z" />
+</vector>

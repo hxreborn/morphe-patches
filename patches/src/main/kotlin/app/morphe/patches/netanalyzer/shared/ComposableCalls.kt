@@ -20,6 +20,7 @@ import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.util.StringUtils.escapeString
 
 internal fun removeComposableCall(label: String, composable: Method) {
     val call = Fingerprint(
@@ -36,5 +37,5 @@ internal fun MutableMethod.insertBeforeStringLoad(index: Int, smali: String) {
     }
     val string = (load as Instruction).getReference<StringReference>()!!.string
     replaceInstruction(index, smali)
-    addInstruction(index + 1, "const-string v${load.registerA}, \"${string.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
+    addInstruction(index + 1, "const-string v${load.registerA}, \"${escapeString(string)}\"")
 }

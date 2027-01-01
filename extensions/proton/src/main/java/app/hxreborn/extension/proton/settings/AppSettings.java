@@ -39,4 +39,6 @@ public interface AppSettings {
 
     Map<String, String> appliedPatchIcons();
 
+    int darkButtonColor();
+
 }

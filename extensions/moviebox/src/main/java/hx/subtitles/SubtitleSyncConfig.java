@@ -22,7 +22,6 @@ package hx.subtitles;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Properties;
 
 final class SubtitleSyncConfig {
 
@@ -60,45 +59,27 @@ final class SubtitleSyncConfig {
 
     final String timeField;
 
-    private SubtitleSyncConfig(Properties config) throws IOException {
-        this.panelId = requireId(config, "panel_id");
-        this.firstDelayId = requireId(config, "first_delay_id");
-        this.secondDelayId = requireId(config, "second_delay_id");
-        this.delayInputId = requireId(config, "delay_input_id");
-        this.firstSubtitleId = requireId(config, "first_subtitle_id");
-        this.secondSubtitleId = requireId(config, "second_subtitle_id");
-        this.engineField = require(config, "engine_field");
-        this.turnedOffField = require(config, "turned_off_field");
-        this.playerField = require(config, "player_field");
-        this.selectedField = require(config, "selected_field");
-        this.delayField = require(config, "delay_field");
-        this.cacheGetter = require(config, "cache_getter");
-        this.cachedLinesField = require(config, "cached_lines_field");
-        this.lineStartField = require(config, "line_start_field");
-        this.lineTextField = require(config, "line_text_field");
-        this.timeField = require(config, "time_field");
+    private SubtitleSyncConfig(AssetConfig config) throws IOException {
+        this.panelId = config.requireId("panel_id");
+        this.firstDelayId = config.requireId("first_delay_id");
+        this.secondDelayId = config.requireId("second_delay_id");
+        this.delayInputId = config.requireId("delay_input_id");
+        this.firstSubtitleId = config.requireId("first_subtitle_id");
+        this.secondSubtitleId = config.requireId("second_subtitle_id");
+        this.engineField = config.require("engine_field");
+        this.turnedOffField = config.require("turned_off_field");
+        this.playerField = config.require("player_field");
+        this.selectedField = config.require("selected_field");
+        this.delayField = config.require("delay_field");
+        this.cacheGetter = config.require("cache_getter");
+        this.cachedLinesField = config.require("cached_lines_field");
+        this.lineStartField = config.require("line_start_field");
+        this.lineTextField = config.require("line_text_field");
+        this.timeField = config.require("time_field");
     }
 
     static SubtitleSyncConfig parse(InputStream asset) throws IOException {
-        Properties config = new Properties();
-        config.load(asset);
-        return new SubtitleSyncConfig(config);
-    }
-
-    private static String require(Properties config, String key) throws IOException {
-        String value = config.getProperty(key);
-        if (value == null) {
-            throw new IOException(ASSET + " lacks " + key);
-        }
-        return value;
-    }
-
-    private static int requireId(Properties config, String key) throws IOException {
-        try {
-            return Integer.decode(require(config, key));
-        } catch (NumberFormatException ex) {
-            throw new IOException(ASSET + " has a malformed " + key, ex);
-        }
+        return new SubtitleSyncConfig(AssetConfig.parse(ASSET, asset));
     }
 
 }

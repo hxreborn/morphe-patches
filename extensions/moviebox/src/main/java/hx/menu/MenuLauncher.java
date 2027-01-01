@@ -24,6 +24,6 @@ import android.app.Activity;
 
 public interface MenuLauncher {
 
-    void show(Activity activity);
+    void show(Activity activity, int pageColor);
 
 }

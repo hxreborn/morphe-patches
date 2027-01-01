@@ -145,7 +145,8 @@ final class SettingsRowGraft {
     private void showMenu() {
         try {
             Class<?> menuClass = Class.forName(this.config.menuClass, true, this.activity.getClassLoader());
-            ((MenuLauncher) menuClass.getDeclaredConstructor().newInstance()).show(this.activity);
+            ((MenuLauncher) menuClass.getDeclaredConstructor().newInstance()).show(this.activity,
+                    this.activity.getColor(this.config.pageColorId));
         } catch (ReflectiveOperationException | ClassCastException ex) {
             Log.e(Logs.TAG, "settings menu not shown", ex);
         }

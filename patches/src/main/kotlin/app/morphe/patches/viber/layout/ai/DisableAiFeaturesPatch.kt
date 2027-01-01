@@ -117,6 +117,10 @@ val disableAiFeaturesPatch: Patch = patch(
             SmartRecapPreferenceFingerprint,
         ).map { it.match() }
             .redirectPreferences(PREFERENCE_KEY_OVERRIDE, "$EXTENSION_CLASS_DESCRIPTOR->showFeature(Z)Z")
+        AiFeatureFlagFingerprint.method.returnWhenEnabled(
+            "$EXTENSION_CLASS_DESCRIPTOR->isDisabledFeature(Ljava/lang/String;)Z",
+            argument = "p1",
+        )
         NewsBriefBannerEligibilityFingerprint.method.returnWhenEnabled(
             "$VIBER_SETTINGS_CLASS->disableAiFeatures()Z",
             "sget-object t0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;\nreturn-object t0",

@@ -36,6 +36,7 @@ import android.view.ContextThemeWrapper;
 import android.view.Gravity;
 import android.widget.Switch;
 
+import app.hxreborn.extension.proton.accent.AccentColor;
 import app.hxreborn.extension.proton.theme.PatchesTheme;
 
 public final class SwitchStyle {
@@ -62,9 +63,13 @@ public final class SwitchStyle {
     }
 
     public static void apply(Switch control, int primaryColor) {
+        apply(control, primaryColor, AccentColor.transformBrandColorArgb(AccentColor.STOCK_LIGHT_ACCENT));
+    }
+
+    public static void apply(Switch control, int primaryColor, int webToggleColor) {
         final MaterialStyle style = MaterialStyle.resolve(control.getContext(), primaryColor);
         if (style == null) {
-            WebToggleSwitchStyle.apply(control);
+            WebToggleSwitchStyle.apply(control, webToggleColor);
             return;
         }
         control.setSplitTrack(false);

@@ -291,6 +291,7 @@ val removePairipVirtualizationPatch = patch {
         AppCompatibilities.DEVCHECK,
         AppCompatibilities.FLIPACLIP,
         AppCompatibilities.GLASS_WIDGETS,
+        AppCompatibilities.GRAMMARLY,
         AppCompatibilities.HINDU_CALENDAR,
         AppCompatibilities.INFINITE_PAINTER,
         AppCompatibilities.INTERNET_SPEED_METER_LITE,
@@ -367,7 +368,7 @@ val removePairipVirtualizationPatch = patch {
             val fields = records.filter { it.fieldName in hoistedFields && !it.assignedByApp }
             if (fields.isEmpty()) return@forEach
 
-            check(classDef.directMethods.none { it.name == "<clinit>" }) {
+            check(classDef.methods.none { it.name == "<clinit>" }) {
                 "$classDescriptor already has a static initializer"
             }
 
@@ -381,7 +382,7 @@ val removePairipVirtualizationPatch = patch {
             }
             implementation.addInstruction(BuilderInstruction10x(Opcode.RETURN_VOID))
 
-            classDef.directMethods.add(
+            classDef.methods.add(
                 ImmutableMethod(
                     classDescriptor,
                     "<clinit>",

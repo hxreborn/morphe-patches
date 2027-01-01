@@ -104,7 +104,7 @@ public final class CardDensityPage {
                 () -> CardDensity.read(activity).key);
         menu.rows().patchStates().report(TITLE, density != CardDensity.DEFAULT);
         menu.rows()
-            .pageRow(card, ICON, TITLE, density.label,
+            .pageRow(card, setting.key(), ICON, TITLE, density.label,
                     () -> menu.openPage(new CardDensityPage(menu, setting, refreshMenu).create()));
     }
 

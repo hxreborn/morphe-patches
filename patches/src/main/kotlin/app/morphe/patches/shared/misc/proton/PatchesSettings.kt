@@ -82,6 +82,7 @@ private val ICON_RESOURCES = arrayOf(
     "hx_proton_ic_settings_ethernet.xml",
     "hx_proton_ic_share.xml",
     "hx_proton_ic_shield.xml",
+    "hx_proton_ic_sort.xml",
     "hx_proton_ic_supervisor_account.xml",
     "hx_proton_ic_swipe_vertical.xml",
     "hx_proton_ic_swipe.xml",

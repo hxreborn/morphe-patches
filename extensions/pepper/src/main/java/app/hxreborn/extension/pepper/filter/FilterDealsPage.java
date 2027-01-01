@@ -86,7 +86,7 @@ public final class FilterDealsPage {
         int count = FilterRules.read(PatchSettings.preferences(activity)).count();
         menu.rows().patchStates().report(PATCH_NAME, count > 0);
         menu.rows()
-            .pageRow(card, ICON, title(activity), ruleSummary(activity, count),
+            .pageRow(card, PatchSettings.FILTER_DEALS, ICON, title(activity), ruleSummary(activity, count),
                     () -> menu.openPage(new FilterDealsPage(menu, refreshMenu).create()));
     }
 
@@ -132,8 +132,8 @@ public final class FilterDealsPage {
 
     private void showRules() {
         this.rules.removeAllViews();
-        addListRow(FilterRules.KEYWORDS, "hx_pepper_ic_search", text("hx_pepper_filter_keywords", "Keywords"), text(
-                "hx_pepper_filter_keywords_summary", "Hides deals and discussions with these words in the title"));
+        addListRow(FilterRules.KEYWORDS, "hx_pepper_ic_search", text("hx_pepper_filter_keywords", "Keywords"),
+                text("hx_pepper_filter_keywords_summary", "Hides deals and discussions with these words in the title"));
         addListRow(FilterRules.STORES, "hx_pepper_ic_storefront", text("hx_pepper_filter_stores", "Stores"),
                 text("hx_pepper_filter_stores_summary", "Hides deals from these stores"));
         addListRow(FilterRules.MEMBERS, "hx_pepper_ic_person", text("hx_pepper_filter_members", "Members"),
@@ -152,7 +152,7 @@ public final class FilterDealsPage {
 
     private void addListRow(String key, String icon, String title, String summary) {
         List<String> entries = FilterRules.entries(this.preferences, key);
-        TextView value = this.rows.valueActionRow(this.rules, icon, title, summary,
+        TextView value = this.rows.valueActionRow(this.rules, key, icon, title, summary,
                 () -> new TextEntryDialog(this.activity, this.style, title,
                         text("hx_pepper_filter_list_hint", "One entry per line"))
                     .showList(TextUtils.join("\n", FilterRules.entries(this.preferences, key)),
@@ -174,7 +174,7 @@ public final class FilterDealsPage {
     private void addMaxPriceRow() {
         Double maxPrice = FilterRules.maxPrice(this.preferences);
         String title = text("hx_pepper_filter_max_price", "Maximum price");
-        TextView value = this.rows.valueActionRow(this.rules, "hx_pepper_ic_sell", title,
+        TextView value = this.rows.valueActionRow(this.rules, FilterRules.MAX_PRICE, "hx_pepper_ic_sell", title,
                 text("hx_pepper_filter_max_price_summary", "Hides deals that cost more"),
                 () -> new TextEntryDialog(this.activity, this.style, title, emptyTurnsOff())
                     .showPrice((maxPrice != null) ? formatPrice(maxPrice) : "", this::saveMaxPrice));
@@ -202,8 +202,8 @@ public final class FilterDealsPage {
     private void addMinTemperatureRow() {
         Integer minTemperature = FilterRules.minTemperature(this.preferences);
         String title = text("hx_pepper_filter_min_temperature", "Minimum temperature");
-        TextView value = this.rows.valueActionRow(this.rules, "hx_pepper_ic_thermostat", title,
-                text("hx_pepper_filter_min_temperature_summary", "Hides deals colder than this"),
+        TextView value = this.rows.valueActionRow(this.rules, FilterRules.MIN_TEMPERATURE, "hx_pepper_ic_thermostat",
+                title, text("hx_pepper_filter_min_temperature_summary", "Hides deals colder than this"),
                 () -> new TextEntryDialog(this.activity, this.style, title, emptyTurnsOff()).showWholeNumber(
                         (minTemperature != null) ? String.valueOf(minTemperature) : "", this::saveMinTemperature));
         value.setText((minTemperature != null) ? minTemperature + "°" : off());

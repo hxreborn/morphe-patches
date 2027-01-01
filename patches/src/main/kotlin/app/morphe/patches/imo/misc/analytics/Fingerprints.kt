@@ -46,3 +46,22 @@ internal object AdvertisingIdUploadFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(methodCall(definingClass = "Landroid/os/AsyncTask;", name = "executeOnExecutor")),
 )
+
+internal object StatWorkerFingerprint : Fingerprint(
+    name = "<init>",
+    strings = listOf("stat_handler_"),
+)
+
+internal object StatTaskFingerprint : Fingerprint(
+    classFingerprint = StatWorkerFingerprint,
+    returnType = "Ljava/util/concurrent/Future;",
+    parameters = listOf("Ljava/lang/Runnable;"),
+)
+
+internal object CrashStatFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "Ljava/util/Map;"),
+    strings = listOf("reportGeneralEventAsync failed"),
+)
+
+internal object NetworkReportRateFingerprint : RemoteSettingFingerprint("getOverwallReport")

@@ -28,12 +28,14 @@ final class AppliedPatches {
 
     static final String AMOLED_THEME = "amoledTheme";
 
+    static final String DOWNLOAD_VIDEOS = "downloadVideos";
+
     static final String KEEP_PLAYING = "keepPlaying";
 
     static final String REMEMBER_VIDEO_QUALITY = "rememberVideoQuality";
 
     private static final List<String> KEYS = Collections
-        .unmodifiableList(Arrays.asList(KEEP_PLAYING, AMOLED_THEME, REMEMBER_VIDEO_QUALITY));
+        .unmodifiableList(Arrays.asList(DOWNLOAD_VIDEOS, KEEP_PLAYING, AMOLED_THEME, REMEMBER_VIDEO_QUALITY));
 
     private AppliedPatches() {
     }

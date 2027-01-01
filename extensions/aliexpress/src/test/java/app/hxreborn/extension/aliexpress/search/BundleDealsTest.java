@@ -58,15 +58,16 @@ public class BundleDealsTest {
     }
 
     @Test
-    public void keepPageWhenEveryProductIsBundleDeal() {
-        List<Object> products = new ArrayList<>(Arrays.asList(Collections.singletonMap("title", "header"),
-                product("bundle-first", channel(BUNDLE_CHANNEL)), product("bundle-last", channel(BUNDLE_CHANNEL))));
-        Map<String, Object> source = source("content", products);
+    public void showBundleDealsAsOrdinaryProductsWhenNothingElseIsLeft() {
+        Map<String, Object> header = Collections.singletonMap("title", "header");
+        List<Object> products = Arrays.asList(header, homeBundleCard("1005012729326464"),
+                homeBundleCard("1005005253204415"));
+        Map<String, Object> source = source("listItems", products);
 
-        BundleDeals.filter(source, "content");
+        BundleDeals.filter(source, "listItems");
 
-        Assert.assertSame(products, source.get("content"));
-        Assert.assertEquals(3, products.size());
+        Assert.assertEquals(Arrays.asList(header, homeCard("1005012729326464"), homeCard("1005005253204415")),
+                source.get("listItems"));
     }
 
     @Test
@@ -243,6 +244,29 @@ public class BundleDealsTest {
         Map<String, Object> result = new HashMap<>();
         result.put("productId", productId);
         result.put("rainbow", channel);
+        return result;
+    }
+
+    private static Map<String, Object> homeCard(String productId) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("itemCardType", "recommend_card");
+        result.put("itemType", "rmdproductV3");
+        result.put("productDetailUrl", "https://www.aliexpress.com/item/" + productId + ".html");
+        result.put("productId", productId);
+        result.put("productType", "natural");
+        return result;
+    }
+
+    private static Map<String, Object> homeBundleCard(String productId) {
+        String bundleLink = BUNDLE_PAGE_URL + "&productIds=" + productId + "&sourceName=RECOMMENDProduct";
+        Map<String, Object> bundleOffer = channel(BUNDLE_CHANNEL);
+        bundleOffer.put("needReplaceUrl", "true");
+        bundleOffer.put("textColor", "#F00633");
+        bundleOffer.put("title", "Bundle deals");
+        bundleOffer.put("url", bundleLink);
+        Map<String, Object> result = homeCard(productId);
+        result.put("productDetailUrl", bundleLink);
+        result.put("rainbow", bundleOffer);
         return result;
     }
 

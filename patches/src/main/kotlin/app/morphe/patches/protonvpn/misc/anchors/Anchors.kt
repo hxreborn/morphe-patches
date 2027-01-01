@@ -35,6 +35,8 @@ internal open class ToStringFingerprint(prefix: String) : Fingerprint(
     strings = listOf(string(prefix, StringComparisonType.STARTS_WITH)),
 )
 
+internal object ServerGroupToStringFingerprint : ToStringFingerprint("ServerGroup(data=")
+
 private const val EXTENSION_KOTLIN_UNIT_TYPE = "Lkotlin/Unit;"
 
 internal object KotlinUnitToStringFingerprint : Fingerprint(

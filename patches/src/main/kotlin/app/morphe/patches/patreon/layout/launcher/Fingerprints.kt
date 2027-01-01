@@ -8,42 +8,28 @@
 package app.morphe.patches.patreon.layout.launcher
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
-internal object MembershipsTabToStringFingerprint : Fingerprint(
+internal object LauncherStateToStringFingerprint : Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",
     parameters = listOf(),
-    filters = listOf(string("Memberships")),
-    custom = { _, classDef -> classDef.sourceFile == "LauncherV3Contract.kt" },
-)
-
-internal fun launcherTabsFingerprint(membershipsTab: String) = Fingerprint(
-    parameters = listOf("L"),
     filters = listOf(
-        fieldAccess(opcode = Opcode.SGET_OBJECT, type = membershipsTab),
-        opcode(Opcode.NEW_ARRAY),
-        opcode(Opcode.SGET_OBJECT, location = MatchAfterImmediately()),
-        methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("[Ljava/lang/Object;")),
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-        methodCall(definingClass = "Ljava/util/List;", name = "contains"),
-        methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf()),
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        string("State(selectedTab="),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        string(", orderedAppbarActions="),
     ),
-    custom = { _, classDef -> classDef.sourceFile == "LauncherV3ViewModel.kt" },
 )
 
-internal object HomeTabToStringFingerprint : Fingerprint(
+internal fun launcherTabToStringFingerprint(tabInterface: String, tabName: String) = Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",
     parameters = listOf(),
-    filters = listOf(string("Home")),
-    custom = { _, classDef -> classDef.sourceFile == "LauncherV3Contract.kt" },
+    interfaces = listOf(tabInterface),
+    filters = listOf(string(tabName)),
 )
 
 internal fun launcherStateFingerprint(membershipsTab: String, homeTab: String) = Fingerprint(
@@ -54,5 +40,4 @@ internal fun launcherStateFingerprint(membershipsTab: String, homeTab: String) =
         methodCall(name = "contains", parameters = listOf("Ljava/lang/Object;")),
         fieldAccess(opcode = Opcode.SGET_OBJECT, type = homeTab),
     ),
-    custom = { _, classDef -> classDef.sourceFile == "LauncherV3ViewModel.kt" },
 )

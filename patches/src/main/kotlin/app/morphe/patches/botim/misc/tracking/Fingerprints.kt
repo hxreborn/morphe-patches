@@ -9,6 +9,8 @@ package app.morphe.patches.botim.misc.tracking
 
 import app.morphe.patcher.Fingerprint
 
+private const val NO_APPLICATION_CONTEXT = "Application Context cannot be null"
+
 internal object MoEngageInitFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Landroid/app/Application;"),
@@ -31,4 +33,33 @@ internal object CrashlyticsEnableCollectionFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
     strings = listOf("firebase_crashlytics_collection_enabled"),
+)
+
+internal object HuaweiAnalyticsInitFingerprint : Fingerprint(
+    definingClass = "Lcom/huawei/hms/utils/HMSBIInitializer;",
+    name = "initHaSDK",
+    returnType = "V",
+    parameters = listOf(),
+)
+
+internal object OpenMeasurementActivateFingerprint : Fingerprint(
+    name = "activate",
+    isStatic = true,
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;"),
+    custom = { _, classDef ->
+        classDef.type.startsWith("Lcom/iab/omid/library/") && classDef.type.endsWith("/Omid;")
+    },
+)
+
+internal object ObfuscatedOpenMeasurementActivateFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;"),
+    strings = listOf(NO_APPLICATION_CONTEXT),
+)
+
+internal object GoogleOpenMeasurementActivateFingerprint : Fingerprint(
+    isStatic = false,
+    strings = listOf(NO_APPLICATION_CONTEXT, "android.media.action.HDMI_AUDIO_PLUG"),
 )

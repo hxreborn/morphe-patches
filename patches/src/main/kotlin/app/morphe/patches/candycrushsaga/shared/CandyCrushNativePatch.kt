@@ -20,8 +20,24 @@ import org.w3c.dom.Element
 
 internal class CandyCrushNativeVersion(
     val sha256Hex: String,
-    val extraMovesSha256Hex: String = "",
+    val editedSha256Hex: String = "",
 )
+
+internal class CandyCrushNativeEdit(private val offset: Int, original: String, replacement: String) {
+    private val original = original.hexToByteArray()
+    private val replacement = replacement.hexToByteArray()
+
+    fun applyTo(bytes: ByteArray) {
+        val observed = bytes.copyOfRange(offset, offset + original.size)
+        if (!observed.contentEquals(original)) {
+            throw PatchException(
+                "Candy Crush instructions mismatch at 0x${offset.toString(16)}: " +
+                    "expected ${original.toHexString()}, got ${observed.toHexString()}",
+            )
+        }
+        replacement.copyInto(bytes, offset)
+    }
+}
 
 internal class CandyCrushNativeBuild(
     val libraryName: String,
@@ -45,7 +61,7 @@ internal class CandyCrushNativeLibrary(
     }
 
     fun requireVersion(hash: String): CandyCrushNativeVersion = versions.firstOrNull {
-        hash == it.sha256Hex || hash == it.extraMovesSha256Hex
+        hash == it.sha256Hex || hash == it.editedSha256Hex
     } ?: throw PatchException(
         "Unsupported Candy Crush ${architecture.arch} native library: SHA-256 $hash, expected " +
             versions.joinToString { it.sha256Hex },
@@ -61,12 +77,24 @@ private fun candyCrushNativeBuild(packageName: String): CandyCrushNativeBuild = 
         "candycrushsaga",
         mapOf(
             CpuArchitecture.ARM64_V8A to listOf(
-                CandyCrushNativeVersion("f658c3ae188b11f10d5547590e1a0172cf95c3255f1e4f5576841acf68fb487e"),
-                CandyCrushNativeVersion("2363a46a82e7dddf7360f76d625b0b54b7453d4a7cbf68ae08a699e444438548"),
+                CandyCrushNativeVersion(
+                    "f658c3ae188b11f10d5547590e1a0172cf95c3255f1e4f5576841acf68fb487e",
+                    "8a2a9c3e217884ef6564d879bf844efd92a39ab92387046ce46f62678148b629",
+                ),
+                CandyCrushNativeVersion(
+                    "2363a46a82e7dddf7360f76d625b0b54b7453d4a7cbf68ae08a699e444438548",
+                    "4b3376d298c3a97b3ec762f73f36e1a1687076aaded4d2c666c6528b48e1c98f",
+                ),
             ),
             CpuArchitecture.ARMEABI_V7A to listOf(
-                CandyCrushNativeVersion("659e3d7167c7308ec0e64a072e1d9605ed985c28a2b4a35899d25a9b57f84531"),
-                CandyCrushNativeVersion("bf139c4ac846fac220f1173612688006c9ca9450f6a77123b9a98cfaf63a49d5"),
+                CandyCrushNativeVersion(
+                    "659e3d7167c7308ec0e64a072e1d9605ed985c28a2b4a35899d25a9b57f84531",
+                    "d09aedf89937b18530ce0de7ef45e19f6cccd33847374950e76f08db6fb66ee6",
+                ),
+                CandyCrushNativeVersion(
+                    "bf139c4ac846fac220f1173612688006c9ca9450f6a77123b9a98cfaf63a49d5",
+                    "e745d3a409bc909c60e60aa1742bc2d769bf944e271db944f45a9d6ef12c2f0d",
+                ),
             ),
         ),
     )

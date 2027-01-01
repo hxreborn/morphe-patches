@@ -17,7 +17,6 @@ internal object IsPlusFingerprint : Fingerprint(
     returnType = "Z",
     parameters = emptyList(),
     filters = listOf(
-        methodCall(parameters = emptyList(), returnType = "Z"),
         string("plus"),
         methodCall(parameters = listOf("Ljava/lang/String;"), returnType = "Z"),
     ),

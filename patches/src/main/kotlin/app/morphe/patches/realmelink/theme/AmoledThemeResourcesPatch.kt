@@ -412,7 +412,7 @@ private class ResourcePackage(val name: String) {
 private const val PACKAGE_METADATA_FILE = "package.json"
 
 private fun resourcePackage(name: String): ResourcePackage {
-    decode("res/**", packageName = name)
+    decode("res/**", PACKAGE_METADATA_FILE, packageName = name)
     return ResourcePackage(name)
 }
 

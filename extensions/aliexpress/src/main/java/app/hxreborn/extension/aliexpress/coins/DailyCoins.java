@@ -52,42 +52,43 @@ public final class DailyCoins {
 
     private static final AtomicBoolean browseStarted = new AtomicBoolean();
 
-    private static volatile boolean checkedIn;
-
     private DailyCoins() {
     }
 
     public static void checkIn() {
-        if (!PatchSettings.collectDailyCoins()) {
+        if (!PatchSettings.collectDailyCoins() || !checkInStarted.compareAndSet(false, true)) {
             return;
         }
-        if (checkInStarted.compareAndSet(false, true)) {
-            CheckInOutcome outcome = collectCheckIn();
-            if (outcome.stopped()) {
-                checkInStarted.set(false);
-                return;
+        try {
+            if (!PatchSettings.confirmedToday(AppliedPatches.COLLECT_DAILY_COINS)) {
+                CheckInOutcome outcome = collectCheckIn();
+                if (outcome.stopped() || outcome == CheckInOutcome.NOT_SIGNED_IN) {
+                    return;
+                }
             }
-            checkedIn = outcome != CheckInOutcome.NOT_SIGNED_IN;
-        }
-        if (checkedIn) {
             startBrowseTasks();
+        } finally {
+            checkInStarted.set(false);
         }
     }
 
     private static void startBrowseTasks() {
-        if (browseStarted.compareAndSet(false, true)) {
+        if (!PatchSettings.confirmedToday(AppliedPatches.BROWSE_TASKS) && browseStarted.compareAndSet(false, true)) {
             new Thread(DailyCoins::completeBrowseTasks, BROWSE_TASKS_THREAD).start();
         }
     }
 
     private static void completeBrowseTasks() {
-        RequestFailure stop = BrowseTasks.completeAll();
-        if (stop == null) {
-            return;
-        }
-        browseStarted.set(false);
-        if (stop == RequestFailure.PAUSED && RewardRequests.inForeground() && PatchSettings.collectDailyCoins()) {
-            startBrowseTasks();
+        try {
+            BrowseTasks.startNewTotal();
+            RequestFailure stop;
+            do {
+                stop = BrowseTasks.completeAll();
+            }
+            while (stop == RequestFailure.PAUSED && RewardRequests.awaitForeground()
+                    && PatchSettings.collectDailyCoins());
+        } finally {
+            browseStarted.set(false);
         }
     }
 
@@ -97,25 +98,25 @@ public final class DailyCoins {
         CheckInOutcome outcome = CheckInOutcome.of(response);
         Log.i(PatchSettings.LOG_TAG, "Daily coins check-in: " + outcome);
         boolean confirmed = outcome == CheckInOutcome.COLLECTED || outcome == CheckInOutcome.ALREADY_COLLECTED;
-        if (!confirmed && PatchSettings.confirmedToday(AppliedPatches.COLLECT_DAILY_COINS)) {
-            return outcome;
-        }
         String summary = outcome.summary;
-        String toast = (outcome == CheckInOutcome.COLLECTED) ? "Daily coins, collected " + COINS_EMOJI
-                : "Daily coins: " + summary;
+        String collected = summary;
         if (outcome == CheckInOutcome.COLLECTED) {
             Object signList = RewardRequests.request(AppliedPatches.COLLECT_DAILY_COINS, SIGN_LIST_API,
                     CHECK_IN_API_VERSION, signListParameters(RewardRequests.currency()), CHECK_IN_ASAC);
             int coins = CheckInRewards.collectedCoins(signList);
             if (coins > 0) {
                 summary = CheckInRewards.collectedSummary(coins, signList);
-                toast = "Daily coins, collected " + coins + " " + COINS_EMOJI;
+                collected = coins + " " + COINS_EMOJI;
             }
         }
         PatchSettings.saveLastResult(AppliedPatches.COLLECT_DAILY_COINS, summary, confirmed);
-        if (outcome != CheckInOutcome.ALREADY_COLLECTED && outcome != CheckInOutcome.NOT_SIGNED_IN
-                && !outcome.stopped()) {
-            RewardToast.show(toast);
+        if (confirmed) {
+            RewardToast.forgetProblem(AppliedPatches.COLLECT_DAILY_COINS);
+        }
+        if (outcome == CheckInOutcome.COLLECTED) {
+            RewardToast.ofRewardCheck().addCollected(AppliedPatches.COLLECT_DAILY_COINS, collected);
+        } else if (!confirmed && outcome != CheckInOutcome.NOT_SIGNED_IN && !outcome.stopped()) {
+            RewardToast.ofRewardCheck().addProblem(AppliedPatches.COLLECT_DAILY_COINS, summary);
         }
         return outcome;
     }

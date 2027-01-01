@@ -29,6 +29,23 @@ private const val PATCHES_MENU_CLASS = "${SETTINGS_PACKAGE}PatchesMenu;"
 internal fun markPatchApplied(key: String, patch: Patch) =
     addAppliedPatchMetadata(APPLIED_PATCHES_CLASS, key, patch, withDescription = false)
 
+internal fun openLinksWith(openMethod: String) = OpenUrlFingerprint.method.apply {
+    addInstructions(
+        0,
+        """
+            invoke-virtual { p0 }, $INTENT_MODULE_CLASS->getCurrentActivity()Landroid/app/Activity;
+            move-result-object t0
+            invoke-static { t0, p1 }, $openMethod(Landroid/app/Activity;Ljava/lang/String;)Z
+            move-result t0
+            if-eqz t0, :stock
+            sget-object t0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+            invoke-interface { p2, t0 }, Lcom/facebook/react/bridge/Promise;->resolve(Ljava/lang/Object;)V
+            return-void
+        """,
+        ExternalLabel("stock", getInstruction(0)),
+    )
+}
+
 internal val patchesSettingsPatch = patch {
     dependsOn(kickSettingsExtensionPatch, sharedPatchesAboutExtensionPatch, disableOtaUpdatesPatch)
 
@@ -46,21 +63,6 @@ internal val patchesSettingsPatch = patch {
         )
         editHermesBundle(::addPatchesRow)
 
-        OpenUrlFingerprint.method.apply {
-            addInstructions(
-                0,
-                """
-                    invoke-virtual { p0 }, $INTENT_MODULE_CLASS->getCurrentActivity()Landroid/app/Activity;
-                    move-result-object t0
-                    invoke-static { t0, p1 }, $PATCHES_MENU_CLASS->open(Landroid/app/Activity;Ljava/lang/String;)Z
-                    move-result t0
-                    if-eqz t0, :stock
-                    sget-object t0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-                    invoke-interface { p2, t0 }, Lcom/facebook/react/bridge/Promise;->resolve(Ljava/lang/Object;)V
-                    return-void
-                """,
-                ExternalLabel("stock", getInstruction(0)),
-            )
-        }
+        openLinksWith("$PATCHES_MENU_CLASS->open")
     }
 }

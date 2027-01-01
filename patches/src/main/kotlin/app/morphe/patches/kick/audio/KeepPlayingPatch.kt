@@ -24,8 +24,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 private const val STREAM_SOUND_CLASS = "Lapp/hxreborn/extension/kick/audio/StreamSound;"
 private const val HOST_PLAYER_CLASS = "Lapp/hxreborn/extension/kick/audio/HostPlayer;"
 private const val APP_CONTEXT_CLASS = "Lexpo/modules/kotlin/AppContext;"
-private const val EXO_PLAYER_CLASS = "Landroidx/media3/exoplayer/ExoPlayer;"
-private const val MEDIA_PLAYER_CLASS = "Landroidx/media3/common/Player;"
+internal const val EXO_PLAYER_CLASS = "Landroidx/media3/exoplayer/ExoPlayer;"
+internal const val MEDIA_PLAYER_CLASS = "Landroidx/media3/common/Player;"
 
 private fun connectHostPlayer() = mutableClassDefBy(HOST_PLAYER_CLASS).apply {
     mapOf("isMuted" to "getMuted", "isLive" to "isLive").forEach { (stub, getter) ->

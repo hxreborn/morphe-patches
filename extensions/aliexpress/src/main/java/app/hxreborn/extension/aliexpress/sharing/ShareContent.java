@@ -24,12 +24,6 @@ public interface ShareContent {
 
     String patch_getContentUrl();
 
-    String patch_getContent();
-
-    void patch_setContent(String content);
-
-    String patch_getOriginalContent();
-
-    void patch_setOriginalContent(String content);
+    void patch_setTitle(String title);
 
 }

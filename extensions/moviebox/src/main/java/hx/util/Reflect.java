@@ -42,6 +42,16 @@ public final class Reflect {
         return null;
     }
 
+    public static Field staticField(Class<?> owner, Class<?> type) throws NoSuchFieldException {
+        for (Field field : owner.getDeclaredFields()) {
+            if (Modifier.isStatic(field.getModifiers()) && type.isAssignableFrom(field.getType())) {
+                field.setAccessible(true);
+                return field;
+            }
+        }
+        throw new NoSuchFieldException(owner.getName() + " has no static " + type.getName());
+    }
+
     public static Object call(Object target, String method) throws ReflectiveOperationException {
         return target.getClass().getMethod(method).invoke(target);
     }
@@ -55,6 +65,16 @@ public final class Reflect {
         Field field = target.getClass().getDeclaredField(name);
         field.setAccessible(true);
         return field.get(target);
+    }
+
+    public static Object fieldOfType(Object target, String type) throws ReflectiveOperationException {
+        for (Field field : target.getClass().getDeclaredFields()) {
+            if (type.equals(field.getType().getName())) {
+                field.setAccessible(true);
+                return field.get(target);
+            }
+        }
+        throw new NoSuchFieldException(target.getClass().getName() + " has no " + type);
     }
 
     public static Object callDeclared(Object target, String name) throws ReflectiveOperationException {

@@ -27,10 +27,24 @@ val skipChartTourPatch: Patch = patch(
 
     execute {
         markPatchApplied("skipChartTour", skipChartTourPatch)
-        NewUserTutorialFingerprint.method.returnFalseWhenTourSkipped()
-        UpdatedUserTutorialFingerprint.method.returnFalseWhenTourSkipped()
+        val tourOffer = ChartTourOfferFingerprint.methodOrNull
+        if (tourOffer != null) {
+            tourOffer.offerNothingWhenTourSkipped()
+        } else {
+            NewUserTutorialFingerprint.method.returnFalseWhenTourSkipped()
+            UpdatedUserTutorialFingerprint.method.returnFalseWhenTourSkipped()
+        }
     }
 }
+
+private fun MutableMethod.offerNothingWhenTourSkipped() = addInstructionsWhenSwitchOn(
+    SKIP_CHART_TOUR_KEY,
+    """
+        invoke-static { }, Ljava/util/Collections;->emptyList()Ljava/util/List;
+        move-result-object t0
+        return-object t0
+    """,
+)
 
 private fun MutableMethod.returnFalseWhenTourSkipped() = addInstructionsWhenSwitchOn(
     SKIP_CHART_TOUR_KEY,

@@ -21,6 +21,7 @@
 package hx.platform;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 
 public final class PatchSwitches {
 
@@ -32,11 +33,17 @@ public final class PatchSwitches {
 
     public static final String FASTER_DOWNLOADS = "faster_downloads";
 
+    public static final String OPEN_SUBTITLE_FILES = "open_subtitle_files";
+
     private PatchSwitches() {
     }
 
     public static boolean isEnabled(Context context, String key) {
-        return context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE).getBoolean(key, true);
+        return preferences(context).getBoolean(key, true);
+    }
+
+    public static SharedPreferences preferences(Context context) {
+        return context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
 }

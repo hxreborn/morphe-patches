@@ -40,6 +40,8 @@ import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 @SuppressWarnings("unused")
 public final class MailSettings implements AppSettings {
 
+    private static final int DARK_BUTTON_COLOR = 0xFF7777F8;
+
     public static boolean removeSentFromSignature() {
         return false;
     }
@@ -145,8 +147,8 @@ public final class MailSettings implements AppSettings {
     @Override
     public void generalRows(SettingsScreen screen, List<View> rows) {
         if (swipeToSwitchAccounts() || accountNotifications()) {
-            rows.add(screen.pageRow(PatchesIcons.SUPERVISOR_ACCOUNT, AccountsPage.TITLE, accountsSummary(),
-                    () -> new AccountsPage(screen).open()));
+            rows.add(screen.pageRow(AccountsPage.KEY, PatchesIcons.SUPERVISOR_ACCOUNT, AccountsPage.TITLE,
+                    accountsSummary(), () -> new AccountsPage(screen).open()));
         }
         if (swipeToSwitchAccounts()) {
             screen.reportPatchState(swipeToSwitchAccountsName(), true);
@@ -164,8 +166,8 @@ public final class MailSettings implements AppSettings {
                     MessageOrder::setNewestFirst));
         }
         if (entireMessage()) {
-            rows.add(screen.patchSwitchRow(PatchesIcons.UNFOLD_MORE, entireMessageName(),
-                    "Opens long messages in full", EntireMessage.isShown(),
+            rows.add(screen.patchSwitchRow(PatchesIcons.UNFOLD_MORE, entireMessageName(), "Opens long messages in full",
+                    EntireMessage.isShown(),
                     screen.setting(EntireMessage.KEY, RestartPolicy.LIVE, EntireMessage::isShown),
                     EntireMessage::setShown));
         }
@@ -202,6 +204,11 @@ public final class MailSettings implements AppSettings {
                     "Hides the picture or letter beside each message", MailListParts.SENDER_PICTURES,
                     RestartPolicy.LIVE));
         }
+    }
+
+    @Override
+    public int darkButtonColor() {
+        return DARK_BUTTON_COLOR;
     }
 
     @Override

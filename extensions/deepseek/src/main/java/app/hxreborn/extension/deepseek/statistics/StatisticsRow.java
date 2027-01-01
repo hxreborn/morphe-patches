@@ -41,7 +41,7 @@ public final class StatisticsRow {
         menu.rows().patchStates().report(name, true);
         String title = MenuStrings.patchName(activity, name);
         menu.rows()
-            .actionRow(card, ICON, title,
+            .actionRow(card, AppliedPatches.CHAT_STATISTICS, ICON, title,
                     MenuStrings.patchDescription(activity, name,
                             AppliedPatches.description(AppliedPatches.CHAT_STATISTICS)),
                     () -> new StatisticsDialog(activity, menu.style()).show(title));

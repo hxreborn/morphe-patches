@@ -44,9 +44,9 @@ public final class PatchesSettingsRows extends SettingsRows {
     }
 
     @Override
-    protected LinearLayout createSwitchRow(LinearLayout card, int iconId, String title, String description,
+    protected LinearLayout createSwitchRow(LinearLayout card, String key, int iconId, String title, String description,
             boolean checked, SwitchChangeListener listener) {
-        final LinearLayout row = super.createSwitchRow(card, iconId, title, description, checked, listener);
+        final LinearLayout row = super.createSwitchRow(card, key, iconId, title, description, checked, listener);
         row.getChildAt(row.getChildCount() - 1).setContentDescription(row.getContentDescription());
         return row;
     }

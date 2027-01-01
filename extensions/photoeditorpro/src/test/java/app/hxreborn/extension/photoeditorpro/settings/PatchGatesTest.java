@@ -33,6 +33,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 
 import app.hxreborn.extension.photoeditorpro.PatchSettings;
+import app.hxreborn.extension.shared.patchesmenu.RestartPolicy;
 
 @RunWith(RobolectricTestRunner.class)
 public final class PatchGatesTest {
@@ -74,6 +75,12 @@ public final class PatchGatesTest {
         assertFalse(PatchGates.unlockPremium());
         PatchSettings.UNLOCK_PREMIUM.save(true);
         assertTrue(PatchGates.unlockPremium());
+    }
+
+    @Test
+    public void unlockPremiumNeedsARestartAndHideAdsDoesNot() {
+        assertEquals(RestartPolicy.REQUIRED, PhotoEditorSwitch.UNLOCK_PREMIUM.restartPolicy());
+        assertEquals(RestartPolicy.LIVE, PhotoEditorSwitch.HIDE_ADS.restartPolicy());
     }
 
     @Test

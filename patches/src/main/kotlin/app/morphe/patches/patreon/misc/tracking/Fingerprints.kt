@@ -20,13 +20,16 @@ internal object AmplitudeLogEventFingerprint : Fingerprint(
 )
 
 internal object AppsFlyerInitFingerprint : Fingerprint(
-    filters = listOf(methodCall(definingClass = APPS_FLYER_LIB, name = "init")),
-    custom = { _, classDef -> !classDef.type.startsWith("Lcom/appsflyer/") },
+    name = "init",
+    returnType = APPS_FLYER_LIB,
+    custom = { _, classDef -> classDef.superclass == APPS_FLYER_LIB },
 )
 
 internal object AppsFlyerStartFingerprint : Fingerprint(
-    filters = listOf(methodCall(definingClass = APPS_FLYER_LIB, name = "start")),
-    custom = { _, classDef -> !classDef.type.startsWith("Lcom/appsflyer/") },
+    name = "start",
+    returnType = "V",
+    parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;", "L"),
+    custom = { _, classDef -> classDef.superclass == APPS_FLYER_LIB },
 )
 
 internal object SentryOptionsFingerprint : Fingerprint(
@@ -51,7 +54,7 @@ internal object SiftCollectFingerprint : Fingerprint(
     parameters = listOf(),
 )
 
-internal object MuxStatsTrackingFingerprint : Fingerprint(
+internal object MuxEventDispatchFingerprint : Fingerprint(
     returnType = "V",
-    filters = listOf(string("Mux stats operations are happening after release of player.")),
+    strings = listOf("psqno", "viewinit"),
 )

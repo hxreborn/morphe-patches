@@ -72,6 +72,18 @@ public final class NavigationButtonsTest {
     }
 
     @Test
+    public void hiddenTabWithoutMemberModePrefixIsRemovedFromList() {
+        NavigationButtons.setHiddenByUser(NavigationButtons.LIBRARY, true);
+        Object library = new Tab("LibraryTab");
+        Object creatorHome = new Tab("CreatorModeHomeTab");
+
+        Object[] visible = NavigationButtons.visibleTabs(new Object[] { library, creatorHome });
+
+        assertEquals(1, visible.length);
+        assertSame(creatorHome, visible[0]);
+    }
+
+    @Test
     public void hiddenFeedStartsOnLibrary() {
         NavigationButtons.setHiddenByUser(NavigationButtons.FEED, true);
 

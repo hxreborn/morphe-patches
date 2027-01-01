@@ -28,7 +28,7 @@ import app.hxreborn.extension.photoeditorpro.trace.LiveOverlay;
 
 public final class PatchSettings {
 
-    public static final BooleanSetting HIDE_ADS = new BooleanSetting("pep_hide_ads", true, true);
+    public static final BooleanSetting HIDE_ADS = new BooleanSetting("pep_hide_ads", true);
 
     public static final BooleanSetting UNLOCK_PREMIUM = new BooleanSetting("pep_unlock_premium", true, true);
 
@@ -47,6 +47,8 @@ public final class PatchSettings {
     public static final BooleanSetting LOG_ENDPOINTS = new BooleanSetting("pep_log_endpoints", false);
 
     public static final StringSetting RUN_HISTORY = new StringSetting("pep_run_history", "");
+
+    public static final String AI_REQUESTS = "pep_ai_requests";
 
     private PatchSettings() {
     }

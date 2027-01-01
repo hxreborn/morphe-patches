@@ -57,7 +57,10 @@ import hx.platform.ProcessName;
 import hx.rewrite.DashInterceptor;
 import hx.source.EpisodeLengths;
 import hx.source.MovieBoxSource;
+import hx.subtitles.SearchLanguages;
+import hx.subtitles.SubtitleFiles;
 import hx.subtitles.SubtitleSync;
+import hx.subtitles.SubtitlesOff;
 import hx.tabs.HomeInterceptor;
 import hx.tabs.HomeTabs;
 import hx.util.Logs;
@@ -257,6 +260,9 @@ public final class AppPatch {
                 if (this.premiumUnlocked) {
                     Laboratory.unlock(manager.getClassLoader());
                 }
+                if (isMainProcess()) {
+                    SubtitlesOff.installIfEnabled(manager.getClassLoader());
+                }
                 this.laboratoryChecked = true;
             }
             if (this.tagger == null && !createTagger(manager.getClassLoader())) {
@@ -316,6 +322,8 @@ public final class AppPatch {
                 VideosAtOnceKeeper.installIfEnabled(context);
                 DebugInfo.installIfEnabled(context);
                 SubtitleSync.installIfEnabled(context);
+                SubtitleFiles.installIfEnabled(context);
+                SearchLanguages.installIfEnabled(context);
                 SettingsEntry.installIfEnabled(context);
                 StoppedWorkers.cancelIfEnabled(context);
                 return true;

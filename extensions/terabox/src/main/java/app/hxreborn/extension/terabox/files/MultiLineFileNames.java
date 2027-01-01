@@ -20,6 +20,7 @@
  */
 package app.hxreborn.extension.terabox.files;
 
+import android.view.ViewGroup;
 import android.widget.TextView;
 
 import app.hxreborn.extension.terabox.PatchSettings;
@@ -49,6 +50,10 @@ public final class MultiLineFileNames {
             }
         }
         return layout;
+    }
+
+    public static int rowHeight(int stockHeight) {
+        return PatchSettings.isFileNamesMultiLine() ? ViewGroup.LayoutParams.WRAP_CONTENT : stockHeight;
     }
 
     public static void limitToSingleLine(TextView fileName) {

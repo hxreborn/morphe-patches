@@ -10,11 +10,9 @@ package app.morphe.patches.ultimea.misc.settings
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.ultimea.misc.fix.signature.spoofSignaturePatch
@@ -29,6 +27,8 @@ import app.morphe.patches.shared.misc.extension.ultimeaSettingsExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedPatchesAboutExtensionPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 
 internal const val ULTIMEA_EXTENSION = "Lapp/hxreborn/extension/ultimea/"
 private const val MENU = "${ULTIMEA_EXTENSION}settings/PatchesMenu;"
@@ -59,11 +59,7 @@ internal val patchesSettingsPatch = patch {
     dependsOn(spoofSignaturePatch, patch {
         dependsOn(nativeMethodsPatch)
         execute {
-            icons.forEach { name ->
-                val stream = UltimeaResources::class.java.getResourceAsStream("/ultimea/drawable/$name.xml")
-                    ?: throw PatchException("Missing patches menu icon $name")
-                stream.use { resourceFile("res/drawable/$name.xml").outputStream().use(it::copyTo) }
-            }
+            copyResources("ultimea", ResourceGroup("drawable", *icons.map { "$it.xml" }.toTypedArray()))
             listOf("values" to false, "values-night" to true).forEach { (qualifier, dark) ->
                 document("res/$qualifier/styles.xml").use { document ->
                     val style = document.createElement("style")
@@ -134,5 +130,3 @@ internal val patchesSettingsPatch = patch {
         )
     }
 }
-
-private object UltimeaResources

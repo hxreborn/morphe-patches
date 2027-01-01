@@ -20,10 +20,15 @@
  */
 package app.hxreborn.extension.viber.chats;
 
+import java.util.Set;
+
 import app.hxreborn.extension.viber.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class AiPreferences {
+
+    private static final Set<String> SYNCED_FEATURE_FLAGS = Set.of("isAiReplyEnabled", "isChatSummaryEnabled",
+            "isAiInChatEnabled");
 
     private AiPreferences() {
     }
@@ -34,6 +39,10 @@ public final class AiPreferences {
 
     public static String preferenceKey(String key) {
         return PatchSettings.disableAiFeatures() ? PatchSettings.DISABLED_KEY_PREFIX + key : key;
+    }
+
+    public static boolean isDisabledFeature(String flag) {
+        return SYNCED_FEATURE_FLAGS.contains(flag) && PatchSettings.disableAiFeatures();
     }
 
     public static boolean showFeature(boolean original) {

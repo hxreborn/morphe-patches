@@ -207,8 +207,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         addFeedRows(cards);
         addPrivacyRows(cards);
         if (UpdatePrompts.isPatchIncluded()) {
-            addAlwaysOnRow(cards.card(BeRealSection.UPDATES), "ic_arrow_up_circle_fill", UpdatePrompts.patchName(),
-                    UpdatePrompts.patchDescription());
+            addAlwaysOnRow(cards.card(BeRealSection.UPDATES), PatchSettings.UPDATE_PROMPTS, "ic_arrow_up_circle_fill",
+                    UpdatePrompts.patchName(), UpdatePrompts.patchDescription());
         }
 
         final LinearLayout content = new ColumnLayout(this, this.style.dp(SettingsStyle.CONTENT_MAX_DP));
@@ -233,8 +233,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         }
         addSwitch(cards, BeRealSection.POSTING, BeRealSwitch.LATE_FLAG);
         if (NotificationCamera.isPatchIncluded()) {
-            addAlwaysOnRow(cards.card(BeRealSection.POSTING), "ic_camera", NotificationCamera.patchName(),
-                    NotificationCamera.patchDescription());
+            addAlwaysOnRow(cards.card(BeRealSection.POSTING), PatchSettings.NOTIFICATION_CAMERA, "ic_camera",
+                    NotificationCamera.patchName(), NotificationCamera.patchDescription());
         }
     }
 
@@ -252,15 +252,15 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
 
     private void addFeedRows(SectionCards<BeRealSection> cards) {
         if (SponsoredPosts.isPatchIncluded()) {
-            addAlwaysOnRow(cards.card(BeRealSection.FEED), "ic_grid_view", SponsoredPosts.patchName(),
-                    SponsoredPosts.patchDescription());
+            addAlwaysOnRow(cards.card(BeRealSection.FEED), PatchSettings.SPONSORED_POSTS, "ic_grid_view",
+                    SponsoredPosts.patchName(), SponsoredPosts.patchDescription());
         }
         addSwitch(cards, BeRealSection.FEED, BeRealSwitch.FRIEND_SUGGESTIONS);
         addSwitch(cards, BeRealSection.FEED, BeRealSwitch.STREAK_PROMPTS);
         addSwitch(cards, BeRealSection.FEED, BeRealSwitch.PROMOTIONS);
         if (YearlyRecap.isPatchIncluded()) {
-            addAlwaysOnRow(cards.card(BeRealSection.FEED), "ic_calendar", YearlyRecap.patchName(),
-                    YearlyRecap.patchDescription());
+            addAlwaysOnRow(cards.card(BeRealSection.FEED), PatchSettings.YEARLY_RECAP, "ic_calendar",
+                    YearlyRecap.patchName(), YearlyRecap.patchDescription());
         }
         addSwitch(cards, BeRealSection.FEED, BeRealSwitch.FRIENDS_OF_FRIENDS_PROMPTS);
         addSwitch(cards, BeRealSection.FEED, BeRealSwitch.LATE_LABEL);
@@ -272,12 +272,12 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         addSwitch(cards, BeRealSection.PRIVACY, BeRealSwitch.VIEW_RECEIPTS);
         addSwitch(cards, BeRealSection.PRIVACY, BeRealSwitch.TYPING_INDICATOR);
         if (DataCollection.isPatchIncluded()) {
-            addAlwaysOnRow(cards.card(BeRealSection.PRIVACY), "ic_lock_shield", DataCollection.patchName(),
-                    DataCollection.patchDescription());
+            addAlwaysOnRow(cards.card(BeRealSection.PRIVACY), PatchSettings.DATA_COLLECTION, "ic_lock_shield",
+                    DataCollection.patchName(), DataCollection.patchDescription());
         }
         if (ContactsPermission.isPatchIncluded()) {
-            addAlwaysOnRow(cards.card(BeRealSection.PRIVACY), "ic_person_crop_rectangle",
-                    ContactsPermission.patchName(), ContactsPermission.patchDescription());
+            addAlwaysOnRow(cards.card(BeRealSection.PRIVACY), PatchSettings.CONTACTS_PERMISSION,
+                    "ic_person_crop_rectangle", ContactsPermission.patchName(), ContactsPermission.patchDescription());
         }
     }
 
@@ -287,8 +287,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         }
     }
 
-    private void addAlwaysOnRow(LinearLayout card, String iconName, String title, String description) {
-        this.rows.alwaysOnRow(card, iconName, title, description);
+    private void addAlwaysOnRow(LinearLayout card, String key, String iconName, String title, String description) {
+        this.rows.alwaysOnRow(card, key, iconName, title, description);
         this.rowsWithoutSwitch++;
     }
 
@@ -323,7 +323,7 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     }
 
     private void addFolderRows(LinearLayout card) {
-        final View row = this.rows.patchRow(card, "ic_folder", "Download folder",
+        final View row = this.rows.patchRow(card, PatchSettings.DOWNLOAD_FOLDER.key, "ic_folder", "Download folder",
                 "Saves downloaded BeReals to this folder");
         final RestartSetting change = setting(PatchSettings.DOWNLOAD_FOLDER.key, RestartPolicy.LIVE,
                 PatchSettings.DOWNLOAD_FOLDER::get);
@@ -332,8 +332,8 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
     }
 
     private void addBackupRow(LinearLayout card) {
-        this.backupRow = this.rows.actionRow(card, "ic_tray_fill", MemoriesBackup.patchName(), "",
-                () -> MemoriesBackup.start(this));
+        this.backupRow = this.rows.actionRow(card, PatchSettings.MEMORIES_BACKUP, "ic_tray_fill",
+                MemoriesBackup.patchName(), "", () -> MemoriesBackup.start(this));
         this.rowsWithoutSwitch++;
         showBackupSummary();
     }

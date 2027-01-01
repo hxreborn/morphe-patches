@@ -10,16 +10,18 @@ package app.morphe.patches.tunneldoom.misc.ads
 import app.morphe.patcher.Fingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 
-internal object RewardedAdLoadFingerprint : Fingerprint(
-    definingClass = "Lcom/google/android/gms/ads/rewarded/RewardedAd;",
+internal object NextGenFullScreenAdLoadFingerprint : Fingerprint(
     name = "load",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
+    parameters = listOf(
+        "Lcom/google/android/libraries/ads/mobile/sdk/common/AdRequest;",
+        "Lcom/google/android/libraries/ads/mobile/sdk/common/AdLoadCallback;",
+    ),
 )
 
-internal object RewardedInterstitialAdLoadFingerprint : Fingerprint(
-    definingClass = "Lcom/google/android/gms/ads/rewardedinterstitial/RewardedInterstitialAd;",
-    name = "load",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+internal object NextGenBannerLoadAdFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/libraries/ads/mobile/sdk/banner/AdView;",
+    name = "loadAd",
     returnType = "V",
 )

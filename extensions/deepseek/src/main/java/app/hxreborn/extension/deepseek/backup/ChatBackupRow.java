@@ -57,7 +57,7 @@ public final class ChatBackupRow {
         String name = AppliedPatches.name(AppliedPatches.EXPORT_CHAT_BACKUP);
         menu.rows().patchStates().report(name, true);
         menu.rows()
-            .actionRow(card, ICON, MenuStrings.patchName(activity, name),
+            .actionRow(card, AppliedPatches.EXPORT_CHAT_BACKUP, ICON, MenuStrings.patchName(activity, name),
                     MenuStrings.patchDescription(activity, name,
                             AppliedPatches.description(AppliedPatches.EXPORT_CHAT_BACKUP)),
                     () -> pickDestination(activity));

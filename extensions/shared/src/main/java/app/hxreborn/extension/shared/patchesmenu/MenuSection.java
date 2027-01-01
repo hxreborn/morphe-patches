@@ -20,6 +20,10 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -34,6 +38,8 @@ public final class MenuSection {
 
     final LinearLayout card;
 
+    private final List<RowLabels> settings = new ArrayList<>();
+
     private final View onlyRow;
 
     public MenuSection(String title, String iconName, String summary, LinearLayout card) {
@@ -42,6 +48,36 @@ public final class MenuSection {
         this.summary = summary;
         this.card = card;
         this.onlyRow = (card.getChildCount() == 1) ? card.getChildAt(0) : null;
+        for (int index = 0; index < card.getChildCount(); index++) {
+            RowLabels labels = RowLabels.of(card.getChildAt(index));
+            if (labels != null) {
+                this.settings.add(labels);
+            }
+        }
+    }
+
+    List<String> keys() {
+        List<String> keys = new ArrayList<>();
+        for (RowLabels labels : this.settings) {
+            keys.add(labels.key());
+        }
+        return keys;
+    }
+
+    List<String> shownKeys() {
+        List<String> keys = new ArrayList<>();
+        for (RowLabels labels : this.settings) {
+            if (labels.requirement() == null) {
+                keys.add(labels.key());
+            }
+        }
+        return keys;
+    }
+
+    void showNew(Collection<String> newKeys) {
+        for (RowLabels labels : this.settings) {
+            labels.showNew(newKeys.contains(labels.key()));
+        }
     }
 
     int rowCount() {

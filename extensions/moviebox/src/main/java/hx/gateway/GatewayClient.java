@@ -53,12 +53,20 @@ final class GatewayClient {
     }
 
     String get(URL url) throws IOException {
+        return requestWithVisitorToken("GET", url, null);
+    }
+
+    String post(URL url, String body) throws IOException {
+        return requestWithVisitorToken("POST", url, body);
+    }
+
+    private String requestWithVisitorToken(String method, URL url, String body) throws IOException {
         if (this.signingKey == null) {
             throw new IOException("no gateway signing key");
         }
         String token = visitorToken(url);
         try {
-            return sendRequest("GET", url, null, token);
+            return sendRequest(method, url, body, token);
         } catch (IOException ex) {
             this.tokens.remove(url.getAuthority(), token);
             throw ex;

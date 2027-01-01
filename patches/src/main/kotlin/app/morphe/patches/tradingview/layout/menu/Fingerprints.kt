@@ -8,6 +8,9 @@
 package app.morphe.patches.tradingview.layout.menu
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.methodCall
+import com.android.tools.smali.dexlib2.Opcode
 
 private const val MENU_PACKAGE = "Lcom/tradingview/tradingviewapp/feature/menu/impl"
 internal const val MENU_ITEM = "$MENU_PACKAGE/state/MenuItem;"
@@ -19,6 +22,17 @@ internal object MenuRowMapperFingerprint : Fingerprint(
     name = "mapItem",
     returnType = "$MENU_PACKAGE/presenter/mapper/MenuItemUiState;",
     parameters = listOf(MENU_ITEM),
+)
+
+internal object MenuMainRowsFingerprint : Fingerprint(
+    definingClass = "$MENU_PACKAGE/presenter/mapper/MenuSectionStateMapper;",
+    returnType = "Ljava/util/List;",
+    filters = listOf(
+        fieldAccess(definingClass = REFER_FRIEND_ITEM, name = "INSTANCE", opcode = Opcode.SGET_OBJECT),
+        methodCall(name = "add", returnType = "Z"),
+        fieldAccess(definingClass = RATE_US_ITEM, name = "INSTANCE", opcode = Opcode.SGET_OBJECT),
+        methodCall(name = "add", returnType = "Z"),
+    ),
 )
 
 internal object ProfileMenuCardFingerprint : Fingerprint(

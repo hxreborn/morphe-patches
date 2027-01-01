@@ -9,6 +9,7 @@ package app.morphe.patches.airbrush.misc.premium
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -18,6 +19,8 @@ import com.android.tools.smali.dexlib2.Opcode
 
 private const val SUBSCRIPTION_PERMISSION = 1L
 private const val MEMBERSHIP_PERMISSION = 2L
+
+internal const val MEMBER_STATUS_PARAMETER = "uvstatus"
 
 internal object PermissionRestoreFingerprint : Fingerprint(
     returnType = "V",
@@ -60,5 +63,17 @@ internal object AdConsentFormFingerprint : Fingerprint(
         opcode(Opcode.SGET_BOOLEAN),
         opcode(Opcode.IF_NEZ, MatchAfterImmediately()),
         string("loadAndShowConsent(), !isEu"),
+    ),
+)
+
+internal object VideoRequestParametersFingerprint : Fingerprint(
+    name = "intercept",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf("L"),
+    filters = listOf(
+        string(MEMBER_STATUS_PARAMETER),
+        methodCall(definingClass = "Ljava/util/concurrent/ConcurrentHashMap;", name = "keys"),
+        methodCall(name = "request", parameters = emptyList(), location = MatchAfterWithin(1)),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
     ),
 )

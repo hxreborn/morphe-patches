@@ -117,6 +117,10 @@ public final class PatchSettings {
 
     public static final String ASSISTANT_AVATAR_FILE = "assistant_avatar_file";
 
+    public static final String ASSISTANT_AVATAR_CHOOSE = "assistant_avatar_choose";
+
+    public static final String ASSISTANT_AVATAR_REMOVE = "assistant_avatar_remove";
+
     public static final String TEXT_WAVE = "text_wave";
 
     public static final String TEXT_WAVE_SPEED = "text_wave_speed";

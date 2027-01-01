@@ -54,6 +54,16 @@ public class AiPreferencesTest {
     }
 
     @Test
+    public void disablesSyncedFeaturesOnlyWhenEnabled() {
+        Assert.assertTrue(AiPreferences.isDisabledFeature("isAiReplyEnabled"));
+        Assert.assertTrue(AiPreferences.isDisabledFeature("isChatSummaryEnabled"));
+        Assert.assertTrue(AiPreferences.isDisabledFeature("isAiInChatEnabled"));
+        Assert.assertFalse(AiPreferences.isDisabledFeature("isPolishMessagesEnabled"));
+        EnabledSettings.enabled = false;
+        Assert.assertFalse(AiPreferences.isDisabledFeature("isAiReplyEnabled"));
+    }
+
+    @Test
     public void marksBannerDismissedWhenEnabled() {
         Assert.assertTrue(AiPreferences.markDismissed(false));
     }

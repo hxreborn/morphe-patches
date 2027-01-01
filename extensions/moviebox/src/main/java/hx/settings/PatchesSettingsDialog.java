@@ -21,6 +21,7 @@
 package hx.settings;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -44,6 +45,8 @@ import hx.downloads.VideosAtOnce;
 import hx.laboratory.LaboratoryCountry;
 import hx.menu.SettingsEntry;
 import hx.platform.PatchSwitches;
+import hx.subtitles.DefaultSubtitleLanguage;
+import hx.subtitles.SearchLanguages;
 import hx.tabs.HiddenHomeItems;
 import hx.tabs.HomeCache;
 
@@ -61,11 +64,19 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private static final String DEBUG_ICON = "hx_moviebox_ic_debug";
 
+    private static final String DEBUG_KEY = "debug_info";
+
     private static final String PREMIUM_PATCH = "Unlock premium";
 
     private static final String HOME_ITEMS_PATCH = "Hide Home categories and rows";
 
     private static final String BUZZBOX_PATCH = "Hide BuzzBox";
+
+    private static final String DEFAULT_SUBTITLE_PATCH = "Default subtitle language";
+
+    private static final String SEARCH_LANGUAGES_PATCH = "Choose subtitle search languages";
+
+    private static final String SEARCH_ICON = "hx_moviebox_ic_search";
 
     private static final String CATEGORIES_ICON = "hx_moviebox_ic_category";
 
@@ -93,12 +104,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private final ScrollView scroll;
 
-    PatchesSettingsDialog(Activity activity) {
+    PatchesSettingsDialog(Activity activity, int pageColor) {
         super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
         configureRestart(activity.getApplicationInfo().loadLabel(activity.getPackageManager())
                 + " must restart to apply the change", PatchSettings.LOG_TAG, this::restartApp);
-        this.style = new SettingsStyle(activity);
+        this.style = new SettingsStyle(activity, pageColor);
         this.rows = new SettingsRows(activity, this.style);
         this.country = new LaboratoryCountry(activity.getClassLoader());
         this.dialog = dialog();
@@ -108,7 +119,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     void show() {
         View root = createLargeTitleScreen(SettingsEntry.ROW_TITLE, this.scroll);
         refreshContent(this.scroll);
-        root.setBackgroundColor(SettingsStyle.SCREEN_BACKGROUND);
+        root.setBackgroundColor(this.style.screenBackground);
         root.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applySystemBarInsets);
         this.dialog.setContentView(root);
         styleWindow(this.dialog.getWindow());
@@ -139,8 +150,28 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             addCountryRow(cards.card(SettingSection.CONTENT));
         }
 
+        cards.addSwitch(SettingSection.SUBTITLES, MenuSwitch.OPEN_SUBTITLE_FILES);
+        SubtitleLanguagePicker languages = new SubtitleLanguagePicker(this.activity, this.style,
+                () -> refreshContent(this.scroll));
+        if (applied.contains(DEFAULT_SUBTITLE_PATCH)) {
+            this.rows.choiceRow(cards.card(SettingSection.SUBTITLES), COUNTRY_ICON, languages.defaultTitle(),
+                    MenuStrings.text(this.activity, "hx_moviebox_default_subtitle_description",
+                            "Picked for every new video"),
+                    languages.defaultLabel(), setting(DefaultSubtitleLanguage.KEY, RestartPolicy.LIVE,
+                            () -> DefaultSubtitleLanguage.code(this.activity)),
+                    languages::showDefault);
+        }
+        if (applied.contains(SEARCH_LANGUAGES_PATCH)) {
+            this.rows.choiceRow(cards.card(SettingSection.SUBTITLES), SEARCH_ICON, languages.searchTitle(),
+                    MenuStrings.text(this.activity, "hx_moviebox_search_languages_description",
+                            "Tabs in the player's subtitle search"),
+                    languages.searchLabel(), setting(SearchLanguages.HIDDEN_KEY, RestartPolicy.LIVE,
+                            () -> SearchLanguages.hidden(this.activity)),
+                    languages::showSearch);
+        }
+
         if (DebugInfo.isInstalled()) {
-            this.rows.actionRow(cards.card(SettingSection.SUPPORT), DEBUG_ICON, DebugReport.LABEL,
+            this.rows.actionRow(cards.card(SettingSection.SUPPORT), DEBUG_KEY, DEBUG_ICON, DebugReport.LABEL,
                     DEBUG_INFO_DESCRIPTION, () -> DebugReport.copyAndShare(this.activity));
         }
 
@@ -162,6 +193,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             this.country.save(LaboratoryCountry.NO_COUNTRY);
         }
         resetVideosAtOnce();
+        if (AppliedPatches.names().contains(DEFAULT_SUBTITLE_PATCH)) {
+            DefaultSubtitleLanguage.save(this.activity, DefaultSubtitleLanguage.MOVIEBOX_CHOICE);
+        }
+        if (AppliedPatches.names().contains(SEARCH_LANGUAGES_PATCH)) {
+            SearchLanguages.saveHidden(this.activity, Collections.emptySet());
+        }
         if (PatchSettings.resetToDefaults() && AppliedPatches.names().contains(HOME_ITEMS_PATCH)) {
             HomeCache.applyHiddenItems(this.activity);
         }
@@ -341,9 +378,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         if (window == null) {
             return;
         }
-        window.setBackgroundDrawable(new ColorDrawable(SettingsStyle.SCREEN_BACKGROUND));
-        window.setStatusBarColor(SettingsStyle.SCREEN_BACKGROUND);
-        window.setNavigationBarColor(SettingsStyle.SCREEN_BACKGROUND);
+        window.setBackgroundDrawable(new ColorDrawable(this.style.screenBackground));
+        window.setStatusBarColor(this.style.screenBackground);
+        window.setNavigationBarColor(this.style.screenBackground);
     }
 
     @SuppressWarnings("deprecation")

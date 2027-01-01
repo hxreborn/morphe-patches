@@ -17,6 +17,7 @@ import app.morphe.patcher.newInstance
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patches.protonvpn.misc.anchors.ServerGroupToStringFingerprint
 import app.morphe.patches.protonvpn.misc.anchors.ToStringFingerprint
 import app.morphe.patches.protonvpn.misc.anchors.resourceField
 import app.morphe.patches.protonvpn.misc.restrictions.freeServerCheckFingerprint
@@ -27,8 +28,6 @@ import com.android.tools.smali.dexlib2.iface.Method
 internal fun serverListFilterFingerprint() = freeServerCheckFingerprint(
     opcode(Opcode.IF_NEZ, MatchAfterImmediately()),
 )
-
-internal object ServerGroupToStringFingerprint : ToStringFingerprint("ServerGroup(data=")
 
 internal fun Method.tierParameterIndex() = parameterTypes.indexOfFirst { it.toString() == "Ljava/lang/Integer;" }
 

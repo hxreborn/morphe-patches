@@ -55,9 +55,9 @@ final class SettingsRows extends app.hxreborn.extension.shared.patchesmenu.Setti
     }
 
     @Override
-    protected LinearLayout createSwitchRow(LinearLayout card, String icon, String title, String description,
+    protected LinearLayout createSwitchRow(LinearLayout card, String key, String icon, String title, String description,
             boolean checked, SwitchChangeListener listener) {
-        LinearLayout row = super.createSwitchRow(card, icon, title, description, checked, listener);
+        LinearLayout row = super.createSwitchRow(card, key, icon, title, description, checked, listener);
         String label = title + ". " + description;
         row.setContentDescription(label);
         row.getChildAt(1).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
