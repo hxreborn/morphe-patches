@@ -20,6 +20,6 @@ val hideAdsPatch = patch(
 
     execute {
         ShouldShowAdFingerprint.matchAll(2..2).forEach { it.method.returnEarly(false) }
-        ConsentSdkAvailabilityFingerprint.method.returnEarly(false)
+        listOf(ConsentSdkAvailabilityFingerprint, AdSdkStartFingerprint).forEach { it.method.returnEarly(false) }
     }
 }
