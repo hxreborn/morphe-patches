@@ -1,3 +1,65 @@
+## [1.119.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.119.0-dev.4...v1.119.0-dev.5) (2027-01-01)
+
+### Bug Fixes
+
+* **Biobird Flashcards:** remove `2.0.2` app target ([3a5bbf0](https://github.com/hxreborn/morphe-patches/commit/3a5bbf040862659bfb2c765ca11af316429644a6))
+* **Cxxdroid:** remove `5.6_arm64` app target ([70b5346](https://github.com/hxreborn/morphe-patches/commit/70b5346375c3bd8c9fcf2e6cc2648674922f7814))
+* **MovieBox:** keep chosen region during connection drops ([ce9f506](https://github.com/hxreborn/morphe-patches/commit/ce9f506feff52da227ebcaa6f99924f418561e1b))
+* **Snapseed - More export sizes:** show message when saving fails ([d21fa6c](https://github.com/hxreborn/morphe-patches/commit/d21fa6cd7afda480f3e0026e0e74ab834a8b3435))
+* **Symfonium:** remove `15.0.1` and `14.0.0 TV` app targets ([4dd8259](https://github.com/hxreborn/morphe-patches/commit/4dd825998b5d8073118d5c3fe7da74881db10803))
+* **Viber - Disable AI features:** keep Suggest replies hidden ([21d7fe3](https://github.com/hxreborn/morphe-patches/commit/21d7fe31c8ac21f178fb8c42bb4e342a1a3a0b86))
+
+### New Features
+
+* **Candy Crush Saga - Close game with Back:** end the game from the map ([5505694](https://github.com/hxreborn/morphe-patches/commit/55056945990835ac27b89585e7e1e55ae2329929)), closes [#1815](https://github.com/hxreborn/morphe-patches/issues/1815)
+* **Grammarly:** add Unlock Pro suggestions patch ([26729c8](https://github.com/hxreborn/morphe-patches/commit/26729c85e698aedce333385db9cee33d3ea14772))
+* **Kick - Download videos:** save clips and past broadcasts ([8e89e88](https://github.com/hxreborn/morphe-patches/commit/8e89e88af1a86d2c7b163ac810b0450f1faadf22))
+* **MovieBox - AMOLED dark theme:** turn page backgrounds pure black ([ef81a58](https://github.com/hxreborn/morphe-patches/commit/ef81a58690598f9c3407af429947f25058e3a7a8))
+* **MovieBox - Default subtitle language:** add Off for new videos ([4b8b6dc](https://github.com/hxreborn/morphe-patches/commit/4b8b6dc7784ea341e6013587bff33ee86f3b4086))
+* **MovieBox - Unlock premium:** hide Speed up button in player ([62dc151](https://github.com/hxreborn/morphe-patches/commit/62dc1513fa4116a4799569ccb2200c53e244c4b2))
+* **MovieBox TV - AMOLED dark theme:** turn page backgrounds pure black ([bc1f84f](https://github.com/hxreborn/morphe-patches/commit/bc1f84f9b75ffe321f28e3915f74fff78e22551d))
+* **MovieBox TV - Download videos:** save movies and episodes as files ([fd4771a](https://github.com/hxreborn/morphe-patches/commit/fd4771a07a3162477388fdec265153e3a13aa2db))
+* **Proton Authenticator, Proton Mail, Proton Pass, Proton Pass (F-Droid), Proton VPN, Proton VPN (F-Droid):** Custom accent color: add Brightness slider ([f29ffe5](https://github.com/hxreborn/morphe-patches/commit/f29ffe5895cdf6a20133b7e4ea24e2e28b5cf476)), closes [#1831](https://github.com/hxreborn/morphe-patches/issues/1831)
+* **Snapseed - Unlock hidden features:** add drawing and photo ratings ([78b0c67](https://github.com/hxreborn/morphe-patches/commit/78b0c67f68b49884e2d32000bbc69bb610089ff1))
+* **Snapseed - Unlock hidden features:** add one-tap Auto button ([7799b87](https://github.com/hxreborn/morphe-patches/commit/7799b8709250771108349b6002d74b76e79d9edc))
+* **Snapseed:** add Disable analytics patch ([eb13295](https://github.com/hxreborn/morphe-patches/commit/eb13295638f5da47661c06ff8a97a1282aefb087))
+* **Snapseed:** add Disable prompts patch ([df87139](https://github.com/hxreborn/morphe-patches/commit/df871391876fbd5b2a361eb5b0fa51b2e5f7a451))
+* **Snapseed:** add Export folder patch ([3f1acb0](https://github.com/hxreborn/morphe-patches/commit/3f1acb038370ce2c726110d6f04af7a4509d2e1e))
+* **Snapseed:** add File browser patch ([4b7842a](https://github.com/hxreborn/morphe-patches/commit/4b7842ad081dd10f7766400f0971b6615560c374))
+* **Snapseed:** add More crop ratios patch ([222e47d](https://github.com/hxreborn/morphe-patches/commit/222e47d9a1bce489599d4d473e5af81b5e8a6872))
+* **Snapseed:** add More export sizes patch ([fbbe775](https://github.com/hxreborn/morphe-patches/commit/fbbe775de45af0fee9aec123e614c1697080d0c0))
+* **Snapseed:** add patches menu ([0fca8df](https://github.com/hxreborn/morphe-patches/commit/0fca8dfeaeac9737246ce9857e5ef2cf5517ef44))
+* **Snapseed:** add Plain font patch ([97f86b9](https://github.com/hxreborn/morphe-patches/commit/97f86b9e2baf513c54b4511d7b50d4694b267c9e))
+* **Snapseed:** add Restore missing features patch ([8256988](https://github.com/hxreborn/morphe-patches/commit/8256988e7ec94020bc6e618d212ab80bc920f5c1))
+* **Snapseed:** add Unlock hidden features patch ([3abc488](https://github.com/hxreborn/morphe-patches/commit/3abc4881dc8e16ddd2aa6e6565b19b4e46bfbeb7))
+
+### Updated App Support
+
+* **AliExpress:** add support for `8.185.2` ([2b3c0c7](https://github.com/hxreborn/morphe-patches/commit/2b3c0c7c00638b84b29ab6e978642a07125ac24c))
+* **AT Theme Studio:** add support for `2.1.0` ([6fcd680](https://github.com/hxreborn/morphe-patches/commit/6fcd68016b14b69e5d5d861d0c5f3236fe56384f))
+* **blockit:** add support for `2.3.10` ([e41af65](https://github.com/hxreborn/morphe-patches/commit/e41af65a80f4e051166c3a82a17cc375f328644c))
+* **botim:** add support for `4.24.1` ([b18f446](https://github.com/hxreborn/morphe-patches/commit/b18f446a03b15712318c6b4b810e97e846810a72))
+* **Etsy:** add support for `8.10.0` ([96b4c1f](https://github.com/hxreborn/morphe-patches/commit/96b4c1f29e5ec9cda84c5098a6cb631449181353))
+* **Film(ish):** add support for `2.0.5` ([9e87679](https://github.com/hxreborn/morphe-patches/commit/9e87679c08b383a08e3112cd977c0529ec74808d))
+* **Glassify:** add support for `1.8.4` ([c40c585](https://github.com/hxreborn/morphe-patches/commit/c40c585eeef32207bef3ae4adeff0a64f39449e6))
+* **Graph Messenger:** add support for `13.4.6.3` ([a40ec14](https://github.com/hxreborn/morphe-patches/commit/a40ec143d96e5522a28a05c217aaddc857eb9214))
+* **MuscleWiki:** add support for `3.3.0` ([7128aa5](https://github.com/hxreborn/morphe-patches/commit/7128aa5e500b09b7c30fbf7416d55f4424158e8b))
+* **One4Home Launcher:** add support for `0.5.371` ([99d530a](https://github.com/hxreborn/morphe-patches/commit/99d530a42071db9ebd2d4414eb58449f59068f4a))
+* **Outlook:** add support for `5.2649.3` ([8b7e5c1](https://github.com/hxreborn/morphe-patches/commit/8b7e5c190a514e4798b7f3c2927efcddb23bdcba))
+* **Patreon:** add support for `126.51.0.15` ([51ee908](https://github.com/hxreborn/morphe-patches/commit/51ee9088d1ba2ed84cf4f4f895955a978531332b))
+* **Privacy Notes:** add support for `1.0.95` ([f85983a](https://github.com/hxreborn/morphe-patches/commit/f85983a8448d1723cb1b63ec000012f59e5ccf0b))
+* **Quick Cursor:** add support for `3.5.0` ([3ee26d9](https://github.com/hxreborn/morphe-patches/commit/3ee26d9c8f5c2f35fd053048816337ee7b553a51))
+* **ReadEra:** add support for `26.12.04+2380` ([2b7e4fa](https://github.com/hxreborn/morphe-patches/commit/2b7e4fa7ec3d24afe4e6fd91c6ca4b0358585524))
+* **Sygic:** add support for `26.8.1-124997` ([ef45962](https://github.com/hxreborn/morphe-patches/commit/ef45962055244d04a6c79f755f078cab3774b1a3))
+* **Symfonium:** add support for `16.0.0 TV` and `16.0.0` build 127964 ([f153f74](https://github.com/hxreborn/morphe-patches/commit/f153f74fa2b21c8e6fbd0099a1cdbfab16904325))
+* **The Wonder Weeks - Baby Leaps:** add support for `14.1.0` ([c636205](https://github.com/hxreborn/morphe-patches/commit/c63620507f8e2595d147614ee1a7bcec252678bb))
+* **UPTCL:** add support for `11.0.42` ([992cb01](https://github.com/hxreborn/morphe-patches/commit/992cb0121c85d7fff3098a803a525b71180f3036)), closes [#1816](https://github.com/hxreborn/morphe-patches/issues/1816)
+* **Video MP3 Converter:** add support for `2.8.2` build 329 ([a58824e](https://github.com/hxreborn/morphe-patches/commit/a58824ea24d9068b75e71d59ee0e20c3e9a9c13f))
+* **VoCat - My Own Vocabulary:** add support for `5.3.2` ([ffd056c](https://github.com/hxreborn/morphe-patches/commit/ffd056cc86d031bfaeaaf008bb0adda25328a5e9))
+* **vpnify:** add support for `2.3.3` ([d2c70a9](https://github.com/hxreborn/morphe-patches/commit/d2c70a94a3d9b71c45e91fdf7c4056bbd61d7405))
+* **Wattpad:** add support for `11.46.0` ([7d03d9b](https://github.com/hxreborn/morphe-patches/commit/7d03d9b8d8c0b75f624fe7a40eecb8d9be5c4cfd))
+* **Write It! - Learn Languages:** add support for `2026.12.5` ([f56a1a9](https://github.com/hxreborn/morphe-patches/commit/f56a1a9ec4a3c51cb8ffb8b21253eda34ef17533))
+
 ## [1.119.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.119.0-dev.3...v1.119.0-dev.4) (2027-01-01)
 
 ### Bug Fixes

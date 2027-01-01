@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.119.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1017 patches** across **265 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.119.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1032 patches** across **267 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -130,7 +130,7 @@
 
 **Supported versions:**
 
-| 8.180.6 | 8.182.2 |
+| 8.182.2 | 8.185.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -333,7 +333,7 @@
 
 **Supported versions:**
 
-| 1.3.0 | 2.0.0 |
+| 2.0.0 | 2.1.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -566,8 +566,8 @@
 
 **Supported versions:**
 
-| 2.0.2 | 3.0.0 | 4.0.0 |
-| :---: | :---: | :---: |
+| 3.0.0 | 4.0.0 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -617,7 +617,7 @@
 
 **Supported versions:**
 
-| 2.3.6 | 2.3.9 |
+| 2.3.9 | 2.3.10 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -685,7 +685,7 @@
 
 **Supported versions:**
 
-| 4.22.1 | 4.23.1 |
+| 4.23.1 | 4.24.1 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -747,6 +747,7 @@
 |---|---|
 | <a id="candy-crush-saga-add-boosters"></a>[**Add boosters**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/boosters/AddBoostersPatch.kt) | Adds 1,000 of each booster every time the game starts. A booster is usable from its usual level, or from the first level with Unlock booster slots. |
 | <a id="candy-crush-saga-add-extra-moves"></a>[**Add extra moves**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/moves/AddExtraMovesPatch.kt) | Starts every level with five extra moves. |
+| <a id="candy-crush-saga-close-game-with-back"></a>[**Close game with Back**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/exit/CloseGameWithBackPatch.kt) | Pressing Back on the map or the title screen ends the game and removes it from recent apps. |
 | <a id="candy-crush-saga-disable-events"></a>[**Disable events**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/events/DisableEventsPatch.kt) | Turns off limited-time events such as races, quests and leagues. |
 | <a id="candy-crush-saga-disable-notifications"></a>[**Disable notifications**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/notifications/DisableNotificationsPatch.kt) | Stops game reminders and the notification permission prompt. |
 | <a id="candy-crush-saga-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/candycrushsaga/misc/tracking/DisableTrackingPatch.kt) | Stops AppsFlyer, Braze, Firebase Analytics and Google measurement from collecting data, and removes the advertising ID and install referrer permissions. Braze push and in-app messages stop too. |
@@ -1102,8 +1103,8 @@
 
 **Supported versions:**
 
-| 5.6_arm64 | 6.0_arm64 | 6.1_arm64 |
-| :---: | :---: | :---: |
+| 6.0_arm64 | 6.1_arm64 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -1443,7 +1444,7 @@
 
 **Supported versions:**
 
-| 8.6.0 | 8.8.0 |
+| 8.8.0 | 8.10.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1525,7 +1526,7 @@
 
 **Supported versions:**
 
-| 1.2.3 | 1.2.4 |
+| 1.2.4 | 2.0.5 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1687,7 +1688,7 @@
 
 **Supported versions:**
 
-| 1.7.2 | 1.8.3 |
+| 1.8.3 | 1.8.4 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -1699,14 +1700,29 @@
 
 ---
 
+## Grammarly (com.grammarly.android.keyboard)
+
+<img src="https://publicmetadata.co.uk/com.grammarly.android.keyboard" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2.128.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="grammarly-unlock-pro-suggestions"></a>[**Unlock Pro suggestions**](patches/src/main/kotlin/app/morphe/patches/grammarly/suggestions/UnlockProSuggestionsPatch.kt) | Shows the full text of Pro writing suggestions and lets you apply them. |
+
+---
+
 ## Graph Messenger (ir.ilmili.telegraph)
 
 <img src="https://publicmetadata.co.uk/ir.ilmili.telegraph" width="48" height="48" align="top" alt="">
 
 **Supported versions:**
 
-| 13.2.2.2 |
-| :---: |
+| 13.4.6.3 | 13.2.2.2 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -2173,6 +2189,7 @@
 | Patch | Details |
 |---|---|
 | <a id="kick-amoled-dark-theme"></a>**AMOLED dark theme** | Replaces the dark theme background with pure black. Disables over-the-air updates that would restore the original background. |
+| <a id="kick-download-videos"></a>[**Download videos**](patches/src/main/kotlin/app/morphe/patches/kick/video/download/DownloadVideosPatch.kt) | Adds Download to the player settings of clips and past broadcasts. Saves the video in the chosen quality to the Movies folder. Disables over-the-air updates that would remove the change. |
 | <a id="kick-keep-playing-over-other-apps"></a>[**Keep playing over other apps**](patches/src/main/kotlin/app/morphe/patches/kick/audio/KeepPlayingPatch.kt) | Keeps a stream playing when another app plays sound. Calls still pause it, and it resumes after the call. Disables over-the-air updates that would remove the change. |
 | <a id="kick-remember-video-quality"></a>[**Remember video quality**](patches/src/main/kotlin/app/morphe/patches/kick/video/quality/RememberVideoQualityPatch.kt) | Keeps the chosen video quality in new streams and after a restart. Disables over-the-air updates that would remove the change. |
 
@@ -2536,9 +2553,10 @@
 
 | Patch | Details |
 |---|---|
+| <a id="moviebox-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="moviebox-choose-subtitle-search-languages"></a>[**Choose subtitle search languages**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/subtitles/ChooseSubtitleSearchLanguagesPatch.kt) | Adds Persian to the player's subtitle search. You can hide the other languages in hxreborn patches. |
 | <a id="moviebox-copy-debug-info"></a>[**Copy debug info**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/debuginfo/CopyDebugInfoPatch.kt) | Adds a Debug info button to the player's top bar and, with Save downloads to phone, a Copy debug info row to Save to phone in Downloads. The report copies app, device and network details plus the source and server of each stream and download quality, leaves out IP addresses and opens the share sheet. |
-| <a id="moviebox-default-subtitle-language"></a>[**Default subtitle language**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/subtitles/DefaultSubtitleLanguagePatch.kt) | Adds a subtitle language to choose in hxreborn patches. New videos start with it, and with English when a video lacks it. |
+| <a id="moviebox-default-subtitle-language"></a>[**Default subtitle language**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/subtitles/DefaultSubtitleLanguagePatch.kt) | Adds a subtitle language to choose in hxreborn patches, or Off. New videos start with it, and with English when a video lacks it. |
 | <a id="moviebox-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/update/DisableUpdatePromptsPatch.kt) | Removes update prompts and forced updates. |
 | <a id="moviebox-hide-buzzbox"></a>[**Hide BuzzBox**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/buzzbox/HideBuzzBoxPatch.kt) | Removes the BuzzBox tabs from the bottom navigation bar and the home screen. |
 | <a id="moviebox-hide-home-categories-and-rows"></a>[**Hide Home categories and rows**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/homeitems/HideHomeItemsPatch.kt) | Hides the home screen categories and rows you pick in the patches menu. |
@@ -2567,8 +2585,10 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 | Patch | Details |
 |---|---|
+| <a id="moviebox-tv-amoled-dark-theme"></a>[**AMOLED dark theme**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/theme/AmoledThemePatch.kt) | Replaces the dark theme background with pure black. |
 | <a id="moviebox-tv-custom-skip-length"></a>[**Custom skip length**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/seek/CustomSkipLengthPatch.kt) | Adds skip lengths from 10 seconds to 10 minutes to the player's speed settings. |
 | <a id="moviebox-tv-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/update/DisableUpdatePromptsPatch.kt) | Removes update prompts and forced updates. |
+| <a id="moviebox-tv-download-videos"></a>[**Download videos**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/downloads/DownloadVideosPatch.kt) | Adds a Download button to the page of a movie or episode. It saves the chosen quality to Movies/MovieBox. |
 | <a id="moviebox-tv-fix-empty-search-results"></a>[**Fix empty search results**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/search/FixEmptySearchResultsPatch.kt) | Finds movies and series that the search leaves out, such as titles with the word "classroom". |
 | <a id="moviebox-tv-fix-quality-selection"></a>[**Fix quality selection**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/quality/FixQualitySelectionPatch.kt) | Makes the quality choices in the player switch the stream to 480p, 720p or 1080p, by remote or by touch. |
 | <a id="moviebox-tv-fix-region-selection"></a>[**Fix region selection**](patches/src/main/kotlin/app/morphe/patches/movieboxtv/misc/region/FixRegionSelectionPatch.kt) | Makes a new Region setting show its titles without a restart, also on devices with a SIM card. |
@@ -2586,7 +2606,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.2.8 | 3.2.9 |
+| 3.2.9 | 3.3.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -2971,7 +2991,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 0.5.278 | 0.5.359 |
+| 0.5.359 | 0.5.371 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3017,7 +3037,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 5.2647.1 | 5.2649.2 |
+| 5.2649.2 | 5.2649.3 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3072,7 +3092,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 126.48.0.15 | 126.49.0.14 |
+| 126.49.0.14 | 126.51.0.15 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3523,7 +3543,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 0.654.2 | 1.0.17 |
+| 1.0.17 | 1.0.95 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3869,7 +3889,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 3.4.2 | 3.4.3 |
+| 3.4.3 | 3.5.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -3970,7 +3990,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 26.05.20+2300 | 26.11.06+2360 |
+| 26.11.06+2360 | 26.12.04+2380 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -4298,6 +4318,29 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Snapseed (com.niksoftware.snapseed)
+
+<img src="https://publicmetadata.co.uk/com.niksoftware.snapseed" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 4.2.6.1046503647 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="snapseed-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/snapseed/misc/analytics/DisableAnalyticsPatch.kt) | Stops usage, performance and crash reports to Google. |
+| <a id="snapseed-disable-prompts"></a>[**Disable prompts**](patches/src/main/kotlin/app/morphe/patches/snapseed/misc/prompts/DisablePromptsPatch.kt) | Removes update screens, the age survey, Google Play rating requests and the release notes banner. |
+| <a id="snapseed-export-folder"></a>[**Export folder**](patches/src/main/kotlin/app/morphe/patches/snapseed/misc/export/ExportFolderPatch.kt) | Saves edited photos, camera shots and layouts to a folder under Pictures that you choose in the patches menu. |
+| <a id="snapseed-file-browser"></a>[**File browser**](patches/src/main/kotlin/app/morphe/patches/snapseed/misc/files/FileBrowserPatch.kt) | Opens the file browser when you add photos, with every folder and SD card. |
+| <a id="snapseed-more-crop-ratios"></a>[**More crop ratios**](patches/src/main/kotlin/app/morphe/patches/snapseed/misc/crop/CropRatiosPatch.kt) | Adds crop ratios 65:24 (XPan), 20:9 and 8:7, each in landscape and portrait. |
+| <a id="snapseed-more-export-sizes"></a>[**More export sizes**](patches/src/main/kotlin/app/morphe/patches/snapseed/misc/export/ExportSizesPatch.kt) | Adds 2500 px and 3000 px to Image sizing. Choose others from 1080 px to 8000 px in the patches menu. |
+| <a id="snapseed-plain-font"></a>[**Plain font**](patches/src/main/kotlin/app/morphe/patches/snapseed/misc/font/PlainFontPatch.kt) | Replaces the typewriter font in menus and tools with the app's plain font. |
+| <a id="snapseed-restore-missing-features"></a>[**Restore missing features**](patches/src/main/kotlin/app/morphe/patches/snapseed/misc/features/RestoreMissingFeaturesPatch.kt) | Brings back features that patched apps lose, such as Layouts, Denoise, camera RAW, tool sorting, screen density and the language picker. |
+| <a id="snapseed-unlock-hidden-features"></a>[**Unlock hidden features**](patches/src/main/kotlin/app/morphe/patches/snapseed/misc/features/UnlockHiddenFeaturesPatch.kt) | Adds a one-tap Auto button, more Layouts tools, camera focus peaking and denoise, recent photos, star ratings, frames outside the photo, color palettes, export settings, last edits for several photos and full HEIC photo data. |
+
+---
+
 ## Spike Stats - Valorant Tracker (crocusgames.com.spikestats)
 
 <img src="https://publicmetadata.co.uk/crocusgames.com.spikestats" width="48" height="48" align="top" alt="">
@@ -4371,7 +4414,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 26.7.1-123008 | 26.7.2-123554 |
+| 26.7.2-123554 | 26.8.1-124997 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -4388,8 +4431,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 15.0.1 | 15.1.0 | 16.0.0 | [14.0.0 TV](https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast-android-tv/symfonium-music-player-cast-android-tv-14-0-0-tv-release/ "Download stock APK") | [15.1.0 TV](https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast-android-tv/symfonium-music-player-cast-android-tv-15-1-0-tv-release/ "Download stock APK") |
-| :---: | :---: | :---: | :---: | :---: |
+| 15.1.0 | 16.0.0 | [15.1.0 TV](https://www.apkmirror.com/apk/tolriq/symfonium-music-player-cast-android-tv/symfonium-music-player-cast-android-tv-15-1-0-tv-release/ "Download stock APK") | 16.0.0 TV |
+| :---: | :---: | :---: | :---: |
 
 Always verify the downloaded APK's SHA-256 against a trusted checksum before patching.
 
@@ -4439,7 +4482,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 14.0.2 | 14.0.3 |
+| 14.0.3 | 14.1.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -4596,8 +4639,8 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 **Supported versions:**
 
-| 11.0.41 |
-| :---: |
+| 11.0.42 | 11.0.41 |
+| :---: | :---: |
 
 | Patch | Details |
 |---|---|
@@ -4751,7 +4794,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 5.2.2 | 5.2.4 |
+| 5.2.4 | 5.3.2 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -4800,7 +4843,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 2.3.1 | 2.3.2 |
+| 2.3.2 | 2.3.3 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -4878,7 +4921,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 11.44.0 | 11.45.0 |
+| 11.45.0 | 11.46.0 |
 | :---: | :---: |
 
 | Patch | Details |
@@ -4965,7 +5008,7 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 
 **Supported versions:**
 
-| 2026.11.6 | 2026.11.7 |
+| 2026.11.7 | 2026.12.5 |
 | :---: | :---: |
 
 | Patch | Details |
