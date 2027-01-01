@@ -8,7 +8,6 @@
 package app.morphe.patches.patreon.layout.launcher
 
 import app.morphe.patcher.Match.InstructionMatch
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -39,32 +38,9 @@ val hideHomeTabPatch: Patch = patch(
     execute {
         markFeaturePatched(HOME_TAB_CLASS, hideHomeTabPatch)
 
-        val membershipsTab = MembershipsTabToStringFingerprint.classDef
-        val tabInterface = membershipsTab.interfaces.single()
-        val legacyLauncherTabs = launcherTabsFingerprint(membershipsTab.type).matchOrNull()
-
-        if (legacyLauncherTabs != null) {
-            val (membershipsRead, _, homeRead, _, tabsResult) = legacyLauncherTabs.instructionMatches
-            val (fallbackResult, fallbackCall) = legacyLauncherTabs.instructionMatches.asReversed()
-
-            legacyLauncherTabs.method.apply {
-                val tabsRegister = tabsResult.getInstruction<OneRegisterInstruction>().registerA
-                val fallbackIndex = fallbackCall.index
-                val fallbackRegister = fallbackResult.getInstruction<OneRegisterInstruction>().registerA
-
-                addInstruction(fallbackResult.index + 1, "check-cast v$fallbackRegister, $tabInterface")
-                addInstruction(
-                    fallbackIndex + 1,
-                    "invoke-interface { v$tabsRegister, v$fallbackRegister }, Ljava/util/List;->get(I)Ljava/lang/Object;",
-                )
-                replaceInstruction(fallbackIndex, "const/4 v$fallbackRegister, 0x0")
-
-                hideHomeRead(membershipsRead, homeRead)
-            }
-            return@execute
-        }
-
-        val homeTab = HomeTabToStringFingerprint.classDef
+        val tabInterface = LauncherStateToStringFingerprint.instructionMatches[1].fieldReference.type
+        val membershipsTab = launcherTabToStringFingerprint(tabInterface, "Memberships").classDef
+        val homeTab = launcherTabToStringFingerprint(tabInterface, "Home").classDef
         val launcherState = launcherStateFingerprint(membershipsTab.type, homeTab.type)
         val (membershipsRead, homeRead, containsCall, fallbackRead) = launcherState.instructionMatches
         launcherState.method.apply {

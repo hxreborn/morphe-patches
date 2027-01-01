@@ -12,7 +12,6 @@ import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
-import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 internal fun launcherSectionItemsFingerprint(sectionSchema: String) = Fingerprint(
@@ -55,8 +54,7 @@ internal object DataResultSuccessToStringFingerprint : Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",
     parameters = listOf(),
-    filters = listOf(string("Success(data=")),
-    custom = { _, classDef -> classDef.sourceFile == "DataResult.kt" },
+    strings = listOf("Success(data=", ")"),
 )
 
 internal fun feedSectionItemStatesFingerprint(dataResult: String) = Fingerprint(

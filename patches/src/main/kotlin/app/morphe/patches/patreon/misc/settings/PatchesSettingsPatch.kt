@@ -178,7 +178,7 @@ internal val patchesSettingsPatch = patch {
 private fun replaceSettingsStyleStubs() {
     mutableClassDefBy(SETTINGS_STYLE_CLASS).replaceResourceIdStubs(
         ResourceType.DRAWABLE,
-        mapOf("backIconDrawable" to "ic_arrow_back_black_24"),
+        mapOf("backIconDrawable" to "stream_compose_ic_arrow_back"),
     )
 }
 

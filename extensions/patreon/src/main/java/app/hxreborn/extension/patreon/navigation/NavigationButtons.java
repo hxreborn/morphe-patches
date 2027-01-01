@@ -48,6 +48,8 @@ public final class NavigationButtons {
 
     public static final String HIDE_TAB_KEY_PREFIX = "hide_navigation_tab_";
 
+    private static final String MEMBER_MODE_PREFIX = "MemberMode";
+
     private static final String FEED_EXCEPTION = " unless Library and Community are hidden";
 
     private NavigationButtons() {
@@ -89,11 +91,15 @@ public final class NavigationButtons {
     public static Object[] visibleTabs(Object[] tabs) {
         List<Object> visible = new ArrayList<>(tabs.length);
         for (Object tab : tabs) {
-            if (tab != null && !isHidden(tab.toString())) {
+            if (tab != null && !isHidden(memberModeName(tab.toString()))) {
                 visible.add(tab);
             }
         }
         return visible.toArray();
+    }
+
+    private static String memberModeName(String tab) {
+        return tab.startsWith(MEMBER_MODE_PREFIX) ? tab : MEMBER_MODE_PREFIX + tab;
     }
 
     public static boolean startsOnLibrary() {

@@ -8,6 +8,7 @@
 package app.morphe.patches.patreon.layout.home
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
@@ -24,7 +25,7 @@ private const val FEEDS_V2_CARD_POST = "$SCHEMA_PACKAGE/FeedsV2LauncherCardPostS
 private const val QUICK_POST_CARD = "$SCHEMA_PACKAGE/FeedCardQuickPostLevel2Schema;"
 private const val POST_ID = "Lcom/patreon/android/database/model/ids/PostId;"
 private const val CAMPAIGN_ID = "Lcom/patreon/android/database/model/ids/CampaignId;"
-private const val NETWORK_SCHEMA = "Lcom/patreon/android/network/intf/schema/NetworkSchema;"
+private const val EMPTY_SCHEMA = "Lcom/patreon/android/network/intf/schema/EmptySchema;"
 
 private class FeedGetter(val definingClass: String, val name: String, val fieldType: String? = null)
 
@@ -77,7 +78,8 @@ internal fun replaceHomeFeedStubs(extensionClass: String) {
         FeedGetter(FEEDS_V2_CARD_POST, "getPost"),
         FeedGetter(QUICK_POST_CARD, "getPost"),
     )
-    replaceGetterStub(extensionClass, "stringIdOf", FeedGetter(NETWORK_SCHEMA, "getStringId"))
+    val networkSchema = checkNotNull(classDefBy(EMPTY_SCHEMA).superclass)
+    replaceGetterStub(extensionClass, "stringIdOf", FeedGetter(networkSchema, "getStringId"))
     replaceGetterStub(
         extensionClass,
         "recsplanationDataOf",

@@ -18,12 +18,11 @@ internal object OpenPostFromCardFingerprint : Fingerprint(
     parameters = listOf(
         "Lcom/patreon/android/database/model/ids/PostId;",
         "L",
-        "Lcom/patreon/android/ui/media/playerqueue/PlayableQueueConfig;",
-        "Lcom/patreon/android/screens/post/viewer/CommentNavigationBehavior;",
+        "L",
+        "L",
         "Ljava/lang/String;",
         "Z",
     ),
-    custom = { _, classDef -> classDef.sourceFile == "FeedPostIntentHandlerImpl.kt" },
 )
 
 internal object GoToNextItemFingerprint : Fingerprint(
@@ -34,5 +33,15 @@ internal object GoToNextItemFingerprint : Fingerprint(
         string("Attempt to play next queued item with playableID "),
         fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = "this"),
         fieldAccess(opcode = Opcode.SGET_OBJECT, type = "Lkotlin/Unit;"),
+    ),
+)
+
+internal object GoToNextItemFunctionFingerprint : Fingerprint(
+    isStatic = false,
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Lcom/patreon/android/database/model/ids/PlayableId;", "Z", "L"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.SGET_OBJECT, type = "Lkotlin/Unit;"),
+        string("Attempt to play next queued item with playableID "),
     ),
 )
