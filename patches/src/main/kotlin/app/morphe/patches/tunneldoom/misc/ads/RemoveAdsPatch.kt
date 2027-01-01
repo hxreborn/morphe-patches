@@ -11,12 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.ads.BannerLoadAdFingerprint
 import app.morphe.patches.shared.misc.ads.ConsentInfoUpdateFingerprint
-import app.morphe.patches.shared.misc.ads.failAdMobLoads
-import app.morphe.patches.shared.misc.ads.removeMobileAdsInitProvider
-import app.morphe.patches.shared.misc.ads.reportLoadFailures
-import app.morphe.patches.shared.misc.extension.sharedAdmobExtensionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 
@@ -42,14 +37,6 @@ private fun failNextGenAdLoads() {
     NextGenBannerLoadAdFingerprint.method.returnEarly()
 }
 
-private fun failLegacyAdLoads() {
-    failAdMobLoads()
-    removeMobileAdsInitProvider()
-
-    (RewardedAdLoadFingerprint.matchAll(2..2) + RewardedInterstitialAdLoadFingerprint.matchAll(2..2)).reportLoadFailures()
-    BannerLoadAdFingerprint.method.returnEarly()
-}
-
 @Suppress("unused")
 val removeAdsPatch = patch(
     name = "Remove ads",
@@ -59,16 +46,11 @@ val removeAdsPatch = patch(
 
     dependsOn(
         removePairipProtectionPatch,
-        sharedAdmobExtensionPatch,
         spoofCertificateHeaderPatch,
     )
 
     execute {
-        if (NextGenBannerLoadAdFingerprint.matchOrNull() != null) {
-            failNextGenAdLoads()
-        } else {
-            failLegacyAdLoads()
-        }
+        failNextGenAdLoads()
         ConsentInfoUpdateFingerprint.method.returnEarly()
     }
 }
