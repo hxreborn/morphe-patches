@@ -11,8 +11,10 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.shared.misc.arm64.ANY_WORD
 import app.morphe.patches.shared.misc.arm64.Arm64
 import app.morphe.patches.shared.misc.arm64.MaskedPattern
+import app.morphe.patches.shared.misc.signature.digest
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.security.cert.X509Certificate
 
 private const val V1_CERTIFICATE_LOOKUP_OFFSET = 0x34
 
@@ -28,6 +30,25 @@ private const val LDP_Q0_Q1_X8 = 0xad400500.toInt()
 private const val STP_Q0_Q1_X0 = 0xad000400.toInt()
 private const val STP_Q0_Q1_X19 = 0xad000660.toInt()
 private const val STP_Q0_Q1_X22 = 0xad0006c0.toInt()
+
+private const val V2_CERTIFICATE_READER_CALL_OFFSET = 0x0c
+private const val V1_SIGNATURE_READER_CALL_OFFSET = 0x38
+private const val ALLOCATION_SIZE_OFFSET = 0xc0
+private const val ALLOCATION_CALL_OFFSET = 0xc4
+private const val DIGEST_SIZE = 0x20
+
+private const val X0 = 0
+private const val X1 = 1
+private const val X2 = 2
+private const val X9 = 9
+private const val PUSH_FRAME = 0xa9bf7bfd.toInt()
+private const val POP_FRAME = 0xa8c17bfd.toInt()
+private const val ADR_X1_CERTIFICATE = 0x10000101
+private const val SUBTRACT_ONE_FROM_X2 = 0xf1000442.toInt()
+private const val LOAD_BYTE_W3_X1_X2 = 0x38626823
+private const val STORE_BYTE_W3_X0_X2 = 0x38226803
+private const val REPEAT_COPY_IF_NOT_ZERO = 0x54ffffa1
+private const val WORDS_TO_POP_FRAME = 7
 
 private const val V2_CERTIFICATE_DIGEST_PREFIX = "e0 83 01 91 $ANY_WORD e0 83 01 91"
 private const val V1_CERTIFICATE_LOOKUP =
@@ -55,16 +76,68 @@ internal object NativeCertificateChecks {
             "e1 07 40 f9 $ANY_WORD e0 03 14 aa $ANY_WORD",
     )
 
-    fun spoofCertificateDigest(library: ByteArray, stockCertificateDigest: ByteArray) {
+    private val saltedCertificateComparison = MaskedPattern(
+        "saltedCertificateComparison",
+        "c0 e2 00 91 e1 63 00 91 ff 0f 00 f9 $ANY_WORD e0 1f 00 f9 c0 00 00 b4 e1 0f 40 f9 81 00 00 b4 " +
+            "$ANY_WORD e0 23 00 f9 $ANY_WORD c0 e2 00 91 e1 43 00 91 ff ff 00 a9 $ANY_WORD e0 27 00 f9 " +
+            "$ANY_WORD e1 0b 40 f9 e2 23 00 91 $ANY_WORD",
+    )
+
+    fun spoofCertificate(library: ByteArray, stockCertificate: X509Certificate) {
+        val saltedComparison = saltedCertificateComparison.indicesIn(library).singleOrNull()
+        if (saltedComparison == null) {
+            spoofCertificateDigest(library, stockCertificate.digest("SHA-256"))
+        } else {
+            replaceCertificateReaders(library, saltedComparison, stockCertificate.encoded)
+        }
+    }
+
+    private fun replaceCertificateReaders(library: ByteArray, comparison: Int, stockCertificate: ByteArray) {
+        val code = ByteBuffer.wrap(library).order(ByteOrder.LITTLE_ENDIAN)
+        if (!Arm64.isMoveWideZeroW(code.getInt(comparison + ALLOCATION_SIZE_OFFSET), DIGEST_SIZE)) {
+            throw PatchException("${saltedCertificateComparison.name}: expected a digest allocation")
+        }
+        val allocate = code.callTarget(comparison + ALLOCATION_CALL_OFFSET)
+        val v1SignatureReader = code.callTarget(comparison + V1_SIGNATURE_READER_CALL_OFFSET)
+        val v2CertificateReader = code.callTarget(comparison + V2_CERTIFICATE_READER_CALL_OFFSET)
+
+        code.position(v1SignatureReader)
+        code.putInt(Arm64.moveWideZero(X0, 0)).putInt(Arm64.RETURN)
+
+        code.position(v2CertificateReader)
+        listOf(
+            PUSH_FRAME,
+            Arm64.moveWideZero(X9, stockCertificate.size),
+            Arm64.store64(X9, X1, 0),
+            Arm64.moveWideZero(X0, stockCertificate.size),
+        ).forEach(code::putInt)
+        code.putInt(Arm64.branchLink((allocate - code.position()) / Arm64.INSTRUCTION_BYTES))
+        listOf(
+            Arm64.branchIfZeroX(X0, WORDS_TO_POP_FRAME),
+            ADR_X1_CERTIFICATE,
+            Arm64.moveWideZero(X2, stockCertificate.size),
+            SUBTRACT_ONE_FROM_X2,
+            LOAD_BYTE_W3_X1_X2,
+            STORE_BYTE_W3_X0_X2,
+            REPEAT_COPY_IF_NOT_ZERO,
+            POP_FRAME,
+            Arm64.RETURN,
+        ).forEach(code::putInt)
+        code.put(stockCertificate)
+    }
+
+    private fun ByteBuffer.callTarget(at: Int): Int {
+        val instruction = getInt(at)
+        if (!Arm64.isBranchLink(instruction)) throw PatchException("Expected a call at 0x${at.toString(16)}")
+        return Arm64.branchLinkTarget(instruction, at)
+    }
+
+    private fun spoofCertificateDigest(library: ByteArray, stockCertificateDigest: ByteArray) {
         val code = ByteBuffer.wrap(library).order(ByteOrder.LITTLE_ENDIAN)
         val keyDerivation = stringTableKeyDerivation.singleIn(library)
         val comparison = certificateComparison.singleIn(library)
 
-        val digestCall = comparison + certificateComparison.size - Arm64.INSTRUCTION_BYTES
-        if (!Arm64.isBranchLink(code.getInt(digestCall))) {
-            throw PatchException("${certificateComparison.name}: expected a digest call at 0x${digestCall.toString(16)}")
-        }
-        val digestFunction = Arm64.branchLinkTarget(code.getInt(digestCall), digestCall)
+        val digestFunction = code.callTarget(comparison + certificateComparison.size - Arm64.INSTRUCTION_BYTES)
 
         code.replaceV1CertificateLookup(
             blockStart = keyDerivation,

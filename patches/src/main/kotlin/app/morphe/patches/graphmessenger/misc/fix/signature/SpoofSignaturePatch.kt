@@ -12,7 +12,6 @@ import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.shared.compat.AppCompatibilities
-import app.morphe.patches.shared.misc.signature.digest
 import app.morphe.patches.shared.misc.signature.spoofSignature
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import app.morphe.patches.shared.misc.extension.sharedSignatureExtensionPatch
@@ -24,9 +23,8 @@ private val spoofNativeCertificateDigestPatch = patch {
         val library = resourceFile(NativeCertificateChecks.LIBRARY, true)
         if (!library.exists()) throw PatchException("${NativeCertificateChecks.LIBRARY} is missing")
 
-        val stockCertificateDigest = packageMetadata.stockSigningCertificate().digest("SHA-256")
         val bytes = library.readBytes()
-        NativeCertificateChecks.spoofCertificateDigest(bytes, stockCertificateDigest)
+        NativeCertificateChecks.spoofCertificate(bytes, packageMetadata.stockSigningCertificate())
         library.writeBytes(bytes)
     }
 }
