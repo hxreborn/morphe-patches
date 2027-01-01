@@ -8,13 +8,17 @@
 package app.morphe.patches.what3words.misc.map
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
-private const val MAP_TYPE = "Lcom/what3words/preferences/AppPrefsManager\$MapType;"
+private const val GOOGLE = "GOOGLE"
 private const val MAPBOX = "MAPBOX"
+private const val DEFAULT_VALUE_LOOKBEHIND = 3
 
 @Suppress("unused")
 val useMapboxMapPatch = patch(
@@ -24,15 +28,22 @@ val useMapboxMapPatch = patch(
     compatibleWith(AppCompatibilities.WHAT3WORDS)
 
     execute {
-        if (classDefBy(MAP_TYPE).staticFields.none { it.name == MAPBOX }) {
+        val (key, storePreference) = AppPrefsManagerFingerprint.instructionMatches
+        val mapType = AppPrefsManagerFingerprint.method.instructions
+            .subList(key.index - DEFAULT_VALUE_LOOKBEHIND, storePreference.index)
+            .mapNotNull { it.getReference<FieldReference>() }
+            .single { it.name == GOOGLE }
+            .type
+
+        if (classDefBy(mapType).staticFields.none { it.name == MAPBOX }) {
             throw PatchException("Map type enum has no $MAPBOX")
         }
 
-        GetMapTypeFingerprint.method.addInstructions(
+        getMapTypeFingerprint(storePreference.fieldReference!!).method.addInstructions(
             0,
             """
-                sget-object v0, $MAP_TYPE->$MAPBOX:$MAP_TYPE
-                invoke-virtual { v0 }, $MAP_TYPE->ordinal()I
+                sget-object v0, $mapType->$MAPBOX:$mapType
+                invoke-virtual { v0 }, $mapType->ordinal()I
                 move-result v0
                 return v0
             """,

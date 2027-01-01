@@ -3291,7 +3291,10 @@ internal object AppCompatibilities {
         signatures = setOf(
             "5a18dc1e9dc2d3f3c752555fe5ec840ee11d7ac236cfe2b4c8b24669caa63412",
         ),
-        targets = listOf(AppTarget(version = "5.11", versionCode = 30662, minSdk = 25)),
+        targets = listOf(
+            AppTarget(version = "5.11", versionCode = 30662, minSdk = 25),
+            AppTarget(version = "5.12", versionCode = 30679, minSdk = 25),
+        ),
     )
 
     val WORD_FINDER = Compatibility(
