@@ -36,6 +36,8 @@ final class SettingsMenuConfig {
 
     final int privacyTitleId;
 
+    final int pageColorId;
+
     final String menuClass;
 
     final String itemInserter;
@@ -49,6 +51,7 @@ final class SettingsMenuConfig {
         this.listId = requireId(config, "list_id");
         this.titleId = requireId(config, "title_id");
         this.privacyTitleId = requireId(config, "privacy_title_id");
+        this.pageColorId = requireId(config, "page_color_id");
         this.menuClass = require(config, "menu_class");
         this.itemInserter = require(config, "item_inserter");
         this.headerCountGetter = require(config, "header_count_getter");

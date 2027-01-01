@@ -28,9 +28,9 @@ import hx.menu.MenuLauncher;
 public final class PatchesMenu implements MenuLauncher {
 
     @Override
-    public void show(Activity activity) {
+    public void show(Activity activity, int pageColor) {
         Utils.setContext(activity.getApplicationContext());
-        new PatchesSettingsDialog(activity).show();
+        new PatchesSettingsDialog(activity, pageColor).show();
     }
 
 }

@@ -91,6 +91,7 @@ internal val patchesSettingsPatch = patch {
                 "list_id=${viewId("rv")}\n" +
                 "title_id=${viewId("tv_title")}\n" +
                 "privacy_title_id=${resourceIdHex(ResourceType.STRING, "privacy_settings")}\n" +
+                "page_color_id=${resourceIdHex(ResourceType.COLOR, "bg_01")}\n" +
                 "menu_class=$MENU_CLASS\n" +
                 "item_inserter=${names.itemInserter}\n" +
                 "header_count_getter=${names.headerCountGetter}\n" +

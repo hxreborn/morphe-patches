@@ -26,6 +26,7 @@ import java.util.List;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.graphics.Color;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -56,7 +57,7 @@ public final class CustomConnectionsDialogTest {
     @Before
     public void showDialog() {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
-        new CustomConnectionsDialog(activity, new SettingsStyle(activity)).show(8, this.saved::add);
+        new CustomConnectionsDialog(activity, new SettingsStyle(activity, Color.BLACK)).show(8, this.saved::add);
         AlertDialog dialog = (AlertDialog) ShadowAlertDialog.getLatestDialog();
         this.save = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
         ArrayList<View> fields = new ArrayList<>();

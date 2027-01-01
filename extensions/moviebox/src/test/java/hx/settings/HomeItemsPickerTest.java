@@ -33,6 +33,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.view.View;
 import android.widget.ListView;
 import hx.platform.PatchSwitches;
@@ -177,7 +178,7 @@ public final class HomeItemsPickerTest {
 
     private void openMenu() {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
-        new PatchesSettingsDialog(activity).show();
+        new PatchesSettingsDialog(activity, Color.BLACK).show();
         this.menu = ShadowDialog.getLatestDialog();
     }
 

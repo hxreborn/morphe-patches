@@ -104,12 +104,12 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
 
     private final ScrollView scroll;
 
-    PatchesSettingsDialog(Activity activity) {
+    PatchesSettingsDialog(Activity activity, int pageColor) {
         super(activity, createMenuDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar));
         this.activity = activity;
         configureRestart(activity.getApplicationInfo().loadLabel(activity.getPackageManager())
                 + " must restart to apply the change", PatchSettings.LOG_TAG, this::restartApp);
-        this.style = new SettingsStyle(activity);
+        this.style = new SettingsStyle(activity, pageColor);
         this.rows = new SettingsRows(activity, this.style);
         this.country = new LaboratoryCountry(activity.getClassLoader());
         this.dialog = dialog();
@@ -119,7 +119,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     void show() {
         View root = createLargeTitleScreen(SettingsEntry.ROW_TITLE, this.scroll);
         refreshContent(this.scroll);
-        root.setBackgroundColor(SettingsStyle.SCREEN_BACKGROUND);
+        root.setBackgroundColor(this.style.screenBackground);
         root.setOnApplyWindowInsetsListener(PatchesSettingsDialog::applySystemBarInsets);
         this.dialog.setContentView(root);
         styleWindow(this.dialog.getWindow());
@@ -378,9 +378,9 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         if (window == null) {
             return;
         }
-        window.setBackgroundDrawable(new ColorDrawable(SettingsStyle.SCREEN_BACKGROUND));
-        window.setStatusBarColor(SettingsStyle.SCREEN_BACKGROUND);
-        window.setNavigationBarColor(SettingsStyle.SCREEN_BACKGROUND);
+        window.setBackgroundDrawable(new ColorDrawable(this.style.screenBackground));
+        window.setStatusBarColor(this.style.screenBackground);
+        window.setNavigationBarColor(this.style.screenBackground);
     }
 
     @SuppressWarnings("deprecation")

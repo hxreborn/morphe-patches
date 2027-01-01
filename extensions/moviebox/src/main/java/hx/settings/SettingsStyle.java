@@ -26,8 +26,6 @@ import android.graphics.Typeface;
 
 final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.SettingsStyle {
 
-    static final int SCREEN_BACKGROUND = 0xFF101114;
-
     static final int CARD_SURFACE = 0xFF1E1F22;
 
     static final int FIELD_SURFACE = 0xFF2B2C30;
@@ -44,8 +42,8 @@ final class SettingsStyle extends app.hxreborn.extension.shared.patchesmenu.Sett
 
     private static final String BACK_ICON = "hx_moviebox_ic_back";
 
-    SettingsStyle(Context context) {
-        super(context, true, SCREEN_BACKGROUND, CARD_SURFACE, DIVIDER, Color.WHITE, SECONDARY_TEXT, ACCENT, RIPPLE,
+    SettingsStyle(Context context, int pageColor) {
+        super(context, true, pageColor, CARD_SURFACE, DIVIDER, Color.WHITE, SECONDARY_TEXT, ACCENT, RIPPLE,
                 Typeface.create("sans-serif-medium", Typeface.NORMAL));
     }
 

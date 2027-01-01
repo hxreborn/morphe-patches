@@ -28,6 +28,7 @@ import java.util.List;
 
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Color;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -55,7 +56,8 @@ public final class SettingsRowGraftTest {
     private static final int LAST_ROW_BACKGROUND = 2;
 
     private static final String CONFIG = "settings_activity=host.SettingsActivity\nlist_id=" + LIST_ID + "\ntitle_id="
-            + TITLE_ID + "\nprivacy_title_id=" + android.R.string.ok + "\nmenu_class=" + FakeMenu.class.getName()
+            + TITLE_ID + "\nprivacy_title_id=" + android.R.string.ok + "\npage_color_id=" + android.R.color.black
+            + "\nmenu_class=" + FakeMenu.class.getName()
             + "\nitem_inserter=n\nheader_count_getter=a0\nitem_background_field=background\n";
 
     private Activity activity;
@@ -128,6 +130,7 @@ public final class SettingsRowGraftTest {
 
         // then
         Assertions.assertThat(FakeMenu.shownOn).isSameAs(this.activity);
+        Assertions.assertThat(FakeMenu.shownColor).isEqualTo(Color.BLACK);
         Assertions.assertThat(this.recycler.clicks).containsExactly(PRIVACY_TITLE);
     }
 
@@ -163,9 +166,12 @@ public final class SettingsRowGraftTest {
 
         static Activity shownOn;
 
+        static int shownColor;
+
         @Override
-        public void show(Activity activity) {
+        public void show(Activity activity, int pageColor) {
             shownOn = activity;
+            shownColor = pageColor;
         }
 
     }
