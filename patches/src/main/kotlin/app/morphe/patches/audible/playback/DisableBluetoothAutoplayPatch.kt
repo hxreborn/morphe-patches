@@ -8,7 +8,7 @@
 package app.morphe.patches.audible.playback
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
@@ -45,7 +45,7 @@ val disableBluetoothAutoplayPatch = patch(
         }
 
         MediaSessionPlayFingerprint.method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     if-eqz p2, :play
