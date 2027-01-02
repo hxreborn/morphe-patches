@@ -3776,4 +3776,13 @@ internal object AppCompatibilities {
         signatures = setOf("dcdfc193ea3da7231081b2c9951df8e79574b40646a50cac4268fd1314ccd30d"),
         targets = listOf(AppTarget(version = "14.1", versionCode = 65, minSdk = 29)),
     )
+
+    val METRONOME_BEATS = Compatibility(
+        name = "Metronome Beats",
+        packageName = "com.andymstone.metronome",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x8BBF4F,
+        signatures = setOf("4f5250a5e86f7fbb2a08cc61d1f368ddce6d4113bb410bc63a2a00fc8d79ec7d"),
+        targets = listOf(AppTarget(version = "7.7.2", versionCode = 191, minSdk = 23)),
+    )
 }
