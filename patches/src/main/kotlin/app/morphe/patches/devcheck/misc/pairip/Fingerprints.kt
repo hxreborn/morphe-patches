@@ -90,6 +90,7 @@ internal object TimeInStatePathFingerprint : Fingerprint(
 )
 
 internal object TimeInStateConstructorFingerprint : Fingerprint(
+    interfaces = listOf("Ljava/lang/Comparable;"),
     name = "<init>",
     parameters = listOf(STRING, "J", STRING, STRING, "I"),
     filters = listOf(
@@ -99,7 +100,6 @@ internal object TimeInStateConstructorFingerprint : Fingerprint(
         fieldAccess(opcode = Opcode.IPUT_OBJECT),
         fieldAccess(opcode = Opcode.IPUT),
     ),
-    custom = { _, classDef -> "Ljava/lang/Comparable;" in classDef.interfaces },
 )
 
 internal object TimeInStateAdapterFingerprint : Fingerprint(
@@ -257,10 +257,10 @@ internal object TempMonitorShowTemperatureFingerprint : Fingerprint(
 )
 
 internal object MonitorToggleFingerprint : Fingerprint(
+    isStatic = true,
     returnType = "V",
     parameters = listOf("Landroid/view/View;"),
     strings = listOf("prefMonitorPaused"),
-    custom = { method, _ -> AccessFlags.STATIC.isSet(method.accessFlags) },
 )
 
 internal object BatteryMonitorStartFingerprint : Fingerprint(
@@ -322,13 +322,13 @@ internal object ShizukuBinderReceivedFingerprint : Fingerprint(
 private const val ROOT_SERVICE_MANAGER_DESCRIPTOR = "com.topjohnwu.superuser.internal.IRootServiceManager"
 
 internal object RootServiceBindFingerprint : Fingerprint(
+    interfaces = listOf("Landroid/os/Handler\$Callback;"),
     parameters = listOf("Landroid/content/Intent;", "Ljava/util/concurrent/Executor;", "Landroid/content/ServiceConnection;"),
     filters = listOf(
         methodCall(definingClass = "Ljava/lang/Boolean;", name = "booleanValue"),
         fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2)),
         fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterWithin(2)),
     ),
-    custom = { _, classDef -> "Landroid/os/Handler\$Callback;" in classDef.interfaces },
 )
 
 internal object RootManagerConnectFingerprint : Fingerprint(
@@ -432,13 +432,13 @@ internal fun signalRowConstructorFingerprint(rowClass: String) = Fingerprint(
 )
 
 internal fun hardwareReceiverConstructorFingerprint(fragmentClass: String) = Fingerprint(
+    superclass = "Landroid/content/BroadcastReceiver;",
     name = "<init>",
     parameters = listOf(fragmentClass, "B"),
     filters = listOf(
         fieldAccess(opcode = Opcode.IPUT_BYTE, definingClass = "this", type = "B"),
         fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = fragmentClass),
     ),
-    custom = { _, classDef -> classDef.superclass == "Landroid/content/BroadcastReceiver;" },
 )
 
 internal fun notifyDataSetChangedFingerprint(adapterClass: String) = Fingerprint(
