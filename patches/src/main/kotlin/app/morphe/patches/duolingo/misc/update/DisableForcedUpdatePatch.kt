@@ -9,13 +9,13 @@ package app.morphe.patches.duolingo.misc.update
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.findAllParameterUsesOrNull
 import app.morphe.patches.duolingo.misc.settings.PATCH_SETTINGS_CLASS
 import app.morphe.patches.duolingo.misc.settings.markPatchApplied
 import app.morphe.patches.duolingo.misc.settings.patchesSettingsPatch
@@ -23,13 +23,11 @@ import app.morphe.patches.duolingo.shared.integrity.disableLoginIntegrityPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
-import app.morphe.patches.shared.misc.smali.parameterRegisterNumber
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val UPDATE_MESSAGE_METHOD = "hxrebornUpdateMessage"
@@ -44,10 +42,7 @@ private fun updateMessageConstructor(): MethodReference {
 
     val constructor = UpdateMessageConstructorFingerprint.originalMethod
     val writtenFields = constructor.parameterTypes.indices.drop(1).map { parameter ->
-        val register = constructor.parameterRegisterNumber(parameter)
-        constructor.instructions.firstOrNull {
-            it.opcode == Opcode.IPUT && (it as TwoRegisterInstruction).registerA == register
-        }?.getReference<FieldReference>()
+        constructor.findAllParameterUsesOrNull(parameter, opcode(Opcode.IPUT))?.first()?.fieldReference
     }
     if (writtenFields != expectedFields) {
         throw PatchException("Update message constructor writes $writtenFields, expected $expectedFields")
