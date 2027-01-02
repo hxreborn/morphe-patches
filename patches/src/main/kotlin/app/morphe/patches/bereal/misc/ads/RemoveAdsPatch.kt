@@ -12,7 +12,6 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.bereal.misc.base.beRealBasePatch
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
@@ -26,14 +25,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import app.morphe.patches.shared.misc.extension.berealSponsoredPostsExtensionPatch
 
 private const val SPONSORED_FIELD = "isSponsored_"
-
-private fun MutableMethod.returnNull() = addInstructions(
-    0,
-    """
-        const/4 v0, 0x0
-        return-object v0
-    """,
-)
 
 @Suppress("unused")
 val removeAdsPatch: Patch = patch(
@@ -53,21 +44,21 @@ val removeAdsPatch: Patch = patch(
 
         val adRequestType = AdRequestIdToStringFingerprint.match().classDef.type
         val adSelector = adSelectorFingerprint(adRequestType).match()
-        adSelector.method.returnNull()
+        adSelector.method.returnEarly(null)
 
         val placementType = AdPlacementEnumFingerprint.match().classDef.type
-        adProviderSetupFingerprint(adSelector.classDef.type, placementType).method.returnNull()
+        adProviderSetupFingerprint(adSelector.classDef.type, placementType).method.returnEarly(null)
 
         val nativeAdLoader = NativeAdLoaderFingerprint.match().classDef.type
         nativeAdBatchLoadFingerprint(nativeAdLoader).method.addInstructions(0, "return-object p0")
 
         SpotlightAdLoadFingerprint.matchAll(1..2).forEach { loader ->
-            loader.method.returnNull()
-            spotlightAdEntryFingerprint(loader.classDef.type).method.returnNull()
+            loader.method.returnEarly(null)
+            spotlightAdEntryFingerprint(loader.classDef.type).method.returnEarly(null)
         }
 
-        AdsSetupFingerprint.method.returnNull()
-        AdnInitializeFingerprint.method.returnNull()
+        AdsSetupFingerprint.method.returnEarly(null)
+        AdnInitializeFingerprint.method.returnEarly(null)
 
         FeedAddMessageFingerprint.matchAll(1..2).forEach {
             feedAddHasAdFingerprint(it.classDef.type).method.returnEarly(false)

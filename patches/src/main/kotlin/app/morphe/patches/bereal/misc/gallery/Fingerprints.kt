@@ -8,8 +8,13 @@
 package app.morphe.patches.bereal.misc.gallery
 
 import app.morphe.patcher.Fingerprint
-
-internal const val LATE_BY_DURATION_LABEL = ", displayLateByDuration="
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.newInstance
+import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 internal object CapturedPhotoTransformFingerprint : Fingerprint(
     isStatic = true,
@@ -35,7 +40,11 @@ internal object CameraParamsToStringFingerprint : Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",
     parameters = emptyList(),
-    strings = listOf("CameraParams(momentStartsAt=", LATE_BY_DURATION_LABEL),
+    strings = listOf("CameraParams(momentStartsAt="),
+    filters = listOf(
+        string(", displayLateByDuration="),
+        fieldAccess(definingClass = "this", opcode = Opcode.IGET_BOOLEAN),
+    ),
 )
 
 internal object CameraArgumentsToStringFingerprint : Fingerprint(
@@ -47,6 +56,27 @@ internal object CameraArgumentsToStringFingerprint : Fingerprint(
 
 internal object CameraViewModelFingerprint : Fingerprint(
     strings = listOf("BTS finalization failed before upload; continuing with photos only"),
+)
+
+internal fun captureStateStoreFingerprint(cameraViewModel: String, idleState: String) = Fingerprint(
+    definingClass = cameraViewModel,
+    name = "<init>",
+    filters = listOf(
+        newInstance(idleState),
+        fieldAccess(definingClass = "this", opcode = Opcode.IPUT_OBJECT),
+    ),
+)
+
+internal fun captureStateReadFingerprint(captureState: FieldReference) = Fingerprint(
+    definingClass = captureState.definingClass,
+    filters = listOf(
+        fieldAccess(captureState, Opcode.IGET_OBJECT),
+        methodCall(
+            name = "getValue",
+            opcodes = listOf(Opcode.INVOKE_VIRTUAL, Opcode.INVOKE_INTERFACE),
+            location = MatchAfterImmediately(),
+        ),
+    ),
 )
 
 internal fun cameraBindFingerprint(cameraViewModel: String) = Fingerprint(

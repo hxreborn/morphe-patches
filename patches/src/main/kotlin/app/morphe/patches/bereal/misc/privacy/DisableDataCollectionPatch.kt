@@ -16,6 +16,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.returnBoxedBooleanEarly
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.bereal.misc.base.beRealBasePatch
 import app.morphe.patches.bereal.misc.settings.BEREAL_EXTENSION_PACKAGE
@@ -130,13 +131,7 @@ val disableDataCollectionPatch: Patch = patch(
         AdjustInitFingerprint.method.returnEarly()
 
         listOf(CrashlyticsManifestFlagFingerprint, FirebaseSessionsManifestFlagFingerprint).forEach {
-            it.method.addInstructions(
-                0,
-                """
-                    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-                    return-object v0
-                """,
-            )
+            it.method.returnBoxedBooleanEarly(false)
         }
         BigQueryMetricsManifestFlagFingerprint.method.returnEarly(false)
     }
