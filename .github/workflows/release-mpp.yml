@@ -43,8 +43,22 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        # ubuntu-latest already ships with a working Android SDK at $ANDROID_HOME;
+        # we don't need a third-party setup action, just to accept the licenses
+        # so AGP's own SDK auto-download isn't blocked later during the build.
+        # (android-actions/setup-android@v3 was removed here: it runs
+        # `sdkmanager tools` internally, a standalone package Google retired
+        # from the repository years ago, so that action now always fails.)
+        shell: bash
+        run: |
+          sdkmanager="$(find "$ANDROID_HOME/cmdline-tools" -maxdepth 2 -name sdkmanager -print -quit)"
+          if [ -z "$sdkmanager" ]; then
+            echo "::error::sdkmanager not found under \$ANDROID_HOME/cmdline-tools (ANDROID_HOME=$ANDROID_HOME)"
+            exit 1
+          fi
+          yes | "$sdkmanager" --licenses || true
+          yes | "$sdkmanager" --licenses
 
       - name: Cache Gradle
         uses: actions/cache@v4
@@ -79,7 +93,7 @@ jobs:
           # should be needed unless a dependency turns out to be a PRIVATE
           # package. See the "If the build fails pulling a package" note
           # in the setup instructions if that happens.
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew buildAndroid "-Pversion=${{ steps.ver.outputs.version }}"
 
       - name: Locate the built .mpp
