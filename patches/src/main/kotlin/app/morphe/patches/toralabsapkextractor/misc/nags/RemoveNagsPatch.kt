@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.zipoapps.noPromptConstant
 import app.morphe.util.findElementByAttributeValueOrThrow
+import app.morphe.util.removeFromParent
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val MENU_RESOURCE = "res/menu/main_menu.xml"
@@ -57,7 +58,7 @@ val removeNagsPatch = patch(
             val items = document.getElementsByTagName("item")
 
             NAG_MENU_ITEMS.map { items.findElementByAttributeValueOrThrow("android:id", "@id/$it") }
-                .forEach { it.parentNode.removeChild(it) }
+                .forEach { it.removeFromParent() }
         }
 
         document(SETTINGS_LAYOUT).use { document ->
