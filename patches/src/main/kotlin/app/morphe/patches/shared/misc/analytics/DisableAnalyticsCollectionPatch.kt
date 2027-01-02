@@ -86,7 +86,7 @@ val disableAdjustPatch = patch {
 val disableAppsFlyerPatch = patch {
     execute {
         AppsFlyerInitFingerprint.method.addInstruction(0, "return-object p0")
-        AppsFlyerStartFingerprint.matchAll(3..3).forEach { it.method.returnEarly() }
+        AppsFlyerStartFingerprint.matchAll(2..3).forEach { it.method.returnEarly() }
         AppsFlyerLogEventFingerprint.matchAll(2..2).forEach { it.method.returnEarly() }
     }
 }
