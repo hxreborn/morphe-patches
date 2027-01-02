@@ -14,7 +14,6 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.outlook.mail.summarize.passMessageActionsMenuTo
@@ -28,6 +27,7 @@ import app.morphe.patches.shared.misc.smali.replaceIntStub
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -82,7 +82,7 @@ val improveEmailPrintingPatch: Patch = patch(
             """,
         )
 
-        val printing = EmailThemeFingerprint.instructionMatches.single().instruction.getReference<FieldReference>()!!
+        val printing = EmailThemeFingerprint.instructionMatches.single().fieldReference
         EmailThemeFingerprint.method.returnWhenPrinting(
             printing,
             """
@@ -101,7 +101,7 @@ val improveEmailPrintingPatch: Patch = patch(
             """,
         )
         PrintedHeaderFingerprint.method.apply {
-            val returnIndex = implementation!!.instructions.indexOfLast { it.opcode == Opcode.RETURN_OBJECT }
+            val returnIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_OBJECT)
             val header = getInstruction<OneRegisterInstruction>(returnIndex).registerA
             addInstructions(
                 returnIndex,

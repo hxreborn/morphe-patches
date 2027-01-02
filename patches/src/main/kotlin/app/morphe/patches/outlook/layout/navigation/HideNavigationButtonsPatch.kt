@@ -10,11 +10,11 @@ package app.morphe.patches.outlook.layout.navigation
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.outlook.misc.fix.signin.fixSignInPatch
 import app.morphe.patches.outlook.misc.settings.markPatchApplied
 import app.morphe.patches.outlook.misc.settings.patchesSettingsPatch
@@ -28,10 +28,6 @@ import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val NAVIGATION_TABS_CLASS = "Lapp/hxreborn/extension/outlook/navigation/NavigationTabs;"
 
@@ -104,7 +100,7 @@ val hideNavigationButtonsPatch: Patch = patch(
 
         LegacyTabsAddedFingerprint.match().let { tabsAdded ->
             val (menuViewRead) = tabsAdded.instructionMatches
-            val menuViewField = menuViewRead.getInstruction<ReferenceInstruction>().reference as FieldReference
+            val menuViewField = menuViewRead.fieldReference
             tabsAdded.method.apply {
                 val tabsReturn = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_OBJECT)
                 addInstructions(
@@ -142,7 +138,7 @@ val hideNavigationButtonsPatch: Patch = patch(
         ComposeNavigationSuiteEffectFingerprint.match().let { effect ->
             val (_, _, visibleResult, suiteStateRead) = effect.instructionMatches
             val visible = visibleResult.getInstruction<OneRegisterInstruction>().registerA
-            val suiteStateField = suiteStateRead.getInstruction<ReferenceInstruction>().reference as FieldReference
+            val suiteStateField = suiteStateRead.fieldReference
             effect.method.apply {
                 addInstructions(
                     visibleResult.index + 1,
@@ -159,9 +155,8 @@ val hideNavigationButtonsPatch: Patch = patch(
             val (_, visibleResult, _, effectConstructor, navigationRailCall) = key.instructionMatches
             val visible = visibleResult.getInstruction<OneRegisterInstruction>().registerA
             val suiteState = effectConstructor.getInstruction<FiveRegisterInstruction>().registerD
-            val navigationRailInstruction = navigationRailCall.getInstruction<ReferenceInstruction>()
-            val isNavigationRailMethod = descriptor(navigationRailInstruction.reference as MethodReference)
-            val suiteType = firstRegister(navigationRailInstruction)
+            val isNavigationRailMethod = descriptor(navigationRailCall.methodReference)
+            val suiteType = navigationRailCall.instruction.registersUsed.first()
             key.method.apply {
                 addInstructions(
                     visibleResult.index + 1,
@@ -188,10 +183,4 @@ val hideNavigationButtonsPatch: Patch = patch(
             )
         }
     }
-}
-
-private fun firstRegister(call: ReferenceInstruction) = when (call) {
-    is RegisterRangeInstruction -> call.startRegister
-    is FiveRegisterInstruction -> call.registerC
-    else -> throw PatchException("Unexpected call format ${call.opcode}")
 }

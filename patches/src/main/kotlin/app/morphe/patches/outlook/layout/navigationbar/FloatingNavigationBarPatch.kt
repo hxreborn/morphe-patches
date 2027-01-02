@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -41,12 +42,12 @@ import app.morphe.patches.shared.misc.smali.toJavaClassName
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import app.morphe.util.findElementByAttributeValueOrThrow
+import app.morphe.util.findInstructionIndicesReversed
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -265,12 +266,10 @@ val floatingNavigationBarPatch: Patch = patch(
         forwardStub(PATCHES_SETTINGS_DIALOG, "addFloatingBarRows", MENU_ROWS_CLASS)
 
         CentralScaffoldingFingerprint.match().method.apply {
-            val contentViewCalls = implementation!!.instructions.withIndex().filter { (_, instruction) ->
-                instruction.opcode == Opcode.INVOKE_VIRTUAL && instruction.getReference<MethodReference>()
-                    ?.let { it.name == "setContentView" && it.parameterTypes.map(CharSequence::toString) == listOf("I") } == true
-            }
-            contentViewCalls.reversed().forEach { (index, instruction) ->
-                val call = instruction as FiveRegisterInstruction
+            findInstructionIndicesReversed(
+                methodCall(name = "setContentView", parameters = listOf("I"), opcode = Opcode.INVOKE_VIRTUAL),
+            ).forEach { index ->
+                val call = getInstruction<FiveRegisterInstruction>(index)
                 val layout = call.registerD
                 replaceInstruction(index, "invoke-static { v$layout }, $EXTENSION_CLASS->centralLayout(I)I")
                 addInstructions(
@@ -306,7 +305,7 @@ val floatingNavigationBarPatch: Patch = patch(
                     """,
                 )
                 val dependencyCheck = getInstruction<TwoRegisterInstruction>(dependencyFilter.index)
-                val dependencyType = dependencyFilter.getInstruction<ReferenceInstruction>().getReference<TypeReference>()!!.type
+                val dependencyType = dependencyFilter.instruction.getReference<TypeReference>()!!.type
                 replaceInstruction(dependencyFilter.index, "check-cast v${dependencyCheck.registerB}, $VIEW")
                 addInstructions(
                     dependencyFilter.index + 1,
@@ -360,12 +359,10 @@ val floatingNavigationBarPatch: Patch = patch(
         )
 
         MenuViewMaxItemsFingerprint.method.apply {
-            val widthReads = implementation!!.instructions.withIndex().filter { (_, instruction) ->
-                instruction.opcode == Opcode.INVOKE_VIRTUAL && instruction.getReference<MethodReference>()
-                    ?.let { it.name == "getWidth" && it.definingClass == VIEW && it.parameterTypes.isEmpty() } == true
-            }
-            widthReads.forEach { (index, instruction) ->
-                val row = (instruction as FiveRegisterInstruction).registerC
+            findInstructionIndicesReversed(
+                methodCall(definingClass = VIEW, name = "getWidth", parameters = emptyList(), opcode = Opcode.INVOKE_VIRTUAL),
+            ).forEach { index ->
+                val row = getInstruction<FiveRegisterInstruction>(index).registerC
                 replaceInstruction(index, "invoke-static { v$row }, $EXTENSION_CLASS->rowWidth($VIEW)I")
             }
         }

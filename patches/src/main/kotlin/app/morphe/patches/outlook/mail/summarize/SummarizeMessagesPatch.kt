@@ -41,6 +41,7 @@ import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.util.ResourceGroup
 import app.morphe.util.asSequence
 import app.morphe.util.copyResources
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -272,9 +273,8 @@ private fun addSummarizeSheetEntry(icon: Int, title: Int) {
         )
         replaceListSelectionStub()
     }
-    val instructions = entries.method.implementation!!.instructions.toList()
-    val returnIndex = instructions.indexOfLast { it.opcode == Opcode.RETURN_OBJECT }
-    val listRegister = (instructions[returnIndex] as OneRegisterInstruction).registerA
+    val returnIndex = entries.method.indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_OBJECT)
+    val listRegister = entries.method.getInstruction<OneRegisterInstruction>(returnIndex).registerA
     val firstParameter = entries.method.implementation!!.registerCount - entries.method.parameterPosition(2)
     if (hostRegister != firstParameter + entries.method.parameterPosition(1)) {
         throw PatchException("${descriptor(entries.method)} no longer passes its host parameter to each entry")
@@ -335,12 +335,12 @@ private fun publicMethod(reference: MethodReference): String {
 
 private fun MutableClass.replaceReplyStub() {
     val (replyCall, launchCall) = MessageReplyLaunchFingerprint.instructionMatches
-    val reply = publicMethod(replyCall.instruction.getReference<MethodReference>()!!)
-    val launch = publicMethod(launchCall.instruction.getReference<MethodReference>()!!)
+    val reply = publicMethod(replyCall.methodReference)
+    val launch = publicMethod(launchCall.methodReference)
     val initialBody = ComposeInitialBodyFingerprint.method
-    val bodyField = ComposeInitialBodyFingerprint.instructionMatches.single().instruction.getReference<FieldReference>()
-    val replyBodyField = ComposeReplyBodyFingerprint.instructionMatches.first().instruction.getReference<FieldReference>()
-    if (descriptor(bodyField!!) != descriptor(replyBodyField!!)) {
+    val bodyField = ComposeInitialBodyFingerprint.instructionMatches.single().fieldReference
+    val replyBodyField = ComposeReplyBodyFingerprint.instructionMatches.first().fieldReference
+    if (descriptor(bodyField) != descriptor(replyBodyField)) {
         throw PatchException("$COMPOSE_INTENT_BUILDER no longer passes its initial body to a reply")
     }
     requirePublic(COMPOSE_INTENT_BUILDER, descriptor(initialBody), initialBody.accessFlags)
@@ -473,10 +473,10 @@ val summarizeMessagesPatch: Patch = patch(
 
         val actionSelected = MessageActionSelectedFingerprint.match()
         val (activityCall, dismissCall) = actionSelected.instructionMatches
-        val activityGetter = activityCall.instruction.getReference<MethodReference>()!!
+        val activityGetter = activityCall.methodReference
 
         passMessageActionsMenuTo("$SUMMARIZE_ACTION->prepareMenuItem")
-        val dismiss = dismissCall.instruction.getReference<MethodReference>()!!
+        val dismiss = dismissCall.methodReference
         val messageField = actionSelected.classDef.fields.singleOrNull { it.type == MESSAGE }
             ?: throw PatchException("$MESSAGE_ACTIONS_DIALOG has no single $MESSAGE field")
         actionSelected.method.apply {
