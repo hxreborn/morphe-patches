@@ -49,10 +49,6 @@ final class NewSettings {
 
     private final String bundleVersion;
 
-    private final Set<String> unopened = new HashSet<>();
-
-    private Set<String> opened = Collections.emptySet();
-
     NewSettings(SharedPreferences preferences, String bundleVersion) {
         this.preferences = preferences;
         this.bundleVersion = bundleVersion;
@@ -65,7 +61,7 @@ final class NewSettings {
 
     void record(Collection<String> settings, long nowMs) {
         Set<String> known = read(KNOWN_KEY);
-        Set<String> unseen = read(UNSEEN_KEY);
+        Set<String> unseen = unseen();
         long sinceMs = this.preferences.getLong(SINCE_KEY, nowMs);
         if (Math.abs(nowMs - sinceMs) >= DOT_DURATION_MS) {
             unseen.clear();
@@ -77,7 +73,6 @@ final class NewSettings {
                 sinceMs = nowMs;
             }
         }
-        this.unopened.addAll(unseen);
         this.preferences.edit()
             .putString(BUNDLE_KEY, this.bundleVersion)
             .putStringSet(KNOWN_KEY, known)
@@ -86,24 +81,13 @@ final class NewSettings {
             .apply();
     }
 
-    Set<String> unopened() {
-        return this.unopened;
+    Set<String> unseen() {
+        return read(UNSEEN_KEY);
     }
 
-    Set<String> opened() {
-        return this.opened;
-    }
-
-    void open(Collection<String> keys) {
-        this.opened = new HashSet<>(this.unopened);
-        this.opened.retainAll(keys);
-        this.unopened.removeAll(this.opened);
-        markSeen(keys);
-    }
-
-    void markSeen(Collection<String> keys) {
-        Set<String> unseen = read(UNSEEN_KEY);
-        if (unseen.removeAll(keys)) {
+    void markSeen(String key) {
+        Set<String> unseen = unseen();
+        if (unseen.remove(key)) {
             this.preferences.edit().putStringSet(UNSEEN_KEY, unseen).apply();
         }
     }

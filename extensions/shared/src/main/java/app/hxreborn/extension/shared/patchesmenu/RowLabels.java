@@ -69,6 +69,9 @@ public final class RowLabels extends LinearLayout {
 
     private boolean isNew;
 
+    private Runnable useListener = () -> {
+    };
+
     RowLabels(Context context, SettingsStyle style, String key, String title, float titleSp, String text,
             float textSp) {
         super(context);
@@ -167,6 +170,14 @@ public final class RowLabels extends LinearLayout {
         for (Runnable listener : this.switchListeners) {
             listener.run();
         }
+    }
+
+    void setUseListener(Runnable listener) {
+        this.useListener = listener;
+    }
+
+    void notifyUsed() {
+        this.useListener.run();
     }
 
     void opensPage(Runnable page, String icon) {

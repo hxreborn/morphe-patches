@@ -20,8 +20,12 @@
  */
 package app.hxreborn.extension.shared.patchesmenu;
 
+import java.lang.reflect.Proxy;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
+import java.util.Set;
 
 import android.app.Activity;
 import android.content.Context;
@@ -30,6 +34,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import org.junit.Assert;
 import org.junit.Test;
@@ -115,6 +120,65 @@ public final class SettingsRowsTest {
 
         TextView shown = (TextView) RowLabels.of(card).getChildAt(1);
         Assert.assertEquals("Can't be opened. Sign in again", shown.getText().toString());
+    }
+
+    @Test
+    public void rowIsUsedBeforeItsActionRuns() {
+        SettingsRows rows = rows();
+        List<String> events = new ArrayList<>();
+        List<LinearLayout> created = List.of(
+                rows.actionRow(rows.card(), KEY, 0, "Account", "", () -> events.add("action")),
+                rows.pageRow(rows.card(), KEY, null, "Colors", "", () -> events.add("page")),
+                rows.createSwitchRow(rows.card(), KEY, 0, "Hide ads", "", true, (enabled) -> events.add("switch")));
+
+        for (LinearLayout row : created) {
+            RowLabels.of(row).setUseListener(() -> events.add("used"));
+            row.performClick();
+        }
+
+        Assert.assertEquals(List.of("used", "action", "used", "page", "used", "switch"), events);
+    }
+
+    @Test
+    public void newRowWithoutAnActionIsUsedByTappingIt() {
+        SettingsRows rows = rows();
+        LinearLayout card = rows.card();
+        rows.patchRow(card, KEY, 0, "Hide ads", "Hides banners");
+        NewSettings newSettings = NewSettings.of(RuntimeEnvironment.getApplication());
+        newSettings.record(List.of("theme"), 0);
+        NewSettings updated = new NewSettings(
+                RuntimeEnvironment.getApplication().getSharedPreferences(NewSettings.FILE_NAME, Context.MODE_PRIVATE),
+                "updated");
+        updated.record(List.of("theme", KEY), 0);
+
+        new MenuSection("", "", "", card).trackNew(updated);
+        Assert.assertEquals(Set.of(KEY), updated.unseen());
+        card.getChildAt(0).performClick();
+
+        Assert.assertEquals(Set.of(), updated.unseen());
+    }
+
+    @Test
+    public void sliderIsUsedByMovingOrResettingIt() {
+        SettingsRows rows = rows();
+        SliderSetting slider = (SliderSetting) Proxy.newProxyInstance(getClass().getClassLoader(),
+                new Class<?>[] { SliderSetting.class }, (proxy, method, arguments) -> {
+                    Class<?> type = method.getReturnType();
+                    return (type == int.class) ? Integer.valueOf(1) : (type == boolean.class) ? Boolean.TRUE : "";
+                });
+        LinearLayout row = rows.sliderRow(rows.card(), slider, liveSetting(), () -> {
+        });
+        int[] uses = new int[1];
+        RowLabels.of(row).setUseListener(() -> uses[0]++);
+        LinearLayout controls = (LinearLayout) row.getChildAt(1);
+        SeekBar bar = (SeekBar) controls.getChildAt(0);
+
+        Shadows.shadowOf(bar).getOnSeekBarChangeListener().onProgressChanged(bar, 0, false);
+        Assert.assertEquals(0, uses[0]);
+        Shadows.shadowOf(bar).getOnSeekBarChangeListener().onProgressChanged(bar, 0, true);
+        controls.getChildAt(1).performClick();
+
+        Assert.assertEquals(2, uses[0]);
     }
 
     @Test

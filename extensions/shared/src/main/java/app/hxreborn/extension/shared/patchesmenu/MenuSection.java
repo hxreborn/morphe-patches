@@ -21,8 +21,8 @@
 package app.hxreborn.extension.shared.patchesmenu;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 
 import android.view.View;
 import android.view.ViewGroup;
@@ -74,9 +74,18 @@ public final class MenuSection {
         return keys;
     }
 
-    void showNew(Collection<String> newKeys) {
+    void trackNew(NewSettings newSettings) {
+        Set<String> unseen = newSettings.unseen();
         for (RowLabels labels : this.settings) {
-            labels.showNew(newKeys.contains(labels.key()));
+            labels.showNew(unseen.contains(labels.key()));
+            labels.setUseListener(() -> {
+                newSettings.markSeen(labels.key());
+                labels.showNew(false);
+            });
+            View row = (View) labels.getParent();
+            if (unseen.contains(labels.key()) && !row.hasOnClickListeners()) {
+                row.setOnClickListener((view) -> labels.notifyUsed());
+            }
         }
     }
 

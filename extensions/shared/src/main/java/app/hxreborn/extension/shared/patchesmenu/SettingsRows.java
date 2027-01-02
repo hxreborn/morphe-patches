@@ -410,6 +410,7 @@ public class SettingsRows {
         params.setMarginStart(this.style.dp(TRAILING_START_MARGIN_DP));
         row.setAccessibilityDelegate(new SwitchRowAccessibility());
         attachSwitch(row, checked, this.style.accent, (enabled) -> {
+            RowLabels.of(row).notifyUsed();
             listener.onChanged(enabled);
             RowLabels.of(row).notifySwitched();
             row.sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);
@@ -424,8 +425,15 @@ public class SettingsRows {
             Runnable action) {
         LinearLayout row = baseRow(card, iconId);
         addTitleAndDescription(row, key, title, description);
-        row.setOnClickListener((view) -> action.run());
+        setAction(row, action);
         return row;
+    }
+
+    private static void setAction(LinearLayout row, Runnable action) {
+        row.setOnClickListener((view) -> {
+            RowLabels.of(row).notifyUsed();
+            action.run();
+        });
     }
 
     public LinearLayout actionRow(LinearLayout card, String key, String iconName, String title, String description,
@@ -459,7 +467,7 @@ public class SettingsRows {
             params.setMarginStart(this.style.dp(LEADING_VALUE_START_MARGIN_DP));
             row.addView(leadingValueView, stacksValues() ? row.getChildCount() : row.indexOfChild(value), params);
         }
-        row.setOnClickListener((view) -> action.run());
+        setAction(row, action);
         return value;
     }
 
@@ -483,7 +491,7 @@ public class SettingsRows {
             addTrailingValue(row).setText(value);
         }
         addTrailingIcon(row, new ChevronDrawable(this.style.secondaryText, this.style.dp(CHEVRON_STROKE_DP)));
-        row.setOnClickListener((view) -> open.run());
+        setAction(row, open);
         return row;
     }
 
@@ -567,6 +575,7 @@ public class SettingsRows {
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 showValue(slider, title, seekBar, value, reset, progress);
                 if (fromUser) {
+                    RowLabels.of(row).notifyUsed();
                     slider.write(SettingsRows.this.context, progress);
                     onChange.run();
                 }
@@ -582,6 +591,7 @@ public class SettingsRows {
 
         }));
         reset.setOnClickListener((view) -> {
+            RowLabels.of(row).notifyUsed();
             slider.write(this.context, slider.defaultValue());
             bar.setProgress(slider.defaultValue());
             setting.changed();

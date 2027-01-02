@@ -33,8 +33,6 @@ final class MenuContent {
 
     private SectionedMenu sectionedMenu;
 
-    private NewSettings newSettings;
-
     MenuContent(PatchesMenuScreen menu, MenuPages pages) {
         this.menu = menu;
         this.pages = pages;
@@ -45,11 +43,7 @@ final class MenuContent {
             this.sectionedMenu = null;
             return SectionedMenu.flatColumn(this.menu, sections, reset);
         }
-        if (this.newSettings == null) {
-            this.newSettings = NewSettings.of(this.menu.activity());
-        }
-        this.sectionedMenu = new SectionedMenu(this.menu, this.pages, sections, reset, appBar, scroll,
-                this.newSettings);
+        this.sectionedMenu = new SectionedMenu(this.menu, this.pages, sections, reset, appBar, scroll);
         return this.sectionedMenu.createView();
     }
 

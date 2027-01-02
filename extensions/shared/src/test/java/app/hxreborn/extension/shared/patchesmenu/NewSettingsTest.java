@@ -21,7 +21,6 @@
 package app.hxreborn.extension.shared.patchesmenu;
 
 import java.util.Arrays;
-import java.util.List;
 import java.util.Set;
 
 import android.content.Context;
@@ -54,39 +53,17 @@ public class NewSettingsTest {
     }
 
     @Test
-    public void updateMarksItsSettingsUntilTheirSectionIsOpened() {
+    public void updateMarksItsSettingsUntilEachIsUsed() {
         // given
         marked(OLD_BUNDLE, "theme");
 
         // when
-        NewSettings updated = menu(NEW_BUNDLE, "theme", "tabs");
+        NewSettings updated = menu(NEW_BUNDLE, "theme", "tabs", "accounts");
 
         // then
-        Assertions.assertThat(updated.unopened()).containsExactly("tabs");
-        Assertions.assertThat(marked(NEW_BUNDLE, "theme", "tabs")).containsExactly("tabs");
-        updated.open(List.of("theme", "tabs"));
-        Assertions.assertThat(updated.opened()).containsExactly("tabs");
-        Assertions.assertThat(updated.unopened()).isEmpty();
-        Assertions.assertThat(marked(NEW_BUNDLE, "theme", "tabs")).isEmpty();
-    }
-
-    @Test
-    public void secondLookAtASectionShowsNoMarks() {
-        marked(OLD_BUNDLE, "theme");
-        NewSettings updated = menu(NEW_BUNDLE, "theme", "tabs");
-
-        updated.open(List.of("tabs"));
-        updated.open(List.of("tabs"));
-
-        Assertions.assertThat(updated.opened()).isEmpty();
-    }
-
-    @Test
-    public void openingOneSectionKeepsTheMarksOfOthers() {
-        marked(OLD_BUNDLE, "theme");
-
-        menu(NEW_BUNDLE, "theme", "tabs", "accounts").open(List.of("tabs"));
-
+        Assertions.assertThat(updated.unseen()).containsExactlyInAnyOrder("tabs", "accounts");
+        updated.markSeen("tabs");
+        Assertions.assertThat(updated.unseen()).containsExactly("accounts");
         Assertions.assertThat(marked(NEW_BUNDLE, "theme", "tabs", "accounts")).containsExactly("accounts");
     }
 
@@ -159,14 +136,14 @@ public class NewSettingsTest {
     @Test
     public void olderBundleAndBackKeepsSeenSettingsSeen() {
         marked(OLD_BUNDLE, "theme");
-        menu(NEW_BUNDLE, "theme", "tabs").open(List.of("tabs"));
+        menu(NEW_BUNDLE, "theme", "tabs").markSeen("tabs");
 
         Assertions.assertThat(marked(OLD_BUNDLE, "theme")).isEmpty();
         Assertions.assertThat(marked(NEW_BUNDLE, "theme", "tabs")).isEmpty();
     }
 
     private Set<String> marked(String bundleVersion, String... keys) {
-        return menu(bundleVersion, keys).unopened();
+        return menu(bundleVersion, keys).unseen();
     }
 
     private NewSettings menu(String bundleVersion, String... keys) {
