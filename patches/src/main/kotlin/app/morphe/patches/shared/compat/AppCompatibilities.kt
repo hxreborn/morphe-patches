@@ -3758,4 +3758,13 @@ internal object AppCompatibilities {
         signatures = setOf("7afb234fdd5dac943bbc53d302fde74193a93b7030be93bbab378ae7c84419ca"),
         targets = listOf(AppTarget(version = "12.0.1", versionCode = 12001, minSdk = 24)),
     )
+
+    val IPTV_SMART_PLAYER = Compatibility(
+        name = "IPTV Smart Player",
+        packageName = "com.iptv.smart.player",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x000000,
+        signatures = setOf("02be9735a2924e55e7e4ddae08fd002dd5ce04ab7609fac3a8727093ed16692a"),
+        targets = listOf(AppTarget(version = "3.1.1", versionCode = 59, minSdk = 29)),
+    )
 }
