@@ -30,6 +30,7 @@ import app.morphe.patches.shared.misc.returnTrueFrom
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
+import app.morphe.util.findMutableMethodOf
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -94,7 +95,7 @@ private fun addPatchesSettingsRow() {
     val composer = rowCall.registerE
 
     val rowClass = mutableClassDefBy(navigationRow.definingClass)
-    val navigationRowMethod = rowClass.methods.single { descriptor(it) == descriptor(navigationRow) }
+    val navigationRowMethod = rowClass.findMutableMethodOf(navigationRow)
     val templateIndex = navigationRowMethod.indexOfFirstInstructionOrThrow(Opcode.INVOKE_STATIC_RANGE)
     val template = navigationRowMethod.getInstruction<RegisterRangeInstruction>(templateIndex)
     val templateRow = template.getReference<MethodReference>()!!

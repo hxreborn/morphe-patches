@@ -19,17 +19,11 @@ internal object AmplitudeLogEventFingerprint : Fingerprint(
     filters = listOf(string("\$identify"), string("\$groupidentify")),
 )
 
-internal object AppsFlyerInitFingerprint : Fingerprint(
-    name = "init",
-    returnType = APPS_FLYER_LIB,
-    custom = { _, classDef -> classDef.superclass == APPS_FLYER_LIB },
-)
-
 internal object AppsFlyerStartFingerprint : Fingerprint(
+    superclass = APPS_FLYER_LIB,
     name = "start",
     returnType = "V",
     parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;", "L"),
-    custom = { _, classDef -> classDef.superclass == APPS_FLYER_LIB },
 )
 
 internal object SentryOptionsFingerprint : Fingerprint(
