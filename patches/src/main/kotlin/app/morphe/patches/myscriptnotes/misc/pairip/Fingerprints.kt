@@ -305,7 +305,7 @@ internal object InspectorInformationCallbackFingerprint : Fingerprint(
 )
 
 internal object WebViewClientFingerprint : Fingerprint(
-    custom = { _, classDef -> classDef.superclass == "Landroid/webkit/WebViewClient;" },
+    superclass = "Landroid/webkit/WebViewClient;",
     name = "<init>",
     parameters = listOf("Lcom/myscript/nebo/sso/ui/WebViewActivity;"),
     returnType = "V",
