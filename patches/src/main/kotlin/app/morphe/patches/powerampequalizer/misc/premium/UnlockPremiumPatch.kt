@@ -12,13 +12,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getReference
 import app.morphe.patches.powerampequalizer.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val VERIFIED_FULL_VERSION_LICENSE = 272
 
@@ -34,8 +32,8 @@ val unlockPremiumPatch = patch(
 
     execute {
         val (_, licenseStateRead, licenseValueRead) = LicenseStateReadFingerprint.match().instructionMatches
-        val licenseState = licenseStateRead.instruction.getReference<FieldReference>()!!
-        val licenseValue = licenseValueRead.instruction.getReference<FieldReference>()!!
+        val licenseState = licenseStateRead.fieldReference
+        val licenseValue = licenseValueRead.fieldReference
 
         val licenseStateInit = licenseStateInitFingerprint(licenseState).match()
         val (_, initReturn) = licenseStateInit.instructionMatches
