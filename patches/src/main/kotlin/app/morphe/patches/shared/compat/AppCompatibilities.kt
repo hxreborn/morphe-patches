@@ -3767,4 +3767,13 @@ internal object AppCompatibilities {
         signatures = setOf("02be9735a2924e55e7e4ddae08fd002dd5ce04ab7609fac3a8727093ed16692a"),
         targets = listOf(AppTarget(version = "3.1.1", versionCode = 59, minSdk = 29)),
     )
+
+    val SMART_VOICE_RECORDER = Compatibility(
+        name = "Smart Voice Recorder",
+        packageName = "com.andrwq.recorder",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x272727,
+        signatures = setOf("dcdfc193ea3da7231081b2c9951df8e79574b40646a50cac4268fd1314ccd30d"),
+        targets = listOf(AppTarget(version = "14.1", versionCode = 65, minSdk = 29)),
+    )
 }
