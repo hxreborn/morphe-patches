@@ -8,7 +8,6 @@
 package app.morphe.patches.flipboard.layout.feed
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -48,7 +47,7 @@ internal val filterFeedStoriesPatch = patch {
             descriptor(checkMutedInSectionFingerprint(section, checkMuted.originalMethod).originalMethod),
         )
 
-        checkMuted.method.addInstructionsWithLabels(
+        checkMuted.method.addInstructions(
             0,
             """
                 if-eqz p2, :stock
