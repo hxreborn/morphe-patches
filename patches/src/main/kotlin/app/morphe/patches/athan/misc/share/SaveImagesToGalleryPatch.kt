@@ -7,11 +7,11 @@
  */
 package app.morphe.patches.athan.misc.share
 
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
 import app.morphe.patches.athan.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.hostedcomponents.CORE_COMPONENT_FACTORY
@@ -19,9 +19,8 @@ import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
 import app.morphe.patches.shared.misc.hostedcomponents.TRANSLUCENT_THEME
 import app.morphe.patches.shared.misc.hostedcomponents.googleSignInActivityHost
 import app.morphe.patches.shared.misc.manifest.addPrivateActivity
-import com.android.tools.smali.dexlib2.Opcode
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.extension.athanSaveImagesToGalleryExtensionPatch
 
 private const val SAVE_IMAGE_ACTIVITY = "app.hxreborn.extension.athan.share.SaveImageActivity"
@@ -53,18 +52,13 @@ val saveImagesToGalleryPatch = patch(
 
         CreateChooserFingerprint.matchAll(8..8).forEach { match ->
             val method = match.method
-            method.instructions.withIndex()
-                .filter { (_, instruction) ->
-                    instruction.opcode == Opcode.INVOKE_STATIC &&
-                        instruction.getReference<MethodReference>()?.toString() == CREATE_CHOOSER
-                }
-                .forEach { (index, instruction) ->
-                    val invoke = instruction as FiveRegisterInstruction
-                    method.replaceInstruction(
-                        index,
-                        "invoke-static { v${invoke.registerC}, v${invoke.registerD} }, $extensionChooser",
-                    )
-                }
+            method.findInstructionIndicesReversedOrThrow(methodCall(CREATE_CHOOSER)).forEach { index ->
+                val invoke = method.getInstruction<FiveRegisterInstruction>(index)
+                method.replaceInstruction(
+                    index,
+                    "invoke-static { v${invoke.registerC}, v${invoke.registerD} }, $extensionChooser",
+                )
+            }
         }
     }
 }
