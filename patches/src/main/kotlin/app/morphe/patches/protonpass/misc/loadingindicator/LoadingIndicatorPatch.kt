@@ -21,7 +21,6 @@ import app.morphe.patches.shared.misc.proton.markLoadingIndicatorPatched
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.proton.resizeLoadingIndicatorContainer
 import app.morphe.patches.shared.misc.smali.descriptor
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -41,8 +40,8 @@ val loadingIndicatorPatch: Patch = patch(
         markLoadingIndicatorPatched()
         val content = PullRefreshContentFingerprint.match()
         val (progressCall, pullCall) = content.instructionMatches
-        val indicator = pullCall.getInstruction<ReferenceInstruction>().getReference<MethodReference>()!!
-        val modifierType = progressCall.getInstruction<ReferenceInstruction>().getReference<MethodReference>()!!.parameterTypes.last().toString()
+        val indicator = pullCall.methodReference
+        val modifierType = progressCall.methodReference.parameterTypes.last().toString()
         val pullState = indicator.parameterTypes.first().toString()
         val progressReads = PullRefreshProgressFingerprint.matchAll(1..Int.MAX_VALUE).mapNotNull { match ->
             val instructions = match.instructionMatches.map { it.instruction }

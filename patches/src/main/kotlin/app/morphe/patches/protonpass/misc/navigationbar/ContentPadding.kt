@@ -10,24 +10,22 @@ package app.morphe.patches.protonpass.misc.navigationbar
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patches.shared.misc.proton.FLOATING_BAR_CLASS
 import app.morphe.patches.shared.misc.proton.literalWrittenTo
 import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor
+import app.morphe.util.indexOfFirstInstruction
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import java.util.logging.Logger
 
@@ -128,7 +126,7 @@ internal fun installFloatingContentPadding(content: Match) {
         :original
         return p0
     """)
-    val bannerIndex = content.method.instructions.indexOfFirst { bannerContainerCall.matches(content.method, it) }
+    val bannerIndex = content.method.indexOfFirstInstruction(bannerContainerCall)
     if (bannerIndex >= 0) {
         val bannerPadding = content.method.getInstruction<RegisterRangeInstruction>(bannerIndex).startRegister + BANNER_PADDING_ARGUMENT
         content.method.addInstructions(bannerIndex, """
