@@ -30,6 +30,7 @@ import app.morphe.extension.shared.Utils;
 
 import app.hxreborn.extension.proton.accent.AccentOverlay;
 import app.hxreborn.extension.proton.theme.AmoledBackgroundOverlay;
+import app.hxreborn.extension.protonvpn.recents.RecentsTaskDescription;
 
 @SuppressWarnings("unused")
 public final class PatchContext {
@@ -61,6 +62,7 @@ public final class PatchContext {
             @Override
             public void onActivityCreated(Activity activity, Bundle bundle) {
                 AmoledBackgroundOverlay.apply(activity);
+                RecentsTaskDescription.apply(activity);
             }
 
             @Override
@@ -70,6 +72,10 @@ public final class PatchContext {
             @Override
             public void onActivityResumed(Activity activity) {
                 resumedActivityReference = new WeakReference<>(activity);
+                // Re-applied on every resume (not just onActivityCreated) so the Recents
+                // card updates immediately after the user switches their app icon from the
+                // settings screen and returns, instead of only on the next cold start.
+                RecentsTaskDescription.apply(activity);
             }
 
             @Override
