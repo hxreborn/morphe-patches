@@ -1,3 +1,9 @@
+## [1.119.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.119.0...v1.119.1-dev.1) (2027-01-02)
+
+### Bug Fixes
+
+* **AliExpress:** collect daily rewards after local midnight ([494d951](https://github.com/hxreborn/morphe-patches/commit/494d951d0c9251c51cd0a86b541485932c2ad400))
+
 ## [1.119.0](https://github.com/hxreborn/morphe-patches/compare/v1.118.1...v1.119.0) (2027-01-01)
 
 ### Bug Fixes
