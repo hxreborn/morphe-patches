@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.119.1-dev.1",
+  "version": "1.120.0-dev.1",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -11371,6 +11371,390 @@
               },
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.blueskysoft.colorwidgets",
+          "name": "Color Widgets",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "1fdc54a27e8ce0d39c29e037a23fc4682c4f23b2804bebc041dcb38adc842789"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.12.8",
+              "versionCodes": {
+                "ARM64_V8A": 324,
+                "ARMEABI_V7A": 324,
+                "X86_64": 324,
+                "X86": 324
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.raed.drawing",
+          "name": "Drawing Pad Lite",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "b2c6d7f937c6c28f0ff35cbeaeb7162c45dfc1375aaf45a25e93494f4d2f5632"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.3",
+              "versionCodes": {
+                "ARM64_V8A": 30227,
+                "ARMEABI_V7A": 30227,
+                "X86_64": 30227,
+                "X86": 30227
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.pixelkraft.edgelighting",
+          "name": "Edge Lighting - Borderlight",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "62446b202cdb8613c762a53b26e42a4f080daf684544167e5299a948d28b1031"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.3.26",
+              "versionCodes": {
+                "ARM64_V8A": 671,
+                "ARMEABI_V7A": 671,
+                "X86_64": 671,
+                "X86": 671
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.neupanedinesh.fonts.fontskeyboard",
+          "name": "Fonts Aa",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "97ad17417ffc6efbaa159abe18f0fa9328b4207a0dc686fe402fe6cdf16c8c51"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "18.4.8",
+              "versionCodes": {
+                "ARM64_V8A": 167,
+                "ARMEABI_V7A": 167,
+                "X86_64": 167,
+                "X86": 167
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.fragileheart.musiccutter",
+          "name": "Music Cutter",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "56f6734f534a924857d5a953092177f2b30b4f33c56a1bb0c7291d24e46a3286"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.7.1",
+              "versionCodes": {
+                "ARM64_V8A": 295,
+                "ARMEABI_V7A": 295,
+                "X86_64": 295,
+                "X86": 295
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "helectronsoft.com.live.wallpaper.pixel4d",
+          "name": "Pixel 4D Live Wallpapers",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "de23e444a2cd83eb80283694555c80e17423dc782bc275fffffbb57b99f200d8"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.4.12",
+              "versionCodes": {
+                "ARM64_V8A": 475,
+                "ARMEABI_V7A": 475,
+                "X86_64": 475,
+                "X86": 475
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.calendar",
+          "name": "Simple Calendar",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "6427443f0d9e3934f86275fdfbaefbe4ecf77ce5f8df94ef22392facb4151ce0"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.6",
+              "versionCodes": {
+                "ARM64_V8A": 241,
+                "ARMEABI_V7A": 241,
+                "X86_64": 241,
+                "X86": 241
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.camera",
+          "name": "Simple Camera",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "385aa3d9a95f231ba8d09d62c2f6a6befa42121a0dc3a7c60f21675b0a50614e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.1",
+              "versionCodes": {
+                "ARM64_V8A": 112,
+                "ARMEABI_V7A": 112,
+                "X86_64": 112,
+                "X86": 112
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.contacts",
+          "name": "Simple Contacts",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "98cc6bef10cf53a79ade855846d27cd9984b578d01e526c80ece547bc2d5a059"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.5.1",
+              "versionCodes": {
+                "ARM64_V8A": 135,
+                "ARMEABI_V7A": 135,
+                "X86_64": 135,
+                "X86": 135
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.filemanager",
+          "name": "Simple File Manager",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "72ce71148e87ccf2efd504e78e56fdd65c1c49ce9e787b5c06e7c99f39fd2dc0"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.4.8",
+              "versionCodes": {
+                "ARM64_V8A": 142,
+                "ARMEABI_V7A": 142,
+                "X86_64": 142,
+                "X86": 142
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.flashlight",
+          "name": "Simple Flashlight",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "c5762587d908c1c1c3e5156df76db3cda4b04402bdf6c37d3662a3c2cf2110e3"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.3",
+              "versionCodes": {
+                "ARM64_V8A": 126,
+                "ARMEABI_V7A": 126,
+                "X86_64": 126,
+                "X86": 126
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.gallery",
+          "name": "Simple Gallery",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "22adf97b856d9ad92e1372d8de2ef7f35b4b8150058c22b546f800d4186720ba"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.16",
+              "versionCodes": {
+                "ARM64_V8A": 370,
+                "ARMEABI_V7A": 370,
+                "X86_64": 370,
+                "X86": 370
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.musicplayer",
+          "name": "Simple Music Player",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "3666ce53d6402e9a343903a4c2b975d054032b95bd63eebfc101715b64dab73b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.3",
+              "versionCodes": {
+                "ARM64_V8A": 188,
+                "ARMEABI_V7A": 188,
+                "X86_64": 188,
+                "X86": 188
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.voicerecorder",
+          "name": "Simple Voice Recorder",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "45b349aee24ddcade7b4112ec0956a77532fb7d2807edfd4e0b3efc629dab4be"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.6.1",
+              "versionCodes": {
+                "ARM64_V8A": 111,
+                "ARMEABI_V7A": 111,
+                "X86_64": 111,
+                "X86": 111
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.abrar.volumeboost",
+          "name": "Volume Booster for Android",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "684cd4985bf76f31d1b1821e2a854d8e49f6fbf5625b7243b7fda2bf8e6be3a2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "13.3.12",
+              "versionCodes": {
+                "ARM64_V8A": 878,
+                "ARMEABI_V7A": 878,
+                "X86_64": 878,
+                "X86": 878
+              },
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -58032,6 +58416,390 @@
                 "ARMEABI_V7A": 49,
                 "X86_64": 49,
                 "X86": 49
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium",
+      "description": "Unlocks paid features and removes ads and automatic rating prompts.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.blueskysoft.colorwidgets",
+          "name": "Color Widgets",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "1fdc54a27e8ce0d39c29e037a23fc4682c4f23b2804bebc041dcb38adc842789"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.12.8",
+              "versionCodes": {
+                "ARM64_V8A": 324,
+                "ARMEABI_V7A": 324,
+                "X86_64": 324,
+                "X86": 324
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.raed.drawing",
+          "name": "Drawing Pad Lite",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "b2c6d7f937c6c28f0ff35cbeaeb7162c45dfc1375aaf45a25e93494f4d2f5632"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.3",
+              "versionCodes": {
+                "ARM64_V8A": 30227,
+                "ARMEABI_V7A": 30227,
+                "X86_64": 30227,
+                "X86": 30227
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.pixelkraft.edgelighting",
+          "name": "Edge Lighting - Borderlight",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "62446b202cdb8613c762a53b26e42a4f080daf684544167e5299a948d28b1031"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.3.26",
+              "versionCodes": {
+                "ARM64_V8A": 671,
+                "ARMEABI_V7A": 671,
+                "X86_64": 671,
+                "X86": 671
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.neupanedinesh.fonts.fontskeyboard",
+          "name": "Fonts Aa",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "97ad17417ffc6efbaa159abe18f0fa9328b4207a0dc686fe402fe6cdf16c8c51"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "18.4.8",
+              "versionCodes": {
+                "ARM64_V8A": 167,
+                "ARMEABI_V7A": 167,
+                "X86_64": 167,
+                "X86": 167
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.fragileheart.musiccutter",
+          "name": "Music Cutter",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "56f6734f534a924857d5a953092177f2b30b4f33c56a1bb0c7291d24e46a3286"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.7.1",
+              "versionCodes": {
+                "ARM64_V8A": 295,
+                "ARMEABI_V7A": 295,
+                "X86_64": 295,
+                "X86": 295
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "helectronsoft.com.live.wallpaper.pixel4d",
+          "name": "Pixel 4D Live Wallpapers",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "de23e444a2cd83eb80283694555c80e17423dc782bc275fffffbb57b99f200d8"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.4.12",
+              "versionCodes": {
+                "ARM64_V8A": 475,
+                "ARMEABI_V7A": 475,
+                "X86_64": 475,
+                "X86": 475
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.calendar",
+          "name": "Simple Calendar",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "6427443f0d9e3934f86275fdfbaefbe4ecf77ce5f8df94ef22392facb4151ce0"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.6",
+              "versionCodes": {
+                "ARM64_V8A": 241,
+                "ARMEABI_V7A": 241,
+                "X86_64": 241,
+                "X86": 241
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.camera",
+          "name": "Simple Camera",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "385aa3d9a95f231ba8d09d62c2f6a6befa42121a0dc3a7c60f21675b0a50614e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.1",
+              "versionCodes": {
+                "ARM64_V8A": 112,
+                "ARMEABI_V7A": 112,
+                "X86_64": 112,
+                "X86": 112
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.contacts",
+          "name": "Simple Contacts",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "98cc6bef10cf53a79ade855846d27cd9984b578d01e526c80ece547bc2d5a059"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.5.1",
+              "versionCodes": {
+                "ARM64_V8A": 135,
+                "ARMEABI_V7A": 135,
+                "X86_64": 135,
+                "X86": 135
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.filemanager",
+          "name": "Simple File Manager",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "72ce71148e87ccf2efd504e78e56fdd65c1c49ce9e787b5c06e7c99f39fd2dc0"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.4.8",
+              "versionCodes": {
+                "ARM64_V8A": 142,
+                "ARMEABI_V7A": 142,
+                "X86_64": 142,
+                "X86": 142
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.flashlight",
+          "name": "Simple Flashlight",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "c5762587d908c1c1c3e5156df76db3cda4b04402bdf6c37d3662a3c2cf2110e3"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.3",
+              "versionCodes": {
+                "ARM64_V8A": 126,
+                "ARMEABI_V7A": 126,
+                "X86_64": 126,
+                "X86": 126
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.gallery",
+          "name": "Simple Gallery",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "22adf97b856d9ad92e1372d8de2ef7f35b4b8150058c22b546f800d4186720ba"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.16",
+              "versionCodes": {
+                "ARM64_V8A": 370,
+                "ARMEABI_V7A": 370,
+                "X86_64": 370,
+                "X86": 370
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.musicplayer",
+          "name": "Simple Music Player",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "3666ce53d6402e9a343903a4c2b975d054032b95bd63eebfc101715b64dab73b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.3",
+              "versionCodes": {
+                "ARM64_V8A": 188,
+                "ARMEABI_V7A": 188,
+                "X86_64": 188,
+                "X86": 188
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.simplemobiletools.voicerecorder",
+          "name": "Simple Voice Recorder",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "45b349aee24ddcade7b4112ec0956a77532fb7d2807edfd4e0b3efc629dab4be"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.1.6.1",
+              "versionCodes": {
+                "ARM64_V8A": 111,
+                "ARMEABI_V7A": 111,
+                "X86_64": 111,
+                "X86": 111
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.abrar.volumeboost",
+          "name": "Volume Booster for Android",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": null,
+          "signatures": [
+            "684cd4985bf76f31d1b1821e2a854d8e49f6fbf5625b7243b7fda2bf8e6be3a2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "13.3.12",
+              "versionCodes": {
+                "ARM64_V8A": 878,
+                "ARMEABI_V7A": 878,
+                "X86_64": 878,
+                "X86": 878
               },
               "isExperimental": false,
               "minSdk": 26,

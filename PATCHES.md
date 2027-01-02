@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.119.1-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1032 patches** across **267 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.120.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1034 patches** across **282 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -1044,6 +1044,22 @@
 
 ---
 
+## Color Widgets (com.blueskysoft.colorwidgets)
+
+<img src="https://publicmetadata.co.uk/com.blueskysoft.colorwidgets" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.12.8 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="color-widgets-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="color-widgets-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
 ## Connected2.me (com.connected2.ozzy.c2m)
 
 <img src="https://publicmetadata.co.uk/com.connected2.ozzy.c2m" width="48" height="48" align="top" alt="">
@@ -1290,6 +1306,22 @@
 
 ---
 
+## Drawing Pad Lite (com.raed.drawing)
+
+<img src="https://publicmetadata.co.uk/com.raed.drawing" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2.6.3 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="drawing-pad-lite-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="drawing-pad-lite-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
 ## DSeek (com.deepseek.chat.nov)
 
 <img src="https://publicmetadata.co.uk/com.deepseek.chat.nov" width="48" height="48" align="top" alt="">
@@ -1435,6 +1467,22 @@
 | Patch | Details |
 |---|---|
 | <a id="echogram-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/echogram/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium features. Cloud Sync is not unlocked. |
+
+---
+
+## Edge Lighting - Borderlight (com.pixelkraft.edgelighting)
+
+<img src="https://publicmetadata.co.uk/com.pixelkraft.edgelighting" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.3.26 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="edge-lighting-borderlight-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="edge-lighting-borderlight-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
 
 ---
 
@@ -1603,6 +1651,22 @@
 | <a id="focusnow-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/focusnow/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics and Crashlytics from collecting usage data. |
 | <a id="focusnow-gmscore-support"></a>**GmsCore support** | Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
 | <a id="focusnow-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/focusnow/misc/premium/UnlockPremiumPatch.kt) | Unlocks FocusNow Pro. |
+
+---
+
+## Fonts Aa (com.neupanedinesh.fonts.fontskeyboard)
+
+<img src="https://publicmetadata.co.uk/com.neupanedinesh.fonts.fontskeyboard" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 18.4.8 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="fonts-aa-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="fonts-aa-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
 
 ---
 
@@ -2618,6 +2682,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Music Cutter (com.fragileheart.musiccutter)
+
+<img src="https://publicmetadata.co.uk/com.fragileheart.musiccutter" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.7.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="music-cutter-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="music-cutter-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
 ## Musicolet (in.krosbits.musicolet)
 
 <img src="https://publicmetadata.co.uk/in.krosbits.musicolet" width="48" height="48" align="top" alt="">
@@ -3378,6 +3458,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="photone-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/photone/misc/premium/UnlockPremiumPatch.kt) | Unlocks all light sources, extended PAR, Pro guides, Pro settings and the full toolbox. Pro support is not included. |
+
+---
+
+## Pixel 4D Live Wallpapers (helectronsoft.com.live.wallpaper.pixel4d)
+
+<img src="https://publicmetadata.co.uk/helectronsoft.com.live.wallpaper.pixel4d" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.4.12 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="pixel-4d-live-wallpapers-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="pixel-4d-live-wallpapers-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
 
 ---
 
@@ -4303,6 +4399,134 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Simple Calendar (com.simplemobiletools.calendar)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.calendar" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.6 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-calendar-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-calendar-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple Camera (com.simplemobiletools.camera)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.camera" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-camera-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-camera-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple Contacts (com.simplemobiletools.contacts)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.contacts" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.5.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-contacts-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-contacts-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple File Manager (com.simplemobiletools.filemanager)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.filemanager" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 5.4.8 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-file-manager-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-file-manager-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple Flashlight (com.simplemobiletools.flashlight)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.flashlight" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.3 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-flashlight-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-flashlight-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple Gallery (com.simplemobiletools.gallery)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.gallery" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.16 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-gallery-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-gallery-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple Music Player (com.simplemobiletools.musicplayer)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.musicplayer" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.3 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-music-player-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-music-player-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple Voice Recorder (com.simplemobiletools.voicerecorder)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.voicerecorder" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.6.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-voice-recorder-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-voice-recorder-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
 ## Siro: Data Usage Monitor (com.mosh.siro)
 
 <img src="https://publicmetadata.co.uk/com.mosh.siro" width="48" height="48" align="top" alt="">
@@ -4801,6 +5025,22 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 |---|---|
 | <a id="vocat-my-own-vocabulary-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/vocat/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
 | <a id="vocat-my-own-vocabulary-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/vocat/misc/premium/UnlockPremiumPatch.kt) | Unlocks FSRS review, review sorting, FSRS statistics and widgets, and removes banner ads. |
+
+---
+
+## Volume Booster for Android (com.abrar.volumeboost)
+
+<img src="https://publicmetadata.co.uk/com.abrar.volumeboost" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 13.3.12 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="volume-booster-for-android-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="volume-booster-for-android-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
 
 ---
 

@@ -1,3 +1,23 @@
+## [1.120.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.119.1-dev.1...v1.120.0-dev.1) (2027-01-02)
+
+### New Features
+
+* **Color Widgets:** unlock premium and disable tracking ([2fd4c13](https://github.com/hxreborn/morphe-patches/commit/2fd4c1351144ec5f5bff8d4ba5c60f555446ada7))
+* **Drawing Pad Lite:** unlock premium and disable tracking ([9bf27ac](https://github.com/hxreborn/morphe-patches/commit/9bf27aca6621567a8aa719fe59b28d7c64fbb6fb))
+* **Edge Lighting - Borderlight:** unlock premium and disable tracking ([8db2fc8](https://github.com/hxreborn/morphe-patches/commit/8db2fc8cac8a8247ae94acd905040b43a39ec9f8))
+* **Fonts Aa:** unlock premium and disable tracking ([380cd0d](https://github.com/hxreborn/morphe-patches/commit/380cd0d4f025b11ef2731dac5e433615a9f6a6b6))
+* **Music Cutter:** unlock premium and disable tracking ([ff21f01](https://github.com/hxreborn/morphe-patches/commit/ff21f01640e646118cf15bab84ebb85664b24419))
+* **Pixel 4D Live Wallpapers:** unlock premium and disable tracking ([393aa26](https://github.com/hxreborn/morphe-patches/commit/393aa269a39c83aaaf9b49b745e60e97eb2ec434))
+* **Simple Calendar:** unlock premium and disable tracking ([df62b0b](https://github.com/hxreborn/morphe-patches/commit/df62b0b22b07332fb119bfd44dcb19af5275467f))
+* **Simple Camera:** unlock premium and disable tracking ([e7662e4](https://github.com/hxreborn/morphe-patches/commit/e7662e41715137413ccbd0f541528c0f60d1be88))
+* **Simple Contacts:** unlock premium and disable tracking ([f2b70a5](https://github.com/hxreborn/morphe-patches/commit/f2b70a5c74efaf925424a6698a1dc7e26617657f))
+* **Simple File Manager:** unlock premium and disable tracking ([e434349](https://github.com/hxreborn/morphe-patches/commit/e434349f42eb429300647bc200b14ecf2f7a4510))
+* **Simple Flashlight:** unlock premium and disable tracking ([732e639](https://github.com/hxreborn/morphe-patches/commit/732e63996713ff8833cf157109228642916c00a1))
+* **Simple Gallery:** unlock premium and disable tracking ([81c1039](https://github.com/hxreborn/morphe-patches/commit/81c10396f95b63be2ee04447a1864c91ef37da06))
+* **Simple Music Player:** unlock premium and disable tracking ([1bb2059](https://github.com/hxreborn/morphe-patches/commit/1bb2059374e81f488230685590e020eac77efd32))
+* **Simple Voice Recorder:** unlock premium and disable tracking ([b22eed4](https://github.com/hxreborn/morphe-patches/commit/b22eed40ae2ab7dd1e4716a53d278f00bb3513e9))
+* **Volume Booster for Android:** unlock premium and disable tracking ([11535e7](https://github.com/hxreborn/morphe-patches/commit/11535e7f50a678d0c4ad4fc24b3a43886eeced64))
+
 ## [1.119.1-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.119.0...v1.119.1-dev.1) (2027-01-02)
 
 ### Bug Fixes
