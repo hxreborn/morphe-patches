@@ -7,7 +7,7 @@
  */
 package app.morphe.patches.candycrushsaga.misc.exit
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
@@ -89,7 +89,7 @@ val closeGameWithBackPatch = patch(
                 return v0
             """,
         )
-        MapBackFingerprint.method.addInstructionsWithLabels(
+        MapBackFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $ACTIVITY_HELPER->getInstance()$ACTIVITY_HELPER
@@ -104,7 +104,7 @@ val closeGameWithBackPatch = patch(
                 return-void
             """,
         )
-        HideGameFingerprint.method.addInstructionsWithLabels(
+        HideGameFingerprint.method.addInstructions(
             HideGameFingerprint.instructionMatches.first().index,
             """
                 move-object p0, v0
@@ -119,7 +119,7 @@ val closeGameWithBackPatch = patch(
         )
         DestroyGameFingerprint.method.apply {
             val returnIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID)
-            addInstructionsWithLabels(
+            addInstructions(
                 returnIndex,
                 """
                     invoke-virtual { p0 }, Landroid/app/Activity;->isFinishing()Z
