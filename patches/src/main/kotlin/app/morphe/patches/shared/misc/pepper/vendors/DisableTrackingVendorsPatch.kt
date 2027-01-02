@@ -15,6 +15,8 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -34,9 +36,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val MINIMUM_OPTIONAL_SERVICE_COUNT = 12
@@ -169,7 +169,7 @@ private fun denyVendorConsent() {
 
 private fun blankOptionalServiceIdentifiers(serviceInitializer: MutableMethod, instructions: List<Instruction>) {
     val optionalServiceIndexes = instructions.withIndex().filter { (_, instruction) ->
-        instruction.isStringConstant() && (instruction as ReferenceInstruction).stringValue() in optionalServiceNames
+        instruction.isStringConstant() && instruction.getReference<StringReference>()!!.string in optionalServiceNames
     }.map { it.index }
     check(optionalServiceIndexes.size >= MINIMUM_OPTIONAL_SERVICE_COUNT) {
         "Expected at least $MINIMUM_OPTIONAL_SERVICE_COUNT optional consent services, " +
@@ -184,17 +184,17 @@ private fun blankOptionalServiceIdentifiers(serviceInitializer: MutableMethod, i
 
 private fun advertisingServiceField(instructions: List<Instruction>): FieldReference {
     val nameIndex = instructions.indexOfFirst {
-        it.isStringConstant() && (it as ReferenceInstruction).stringValue() == ADVERTISING_SERVICE_NAME
+        it.isStringConstant() && it.getReference<StringReference>()!!.string == ADVERTISING_SERVICE_NAME
     }
     check(nameIndex >= 0) { "Advertising service name $ADVERTISING_SERVICE_NAME not found" }
     return instructions.subList(nameIndex, instructions.size).first { it.opcode == Opcode.SPUT_OBJECT }
-        .let { (it as ReferenceInstruction).reference as FieldReference }
+        .let { it.getReference<FieldReference>()!! }
 }
 
 private fun skipAdvertisingServiceAddition(advertisingService: FieldReference) {
-    advertisingServiceAdditionFingerprint { advertisingService }.matchAll(1..1).forEach { addition ->
+    advertisingServiceAdditionFingerprint { advertisingService }.matchSingle().let { addition ->
         val (load, call, result) = addition.instructionMatches
-        val additionCall = (call.instruction as ReferenceInstruction).reference as MethodReference
+        val additionCall = call.methodReference
         check(additionCall.parameterTypes == listOf("Ljava/util/Collection;", "Ljava/lang/Object;")) {
             "Advertising service addition is not a collection plus element call: ${descriptor(additionCall)}"
         }
@@ -228,5 +228,3 @@ private fun List<Instruction>.identifierIndex(nameIndex: Int): Int {
     check(this[identifierIndex].isStringConstant()) { "Consent service identifier is not a string constant" }
     return identifierIndex
 }
-
-private fun ReferenceInstruction.stringValue() = (reference as StringReference).string

@@ -13,7 +13,6 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.addAppliedPatchMetadata
@@ -25,7 +24,6 @@ import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.findElementByAttributeValueOrThrow
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val APPLIED_PATCHES_CLASS = "Lapp/hxreborn/extension/pepper/settings/AppliedPatches;"
 private const val PATCHES_MENU = "Lapp/hxreborn/extension/pepper/settings/PatchesMenu;"
@@ -69,7 +67,7 @@ private fun addSettingsEntry() {
 }
 
 private fun hookPreferenceClick() {
-    val key = PreferenceKeyFingerprint.instructionMatches.first().instruction.getReference<FieldReference>()!!
+    val key = PreferenceKeyFingerprint.instructionMatches.first().fieldReference
     val match = PreferenceClickFingerprint.match()
     val context = match.classDef.fields.single { it.type == CONTEXT }
     val afterClick = match.instructionMatches.first().index + 1
