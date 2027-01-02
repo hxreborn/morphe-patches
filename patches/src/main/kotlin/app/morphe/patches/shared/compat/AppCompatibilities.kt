@@ -2491,6 +2491,17 @@ internal object AppCompatibilities {
         formFactor = FormFactor.WEARABLE,
     )
 
+    val PRECISE_VOLUME = Compatibility(
+        name = "Precise Volume 2.0 + Equalizer",
+        packageName = "com.phascinate.precisevolume",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x4CDA8B,
+        signatures = setOf(
+            "7372a085bc227eb42d7dda76e9980f970fb4d5ebb9ac60df85bd9803069af66a",
+        ),
+        targets = listOf(AppTarget(version = "2.0.0-beta-17a", versionCode = 714, minSdk = 28)),
+    )
+
     val PRIVACY_NOTES = Compatibility(
         name = "Privacy Notes",
         packageName = "app.privacynotes",
