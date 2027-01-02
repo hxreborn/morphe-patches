@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
@@ -30,7 +31,6 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/audiomack/downloads/ExportActions;"
@@ -151,11 +151,9 @@ val exportDownloadedSongsPatch: Patch = patch(
             methods.single { it.name == "label" }.setName(rowMethodName("I"))
             methods.single { it.name == "disabled" }.setName(rowMethodName("Z"))
             val constructor = methods.single { it.name == "<init>" }
-            val objectConstructorCall = constructor.indexOfFirstInstructionOrThrow {
-                opcode == Opcode.INVOKE_DIRECT && getReference<MethodReference>()?.let {
-                    it.definingClass == "Ljava/lang/Object;" && it.name == "<init>"
-                } == true
-            }
+            val objectConstructorCall = constructor.indexOfFirstInstructionOrThrow(
+                methodCall(definingClass = "Ljava/lang/Object;", name = "<init>", opcode = Opcode.INVOKE_DIRECT),
+            )
             constructor.replaceInstruction(objectConstructorCall, "invoke-direct {p0, p1}, ${rowBaseType}-><init>(I)V")
         }
 
