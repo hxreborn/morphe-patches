@@ -49,11 +49,9 @@ internal object BlobResponseDataFingerprint : Fingerprint(
 )
 
 internal object ScrollViewLayoutFingerprint : Fingerprint(
+    definingClass = "Lcom/facebook/react/views/scroll/",
+    superclass = "Landroid/widget/ScrollView;",
     name = "onLayout",
     parameters = listOf("Z", "I", "I", "I", "I"),
     returnType = "V",
-    custom = { _, classDef ->
-        classDef.superclass == "Landroid/widget/ScrollView;" &&
-            classDef.type.startsWith("Lcom/facebook/react/views/scroll/")
-    },
 )

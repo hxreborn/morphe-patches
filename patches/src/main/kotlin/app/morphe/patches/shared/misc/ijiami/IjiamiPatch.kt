@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
+import app.morphe.util.getNode
 import app.morphe.util.inputStreamFromBundledResource
 import org.w3c.dom.Element
 import java.io.File
@@ -120,7 +121,7 @@ private fun shipsNativeLibraries(abi: String) =
 
 private fun interposeComponentFactory(): String =
     document("AndroidManifest.xml").use { manifest ->
-        val application = manifest.getElementsByTagName("application").item(0) as? Element
+        val application = manifest.getNode("application") as? Element
             ?: throw PatchException("AndroidManifest.xml declares no application")
 
         val declared = application.getAttribute(FACTORY_ATTRIBUTE)

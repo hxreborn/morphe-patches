@@ -24,6 +24,7 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.extension.sharedHostedComponentsExtensionPatch
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.util.asSequence
+import app.morphe.util.getNode
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -97,7 +98,7 @@ internal class HostedComponents(private val componentFactory: String) {
             if (hosts.isEmpty()) throw PatchException("No component registered for a stock host")
             val packageName = document("AndroidManifest.xml").use { manifest ->
                 val packageName = manifest.documentElement.getAttribute("package")
-                val application = manifest.getElementsByTagName("application").item(0) as Element
+                val application = manifest.getNode("application") as Element
                 val declaredFactory = application.getAttribute("${ANDROID}appComponentFactory")
                 if (declaredFactory != componentFactory) {
                     throw PatchException("Unexpected appComponentFactory $declaredFactory, expected $componentFactory")

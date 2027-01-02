@@ -7,7 +7,7 @@
  */
 package app.morphe.patches.zipoapps.misc.premium
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
@@ -33,7 +33,7 @@ val unlockPremiumPatch = patch(
             val resultType = callbackMethod.parameterTypes.first().toString()
             val arguments = if (callbackMethod.parameterTypes.size > 1) "p4, t0, t1" else "p4, t0"
 
-            match.method.addInstructionsWithLabels(
+            match.method.addInstructions(
                 0,
                 """
                     if-eqz p4, :opened_by_user

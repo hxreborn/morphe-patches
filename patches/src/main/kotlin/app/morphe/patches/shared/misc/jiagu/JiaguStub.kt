@@ -8,6 +8,7 @@
 package app.morphe.patches.shared.misc.jiagu
 
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.DEX_FILE_SIZE_OFFSET
 import app.morphe.patches.shared.misc.smali.assembleDex
 import app.morphe.patches.shared.writeInt
@@ -22,7 +23,6 @@ import com.android.tools.smali.dexlib2.iface.DexFile
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.MethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableClassDef
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
@@ -110,7 +110,7 @@ private fun Method.withoutDebugInfo() = withImplementation(
 
 private fun Instruction.isContextStore() =
     opcode == Opcode.SPUT_OBJECT &&
-        ((this as ReferenceInstruction).reference as FieldReference).let {
+        getReference<FieldReference>()!!.let {
             it.definingClass == STUB_CLASS && it.name == CONTEXT_FIELD
         }
 
