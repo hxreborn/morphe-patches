@@ -1,7 +1,7 @@
 name: Open a PR to main
 
 on:
-  push:
+  #push:
     branches:
       
   workflow_dispatch:
