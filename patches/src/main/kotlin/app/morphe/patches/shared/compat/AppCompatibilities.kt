@@ -3740,4 +3740,13 @@ internal object AppCompatibilities {
         signatures = setOf("1e101132b6b3882107bfe0c58477162afb87ea0c60553a4daabb29720c2377b0"),
         targets = listOf(AppTarget(version = "3.1", versionCode = 623, minSdk = 28)),
     )
+
+    val BUBBLE_LEVEL = Compatibility(
+        name = "Bubble Level",
+        packageName = "net.androgames.level",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xCCDA0B,
+        signatures = setOf("7afb234fdd5dac943bbc53d302fde74193a93b7030be93bbab378ae7c84419ca"),
+        targets = listOf(AppTarget(version = "12.0.1", versionCode = 12001, minSdk = 24)),
+    )
 }
