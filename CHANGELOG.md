@@ -1,3 +1,20 @@
+## [1.120.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.120.0-dev.2...v1.120.0-dev.3) (2027-01-02)
+
+### New Features
+
+* **Bubble Level:** add Disable tracking patch ([d084487](https://github.com/hxreborn/morphe-patches/commit/d0844870039d608f9a417e89853b02f0f4a70292))
+* **Bubble Level:** add Remove ads patch ([4990b58](https://github.com/hxreborn/morphe-patches/commit/4990b58c326bf139ce130de8deb03cae8016cfc9))
+* **InstAddr:** add Disable tracking patch ([871a4ef](https://github.com/hxreborn/morphe-patches/commit/871a4ef60977acb12b1f3513e10d0c4bc6c351c4))
+* **InstAddr:** add Remove ads patch ([1538209](https://github.com/hxreborn/morphe-patches/commit/1538209019847617e910f8e2f543bae251b9a6a3))
+* **IPTV Smart Player:** add Disable tracking patch ([40b1d24](https://github.com/hxreborn/morphe-patches/commit/40b1d248626e14f68d9973400563f30a177b61e2))
+* **IPTV Smart Player:** add Remove ads patch ([c2a1b8d](https://github.com/hxreborn/morphe-patches/commit/c2a1b8d2d0445d9f8e6419d4ca1dbd642a513218))
+* **IPTV Smart Player:** add Unlock premium patch ([8158b00](https://github.com/hxreborn/morphe-patches/commit/8158b00efd7813b06d7819f99f89b14afadcf8d9))
+* **Metronome Beats:** add Disable tracking patch ([493540f](https://github.com/hxreborn/morphe-patches/commit/493540fe6a16f114bcdfe25273dbb12cb2bbf9e3))
+* **Metronome Beats:** add Remove ads patch ([3110cc1](https://github.com/hxreborn/morphe-patches/commit/3110cc1a75c0b4e7e771f692f08e0d969e49c0d3))
+* **Metronome Beats:** add Unlock Pro patch ([e73a521](https://github.com/hxreborn/morphe-patches/commit/e73a5214c5dd3ec31a48e56bb69ac81e6202f444))
+* **Rdio Scanner:** add Remove ads patch ([79b7e8c](https://github.com/hxreborn/morphe-patches/commit/79b7e8c3832bef7007ce50d91cb004b60b3e001f))
+* **Smart Voice Recorder:** add Remove ads patch ([7769166](https://github.com/hxreborn/morphe-patches/commit/776916617717119116673b21ecf3e175c98ed1f3))
+
 ## [1.120.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.120.0-dev.1...v1.120.0-dev.2) (2027-01-02)
 
 ### Bug Fixes

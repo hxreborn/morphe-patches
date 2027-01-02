@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.120.0-dev.2",
+  "version": "1.120.0-dev.3",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -8875,6 +8875,40 @@
     },
     {
       "name": "Disable tracking",
+      "description": "Stops Firebase from collecting usage data and crash reports.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.androgames.level",
+          "name": "Bubble Level",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#CCDA0B",
+          "signatures": [
+            "7afb234fdd5dac943bbc53d302fde74193a93b7030be93bbab378ae7c84419ca"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.0.1",
+              "versionCodes": {
+                "ARM64_V8A": 12001,
+                "ARMEABI_V7A": 12001,
+                "X86_64": 12001,
+                "X86": 12001
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
       "description": "Stops Mixpanel from sending onboarding and connection events with your earbuds model and device name.",
       "default": true,
       "category": null,
@@ -9688,6 +9722,40 @@
     },
     {
       "name": "Disable tracking",
+      "description": "Stops Google Analytics on the app's pages.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "air.kukulive.mailnow",
+          "name": "InstAddr",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FF9F19",
+          "signatures": [
+            "bac049fcc3b5cba59d06ef97746f5bdc2703a9a31186508a38c7256bfe2d01c2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.12.29.1",
+              "versionCodes": {
+                "ARM64_V8A": 1099000,
+                "ARMEABI_V7A": 1099000,
+                "X86_64": 1099000,
+                "X86": 1099000
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
       "description": "Stops Firebase Analytics, Crashlytics and Sessions from collecting usage data.",
       "default": true,
       "category": null,
@@ -9759,6 +9827,40 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops AppsFlyer, Firebase and Play Billing from collecting usage data and crash reports.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.iptv.smart.player",
+          "name": "IPTV Smart Player",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#000000",
+          "signatures": [
+            "02be9735a2924e55e7e4ddae08fd002dd5ce04ab7609fac3a8727093ed16692a"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.1.1",
+              "versionCodes": {
+                "ARM64_V8A": 59,
+                "ARMEABI_V7A": 59,
+                "X86_64": 59,
+                "X86": 59
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -9873,6 +9975,40 @@
               },
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops the app from recording and uploading usage sessions.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.andymstone.metronome",
+          "name": "Metronome Beats",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#8BBF4F",
+          "signatures": [
+            "4f5250a5e86f7fbb2a08cc61d1f368ddce6d4113bb410bc63a2a00fc8d79ec7d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.7.2",
+              "versionCodes": {
+                "ARM64_V8A": 191,
+                "ARMEABI_V7A": 191,
+                "X86_64": 191,
+                "X86": 191
+              },
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
@@ -37343,6 +37479,40 @@
     },
     {
       "name": "Remove ads",
+      "description": "Removes the banner, the full-screen ads and the promotions for the developer's other apps.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.androgames.level",
+          "name": "Bubble Level",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#CCDA0B",
+          "signatures": [
+            "7afb234fdd5dac943bbc53d302fde74193a93b7030be93bbab378ae7c84419ca"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.0.1",
+              "versionCodes": {
+                "ARM64_V8A": 12001,
+                "ARMEABI_V7A": 12001,
+                "X86_64": 12001,
+                "X86": 12001
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
       "description": "Removes banner, video, interstitial and rewarded ads. Actions that waited on a rewarded ad run immediately.",
       "default": true,
       "category": null,
@@ -37789,6 +37959,40 @@
     },
     {
       "name": "Remove ads",
+      "description": "Removes the banner and the ad consent form.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "air.kukulive.mailnow",
+          "name": "InstAddr",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#FF9F19",
+          "signatures": [
+            "bac049fcc3b5cba59d06ef97746f5bdc2703a9a31186508a38c7256bfe2d01c2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.12.29.1",
+              "versionCodes": {
+                "ARM64_V8A": 1099000,
+                "ARMEABI_V7A": 1099000,
+                "X86_64": 1099000,
+                "X86": 1099000
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
       "description": "Removes ads and the prompts to allow them.",
       "default": true,
       "category": null,
@@ -37814,6 +38018,74 @@
               },
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Removes full-screen ads and the ad consent form.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.iptv.smart.player",
+          "name": "IPTV Smart Player",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#000000",
+          "signatures": [
+            "02be9735a2924e55e7e4ddae08fd002dd5ce04ab7609fac3a8727093ed16692a"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.1.1",
+              "versionCodes": {
+                "ARM64_V8A": 59,
+                "ARMEABI_V7A": 59,
+                "X86_64": 59,
+                "X86": 59
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Removes the banner ad and the ad consent prompt.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.andymstone.metronome",
+          "name": "Metronome Beats",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#8BBF4F",
+          "signatures": [
+            "4f5250a5e86f7fbb2a08cc61d1f368ddce6d4113bb410bc63a2a00fc8d79ec7d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.7.2",
+              "versionCodes": {
+                "ARM64_V8A": 191,
+                "ARMEABI_V7A": 191,
+                "X86_64": 191,
+                "X86": 191
+              },
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
@@ -38214,6 +38486,40 @@
               },
               "isExperimental": false,
               "minSdk": 31,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Removes the banner ad and the ad consent form at start.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "solutions.saubeo.rdioScanner",
+          "name": "Rdio Scanner",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#1F33D7",
+          "signatures": [
+            "b5e7ddcf1ed5de3b51eee7dffeee88b4ff2aadb4db4663b5608d35a1c5ee962e"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.15.5",
+              "versionCodes": {
+                "ARM64_V8A": 231,
+                "ARMEABI_V7A": 231,
+                "X86_64": 231,
+                "X86": 231
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -38765,6 +39071,40 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Removes the recorder banner, the ad on the recording preview and the ad consent form.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.andrwq.recorder",
+          "name": "Smart Voice Recorder",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#272727",
+          "signatures": [
+            "dcdfc193ea3da7231081b2c9951df8e79574b40646a50cac4268fd1314ccd30d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "14.1",
+              "versionCodes": {
+                "ARM64_V8A": 65,
+                "ARMEABI_V7A": 65,
+                "X86_64": 65,
+                "X86": 65
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -51611,6 +51951,40 @@
     },
     {
       "name": "Unlock Pro",
+      "description": "Unlocks drum kits, saved presets, songs, setlists and exercises, bar muting, voice counting, bar and beat counters, tempo percentages, key mappings, import and export, and removes ads.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.andymstone.metronome",
+          "name": "Metronome Beats",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#8BBF4F",
+          "signatures": [
+            "4f5250a5e86f7fbb2a08cc61d1f368ddce6d4113bb410bc63a2a00fc8d79ec7d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.7.2",
+              "versionCodes": {
+                "ARM64_V8A": 191,
+                "ARMEABI_V7A": 191,
+                "X86_64": 191,
+                "X86": 191
+              },
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Pro",
       "description": "Unlocks Pro features, including blocking more than one app.",
       "default": true,
       "category": null,
@@ -55474,6 +55848,40 @@
               },
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium",
+      "description": "Unlocks unlimited playlists and playlist passcodes, and removes ads and upgrade screens.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.iptv.smart.player",
+          "name": "IPTV Smart Player",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#000000",
+          "signatures": [
+            "02be9735a2924e55e7e4ddae08fd002dd5ce04ab7609fac3a8727093ed16692a"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.1.1",
+              "versionCodes": {
+                "ARM64_V8A": 59,
+                "ARMEABI_V7A": 59,
+                "X86_64": 59,
+                "X86": 59
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]

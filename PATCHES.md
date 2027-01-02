@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.120.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1050 patches** across **287 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.120.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1062 patches** across **293 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -718,6 +718,22 @@
 |---|---|
 | <a id="brain-out-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/brainout/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Firebase Sessions and Adjust from collecting usage data. |
 | <a id="brain-out-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/brainout/ads/RemoveAdsPatch.kt) | Removes banner, native, interstitial, splash and rewarded ads. Actions that waited on an ad run immediately. |
+
+---
+
+## Bubble Level (net.androgames.level)
+
+<img src="https://publicmetadata.co.uk/net.androgames.level" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 12.0.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="bubble-level-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/bubblelevel/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase from collecting usage data and crash reports. |
+| <a id="bubble-level-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/bubblelevel/ads/RemoveAdsPatch.kt) | Removes the banner, the full-screen ads and the promotions for the developer's other apps. |
 
 ---
 
@@ -2141,6 +2157,22 @@
 
 ---
 
+## InstAddr (air.kukulive.mailnow)
+
+<img src="https://publicmetadata.co.uk/air.kukulive.mailnow" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2026.12.29.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="instaddr-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/instaddr/tracking/DisableTrackingPatch.kt) | Stops Google Analytics on the app's pages. |
+| <a id="instaddr-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/instaddr/ads/RemoveAdsPatch.kt) | Removes the banner and the ad consent form. |
+
+---
+
 ## Internet Speed Meter Lite (com.internet.speed.meter.lite)
 
 <img src="https://publicmetadata.co.uk/com.internet.speed.meter.lite" width="48" height="48" align="top" alt="">
@@ -2172,6 +2204,23 @@
 |---|---|
 | <a id="iototoy-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/iototoy/misc/tracking/DisableTrackingPatch.kt) | Stops the AppBrain SDK from starting, loading ads and reading the advertising ID. Disables ML Kit usage logging. |
 | <a id="iototoy-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/iototoy/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium blocks, diagrams over 25 blocks and runs longer than 15 minutes. Removes ads. |
+
+---
+
+## IPTV Smart Player (com.iptv.smart.player)
+
+<img src="https://publicmetadata.co.uk/com.iptv.smart.player" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.1.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="iptv-smart-player-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/iptvsmartplayer/misc/tracking/DisableTrackingPatch.kt) | Stops AppsFlyer, Firebase and Play Billing from collecting usage data and crash reports. |
+| <a id="iptv-smart-player-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/iptvsmartplayer/ads/RemoveAdsPatch.kt) | Removes full-screen ads and the ad consent form. |
+| <a id="iptv-smart-player-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/iptvsmartplayer/misc/premium/UnlockPremiumPatch.kt) | Unlocks unlimited playlists and playlist passcodes, and removes ads and upgrade screens. |
 
 ---
 
@@ -2573,6 +2622,23 @@
 |---|---|
 | <a id="memoneet-gmscore-support"></a>**GmsCore support** | Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
 | <a id="memoneet-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/memoneet/misc/premium/UnlockPremiumPatch.kt) | Unlocks the premium question banks, notes, test series, previous-year papers and shop plans, with no energy cost or ads. Signing in requires GmsCore support. |
+
+---
+
+## Metronome Beats (com.andymstone.metronome)
+
+<img src="https://publicmetadata.co.uk/com.andymstone.metronome" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 7.7.2 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="metronome-beats-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/metronomebeats/misc/tracking/DisableTrackingPatch.kt) | Stops the app from recording and uploading usage sessions. |
+| <a id="metronome-beats-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/metronomebeats/ads/RemoveAdsPatch.kt) | Removes the banner ad and the ad consent prompt. |
+| <a id="metronome-beats-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/metronomebeats/misc/premium/UnlockProPatch.kt) | Unlocks drum kits, saved presets, songs, setlists and exercises, bar muting, voice counting, bar and beat counters, tempo percentages, key mappings, import and export, and removes ads. |
 
 ---
 
@@ -4165,6 +4231,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Rdio Scanner (solutions.saubeo.rdioScanner)
+
+<img src="https://publicmetadata.co.uk/solutions.saubeo.rdioScanner" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.15.5 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="rdio-scanner-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/rdioscanner/ads/RemoveAdsPatch.kt) | Removes the banner ad and the ad consent form at start. |
+
+---
+
 ## ReadEra (org.readera)
 
 <img src="https://publicmetadata.co.uk/org.readera" width="48" height="48" align="top" alt="">
@@ -4624,6 +4705,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="siro-data-usage-monitor-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/siro/misc/premium/UnlockProPatch.kt) | Unlocks Siro Pro, including all widget styles and themes. |
+
+---
+
+## Smart Voice Recorder (com.andrwq.recorder)
+
+<img src="https://publicmetadata.co.uk/com.andrwq.recorder" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 14.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="smart-voice-recorder-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/smartvoicerecorder/ads/RemoveAdsPatch.kt) | Removes the recorder banner, the ad on the recording preview and the ad consent form. |
 
 ---
 
