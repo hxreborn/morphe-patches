@@ -10,6 +10,7 @@ package app.morphe.patches.catzy.misc.limits
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchBeforeAnywhere
 import app.morphe.patcher.literal
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -20,6 +21,14 @@ internal fun dailyUseCounterFingerprint(property: String) = Fingerprint(
     returnType = "I",
     parameters = emptyList(),
     strings = listOf(property),
+)
+
+internal object OpeningDayCheckFingerprint : Fingerprint(
+    definingClass = "Lcom/nieruo/healthapp/ui/fragment/ShopRecycleFragment;",
+    filters = listOf(
+        methodCall(definingClass = "Lj\$/time/DayOfWeek;", name = "getValue"),
+        opcode(Opcode.IF_NE),
+    ),
 )
 
 internal object TravelDurationFingerprint : Fingerprint(
