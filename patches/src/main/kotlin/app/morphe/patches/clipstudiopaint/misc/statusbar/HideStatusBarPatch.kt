@@ -7,7 +7,7 @@
  */
 package app.morphe.patches.clipstudiopaint.misc.statusbar
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
@@ -26,7 +26,7 @@ val hideStatusBarPatch = patch(
     compatibleWith(AppCompatibilities.CLIP_STUDIO_PAINT)
 
     execute {
-        ImmersiveModeFingerprint.method.addInstructionsWithLabels(
+        ImmersiveModeFingerprint.method.addInstructions(
             0,
             """
                 invoke-virtual { p0 }, Landroid/app/Activity;->getWindow()Landroid/view/Window;
