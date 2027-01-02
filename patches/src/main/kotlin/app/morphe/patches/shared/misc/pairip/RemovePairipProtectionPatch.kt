@@ -90,6 +90,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.PUNTO,
         AppCompatibilities.QURANIFY,
         AppCompatibilities.RATEGLANCE,
+        AppCompatibilities.RDIO_SCANNER,
         AppCompatibilities.RPG_COMPANION,
         AppCompatibilities.RUBBER_BANDS,
         AppCompatibilities.SHOTSY,

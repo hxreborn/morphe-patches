@@ -3785,4 +3785,13 @@ internal object AppCompatibilities {
         signatures = setOf("4f5250a5e86f7fbb2a08cc61d1f368ddce6d4113bb410bc63a2a00fc8d79ec7d"),
         targets = listOf(AppTarget(version = "7.7.2", versionCode = 191, minSdk = 23)),
     )
+
+    val RDIO_SCANNER = Compatibility(
+        name = "Rdio Scanner",
+        packageName = "solutions.saubeo.rdioScanner",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x1F33D7,
+        signatures = setOf("b5e7ddcf1ed5de3b51eee7dffeee88b4ff2aadb4db4663b5608d35a1c5ee962e"),
+        targets = listOf(AppTarget(version = "1.15.5", versionCode = 231, minSdk = 24)),
+    )
 }
