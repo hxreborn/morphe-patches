@@ -1200,6 +1200,14 @@ internal object AppCompatibilities {
         ),
     )
 
+    val GESTOR_DE_GASTOS = Compatibility(
+        name = "Gestor de gastos",
+        packageName = "ru.innim.my_finance",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x63A085,
+        targets = listOf(AppTarget(version = "1.17.0", versionCode = 4253, minSdk = 24)),
+    )
+
     val GIF_MAKER = Compatibility(
         name = "GIF Maker - GIF Editor",
         packageName = "com.media.zatashima.studio",
@@ -3532,6 +3540,14 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "1.31", versionCode = 39, minSdk = 28)),
     )
 
+    val WIDGET_PRO = Compatibility(
+        name = "Widget Pro",
+        packageName = "com.ayman.widget",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf("9b95aee94b0d6494905a5b82c0a0855a73f427e319e721b094d45aec5309ec85"),
+        targets = listOf(AppTarget(version = "4.0.2", versionCode = 146, minSdk = 24)),
+    )
+
     val WONDER_WEEKS = Compatibility(
         name = "The Wonder Weeks - Baby Leaps",
         packageName = "org.twisevictory.apps.ex",
@@ -3793,5 +3809,14 @@ internal object AppCompatibilities {
         appIconColor = 0x1F33D7,
         signatures = setOf("b5e7ddcf1ed5de3b51eee7dffeee88b4ff2aadb4db4663b5608d35a1c5ee962e"),
         targets = listOf(AppTarget(version = "1.15.5", versionCode = 231, minSdk = 24)),
+    )
+
+    val PRECISEQ = Compatibility(
+        name = "PrecisEQ",
+        packageName = "com.yokodev.preciseqpro",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x1B1B1B,
+        signatures = setOf("9e99cb87c674aff06b8b5ee9c38e643c5f1429dfa0c3584ca0c99fa82da77b81"),
+        targets = listOf(AppTarget(version = "0.9.6", versionCode = 53, minSdk = 30)),
     )
 }

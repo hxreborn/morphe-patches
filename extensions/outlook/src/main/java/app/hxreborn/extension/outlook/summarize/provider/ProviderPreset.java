@@ -32,8 +32,6 @@ public enum ProviderPreset {
 
     OPENCODE_GO("OpenCode Go", "https://opencode.ai/zen/go/v1", false),
 
-    AIMLAPI("AI/ML API", "https://api.aimlapi.com/v1", false),
-
     GROQ("Groq", "https://api.groq.com/openai/v1", false),
 
     OLLAMA("Ollama", "http://localhost:11434/v1", true),

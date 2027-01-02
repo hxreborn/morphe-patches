@@ -87,6 +87,7 @@ val removePairipProtectionPatch: Patch = patch {
         AppCompatibilities.POE,
         AppCompatibilities.PRAYER_TIMES,
         AppCompatibilities.PRAYER_TIMES_WEAR,
+        AppCompatibilities.PRECISEQ,
         AppCompatibilities.PUNTO,
         AppCompatibilities.QURANIFY,
         AppCompatibilities.RATEGLANCE,
