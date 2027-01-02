@@ -24,11 +24,11 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.util.Log;
@@ -48,10 +48,16 @@ import android.util.Log;
  * to the running task, so Recents shows the same label/icon as whichever disguise is
  * currently active &mdash; without touching the app's own icon-switching logic.
  *
- * <p>Three code paths cover the app's full {@code minSdk} 26 range: {@code TaskDescription.Builder}
- * on API 33+ (where it was actually added), the resource-id {@code TaskDescription} constructor
- * on API 28-32 (adaptive-icon safe, just not wrapped in a builder yet), and a manually decoded
- * bitmap only on API 26-27, where neither of those exists.
+ * <p>Two code paths cover the app's full {@code minSdk} 26 range. API 33+ uses
+ * {@code TaskDescription.Builder#setIcon(int)}, which Android documents as the version that
+ * correctly composites adaptive icons (foreground + background layers) when given a resource id.
+ * Every earlier API level (26-32) instead renders the icon's {@link Drawable} onto a canvas itself
+ * and passes the resulting flat {@link Bitmap} to the older {@code TaskDescription(label, Bitmap)}
+ * constructor. This is deliberate: the API 28 {@code TaskDescription(String, int)} constructor
+ * looks like it should work the same way, but it does not inflate adaptive-icon XML
+ * ({@code mipmap-anydpi-v26}) before handing the resource id to Recents, which is what produced a
+ * blank/garbled icon and a misplaced label on Android 9-12L. Rendering the drawable ourselves
+ * sidesteps that entirely, on every pre-33 API level.
  */
 @SuppressWarnings("unused")
 public final class RecentsTaskDescription {
@@ -136,23 +142,17 @@ public final class RecentsTaskDescription {
             return;
         }
 
-        // API 28 (P) added a TaskDescription constructor that takes the icon as a
-        // resource id directly, which - unlike the Bitmap-based constructors below -
-        // is adaptive-icon safe. This keeps Android 9-12L on the same resource-based,
-        // non-decoded icon path as API 33+, it just isn't wrapped in Builder yet.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            //noinspection deprecation
-            activity.setTaskDescription(new ActivityManager.TaskDescription(label, iconId));
-            return;
-        }
-
+        // API 26-32: render the real Drawable (which correctly composites adaptive-icon
+        // layers) onto a canvas ourselves, instead of handing Android a raw resource id.
         final Drawable drawable = activity.getDrawable(iconId);
         if (drawable == null) {
             return;
         }
 
         //noinspection deprecation
-        activity.setTaskDescription(new ActivityManager.TaskDescription(label, drawableToBitmap(drawable)));
+        activity.setTaskDescription(
+            new ActivityManager.TaskDescription(label, drawableToBitmap(activity, drawable))
+        );
     }
 
     /** Mirrors AppIconManager.getCurrentIconData(): first explicitly-enabled alias wins. */
@@ -172,19 +172,31 @@ public final class RecentsTaskDescription {
         return ALIASES[0];
     }
 
-    private static Bitmap drawableToBitmap(Drawable drawable) {
-        if (drawable instanceof BitmapDrawable) {
-            final Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
-            if (bitmap != null) {
-                return bitmap;
-            }
+    /**
+     * Renders {@code drawable} onto a flat, square {@link Bitmap} sized to what Recents
+     * actually expects for a task icon ({@link ActivityManager#getLauncherLargeIconSize()}).
+     *
+     * <p>This is what makes adaptive icons (foreground + background layers, declared as
+     * {@code mipmap-anydpi-v26} XML) work here: {@code Activity.getDrawable(int)} inflates
+     * that XML into a real {@code AdaptiveIconDrawable}, which draws its layers correctly when
+     * asked to, same as the system launcher does. Using the drawable's own intrinsic size
+     * instead of the launcher's expected icon size was the other half of the bug report: a
+     * mismatched bitmap size is what made the label render in the wrong place on the task card.
+     */
+    private static Bitmap drawableToBitmap(Activity activity, Drawable drawable) {
+        int size = 0;
+        final ActivityManager activityManager =
+            (ActivityManager) activity.getSystemService(Context.ACTIVITY_SERVICE);
+        if (activityManager != null) {
+            size = activityManager.getLauncherLargeIconSize();
+        }
+        if (size <= 0) {
+            size = Math.max(Math.max(drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight()), 1);
         }
 
-        final int width = Math.max(drawable.getIntrinsicWidth(), 1);
-        final int height = Math.max(drawable.getIntrinsicHeight(), 1);
-        final Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        final Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         final Canvas canvas = new Canvas(bitmap);
-        drawable.setBounds(0, 0, canvas.getWidth(), canvas.getHeight());
+        drawable.setBounds(0, 0, size, size);
         drawable.draw(canvas);
         return bitmap;
     }
