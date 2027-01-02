@@ -1,14 +1,14 @@
 [versions]
-morphe-patcher = "2.9.2"
+morphe-patcher = "2.10.0"
 morphe-patches-library = "2.4.1"
 #noinspection GradleDependency
-smali = "a68ae1212f"
+smali = "3f70846653"
 okhttp = "5.5.1"
 gson = "2.15.0"
 pngj = "2.1.0"
 kotlinx-coroutines = "1.11.0"
 asm = "9.11.1"
-arsclib = "07bc67108b"
+arsclib = "cee82d6692"
 spring-javaformat = "0.0.48"
 junit = "4.13.2"
 assertj = "3.27.7"
