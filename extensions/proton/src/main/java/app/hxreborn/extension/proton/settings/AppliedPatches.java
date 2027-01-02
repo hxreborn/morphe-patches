@@ -28,6 +28,7 @@ import java.util.Set;
 import app.hxreborn.extension.proton.accent.AccentColor;
 import app.hxreborn.extension.proton.materialswitch.MaterialSwitches;
 import app.hxreborn.extension.proton.theme.AmoledTheme;
+import app.hxreborn.extension.protonvpn.recents.RecentsTaskDescription;
 
 @SuppressWarnings("unused")
 public final class AppliedPatches {
@@ -45,6 +46,8 @@ public final class AppliedPatches {
     public static final String HIDE_LAYOUT_COMPONENTS = "hideLayoutComponents";
 
     public static final String FLOATING_NAVIGATION_BAR = "floatingNavigationBar";
+
+    public static final String RECENTS_TASK_DESCRIPTION = "fixRecentsLabelAndIcon";
 
     private AppliedPatches() {
 
@@ -99,6 +102,9 @@ public final class AppliedPatches {
         }
         if (floatingNavigationBar()) {
             icons.put(name(FLOATING_NAVIGATION_BAR), PatchesIcons.BOTTOM_NAVIGATION);
+        }
+        if (RecentsTaskDescription.isPatched()) {
+            icons.put(name(RECENTS_TASK_DESCRIPTION), PatchesIcons.APPS);
         }
         icons.putAll(appSettings.appliedPatchIcons());
         return icons;
