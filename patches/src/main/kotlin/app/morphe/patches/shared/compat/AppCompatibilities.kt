@@ -1200,6 +1200,16 @@ internal object AppCompatibilities {
         ),
     )
 
+    val GIF_MAKER = Compatibility(
+        name = "GIF Maker - GIF Editor",
+        packageName = "com.media.zatashima.studio",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf(
+            "123bb73a91d0cac69ad5ef2ff95a785c53f0367c151921a9f9663dc93776c4f6",
+        ),
+        targets = listOf(AppTarget(version = "1.6.12.486Q", versionCode = 2912486, minSdk = 29)),
+    )
+
     val GSMARENA = Compatibility(
         name = "GSMArena",
         packageName = "com.gsmarena.android",
