@@ -17,3 +17,5 @@ app/hxreborn/extension/proton/settings/SettingsScreen
 app/hxreborn/extension/proton/settings/SettingsStyle
 app/hxreborn/extension/proton/settings/PatchesIcons
 app/hxreborn/extension/proton/settings/PatchesSettingsRows
+app/hxreborn/extension/protonvpn/recents/RecentsTaskDescription
+app/hxreborn/extension/protonvpn/recents/RecentsTaskDescription$IconAlias

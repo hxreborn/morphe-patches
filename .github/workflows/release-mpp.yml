@@ -1,0 +1,150 @@
+name: Release MPP
+
+# Builds the morphe-patches .mpp bundle and publishes it as a GitHub Release
+# on jodo248/morphe-patches.
+#
+# Triggers:
+#   - push a tag like v1.2.3            -> release is tagged/named v1.2.3
+#   - Actions tab -> "Release MPP" -> Run workflow, optionally typing a version
+#     -> release is tagged v0.0.0-<short-sha> if you leave the version blank
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to stamp on the bundle (e.g. 1.2.3). Leave blank to auto-generate one."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  packages: read
+
+concurrency:
+  group: release-mpp-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    name: Build and release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Accept Android SDK licenses
+        # ubuntu-latest ships an Android SDK at $ANDROID_HOME, but its
+        # cmdline-tools layout varies between runner images (sometimes
+        # versioned like cmdline-tools/12.0, sometimes missing entirely),
+        # so we can't assume `find` under cmdline-tools will hit it.
+        # If no sdkmanager is found at all, fetch a fresh cmdline-tools
+        # package ourselves rather than failing outright.
+        # (android-actions/setup-android@v3 was removed here: it runs
+        # `sdkmanager tools` internally, a standalone package Google retired
+        # from the repository years ago, so that action now always fails.)
+        shell: bash
+        run: |
+          find_sdkmanager() {
+            find "$ANDROID_HOME" -maxdepth 4 -name sdkmanager -type f -print -quit 2>/dev/null
+          }
+
+          sdkmanager="$(find_sdkmanager)"
+
+          if [ -z "$sdkmanager" ]; then
+            echo "No pre-installed sdkmanager found under \$ANDROID_HOME ($ANDROID_HOME); fetching cmdline-tools."
+            curl -fsSL -o /tmp/cmdline-tools.zip \
+              https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            mkdir -p "$ANDROID_HOME/cmdline-tools"
+            unzip -q /tmp/cmdline-tools.zip -d "$ANDROID_HOME/cmdline-tools"
+            mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+            rm -f /tmp/cmdline-tools.zip
+            sdkmanager="$(find_sdkmanager)"
+          fi
+
+          if [ -z "$sdkmanager" ]; then
+            echo "::error::sdkmanager still not found under \$ANDROID_HOME ($ANDROID_HOME) after installing cmdline-tools"
+            exit 1
+          fi
+
+          echo "Using sdkmanager: $sdkmanager"
+          # `yes` gets SIGPIPE (and a nonzero exit) once sdkmanager stops
+          # reading stdin after the last prompt, even on success. With
+          # pipefail enabled that would fail this whole step, so both
+          # calls are guarded with `|| true`; the final "All SDK package
+          # licenses accepted." message is the real success signal.
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          yes | "$sdkmanager" --licenses || true
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', 'gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Determine version
+        id: ver
+        shell: bash
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="0.0.0-${GITHUB_SHA:0:7}"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Resolved version: $VERSION"
+
+      - name: Build the patches bundle
+        env:
+          # The repo's own README says building needs a GitHub token with
+          # read:packages. The automatic, per-run GITHUB_TOKEN already has
+          # that (see the `packages: read` permission above) and is what
+          # upstream's own CI uses for this exact step - no custom PAT
+          # should be needed unless a dependency turns out to be a PRIVATE
+          # package. See the "If the build fails pulling a package" note
+          # in the setup instructions if that happens.
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: ./gradlew buildAndroid "-Pversion=${{ steps.ver.outputs.version }}"
+
+      - name: Locate the built .mpp
+        id: mpp
+        shell: bash
+        run: |
+          file=$(ls patches/build/libs/patches-*.mpp 2>/dev/null | head -n1)
+          if [ -z "$file" ]; then
+            echo "::error::No patches-*.mpp found under patches/build/libs/ - build did not produce a bundle."
+            exit 1
+          fi
+          echo "path=$file" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$file")" >> "$GITHUB_OUTPUT"
+          echo "Found bundle: $file"
+
+      - name: Checksum
+        shell: bash
+        run: sha256sum "${{ steps.mpp.outputs.path }}" | tee "${{ steps.mpp.outputs.path }}.sha256"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v{0}', steps.ver.outputs.version) }}
+          name: ${{ steps.ver.outputs.version }}
+          generate_release_notes: true
+          files: |
+            ${{ steps.mpp.outputs.path }}
+            ${{ steps.mpp.outputs.path }}.sha256
