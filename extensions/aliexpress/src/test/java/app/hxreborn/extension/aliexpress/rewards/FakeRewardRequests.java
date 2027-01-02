@@ -39,6 +39,7 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
+import org.robolectric.util.ReflectionHelpers;
 
 import app.hxreborn.extension.aliexpress.PatchSettings;
 
@@ -60,6 +61,7 @@ public final class FakeRewardRequests {
         sentParameters.clear();
         replies.clear();
         actions.clear();
+        clearSessionRefusal();
         Context application = RuntimeEnvironment.getApplication();
         application.getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE).edit().clear().commit();
         PackageInfo info = new PackageInfo();
@@ -71,6 +73,10 @@ public final class FakeRewardRequests {
             PatchSettings.setEnabled(key, true);
         }
         setImportance(ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND);
+    }
+
+    public static void clearSessionRefusal() {
+        ReflectionHelpers.setStaticField(RewardRequests.class, "sessionRefused", false);
     }
 
     public static void setImportance(int importance) {
