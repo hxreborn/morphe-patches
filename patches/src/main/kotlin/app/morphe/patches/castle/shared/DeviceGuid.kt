@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.util.getReference
@@ -28,9 +29,7 @@ private const val NATIVE_KEYS_CLASS = "Lcom/liwf/basedqso/DqNativeSignUtil;"
 private const val MMKV_CLASS = "Lcom/tencent/mmkv/MMKV;"
 
 internal fun MutableMethod.useRegisteredGuid() {
-    val storeIndex = indexOfFirstInstructionOrThrow {
-        opcode == Opcode.IGET_OBJECT && getReference<FieldReference>()?.type == MMKV_CLASS
-    }
+    val storeIndex = indexOfFirstInstructionOrThrow(fieldAccess(type = MMKV_CLASS, opcode = Opcode.IGET_OBJECT))
     val storeField = getInstruction(storeIndex).getReference<FieldReference>()!!
     val (index, loadStore, store) = if (storeField.definingClass == definingClass) {
         Triple(0, "iget-object v0, p0, $storeField", "v0")
