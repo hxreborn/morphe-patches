@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.120.0-dev.1** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1034 patches** across **282 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.120.0-dev.2** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1050 patches** across **287 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -152,6 +152,7 @@
 | <a id="aliexpress-remove-promotional-popups"></a>[**Remove promotional popups**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/promotions/RemovePromotionalPopupsPatch.kt) | Stops coupon offers opening over Home and search results. |
 | <a id="aliexpress-remove-sponsored-items"></a>[**Remove sponsored items**](patches/src/main/kotlin/app/morphe/patches/aliexpress/ads/RemoveSponsoredItemsPatch.kt) | Removes paid placements from search results and product feeds. |
 | <a id="aliexpress-sanitize-sharing-links"></a>[**Sanitize sharing links**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/sharing/SanitizeSharingLinksPatch.kt) | Shares and copies only the plain product link, without tracking or added text. |
+| <a id="aliexpress-show-price-ranges"></a>[**Show price ranges**](patches/src/main/kotlin/app/morphe/patches/aliexpress/product/ShowPriceRangesPatch.kt) | Shows the highest option price beside the price on product pages when it is at least twice as high. |
 | <a id="aliexpress-skip-splash-promotions"></a>[**Skip splash promotions**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/splash/SkipSplashPromotionsPatch.kt) | Skips the full-screen promotion shown at launch. |
 | <a id="aliexpress-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/signin/SpoofSignaturePatch.kt) | Restores product loading on patched installs. |
 | <a id="aliexpress-use-daily-spin"></a>[**Use daily spin**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/spin/UseDailySpinPatch.kt) | Uses the free daily spin in Play &amp; Earn when you open or return to the app. Can also check on a timer. Starts after you turn it on in the Patches menu. |
@@ -421,6 +422,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="audible-disable-autoplay-on-bluetooth-connect"></a>[**Disable autoplay on Bluetooth connect**](patches/src/main/kotlin/app/morphe/patches/audible/playback/DisableBluetoothAutoplayPatch.kt) | Keeps the book paused when a car or headphones connect over Bluetooth. Needs the Nearby devices permission on Android 12 or newer. |
 | <a id="audible-hide-membership-upselling"></a>[**Hide membership upselling**](patches/src/main/kotlin/app/morphe/patches/audible/misc/upselling/HideMembershipUpsellingPatch.kt) | Hides the membership promotion on the Home screen and the free trial bottom sheet. |
 | <a id="audible-open-library-on-launch"></a>[**Open Library on launch**](patches/src/main/kotlin/app/morphe/patches/audible/startup/OpenLibraryOnLaunchPatch.kt) | Opens the Library tab instead of Home on launch. Applies only while signed in. |
 
@@ -1057,6 +1059,22 @@
 |---|---|
 | <a id="color-widgets-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
 | <a id="color-widgets-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Concepts (com.tophatch.concepts)
+
+<img src="https://publicmetadata.co.uk/com.tophatch.concepts" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2026.12.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="concepts-gmscore-support"></a>**GmsCore support** | Signs in through MicroG instead of Google Play Services. Google Drive backup works only with this patch. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
+| <a id="concepts-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/concepts/misc/premium/UnlockPremiumPatch.kt) | Unlocks all brushes, library objects, unlimited layers, shape guides and every export format, and removes upgrade offers, trial offers and automatic rating prompts. |
 
 ---
 
@@ -1728,6 +1746,22 @@
 | Patch | Details |
 |---|---|
 | <a id="fv-file-explorer-remove-banner-ads"></a>[**Remove banner ads**](patches/src/main/kotlin/app/morphe/patches/fvfileexplorer/ads/RemoveBannerAdsPatch.kt) | Removes banner ads from the home screen and archive viewer. |
+
+---
+
+## GIF Maker - GIF Editor (com.media.zatashima.studio)
+
+<img src="https://publicmetadata.co.uk/com.media.zatashima.studio" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.6.12.486Q |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="gif-maker-gif-editor-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/gifmaker/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Firebase Sessions and Firebase performance monitoring from collecting usage data. |
+| <a id="gif-maker-gif-editor-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/gifmaker/misc/premium/UnlockPremiumPatch.kt) | Unlocks very high quality, smooth color gradients and all effects, frames, shapes and backgrounds, and removes ads and automatic rating prompts. |
 
 ---
 
@@ -2623,13 +2657,14 @@
 | <a id="moviebox-default-subtitle-language"></a>[**Default subtitle language**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/subtitles/DefaultSubtitleLanguagePatch.kt) | Adds a subtitle language to choose in hxreborn patches, or Off. New videos start with it, and with English when a video lacks it. |
 | <a id="moviebox-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/update/DisableUpdatePromptsPatch.kt) | Removes update prompts and forced updates. |
 | <a id="moviebox-hide-buzzbox"></a>[**Hide BuzzBox**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/buzzbox/HideBuzzBoxPatch.kt) | Removes the BuzzBox tabs from the bottom navigation bar and the home screen. |
-| <a id="moviebox-hide-home-categories-and-rows"></a>[**Hide Home categories and rows**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/homeitems/HideHomeItemsPatch.kt) | Hides the home screen categories and rows you pick in the patches menu. |
+| <a id="moviebox-hide-home-categories-and-rows"></a>[**Hide Home categories and rows**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/homeitems/HideHomeItemsPatch.kt) | Hides the Home categories, Home rows and the ShortTV and NovelHub tabs you pick in the patches menu. |
 | <a id="moviebox-hide-midnight-tab"></a>[**Hide Midnight tab**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/midnight/HideMidnightTabPatch.kt) | Removes the Midnight 18+ tab from the home screen. |
 | <a id="moviebox-hide-permanent-notification"></a>[**Hide permanent notification**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/permanentnotification/HidePermanentNotificationPatch.kt) | Hides the permanent notification. |
 | <a id="moviebox-open-subtitle-files"></a>[**Open subtitle files**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/subtitles/OpenSubtitleFilesPatch.kt) | Adds Open .srt file below the player's subtitle list. It loads a subtitle file from the phone, and MovieBox keeps it for that video. |
+| <a id="moviebox-portrait-quality-menu"></a>[**Portrait quality menu**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/quality/PortraitQualityMenuPatch.kt) | Adds a button to the portrait player that opens the quality list of the fullscreen player. |
 | <a id="moviebox-reduce-background-activity"></a>[**Reduce background activity**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/background/ReduceBackgroundActivityPatch.kt) | Stops the push poller, the network report and the notification refresh service from waking MovieBox in the background. Downloads keep running. |
 | <a id="moviebox-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/moviebox/ads/RemoveAdsPatch.kt) | Removes ads. |
-| <a id="moviebox-save-downloads-to-phone"></a>[**Save downloads to phone**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/downloads/SaveDownloadsPatch.kt) | Adds Save to phone to Downloads. It copies finished movies and episodes to Movies/MovieBox, where any video player can open them. |
+| <a id="moviebox-save-downloads-to-phone"></a>[**Save downloads to phone**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/downloads/SaveDownloadsPatch.kt) | Adds Save to phone to Downloads. It copies finished movies and episodes to Movies/MovieBox or a folder you pick, where any video player can open them. |
 | <a id="moviebox-spoof-idle-data-sharing"></a>[**Spoof idle data sharing**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/idledata/SpoofIdleDataSharingPatch.kt) | Tells MovieBox servers that Idle Data Sharing is on while the proxy service behind it never loads, so no one else's traffic goes through your connection. |
 | <a id="moviebox-sync-subtitles-by-line"></a>[**Sync subtitles by line**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/subtitles/SyncSubtitlesByLinePatch.kt) | Adds Pick the line you hear to Subtitle Delay in the player. It lists the subtitle lines, and tapping the one being spoken sets the delay while the video keeps playing. |
 | <a id="moviebox-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers. Adds settings for how many videos download at once and how fast each one loads. |
@@ -3425,6 +3460,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Phonto (com.youthhr.phonto)
+
+<img src="https://publicmetadata.co.uk/com.youthhr.phonto" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.7.145 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="phonto-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/phonto/ads/RemoveAdsPatch.kt) | Removes the banner, the full-screen ads and the ad consent form. |
+| <a id="phonto-remove-rating-prompt"></a>[**Remove rating prompt**](patches/src/main/kotlin/app/morphe/patches/phonto/rating/RemoveRatingPromptPatch.kt) | Removes the Google Play rating sheet that appears after saving a picture. |
+
+---
+
 ## Photo Editor Pro (photo.editor.photoeditor.photoeditorpro)
 
 <img src="https://publicmetadata.co.uk/photo.editor.photoeditor.photoeditorpro" width="48" height="48" align="top" alt="">
@@ -3493,6 +3544,24 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pixlr-keep-doodle-dots"></a>**Keep Doodle dots** | Keeps dots and short taps made with the Doodle brush in the picture. |
 | <a id="pixlr-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/pixlr/ads/RemoveAdsPatch.kt) | Removes ads and the advertising consent prompt. |
 | <a id="pixlr-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/pixlr/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium stickers and effects. Removes ads, subscription screens, the daily save limit and the video watermark. AI tools need account credits. |
+
+---
+
+## PlayerPro (com.tbig.playerprotrial)
+
+<img src="https://publicmetadata.co.uk/com.tbig.playerprotrial" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.2 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="playerpro-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/playerpro/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
+| <a id="playerpro-gmscore-support"></a>**GmsCore support** | Signs in through MicroG instead of Google Play Services. Google Drive backup and restore work only with this patch. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
+| <a id="playerpro-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/playerpro/ads/RemoveAdsPatch.kt) | Removes the banner, video player and full-screen ads, the ad consent form and the trial expired dialog. |
+| <a id="playerpro-remove-rating-prompt"></a>[**Remove rating prompt**](patches/src/main/kotlin/app/morphe/patches/playerpro/misc/rating/RemoveRatingPromptPatch.kt) | Removes the dialog that asks for a 5-star rating. |
 
 ---
 
@@ -3588,6 +3657,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="prayer-times-and-qibla-fix-stopped-prayer-alarms"></a>[**Fix stopped prayer alarms**](patches/src/main/kotlin/app/morphe/patches/prayertimes/misc/alarm/FixStoppedPrayerAlarmsPatch.kt) | Schedules the next prayer alarm even when the current one fails to start. |
 | <a id="prayer-times-and-qibla-remove-app-protection"></a>[**Remove app protection**](patches/src/main/kotlin/app/morphe/patches/prayertimes/misc/protection/RemoveAppProtectionPatch.kt) | Lets a patched build of the Wear OS app start. Syncing with the phone app requires both apps patched with the same signing key. |
 | <a id="prayer-times-and-qibla-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/prayertimes/misc/premium/UnlockPremiumPatch.kt) | Unlocks random Adhan, unlimited personal reminders, theme colors and other Pro settings. |
+
+---
+
+## Precise Volume 2.0 + Equalizer (com.phascinate.precisevolume)
+
+<img src="https://publicmetadata.co.uk/com.phascinate.precisevolume" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2.0.0-beta-17a |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="precise-volume-2-0-equalizer-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/precisevolume/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data. |
+| <a id="precise-volume-2-0-equalizer-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/precisevolume/misc/premium/UnlockProPatch.kt) | Unlocks unlimited volume presets, automation, volume shortcuts and the reverb and virtualizer effects, and removes ads and the automatic rating prompt. |
 
 ---
 
@@ -4912,6 +4997,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="viber-disappearing-media-privacy"></a>[**Disappearing media privacy**](patches/src/main/kotlin/app/morphe/patches/viber/layout/mediaprivacy/DisappearingMediaPrivacyPatch.kt) | Stops screenshot alerts and opening reports for disappearing messages. Opening reports resume once you read a newer message in that chat. |
 | <a id="viber-enable-viber-plus-features"></a>[**Enable Viber Plus features**](patches/src/main/kotlin/app/morphe/patches/viber/misc/premium/UnlockViberPlusPatch.kt) | Enables Viber Plus app icons and the typing privacy switch. The Plus badge and Invisible Mode need a paid subscription. |
 | <a id="viber-explain-google-drive-errors"></a>[**Explain Google Drive errors**](patches/src/main/kotlin/app/morphe/patches/viber/misc/drive/ExplainDriveErrorsPatch.kt) | Shows how to fix Google Drive backup and restore errors when GmsCore support is not applied. |
+| <a id="viber-export-contact-photos"></a>[**Export contact photos**](patches/src/main/kotlin/app/morphe/patches/viber/misc/contactphotos/ExportContactPhotosPatch.kt) | Saves your contacts' Viber photos to a folder you choose, named by phone number. |
 | <a id="viber-filter-business-chats"></a>[**Filter business chats**](patches/src/main/kotlin/app/morphe/patches/viber/layout/business/FilterBusinessChatsPatch.kt) | Filters selected business chats after reading and removes inbox discovery prompts. Shows unread chats and verification-code chats. |
 | <a id="viber-fix-chat-time-after-draft"></a>[**Fix chat time after draft**](patches/src/main/kotlin/app/morphe/patches/viber/misc/drafttime/FixDraftChatTimePatch.kt) | Restores a chat's last message time and list position when you delete its draft. |
 | <a id="viber-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/viber/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |

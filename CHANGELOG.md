@@ -1,3 +1,30 @@
+## [1.120.0-dev.2](https://github.com/hxreborn/morphe-patches/compare/v1.120.0-dev.1...v1.120.0-dev.2) (2027-01-02)
+
+### Bug Fixes
+
+* **TeraBox - Hide ads:** block hidden ad pages in background ([8257174](https://github.com/hxreborn/morphe-patches/commit/8257174dfabbea160e3d9f4a1777eda8d5bdfdc3))
+
+### New Features
+
+* **AliExpress:** add Show price ranges patch ([72b32e1](https://github.com/hxreborn/morphe-patches/commit/72b32e1acfa5c07be9ef417f435ac2875ac62e5c))
+* **Audible:** add Disable autoplay on Bluetooth connect patch ([fc97101](https://github.com/hxreborn/morphe-patches/commit/fc97101757c719295cc2922e4d34600c2a04852f))
+* **Concepts:** add GmsCore support patch ([7580cac](https://github.com/hxreborn/morphe-patches/commit/7580cac7ffbf392b443bd7171ad696f8fd845fe7))
+* **Concepts:** add Unlock premium patch ([c38c0e2](https://github.com/hxreborn/morphe-patches/commit/c38c0e25ae19cc580750b2438069afda4cf223bc))
+* **GIF Maker - GIF Editor:** add Disable tracking patch ([a04e989](https://github.com/hxreborn/morphe-patches/commit/a04e989109ee5515e26163f438063fb5d2bebb4a))
+* **GIF Maker - GIF Editor:** add Unlock premium patch ([d8f40bb](https://github.com/hxreborn/morphe-patches/commit/d8f40bbdb5b85172244eddc0dec752368bfc18d0))
+* **MovieBox - Hide Home categories and rows:** cover bottom tabs ([ce54806](https://github.com/hxreborn/morphe-patches/commit/ce54806c5a5d251f7d8cde91fdbd278be112505c))
+* **MovieBox - Save downloads to phone:** choose download folder ([4c734f8](https://github.com/hxreborn/morphe-patches/commit/4c734f80bb95b5271843fe54768aee3dbbf6fc5f))
+* **MovieBox:** add Portrait quality menu patch ([10f1c7c](https://github.com/hxreborn/morphe-patches/commit/10f1c7cae0c428743fb2f99cd8e32847d33237fc))
+* **Phonto - Remove ads:** open editor without banner or consent form ([1189479](https://github.com/hxreborn/morphe-patches/commit/1189479aef63a7cdcd20c26736428e5f105fd03c))
+* **Phonto - Remove rating prompt:** return to picture after saving ([18a44a3](https://github.com/hxreborn/morphe-patches/commit/18a44a352fbc5569f28f90aa8bc21aa6ec2544eb))
+* **PlayerPro:** add Disable tracking patch ([d4d607a](https://github.com/hxreborn/morphe-patches/commit/d4d607a3ac55e7a8cb2ae7e77a5807408e3c687b))
+* **PlayerPro:** add GmsCore support patch ([9e7a96b](https://github.com/hxreborn/morphe-patches/commit/9e7a96b60ae09fb7d2cd4977e90ab2529bf7c49e))
+* **PlayerPro:** add Remove ads patch ([eaa2409](https://github.com/hxreborn/morphe-patches/commit/eaa2409cbce3c6dece9307fd7b9ad22740feb403))
+* **PlayerPro:** add Remove rating prompt patch ([8122c14](https://github.com/hxreborn/morphe-patches/commit/8122c14fe552671d258d0c85b414261b760ee40c))
+* **Precise Volume 2.0 + Equalizer:** add Disable tracking patch ([3f8c964](https://github.com/hxreborn/morphe-patches/commit/3f8c9640f3015867fea995015b0496cc31c5d336))
+* **Precise Volume 2.0 + Equalizer:** add Unlock Pro patch ([d8cb28b](https://github.com/hxreborn/morphe-patches/commit/d8cb28bb29303ee5915a7d8f2d350cbe1ff5bf13))
+* **Viber:** add Export contact photos patch ([362755c](https://github.com/hxreborn/morphe-patches/commit/362755c448a0e5186fe02877486e875d619bb1c7))
+
 ## [1.120.0-dev.1](https://github.com/hxreborn/morphe-patches/compare/v1.119.1-dev.1...v1.120.0-dev.1) (2027-01-02)
 
 ### New Features
