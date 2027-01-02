@@ -30,16 +30,16 @@ internal object OffsetElementFingerprint : Fingerprint(
 )
 
 internal fun paddingElementFingerprint(modifierElementType: String) = Fingerprint(
+    superclass = modifierElementType,
     name = "<init>",
     parameters = listOf("F", "F", "F", "F"),
     strings = listOf("Padding must be non-negative"),
-    custom = { _, classDef -> classDef.superclass == modifierElementType },
 )
 
 internal fun sizeElementFingerprint(modifierElementType: String) = Fingerprint(
+    superclass = modifierElementType,
     name = "<init>",
     parameters = listOf("F", "F", "F", "F", "Z"),
-    custom = { _, classDef -> classDef.superclass == modifierElementType },
 )
 
 private const val BACKDROP_CANVAS_CALL_WINDOW = 2

@@ -79,7 +79,7 @@ internal fun resolveBackdropHooks(): BackdropHooks {
     val drawMatch = BackdropDrawContentFingerprint.match()
     val draw = drawMatch.method
     val scopeType = draw.definingClass
-    val scopeField = drawMatch.instructionMatches.first().instruction.getReference<FieldReference>()!!
+    val scopeField = drawMatch.instructionMatches.first().fieldReference
     val coordinates = BackdropCoordinatesFingerprint.match().originalClassDef
     val position = coordinates.methods.single { method ->
         method.returnType == "J" && method.parameterTypes.size == 2 && method.parameterTypes[1] == "J" &&
@@ -98,7 +98,7 @@ internal fun resolveBackdropHooks(): BackdropHooks {
     }
     val callbackMatch = backdropCallbackFingerprint(scopeType).match()
     val (invocation) = callbackMatch.instructionMatches
-    val callback = invocation.instruction.getReference<MethodReference>()!!
+    val callback = invocation.methodReference
     check(callbackMatch.method.instructions.elementAtOrNull(invocation.index + 1)?.opcode !in setOf(Opcode.MOVE_RESULT_OBJECT, Opcode.MOVE_RESULT, Opcode.MOVE_RESULT_WIDE))
     val element = backdropElementFingerprint(callbackMatch.method.definingClass).match().originalClassDef
     val elementConstructor = element.methods.single {
