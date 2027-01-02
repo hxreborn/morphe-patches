@@ -15,7 +15,6 @@ assertj = "3.27.7"
 robolectric = "4.17"
 json = "20261213"
 androidx-annotation = "1.11.0"
-androidx-compose = "1.7.6"
 kotlin-stdlib = "2.5.0"
 animalsniffer = "2.0.1"
 spotless = "8.12.0"
@@ -36,9 +35,6 @@ assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 json = { module = "org.json:json", version.ref = "json" }
 androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "androidx-annotation" }
-androidx-compose-ui = { module = "androidx.compose.ui:ui-android", version.ref = "androidx-compose" }
-androidx-compose-runtime = { module = "androidx.compose.runtime:runtime-android", version.ref = "androidx-compose" }
-androidx-compose-foundation = { module = "androidx.compose.foundation:foundation-android", version.ref = "androidx-compose" }
 morphe-patcher = { module = "io.github.morpheapp:morphe-patcher", version.ref = "morphe-patcher" }
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin-stdlib" }
 android-api-signature = { module = "com.toasttab.android:gummy-bears-api-26", version.ref = "gummy-bears" }
