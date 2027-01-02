@@ -11,15 +11,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.muvizwidgetsFixClockExtensionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/hxreborn/extension/muvizwidgets/clock/ClockAlarm;"
 
@@ -38,8 +35,8 @@ val fixClockPatch = patch(
         val widgetIdsByRefreshTypeField = serviceFields.single { it.type == "Ljava/util/HashMap;" }
 
         val (constructorCall, fieldWrite) = WidgetServiceCreateFingerprint.instructionMatches
-        val storeConstructor = constructorCall.instruction.getReference<MethodReference>()!!
-        val storeField = fieldWrite.instruction.getReference<FieldReference>()!!
+        val storeConstructor = constructorCall.methodReference
+        val storeField = fieldWrite.fieldReference
         val takesVariant = storeConstructor.parameterTypes.size == 2
         val storeVariant = if (takesVariant) {
             WidgetServiceCreateFingerprint.method
