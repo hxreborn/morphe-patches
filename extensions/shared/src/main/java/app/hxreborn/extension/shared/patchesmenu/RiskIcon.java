@@ -30,6 +30,8 @@ final class RiskIcon extends FrameLayout {
 
     static final int MIN_WIDTH_DP = 48;
 
+    static final int RIPPLE_RADIUS_DP = 28;
+
     private static final int LIGHT_MARK = 0xFFB45309;
 
     private static final int DARK_MARK = 0xFFFFB95C;
@@ -41,8 +43,6 @@ final class RiskIcon extends FrameLayout {
     private static final int MARK_OVERHANG_END_DP = 9;
 
     private static final int MARK_OVERHANG_BOTTOM_DP = 8;
-
-    private static final int RIPPLE_RADIUS_DP = 28;
 
     private static final String EXCLAMATION_IN_CIRCLE = "M 12 0 C 18.63 0 24 5.37 24 12 C 24 18.63 18.63 24 12 24 "
             + "C 5.37 24 0 18.63 0 12 C 0 5.37 5.37 0 12 0 Z M 10.6 5 L 13.4 5 L 13.4 13.6 L 10.6 13.6 Z "
@@ -62,7 +62,7 @@ final class RiskIcon extends FrameLayout {
         setBackground(style.ripple(RIPPLE_RADIUS_DP));
     }
 
-    private static ImageView mark(Context context, SettingsStyle style) {
+    static ImageView mark(Context context, SettingsStyle style) {
         ImageView mark = new ImageView(context);
         mark.setImageDrawable(new PathIcon(markColor(style.dark), null, EXCLAMATION_IN_CIRCLE, false));
         int ring = style.dp(MARK_RING_DP);

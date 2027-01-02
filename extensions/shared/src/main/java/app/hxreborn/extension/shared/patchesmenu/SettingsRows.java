@@ -38,6 +38,7 @@ import android.view.accessibility.AccessibilityEvent;
 import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -306,6 +307,19 @@ public class SettingsRows {
         if (risk != null && row.getChildAt(0) instanceof ImageView) {
             new RiskMark(this.context, this.style, risk).addTo(row);
         }
+    }
+
+    public void addRiskMarks(ListView choices, int firstRisky, String risk) {
+        int checked = choices.getCheckedItemPosition();
+        choices.setAdapter(new RiskChoiceAdapter(choices.getAdapter(), firstRisky, this.style, risk));
+        choices.setItemChecked(checked, true);
+        choices.setOnItemLongClickListener((list, view, position, id) -> {
+            if (view instanceof RiskChoiceRow row) {
+                row.showRisk();
+                return true;
+            }
+            return false;
+        });
     }
 
     public LinearLayout patchSwitchRow(LinearLayout card, int iconId, String patchName, String description,
