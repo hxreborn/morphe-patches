@@ -9,8 +9,8 @@ on:
         default: false
   push:
     branches:
-      - main
-      - dev
+      
+    
   pull_request:
     branches:
       - main
