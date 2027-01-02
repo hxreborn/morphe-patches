@@ -54,6 +54,7 @@ import app.hxreborn.extension.bereal.PatchSettings;
 import app.hxreborn.extension.bereal.backup.MemoriesBackup;
 import app.hxreborn.extension.bereal.camera.NotificationCamera;
 import app.hxreborn.extension.bereal.camera.RetakeCount;
+import app.hxreborn.extension.bereal.clone.CloneApp;
 import app.hxreborn.extension.bereal.download.DownloadFolder;
 import app.hxreborn.extension.bereal.download.FolderMenu;
 import app.hxreborn.extension.bereal.feed.SponsoredPosts;
@@ -278,6 +279,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase i
         if (ContactsPermission.isPatchIncluded()) {
             addAlwaysOnRow(cards.card(BeRealSection.PRIVACY), PatchSettings.CONTACTS_PERMISSION,
                     "ic_person_crop_rectangle", ContactsPermission.patchName(), ContactsPermission.patchDescription());
+        }
+        if (CloneApp.isPatchIncluded()) {
+            addAlwaysOnRow(cards.card(BeRealSection.PRIVACY), PatchSettings.CLONE_APP, "ic_document_on_document",
+                    CloneApp.patchName(), CloneApp.patchDescription());
         }
     }
 
