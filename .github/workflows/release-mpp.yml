@@ -93,7 +93,7 @@ jobs:
           # should be needed unless a dependency turns out to be a PRIVATE
           # package. See the "If the build fails pulling a package" note
           # in the setup instructions if that happens.
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
         run: ./gradlew buildAndroid "-Pversion=${{ steps.ver.outputs.version }}"
 
       - name: Locate the built .mpp
