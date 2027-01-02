@@ -1,6 +1,6 @@
 [versions]
 morphe-patcher = "2.10.0"
-morphe-patches-library = "2.4.1"
+morphe-patches-library = "2.5.1"
 #noinspection GradleDependency
 smali = "3f70846653"
 okhttp = "5.5.1"
