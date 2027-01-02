@@ -37,6 +37,7 @@ public enum PatchSetting implements PatchSwitch {
     KEEP_DELETED_MESSAGES(SettingSection.CHATS, "keepDeletedMessages", RestartPolicy.LIVE),
     KEEP_EDIT_HISTORY(SettingSection.CHATS, "keepEditHistory", RestartPolicy.LIVE),
     CHAT_BACKUP_TO_FILE(SettingSection.CHATS, "chatBackupToFile", RestartPolicy.LIVE),
+    EXPORT_CONTACT_PHOTOS(SettingSection.CHATS, "exportContactPhotos", RestartPolicy.LIVE),
     HIDE_IMAGE_REMIX(SettingSection.CHATS, "hideImageRemix", RestartPolicy.LIVE),
     REMOVE_TYPING_PRIVACY_BANNER(SettingSection.CHATS, "removeTypingPrivacyBanner", RestartPolicy.REQUIRED),
     REMOVE_LIST_GAPS(SettingSection.CHATS, "removeListGaps", RestartPolicy.REQUIRED),

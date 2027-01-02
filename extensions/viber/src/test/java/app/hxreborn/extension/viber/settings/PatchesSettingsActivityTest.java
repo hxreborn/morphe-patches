@@ -117,7 +117,8 @@ public final class PatchesSettingsActivityTest {
         }
 
         Assert.assertEquals(Arrays.asList("Remove chat payment actions", "Remove deleted message notices",
-                "Keep deleted messages", "Keep edit history", "Chat backup to file", "Hide image remix",
+                "Keep deleted messages", "Keep edit history", "Chat backup to file", "Export contact photos",
+                "Hide image remix",
                 "Remove typing privacy banner", "Remove list gaps", "Disable AI features", "Hide Polish message",
                 "Compact ChatGPT replies", "Injected disappearing media title", "Send any file type",
                 "Injected business name", "Mute business chats", "Ignore accents in contact search",
@@ -784,6 +785,8 @@ public final class PatchesSettingsActivityTest {
                 case "ignoreAccentsInContactSearch":
                     return description ? "Injected ignoreAccentsInContactSearch description."
                             : "Ignore accents in contact search";
+                case "exportContactPhotos":
+                    return description ? "Injected exportContactPhotos description." : "Export contact photos";
                 case "snoozeChatsForever":
                     return description ? "Injected snoozeChatsForever description." : "Snooze chats forever";
                 case "muteReactionSound":

@@ -45,7 +45,7 @@ import app.hxreborn.extension.viber.PatchSettings;
 @SuppressWarnings("unused")
 public final class ChatBackup {
 
-    private static final String BACKUP_TYPE = "application/zip";
+    static final String BACKUP_TYPE = "application/zip";
 
     private static final String ANY_TYPE = "*/*";
 

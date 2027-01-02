@@ -45,6 +45,7 @@
   <string name="hx_patch_name_keep_deleted_messages">Сохранять удалённые сообщения</string>
   <string name="hx_patch_name_keep_edit_history">Сохранять историю изменений</string>
   <string name="hx_patch_name_chat_backup_to_file">Резервная копия чатов в файл</string>
+  <string name="hx_patch_name_export_contact_photos">Экспорт фото контактов</string>
   <string name="hx_patch_name_send_any_file_type">Отправка файлов любого типа</string>
   <string name="hx_patch_name_clone_app">Клонировать приложение</string>
   <string name="hx_patch_name_link_as_secondary_device">Подключить как дополнительное устройство</string>
@@ -87,6 +88,7 @@
   <string name="hx_patch_description_keep_deleted_messages">Сохраняет входящие сообщения, которые отправитель удалил у всех, и помечает их как удалённые. Для таких сообщений имеет приоритет над «Убрать отметки об удалённых сообщениях».</string>
   <string name="hx_patch_description_keep_edit_history">Сохраняет предыдущие версии сообщений, которые изменяете вы или другие, и добавляет пункт «История изменений» в меню сообщения. Версии хранятся на этом устройстве, вне резервных копий Viber.</string>
   <string name="hx_patch_description_chat_backup_to_file">Добавляет пункты «Сохранить чаты» и «Восстановить чаты» в меню патчей. Сохраняет сообщения в выбранный файл и читает их обратно без Google Диска. Также может сохранять копию в папку по расписанию. Копии по расписанию создаются, пока открыт Viber.</string>
+  <string name="hx_patch_description_export_contact_photos">Сохраняет фото контактов из Viber в выбранную папку, с номером телефона в имени файла.</string>
   <string name="hx_patch_description_send_any_file_type">Позволяет выбирать и отправлять файлы любого типа, например APK, из окна отправки файлов и из других приложений.</string>
   <string name="hx_patch_description_clone_app">Устанавливает Viber как отдельное приложение со своими данными. Если применён патч «Подключить как дополнительное устройство», копия запускается как подключённое устройство. Также применяет «Подмену подписи».</string>
   <string name="hx_patch_description_link_as_secondary_device">Запускает копию, созданную патчем «Клонировать приложение», как устройство, подключённое к вашему основному телефону с Viber. На подключённых устройствах Viber скрывает «Добавить контакт» и «Скрыть чат».</string>
@@ -123,6 +125,10 @@
   <string name="hx_viber_chat_backup_unavailable">Откройте «Чаты» и повторите попытку</string>
   <string name="hx_viber_chat_restore_started">Восстановление чатов</string>
   <string name="hx_viber_chat_restore_failed">Не удалось прочитать файл резервной копии</string>
+  <string name="hx_viber_contact_photos_started">Сохранение фото контактов</string>
+  <string name="hx_viber_contact_photos_saved">Сохранено фото контактов: %1$d из %2$d</string>
+  <string name="hx_viber_contact_photos_none">Ни у одного контакта нет фото в Viber</string>
+  <string name="hx_viber_contact_photos_failed">Не удалось сохранить фото контактов</string>
   <string name="hx_viber_auto_backup_folder_title">Папка</string>
   <string name="hx_viber_auto_backup_interval_title">Интервал</string>
   <string name="hx_viber_auto_backup_interval_summary">Сохраняет чаты с этой периодичностью, пока открыт Viber</string>
