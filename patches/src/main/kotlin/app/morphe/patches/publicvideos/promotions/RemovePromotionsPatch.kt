@@ -10,9 +10,9 @@ package app.morphe.patches.publicvideos.promotions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val AD_BOOKING_TOOL_ORDINAL = 4
@@ -33,7 +33,7 @@ val removePromotionsPatch = patch(
 
         val toolType = ProfileHeaderToolsFingerprint.method.implementation!!.instructions
             .firstNotNullOf { instruction ->
-                val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+                val reference = instruction.getReference<MethodReference>()
                 reference?.takeIf {
                     it.name == "<init>" &&
                         it.parameterTypes.size == TOOL_ITEM_PARAMETER_COUNT &&

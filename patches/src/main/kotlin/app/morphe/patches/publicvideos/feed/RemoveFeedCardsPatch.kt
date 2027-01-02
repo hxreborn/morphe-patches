@@ -11,14 +11,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.parameterRegister
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private val REMOVED_CARD_TYPES = listOf("CUSTOM_CARD", "MULTI_INFLUENCER_VIEW")
@@ -30,7 +29,7 @@ private fun Method.propertyLabelsBefore(instructionIndex: Int): Int {
     val body = checkNotNull(implementation) { "$this has no body" }
     return body.instructions.take(instructionIndex).count { instruction ->
         instruction.opcode == Opcode.CONST_STRING &&
-            ((instruction as ReferenceInstruction).reference as StringReference).string.endsWith("=")
+            instruction.getReference<StringReference>()!!.string.endsWith("=")
     }
 }
 
@@ -44,11 +43,11 @@ val removeFeedCardsPatch = patch(
     execute {
         val cardModel = FeedCardModelToStringFingerprint.match()
         val (_, cardTypeRead) = cardModel.instructionMatches
-        val cardTypeField = cardTypeRead.getInstruction<ReferenceInstruction>().reference as FieldReference
+        val cardTypeField = cardTypeRead.fieldReference
         val cardTypeClass = cardTypeField.type
         val removedTypeFields = REMOVED_CARD_TYPES.map { constantName ->
             val (_, _, assignment) = feedCardTypeConstantFingerprint(cardTypeClass, constantName).match().instructionMatches
-            assignment.getInstruction<ReferenceInstruction>().reference as FieldReference
+            assignment.fieldReference
         }
 
         val feedStateToString = FeedStateToStringFingerprint.match()
