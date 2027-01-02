@@ -44,19 +44,40 @@ jobs:
           java-version: "21"
 
       - name: Accept Android SDK licenses
-        # ubuntu-latest already ships with a working Android SDK at $ANDROID_HOME;
-        # we don't need a third-party setup action, just to accept the licenses
-        # so AGP's own SDK auto-download isn't blocked later during the build.
+        # ubuntu-latest ships an Android SDK at $ANDROID_HOME, but its
+        # cmdline-tools layout varies between runner images (sometimes
+        # versioned like cmdline-tools/12.0, sometimes missing entirely),
+        # so we can't assume `find` under cmdline-tools will hit it.
+        # If no sdkmanager is found at all, fetch a fresh cmdline-tools
+        # package ourselves rather than failing outright.
         # (android-actions/setup-android@v3 was removed here: it runs
         # `sdkmanager tools` internally, a standalone package Google retired
         # from the repository years ago, so that action now always fails.)
         shell: bash
         run: |
-          sdkmanager="$(find "$ANDROID_HOME/cmdline-tools" -maxdepth 2 -name sdkmanager -print -quit)"
+          find_sdkmanager() {
+            find "$ANDROID_HOME" -maxdepth 4 -name sdkmanager -type f -print -quit 2>/dev/null
+          }
+
+          sdkmanager="$(find_sdkmanager)"
+
           if [ -z "$sdkmanager" ]; then
-            echo "::error::sdkmanager not found under \$ANDROID_HOME/cmdline-tools (ANDROID_HOME=$ANDROID_HOME)"
+            echo "No pre-installed sdkmanager found under \$ANDROID_HOME ($ANDROID_HOME); fetching cmdline-tools."
+            curl -fsSL -o /tmp/cmdline-tools.zip \
+              https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            mkdir -p "$ANDROID_HOME/cmdline-tools"
+            unzip -q /tmp/cmdline-tools.zip -d "$ANDROID_HOME/cmdline-tools"
+            mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+            rm -f /tmp/cmdline-tools.zip
+            sdkmanager="$(find_sdkmanager)"
+          fi
+
+          if [ -z "$sdkmanager" ]; then
+            echo "::error::sdkmanager still not found under \$ANDROID_HOME ($ANDROID_HOME) after installing cmdline-tools"
             exit 1
           fi
+
+          echo "Using sdkmanager: $sdkmanager"
           yes | "$sdkmanager" --licenses || true
           yes | "$sdkmanager" --licenses
 
@@ -93,7 +114,7 @@ jobs:
           # should be needed unless a dependency turns out to be a PRIVATE
           # package. See the "If the build fails pulling a package" note
           # in the setup instructions if that happens.
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew buildAndroid "-Pversion=${{ steps.ver.outputs.version }}"
 
       - name: Locate the built .mpp
