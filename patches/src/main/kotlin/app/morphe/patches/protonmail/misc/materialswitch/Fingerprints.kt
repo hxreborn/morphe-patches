@@ -17,6 +17,7 @@ private const val MATERIAL3_PACKAGE = "Landroidx/compose/material3/"
 private const val VIEW_INTEROP_PACKAGE = "Landroidx/compose/ui/viewinterop/"
 
 internal object MaterialSwitchFingerprint : Fingerprint(
+    definingClass = MATERIAL3_PACKAGE,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("Z", "L", "L", "Z", "L", "L", "I"),
@@ -27,7 +28,6 @@ internal object MaterialSwitchFingerprint : Fingerprint(
             opcodes = listOf(Opcode.INVOKE_STATIC, Opcode.INVOKE_STATIC_RANGE),
         ),
     ),
-    custom = { _, classDef -> classDef.type.startsWith(MATERIAL3_PACKAGE) },
 )
 
 internal fun switchWrapperFingerprint(materialSwitch: MethodReference) = Fingerprint(
@@ -38,8 +38,8 @@ internal fun switchWrapperFingerprint(materialSwitch: MethodReference) = Fingerp
 )
 
 internal fun androidViewFingerprint(function: String, modifier: String, composer: String) = Fingerprint(
+    definingClass = VIEW_INTEROP_PACKAGE,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf(function, modifier, function, composer, "I", "I"),
-    custom = { _, classDef -> classDef.type.startsWith(VIEW_INTEROP_PACKAGE) },
 )
