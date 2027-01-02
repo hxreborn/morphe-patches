@@ -8,7 +8,6 @@
 package app.morphe.patches.groundnews.misc.browser
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -139,7 +138,7 @@ private fun replaceArticlePage(methodName: String, coverage: String) {
     }
 }
 
-private fun MutableMethod.openInBrowserFirst(open: String) = addInstructionsWithLabels(
+private fun MutableMethod.openInBrowserFirst(open: String) = addInstructions(
     0,
     """
         $open
