@@ -3802,4 +3802,13 @@ internal object AppCompatibilities {
         signatures = setOf("b5e7ddcf1ed5de3b51eee7dffeee88b4ff2aadb4db4663b5608d35a1c5ee962e"),
         targets = listOf(AppTarget(version = "1.15.5", versionCode = 231, minSdk = 24)),
     )
+
+    val PRECISEQ = Compatibility(
+        name = "PrecisEQ",
+        packageName = "com.yokodev.preciseqpro",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x1B1B1B,
+        signatures = setOf("9e99cb87c674aff06b8b5ee9c38e643c5f1429dfa0c3584ca0c99fa82da77b81"),
+        targets = listOf(AppTarget(version = "0.9.6", versionCode = 53, minSdk = 30)),
+    )
 }
