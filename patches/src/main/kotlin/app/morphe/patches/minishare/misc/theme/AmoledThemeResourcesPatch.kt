@@ -361,7 +361,7 @@ private fun recolorStyles(recolorer: Recolorer) {
 
 private fun recolorPressedTitle(recolorer: Recolorer) {
     document(PRESSED_TITLE_DRAWABLE).use { document ->
-        val gradient = document.getElementsByTagName("gradient").item(0) as? Element
+        val gradient = document.getNode("gradient") as? Element
             ?: throw PatchException("$PRESSED_TITLE_DRAWABLE has no gradient")
         val pressed = recolorer.whiteAs(Role.STATE)
         GRADIENT_ATTRIBUTES.filter(gradient::hasAttribute).forEach { gradient.setAttribute(it, pressed) }
