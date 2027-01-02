@@ -38,6 +38,11 @@ final class CheckInRewards {
         return (list != null) ? todayCoins(list) : 0;
     }
 
+    static long nextDayTime(Object signList) {
+        JSONObject list = signListData(signList);
+        return (list != null) ? list.optLong("tomorrowStartMills") : 0;
+    }
+
     static String collectedSummary(int coins, Object signList) {
         String summary = "Collected " + coins + ((coins == 1) ? " coin" : " coins");
         JSONObject list = signListData(signList);

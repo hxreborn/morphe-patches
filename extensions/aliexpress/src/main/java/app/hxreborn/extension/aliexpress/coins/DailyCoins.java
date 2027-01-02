@@ -100,16 +100,18 @@ public final class DailyCoins {
         boolean confirmed = outcome == CheckInOutcome.COLLECTED || outcome == CheckInOutcome.ALREADY_COLLECTED;
         String summary = outcome.summary;
         String collected = summary;
+        long nextDayTime = 0;
         if (outcome == CheckInOutcome.COLLECTED) {
             Object signList = RewardRequests.request(AppliedPatches.COLLECT_DAILY_COINS, SIGN_LIST_API,
                     CHECK_IN_API_VERSION, signListParameters(RewardRequests.currency()), CHECK_IN_ASAC);
+            nextDayTime = CheckInRewards.nextDayTime(signList);
             int coins = CheckInRewards.collectedCoins(signList);
             if (coins > 0) {
                 summary = CheckInRewards.collectedSummary(coins, signList);
                 collected = coins + " " + COINS_EMOJI;
             }
         }
-        PatchSettings.saveLastResult(AppliedPatches.COLLECT_DAILY_COINS, summary, confirmed);
+        PatchSettings.saveLastResult(AppliedPatches.COLLECT_DAILY_COINS, summary, confirmed, nextDayTime);
         if (confirmed) {
             RewardToast.forgetProblem(AppliedPatches.COLLECT_DAILY_COINS);
         }

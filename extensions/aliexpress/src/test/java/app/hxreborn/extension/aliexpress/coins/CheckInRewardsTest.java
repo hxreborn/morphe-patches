@@ -60,6 +60,14 @@ public class CheckInRewardsTest {
     }
 
     @Test
+    public void nextDayTimeComesFromTheSignList() {
+        Assert.assertEquals(1798930800000L,
+                CheckInRewards.nextDayTime(signList(10, 1, ",\"tomorrowStartMills\":1798930800000")));
+        Assert.assertEquals(0, CheckInRewards.nextDayTime(signList(10, 1, "")));
+        Assert.assertEquals(0, CheckInRewards.nextDayTime("not json"));
+    }
+
+    @Test
     public void unknownReplyHasNoCoins() {
         Assert.assertEquals(0, CheckInRewards.collectedCoins(null));
         Assert.assertEquals(0, CheckInRewards.collectedCoins("not json"));
