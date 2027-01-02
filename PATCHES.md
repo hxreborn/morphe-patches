@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.120.0-dev.3** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1062 patches** across **293 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.120.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1067 patches** across **296 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -734,6 +734,7 @@
 |---|---|
 | <a id="bubble-level-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/bubblelevel/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase from collecting usage data and crash reports. |
 | <a id="bubble-level-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/bubblelevel/ads/RemoveAdsPatch.kt) | Removes the banner, the full-screen ads and the promotions for the developer's other apps. |
+| <a id="bubble-level-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/bubblelevel/misc/premium/UnlockProPatch.kt) | Unlocks the AR cross laser and grid, hands-free mode, remote display, target slope and presets, the camper and RV leveler, unlimited comparative measurements and reports without watermark. |
 
 ---
 
@@ -1762,6 +1763,22 @@
 | Patch | Details |
 |---|---|
 | <a id="fv-file-explorer-remove-banner-ads"></a>[**Remove banner ads**](patches/src/main/kotlin/app/morphe/patches/fvfileexplorer/ads/RemoveBannerAdsPatch.kt) | Removes banner ads from the home screen and archive viewer. |
+
+---
+
+## Gestor de gastos (ru.innim.my_finance)
+
+<img src="https://publicmetadata.co.uk/ru.innim.my_finance" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.17.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="gestor-de-gastos-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/gestordegastos/misc/ads/RemoveAdsPatch.kt) | Removes app open, interstitial, banner and native ads, and the ad consent form. |
+| <a id="gestor-de-gastos-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/gestordegastos/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium as a lifetime subscription. |
 
 ---
 
@@ -3742,6 +3759,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## PrecisEQ (com.yokodev.preciseqpro)
+
+<img src="https://publicmetadata.co.uk/com.yokodev.preciseqpro" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 0.9.6 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="preciseq-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/preciseq/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data. |
+
+---
+
 ## Preisjäger (com.preisjaeger)
 
 <img src="https://publicmetadata.co.uk/com.preisjaeger" width="48" height="48" align="top" alt="">
@@ -5405,6 +5437,21 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 |---|---|
 | <a id="what3words-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/what3words/misc/premium/UnlockPremiumPatch.kt) | Unlocks Live Scan, photo import and navigation. Chat and Voice AI are not included. |
 | <a id="what3words-use-mapbox-map"></a>[**Use Mapbox map**](patches/src/main/kotlin/app/morphe/patches/what3words/misc/map/UseMapboxMapPatch.kt) | Draws the map with Mapbox instead of Google Maps. |
+
+---
+
+## Widget Pro (com.ayman.widget)
+
+<img src="https://publicmetadata.co.uk/com.ayman.widget" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 4.0.2 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="widget-pro-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/widgetpro/misc/premium/UnlockProPatch.kt) | Unlocks Pro widget designs and elements, the shared background for all widgets, photo sliders, the prayer-time background and weather alerts. |
 
 ---
 

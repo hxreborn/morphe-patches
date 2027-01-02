@@ -1,3 +1,17 @@
+## [1.120.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.120.0-dev.3...v1.120.0-dev.4) (2027-01-02)
+
+### Bug Fixes
+
+* **Outlook - Summarize messages with AI (BYOK):** drop AI/ML API preset ([6834e5b](https://github.com/hxreborn/morphe-patches/commit/6834e5b23ff9784b7a88f80a6bb60b540efb4aeb))
+
+### New Features
+
+* **Bubble Level:** add Unlock Pro patch ([a7a636f](https://github.com/hxreborn/morphe-patches/commit/a7a636f1f3e47055030af9d7a0d19b62509479d3))
+* **Gestor de gastos:** add Remove ads patch ([022cc66](https://github.com/hxreborn/morphe-patches/commit/022cc664f1e7db2c800462ba18ed6bf88a8b95c4))
+* **Gestor de gastos:** add Unlock premium patch ([6bcde36](https://github.com/hxreborn/morphe-patches/commit/6bcde36eb8fdc2857cf4337434f9b1df8fbe51bb))
+* **PrecisEQ:** add Disable tracking patch ([e77d59e](https://github.com/hxreborn/morphe-patches/commit/e77d59e73f484470b627923223b72ff9f986f024))
+* **Widget Pro:** add Unlock Pro patch ([46b4d52](https://github.com/hxreborn/morphe-patches/commit/46b4d52c48440228391ecd96db094eb0aa8a6e90))
+
 ## [1.120.0-dev.3](https://github.com/hxreborn/morphe-patches/compare/v1.120.0-dev.2...v1.120.0-dev.3) (2027-01-02)
 
 ### New Features
