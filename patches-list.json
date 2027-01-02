@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.120.0-dev.3",
+  "version": "1.120.0-dev.4",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -10653,6 +10653,40 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable tracking",
+      "description": "Stops Firebase Analytics from collecting usage data.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.yokodev.preciseqpro",
+          "name": "PrecisEQ",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#1B1B1B",
+          "signatures": [
+            "9e99cb87c674aff06b8b5ee9c38e643c5f1429dfa0c3584ca0c99fa82da77b81"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.9.6",
+              "versionCodes": {
+                "ARM64_V8A": 53,
+                "ARMEABI_V7A": 53,
+                "X86_64": 53,
+                "X86": 53
+              },
+              "isExperimental": false,
+              "minSdk": 30,
               "description": null
             }
           ]
@@ -37833,6 +37867,38 @@
     },
     {
       "name": "Remove ads",
+      "description": "Removes app open, interstitial, banner and native ads, and the ad consent form.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ru.innim.my_finance",
+          "name": "Gestor de gastos",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#63A085",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.17.0",
+              "versionCodes": {
+                "ARM64_V8A": 4253,
+                "ARMEABI_V7A": 4253,
+                "X86_64": 4253,
+                "X86": 4253
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
       "description": "Removes banner, interstitial, native, app open and rewarded ads, Graph's own promotions, Telegram sponsored messages and the proxy sponsor channel.",
       "default": true,
       "category": null,
@@ -51779,6 +51845,40 @@
     },
     {
       "name": "Unlock Pro",
+      "description": "Unlocks the AR cross laser and grid, hands-free mode, remote display, target slope and presets, the camper and RV leveler, unlimited comparative measurements and reports without watermark.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.androgames.level",
+          "name": "Bubble Level",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#CCDA0B",
+          "signatures": [
+            "7afb234fdd5dac943bbc53d302fde74193a93b7030be93bbab378ae7c84419ca"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.0.1",
+              "versionCodes": {
+                "ARM64_V8A": 12001,
+                "ARMEABI_V7A": 12001,
+                "X86_64": 12001,
+                "X86": 12001
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Pro",
       "description": "Unlocks Clink Pro.",
       "default": true,
       "category": null,
@@ -52124,6 +52224,40 @@
               },
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Pro",
+      "description": "Unlocks Pro widget designs and elements, the shared background for all widgets, photo sliders, the prayer-time background and weather alerts.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.ayman.widget",
+          "name": "Widget Pro",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": null,
+          "signatures": [
+            "9b95aee94b0d6494905a5b82c0a0855a73f427e319e721b094d45aec5309ec85"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.2",
+              "versionCodes": {
+                "ARM64_V8A": 146,
+                "ARMEABI_V7A": 146,
+                "X86_64": 146,
+                "X86": 146
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -55080,6 +55214,38 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium",
+      "description": "Unlocks premium as a lifetime subscription.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "ru.innim.my_finance",
+          "name": "Gestor de gastos",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#63A085",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.17.0",
+              "versionCodes": {
+                "ARM64_V8A": 4253,
+                "ARMEABI_V7A": 4253,
+                "X86_64": 4253,
+                "X86": 4253
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
