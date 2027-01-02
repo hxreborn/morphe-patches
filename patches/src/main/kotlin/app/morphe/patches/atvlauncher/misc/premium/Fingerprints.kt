@@ -29,11 +29,11 @@ internal object LicenceConstructorFingerprint : Fingerprint(
 )
 
 internal fun proLicenceToStringFingerprint(licenceStateType: String) = Fingerprint(
+    interfaces = listOf(licenceStateType),
     name = "toString",
     returnType = "Ljava/lang/String;",
     parameters = emptyList(),
     strings = listOf("Pro(order=", ", devices=", ", places=", ", play="),
-    custom = { _, classDef -> licenceStateType in classDef.interfaces },
 )
 
 internal fun proLicenceConstructorFingerprint(proLicenceType: String) = Fingerprint(
