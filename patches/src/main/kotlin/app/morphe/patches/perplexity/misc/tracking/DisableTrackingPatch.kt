@@ -7,10 +7,8 @@
  */
 package app.morphe.patches.perplexity.misc.tracking
 
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.kotlin.returnUnitEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -19,8 +17,6 @@ import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.disableCrashlyticsCollectionPatch
 import app.morphe.patches.shared.misc.analytics.putApplicationMetaData
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private val disableFirebaseSessionsAndPerformancePatch = patch {
     execute {
@@ -54,10 +50,7 @@ val disableTrackingPatch = patch(
             returnUnitEarly(payloadBuilder)
         } else {
             val (_, dispatchToSink) = dispatch.instructionMatches
-            val sinkType = dispatchToSink
-                .getInstruction<ReferenceInstruction>()
-                .getReference<MethodReference>()!!
-                .definingClass
+            val sinkType = dispatchToSink.methodReference.definingClass
 
             analyticsEventSinkFingerprint(sinkType).matchAll().forEach { returnUnitEarly(it.method) }
         }
