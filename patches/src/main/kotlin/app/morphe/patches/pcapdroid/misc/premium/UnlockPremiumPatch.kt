@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.util.findElementByAttributeValueOrThrow
+import app.morphe.util.removeFromParent
 
 val unlockPremiumPatch = patch(
     name = "Unlock premium",
@@ -31,7 +32,7 @@ val unlockPremiumPatch = patch(
         document("res/xml/root_preferences.xml").use { document ->
             val malwareDocsPreference = document.getElementsByTagName("Preference")
                 .findElementByAttributeValueOrThrow("app:key", "malware_detection_docs")
-            malwareDocsPreference.parentNode.removeChild(malwareDocsPreference)
+            malwareDocsPreference.removeFromParent()
         }
 
         document("res/menu/nav_items.xml").use { document ->
