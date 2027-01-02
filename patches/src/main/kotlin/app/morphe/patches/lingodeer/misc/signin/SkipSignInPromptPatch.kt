@@ -9,6 +9,7 @@ package app.morphe.patches.lingodeer.misc.signin
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.lingodeer.misc.fix.signature.spoofSignaturePatch
@@ -45,9 +46,8 @@ val skipSignInPromptPatch = patch(
         }.distinct().single()
         val bypassConstants = promptMatches
             .flatMap { match ->
-                match.method.findInstructionIndicesReversed {
-                    opcode == Opcode.SGET_BOOLEAN && getReference<FieldReference>() == bypassFlag
-                }.map { index -> match.method to index + 1 }
+                match.method.findInstructionIndicesReversed(fieldAccess(bypassFlag, Opcode.SGET_BOOLEAN))
+                    .map { index -> match.method to index + 1 }
             }
         check(bypassConstants.size == BYPASS_CONSTANT_COUNT) {
             "Expected $BYPASS_CONSTANT_COUNT lesson sign-in bypass constants, found ${bypassConstants.size}"
