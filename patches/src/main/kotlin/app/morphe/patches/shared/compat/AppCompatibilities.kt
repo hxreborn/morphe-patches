@@ -1397,6 +1397,15 @@ internal object AppCompatibilities {
         ),
     )
 
+    val INSTADDR = Compatibility(
+        name = "InstAddr",
+        packageName = "air.kukulive.mailnow",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0xFF9F19,
+        signatures = setOf("bac049fcc3b5cba59d06ef97746f5bdc2703a9a31186508a38c7256bfe2d01c2"),
+        targets = listOf(AppTarget(version = "2026.12.29.1", versionCode = 1099000, minSdk = 23)),
+    )
+
     val INTERNET_SPEED_METER_LITE = Compatibility(
         name = "Internet Speed Meter Lite",
         packageName = "com.internet.speed.meter.lite",
