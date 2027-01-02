@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.protonvpn.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.proton.markFeaturePatched
+import app.morphe.patches.shared.misc.proton.markPatchMetadata
 
 internal const val RECENTS_TASK_DESCRIPTION_CLASS =
     "Lapp/hxreborn/extension/protonvpn/recents/RecentsTaskDescription;"
@@ -26,6 +27,7 @@ val recentsTaskDescriptionPatch: Patch = patch(
     dependsOn(patchesSettingsPatch)
 
     execute {
+        markPatchMetadata("fixRecentsLabelAndIcon", recentsTaskDescriptionPatch, withDescription = true)
         markFeaturePatched(RECENTS_TASK_DESCRIPTION_CLASS)
     }
 }
