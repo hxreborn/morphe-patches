@@ -154,12 +154,7 @@ public final class MovieBoxSourceTest {
     @Test
     public void readsAWebsiteFileInMebibyteChunks() throws IOException {
         // given
-        this.server.put("/" + Endpoints.SUBJECT,
-                ("{\"data\":{\"detailUrl\":\"" + this.server.url("/detail/moana") + "\"}}")
-                    .getBytes(StandardCharsets.UTF_8));
-        this.server.put("/" + Endpoints.WEBSITE_PLAY, ("{\"data\":{\"streams\":[{\"url\":\""
-                + this.server.url(WEBSITE_FILE) + "\",\"resolutions\":\"1080\"}]}}")
-            .getBytes(StandardCharsets.UTF_8));
+        serveWebsiteFile();
 
         // when
         CdnFile file = this.source.openCdnFile("77", 0, 0, "web1080.mp4", 0, false);
@@ -170,8 +165,29 @@ public final class MovieBoxSourceTest {
         Assertions.assertThat(out.size()).isEqualTo(WEBSITE_FILE_SIZE);
         Assertions.assertThat(this.server.rangesOn(WEBSITE_FILE))
             .startsWith("0-" + (FIRST_READ_BYTES - 1))
-            .contains(FIRST_READ_BYTES + "-" + (FIRST_READ_BYTES + WEBSITE_READ_BYTES - 1))
+            .contains(WEBSITE_READ_BYTES + "-" + (2 * WEBSITE_READ_BYTES - 1))
             .hasSize(4);
+    }
+
+    @Test
+    public void aPlayerThatReconnectsReadsEachPartOnce() throws IOException {
+        // given
+        serveWebsiteFile();
+        long reopenedAt = WEBSITE_READ_BYTES + FIRST_READ_BYTES;
+
+        // when
+        ByteArrayOutputStream dropped = new ByteArrayOutputStream();
+        this.source.openCdnFile("77", 0, 0, "web1080.mp4", 0, false).write(dropped, WEBSITE_FILE_SIZE - 1);
+        ByteArrayOutputStream reopened = new ByteArrayOutputStream();
+        this.source.openCdnFile("77", 0, 0, "web1080.mp4", reopenedAt, false).write(reopened, WEBSITE_FILE_SIZE - 1);
+
+        // then
+        Assertions.assertThat(dropped.size()).isEqualTo(WEBSITE_FILE_SIZE);
+        Assertions.assertThat(reopened.size()).isEqualTo(WEBSITE_FILE_SIZE - reopenedAt);
+        Assertions.assertThat(this.server.rangesOn(WEBSITE_FILE))
+            .filteredOn((range) -> !range.endsWith("-" + (FIRST_READ_BYTES - 1)) && !range.startsWith(reopenedAt + "-"))
+            .hasSize(3)
+            .doesNotHaveDuplicates();
     }
 
     @Test
@@ -205,6 +221,15 @@ public final class MovieBoxSourceTest {
     private void servePreviewPlayInfo() {
         this.server.put(PLAY_INFO,
                 PlayInfoFixtures.playInfo(PlayInfoFixtures.edgeCacheCookie(PREVIEW)).getBytes(StandardCharsets.UTF_8));
+    }
+
+    private void serveWebsiteFile() {
+        this.server.put("/" + Endpoints.SUBJECT,
+                ("{\"data\":{\"detailUrl\":\"" + this.server.url("/detail/moana") + "\"}}")
+                    .getBytes(StandardCharsets.UTF_8));
+        this.server.put("/" + Endpoints.WEBSITE_PLAY, ("{\"data\":{\"streams\":[{\"url\":\""
+                + this.server.url(WEBSITE_FILE) + "\",\"resolutions\":\"1080\"}]}}")
+            .getBytes(StandardCharsets.UTF_8));
     }
 
 }
