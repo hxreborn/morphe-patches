@@ -12,22 +12,16 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.parameterRegister
 import app.morphe.patches.shared.misc.smali.registerWidth
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.Instruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ThreeRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val NOT_SELECTION_CONTRIBUTION =
     "Lcom/microsoft/office/outlook/ui/dynamicactionbar/contribution/MessageListNotSelectionModeDynamicActionBarContribution;"
@@ -123,7 +117,7 @@ internal fun hookFooterPadding(extensionClass: String) {
     val method = padding.method
     val initIndex = padding.instructionMatches[2].index
     val init = method.getInstruction<FiveRegisterInstruction>(initIndex)
-    val initReference = method.getInstruction<ReferenceInstruction>(initIndex).getReference<MethodReference>()!!
+    val initReference = padding.instructionMatches[2].methodReference
     val target = method.parameterRegister(method.parameterTypes.indexOfFirst { it.toString() == DYNAMIC_BAR_TARGET })
     val first = method.scratchRegisters(initIndex, SCRATCH_REGISTERS)
     val (receiver, start, top, end, bottom) = List(SCRATCH_REGISTERS) { "v${first + it}" }
@@ -166,24 +160,9 @@ private fun MutableMethod.scratchRegisters(beforeIndex: Int, count: Int): Int {
     val parameterRegisters = parameterTypes.sumOf { it.registerWidth() }
     val first = implementation!!.registerCount - parameterRegisters - count
     val scratch = first until first + count
-    val touched = implementation!!.instructions.take(beforeIndex + 1).flatMap { registersOf(it) }
+    val touched = implementation!!.instructions.take(beforeIndex + 1).flatMap { it.registersUsed }
     if (touched.any { it in scratch || it + 1 in scratch }) {
         throw PatchException("Registers v$first..v${first + count - 1} are used before the padding is built in ${this.name}")
     }
     return first
-}
-
-private fun registersOf(instruction: Instruction): List<Int> = when (instruction) {
-    is RegisterRangeInstruction -> (instruction.startRegister until instruction.startRegister + instruction.registerCount).toList()
-    is FiveRegisterInstruction -> listOf(
-        instruction.registerC,
-        instruction.registerD,
-        instruction.registerE,
-        instruction.registerF,
-        instruction.registerG,
-    ).take(instruction.registerCount)
-    is ThreeRegisterInstruction -> listOf(instruction.registerA, instruction.registerB, instruction.registerC)
-    is TwoRegisterInstruction -> listOf(instruction.registerA, instruction.registerB)
-    is OneRegisterInstruction -> listOf(instruction.registerA)
-    else -> emptyList()
 }

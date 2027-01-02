@@ -14,15 +14,14 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 internal fun MutableMethod.modifierCompanion(
     modifierType: String,
     before: Int = instructions.count(),
 ): FieldReference = (before - 1 downTo 0).firstNotNullOf { index ->
-    (getInstruction<Instruction>(index) as? ReferenceInstruction)
-        ?.takeIf { it.opcode == Opcode.SGET_OBJECT }
+    getInstruction<Instruction>(index)
+        .takeIf { it.opcode == Opcode.SGET_OBJECT }
         ?.getReference<FieldReference>()
         ?.takeIf { field -> classDefByOrNull(field.type)?.interfaces?.contains(modifierType) == true }
 }

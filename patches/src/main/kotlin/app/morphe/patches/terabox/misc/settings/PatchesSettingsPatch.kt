@@ -29,6 +29,7 @@ import app.morphe.patches.shared.misc.extension.teraboxSettingsExtensionPatch
 
 internal const val TERABOX_PATCH_SETTINGS_CLASS = "Lapp/hxreborn/extension/terabox/PatchSettings;"
 internal const val PREMIUM_ENABLED = "$TERABOX_PATCH_SETTINGS_CLASS->isPremiumUnlocked()Z"
+internal const val ADS_HIDDEN = "$TERABOX_PATCH_SETTINGS_CLASS->isAdsHidden()Z"
 internal const val PROMOTIONS_HIDDEN = "$TERABOX_PATCH_SETTINGS_CLASS->isPromotionsHidden()Z"
 internal const val VIDEO_RECOMMENDATIONS_HIDDEN = "$TERABOX_PATCH_SETTINGS_CLASS->isVideoRecommendationsHidden()Z"
 internal const val HOME_FEED_HIDDEN = "$TERABOX_PATCH_SETTINGS_CLASS->isHomeFeedHidden()Z"

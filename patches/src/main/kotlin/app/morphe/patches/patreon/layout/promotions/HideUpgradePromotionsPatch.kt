@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.patreon.misc.featureflags.featureFlagsPatch
 import app.morphe.patches.patreon.misc.settings.PATREON_EXTENSION_PACKAGE
@@ -20,7 +21,6 @@ import app.morphe.patches.patreon.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.descriptor
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val UPGRADE_PROMOTIONS_CLASS = "${PATREON_EXTENSION_PACKAGE}promotions/UpgradePromotions;"
@@ -57,7 +57,7 @@ val hideUpgradePromotionsPatch: Patch = patch(
             val returnInstructions = if (returnType == "V") {
                 "return-void"
             } else {
-                val unit = instructions.mapNotNull { (it as? ReferenceInstruction)?.reference as? FieldReference }
+                val unit = instructions.mapNotNull { it.getReference<FieldReference>() }
                     .first { it.definingClass == "Lkotlin/Unit;" }
                 "sget-object v0, ${descriptor(unit)}\nreturn-object v0"
             }

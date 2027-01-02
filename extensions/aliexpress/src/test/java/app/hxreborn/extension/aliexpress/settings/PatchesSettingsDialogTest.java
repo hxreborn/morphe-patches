@@ -183,6 +183,23 @@ public class PatchesSettingsDialogTest {
 
     @Test
     @Config(shadows = { FakeHostStyle.class, RewardPatches.class })
+    @SuppressWarnings("DataFlowIssue")
+    public void onlyTimerChoicesAreMarkedAndTheMarkPicksNothing() {
+        AlertDialog selection = openRewardChecks(showMenu());
+        View choices = selection.getListView();
+
+        Assert.assertNull(findDescribed(choices, "Risk of " + REWARD_CHECK_LABELS.get(0)));
+        for (String label : REWARD_CHECK_LABELS.subList(1, REWARD_CHECK_LABELS.size())) {
+            findDescribed(choices, "Risk of " + label).performClick();
+        }
+
+        Assert.assertEquals(0, selection.getListView().getCheckedItemPosition());
+        Assert.assertEquals(PatchSettings.CHECK_ON_RETURN, PatchSettings.rewardCheckMinutes());
+        Assert.assertTrue(selection.isShowing());
+    }
+
+    @Test
+    @Config(shadows = { FakeHostStyle.class, RewardPatches.class })
     public void returningToTheDefaultRemovesTheRiskMark() {
         View menu = showMenu();
         pickRewardChecks(menu, 3);
@@ -241,10 +258,15 @@ public class PatchesSettingsDialogTest {
     }
 
     @SuppressWarnings("DataFlowIssue")
-    private static AlertDialog pickRewardChecks(View menu, int index) {
+    private static AlertDialog openRewardChecks(View menu) {
         ((View) findText(menu, REWARD_CHECKS_TITLE).getParent().getParent()).performClick();
         AlertDialog selection = ShadowAlertDialog.getLatestAlertDialog();
         Shadows.shadowOf(Looper.getMainLooper()).idle();
+        return selection;
+    }
+
+    private static AlertDialog pickRewardChecks(View menu, int index) {
+        AlertDialog selection = openRewardChecks(menu);
         selection.getListView().performItemClick(null, index, index);
         Shadows.shadowOf(Looper.getMainLooper()).idle();
         return selection;

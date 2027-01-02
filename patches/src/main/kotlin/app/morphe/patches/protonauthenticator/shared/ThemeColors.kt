@@ -48,7 +48,7 @@ private fun Instruction.accessesField(opcode: Opcode, field: FieldReference) =
 
 private fun darkThemeColorFields(): Map<ThemeColor, FieldReference> {
     val writes = DarkThemeColorsFingerprint.instructionMatches.filter { it.instruction.opcode == Opcode.SPUT_WIDE }
-    return ThemeColor.entries.zip(writes) { color, write -> color to write.instruction.getReference<FieldReference>()!! }
+    return ThemeColor.entries.zip(writes) { color, write -> color to write.fieldReference }
         .toMap()
 }
 

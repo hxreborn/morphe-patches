@@ -32,6 +32,7 @@ import java.util.Set;
 import android.content.Context;
 import android.database.sqlite.SQLiteException;
 import android.util.Log;
+import hx.platform.AssetConfig;
 import hx.platform.PatchSwitches;
 import hx.util.Logs;
 

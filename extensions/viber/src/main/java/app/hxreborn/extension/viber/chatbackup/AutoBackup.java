@@ -83,7 +83,7 @@ public final class AutoBackup {
     private static AutoBackupResult store(ContentResolver resolver, Uri source, Uri tree, String name) {
         Uri file;
         try {
-            file = BackupFolder.create(resolver, tree, name);
+            file = BackupFolder.create(resolver, tree, ChatBackup.BACKUP_TYPE, name);
         } catch (FileNotFoundException | SecurityException ex) {
             Log.w(PatchSettings.LOG_TAG, "Cannot create the backup file in the folder", ex);
             return AutoBackupResult.FOLDER_ACCESS_LOST;

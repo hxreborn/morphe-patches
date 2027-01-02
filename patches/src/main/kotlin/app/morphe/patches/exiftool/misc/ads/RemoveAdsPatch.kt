@@ -7,9 +7,9 @@
  */
 package app.morphe.patches.exiftool.misc.ads
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.sharedRevenuecatExtensionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
@@ -32,7 +32,7 @@ val removeAdsPatch = patch(
             NativePreloadFingerprint,
             AppOpenPreloadFingerprint,
             InterstitialPreloadFingerprint,
-        ).forEach { it.match().method.addInstruction(0, "return-void") }
+        ).forEach { it.match().method.returnEarly() }
 
         NativeLoadFingerprint.matchOrNull()?.method?.addInstructions(
             0,

@@ -21,6 +21,7 @@
 package app.hxreborn.extension.aliexpress;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
@@ -61,6 +62,8 @@ public final class PatchSettings {
     private static final String RESULT_TIME_SUFFIX = ".result_time";
 
     private static final String CONFIRMED_TIME_SUFFIX = ".confirmed_time";
+
+    private static final String NEXT_DAY_TIME_SUFFIX = ".next_day_time";
 
     private static final TimeZone SERVER_TIME_ZONE = TimeZone.getTimeZone("America/Los_Angeles");
 
@@ -118,6 +121,10 @@ public final class PatchSettings {
     }
 
     public static void saveLastResult(String key, String result, boolean confirmed) {
+        saveLastResult(key, result, confirmed, 0);
+    }
+
+    public static void saveLastResult(String key, String result, boolean confirmed, long nextDayTime) {
         SharedPreferences stored = preferences;
         if (stored == null) {
             return;
@@ -127,19 +134,37 @@ public final class PatchSettings {
             .putString(key + RESULT_SUFFIX, result)
             .putLong(key + RESULT_TIME_SUFFIX, now);
         if (confirmed) {
-            editor.putLong(key + CONFIRMED_TIME_SUFFIX, now);
+            editor.putLong(key + CONFIRMED_TIME_SUFFIX, now).putLong(key + NEXT_DAY_TIME_SUFFIX, nextDayTime);
         }
         editor.apply();
     }
 
     public static boolean confirmedToday(String key) {
         SharedPreferences stored = preferences;
-        return stored != null
-                && serverDay(stored.getLong(key + CONFIRMED_TIME_SUFFIX, 0)) == serverDay(System.currentTimeMillis());
+        if (stored == null) {
+            return false;
+        }
+        long confirmedTime = stored.getLong(key + CONFIRMED_TIME_SUFFIX, 0);
+        long nextDayTime = stored.getLong(key + NEXT_DAY_TIME_SUFFIX, 0);
+        if (nextDayTime <= confirmedTime) {
+            nextDayTime = earliestMidnightAfter(confirmedTime);
+        }
+        return System.currentTimeMillis() < nextDayTime;
     }
 
-    static long serverDay(long timeMillis) {
-        return (timeMillis + SERVER_TIME_ZONE.getOffset(timeMillis)) / DateUtils.DAY_IN_MILLIS;
+    static long earliestMidnightAfter(long timeMillis) {
+        return Math.min(nextMidnight(timeMillis, SERVER_TIME_ZONE), nextMidnight(timeMillis, TimeZone.getDefault()));
+    }
+
+    private static long nextMidnight(long timeMillis, TimeZone zone) {
+        Calendar calendar = Calendar.getInstance(zone);
+        calendar.setTimeInMillis(timeMillis);
+        calendar.set(Calendar.HOUR_OF_DAY, 0);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+        calendar.add(Calendar.DAY_OF_MONTH, 1);
+        return calendar.getTimeInMillis();
     }
 
     public static String lastResult(String key) {
@@ -171,6 +196,10 @@ public final class PatchSettings {
 
     public static boolean removeBundleDeals() {
         return isFeatureEnabled(AppliedPatches.isApplied("removeBundleDeals"), AppliedPatches.REMOVE_BUNDLE_DEALS);
+    }
+
+    public static boolean showPriceRanges() {
+        return isFeatureEnabled(AppliedPatches.isApplied("showPriceRanges"), AppliedPatches.SHOW_PRICE_RANGES);
     }
 
     public static boolean hideSuperDeals() {

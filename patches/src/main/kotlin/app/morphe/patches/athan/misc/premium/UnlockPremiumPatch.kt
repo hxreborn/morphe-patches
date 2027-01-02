@@ -9,11 +9,11 @@ package app.morphe.patches.athan.misc.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.athan.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -31,12 +31,7 @@ val unlockPremiumPatch = patch(
 
     execute {
         val method = StoredSubscriptionFingerprint.method
-        val returns = method.instructions.withIndex()
-            .filter { it.value.opcode == Opcode.RETURN_OBJECT }
-            .map { it.index }
-            .reversed()
-
-        returns.forEach { index ->
+        method.findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
             val subscription = method.getInstruction<OneRegisterInstruction>(index).registerA
             method.addInstructions(
                 index,

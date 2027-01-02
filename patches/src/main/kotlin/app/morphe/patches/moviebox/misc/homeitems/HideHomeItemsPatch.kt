@@ -21,7 +21,8 @@ private const val HIDDEN_HOME_ITEMS_ASSET = "assets/hx_hidden_home_items"
 @Suppress("unused")
 val hideHomeItemsPatch: Patch = patch(
     name = "Hide Home categories and rows",
-    description = "Hides the home screen categories and rows you pick in the patches menu.",
+    description = "Hides the Home categories, Home rows and the ShortTV and NovelHub tabs you pick in the " +
+        "patches menu.",
 ) {
     compatibleWith(AppCompatibilities.MOVIEBOX)
     dependsOn(playbackPatch, patchesSettingsPatch)

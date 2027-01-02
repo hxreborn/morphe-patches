@@ -40,6 +40,8 @@ public final class HomeTabs {
 
     static final String MIDNIGHT_TAB_CODE = "Midnight";
 
+    static final String BOTTOM_TAB_CODE = "btTabCode";
+
     private static final String HIDDEN_TABS_ASSET = "hx_hidden_home_tabs";
 
     private static final String HOME_CODE = "HOME";
@@ -107,7 +109,7 @@ public final class HomeTabs {
         }
     }
 
-    static String recordAndHide(String body, HomeCatalog catalog, Set<String> tabCodes) {
+    static String recordAndHide(String body, HomeCatalog catalog, Set<String> tabCodes, Set<String> bottomTabCodes) {
         try {
             JSONObject root = new JSONObject(body);
             JSONObject data = root.optJSONObject("data");
@@ -115,13 +117,14 @@ public final class HomeTabs {
                 return body;
             }
             catalog.recordTabs(data);
-            if (tabCodes.isEmpty()) {
+            if (tabCodes.isEmpty() && bottomTabCodes.isEmpty()) {
                 return body;
             }
             hideCategories(data, tabCodes);
+            hideBottomTabs(data, bottomTabCodes);
             return root.toString();
         } catch (JSONException | RuntimeException ex) {
-            Log.w(Logs.TAG, "home categories not read, showing every category");
+            Log.w(Logs.TAG, "home tabs not read, showing every tab");
             return body;
         }
     }
@@ -152,11 +155,34 @@ public final class HomeTabs {
         data.put("version", data.optString("version") + HiddenHomeItems.versionMark(hidden));
     }
 
+    static void hideBottomTabs(JSONObject data, Set<String> bottomTabCodes) throws JSONException {
+        if (bottomTabCodes.isEmpty()) {
+            return;
+        }
+        JSONArray bottomTabs = data.getJSONArray("bottomTabs");
+        for (int i = bottomTabs.length() - 1; i >= 0; i--) {
+            JSONObject tab = bottomTabs.getJSONObject(i);
+            if (bottomTabCodes.contains(tab.optString(BOTTOM_TAB_CODE))) {
+                bottomTabs.remove(i);
+            } else {
+                fillMissingSmallIcon(tab.optJSONObject("icon"));
+            }
+        }
+        data.put("version", data.optString("version") + HiddenHomeItems.versionMark(bottomTabCodes));
+    }
+
+    private static void fillMissingSmallIcon(JSONObject icon) throws JSONException {
+        if (icon != null && icon.optString("defaultIcon").isEmpty()) {
+            icon.put("defaultIcon", icon.optString("defaultBigIcon"));
+            icon.put("selectIcon", icon.optString("selectBigIcon"));
+        }
+    }
+
     static JSONObject homeTab(JSONObject data) {
         JSONArray bottomTabs = (data != null) ? data.optJSONArray("bottomTabs") : null;
         for (int i = 0; bottomTabs != null && i < bottomTabs.length(); i++) {
             JSONObject bottomTab = bottomTabs.optJSONObject(i);
-            if (bottomTab != null && HOME_CODE.equals(bottomTab.optString("btTabCode"))) {
+            if (bottomTab != null && HOME_CODE.equals(bottomTab.optString(BOTTOM_TAB_CODE))) {
                 return bottomTab;
             }
         }

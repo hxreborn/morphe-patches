@@ -39,9 +39,9 @@ internal object VipHeadersFingerprint : Fingerprint(
 )
 
 internal object VipGetterFingerprint : Fingerprint(
+    definingClass = BEAN_PACKAGE,
     name = "isVip",
     parameters = listOf(),
-    custom = { _, classDef -> classDef.type.startsWith(BEAN_PACKAGE) },
 )
 
 internal object RegionBlockFingerprint : Fingerprint(

@@ -31,6 +31,7 @@ import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.smali.argumentRegisters
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.findInstructionIndicesReversed
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -146,7 +147,7 @@ private fun MutableMethod.reportMeasuredList() {
     if (overwritesList) {
         throw PatchException("${descriptor(this)} overwrites its receiver register")
     }
-    instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_VOID }.map { it.index }.reversed().forEach {
+    findInstructionIndicesReversed(Opcode.RETURN_VOID).forEach {
         replaceInstruction(it, "invoke-static { v$list }, $NAVIGATION_BAR_CLASS->onListMeasured(Ljava/lang/Object;)V")
         addInstruction(it + 1, "return-void")
     }

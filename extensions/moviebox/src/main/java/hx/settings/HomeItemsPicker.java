@@ -64,6 +64,10 @@ final class HomeItemsPicker {
         return text("hx_moviebox_hide_home_categories", "Hide Home categories");
     }
 
+    String bottomTabsTitle() {
+        return text("hx_moviebox_hide_bottom_tabs", "Hide navigation buttons");
+    }
+
     String rowsTitle() {
         return text("hx_moviebox_hide_home_rows", "Hide Home rows");
     }
@@ -80,30 +84,54 @@ final class HomeItemsPicker {
             return;
         }
         Set<String> saved = HiddenHomeItems.categories(this.activity);
-        String[] labels = new String[categories.size()];
-        boolean[] ticked = new boolean[categories.size()];
-        for (int index = 0; index < labels.length; index++) {
-            labels[index] = categories.get(index).name;
-            ticked[index] = saved.contains(categories.get(index).code);
-        }
-        showChoices(categoriesTitle(), labels, ticked, () -> {
-            Set<String> hidden = new HashSet<>(saved);
-            boolean everyCategoryWithRowsHidden = true;
-            for (int index = 0; index < ticked.length; index++) {
-                if (ticked[index]) {
-                    hidden.add(categories.get(index).code);
-                } else {
-                    hidden.remove(categories.get(index).code);
-                    everyCategoryWithRowsHidden &= !categories.get(index).hasRows();
-                }
-            }
-            if (!hidden.equals(saved) && HiddenHomeItems.saveCategories(this.activity, hidden)) {
-                if (everyCategoryWithRowsHidden) {
+        showTabs(categoriesTitle(), categories, saved, (hidden) -> {
+            if (HiddenHomeItems.saveCategories(this.activity, hidden)) {
+                if (everyCategoryWithRowsHidden(categories, hidden)) {
                     Notices.show(text("hx_moviebox_one_category_stays", "Home always keeps one category"));
                 }
                 finishSaving(setting);
             }
         });
+    }
+
+    void showBottomTabs(RestartSetting setting) {
+        showTabs(bottomTabsTitle(), new HomeCatalog(this.activity).bottomTabs(),
+                HiddenHomeItems.bottomTabs(this.activity), (hidden) -> {
+                    if (HiddenHomeItems.saveBottomTabs(this.activity, hidden)) {
+                        finishSaving(setting);
+                    }
+                });
+    }
+
+    private void showTabs(String title, List<HomeCategory> tabs, Set<String> saved, HiddenTabsListener listener) {
+        String[] labels = new String[tabs.size()];
+        boolean[] ticked = new boolean[tabs.size()];
+        for (int index = 0; index < labels.length; index++) {
+            labels[index] = tabs.get(index).name;
+            ticked[index] = saved.contains(tabs.get(index).code);
+        }
+        showChoices(title, labels, ticked, () -> {
+            Set<String> hidden = new HashSet<>(saved);
+            for (int index = 0; index < ticked.length; index++) {
+                if (ticked[index]) {
+                    hidden.add(tabs.get(index).code);
+                } else {
+                    hidden.remove(tabs.get(index).code);
+                }
+            }
+            if (!hidden.equals(saved)) {
+                listener.onHiddenTabsChanged(hidden);
+            }
+        });
+    }
+
+    private static boolean everyCategoryWithRowsHidden(List<HomeCategory> categories, Set<String> hidden) {
+        for (HomeCategory category : categories) {
+            if (category.hasRows() && !hidden.contains(category.code)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     int countHiddenRows() {

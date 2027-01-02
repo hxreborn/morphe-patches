@@ -9,10 +9,13 @@ package app.morphe.patches.deepseek.misc.localapi
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.findAllParameterUses
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.deepseek.misc.settings.ApplicationAttachFingerprint
@@ -20,16 +23,15 @@ import app.morphe.patches.deepseek.misc.settings.MmkvDefaultFingerprint
 import app.morphe.patches.deepseek.shared.DEEPSEEK_SETTINGS_CLASS
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.parameterRegister
-import app.morphe.patches.shared.misc.smali.parameterRegisterNumber
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.util.indexOfFirstInstructionOrThrow
+import app.morphe.util.instructionCodeOffsets
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Field
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.SwitchPayload
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -64,11 +66,7 @@ private fun <T : Method> Iterable<T>.singleConstructor(reference: MethodReferenc
 
 private fun fieldSetFromParameter(constructor: MethodReference, index: Int): FieldReference {
     val method = classDefBy(constructor.definingClass).methods.singleConstructor(constructor)
-    val parameter = method.parameterRegisterNumber(index)
-    val store = method.implementation!!.instructions.single {
-        it.opcode == Opcode.IPUT_OBJECT && (it as TwoRegisterInstruction).registerA == parameter
-    }
-    return store.getReference<FieldReference>()!!
+    return method.findAllParameterUses(index, opcode(Opcode.IPUT_OBJECT)).single().fieldReference
 }
 
 private fun readFieldOrNull(field: FieldReference) = """
@@ -84,7 +82,7 @@ private fun readFieldOrNull(field: FieldReference) = """
 
 private fun switchKeyOf(method: Method, targetIndex: Int): Int {
     val instructions = method.implementation!!.instructions.toList()
-    val addresses = instructions.runningFold(0) { address, instruction -> address + instruction.codeUnits }
+    val addresses = method.instructionCodeOffsets()
     val switchIndex = instructions.indexOfFirst { it.opcode == Opcode.PACKED_SWITCH }
     val payloadAddress = addresses[switchIndex] + (instructions[switchIndex] as OffsetInstruction).codeOffset
     val payload = instructions[addresses.indexOf(payloadAddress)] as SwitchPayload
@@ -395,11 +393,9 @@ private fun implementHostFunction(function: String) {
 
 private fun installAtAppStart() {
     val attach = ApplicationAttachFingerprint.method
-    val initializeSettings = attach.indexOfFirstInstructionOrThrow {
-        getReference<MethodReference>()?.let {
-            it.definingClass == DEEPSEEK_SETTINGS_CLASS && it.name == "initialize"
-        } == true
-    }
+    val initializeSettings = attach.indexOfFirstInstructionOrThrow(
+        methodCall(definingClass = DEEPSEEK_SETTINGS_CLASS, name = "initialize"),
+    )
     attach.addInstruction(
         initializeSettings + 1,
         "invoke-static { p0 }, $LOCAL_API_ENTRY_CLASS->install(Landroid/app/Application;)V",

@@ -8,19 +8,19 @@
 package app.morphe.patches.duolingo.misc.navigation
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.findAllParameterUses
 import app.morphe.patches.duolingo.misc.settings.DUOLINGO_EXTENSION_PACKAGE
 import app.morphe.patches.duolingo.misc.settings.markPatchApplied
 import app.morphe.patches.duolingo.misc.settings.patchesSettingsPatch
 import app.morphe.patches.duolingo.shared.integrity.disableLoginIntegrityPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.descriptor
-import app.morphe.patches.shared.misc.smali.parameterRegisterNumber
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -185,16 +185,11 @@ private fun tabItemClass(visibleItem: String, hiddenItem: String): ClassDef {
     return classDefBy(visibleParent)
 }
 
-private fun Method.fieldsStoringParameters(): List<FieldReference> {
-    val stores = implementation!!.instructions
-        .filter { it.opcode == Opcode.IPUT_OBJECT || it.opcode == Opcode.IPUT_BOOLEAN }
-    return parameterTypes.mapIndexed { index, type ->
-        val register = parameterRegisterNumber(index)
-        val field = stores.firstOrNull { (it as TwoRegisterInstruction).registerA == register }
-            ?.getReference<FieldReference>()
-        if (field == null || field.definingClass != definingClass || field.type != type.toString()) {
-            throw PatchException("Parameter $index of type $type is stored in $field in $definingClass")
-        }
-        field
-    }
+private fun Method.fieldsStoringParameters(): List<FieldReference> = parameterTypes.mapIndexed { index, type ->
+    val store = fieldAccess(
+        definingClass = definingClass,
+        type = type.toString(),
+        opcodes = listOf(Opcode.IPUT_OBJECT, Opcode.IPUT_BOOLEAN),
+    )
+    findAllParameterUses(index, store).first().fieldReference
 }

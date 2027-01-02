@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.proton.indexOfLastWriteOrNull
+import app.morphe.util.indexOfFirstInstruction
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -51,8 +52,8 @@ private tailrec fun MutableMethod.paletteFieldWrittenTo(register: Int, before: I
 
 private fun paletteColor(field: FieldReference): Long? {
     val initializer = mutableClassDefBy(field.definingClass).methods.singleOrNull { it.name == "<clinit>" } ?: return null
-    val assignment = initializer.instructions.indexOfFirst {
-        it.opcode == Opcode.SPUT_WIDE && it.getReference<FieldReference>() == field
+    val assignment = initializer.indexOfFirstInstruction {
+        opcode == Opcode.SPUT_WIDE && getReference<FieldReference>() == field
     }
     if (assignment < 0) return null
     val packedColor = initializer.indexOfLastWriteOrNull(

@@ -7,15 +7,14 @@
  */
 package app.morphe.patches.shared.misc.pepper
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patches.shared.misc.smali.argumentRegister
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.parameterPosition
 import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.value.StringEncodedValue
 
 internal fun Method.parameterIndexAnnotatedWith(value: String) = parameters.indexOfFirst { parameter ->
@@ -36,12 +35,7 @@ internal fun blankRequestArgument(request: Method, parameterIndex: Int) {
         }
     }
     val position = request.parameterPosition(parameterIndex)
-    Fingerprint(filters = listOf(methodCall(smali = requestDescriptor))).matchAll().forEach { call ->
-        call.method.implementation!!.instructions.withIndex().filter { (_, instruction) ->
-            ((instruction as? ReferenceInstruction)?.reference as? MethodReference)
-                ?.let(::descriptor) == requestDescriptor
-        }.reversed().forEach { (index, instruction) ->
-            call.method.addInstruction(index, blankValue(instruction.argumentRegister(position)))
-        }
+    methodCall(smali = requestDescriptor).matchAllMethodIndicesForEach { index ->
+        addInstruction(index, blankValue(getInstruction(index).argumentRegister(position)))
     }
 }

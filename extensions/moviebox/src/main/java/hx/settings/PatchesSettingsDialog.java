@@ -41,6 +41,7 @@ import android.widget.TextView;
 import hx.debuginfo.DebugInfo;
 import hx.debuginfo.DebugReport;
 import hx.downloads.DownloadConnections;
+import hx.downloads.DownloadFolder;
 import hx.downloads.VideosAtOnce;
 import hx.laboratory.LaboratoryCountry;
 import hx.menu.SettingsEntry;
@@ -49,6 +50,7 @@ import hx.subtitles.DefaultSubtitleLanguage;
 import hx.subtitles.SearchLanguages;
 import hx.tabs.HiddenHomeItems;
 import hx.tabs.HomeCache;
+import hx.tabs.HomeCatalog;
 
 import app.hxreborn.extension.shared.patchesmenu.MenuRestart;
 import app.hxreborn.extension.shared.patchesmenu.MenuStrings;
@@ -79,6 +81,10 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
     private static final String SEARCH_ICON = "hx_moviebox_ic_search";
 
     private static final String CATEGORIES_ICON = "hx_moviebox_ic_category";
+
+    private static final String BOTTOM_TABS_ICON = "hx_moviebox_ic_bottom_navigation";
+
+    private static final String FOLDER_ICON = "hx_moviebox_ic_folder";
 
     private static final String ROWS_ICON = "hx_moviebox_ic_view_agenda";
 
@@ -140,7 +146,11 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         if (applied.contains(HOME_ITEMS_PATCH)) {
             addHomeItemRows(patches, applied.contains(BUZZBOX_PATCH));
         }
-        cards.addSwitch(SettingSection.PATCHES, MenuSwitch.SAVE_DOWNLOADS);
+        cards.addSwitch(SettingSection.PATCHES, MenuSwitch.PORTRAIT_QUALITY);
+        View saveDownloads = cards.addSwitch(SettingSection.PATCHES, MenuSwitch.SAVE_DOWNLOADS);
+        if (saveDownloads != null) {
+            addDownloadFolderRow(patches, saveDownloads);
+        }
         if (applied.contains(PREMIUM_PATCH)) {
             addVideosAtOnceRow(patches);
             addDownloadConnectionsRow(patches, addFasterDownloadsRow(patches));
@@ -193,6 +203,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             this.country.save(LaboratoryCountry.NO_COUNTRY);
         }
         resetVideosAtOnce();
+        DownloadFolder.useDefault(this.activity);
         if (AppliedPatches.names().contains(DEFAULT_SUBTITLE_PATCH)) {
             DefaultSubtitleLanguage.save(this.activity, DefaultSubtitleLanguage.MOVIEBOX_CHOICE);
         }
@@ -228,6 +239,26 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 hiddenRows, setting(HiddenHomeItems.ROWS_KEY, RestartPolicy.REQUIRED,
                         () -> HiddenHomeItems.savedRows(this.activity)),
                 picker::showRowCategories);
+        if (!new HomeCatalog(this.activity).bottomTabs().isEmpty()) {
+            this.rows.choiceRow(card, BOTTOM_TABS_ICON, picker.bottomTabsTitle(),
+                    MenuStrings.text(this.activity, "hx_moviebox_hide_bottom_tabs_description", "In the bottom bar"),
+                    picker.hiddenCount(HiddenHomeItems.bottomTabs(this.activity).size()),
+                    setting(HiddenHomeItems.BOTTOM_TABS_KEY, RestartPolicy.REQUIRED,
+                            () -> HiddenHomeItems.bottomTabs(this.activity)),
+                    picker::showBottomTabs);
+        }
+    }
+
+    private void addDownloadFolderRow(LinearLayout card, View saveDownloadsRow) {
+        DownloadFolderPicker picker = new DownloadFolderPicker(this.activity, this.style,
+                () -> refreshContent(this.scroll));
+        String folder = DownloadFolder.label(this.activity);
+        TextView value = this.rows.choiceRow(card, FOLDER_ICON, picker.title(),
+                MenuStrings.text(this.activity, "hx_moviebox_download_folder_description", "For Save to phone"), folder,
+                setting(DownloadFolder.KEY, RestartPolicy.LIVE, () -> DownloadFolder.saved(this.activity)),
+                picker::show);
+        this.rows.showAsDefault(value, DownloadFolder.isDefault(this.activity));
+        this.rows.requires(SettingsRows.lastRow(card), saveDownloadsRow);
     }
 
     private void addVideosAtOnceRow(LinearLayout card) {

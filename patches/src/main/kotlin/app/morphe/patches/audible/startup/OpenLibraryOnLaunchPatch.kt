@@ -7,7 +7,7 @@
  */
 package app.morphe.patches.audible.startup
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -33,7 +33,7 @@ val openLibraryOnLaunchPatch = patch(
         val scratchRegister = libraryAction.getInstruction<OneRegisterInstruction>().registerA
         val destinationRegister = destinationSwitch.getInstruction<OneRegisterInstruction>().registerA
 
-        match.method.addInstructionsWithLabels(
+        match.method.addInstructions(
             destinationSwitch.index + 1,
             """
                 const-string v$scratchRegister, "android.intent.action.MAIN"

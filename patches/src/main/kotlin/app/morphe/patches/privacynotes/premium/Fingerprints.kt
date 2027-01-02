@@ -11,9 +11,9 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 
 internal object PageStartedFingerprint : Fingerprint(
+    superclass = "Landroid/webkit/WebViewClient;",
     name = "onPageStarted",
     returnType = "V",
     parameters = listOf("Landroid/webkit/WebView;", "Ljava/lang/String;", "Landroid/graphics/Bitmap;"),
-    custom = { _, classDef -> classDef.superclass == "Landroid/webkit/WebViewClient;" },
     filters = listOf(methodCall(name = "onPageLoading")),
 )

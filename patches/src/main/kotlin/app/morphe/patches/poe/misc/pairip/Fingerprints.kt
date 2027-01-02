@@ -11,12 +11,12 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 
 internal object DownloadCompleteReceiverFingerprint : Fingerprint(
+    superclass = "Landroid/content/BroadcastReceiver;",
     name = "onReceive",
     returnType = "V",
     parameters = listOf("Landroid/content/Context;", "Landroid/content/Intent;"),
     custom = { _, classDef ->
-        classDef.superclass == "Landroid/content/BroadcastReceiver;" &&
-            classDef.methods.any { it.name.startsWith("getLongExtra$") } &&
+        classDef.methods.any { it.name.startsWith("getLongExtra$") } &&
             classDef.methods.any { it.name.startsWith("longValue$") }
     },
 )

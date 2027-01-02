@@ -16,7 +16,6 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val SUMMARIZE_ACTION = "Lapp/hxreborn/extension/outlook/summarize/SummarizeAction;"
@@ -95,8 +94,8 @@ internal fun addSelectionMenuItem(itemIcon: String) {
         replaceResourceIdStubs(ResourceType.COLOR, mapOf("overflowIconTint" to "fluent_default_icon_tint"))
     }
 
-    val holderField = descriptor(holder.instruction.getReference<FieldReference>()!!)
-    val valueField = descriptor(holderValue.instruction.getReference<FieldReference>()!!)
+    val holderField = descriptor(holder.fieldReference)
+    val valueField = descriptor(holderValue.fieldReference)
     ActionModePrepareFingerprint.method.addInstructions(
         0,
         """

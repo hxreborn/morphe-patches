@@ -76,6 +76,7 @@ public final class HomeCache {
             JSONObject tabs = catalog.tabs();
             if (tabs != null) {
                 HomeTabs.hideCategories(tabs, HiddenHomeItems.categories(context));
+                HomeTabs.hideBottomTabs(tabs, HiddenHomeItems.bottomTabs(context));
                 app.edit().putString(TABS_KEY, tabs.toString()).apply();
             }
         } catch (ReflectiveOperationException | JSONException | RuntimeException ex) {

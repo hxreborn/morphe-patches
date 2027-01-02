@@ -12,6 +12,7 @@ from changelog_apps import COMPATIBILITIES
 ROOT = Path(__file__).resolve().parents[3]
 REPO = "example/patches"
 LABEL = "in pre-release"
+NEEDS_INFO = "needs info"
 
 
 class ReleaseIssues(unittest.TestCase):
@@ -44,7 +45,7 @@ class ReleaseIssues(unittest.TestCase):
         subprocess.run([*git, "update-ref", "refs/remotes/origin/dev", "HEAD"], check=True)
 
     def setUp(self):
-        self.records = {n: {"number": n, "title": "Player", "state": "OPEN", "labels": ["feature"]}
+        self.records = {n: {"number": n, "title": "Player", "state": "OPEN", "author": "reporter", "labels": ["feature"]}
                         for n in range(1, 8)}
         self.records[3]["state"] = "CLOSED"
         for n in (1, 3, 4, 5, 7):
@@ -80,10 +81,10 @@ class ReleaseIssues(unittest.TestCase):
                 raise subprocess.CalledProcessError(1, command)
             self.records[number]["state"] = "CLOSED"
         elif "--remove-label" in command:
-            self.records[number]["labels"].remove(LABEL)
+            self.records[number]["labels"].remove(command[-1])
         else:
             self.assertIn("--add-label", command)
-            self.records[number]["labels"].append(LABEL)
+            self.records[number]["labels"].append(command[-1])
 
     def stable(self, apply=True):
         release_issues.reconcile(REPO, "v1.0.0", "v2.0.0", apply=apply)
@@ -118,7 +119,10 @@ class ReleaseIssues(unittest.TestCase):
     def test_prerelease_comments_and_labels_without_closing(self):
         self.records[4]["labels"].remove(LABEL)
         release_issues.reconcile(REPO, "v2.0.0", "v2.1.0-dev.1", apply=True)
-        self.assertEqual([("comment", 4), ("edit", 4), ("comment", 5), ("comment", 7)], self.commands)
+        self.assertEqual([("comment", 4), ("edit", 4), ("edit", 4), ("comment", 5), ("edit", 5),
+                          ("comment", 7), ("edit", 7)], self.commands)
+        for number in (4, 5, 7):
+            self.assertIn(NEEDS_INFO, self.records[number]["labels"])
         self.assertIn("Please try it", self.comments[4][0])
         self.assertEqual(["A change for this issue has been added in the pre-release "
                           "[v2.1.0-dev.1](https://github.com/example/patches/releases/tag/v2.1.0-dev.1). "
@@ -126,6 +130,22 @@ class ReleaseIssues(unittest.TestCase):
         self.commands.clear()
         release_issues.reconcile(REPO, "v2.0.0", "v2.1.0-dev.1", apply=True)
         self.assertEqual([], self.commands)
+
+    def test_do_not_wait_again_after_the_reporter_answered(self):
+        release_issues.reconcile(REPO, "v2.0.0", "v2.1.0-dev.1", apply=True)
+        self.records[5]["labels"].remove(NEEDS_INFO)
+        release_issues.reconcile(REPO, "v2.0.0", "v2.1.0-dev.1", apply=True)
+        self.assertNotIn(NEEDS_INFO, self.records[5]["labels"])
+
+    def test_do_not_wait_for_the_maintainer(self):
+        self.records[5]["author"] = "example"
+        release_issues.reconcile(REPO, "v2.0.0", "v2.1.0-dev.1", apply=True)
+        self.assertNotIn(NEEDS_INFO, self.records[5]["labels"])
+
+    def test_stop_waiting_when_the_stable_release_closes_the_issue(self):
+        self.records[1]["labels"].append(NEEDS_INFO)
+        self.stable()
+        self.assertEqual(("CLOSED", ["feature"]), (self.records[1]["state"], self.records[1]["labels"]))
 
     def test_keep_existing_release_notice_on_an_open_issue(self):
         self.comments[1].append("The fix has been added in the stable release [v2.0.0]"

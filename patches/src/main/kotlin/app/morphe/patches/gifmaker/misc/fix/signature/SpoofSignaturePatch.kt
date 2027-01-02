@@ -1,0 +1,23 @@
+/*
+ * Copyright © 2026 hxreborn
+ * https://github.com/hxreborn/morphe-patches
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+package app.morphe.patches.gifmaker.misc.fix.signature
+
+import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.extension.sharedSignatureExtensionPatch
+import app.morphe.patches.shared.misc.signature.spoofSignature
+
+private const val APPLICATION_CLASS = "Lcom/media/zatashima/studio/StudioApplication;"
+
+val spoofSignaturePatch = patch {
+    dependsOn(sharedSignatureExtensionPatch)
+    compatibleWith(AppCompatibilities.GIF_MAKER)
+    execute {
+        spoofSignature(APPLICATION_CLASS)
+    }
+}

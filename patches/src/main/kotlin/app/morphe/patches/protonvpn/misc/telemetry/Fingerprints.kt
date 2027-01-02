@@ -55,10 +55,11 @@ internal object ObservabilityEnabledFingerprint : Fingerprint(
 )
 
 internal object PaymentsObservabilityWorkerFingerprint : Fingerprint(
+    definingClass = PAYMENT_FFI,
     name = "runObservabilityWorker",
     returnType = "Ljava/lang/Object;",
     parameters = listOf("L"),
-    custom = { method, classDef -> classDef.type == PAYMENT_FFI && method.implementation != null },
+    custom = { method, _ -> method.implementation != null },
 )
 
 internal object SentryDsnFingerprint : Fingerprint(

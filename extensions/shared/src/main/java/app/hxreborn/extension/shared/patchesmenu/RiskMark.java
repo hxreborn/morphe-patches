@@ -47,8 +47,7 @@ final class RiskMark {
         ImageView icon = (ImageView) row.getChildAt(0);
         RiskIcon riskIcon = replaceIcon(row, icon);
         RowLabels labels = RowLabels.of(row);
-        riskIcon
-            .setContentDescription(MenuStrings.text(this.context, "hx_menu_risk_of", RISK_OF_FORMAT, labels.title()));
+        riskIcon.setContentDescription(description(labels.title()));
         riskIcon.setOnClickListener((view) -> showRisk(row, icon));
         View.OnLongClickListener hold = (view) -> {
             row.getParent().requestDisallowInterceptTouchEvent(true);
@@ -74,7 +73,11 @@ final class RiskMark {
         return riskIcon;
     }
 
-    private void showRisk(View row, View icon) {
+    String description(CharSequence title) {
+        return MenuStrings.text(this.context, "hx_menu_risk_of", RISK_OF_FORMAT, title);
+    }
+
+    void showRisk(View row, View icon) {
         new RiskBubble(this.context, this.style, this.risk).show(row, icon);
     }
 

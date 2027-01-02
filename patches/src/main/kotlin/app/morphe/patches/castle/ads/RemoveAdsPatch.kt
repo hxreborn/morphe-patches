@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.returnBoxedBooleanEarly
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.castle.shared.method
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -74,7 +75,7 @@ val removeAdsPatch = patch(
                 RewardCloseFingerprint.originalMethod.instructions.mapNotNull { it.getReference<MethodReference>() },
             )
             AdLocationEnabledFingerprint.method.returnEarly(false)
-            AdPlacementStatusFingerprint.method.addInstructions(0, PLACEMENT_DISABLED)
+            AdPlacementStatusFingerprint.method.returnBoxedBooleanEarly(false)
             mutableClassDefBy(AD_SDK_CLASS).methods.filter { it.name == "init" }.forEach { it.returnEarly() }
             AUTO_AD_CLASSES.map(::mutableClassDefBy).forEach { autoAd ->
                 autoAd.methods.filter { it.name == "init" || it.name == "show" }.forEach { it.returnEarly() }

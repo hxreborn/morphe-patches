@@ -49,6 +49,8 @@ public final class HiddenCategoriesTest {
             + "{\"tabCode\":\"Football\",\"tabId\":33,\"name\":\"Football\",\"type\":\"OperateTab\"},"
             + "{\"tabCode\":\"Trending\",\"tabId\":1,\"name\":\"Trending\",\"type\":\"TrenTab\"},"
             + "{\"tabCode\":\"Kids\",\"tabId\":23,\"name\":\"Kids\",\"type\":\"OperateTab\"}]},"
+            + "{\"btTabCode\":\"NOVEL\",\"btTabType\":\"BT_NOVEL\",\"name\":\"NovelHub\"},"
+            + "{\"btTabCode\":\"SHORTTV\",\"btTabType\":\"BT_SHORTTV\",\"name\":\"ShortTV\"},"
             + "{\"btTabCode\":\"ME\",\"subTabs\":[]}]}}";
 
     private final Context context = RuntimeEnvironment.getApplication();
@@ -63,7 +65,7 @@ public final class HiddenCategoriesTest {
     @Test
     public void recordsEveryCategoryTheServerOffers() {
         // when
-        HomeTabs.recordAndHide(TABS, this.catalog, setOf("Kids"));
+        HomeTabs.recordAndHide(TABS, this.catalog, setOf("Kids"), Collections.emptySet());
 
         // then
         Assertions.assertThat(this.catalog.categories())
@@ -72,8 +74,54 @@ public final class HiddenCategoriesTest {
     }
 
     @Test
+    public void removesOnlyTheHiddenBottomTab() throws JSONException {
+        // when
+        String rewritten = HomeTabs.recordAndHide(TABS, this.catalog, Collections.emptySet(), setOf("SHORTTV"));
+
+        // then
+        JSONObject data = new JSONObject(rewritten).getJSONObject("data");
+        JSONArray bottomTabs = data.getJSONArray("bottomTabs");
+        Assertions.assertThat(bottomTabs.length()).isEqualTo(3);
+        Assertions.assertThat(bottomTabs.getJSONObject(1).getString("btTabCode")).isEqualTo("NOVEL");
+        Assertions.assertThat(bottomTabs.getJSONObject(2).getString("btTabCode")).isEqualTo("ME");
+        Assertions.assertThat(data.getString("version")).isNotEqualTo("v1");
+    }
+
+    @Test
+    public void givesTheCenterTabASmallIconOnceItLeavesTheCenter() throws JSONException {
+        // given
+        String vip = TABS.replace("{\"btTabCode\":\"ME\"",
+                "{\"btTabCode\":\"29\",\"icon\":{\"defaultIcon\":\"\",\"selectIcon\":\"\","
+                        + "\"defaultBigIcon\":\"vip.png\",\"selectBigIcon\":\"vip-on.png\"}},{\"btTabCode\":\"ME\"");
+
+        // when
+        String rewritten = HomeTabs.recordAndHide(vip, this.catalog, Collections.emptySet(), setOf("NOVEL"));
+
+        // then
+        JSONObject icon = new JSONObject(rewritten).getJSONObject("data")
+            .getJSONArray("bottomTabs")
+            .getJSONObject(2)
+            .getJSONObject("icon");
+        Assertions.assertThat(icon.getString("defaultIcon")).isEqualTo("vip.png");
+        Assertions.assertThat(icon.getString("selectIcon")).isEqualTo("vip-on.png");
+    }
+
+    @Test
+    public void offersAHiddenBottomTabButNeverHomeOrMe() {
+        // when
+        HomeTabs.recordAndHide(TABS, this.catalog, Collections.emptySet(), setOf("SHORTTV"));
+
+        // then
+        Assertions.assertThat(this.catalog.bottomTabs())
+            .extracting((tab) -> tab.name)
+            .containsExactly("NovelHub", "ShortTV");
+    }
+
+    @Test
     public void keepsTheResponseWhenNothingIsHidden() {
-        Assertions.assertThat(HomeTabs.recordAndHide(TABS, this.catalog, Collections.emptySet())).isSameAs(TABS);
+        Assertions
+            .assertThat(HomeTabs.recordAndHide(TABS, this.catalog, Collections.emptySet(), Collections.emptySet()))
+            .isSameAs(TABS);
     }
 
     @Test
@@ -107,7 +155,8 @@ public final class HiddenCategoriesTest {
         String later = TABS.replace("\"Kids\",\"tabId\"", "\"Cricket\",\"tabId\"");
 
         // when
-        String rewritten = HomeTabs.recordAndHide(later, this.catalog, setOf("Kids", "Football"));
+        String rewritten = HomeTabs.recordAndHide(later, this.catalog, setOf("Kids", "Football"),
+                Collections.emptySet());
 
         // then
         Assertions.assertThat(codes(HomeTabs.homeTab(new JSONObject(rewritten).getJSONObject("data"))))
@@ -117,15 +166,16 @@ public final class HiddenCategoriesTest {
     @Test
     public void keepsAResponseThatIsNotJson() {
         // when
-        String rewritten = HomeTabs.recordAndHide(PrivateLogs.UNTERMINATED_JSON, this.catalog, setOf("Kids"));
+        String rewritten = HomeTabs.recordAndHide(PrivateLogs.UNTERMINATED_JSON, this.catalog, setOf("Kids"),
+                Collections.emptySet());
 
         // then
         Assertions.assertThat(rewritten).isEqualTo(PrivateLogs.UNTERMINATED_JSON);
-        PrivateLogs.assertWarnedWithoutContents("home categories not read, showing every category");
+        PrivateLogs.assertWarnedWithoutContents("home tabs not read, showing every tab");
     }
 
     private JSONObject hide(String... codes) throws JSONException {
-        String rewritten = HomeTabs.recordAndHide(TABS, this.catalog, setOf(codes));
+        String rewritten = HomeTabs.recordAndHide(TABS, this.catalog, setOf(codes), Collections.emptySet());
         return HomeTabs.homeTab(new JSONObject(rewritten).getJSONObject("data"));
     }
 

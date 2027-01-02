@@ -50,7 +50,7 @@ final class LicensePage {
 
     static final String LICENSE_NAME = "GPLv3";
 
-    static final String COPYRIGHT = "\u00a9 2026 hxreborn";
+    static final String COPYRIGHT = "\u00a9 2027 hxreborn";
 
     static final String READ_LICENSE = "Read the license";
 

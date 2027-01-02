@@ -8,7 +8,6 @@
 package app.morphe.patches.protonmail.misc.conversation
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -67,7 +66,7 @@ val alwaysShowEntireMessagePatch: Patch = patch(
 
         val measure = MessageWebViewMeasureFingerprint.match()
         val returnVoidIndex = measure.instructionMatches.last().index
-        measure.method.addInstructionsWithLabels(
+        measure.method.addInstructions(
             returnVoidIndex,
             """
                 invoke-virtual { p0 }, Landroid/view/View;->getMeasuredHeight()I

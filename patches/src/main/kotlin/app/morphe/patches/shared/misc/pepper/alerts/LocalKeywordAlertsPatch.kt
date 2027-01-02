@@ -29,6 +29,7 @@ import app.morphe.patches.shared.misc.smali.addStaticMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.getNode
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -48,7 +49,7 @@ private const val STRING = "Ljava/lang/String;"
 private val registerComponentsPatch = patch {
     execute {
         document("AndroidManifest.xml").use { document ->
-            val application = document.getElementsByTagName("application").item(0) as Element
+            val application = document.getNode("application") as Element
             application.appendChild(
                 document.createElement("service").apply {
                     setAttribute("android:name", ALERT_JOB_SERVICE)

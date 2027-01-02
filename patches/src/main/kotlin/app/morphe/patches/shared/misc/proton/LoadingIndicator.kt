@@ -42,12 +42,12 @@ private const val INDICATOR_WRAPPER_LOCALS = 3
 private const val PULL_STATE_PARAMETER = "p0"
 
 internal fun androidViewFingerprint(modifier: String, composer: String, parameterCount: Int) = Fingerprint(
+    definingClass = VIEW_INTEROP_PACKAGE,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("L", modifier, "L", composer) + List(parameterCount - ANDROID_VIEW_COMPOSER_PARAMETER - 1) { "I" },
-    custom = { method, classDef ->
-        classDef.type.startsWith(VIEW_INTEROP_PACKAGE) &&
-            method.parameterTypes[ANDROID_VIEW_FACTORY_PARAMETER] == method.parameterTypes[ANDROID_VIEW_UPDATE_PARAMETER]
+    custom = { method, _ ->
+        method.parameterTypes[ANDROID_VIEW_FACTORY_PARAMETER] == method.parameterTypes[ANDROID_VIEW_UPDATE_PARAMETER]
     },
 )
 

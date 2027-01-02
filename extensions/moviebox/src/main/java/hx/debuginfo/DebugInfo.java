@@ -23,28 +23,18 @@ package hx.debuginfo;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Map;
 
-import android.app.Activity;
-import android.app.Application;
 import android.content.Context;
-import android.os.Bundle;
 import android.util.Log;
-import android.view.ViewTreeObserver;
+import hx.platform.LayoutWatcher;
 import hx.util.Logs;
 
 @SuppressWarnings("unused")
-public final class DebugInfo implements Application.ActivityLifecycleCallbacks {
+public final class DebugInfo {
 
     private static volatile DebugInfoConfig installed;
 
-    private final DebugInfoConfig config;
-
-    private final Map<Activity, ViewTreeObserver.OnGlobalLayoutListener> listeners = new HashMap<>();
-
-    private DebugInfo(DebugInfoConfig config) {
-        this.config = config;
+    private DebugInfo() {
     }
 
     public static void installIfEnabled(Context context) {
@@ -58,7 +48,7 @@ public final class DebugInfo implements Application.ActivityLifecycleCallbacks {
             return;
         }
         installed = config;
-        ((Application) context.getApplicationContext()).registerActivityLifecycleCallbacks(new DebugInfo(config));
+        LayoutWatcher.register(context, (activity) -> new PlayerButton(activity, config)::place);
         Log.i(Logs.TAG, "debug info activity callbacks registered");
     }
 
@@ -69,44 +59,6 @@ public final class DebugInfo implements Application.ActivityLifecycleCallbacks {
     static String patchesVersion() {
         DebugInfoConfig config = installed;
         return (config != null) ? config.patchesVersion : "unknown";
-    }
-
-    @Override
-    public void onActivityResumed(Activity activity) {
-        if (this.listeners.containsKey(activity)) {
-            return;
-        }
-        ViewTreeObserver.OnGlobalLayoutListener listener = new PlayerButton(activity, this.config)::place;
-        activity.getWindow().getDecorView().getViewTreeObserver().addOnGlobalLayoutListener(listener);
-        this.listeners.put(activity, listener);
-    }
-
-    @Override
-    public void onActivityDestroyed(Activity activity) {
-        ViewTreeObserver.OnGlobalLayoutListener listener = this.listeners.remove(activity);
-        if (listener != null) {
-            activity.getWindow().getDecorView().getViewTreeObserver().removeOnGlobalLayoutListener(listener);
-        }
-    }
-
-    @Override
-    public void onActivityStarted(Activity activity) {
-    }
-
-    @Override
-    public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
-    }
-
-    @Override
-    public void onActivityPaused(Activity activity) {
-    }
-
-    @Override
-    public void onActivityStopped(Activity activity) {
-    }
-
-    @Override
-    public void onActivitySaveInstanceState(Activity activity, Bundle outState) {
     }
 
 }

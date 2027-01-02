@@ -9,7 +9,7 @@ package app.morphe.patches.botim.layout.navigation
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
@@ -20,10 +20,10 @@ import app.morphe.patches.botim.misc.settings.markPatchApplied
 import app.morphe.patches.botim.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.botimMainTabsExtensionPatch
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/botim/navigation/MainTabs;"
@@ -48,13 +48,7 @@ val hideHomeTabPatch: Patch = patch(
         val callsTabGetter = factory.classDef.tabGetter(callsTabType)
 
         SelectedTabInitializerFingerprint.method.apply {
-            val homeTabCall = instructions.single { instruction ->
-                val call = instruction.getReference<MethodReference>()
-                instruction.opcode == Opcode.INVOKE_VIRTUAL &&
-                    call?.definingClass == MAIN_ACTIVITY &&
-                    call.name == homeTabGetter.name
-            }
-            val homeTabResult = homeTabCall.location.index + 1
+            val homeTabResult = findInstructionIndicesReversedOrThrow(methodCall(homeTabGetter)).single() + 1
             val startTab = getInstruction<OneRegisterInstruction>(homeTabResult).registerA
             addInstructions(
                 homeTabResult + 1,
@@ -70,10 +64,10 @@ val hideHomeTabPatch: Patch = patch(
         }
 
         TabMapFingerprint.method.apply {
-            val returnInstruction = instructions.single { it.opcode == Opcode.RETURN_OBJECT }
-            val tabsRegister = (returnInstruction as OneRegisterInstruction).registerA
+            val returnIndex = findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).single()
+            val tabsRegister = getInstruction<OneRegisterInstruction>(returnIndex).registerA
             addInstructions(
-                returnInstruction.location.index,
+                returnIndex,
                 """
                     invoke-virtual { p0 }, $MAIN_ACTIVITY->${homeTabGetter.name}()$homeTabType
                     move-result-object p0

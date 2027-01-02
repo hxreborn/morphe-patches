@@ -17,6 +17,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
+import app.morphe.patches.shared.misc.smali.parameterRegisterNumber
 import app.morphe.util.asSequence
 import app.morphe.util.findElementByAttributeValueOrThrow
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -100,7 +101,7 @@ val unlockPremiumPatch = patch(
         engineVipStateSetterFingerprint(engineVipSetter).match().apply {
             val (_, vipStore) = instructionMatches
             val vipField = vipStore.fieldReference
-            val parameterRegister = method.implementation!!.registerCount - method.parameters.size
+            val parameterRegister = method.parameterRegisterNumber(0)
             if (vipStore.getInstruction<OneRegisterInstruction>().registerA != parameterRegister) {
                 throw PatchException("$vipField is not set from the VIP parameter of ${method.name}")
             }

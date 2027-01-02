@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.119.0** (`main`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1032 patches** across **267 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.120.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1068 patches** across **296 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -137,7 +137,7 @@
 |---|---|
 | <a id="aliexpress-choose-checkout-currency"></a>[**Choose checkout currency**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/checkout/ChooseCheckoutCurrencyPatch.kt) | Sends checkout and payment requests in the currency you pick and keeps the rest of the app in yours. Starts after you pick one in the Patches menu. |
 | <a id="aliexpress-claim-gogo-match-check-in"></a>[**Claim GoGo Match check-in**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/gogomatch/ClaimGoGoMatchCheckInPatch.kt) | Claims the GoGo Match daily check-in reward when you open or return to the app. Can also check on a timer. Starts after you turn it on in the Patches menu. |
-| <a id="aliexpress-clone-app"></a>[**Clone app**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/clone/CloneAppPatch.kt) | Changes the app package name to allow installing AliExpress multiple times. By default ".clone1" is appended to the package name. Each cloned install must use a unique package name.<br><sub>Options: Package name, App name</sub> |
+| <a id="aliexpress-clone-app"></a>[**Clone app**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/clone/CloneAppPatch.kt) | Changes the app package name to allow installing AliExpress multiple times. By default ".hx" is appended to the package name. Each cloned install must use a unique package name.<br><sub>Options: Package name, App name</sub> |
 | <a id="aliexpress-collect-daily-coins"></a>[**Collect daily coins**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/coins/CollectDailyCoinsPatch.kt) | Checks in for Daily coins and completes browse tasks when you open or return to the app. Can also check on a timer. Browse tasks pause when you leave the app and resume when you return. Starts after you turn it on in the Patches menu. |
 | <a id="aliexpress-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/analytics/DisableAnalyticsPatch.kt) | Stops usage statistics and affiliate link reports. |
 | <a id="aliexpress-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/updates/DisableUpdatePromptsPatch.kt) | Removes automatic update dialogs. The Version row in Settings still checks manually. |
@@ -152,6 +152,7 @@
 | <a id="aliexpress-remove-promotional-popups"></a>[**Remove promotional popups**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/promotions/RemovePromotionalPopupsPatch.kt) | Stops coupon offers opening over Home and search results. |
 | <a id="aliexpress-remove-sponsored-items"></a>[**Remove sponsored items**](patches/src/main/kotlin/app/morphe/patches/aliexpress/ads/RemoveSponsoredItemsPatch.kt) | Removes paid placements from search results and product feeds. |
 | <a id="aliexpress-sanitize-sharing-links"></a>[**Sanitize sharing links**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/sharing/SanitizeSharingLinksPatch.kt) | Shares and copies only the plain product link, without tracking or added text. |
+| <a id="aliexpress-show-price-ranges"></a>[**Show price ranges**](patches/src/main/kotlin/app/morphe/patches/aliexpress/product/ShowPriceRangesPatch.kt) | Shows the highest option price beside the price on product pages when it is at least twice as high. |
 | <a id="aliexpress-skip-splash-promotions"></a>[**Skip splash promotions**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/splash/SkipSplashPromotionsPatch.kt) | Skips the full-screen promotion shown at launch. |
 | <a id="aliexpress-spoof-signature"></a>[**Spoof signature**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/signin/SpoofSignaturePatch.kt) | Restores product loading on patched installs. |
 | <a id="aliexpress-use-daily-spin"></a>[**Use daily spin**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/spin/UseDailySpinPatch.kt) | Uses the free daily spin in Play &amp; Earn when you open or return to the app. Can also check on a timer. Starts after you turn it on in the Patches menu. |
@@ -421,6 +422,7 @@
 
 | Patch | Details |
 |---|---|
+| <a id="audible-disable-autoplay-on-bluetooth-connect"></a>[**Disable autoplay on Bluetooth connect**](patches/src/main/kotlin/app/morphe/patches/audible/playback/DisableBluetoothAutoplayPatch.kt) | Keeps the book paused when a car or headphones connect over Bluetooth. Needs the Nearby devices permission on Android 12 or newer. |
 | <a id="audible-hide-membership-upselling"></a>[**Hide membership upselling**](patches/src/main/kotlin/app/morphe/patches/audible/misc/upselling/HideMembershipUpsellingPatch.kt) | Hides the membership promotion on the Home screen and the free trial bottom sheet. |
 | <a id="audible-open-library-on-launch"></a>[**Open Library on launch**](patches/src/main/kotlin/app/morphe/patches/audible/startup/OpenLibraryOnLaunchPatch.kt) | Opens the Library tab instead of Home on launch. Applies only while signed in. |
 
@@ -519,6 +521,7 @@
 |---|---|
 | <a id="bereal-back-up-memories"></a>[**Back up memories**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/backup/BackupMemoriesPatch.kt) | Adds Back up memories to hxreborn patches. Saves every memory as separate back and front photos with the time, place and caption, plus the BTS video. Writes JSON sidecars with location, friends' usernames and comments to Download/BeReal unless a folder is picked. On a mount install, keep BeReal open until it finishes. |
 | <a id="bereal-change-download-location"></a>[**Change download location**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/download/ChangeDownloadLocationPatch.kt) | Saves downloaded BeReals to Pictures/BeReal, DCIM/BeReal or a folder you pick. Requires Android 10 or newer. |
+| <a id="bereal-clone-app"></a>[**Clone app**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/clone/CloneAppPatch.kt) | Installs BeReal as a separate app alongside the original, with its own account. Sign in by email, with an address already linked to your account. Each copy needs a different package name.<br><sub>Options: Package name, App name</sub> |
 | <a id="bereal-custom-befake-header"></a>[**Custom BeFake header**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/header/CustomBeFakeHeaderPatch.kt) | Replaces the BeReal wordmark in the top bar and posting header with BeFake. |
 | <a id="bereal-custom-location"></a>[**Custom location**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/post/CustomLocationPatch.kt) | Sets the location shown on your BeReal to a place you choose on a map or by name. |
 | <a id="bereal-custom-retake-count"></a>[**Custom retake count**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/post/CustomRetakeCountPatch.kt) | Asks before each BeReal how many retakes your friends see on it. |
@@ -716,6 +719,23 @@
 |---|---|
 | <a id="brain-out-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/brainout/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Firebase Sessions and Adjust from collecting usage data. |
 | <a id="brain-out-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/brainout/ads/RemoveAdsPatch.kt) | Removes banner, native, interstitial, splash and rewarded ads. Actions that waited on an ad run immediately. |
+
+---
+
+## Bubble Level (net.androgames.level)
+
+<img src="https://publicmetadata.co.uk/net.androgames.level" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 12.0.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="bubble-level-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/bubblelevel/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase from collecting usage data and crash reports. |
+| <a id="bubble-level-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/bubblelevel/ads/RemoveAdsPatch.kt) | Removes the banner, the full-screen ads and the promotions for the developer's other apps. |
+| <a id="bubble-level-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/bubblelevel/misc/premium/UnlockProPatch.kt) | Unlocks the AR cross laser and grid, hands-free mode, remote display, target slope and presets, the camper and RV leveler, unlimited comparative measurements and reports without watermark. |
 
 ---
 
@@ -1044,6 +1064,38 @@
 
 ---
 
+## Color Widgets (com.blueskysoft.colorwidgets)
+
+<img src="https://publicmetadata.co.uk/com.blueskysoft.colorwidgets" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.12.8 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="color-widgets-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="color-widgets-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Concepts (com.tophatch.concepts)
+
+<img src="https://publicmetadata.co.uk/com.tophatch.concepts" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2026.12.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="concepts-gmscore-support"></a>**GmsCore support** | Signs in through MicroG instead of Google Play Services. Google Drive backup works only with this patch. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
+| <a id="concepts-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/concepts/misc/premium/UnlockPremiumPatch.kt) | Unlocks all brushes, library objects, unlimited layers, shape guides and every export format, and removes upgrade offers, trial offers and automatic rating prompts. |
+
+---
+
 ## Connected2.me (com.connected2.ozzy.c2m)
 
 <img src="https://publicmetadata.co.uk/com.connected2.ozzy.c2m" width="48" height="48" align="top" alt="">
@@ -1290,6 +1342,22 @@
 
 ---
 
+## Drawing Pad Lite (com.raed.drawing)
+
+<img src="https://publicmetadata.co.uk/com.raed.drawing" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2.6.3 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="drawing-pad-lite-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="drawing-pad-lite-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
 ## DSeek (com.deepseek.chat.nov)
 
 <img src="https://publicmetadata.co.uk/com.deepseek.chat.nov" width="48" height="48" align="top" alt="">
@@ -1435,6 +1503,22 @@
 | Patch | Details |
 |---|---|
 | <a id="echogram-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/echogram/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium features. Cloud Sync is not unlocked. |
+
+---
+
+## Edge Lighting - Borderlight (com.pixelkraft.edgelighting)
+
+<img src="https://publicmetadata.co.uk/com.pixelkraft.edgelighting" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.3.26 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="edge-lighting-borderlight-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="edge-lighting-borderlight-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
 
 ---
 
@@ -1606,6 +1690,22 @@
 
 ---
 
+## Fonts Aa (com.neupanedinesh.fonts.fontskeyboard)
+
+<img src="https://publicmetadata.co.uk/com.neupanedinesh.fonts.fontskeyboard" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 18.4.8 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="fonts-aa-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="fonts-aa-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
 ## ForusApp (com.myvitale.forus)
 
 <img src="https://publicmetadata.co.uk/com.myvitale.forus" width="48" height="48" align="top" alt="">
@@ -1664,6 +1764,38 @@
 | Patch | Details |
 |---|---|
 | <a id="fv-file-explorer-remove-banner-ads"></a>[**Remove banner ads**](patches/src/main/kotlin/app/morphe/patches/fvfileexplorer/ads/RemoveBannerAdsPatch.kt) | Removes banner ads from the home screen and archive viewer. |
+
+---
+
+## Gestor de gastos (ru.innim.my_finance)
+
+<img src="https://publicmetadata.co.uk/ru.innim.my_finance" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.17.0 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="gestor-de-gastos-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/gestordegastos/misc/ads/RemoveAdsPatch.kt) | Removes app open, interstitial, banner and native ads, and the ad consent form. |
+| <a id="gestor-de-gastos-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/gestordegastos/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium as a lifetime subscription. |
+
+---
+
+## GIF Maker - GIF Editor (com.media.zatashima.studio)
+
+<img src="https://publicmetadata.co.uk/com.media.zatashima.studio" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.6.12.486Q |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="gif-maker-gif-editor-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/gifmaker/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics, Firebase Sessions and Firebase performance monitoring from collecting usage data. |
+| <a id="gif-maker-gif-editor-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/gifmaker/misc/premium/UnlockPremiumPatch.kt) | Unlocks very high quality, smooth color gradients and all effects, frames, shapes and backgrounds, and removes ads and automatic rating prompts. |
 
 ---
 
@@ -2043,6 +2175,22 @@
 
 ---
 
+## InstAddr (air.kukulive.mailnow)
+
+<img src="https://publicmetadata.co.uk/air.kukulive.mailnow" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2026.12.29.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="instaddr-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/instaddr/tracking/DisableTrackingPatch.kt) | Stops Google Analytics on the app's pages. |
+| <a id="instaddr-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/instaddr/ads/RemoveAdsPatch.kt) | Removes the banner and the ad consent form. |
+
+---
+
 ## Internet Speed Meter Lite (com.internet.speed.meter.lite)
 
 <img src="https://publicmetadata.co.uk/com.internet.speed.meter.lite" width="48" height="48" align="top" alt="">
@@ -2074,6 +2222,23 @@
 |---|---|
 | <a id="iototoy-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/iototoy/misc/tracking/DisableTrackingPatch.kt) | Stops the AppBrain SDK from starting, loading ads and reading the advertising ID. Disables ML Kit usage logging. |
 | <a id="iototoy-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/iototoy/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium blocks, diagrams over 25 blocks and runs longer than 15 minutes. Removes ads. |
+
+---
+
+## IPTV Smart Player (com.iptv.smart.player)
+
+<img src="https://publicmetadata.co.uk/com.iptv.smart.player" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.1.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="iptv-smart-player-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/iptvsmartplayer/misc/tracking/DisableTrackingPatch.kt) | Stops AppsFlyer, Firebase and Play Billing from collecting usage data and crash reports. |
+| <a id="iptv-smart-player-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/iptvsmartplayer/ads/RemoveAdsPatch.kt) | Removes full-screen ads and the ad consent form. |
+| <a id="iptv-smart-player-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/iptvsmartplayer/misc/premium/UnlockPremiumPatch.kt) | Unlocks unlimited playlists and playlist passcodes, and removes ads and upgrade screens. |
 
 ---
 
@@ -2478,6 +2643,23 @@
 
 ---
 
+## Metronome Beats (com.andymstone.metronome)
+
+<img src="https://publicmetadata.co.uk/com.andymstone.metronome" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 7.7.2 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="metronome-beats-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/metronomebeats/misc/tracking/DisableTrackingPatch.kt) | Stops the app from recording and uploading usage sessions. |
+| <a id="metronome-beats-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/metronomebeats/ads/RemoveAdsPatch.kt) | Removes the banner ad and the ad consent prompt. |
+| <a id="metronome-beats-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/metronomebeats/misc/premium/UnlockProPatch.kt) | Unlocks drum kits, saved presets, songs, setlists and exercises, bar muting, voice counting, bar and beat counters, tempo percentages, key mappings, import and export, and removes ads. |
+
+---
+
 ## MiniShare (com.omniashare.minishare)
 
 <img src="https://publicmetadata.co.uk/com.omniashare.minishare" width="48" height="48" align="top" alt="">
@@ -2559,13 +2741,14 @@
 | <a id="moviebox-default-subtitle-language"></a>[**Default subtitle language**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/subtitles/DefaultSubtitleLanguagePatch.kt) | Adds a subtitle language to choose in hxreborn patches, or Off. New videos start with it, and with English when a video lacks it. |
 | <a id="moviebox-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/update/DisableUpdatePromptsPatch.kt) | Removes update prompts and forced updates. |
 | <a id="moviebox-hide-buzzbox"></a>[**Hide BuzzBox**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/buzzbox/HideBuzzBoxPatch.kt) | Removes the BuzzBox tabs from the bottom navigation bar and the home screen. |
-| <a id="moviebox-hide-home-categories-and-rows"></a>[**Hide Home categories and rows**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/homeitems/HideHomeItemsPatch.kt) | Hides the home screen categories and rows you pick in the patches menu. |
+| <a id="moviebox-hide-home-categories-and-rows"></a>[**Hide Home categories and rows**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/homeitems/HideHomeItemsPatch.kt) | Hides the Home categories, Home rows and the ShortTV and NovelHub tabs you pick in the patches menu. |
 | <a id="moviebox-hide-midnight-tab"></a>[**Hide Midnight tab**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/midnight/HideMidnightTabPatch.kt) | Removes the Midnight 18+ tab from the home screen. |
 | <a id="moviebox-hide-permanent-notification"></a>[**Hide permanent notification**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/permanentnotification/HidePermanentNotificationPatch.kt) | Hides the permanent notification. |
 | <a id="moviebox-open-subtitle-files"></a>[**Open subtitle files**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/subtitles/OpenSubtitleFilesPatch.kt) | Adds Open .srt file below the player's subtitle list. It loads a subtitle file from the phone, and MovieBox keeps it for that video. |
+| <a id="moviebox-portrait-quality-menu"></a>[**Portrait quality menu**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/quality/PortraitQualityMenuPatch.kt) | Adds a button to the portrait player that opens the quality list of the fullscreen player. |
 | <a id="moviebox-reduce-background-activity"></a>[**Reduce background activity**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/background/ReduceBackgroundActivityPatch.kt) | Stops the push poller, the network report and the notification refresh service from waking MovieBox in the background. Downloads keep running. |
 | <a id="moviebox-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/moviebox/ads/RemoveAdsPatch.kt) | Removes ads. |
-| <a id="moviebox-save-downloads-to-phone"></a>[**Save downloads to phone**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/downloads/SaveDownloadsPatch.kt) | Adds Save to phone to Downloads. It copies finished movies and episodes to Movies/MovieBox, where any video player can open them. |
+| <a id="moviebox-save-downloads-to-phone"></a>[**Save downloads to phone**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/downloads/SaveDownloadsPatch.kt) | Adds Save to phone to Downloads. It copies finished movies and episodes to Movies/MovieBox or a folder you pick, where any video player can open them. |
 | <a id="moviebox-spoof-idle-data-sharing"></a>[**Spoof idle data sharing**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/idledata/SpoofIdleDataSharingPatch.kt) | Tells MovieBox servers that Idle Data Sharing is on while the proxy service behind it never loads, so no one else's traffic goes through your connection. |
 | <a id="moviebox-sync-subtitles-by-line"></a>[**Sync subtitles by line**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/subtitles/SyncSubtitlesByLinePatch.kt) | Adds Pick the line you hear to Subtitle Delay in the player. It lists the subtitle lines, and tapping the one being spoken sets the delay while the video keeps playing. |
 | <a id="moviebox-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/moviebox/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium, unlimited playback time, unlimited downloads, every resolution and the Laboratory menu, and removes membership offers. Adds settings for how many videos download at once and how fast each one loads. |
@@ -2615,6 +2798,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="musclewiki-clone-routines"></a>[**Clone routines**](patches/src/main/kotlin/app/morphe/patches/musclewiki/misc/clone/CloneRoutinesPatch.kt) | Add Duplicate to the routine list and routine detail menus. |
 | <a id="musclewiki-gmscore-support"></a>**GmsCore support** | Signs in through MicroG instead of Google Play Services. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
 | <a id="musclewiki-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/musclewiki/misc/premium/UnlockPremiumPatch.kt) | Unlocks MuscleWiki Premium and removes ads. Requires a signed-in account. |
+
+---
+
+## Music Cutter (com.fragileheart.musiccutter)
+
+<img src="https://publicmetadata.co.uk/com.fragileheart.musiccutter" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.7.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="music-cutter-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="music-cutter-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
 
 ---
 
@@ -3345,6 +3544,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Phonto (com.youthhr.phonto)
+
+<img src="https://publicmetadata.co.uk/com.youthhr.phonto" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.7.145 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="phonto-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/phonto/ads/RemoveAdsPatch.kt) | Removes the banner, the full-screen ads and the ad consent form. |
+| <a id="phonto-remove-rating-prompt"></a>[**Remove rating prompt**](patches/src/main/kotlin/app/morphe/patches/phonto/rating/RemoveRatingPromptPatch.kt) | Removes the Google Play rating sheet that appears after saving a picture. |
+
+---
+
 ## Photo Editor Pro (photo.editor.photoeditor.photoeditorpro)
 
 <img src="https://publicmetadata.co.uk/photo.editor.photoeditor.photoeditorpro" width="48" height="48" align="top" alt="">
@@ -3381,6 +3596,22 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Pixel 4D Live Wallpapers (helectronsoft.com.live.wallpaper.pixel4d)
+
+<img src="https://publicmetadata.co.uk/helectronsoft.com.live.wallpaper.pixel4d" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 3.4.12 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="pixel-4d-live-wallpapers-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="pixel-4d-live-wallpapers-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
 ## Pixlr (com.pixlr.express)
 
 <img src="https://publicmetadata.co.uk/com.pixlr.express" width="48" height="48" align="top" alt="">
@@ -3397,6 +3628,24 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="pixlr-keep-doodle-dots"></a>**Keep Doodle dots** | Keeps dots and short taps made with the Doodle brush in the picture. |
 | <a id="pixlr-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/pixlr/ads/RemoveAdsPatch.kt) | Removes ads and the advertising consent prompt. |
 | <a id="pixlr-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/pixlr/misc/premium/UnlockPremiumPatch.kt) | Unlocks premium stickers and effects. Removes ads, subscription screens, the daily save limit and the video watermark. AI tools need account credits. |
+
+---
+
+## PlayerPro (com.tbig.playerprotrial)
+
+<img src="https://publicmetadata.co.uk/com.tbig.playerprotrial" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.2 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="playerpro-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/playerpro/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
+| <a id="playerpro-gmscore-support"></a>**GmsCore support** | Signs in through MicroG instead of Google Play Services. Google Drive backup and restore work only with this patch. Requires MicroG 8, or MicroG 7 if selected in the options.<br><sub>Options: MicroG version</sub> |
+| <a id="playerpro-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/playerpro/ads/RemoveAdsPatch.kt) | Removes the banner, video player and full-screen ads, the ad consent form and the trial expired dialog. |
+| <a id="playerpro-remove-rating-prompt"></a>[**Remove rating prompt**](patches/src/main/kotlin/app/morphe/patches/playerpro/misc/rating/RemoveRatingPromptPatch.kt) | Removes the dialog that asks for a 5-star rating. |
 
 ---
 
@@ -3492,6 +3741,37 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="prayer-times-and-qibla-fix-stopped-prayer-alarms"></a>[**Fix stopped prayer alarms**](patches/src/main/kotlin/app/morphe/patches/prayertimes/misc/alarm/FixStoppedPrayerAlarmsPatch.kt) | Schedules the next prayer alarm even when the current one fails to start. |
 | <a id="prayer-times-and-qibla-remove-app-protection"></a>[**Remove app protection**](patches/src/main/kotlin/app/morphe/patches/prayertimes/misc/protection/RemoveAppProtectionPatch.kt) | Lets a patched build of the Wear OS app start. Syncing with the phone app requires both apps patched with the same signing key. |
 | <a id="prayer-times-and-qibla-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/prayertimes/misc/premium/UnlockPremiumPatch.kt) | Unlocks random Adhan, unlimited personal reminders, theme colors and other Pro settings. |
+
+---
+
+## Precise Volume 2.0 + Equalizer (com.phascinate.precisevolume)
+
+<img src="https://publicmetadata.co.uk/com.phascinate.precisevolume" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 2.0.0-beta-17a |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="precise-volume-2-0-equalizer-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/precisevolume/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data. |
+| <a id="precise-volume-2-0-equalizer-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/precisevolume/misc/premium/UnlockProPatch.kt) | Unlocks unlimited volume presets, automation, volume shortcuts and the reverb and virtualizer effects, and removes ads and the automatic rating prompt. |
+
+---
+
+## PrecisEQ (com.yokodev.preciseqpro)
+
+<img src="https://publicmetadata.co.uk/com.yokodev.preciseqpro" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 0.9.6 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="preciseq-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/preciseq/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics from collecting usage data. |
 
 ---
 
@@ -3984,6 +4264,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Rdio Scanner (solutions.saubeo.rdioScanner)
+
+<img src="https://publicmetadata.co.uk/solutions.saubeo.rdioScanner" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 1.15.5 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="rdio-scanner-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/rdioscanner/ads/RemoveAdsPatch.kt) | Removes the banner ad and the ad consent form at start. |
+
+---
+
 ## ReadEra (org.readera)
 
 <img src="https://publicmetadata.co.uk/org.readera" width="48" height="48" align="top" alt="">
@@ -4303,6 +4598,134 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 
 ---
 
+## Simple Calendar (com.simplemobiletools.calendar)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.calendar" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.6 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-calendar-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-calendar-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple Camera (com.simplemobiletools.camera)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.camera" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-camera-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-camera-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple Contacts (com.simplemobiletools.contacts)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.contacts" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.5.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-contacts-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-contacts-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple File Manager (com.simplemobiletools.filemanager)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.filemanager" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 5.4.8 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-file-manager-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-file-manager-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple Flashlight (com.simplemobiletools.flashlight)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.flashlight" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.3 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-flashlight-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-flashlight-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple Gallery (com.simplemobiletools.gallery)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.gallery" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.16 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-gallery-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-gallery-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple Music Player (com.simplemobiletools.musicplayer)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.musicplayer" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.3 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-music-player-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-music-player-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
+## Simple Voice Recorder (com.simplemobiletools.voicerecorder)
+
+<img src="https://publicmetadata.co.uk/com.simplemobiletools.voicerecorder" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 6.1.6.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="simple-voice-recorder-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="simple-voice-recorder-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
+
+---
+
 ## Siro: Data Usage Monitor (com.mosh.siro)
 
 <img src="https://publicmetadata.co.uk/com.mosh.siro" width="48" height="48" align="top" alt="">
@@ -4315,6 +4738,21 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | Patch | Details |
 |---|---|
 | <a id="siro-data-usage-monitor-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/siro/misc/premium/UnlockProPatch.kt) | Unlocks Siro Pro, including all widget styles and themes. |
+
+---
+
+## Smart Voice Recorder (com.andrwq.recorder)
+
+<img src="https://publicmetadata.co.uk/com.andrwq.recorder" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 14.1 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="smart-voice-recorder-remove-ads"></a>[**Remove ads**](patches/src/main/kotlin/app/morphe/patches/smartvoicerecorder/ads/RemoveAdsPatch.kt) | Removes the recorder banner, the ad on the recording preview and the ad consent form. |
 
 ---
 
@@ -4688,6 +5126,7 @@ Always verify the downloaded APK's SHA-256 against a trusted checksum before pat
 | <a id="viber-disappearing-media-privacy"></a>[**Disappearing media privacy**](patches/src/main/kotlin/app/morphe/patches/viber/layout/mediaprivacy/DisappearingMediaPrivacyPatch.kt) | Stops screenshot alerts and opening reports for disappearing messages. Opening reports resume once you read a newer message in that chat. |
 | <a id="viber-enable-viber-plus-features"></a>[**Enable Viber Plus features**](patches/src/main/kotlin/app/morphe/patches/viber/misc/premium/UnlockViberPlusPatch.kt) | Enables Viber Plus app icons and the typing privacy switch. The Plus badge and Invisible Mode need a paid subscription. |
 | <a id="viber-explain-google-drive-errors"></a>[**Explain Google Drive errors**](patches/src/main/kotlin/app/morphe/patches/viber/misc/drive/ExplainDriveErrorsPatch.kt) | Shows how to fix Google Drive backup and restore errors when GmsCore support is not applied. |
+| <a id="viber-export-contact-photos"></a>[**Export contact photos**](patches/src/main/kotlin/app/morphe/patches/viber/misc/contactphotos/ExportContactPhotosPatch.kt) | Saves your contacts' Viber photos to a folder you choose, named by phone number. |
 | <a id="viber-filter-business-chats"></a>[**Filter business chats**](patches/src/main/kotlin/app/morphe/patches/viber/layout/business/FilterBusinessChatsPatch.kt) | Filters selected business chats after reading and removes inbox discovery prompts. Shows unread chats and verification-code chats. |
 | <a id="viber-fix-chat-time-after-draft"></a>[**Fix chat time after draft**](patches/src/main/kotlin/app/morphe/patches/viber/misc/drafttime/FixDraftChatTimePatch.kt) | Restores a chat's last message time and list position when you delete its draft. |
 | <a id="viber-floating-navigation-bar"></a>[**Floating navigation bar**](patches/src/main/kotlin/app/morphe/patches/viber/layout/navigation/FloatingNavigationBarPatch.kt) | Shows the bottom tabs in a floating bar over the page, as Liquid glass or Material 3. Glass blur requires Android 12 or later, and the glass lens requires Android 13 or later. |
@@ -4801,6 +5240,22 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 |---|---|
 | <a id="vocat-my-own-vocabulary-disable-tracking"></a>[**Disable tracking**](patches/src/main/kotlin/app/morphe/patches/vocat/misc/tracking/DisableTrackingPatch.kt) | Stops Firebase Analytics, Crashlytics and Firebase Sessions from collecting usage data. |
 | <a id="vocat-my-own-vocabulary-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/vocat/misc/premium/UnlockPremiumPatch.kt) | Unlocks FSRS review, review sorting, FSRS statistics and widgets, and removes banner ads. |
+
+---
+
+## Volume Booster for Android (com.abrar.volumeboost)
+
+<img src="https://publicmetadata.co.uk/com.abrar.volumeboost" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 13.3.12 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="volume-booster-for-android-disable-tracking"></a>**Disable tracking** | Stops Firebase Analytics, Crashlytics and Singular from collecting usage data and crash reports. |
+| <a id="volume-booster-for-android-unlock-premium"></a>**Unlock premium** | Unlocks paid features and removes ads and automatic rating prompts. |
 
 ---
 
@@ -4983,6 +5438,21 @@ Questions about Drive backup and restore go to [Q&A #1052](https://github.com/hx
 |---|---|
 | <a id="what3words-unlock-premium"></a>[**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/what3words/misc/premium/UnlockPremiumPatch.kt) | Unlocks Live Scan, photo import and navigation. Chat and Voice AI are not included. |
 | <a id="what3words-use-mapbox-map"></a>[**Use Mapbox map**](patches/src/main/kotlin/app/morphe/patches/what3words/misc/map/UseMapboxMapPatch.kt) | Draws the map with Mapbox instead of Google Maps. |
+
+---
+
+## Widget Pro (com.ayman.widget)
+
+<img src="https://publicmetadata.co.uk/com.ayman.widget" width="48" height="48" align="top" alt="">
+
+**Supported versions:**
+
+| 4.0.2 |
+| :---: |
+
+| Patch | Details |
+|---|---|
+| <a id="widget-pro-unlock-pro"></a>[**Unlock Pro**](patches/src/main/kotlin/app/morphe/patches/widgetpro/misc/premium/UnlockProPatch.kt) | Unlocks Pro widget designs and elements, the shared background for all widgets, photo sliders, the prayer-time background and weather alerts. |
 
 ---
 

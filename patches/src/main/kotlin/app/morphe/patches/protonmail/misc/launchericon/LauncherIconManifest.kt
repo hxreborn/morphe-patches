@@ -9,6 +9,7 @@ package app.morphe.patches.protonmail.misc.launchericon
 
 import app.morphe.patcher.patch.PatchException
 import app.morphe.util.asSequence
+import app.morphe.util.childElementsSequence
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
@@ -27,7 +28,7 @@ internal val recoloredIconAliases = mapOf(
 )
 
 private fun Element.intentFilters() =
-    childNodes.asSequence().filterIsInstance<Element>().filter { it.tagName == "intent-filter" }.toList()
+    childElementsSequence().filter { it.tagName == "intent-filter" }.toList()
 
 private fun Element.isLauncherFilter() =
     getElementsByTagName("category").asSequence().filterIsInstance<Element>()

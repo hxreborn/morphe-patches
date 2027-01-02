@@ -92,7 +92,17 @@ internal val viberFloatingNavigationBarExtensionPatch = patch {
     extendWithLicensed("extensions/hxreborn/viber-floating-navigation-bar.mpe")
 }
 
-internal val viberChatBackupToFileExtensionPatch = patch {
+internal val viberBackupFolderExtensionPatch = patch {
     dependsOn(viberSettingsExtensionPatch, sharedDocumentPickerExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/viber-backup-folder.mpe")
+}
+
+internal val viberChatBackupToFileExtensionPatch = patch {
+    dependsOn(viberBackupFolderExtensionPatch)
     extendWithLicensed("extensions/hxreborn/viber-chat-backup-to-file.mpe")
+}
+
+internal val viberExportContactPhotosExtensionPatch = patch {
+    dependsOn(viberBackupFolderExtensionPatch, sharedStreamsExtensionPatch)
+    extendWithLicensed("extensions/hxreborn/viber-export-contact-photos.mpe")
 }

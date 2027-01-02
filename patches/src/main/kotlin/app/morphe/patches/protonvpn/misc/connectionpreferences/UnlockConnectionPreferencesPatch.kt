@@ -17,7 +17,6 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.p0Register
 import app.morphe.patches.protonvpn.misc.anchors.VpnUserIsFreeUserFingerprint
 import app.morphe.patches.protonvpn.misc.anchors.isFreeUserCall
@@ -37,11 +36,11 @@ import app.morphe.patches.shared.misc.proton.markPatchApplied
 import app.morphe.patches.shared.misc.smali.argumentRegisters
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.indexOfFirstInstructionReversed
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction20t
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.logging.Logger
 
 private val logger = Logger.getLogger("app.morphe.patches.protonvpn.misc.connectionpreferences")
@@ -278,15 +277,8 @@ private fun Match.alwaysTakeLastIfEqz(isTarget: (BuilderOffsetInstruction) -> Bo
 }
 
 private fun clearLastFreeUserCheckBefore(anchor: Match) {
-    val isFreeUser = VpnUserIsFreeUserFingerprint.originalMethod
-    val instructions = anchor.method.instructions
-    val callIndex = instructions.take(anchor.instructionMatches.last().index).indexOfLast {
-        it.getReference<MethodReference>()?.let { reference ->
-            reference.definingClass == isFreeUser.definingClass && reference.name == isFreeUser.name &&
-                reference.parameterTypes == isFreeUser.parameterTypes
-        } == true
-    }
+    val callIndex = anchor.method.indexOfFirstInstructionReversed(anchor.instructionMatches.last().index - 1, isFreeUserCall())
     if (callIndex < 0) throw PatchException("No free-user check before the anchor in ${anchor.method}")
-    val register = (instructions[callIndex + 1] as OneRegisterInstruction).registerA
+    val register = anchor.method.getInstruction<OneRegisterInstruction>(callIndex + 1).registerA
     anchor.method.addInstruction(callIndex + 2, "const/4 v$register, 0x0")
 }

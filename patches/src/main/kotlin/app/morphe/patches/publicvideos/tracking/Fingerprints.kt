@@ -9,22 +9,6 @@ package app.morphe.patches.publicvideos.tracking
 
 import app.morphe.patcher.Fingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.iface.ClassDef
-import com.android.tools.smali.dexlib2.iface.Method
-
-private val extendsAppsFlyerLib: (Method, ClassDef) -> Boolean =
-    { _, classDef -> classDef.superclass == "Lcom/appsflyer/AppsFlyerLib;" }
-
-internal object AppsFlyerInitFingerprint : Fingerprint(
-    name = "init",
-    custom = extendsAppsFlyerLib,
-)
-
-internal object AppsFlyerStartFingerprint : Fingerprint(
-    name = "start",
-    returnType = "V",
-    custom = extendsAppsFlyerLib,
-)
 
 internal object FlurrySupportedFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),

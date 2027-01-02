@@ -125,6 +125,7 @@ internal val patchesSettingsPatch = patch {
                 "filter_business_chats" to "filter_alt",
                 "mute_business_chats" to "notifications_off",
                 "ignore_accents_in_contact_search" to "match_case",
+                "export_contact_photos" to "upload",
                 "snooze_chats_forever" to "notifications_paused",
                 "mute_reaction_sound" to "volume_off",
                 "select_business_chats" to "business_messages",

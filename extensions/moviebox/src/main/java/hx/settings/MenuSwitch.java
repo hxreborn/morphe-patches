@@ -30,6 +30,8 @@ enum MenuSwitch implements PatchSwitch {
 
     HIDE_MIDNIGHT_TAB("Hide Midnight tab", "Removes the Midnight 18+ tab", "hx_moviebox_ic_visibility_off",
             PatchSwitches.HIDE_MIDNIGHT_TAB),
+    PORTRAIT_QUALITY("Portrait quality menu", "Adds the quality list to the player", "hx_moviebox_ic_video_quality",
+            PatchSwitches.PORTRAIT_QUALITY),
     SAVE_DOWNLOADS("Save downloads to phone", "Adds Save to phone to Downloads", "hx_moviebox_ic_download",
             PatchSwitches.SAVE_DOWNLOADS),
 

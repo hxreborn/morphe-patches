@@ -28,10 +28,10 @@ val patchesRowPatch: Patch = patch(
     execute {
         markPatchApplied("patchesRow", patchesRowPatch)
         val launch = LaunchUrlFingerprint.match()
-        val index = launch.instructionMatches.single().index
-        val call = launch.method.implementation!!.instructions.elementAt(index) as FiveRegisterInstruction
+        val (startActivity) = launch.instructionMatches
+        val call = startActivity.getInstruction<FiveRegisterInstruction>()
         launch.method.replaceInstruction(
-            index,
+            startActivity.index,
             "invoke-static { v${call.registerC}, v${call.registerD} }, $START_ACTIVITY",
         )
         val library = dartAotLibrary()

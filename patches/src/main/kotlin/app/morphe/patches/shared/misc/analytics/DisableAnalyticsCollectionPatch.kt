@@ -11,7 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
-import app.morphe.util.asSequence
+import app.morphe.util.childElementsSequence
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
@@ -25,7 +25,7 @@ private val disabledCollectionFlags = listOf(
 
 internal fun Document.putApplicationMetaData(name: String, value: String) {
     val application = getElementsByTagName("application").item(0) as Element
-    val declared = application.childNodes.asSequence().filterIsInstance<Element>().firstOrNull {
+    val declared = application.childElementsSequence().firstOrNull {
         it.tagName == "meta-data" && it.getAttribute("android:name") == name
     }
     val metadata = declared ?: createElement("meta-data").also {
@@ -86,7 +86,7 @@ val disableAdjustPatch = patch {
 val disableAppsFlyerPatch = patch {
     execute {
         AppsFlyerInitFingerprint.method.addInstruction(0, "return-object p0")
-        AppsFlyerStartFingerprint.matchAll(3..3).forEach { it.method.returnEarly() }
+        AppsFlyerStartFingerprint.matchAll(2..3).forEach { it.method.returnEarly() }
         AppsFlyerLogEventFingerprint.matchAll(2..2).forEach { it.method.returnEarly() }
     }
 }

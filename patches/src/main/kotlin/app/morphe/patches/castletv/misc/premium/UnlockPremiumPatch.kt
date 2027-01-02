@@ -10,17 +10,15 @@ package app.morphe.patches.castletv.misc.premium
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnBoxedBooleanEarly
 import app.morphe.patches.castletv.shared.IsAdFreeMemberFingerprint
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
-import app.morphe.util.indexOfFirstInstruction
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.morphe.patches.shared.misc.extension.castleFullHdPlaylistExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedStreamsExtensionPatch
 import app.morphe.patches.shared.misc.extension.castletvUnlockPremiumExtensionPatch
@@ -29,17 +27,6 @@ private const val PREMIUM_VIP_INFO_CLASS = "Lapp/hxreborn/extension/castletv/pre
 private const val VIP_INFO_CLASS = "Lcom/gxgx/base/bean/VipInfo;"
 private const val PREVIEW_PLAYLIST_CLASS = "Lapp/hxreborn/extension/castle/playlist/PreviewPlaylist;"
 private const val FULL_HD_PLAYLIST_CLASS = "Lapp/hxreborn/extension/castle/playlist/FullHdPlaylist;"
-
-private fun Method.indexOfFreeUserCheck(vipHelperType: String, startIndex: Int = 0) =
-    indexOfFirstInstruction(startIndex) {
-        opcode == Opcode.INVOKE_VIRTUAL &&
-            (this as ReferenceInstruction).reference.let { reference ->
-                reference is MethodReference &&
-                    reference.definingClass == vipHelperType &&
-                    reference.returnType == "Z" &&
-                    reference.parameterTypes.isEmpty()
-            }
-    }
 
 @Suppress("unused")
 val unlockPremiumPatch = patch(
@@ -74,13 +61,7 @@ val unlockPremiumPatch = patch(
             """,
         )
 
-        VideoIsPreviewFingerprint.method.addInstructions(
-            0,
-            """
-                sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-                return-object v0
-            """,
-        )
+        VideoIsPreviewFingerprint.method.returnBoxedBooleanEarly(false)
 
         PlaylistParserFingerprint.method.addInstructions(
             0,
@@ -91,14 +72,17 @@ val unlockPremiumPatch = patch(
         )
 
         val vipHelperType = IsAdFreeMemberFingerprint.match().classDef.type
-        val defaultResolution = DefaultResolutionFingerprint.method
-        var checkIndex = defaultResolution.indexOfFreeUserCheck(vipHelperType)
-        if (checkIndex < 0) throw PatchException("No free user check in the default resolution method")
-        while (checkIndex >= 0) {
-            val resultIndex = checkIndex + 1
-            val register = defaultResolution.getInstruction<OneRegisterInstruction>(resultIndex).registerA
-            defaultResolution.replaceInstruction(resultIndex, "const/4 v$register, 0x1")
-            checkIndex = defaultResolution.indexOfFreeUserCheck(vipHelperType, resultIndex + 1)
+        val freeUserCheck = methodCall(
+            definingClass = vipHelperType,
+            parameters = emptyList(),
+            returnType = "Z",
+            opcode = Opcode.INVOKE_VIRTUAL,
+        )
+        DefaultResolutionFingerprint.method.apply {
+            findInstructionIndicesReversedOrThrow(freeUserCheck).forEach { checkIndex ->
+                val register = getInstruction<OneRegisterInstruction>(checkIndex + 1).registerA
+                replaceInstruction(checkIndex + 1, "const/4 v$register, 0x1")
+            }
         }
     }
 }

@@ -33,8 +33,7 @@ internal fun analyticsEventDispatchFingerprint(payloadBuilder: MethodReference) 
 )
 
 internal fun analyticsEventSinkFingerprint(sinkType: String) = Fingerprint(
+    interfaces = listOf(sinkType),
     returnType = "Ljava/lang/Object;",
-    custom = { method, classDef ->
-        sinkType in classDef.interfaces && method.parameterTypes.firstOrNull() == EVENT_PAYLOAD_TYPE
-    },
+    custom = { method, _ -> method.parameterTypes.firstOrNull() == EVENT_PAYLOAD_TYPE },
 )

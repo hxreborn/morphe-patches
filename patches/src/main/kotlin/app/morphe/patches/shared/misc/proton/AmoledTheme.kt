@@ -17,6 +17,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.util.indexOfFirstInstruction
 import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
@@ -106,7 +107,7 @@ internal fun transformCoreDarkBackgrounds() {
         "$AMOLED_THEME_CLASS->transformBackground(J)J",
     )
 
-    val darkBuilder = coreDarkColorsBuilderFingerprint(balticSea).matchAll(1..1).single()
+    val darkBuilder = coreDarkColorsBuilderFingerprint(balticSea).matchSingle()
     val constructorCall = darkBuilder.instructionMatches.single()
     if (!darkBuilder.originalMethod.shadeReads(constructorCall.index, SHADE_15_ARGUMENT, bastille)) {
         throw PatchException("Core dark colors builder ${darkBuilder.originalMethod} does not read $bastille as shade15")

@@ -33,7 +33,7 @@ internal fun spoofCertificateHeader() {
     val headerWrites = CertificateHeaderFingerprint.matchAllOrNull() ?: return
     val certificate = stockCertificateHeader() ?: return
 
-    headerWrites.forEach { it.method.sendCertificateHeader(it.instructionMatches.last().index, certificate) }
+    headerWrites.forEach { it.method.replaceHeaderValue(it.instructionMatches.last().index, certificate) }
 }
 
 internal fun SecShellPayload.spoofCertificateHeader() {
@@ -46,7 +46,7 @@ internal fun SecShellPayload.spoofCertificateHeader() {
         val headerWrite = method.indexOfFirstInstructionOrThrow(headerName) {
             getReference<MethodReference>()?.name in HEADER_SETTERS
         }
-        method.sendCertificateHeader(headerWrite, certificate)
+        method.replaceHeaderValue(headerWrite, certificate)
     }
 }
 
@@ -57,7 +57,7 @@ private fun stockCertificateHeader() = try {
     null
 }
 
-private fun MutableMethod.sendCertificateHeader(headerWrite: Int, certificate: String) {
+internal fun MutableMethod.replaceHeaderValue(headerWrite: Int, value: String) {
     val valueRegister = getInstruction(headerWrite).argumentRegister(HEADER_VALUE_ARGUMENT)
-    addInstruction(headerWrite, "const-string v$valueRegister, \"$certificate\"")
+    addInstruction(headerWrite, "const-string v$valueRegister, \"$value\"")
 }

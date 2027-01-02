@@ -106,10 +106,9 @@ internal object MenuViewScrimBoundsFingerprint : Fingerprint(
 )
 
 internal object CoordinatorBehaviorSetterFingerprint : Fingerprint(
+    superclass = "Landroid/view/ViewGroup\$MarginLayoutParams;",
     returnType = "V",
-    custom = { method, classDef ->
-        classDef.superclass == "Landroid/view/ViewGroup\$MarginLayoutParams;" && method.parameterTypes.size == 1
-    },
+    parameters = listOf("L"),
     filters = listOf(
         methodCall(name = "onDetachedFromLayoutParams"),
         methodCall(name = "onAttachedToLayoutParams"),

@@ -8,11 +8,11 @@
 package app.morphe.patches.photoeditorpro.misc.notifications
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnBoxedBooleanEarly
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.photoeditorpro.misc.fix.signature.spoofSignaturePatch
 import app.morphe.patches.photoeditorpro.shared.EXTENSION_PACKAGE
@@ -47,13 +47,7 @@ val disablePushNotificationsPatch: Patch = patch(
 
         FirebaseMessagingHandleIntentFingerprint.method.returnEarly()
 
-        NotificationPermissionPromptFingerprint.method.addInstructions(
-            0,
-            """
-                sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-                return-object v0
-            """,
-        )
+        NotificationPermissionPromptFingerprint.method.returnBoxedBooleanEarly(false)
 
         mutableClassDefBy(PATCH_APPLICATION_CLASS)
             .methods.single { it.name == "onCreate" }

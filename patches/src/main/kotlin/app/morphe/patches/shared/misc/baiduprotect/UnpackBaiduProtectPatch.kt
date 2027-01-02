@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.listApkEntries
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
+import app.morphe.util.getNode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.value.StringEncodedValue
 import org.w3c.dom.Element
@@ -62,7 +63,7 @@ internal val unpackBaiduProtectPatch = patch {
         decryptedDexSuppliers.clear()
 
         document("AndroidManifest.xml").use { manifest ->
-            val application = manifest.getElementsByTagName("application").item(0) as? Element
+            val application = manifest.getNode("application") as? Element
                 ?: throw PatchException("AndroidManifest.xml declares no application")
             val stubApplication = application.getAttribute("android:name")
             application.setAttribute("android:name", realApplicationOf(stubApplication))

@@ -88,6 +88,8 @@ public final class PatchSettings {
 
     public static final String CONTACTS_PERMISSION = "bereal_contacts_permission";
 
+    public static final String CLONE_APP = "bereal_clone_app";
+
     public static final String MEMORIES_BACKUP = "bereal_memories_backup";
 
     private PatchSettings() {

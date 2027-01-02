@@ -10,6 +10,7 @@ package app.morphe.patches.moonreader.misc.premium
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
+import app.morphe.util.getNode
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
@@ -46,7 +47,7 @@ internal val homeScreenWidgetPatch = patch {
         }
 
         document("AndroidManifest.xml").use { document ->
-            val application = document.getElementsByTagName("application").item(0) as Element
+            val application = document.getNode("application") as Element
 
             application.appendChild(
                 document.component("receiver", "WidgetProvider", exported = true).apply {

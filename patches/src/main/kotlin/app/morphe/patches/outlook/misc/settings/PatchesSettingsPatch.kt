@@ -228,14 +228,14 @@ internal val patchesSettingsPatch = patch {
 private fun addSettingsRow() {
     val components = SettingsComponentsFingerprint.match()
     val (generalCategoryRead, _, rowConstructorCall, componentsReturn) = components.instructionMatches
-    val generalCategory = generalCategoryRead.instruction.getReference<FieldReference>()!!
-    val rowConstructor = rowConstructorCall.instruction.getReference<MethodReference>()!!
+    val generalCategory = generalCategoryRead.fieldReference
+    val rowConstructor = rowConstructorCall.methodReference
     val componentsRegister = componentsReturn.getInstruction<OneRegisterInstruction>().registerA
 
     val mailIcon = MailSettingsIconFingerprint.match()
     val (_, iconCall, unitRead) = mailIcon.instructionMatches
-    val iconReference = iconCall.instruction.getReference<MethodReference>()!!
-    val unit = unitRead.instruction.getReference<FieldReference>()!!
+    val iconReference = iconCall.methodReference
+    val unit = unitRead.fieldReference
 
     val searchExclusion = descriptor(SettingsSearchExclusionFingerprint.originalMethod)
 

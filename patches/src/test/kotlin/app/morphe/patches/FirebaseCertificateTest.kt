@@ -25,6 +25,7 @@ internal class FirebaseCertificateTest {
         AppCompatibilities.CLASSDOJO,
         AppCompatibilities.CLEVER_TANKEN,
         AppCompatibilities.CODDY,
+        AppCompatibilities.CONCEPTS,
         AppCompatibilities.DEALABS,
         AppCompatibilities.DUOLINGO,
         AppCompatibilities.EXIFTOOL,

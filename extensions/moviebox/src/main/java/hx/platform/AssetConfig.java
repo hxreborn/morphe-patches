@@ -18,13 +18,13 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to
  * this code.
  */
-package hx.subtitles;
+package hx.platform;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
-final class AssetConfig {
+public final class AssetConfig {
 
     private final String asset;
 
@@ -35,13 +35,13 @@ final class AssetConfig {
         this.values = values;
     }
 
-    static AssetConfig parse(String asset, InputStream content) throws IOException {
+    public static AssetConfig parse(String asset, InputStream content) throws IOException {
         Properties values = new Properties();
         values.load(content);
         return new AssetConfig(asset, values);
     }
 
-    String require(String key) throws IOException {
+    public String require(String key) throws IOException {
         String value = this.values.getProperty(key);
         if (value == null) {
             throw new IOException(this.asset + " lacks " + key);
@@ -49,7 +49,7 @@ final class AssetConfig {
         return value;
     }
 
-    int requireId(String key) throws IOException {
+    public int requireId(String key) throws IOException {
         try {
             return Integer.decode(require(key));
         } catch (NumberFormatException ex) {

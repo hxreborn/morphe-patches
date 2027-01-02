@@ -11,17 +11,10 @@ import app.morphe.patcher.Fingerprint
 
 private val appsFlyerReportingMethods = setOf("start", "logEvent", "logSession", "logAdRevenue", "logLocation")
 
-internal object AppsFlyerInitFingerprint : Fingerprint(
-    name = "init",
-    returnType = "Lcom/appsflyer/AppsFlyerLib;",
-    custom = { _, classDef -> classDef.superclass == "Lcom/appsflyer/AppsFlyerLib;" },
-)
-
 internal object AppsFlyerReportingFingerprint : Fingerprint(
+    superclass = "Lcom/appsflyer/AppsFlyerLib;",
     returnType = "V",
-    custom = { method, classDef ->
-        classDef.superclass == "Lcom/appsflyer/AppsFlyerLib;" && method.name in appsFlyerReportingMethods
-    },
+    custom = { method, _ -> method.name in appsFlyerReportingMethods },
 )
 
 internal object MParticleConfigRequestFingerprint : Fingerprint(

@@ -23,6 +23,7 @@ package app.hxreborn.extension.aliexpress;
 import java.time.Instant;
 import java.util.List;
 import java.util.Set;
+import java.util.TimeZone;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -44,6 +45,8 @@ import app.hxreborn.extension.aliexpress.settings.FakeHostStyle;
 @SuppressWarnings({ "deprecation", "resource" })
 public class PatchSettingsTest {
 
+    private static final TimeZone DEFAULT_TIME_ZONE = TimeZone.getDefault();
+
     @Before
     public void initializePreferences() {
         Context application = RuntimeEnvironment.getApplication();
@@ -53,6 +56,7 @@ public class PatchSettingsTest {
 
     @After
     public void clearPreferences() {
+        TimeZone.setDefault(DEFAULT_TIME_ZONE);
         RuntimeEnvironment.getApplication()
             .getSharedPreferences(PatchSettings.PREFERENCES_NAME, Context.MODE_PRIVATE)
             .edit()
@@ -112,8 +116,10 @@ public class PatchSettingsTest {
 
         PatchSettings.resetToDefaults();
 
-        Assert.assertEquals(Set.of("Collect daily coins.result", "Collect daily coins.result_time",
-                "Collect daily coins.confirmed_time"), stored.getAll().keySet());
+        Assert.assertEquals(
+                Set.of("Collect daily coins.result", "Collect daily coins.result_time",
+                        "Collect daily coins.confirmed_time", "Collect daily coins.next_day_time"),
+                stored.getAll().keySet());
     }
 
     @Test
@@ -124,19 +130,27 @@ public class PatchSettingsTest {
         Assert.assertTrue(PatchSettings.isFeatureEnabled(true, AppliedPatches.SKIP_SPLASH_PROMOTIONS));
     }
 
-    private static long serverDay(String time) {
-        return PatchSettings.serverDay(Instant.parse(time).toEpochMilli());
+    private static long millis(String time) {
+        return Instant.parse(time).toEpochMilli();
     }
 
     @Test
-    public void serverDayStartsAtPacificMidnight() {
-        Assert.assertNotEquals(serverDay("2026-12-04T07:59:00Z"), serverDay("2026-12-04T08:01:00Z"));
-        Assert.assertNotEquals(serverDay("2026-07-04T06:59:00Z"), serverDay("2026-07-04T07:01:00Z"));
+    public void checkInFromTheEveningBeforeIsNotConfirmedAfterLocalMidnight() {
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Madrid"));
+
+        long nextDay = PatchSettings.earliestMidnightAfter(millis("2027-01-01T17:04:45.222Z"));
+
+        Assert.assertTrue(nextDay <= millis("2027-01-02T02:18:39Z"));
     }
 
     @Test
-    public void localMidnightElsewhereStartsNoServerDay() {
-        Assert.assertEquals(serverDay("2026-12-04T22:59:00Z"), serverDay("2026-12-04T23:01:00Z"));
+    public void pacificMidnightStartsANewDayAfterLocalMidnight() {
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Madrid"));
+
+        Assert.assertEquals(millis("2027-01-02T08:00:00Z"),
+                PatchSettings.earliestMidnightAfter(millis("2027-01-01T23:30:00Z")));
+        Assert.assertEquals(millis("2026-07-04T07:00:00Z"),
+                PatchSettings.earliestMidnightAfter(millis("2026-07-03T22:30:00Z")));
     }
 
     @Test

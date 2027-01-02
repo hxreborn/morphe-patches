@@ -63,14 +63,14 @@ internal fun ResourceXml.renameCloneStringResources(
 val cloneAppPatch: Patch = patch(
     name = "Clone app",
     description = "Changes the app package name to allow installing AliExpress multiple times. " +
-        "By default \".clone1\" is appended to the package name. " +
+        "By default \".hx\" is appended to the package name. " +
         "Each cloned install must use a unique package name.",
     default = false,
 ) {
     compatibleWith(AppCompatibilities.ALIEXPRESS)
     availability(requireStandardInstall)
 
-    val clone = cloneOptions(AppCompatibilities.ALIEXPRESS, "AliExpress")
+    val clone = cloneOptions(AppCompatibilities.ALIEXPRESS)
 
     val renames = mutableMapOf<String, String>()
 

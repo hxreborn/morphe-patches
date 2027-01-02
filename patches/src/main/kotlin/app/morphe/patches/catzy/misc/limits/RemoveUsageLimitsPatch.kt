@@ -7,20 +7,10 @@
  */
 package app.morphe.patches.catzy.misc.limits
 
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.PatchAvailability
-import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.catzy.catzyPatch
-import app.morphe.util.indexOfFirstInstructionOrThrow
-import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-
-private const val RECYCLE_SHOP_FRAGMENT_CLASS = "Lcom/nieruo/healthapp/ui/fragment/ShopRecycleFragment;"
-private const val DAY_OF_WEEK_CLASS = "Lj\$/time/DayOfWeek;"
 
 private val DAILY_USE_COUNTERS = listOf(
     "blind_box_furniture_count",
@@ -44,17 +34,10 @@ val removeUsageLimitsPatch = catzyPatch(
         dailyUseCounterFingerprint(property).method.returnEarly(0)
     }
 
-    val openingDayCheck = mutableClassDefBy(RECYCLE_SHOP_FRAGMENT_CLASS).methods.singleOrNull { method ->
-        method.implementation != null &&
-            method.instructions.any {
-                val reference = it.getReference<MethodReference>()
-                reference?.definingClass == DAY_OF_WEEK_CLASS && reference.name == "getValue"
-            }
-    } ?: throw PatchException("No opening day check in $RECYCLE_SHOP_FRAGMENT_CLASS")
-
-    openingDayCheck.removeInstruction(
-        openingDayCheck.indexOfFirstInstructionOrThrow { opcode == Opcode.IF_NE },
-    )
+    OpeningDayCheckFingerprint.match().let { match ->
+        val (_, closedDayBranch) = match.instructionMatches
+        match.method.removeInstruction(closedDayBranch.index)
+    }
 
     TravelDurationFingerprint.match().let { match ->
         val (travelReductionMinutes, premiumBranch, fullDuration) = match.instructionMatches

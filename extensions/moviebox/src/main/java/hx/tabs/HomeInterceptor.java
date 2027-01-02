@@ -70,19 +70,20 @@ public final class HomeInterceptor extends ChainInterceptor {
         Object request = request(chain);
         String path = path(request);
         if (path.contains(Endpoints.APP_TAB)) {
-            return withoutHiddenCategories(proceed(chain, request));
+            return withoutHiddenTabs(proceed(chain, request));
         }
         return Endpoints.isHomeRows(path) ? proceedWithRows(chain, request) : proceed(chain, request);
     }
 
-    private Object withoutHiddenCategories(Object response) throws ReflectiveOperationException {
+    private Object withoutHiddenTabs(Object response) throws ReflectiveOperationException {
         Object body = successfulBodyOrNull(response);
         if (body == null) {
             return response;
         }
         byte[] received = (byte[]) Reflect.call(body, "bytes");
         String text = new String(received, StandardCharsets.UTF_8);
-        String rewritten = HomeTabs.recordAndHide(text, this.catalog, HiddenHomeItems.categories(this.context));
+        String rewritten = HomeTabs.recordAndHide(text, this.catalog, HiddenHomeItems.categories(this.context),
+                HiddenHomeItems.bottomTabs(this.context));
         return this.bodies.replace(response, body,
                 rewritten.equals(text) ? received : rewritten.getBytes(StandardCharsets.UTF_8));
     }

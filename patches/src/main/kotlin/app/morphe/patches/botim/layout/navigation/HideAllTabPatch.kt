@@ -8,7 +8,7 @@
 package app.morphe.patches.botim.layout.navigation
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -18,6 +18,7 @@ import app.morphe.patches.botim.misc.settings.patchesSettingsPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.botimMainTabsExtensionPatch
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -48,10 +49,10 @@ val hideAllTabPatch: Patch = patch(
         )
 
         TabMapFingerprint.method.apply {
-            val returnInstruction = instructions.single { it.opcode == Opcode.RETURN_OBJECT }
-            val tabsRegister = (returnInstruction as OneRegisterInstruction).registerA
+            val returnIndex = findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).single()
+            val tabsRegister = getInstruction<OneRegisterInstruction>(returnIndex).registerA
             addInstructions(
-                returnInstruction.location.index,
+                returnIndex,
                 """
                     invoke-static { v$tabsRegister }, $EXTENSION_CLASS->withoutAllTab(Ljava/util/Map;)Ljava/util/Map;
                     move-result-object v$tabsRegister

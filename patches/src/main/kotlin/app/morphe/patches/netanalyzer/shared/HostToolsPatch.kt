@@ -10,10 +10,9 @@ package app.morphe.patches.netanalyzer.shared
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
-import app.morphe.util.findMutableMethodOf
+import app.morphe.util.getMutableMethod
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.util.MethodUtil
@@ -32,7 +31,7 @@ private const val METHOD_SEPARATOR = ","
 private const val REGISTRATION_SEPARATOR = ";"
 
 private fun recordStarts(start: MethodReference, recorder: String): String {
-    val method = mutableClassDefBy(start.definingClass).findMutableMethodOf(start)
+    val method = start.getMutableMethod()
     val stop = method.implementation!!.instructions.first { instruction ->
         instruction.opcode == Opcode.INVOKE_STATIC && instruction.getReference<MethodReference>()!!.let {
             it.definingClass == start.definingClass && it.parameterTypes.isEmpty() && it.returnType == "V"

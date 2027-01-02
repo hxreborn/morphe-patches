@@ -346,6 +346,7 @@ final class SearchResults {
     }
 
     private void openAt(RowLabels page, String title) {
+        page.notifyUsed();
         View opened = this.pages.capture(page.page());
         this.menu.openPage(opened);
         AfterLayout.run(opened, () -> {

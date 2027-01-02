@@ -210,7 +210,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 (shown, index) -> PatchSettings.setCheckoutCurrency(currencies.get(index)));
     }
 
-    private void showChoices(RestartSetting change, String title, String[] labels, int checked,
+    private AlertDialog showChoices(RestartSetting change, String title, String[] labels, int checked,
             DialogInterface.OnClickListener save) {
         AlertDialog selection = new AlertDialog.Builder(this.activity, this.style.dialogTheme()).setTitle(title)
             .setSingleChoiceItems(labels, checked, (shown, index) -> {
@@ -222,6 +222,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
             .setNegativeButton(MenuStrings.text(this.activity, "hx_menu_cancel", "Cancel"), null)
             .show();
         this.style.styleDialog(selection);
+        return selection;
     }
 
     private String checkoutCurrencyLabel(String currency) {
@@ -243,10 +244,7 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
                 this::showRewardChecksSelection);
         this.rows.showAsDefault(value, onReturn);
         if (!onReturn) {
-            this.rows.addRiskMark((LinearLayout) SettingsRows.lastRow(card),
-                    MenuStrings.text(this.activity, "hx_aliexpress_reward_checks_risk",
-                            "Checks for rewards by itself while the app is open. "
-                                    + "AliExpress may notice the regular requests, so a longer gap is safer"));
+            this.rows.addRiskMark((LinearLayout) SettingsRows.lastRow(card), rewardChecksRisk());
         }
     }
 
@@ -266,8 +264,17 @@ final class PatchesSettingsDialog extends PatchesSettingsDialogBase {
         for (int index = 0; index < labels.length; index++) {
             labels[index] = rewardChecksLabel(choices.get(index));
         }
-        showChoices(change, rewardChecksTitle(), labels, choices.indexOf(PatchSettings.rewardCheckMinutes()),
+        AlertDialog selection = showChoices(change, rewardChecksTitle(), labels,
+                choices.indexOf(PatchSettings.rewardCheckMinutes()),
                 (shown, index) -> PatchSettings.setRewardCheckMinutes(choices.get(index)));
+        this.rows.addRiskMarks(selection.getListView(), choices.indexOf(PatchSettings.CHECK_ON_RETURN) + 1,
+                rewardChecksRisk());
+    }
+
+    private String rewardChecksRisk() {
+        return MenuStrings.text(this.activity, "hx_aliexpress_reward_checks_risk",
+                "Checks for rewards by itself while the app is open. "
+                        + "AliExpress may notice the regular requests, so a longer gap is safer");
     }
 
     private String rewardChecksTitle() {

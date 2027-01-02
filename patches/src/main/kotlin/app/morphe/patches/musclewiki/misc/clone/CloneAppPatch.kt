@@ -27,7 +27,7 @@ val cloneAppPatch: Patch = patch(
     compatibleWith(AppCompatibilities.MUSCLEWIKI)
     availability(requireStandardInstall)
 
-    val clone = cloneOptions(AppCompatibilities.MUSCLEWIKI, "MuscleWiki")
+    val clone = cloneOptions(AppCompatibilities.MUSCLEWIKI)
 
     execute {
         document("AndroidManifest.xml").use { it.renameCloneManifest(clone, APP_LABELS) }

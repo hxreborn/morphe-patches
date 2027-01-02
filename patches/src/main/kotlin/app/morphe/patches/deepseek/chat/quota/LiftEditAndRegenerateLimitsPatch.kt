@@ -11,6 +11,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -93,7 +94,7 @@ private fun MutableMethod.hookQuotaReads(
     versionCount: MethodReference,
     hooks: Map<FieldReference, String>,
 ): List<String> =
-    findInstructionIndicesReversedOrThrow { getReference<MethodReference>() == versionCount }.map { countIndex ->
+    findInstructionIndicesReversedOrThrow(methodCall(versionCount)).map { countIndex ->
         val quotaIndex = indexOfFirstInstructionOrThrow(countIndex) {
             opcode == Opcode.IGET_OBJECT && getReference<FieldReference>() in hooks
         }

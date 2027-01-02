@@ -8,6 +8,8 @@
 package app.morphe.patches.shared.misc.manifest
 
 import app.morphe.util.asSequence
+import app.morphe.util.childElementsSequence
+import app.morphe.util.removeFromParent
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
@@ -25,7 +27,7 @@ internal fun Document.addPrivateActivity(name: String, theme: String? = null, ex
 
 internal fun Document.disableApplicationComponents(names: Set<String>) {
     val application = getElementsByTagName("application").item(0) as Element
-    application.childNodes.asSequence().filterIsInstance<Element>()
+    application.childElementsSequence()
         .filter { it.tagName in componentTags && it.getAttribute("android:name") in names }
         .forEach { it.setAttribute("android:enabled", "false") }
 }
@@ -34,12 +36,12 @@ internal fun Document.removeMetaData(names: Set<String>) {
     getElementsByTagName("meta-data").asSequence().filterIsInstance<Element>()
         .filter { it.getAttribute("android:name") in names }
         .toList()
-        .forEach { it.parentNode.removeChild(it) }
+        .forEach { it.removeFromParent() }
 }
 
 internal fun Document.removeUsesPermissions(names: Set<String>) {
-    documentElement.childNodes.asSequence().filterIsInstance<Element>()
+    documentElement.childElementsSequence()
         .filter { it.tagName in permissionTags && it.getAttribute("android:name") in names }
         .toList()
-        .forEach { it.parentNode.removeChild(it) }
+        .forEach { it.removeFromParent() }
 }

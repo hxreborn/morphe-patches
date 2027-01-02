@@ -10,13 +10,13 @@ package app.morphe.patches.protonvpn.misc.country
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.protonvpn.misc.anchors.findPropertyField
@@ -39,7 +39,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val STRING = "Ljava/lang/String;"
 private const val OBJECT = "Ljava/lang/Object;"
@@ -140,7 +139,7 @@ private fun hookServerListVersion() {
     ServerListVersionFingerprint.match().run {
         val (_, assignment, update) = instructionMatches
         val register = assignment.getInstruction<TwoRegisterInstruction>().registerA
-        val updateMethod = update.getInstruction<ReferenceInstruction>().reference as MethodReference
+        val updateMethod = update.methodReference
         val versionType = updateMethod.definingClass
         method.addInstructions(
             assignment.index + 1,
@@ -207,7 +206,7 @@ private fun hideVpnCountryOnPhone() {
         val (_, shouldDraw, skipIfUnchanged) = instructionMatches
         val endGroup = instructionMatches.last()
         val register = shouldDraw.getInstruction<OneRegisterInstruction>().registerA
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             skipIfUnchanged.index + 1,
             """
                 invoke-static { }, $VPN_COUNTRY_CLASS->isHidden()Z
@@ -242,10 +241,10 @@ private fun drawHiddenMap() {
     }
     mapDrawFingerprint().match().run {
         val (renderData, _, bitmap, _, pin) = instructionMatches
-        val renderDataField = renderData.getInstruction<ReferenceInstruction>().reference as FieldReference
+        val renderDataField = renderData.fieldReference
         val pinType = pin.getInstruction<ReferenceInstruction>().reference.toString()
         val register = bitmap.getInstruction<TwoRegisterInstruction>().registerA
-        method.addInstructionsWithLabels(
+        method.addInstructions(
             bitmap.index,
             """
                 invoke-static/range { p0 .. p1 }, $HIDDEN_MAP_CLASS->draw(Landroid/view/View;Landroid/graphics/Canvas;)Z
@@ -347,6 +346,6 @@ private fun MutableMethod.filterParameters(type: String, filter: String, firstIn
 private fun MutableMethod.assignedFields(): List<FieldReference?> {
     val fields = implementation!!.instructions
         .filter { it.opcode.name.startsWith("iput") }
-        .associate { (it as TwoRegisterInstruction).registerA to (it as ReferenceInstruction).reference as FieldReference }
+        .associate { (it as TwoRegisterInstruction).registerA to it.getReference<FieldReference>()!! }
     return parameterTypes.indices.map { fields[parameterRegisterNumber(it)] }
 }

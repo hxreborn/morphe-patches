@@ -58,8 +58,10 @@ public final class CdnFile {
 
     private final ConnectionLimit limit;
 
+    private final PlayedBlocks playedBlocks;
+
     private CdnFile(String url, CdnCookies cookies, String referer, long start, byte[] firstChunk, long length,
-            int readChunkBytes, int parallelReads, ConnectionLimit limit) {
+            int readChunkBytes, int parallelReads, ConnectionLimit limit, PlayedBlocks playedBlocks) {
         this.url = url;
         this.cookies = cookies;
         this.referer = referer;
@@ -69,19 +71,26 @@ public final class CdnFile {
         this.readChunkBytes = readChunkBytes;
         this.parallelReads = parallelReads;
         this.limit = limit;
+        this.playedBlocks = playedBlocks;
     }
 
     public static CdnFile open(String url, long start, CdnCookies cookies, String referer) throws IOException {
-        return open(url, start, cookies, referer, DashFile.PACED_READ_CHUNK_BYTES, DashFile.PACED_PARALLEL_READS, null);
+        return open(url, start, cookies, referer, DashFile.PACED_READ_CHUNK_BYTES, DashFile.PACED_PARALLEL_READS, null,
+                null);
     }
 
     public static CdnFile openMp4File(String url, long start, CdnCookies cookies, String referer, ConnectionLimit limit)
             throws IOException {
-        return open(url, start, cookies, referer, MP4_READ_CHUNK_BYTES, MP4_PARALLEL_READS, limit);
+        return open(url, start, cookies, referer, MP4_READ_CHUNK_BYTES, MP4_PARALLEL_READS, limit, null);
+    }
+
+    public static CdnFile openPlayedMp4File(String url, long start, CdnCookies cookies, String referer,
+            PlayedBlocks playedBlocks) throws IOException {
+        return open(url, start, cookies, referer, MP4_READ_CHUNK_BYTES, MP4_PARALLEL_READS, null, playedBlocks);
     }
 
     private static CdnFile open(String url, long start, CdnCookies cookies, String referer, int readChunkBytes,
-            int parallelReads, ConnectionLimit limit) throws IOException {
+            int parallelReads, ConnectionLimit limit, PlayedBlocks playedBlocks) throws IOException {
         long end = start + DashFile.PACED_READ_CHUNK_BYTES - 1;
         return CdnClient.withRetries(() -> {
             HttpURLConnection connection = CdnClient.connect(url, "bytes=" + start + "-" + end, cookies, referer, null,
@@ -91,7 +100,7 @@ public final class CdnFile {
                 byte[] firstChunk = new byte[(int) (Math.min(end, length - 1) - start + 1)];
                 DashFile.readFully(in, firstChunk, url);
                 return new CdnFile(url, cookies, referer, start, firstChunk, length, readChunkBytes, parallelReads,
-                        limit);
+                        limit, playedBlocks);
             }
         });
     }
@@ -101,6 +110,10 @@ public final class CdnFile {
         out.write(this.firstChunk, 0, firstCount);
         out.flush();
         long next = this.start + firstCount;
+        if (this.playedBlocks != null) {
+            copyPlayedBlocks(out, next, end);
+            return;
+        }
         int connections = (this.limit != null) ? this.limit.current() : this.parallelReads;
         if (connections > this.parallelReads) {
             next = copy(out, next, end, connections);
@@ -157,6 +170,30 @@ public final class CdnFile {
             }
         }
         return written;
+    }
+
+    private void copyPlayedBlocks(OutputStream out, long from, long end) throws IOException {
+        long lastBlock = end / PlayedBlocks.BLOCK_BYTES;
+        for (long next = from; next <= end;) {
+            long index = next / PlayedBlocks.BLOCK_BYTES;
+            Future<byte[]> current = playedBlock(index);
+            for (long ahead = index + 1; ahead <= Math.min(lastBlock, index + this.parallelReads - 1); ahead++) {
+                playedBlock(ahead);
+            }
+            byte[] block = Tasks.await(current);
+            int offset = (int) (next % PlayedBlocks.BLOCK_BYTES);
+            int count = (int) Math.min(block.length - offset, end - next + 1);
+            out.write(block, offset, count);
+            out.flush();
+            next += count;
+        }
+    }
+
+    private Future<byte[]> playedBlock(long index) {
+        long first = index * PlayedBlocks.BLOCK_BYTES;
+        long last = Math.min(this.length, first + PlayedBlocks.BLOCK_BYTES) - 1;
+        return this.playedBlocks.read(this.url + "#" + index,
+                () -> CdnClient.withRetries(() -> read(first, last, new ReadGroup())));
     }
 
     private byte[] read(long from, long to, ReadGroup reads) throws IOException {

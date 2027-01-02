@@ -12,7 +12,6 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
@@ -28,8 +27,6 @@ import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val DEAL_FILTER = "Lapp/hxreborn/extension/pepper/filter/DealFilter;"
 private const val FILTER_DEALS_PAGE = "Lapp/hxreborn/extension/pepper/filter/FilterDealsPage;"
@@ -111,13 +108,13 @@ val filterDealsPatch: Patch = patch(
 private fun hideThreadRows() {
     val threadModelConstructor = ThreadModelConstructorFingerprint
     val threadModel = threadModelConstructor.classDef.type
-    val threadId = threadModelConstructor.instructionMatches.first().instruction.getReference<FieldReference>()!!
+    val threadId = threadModelConstructor.instructionMatches.first().fieldReference
     val rowModelGetter = ThreadRowModelGetterFingerprint(threadModel).method
     val rowClass = rowModelGetter.definingClass
     val rowInterface = mutableClassDefBy(rowClass).interfaces.single()
     val bind = ListAdapterBindFingerprint(rowInterface)
-    val listReady = bind.instructionMatches[0].instruction.getReference<FieldReference>()!!
-    val rowGetter = bind.instructionMatches[1].instruction.getReference<MethodReference>()!!
+    val listReady = bind.instructionMatches[0].fieldReference
+    val rowGetter = bind.instructionMatches[1].methodReference
     bind.method.addInstructions(
         0,
         """

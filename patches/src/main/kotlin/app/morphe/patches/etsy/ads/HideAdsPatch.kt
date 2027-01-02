@@ -9,15 +9,14 @@ package app.morphe.patches.etsy.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.etsyHideAdsExtensionPatch
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val BOX_DATA_CLASS =
     "Lcom/etsy/android/ui/search/component/model/BoxApiModel\$Data;"
@@ -32,13 +31,9 @@ val hideAdsPatch = patch(
     compatibleWith(AppCompatibilities.ETSY)
     execute {
         SearchGridBoxFingerprint.method.apply {
-            val index = indexOfFirstInstructionOrThrow {
-                opcode == Opcode.IGET_OBJECT &&
-                    getReference<FieldReference>()?.let { field ->
-                        field.definingClass == BOX_DATA_CLASS &&
-                            field.type == "Ljava/util/List;"
-                    } == true
-            }
+            val index = indexOfFirstInstructionOrThrow(
+                fieldAccess(definingClass = BOX_DATA_CLASS, type = "Ljava/util/List;", opcode = Opcode.IGET_OBJECT),
+            )
             val register = getInstruction<TwoRegisterInstruction>(index).registerA
 
             addInstructions(

@@ -1,6 +1,7 @@
 app/hxreborn/extension/bereal/camera/CameraScreenState
 app/hxreborn/extension/bereal/settings/BeRealSection
 app/hxreborn/extension/bereal/settings/BeRealSwitch
+app/hxreborn/extension/bereal/clone/CloneApp
 app/hxreborn/extension/bereal/settings/ColumnLayout
 app/hxreborn/extension/bereal/settings/ConfirmDialog
 app/hxreborn/extension/bereal/location/Coordinates

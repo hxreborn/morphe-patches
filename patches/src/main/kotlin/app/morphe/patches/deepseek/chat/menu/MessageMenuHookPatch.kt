@@ -9,6 +9,7 @@ package app.morphe.patches.deepseek.chat.menu
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
@@ -29,7 +30,6 @@ import app.morphe.patches.shared.misc.smali.parameterRegister
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -125,9 +125,7 @@ internal fun resourceIconSmali(method: MutableMethod, constructorCall: Int): Str
 
 private fun iconStub(stub: String, action: Fingerprint, row: HostRow) {
     val method = action.method
-    val constructorCall = method.indexOfFirstInstructionOrThrow {
-        opcode == Opcode.INVOKE_DIRECT_RANGE && getReference<MethodReference>() == row.constructor
-    }
+    val constructorCall = method.indexOfFirstInstructionOrThrow(methodCall(row.constructor))
     mutableClassDefBy(MESSAGE_MENU_CLASS).replaceStub(
         stub,
         ICON_STUB_REGISTERS,

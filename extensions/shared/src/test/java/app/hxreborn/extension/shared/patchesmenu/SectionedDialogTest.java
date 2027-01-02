@@ -81,7 +81,7 @@ public class SectionedDialogTest {
     }
 
     @Test
-    public void updateMarksItsSettingAndSectionUntilTheSectionIsOpened() {
+    public void updateMarksItsSettingAndSectionUntilTheSettingIsUsed() {
         // given
         TestSectionedDialog menu = show(MANY_ROWS);
         menu.chatSwitches.add(new TestSwitch("Added option", true));
@@ -99,26 +99,31 @@ public class SectionedDialogTest {
         idle();
         Assertions.assertThat(isMarked(menu, "Added option")).isTrue();
         back(menu);
-        Assertions.assertThat(isMarked(menu, "Chats")).isFalse();
+        Assertions.assertThat(isMarked(menu, "Chats")).isTrue();
+        menu = reopened(menu);
         click(menu, "Chats");
+        click(menu, "Added option");
         Assertions.assertThat(isMarked(menu, "Added option")).isFalse();
+        back(menu);
+        Assertions.assertThat(isMarked(menu, "Chats")).isFalse();
+        menu = reopened(menu);
+        Assertions.assertThat(isMarked(menu, "Chats")).isFalse();
     }
 
     @Test
-    public void singleRowOnTheFirstListIsMarkedUntilTheNextOpening() {
+    public void singleRowOnTheFirstListIsMarkedUntilItIsUsed() {
         // given
         TestSectionedDialog menu = show(MANY_ROWS);
         menu.singleRowSection = true;
 
         // when
-        TestSectionedDialog updated = updated(menu);
+        TestSectionedDialog updated = reopened(updated(menu));
         boolean marked = isMarked(updated, "Lone option");
-        updated.refresh();
-        idle();
+        click(updated, "Lone option");
 
         // then
         Assertions.assertThat(marked).isTrue();
-        Assertions.assertThat(isMarked(updated, "Lone option")).isTrue();
+        Assertions.assertThat(isMarked(updated, "Lone option")).isFalse();
         Assertions.assertThat(isMarked(reopened(updated), "Lone option")).isFalse();
     }
 
@@ -170,13 +175,14 @@ public class SectionedDialogTest {
     }
 
     @Test
-    public void searchMarksOnlySettingsOfUnopenedSections() {
+    public void searchMarksOnlyUnusedSettings() {
         // given
         TestSectionedDialog menu = show(MANY_ROWS);
         menu.singleRowSection = true;
         menu.chatSwitches.add(new TestSwitch("Added option", true));
         menu = updated(menu);
         click(menu, "Chats");
+        click(menu, "Added option");
         back(menu);
 
         // when

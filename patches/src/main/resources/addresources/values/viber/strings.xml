@@ -45,6 +45,7 @@
   <string name="hx_patch_name_keep_deleted_messages">Keep deleted messages</string>
   <string name="hx_patch_name_keep_edit_history">Keep edit history</string>
   <string name="hx_patch_name_chat_backup_to_file">Chat backup to file</string>
+  <string name="hx_patch_name_export_contact_photos">Export contact photos</string>
   <string name="hx_patch_name_send_any_file_type">Send any file type</string>
   <string name="hx_patch_name_clone_app">Clone app</string>
   <string name="hx_patch_name_link_as_secondary_device">Link as secondary device</string>
@@ -87,6 +88,7 @@
   <string name="hx_patch_description_keep_deleted_messages">Keeps incoming messages the sender deleted for everyone and marks them as deleted. Wins over Remove deleted message notices for those messages.</string>
   <string name="hx_patch_description_keep_edit_history">Keeps earlier versions of messages that you or other people edit and adds Edit history to the message menu. Saves the versions on this device, outside Viber backups.</string>
   <string name="hx_patch_description_chat_backup_to_file">Adds a Chat backups screen to the patches menu. Back up chats saves messages to a file you choose and Restore chats reads them back, without Google Drive. Scheduled backups save to a folder on a timer while Viber is open.</string>
+  <string name="hx_patch_description_export_contact_photos">Saves your contacts\' Viber photos to a folder you choose, named by phone number.</string>
   <string name="hx_patch_description_send_any_file_type">Lets you pick and send files of any type, such as APK files, from the Send file browser and from other apps.</string>
   <string name="hx_patch_description_clone_app">Installs Viber as a separate app with its own data. The copy starts as a linked device when Link as secondary device is included. Also applies Spoof signature.</string>
   <string name="hx_patch_description_link_as_secondary_device">Starts a Clone app copy as a device linked to your main Viber phone. Viber hides Add contact and Hide chat on linked devices.</string>
@@ -123,6 +125,10 @@
   <string name="hx_viber_chat_backup_unavailable">Open Chats, then try again</string>
   <string name="hx_viber_chat_restore_started">Restoring chats</string>
   <string name="hx_viber_chat_restore_failed">Could not read the backup file</string>
+  <string name="hx_viber_contact_photos_started">Saving contact photos</string>
+  <string name="hx_viber_contact_photos_saved">Contact photos saved: %1$d of %2$d</string>
+  <string name="hx_viber_contact_photos_none">No contact has a Viber photo</string>
+  <string name="hx_viber_contact_photos_failed">Could not save the contact photos</string>
   <string name="hx_viber_auto_backup_folder_title">Folder</string>
   <string name="hx_viber_auto_backup_interval_title">Interval</string>
   <string name="hx_viber_auto_backup_interval_summary">Saves chats this often while Viber is open</string>

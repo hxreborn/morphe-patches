@@ -19,6 +19,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -37,7 +38,6 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
@@ -440,7 +440,7 @@ val customThemesPatch: Patch = patch(
         val selection = ThemeSelectionFingerprint.match()
         val (_, _, _, _, unitRead) = selection.instructionMatches
         val selectTheme = selection.method.apply {
-            val unitType = (getInstruction<ReferenceInstruction>(unitRead.index).reference as? FieldReference)?.type
+            val unitType = unitRead.instruction.getReference<FieldReference>()?.type
             if (unitType != returnType) throw PatchException("Theme selection returns $returnType, not $unitType")
             accessFlags = accessFlags and AccessFlags.PRIVATE.value.inv() or AccessFlags.PUBLIC.value
             addInstructions(
@@ -767,7 +767,7 @@ private fun tokenGettersInConstructorOrder(): List<Method> {
                 parameterByRegister[move.registerA] = parameterByRegister.getValue(move.registerB)
             }
             Opcode.IPUT_WIDE -> {
-                val field = ((instruction as ReferenceInstruction).reference as FieldReference).name
+                val field = instruction.getReference<FieldReference>()!!.name
                 parameterByField[field] = parameterByRegister.getValue((instruction as TwoRegisterInstruction).registerA)
             }
             else -> Unit
@@ -778,7 +778,7 @@ private fun tokenGettersInConstructorOrder(): List<Method> {
         .associateBy { getter ->
             val field = getter.implementation!!.instructions
                 .singleOrNull { it.opcode == Opcode.IGET_WIDE }
-                ?.let { ((it as ReferenceInstruction).reference as FieldReference).name }
+                ?.let { it.getReference<FieldReference>()!!.name }
             parameterByField[field] ?: throw PatchException("${getter.name} reads no constructor field")
         }
     if (getters.keys != (0 until TOKEN_COUNT).toSet()) {

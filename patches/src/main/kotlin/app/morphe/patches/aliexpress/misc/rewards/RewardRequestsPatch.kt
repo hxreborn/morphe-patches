@@ -24,6 +24,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val REWARD_REQUESTS_CLASS = "Lapp/hxreborn/extension/aliexpress/rewards/RewardRequests;"
 private const val LAUNCH_REWARDS_CLASS = "Lapp/hxreborn/extension/aliexpress/rewards/LaunchRewards;"
+private const val MTOP_RESPONSE_CLASS = "Lmtopsdk/mtop/domain/MtopResponse;"
 private const val STRING = "Ljava/lang/String;"
 private const val NEED_LOGIN_EXCEPTION_CLASS = "Lcom/aliexpress/common/apibase/exception/AeNeedLoginException;"
 private const val RESULT_EXCEPTION_CLASS = "Lcom/aliexpress/common/apibase/exception/AeResultException;"
@@ -94,8 +95,14 @@ internal val rewardRequestsPatch = patch {
         val extraHeadersField = fieldWrites.singleInBridge("extra headers field") {
             it.definingClass == sceneType && it.type == headersType
         }
-        if (classDefBy(NET_SCENE_CLASS).methods.none { it.name == "request" && it.parameterTypes.isEmpty() }) {
-            throw PatchException("$NET_SCENE_CLASS has no request() method")
+        listOf(
+            NET_SCENE_CLASS to "request",
+            NET_SCENE_CLASS to "getMtopResponse",
+            MTOP_RESPONSE_CLASS to "getRetCode",
+        ).forEach { (className, name) ->
+            if (classDefBy(className).methods.none { it.name == name && it.parameterTypes.isEmpty() }) {
+                throw PatchException("$className has no $name() method")
+            }
         }
         val (_, languageAndCountry, _, currency) = CommonRequestParametersFingerprint.instructionMatches.map {
             it.instruction.getReference<MethodReference>()
@@ -123,13 +130,21 @@ internal val rewardRequestsPatch = patch {
                     iput-object v1, v0, ${descriptor(extraHeadersField)}
                     :request_start
                     invoke-virtual { v0 }, $NET_SCENE_CLASS->request()Ljava/lang/Object;
-                    move-result-object v0
+                    move-result-object v1
                     :request_end
                     .catch Ljava/lang/Exception; {:request_start .. :request_end} :request_failed
-                    return-object v0
+                    goto :read_return_code
                     :request_failed
-                    move-exception v0
-                    return-object v0
+                    move-exception v1
+                    :read_return_code
+                    invoke-virtual { v0 }, $NET_SCENE_CLASS->getMtopResponse()$MTOP_RESPONSE_CLASS
+                    move-result-object v0
+                    if-eqz v0, :finished
+                    invoke-virtual { v0 }, $MTOP_RESPONSE_CLASS->getRetCode()$STRING
+                    move-result-object v0
+                    invoke-static { v0 }, $REWARD_REQUESTS_CLASS->stopWhenSessionRefused($STRING)V
+                    :finished
+                    return-object v1
                 """.trimIndent(),
             )
             classDefBy(NEED_LOGIN_EXCEPTION_CLASS)

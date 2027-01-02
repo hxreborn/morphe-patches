@@ -31,20 +31,21 @@ import java.util.Set;
 import android.annotation.TargetApi;
 import android.content.ContentResolver;
 import android.content.ContentValues;
+import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Environment;
+import android.provider.DocumentsContract;
 import android.provider.MediaStore;
 
 @TargetApi(Build.VERSION_CODES.Q)
 final class MovieExport {
 
-    static final String SUBFOLDER = "MovieBox";
+    private static final String RELATIVE_PATH = DownloadFolder.DEFAULT + "/";
 
-    static final String FOLDER = Environment.DIRECTORY_MOVIES + "/" + SUBFOLDER;
+    private static final String UNFINISHED_SUFFIX = ".part";
 
-    private static final String RELATIVE_PATH = FOLDER + "/";
+    private static final String UNFINISHED_MIME_TYPE = "application/octet-stream";
 
     private static final int CHUNK_BYTES = 1 << 20;
 
@@ -52,20 +53,33 @@ final class MovieExport {
 
     private final ContentResolver resolver;
 
-    MovieExport(ContentResolver resolver) {
-        this.resolver = resolver;
+    private final Uri chosenTree;
+
+    MovieExport(Context context) {
+        this.resolver = context.getContentResolver();
+        this.chosenTree = DownloadFolder.chosenTree(context);
     }
 
     static boolean isAvailable() {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
     }
 
+    String folderLabel() {
+        return DownloadFolder.label(this.chosenTree);
+    }
+
     Set<String> savedNames() {
+        if (this.chosenTree != null) {
+            return namesIn(DocumentsContract.buildChildDocumentsUriUsingTree(this.chosenTree,
+                    DocumentsContract.getTreeDocumentId(this.chosenTree)), null, null);
+        }
+        return namesIn(collection(), MediaStore.MediaColumns.RELATIVE_PATH + "=?", new String[] { RELATIVE_PATH });
+    }
+
+    private Set<String> namesIn(Uri files, String selection, String[] arguments) {
         Set<String> names = new HashSet<>();
         String[] projection = { MediaStore.MediaColumns.DISPLAY_NAME };
-        String selection = MediaStore.MediaColumns.RELATIVE_PATH + "=?";
-        try (Cursor cursor = this.resolver.query(collection(), projection, selection, new String[] { RELATIVE_PATH },
-                null)) {
+        try (Cursor cursor = this.resolver.query(files, projection, selection, arguments, null)) {
             while (cursor != null && cursor.moveToNext()) {
                 names.add(cursor.getString(0));
             }
@@ -74,6 +88,31 @@ final class MovieExport {
     }
 
     void save(DownloadRow row, DownloadCipher cipher, ExportProgress progress)
+            throws IOException, GeneralSecurityException {
+        if (this.chosenTree != null) {
+            saveToChosenFolder(row, cipher, progress);
+        } else {
+            saveToMovies(row, cipher, progress);
+        }
+    }
+
+    private void saveToChosenFolder(DownloadRow row, DownloadCipher cipher, ExportProgress progress)
+            throws IOException, GeneralSecurityException {
+        Uri video = DocumentsContract.createDocument(this.resolver, DownloadFolder.folderDocument(this.chosenTree),
+                UNFINISHED_MIME_TYPE, row.fileName() + UNFINISHED_SUFFIX);
+        if (video == null) {
+            throw new IOException("Folder returned no document for " + row.fileName());
+        }
+        try {
+            copy(row, cipher, video, progress);
+            DocumentsContract.renameDocument(this.resolver, video, row.fileName());
+        } catch (IOException | GeneralSecurityException | RuntimeException ex) {
+            DocumentsContract.deleteDocument(this.resolver, video);
+            throw ex;
+        }
+    }
+
+    private void saveToMovies(DownloadRow row, DownloadCipher cipher, ExportProgress progress)
             throws IOException, GeneralSecurityException {
         ContentValues values = new ContentValues();
         values.put(MediaStore.MediaColumns.DISPLAY_NAME, row.fileName());
@@ -100,7 +139,7 @@ final class MovieExport {
         try (InputStream in = new FileInputStream(row.path());
                 OutputStream out = this.resolver.openOutputStream(video)) {
             if (out == null) {
-                throw new IOException("MediaStore returned no output stream for " + video);
+                throw new IOException("No output stream for " + video);
             }
             byte[] buffer = new byte[CHUNK_BYTES];
             long copied = 0;

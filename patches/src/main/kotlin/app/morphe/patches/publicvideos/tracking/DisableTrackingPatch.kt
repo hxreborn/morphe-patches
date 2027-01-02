@@ -11,6 +11,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.shared.misc.analytics.AppsFlyerInitFingerprint
+import app.morphe.patches.shared.misc.analytics.AppsFlyerStartFingerprint
 import app.morphe.patches.shared.misc.analytics.disableAnalyticsCollectionPatch
 
 @Suppress("unused")

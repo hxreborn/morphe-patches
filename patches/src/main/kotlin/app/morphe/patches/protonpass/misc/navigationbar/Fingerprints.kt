@@ -31,7 +31,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -111,7 +110,7 @@ internal fun bottomBarSelections(): Map<String, FieldReference> {
     match.method.instructions.forEach { instruction ->
         when (instruction.opcode) {
             Opcode.CONST_STRING, Opcode.CONST_STRING_JUMBO -> strings[(instruction as OneRegisterInstruction).registerA] =
-                ((instruction as ReferenceInstruction).reference as StringReference).string
+                instruction.getReference<StringReference>()!!.string
             Opcode.INVOKE_DIRECT -> {
                 val constructor = instruction.getReference<MethodReference>()
                 if (constructor?.name == "<init>" && constructor.definingClass in setOf(type, "Ljava/lang/Enum;")) {
@@ -278,7 +277,7 @@ internal object PaddingValuesImplFingerprint : Fingerprint(
 private const val BOOLEAN_STATE_WRITES = 2
 
 internal fun isBooleanValueOf(instruction: Instruction): Boolean {
-    val call = (instruction as? ReferenceInstruction)?.reference as? MethodReference ?: return false
+    val call = instruction.getReference<MethodReference>() ?: return false
     return call.definingClass == "Ljava/lang/Boolean;" && call.name == "valueOf" &&
         call.parameterTypes.map(CharSequence::toString) == listOf("Z")
 }

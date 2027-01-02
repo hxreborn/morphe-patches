@@ -53,13 +53,7 @@ val cloneAppPatch: Patch = patch(
     compatibleWith(AppCompatibilities.VIBER)
     availability(requireStandardInstall)
 
-    val clone = cloneOptions(
-        AppCompatibilities.VIBER,
-        "Viber",
-        cloneNameOf = { "com.viber.voi$it" },
-        fitOriginalLength = true,
-        labelSuffixOf = { it.takeLastWhile(Char::isDigit).ifEmpty { it } },
-    )
+    val clone = cloneOptions(AppCompatibilities.VIBER, fitOriginalLength = true)
 
     val renames = mutableMapOf<String, String>()
 

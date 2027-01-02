@@ -18,6 +18,7 @@ import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.resource.PublicXmlManager
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
+import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.pepperNavigationBarExtensionPatch
 import app.morphe.patches.shared.misc.extension.sharedGlassNavigationExtensionPatch
@@ -41,7 +42,6 @@ import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 
@@ -145,7 +145,7 @@ val floatingNavigationBarPatch: Patch = patch(
                 resourceId(ResourceType.ID, "bottom_navigation_view"),
             )
             val insetsIndex = indexOfFirstInstructionOrThrow(navigationIndex) {
-                val reference = (this as? ReferenceInstruction)?.reference as? MethodReference
+                val reference = getReference<MethodReference>()
                 opcode == Opcode.INVOKE_STATIC && reference?.returnType == "V" &&
                     reference.parameterTypes.size == 2 && reference.parameterTypes.first().toString() == VIEW
             }

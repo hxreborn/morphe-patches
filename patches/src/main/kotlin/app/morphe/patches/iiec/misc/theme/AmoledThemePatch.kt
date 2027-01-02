@@ -23,6 +23,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.util.adoptChild
+import app.morphe.util.asSequence
 import app.morphe.util.childElementsSequence
 import app.morphe.util.findElementByAttributeValueOrThrow
 import app.morphe.util.getNode
@@ -80,21 +81,14 @@ private val CHROME_LAYOUT_FILES = listOf(
 )
 
 private fun replaceHardcodedPrimaryBackgrounds(document: Document, path: String) {
-    val elements = document.getElementsByTagName("*")
-    var replaced = 0
+    val elements = document.getElementsByTagName("*").asSequence().filterIsInstance<Element>()
+        .filter { it.getAttribute("android:background") == HARDCODED_PRIMARY_BACKGROUND }
+        .toList()
 
-    for (index in 0 until elements.length) {
-        val element = elements.item(index) as Element
-
-        if (element.getAttribute("android:background") == HARDCODED_PRIMARY_BACKGROUND) {
-            element.setAttribute("android:background", THEME_PRIMARY_BACKGROUND)
-            replaced++
-        }
-    }
-
-    if (replaced == 0) {
+    if (elements.isEmpty()) {
         throw PatchException("No $HARDCODED_PRIMARY_BACKGROUND background in $path")
     }
+    elements.forEach { it.setAttribute("android:background", THEME_PRIMARY_BACKGROUND) }
 }
 
 private fun cloneArrayWithExtraItem(document: Document, sourceName: String, newName: String, extraItem: String) {

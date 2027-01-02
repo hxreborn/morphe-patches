@@ -10,7 +10,6 @@ package app.morphe.patches.internetspeedmeter.premium
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -33,6 +32,7 @@ import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.util.adoptChild
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.getNode
 import app.morphe.util.insertFirst
 import com.android.tools.smali.dexlib2.Opcode
@@ -210,9 +210,8 @@ val unlockPremiumPatch = patch(
         }
 
         SettingsRowViewFingerprint.method.apply {
-            instructions.filter { it.opcode == Opcode.RETURN_OBJECT }.reversed().forEach { returnInstruction ->
-                val returnIndex = returnInstruction.location.index
-                val rowRegister = (returnInstruction as OneRegisterInstruction).registerA
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { returnIndex ->
+                val rowRegister = getInstruction<OneRegisterInstruction>(returnIndex).registerA
                 replaceInstruction(
                     returnIndex,
                     "invoke-static { v$rowRegister }, $SETTINGS_CLASS_DESCRIPTOR->bindRow(Landroid/view/View;)V",

@@ -17,6 +17,11 @@
   <string name="hx_moviebox_hide_home_categories_description">At the top of Home</string>
   <string name="hx_moviebox_hide_home_rows">Hide Home rows</string>
   <string name="hx_moviebox_hide_home_rows_description">Inside each category</string>
+  <string name="hx_moviebox_hide_bottom_tabs">Hide navigation buttons</string>
+  <string name="hx_moviebox_hide_bottom_tabs_description">In the bottom bar</string>
+  <string name="hx_moviebox_download_folder">Download folder</string>
+  <string name="hx_moviebox_download_folder_description">For Save to phone</string>
+  <string name="hx_moviebox_download_folder_other">Other folder</string>
   <string name="hx_moviebox_none_hidden">None</string>
   <string name="hx_moviebox_hidden_count">%1$d hidden</string>
   <string name="hx_moviebox_one_category_stays">Home always keeps one category</string>

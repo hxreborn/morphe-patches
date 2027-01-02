@@ -33,6 +33,7 @@ import hx.dash.CdnFile;
 import hx.dash.CdnRelay;
 import hx.dash.ConnectionLimit;
 import hx.dash.DashFile;
+import hx.dash.PlayedBlocks;
 import hx.downloads.DownloadConnections;
 import hx.downloads.FasterDownloads;
 import hx.gateway.PlayInfoLookup;
@@ -69,6 +70,8 @@ public final class MovieBoxSource implements DashFileSource {
     private final TvFiles tvFiles;
 
     private final ConnectionLimit downloadLimit = new ConnectionLimit(DownloadConnections::read);
+
+    private final PlayedBlocks playedBlocks = new PlayedBlocks(new LruMap<>(PlayedBlocks.KEPT_BLOCKS));
 
     private final Map<String, SignedResource> resources = new LruMap<>(RESOURCE_RETENTION);
 
@@ -139,8 +142,10 @@ public final class MovieBoxSource implements DashFileSource {
             throws IOException {
         Mp4Link file = findMp4File(subjectId, season, episode, fileName, start == 0);
         if (file != null) {
-            return CdnFile.openMp4File(file.url, start, WithoutCookies.INSTANCE, file.referer,
-                    download ? this.downloadLimit : null);
+            return download
+                    ? CdnFile.openMp4File(file.url, start, WithoutCookies.INSTANCE, file.referer, this.downloadLimit)
+                    : CdnFile.openPlayedMp4File(file.url, start, WithoutCookies.INSTANCE, file.referer,
+                            this.playedBlocks);
         }
         if (fileName.endsWith(".mp4")) {
             throw noMp4File(subjectId, season, episode, fileName);

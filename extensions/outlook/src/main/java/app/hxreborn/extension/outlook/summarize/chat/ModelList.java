@@ -65,12 +65,6 @@ public final class ModelList {
 
     private static final String TEXT_MODALITY = "text";
 
-    private static final String TYPE_FIELD = "type";
-
-    private static final String ENDPOINT_TYPE_SEPARATOR = "/";
-
-    private static final String CHAT_COMPLETIONS_TYPE = "openai/chat-completions";
-
     final List<String> ids;
 
     final ChatReply failure;
@@ -154,7 +148,7 @@ public final class ModelList {
             if (id.isEmpty()) {
                 id = ChatClient.stringValue(entry.opt(ID_FIELD)).trim();
             }
-            if (id.isEmpty() || (readsDetails && (!outputsOnlyText(entry) || !servesChatCompletions(entry)))) {
+            if (id.isEmpty() || (readsDetails && !outputsOnlyText(entry))) {
                 continue;
             }
             addId(ids, id);
@@ -174,12 +168,6 @@ public final class ModelList {
         }
         List<String> kept = capped(ids);
         return new ModelList(kept, names, free, thinking, null, complete && fitsCap(ids));
-    }
-
-    // AI/ML API lists one entry per model and endpoint, for example openai/image-generations
-    private static boolean servesChatCompletions(JSONObject entry) {
-        String type = entry.optString(TYPE_FIELD, "");
-        return !type.contains(ENDPOINT_TYPE_SEPARATOR) || CHAT_COMPLETIONS_TYPE.equals(type);
     }
 
     private static boolean outputsOnlyText(JSONObject entry) {

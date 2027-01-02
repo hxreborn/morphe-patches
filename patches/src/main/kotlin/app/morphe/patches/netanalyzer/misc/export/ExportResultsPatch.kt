@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
@@ -34,7 +33,7 @@ import app.morphe.patches.netanalyzer.shared.registerAtLaunch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.requireArm64
 import app.morphe.patches.shared.misc.smali.toJavaClassName
-import app.morphe.util.findMutableMethodOf
+import app.morphe.util.getMutableMethod
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
@@ -91,7 +90,7 @@ private fun recordPortScanStarts() {
         .map { it.instructionMatches.single().methodReference }
         .distinctBy { it.toString() }
     val start = starts.singleOrNull() ?: throw PatchException("The port scan start calls $starts, expected one method")
-    val method = mutableClassDefBy(start.definingClass).findMutableMethodOf(start)
+    val method = start.getMutableMethod()
     method.addInstructions(
         0,
         """

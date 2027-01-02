@@ -27,6 +27,7 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.indexOfFirstStringInstructionOrThrow
+import app.morphe.util.instructionCodeOffsets
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
@@ -42,7 +43,7 @@ private class SwitchCase(val key: Int, val range: IntRange)
 
 private fun MutableMethod.switchCaseStartIndices(): Map<Int, Int> {
     val instructions = instructions.toList()
-    val addresses = instructions.runningFold(0) { address, instruction -> address + instruction.codeUnits }
+    val addresses = instructionCodeOffsets()
     val switchIndex = instructions.indexOfFirst { it.opcode == Opcode.PACKED_SWITCH }
     if (switchIndex < 0) throw PatchException("No packed-switch in $definingClass->$name")
     val switchAddress = addresses[switchIndex]

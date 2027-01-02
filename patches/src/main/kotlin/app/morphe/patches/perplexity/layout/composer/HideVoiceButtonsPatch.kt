@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.compat.AppCompatibilities
@@ -33,7 +34,7 @@ private const val THREAD_MICROPHONE_TAG = "search-view-microphone-button"
 
 private fun Method.stringConstants() = implementation?.instructions?.toList().orEmpty()
     .filter { it.opcode == Opcode.CONST_STRING }
-    .map { ((it as ReferenceInstruction).reference as StringReference).string }
+    .map { it.getReference<StringReference>()!!.string }
 
 private fun MethodReference.key() = "$definingClass->$name"
 
@@ -47,8 +48,7 @@ private fun microphoneIconGetters() = classDefByStrings(MICROPHONE_ICON_NAME).fl
 private fun removeMicrophoneButtons(classDef: ClassDef, method: Method, iconGetters: Set<String>): Int {
     val instructions = method.implementation?.instructions?.toList() ?: return 0
     val iconReads = instructions.indices.filter { index ->
-        val reference = (instructions[index] as? ReferenceInstruction)?.reference
-        reference is MethodReference && reference.key() in iconGetters
+        instructions[index].getReference<MethodReference>()?.key() in iconGetters
     }
     if (iconReads.isEmpty()) return 0
 
@@ -56,7 +56,7 @@ private fun removeMicrophoneButtons(classDef: ClassDef, method: Method, iconGett
         (iconRead until instructions.size).first { index ->
             val instruction = instructions[index]
             (instruction.opcode == Opcode.INVOKE_STATIC || instruction.opcode == Opcode.INVOKE_STATIC_RANGE) &&
-                ((instruction as ReferenceInstruction).reference as MethodReference).let {
+                instruction.getReference<MethodReference>()!!.let {
                     it.returnType == "V" && it.parameterTypes.size >= MIN_ICON_BUTTON_PARAMETERS
                 }
         }

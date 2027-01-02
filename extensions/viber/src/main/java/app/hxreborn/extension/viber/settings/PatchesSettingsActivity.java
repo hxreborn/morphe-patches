@@ -148,6 +148,10 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
                                 "Back up and restore chats, scheduled backups"),
                         () -> new ChatBackupsPage(this, this.style, this.rows).open());
                 break;
+            case EXPORT_CONTACT_PHOTOS:
+                this.rows.actionRow(card, setting.id, setting.iconName(), setting.title(this),
+                        setting.description(this), () -> exportContactPhotos(this));
+                break;
             case HIDE_NAVIGATION_BUTTONS:
                 String hiddenTabs = hiddenTabLabels();
                 this.rows.choiceRow(card, setting.iconName(), setting.title(this),
@@ -219,6 +223,9 @@ public final class PatchesSettingsActivity extends PatchesSettingsActivityBase {
     }
 
     private static void addNavigationBarRow(PatchesMenuScreen menu, LinearLayout card, View floatingBarSwitch) {
+    }
+
+    private static void exportContactPhotos(Activity activity) {
     }
 
     private static void openEditHistory(PatchesSettingsActivityBase menu) {

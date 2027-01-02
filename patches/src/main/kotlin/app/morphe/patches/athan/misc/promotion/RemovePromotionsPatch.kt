@@ -7,7 +7,6 @@
  */
 package app.morphe.patches.athan.misc.promotion
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.athan.misc.fix.signature.spoofSignaturePatch
@@ -24,13 +23,7 @@ val removePromotionsPatch = patch(
     dependsOn(spoofSignaturePatch)
 
     execute {
-        QuranReaderBannerConfigFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                return-object v0
-            """,
-        )
+        QuranReaderBannerConfigFingerprint.method.returnEarly(null)
 
         AthanAcademyBannerDismissedFingerprint.method.returnEarly(true)
 

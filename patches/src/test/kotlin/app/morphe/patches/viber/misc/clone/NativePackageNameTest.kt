@@ -28,9 +28,9 @@ class NativePackageNameTest {
 
     @Test
     fun `replaces the encoded name and keeps the terminator and neighbours`() {
-        val result = rename(byteArrayOf(9, 9) + encoded(original) + neighbour, "com.viber.voi1")
+        val result = rename(byteArrayOf(9, 9) + encoded(original) + neighbour, "com.viber.vohx")
 
-        assertContentEquals(byteArrayOf(9, 9) + encoded("com.viber.voi1") + neighbour, result)
+        assertContentEquals(byteArrayOf(9, 9) + encoded("com.viber.vohx") + neighbour, result)
     }
 
     @Test
@@ -43,21 +43,21 @@ class NativePackageNameTest {
     @Test
     fun `fails when the encoded name is missing`() {
         assertFailsWith<PatchException> {
-            rename(byteArrayOf(1, 2, 3), "com.viber.voi1")
+            rename(byteArrayOf(1, 2, 3), "com.viber.vohx")
         }
     }
 
     @Test
     fun `fails when the encoded name appears twice`() {
         assertFailsWith<PatchException> {
-            rename(encoded(original) + encoded(original), "com.viber.voi1")
+            rename(encoded(original) + encoded(original), "com.viber.vohx")
         }
     }
 
     @Test
     fun `fails when the clone name is longer than the original`() {
         assertFailsWith<PatchException> {
-            rename(encoded(original), "com.viber.voip.clone1")
+            rename(encoded(original), "com.viber.voip.hx")
         }
     }
 }

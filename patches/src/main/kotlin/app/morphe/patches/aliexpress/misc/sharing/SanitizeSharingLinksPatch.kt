@@ -8,7 +8,6 @@
 package app.morphe.patches.aliexpress.misc.sharing
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -51,7 +50,7 @@ val sanitizeSharingLinksPatch: Patch = patch(
             )
         }
         ComposeShareTextFingerprint.method.apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { p1 }, $EXTENSION_CLASS_DESCRIPTOR->messageTextIfEnabled($SHARE_CONTENT_INTERFACE)Ljava/lang/String;

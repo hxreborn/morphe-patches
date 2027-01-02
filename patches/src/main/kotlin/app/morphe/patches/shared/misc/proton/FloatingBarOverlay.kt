@@ -28,6 +28,7 @@ import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
+import app.morphe.util.findInstructionIndicesReversed
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -167,11 +168,10 @@ internal fun attachFloatingBar(onCreate: MutableMethod) {
             throw PatchException("${descriptor(onCreate)} reuses its activity register")
         }
     }
-    onCreate.instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_VOID }.map { it.index }.reversed()
-        .forEach { index ->
-            onCreate.addInstructionsAtControlFlowLabel(
-                index,
-                "invoke-static { p0 }, $FLOATING_BAR_CLASS->attach(Landroid/app/Activity;)V",
-            )
-        }
+    onCreate.findInstructionIndicesReversed(Opcode.RETURN_VOID).forEach { index ->
+        onCreate.addInstructionsAtControlFlowLabel(
+            index,
+            "invoke-static { p0 }, $FLOATING_BAR_CLASS->attach(Landroid/app/Activity;)V",
+        )
+    }
 }

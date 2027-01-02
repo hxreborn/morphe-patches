@@ -7,7 +7,6 @@
  */
 package app.morphe.patches.audiolab.misc.premium
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
@@ -22,6 +21,7 @@ import app.morphe.patches.shared.misc.signature.digest
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import app.morphe.patches.shared.misc.smali.descriptor
+import app.morphe.util.addInstructionsToEnd
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
@@ -60,9 +60,7 @@ val unlockPremiumPatch = patch(
 
         val flagClassInitializer = mutableClassDefBy(freeProductFlag.definingClass)
             .methods.single { it.name == "<clinit>" }
-        val returnIndex = flagClassInitializer.implementation!!.instructions.count() - 1
-        flagClassInitializer.addInstructions(
-            returnIndex,
+        flagClassInitializer.addInstructionsToEnd(
             """
                 const/4 t0, 0x1
                 sput-boolean t0, ${descriptor(freeProductFlag)}

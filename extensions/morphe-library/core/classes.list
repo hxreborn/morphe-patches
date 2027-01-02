@@ -17,6 +17,7 @@ app/morphe/extension/shared/settings/BaseSettings
 app/morphe/extension/shared/settings/BooleanSetting
 app/morphe/extension/shared/settings/DebugLevel
 app/morphe/extension/shared/settings/EnumSetting
+app/morphe/extension/shared/settings/EnumSetting$1
 app/morphe/extension/shared/settings/FloatSetting
 app/morphe/extension/shared/settings/IntegerSetting
 app/morphe/extension/shared/settings/LongSetting
@@ -26,7 +27,10 @@ app/morphe/extension/shared/settings/Setting$2
 app/morphe/extension/shared/settings/Setting$3
 app/morphe/extension/shared/settings/Setting$4
 app/morphe/extension/shared/settings/Setting$5
+app/morphe/extension/shared/settings/Setting$6
+app/morphe/extension/shared/settings/Setting$7
 app/morphe/extension/shared/settings/Setting$Availability
+app/morphe/extension/shared/settings/Setting$ImportExport
 app/morphe/extension/shared/settings/Setting$ImportExportCallback
 app/morphe/extension/shared/settings/StringSetting
 app/morphe/extension/shared/settings/preference/SharedPrefCategory

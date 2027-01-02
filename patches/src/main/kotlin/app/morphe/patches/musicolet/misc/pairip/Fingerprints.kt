@@ -19,6 +19,7 @@ private const val HASH_MAP = "Ljava/util/HashMap;"
 internal const val CALENDAR = "Ljava/util/Calendar;"
 
 internal object DateChangeRefreshFingerprint : Fingerprint(
+    superclass = "Landroid/os/AsyncTask;",
     name = "onPostExecute",
     returnType = "V",
     parameters = listOf("Ljava/lang/Object;"),
@@ -28,7 +29,6 @@ internal object DateChangeRefreshFingerprint : Fingerprint(
         fieldAccess(opcode = Opcode.SGET_OBJECT, type = HASH_MAP),
         methodCall(definingClass = HASH_MAP, name = "clear", location = MatchAfterImmediately()),
     ),
-    custom = { _, classDef -> classDef.superclass == "Landroid/os/AsyncTask;" },
 )
 
 internal object TodayCalendarInitFingerprint : Fingerprint(

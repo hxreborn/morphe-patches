@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.util.asSequence
+import app.morphe.util.getNode
 import app.morphe.util.removeFromParent
 import com.android.tools.smali.dexlib2.iface.value.StringEncodedValue
 import org.w3c.dom.Element
@@ -56,7 +57,7 @@ internal val removePairipKeyImportPatch = patch {
 
     execute {
         document("AndroidManifest.xml").use { manifest ->
-            val application = manifest.getElementsByTagName("application").item(0) as Element
+            val application = manifest.getNode("application") as Element
             val originalApplication = keyImportOriginals.application
             if (originalApplication != null) {
                 application.restoreAttribute(NAME_ATTRIBUTE, KEY_IMPORT_APPLICATION, originalApplication)

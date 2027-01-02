@@ -54,6 +54,7 @@ import hx.platform.HotPatches;
 import hx.platform.InstalledApp;
 import hx.platform.Notices;
 import hx.platform.ProcessName;
+import hx.quality.PortraitQuality;
 import hx.rewrite.DashInterceptor;
 import hx.source.EpisodeLengths;
 import hx.source.MovieBoxSource;
@@ -321,6 +322,7 @@ public final class AppPatch {
                 SaveDownloads.installIfEnabled(context);
                 VideosAtOnceKeeper.installIfEnabled(context);
                 DebugInfo.installIfEnabled(context);
+                PortraitQuality.installIfEnabled(context);
                 SubtitleSync.installIfEnabled(context);
                 SubtitleFiles.installIfEnabled(context);
                 SearchLanguages.installIfEnabled(context);

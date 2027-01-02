@@ -39,6 +39,8 @@ public final class HiddenHomeItems {
 
     public static final String ROWS_KEY = "hidden_home_rows";
 
+    public static final String BOTTOM_TABS_KEY = "hidden_bottom_tabs";
+
     private static final String VERSION_MARK = "-hx";
 
     private HiddenHomeItems() {
@@ -46,6 +48,10 @@ public final class HiddenHomeItems {
 
     public static HashSet<String> categories(Context context) {
         return read(context, CATEGORIES_KEY);
+    }
+
+    public static HashSet<String> bottomTabs(Context context) {
+        return read(context, BOTTOM_TABS_KEY);
     }
 
     public static HashSet<String> savedRows(Context context) {
@@ -69,6 +75,10 @@ public final class HiddenHomeItems {
 
     public static boolean saveCategories(Context context, Set<String> codes) {
         return write(context, CATEGORIES_KEY, codes);
+    }
+
+    public static boolean saveBottomTabs(Context context, Set<String> codes) {
+        return write(context, BOTTOM_TABS_KEY, codes);
     }
 
     public static boolean saveRows(Context context, Collection<HomeRow> rows) {

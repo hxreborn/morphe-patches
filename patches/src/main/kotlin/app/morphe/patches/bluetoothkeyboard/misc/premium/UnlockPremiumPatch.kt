@@ -14,8 +14,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import app.morphe.util.indexOfFirstStringInstruction
 
 private const val ACKNOWLEDGED_STATE = "SKU_STATE_PURCHASED_AND_ACKNOWLEDGED"
 
@@ -37,13 +36,7 @@ val unlockPremiumPatch = patch(
             throw PatchException("Stored and written SKU state types differ")
         }
 
-        val declaresAcknowledged = classDefBy(stateType).methods
-            .flatMap { it.implementation?.instructions?.toList().orEmpty() }
-            .any { instruction ->
-                val reference = (instruction as? ReferenceInstruction)?.reference
-                reference is StringReference && reference.string == ACKNOWLEDGED_STATE
-            }
-        if (!declaresAcknowledged) {
+        if (classDefBy(stateType).methods.none { it.indexOfFirstStringInstruction(ACKNOWLEDGED_STATE) >= 0 }) {
             throw PatchException("$stateType does not declare $ACKNOWLEDGED_STATE")
         }
 

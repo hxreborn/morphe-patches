@@ -109,7 +109,7 @@ public final class MaterialDialogStyle {
     }
 
     private static void tintChoice(View child, ColorStateList tint) {
-        if (child instanceof CheckedTextView choice) {
+        if (child.findViewById(android.R.id.text1) instanceof CheckedTextView choice) {
             choice.setCompoundDrawableTintList(tint);
             choice.setCheckMarkTintList(tint);
         }

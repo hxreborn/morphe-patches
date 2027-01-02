@@ -10,8 +10,6 @@
  */
 package app.morphe.patches.duolingo.misc.debug
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
@@ -21,6 +19,7 @@ import app.morphe.patches.duolingo.misc.settings.patchesSettingsPatch
 import app.morphe.patches.duolingo.shared.constructorWritingFingerprint
 import app.morphe.patches.duolingo.shared.integrity.disableLoginIntegrityPatch
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.util.addInstructionsToEnd
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 @Suppress("unused")
@@ -39,15 +38,12 @@ val enableDebugModePatch: Patch = patch(
         val (isDebugRead, _, _) = BuildTargetFingerprint.instructionMatches
         val isDebugField = isDebugRead.instruction.getReference<FieldReference>()!!
 
-        constructorWritingFingerprint(isDebugField).method.apply {
-            addInstructions(
-                instructions.lastIndex,
-                """
-                    invoke-static { }, $PATCH_SETTINGS_CLASS->isDebugModeEnabled()Z
-                    move-result v0
-                    iput-boolean v0, p0, $isDebugField
-                """,
-            )
-        }
+        constructorWritingFingerprint(isDebugField).method.addInstructionsToEnd(
+            """
+                invoke-static { }, $PATCH_SETTINGS_CLASS->isDebugModeEnabled()Z
+                move-result v0
+                iput-boolean v0, p0, $isDebugField
+            """,
+        )
     }
 }

@@ -15,21 +15,21 @@ private const val APPS_FLYER_LIB = "Lcom/appsflyer/AppsFlyerLib;"
 private const val COMSCORE_ANALYTICS = "Lcom/comscore/Analytics;"
 
 internal object AppsFlyerStartFingerprint : Fingerprint(
+    superclass = APPS_FLYER_LIB,
     name = "start",
     returnType = "V",
-    custom = { _, classDef -> classDef.superclass == APPS_FLYER_LIB },
 )
 
 internal object AppsFlyerInitFingerprint : Fingerprint(
+    superclass = APPS_FLYER_LIB,
     name = "init",
     returnType = APPS_FLYER_LIB,
-    custom = { _, classDef -> classDef.superclass == APPS_FLYER_LIB },
 )
 
 internal object AppsFlyerLogEventFingerprint : Fingerprint(
+    superclass = APPS_FLYER_LIB,
     name = "logEvent",
     returnType = "V",
-    custom = { _, classDef -> classDef.superclass == APPS_FLYER_LIB },
 )
 
 internal object ComScoreStartFingerprint : Fingerprint(

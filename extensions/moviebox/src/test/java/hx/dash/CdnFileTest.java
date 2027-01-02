@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -69,7 +70,7 @@ public final class CdnFileTest {
 
     private static final long WEBSITE_READ_BYTES = 1024 * 1024;
 
-    private static final long STALLED_WEBSITE_CHUNK_START = FIRST_READ_BYTES + WEBSITE_READ_BYTES;
+    private static final long STALLED_WEBSITE_CHUNK_START = WEBSITE_READ_BYTES;
 
     private static final long STALLED_WRITE_LIMIT_MS = 15_000L;
 
@@ -92,6 +93,8 @@ public final class CdnFileTest {
     };
 
     private LocalCdn cdn;
+
+    private final PlayedBlocks playedBlocks = new PlayedBlocks(new ConcurrentHashMap<>());
 
     @Before
     public void startCdn() throws IOException {
@@ -194,14 +197,12 @@ public final class CdnFileTest {
     @Test
     public void readsAWebsiteFileInMebibyteChunksAfterASmallFirstRead() throws IOException {
         // when
-        CdnFile file = CdnFile.openMp4File(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null, null);
-        byte[] written = write(file, file.length - 1);
+        byte[] written = play();
 
         // then
         Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
         Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE))
-            .contains("0-" + (FIRST_READ_BYTES - 1),
-                    FIRST_READ_BYTES + "-" + (FIRST_READ_BYTES + WEBSITE_READ_BYTES - 1),
+            .contains("0-" + (FIRST_READ_BYTES - 1), "0-" + (WEBSITE_READ_BYTES - 1),
                     STALLED_WEBSITE_CHUNK_START + "-" + (STALLED_WEBSITE_CHUNK_START + WEBSITE_READ_BYTES - 1));
         Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE)).hasSize(6);
     }
@@ -213,8 +214,7 @@ public final class CdnFileTest {
         long startedMs = System.currentTimeMillis();
 
         // when
-        CdnFile file = CdnFile.openMp4File(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null, null);
-        byte[] written = write(file, file.length - 1);
+        byte[] written = play();
 
         // then
         Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
@@ -222,6 +222,21 @@ public final class CdnFileTest {
         Assertions.assertThat(this.cdn.rangesOn(WEBSITE_FILE))
             .filteredOn((range) -> range.startsWith(STALLED_WEBSITE_CHUNK_START + "-"))
             .hasSize(2);
+    }
+
+    @Test
+    public void aFailedBlockIsReadAgainByTheNextConnection() {
+        // given
+        Future<byte[]> failed = this.playedBlocks.read("block", () -> {
+            throw new IOException("refused");
+        });
+        Assertions.assertThatThrownBy(failed::get).hasRootCauseMessage("refused");
+
+        // when
+        Future<byte[]> retried = this.playedBlocks.read("block", () -> WEBSITE_BODY);
+
+        // then
+        Assertions.assertThat(retried).succeedsWithin(Duration.ofSeconds(5)).isEqualTo(WEBSITE_BODY);
     }
 
     @Test
@@ -309,7 +324,7 @@ public final class CdnFileTest {
         saveConnections(16);
 
         // when
-        byte[] written = download(null);
+        byte[] written = play();
 
         // then
         Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
@@ -374,6 +389,11 @@ public final class CdnFileTest {
         // then
         Assertions.assertThat(written).isEqualTo(WEBSITE_BODY);
         Assertions.assertThat(this.cdn.refusedRanges()).isPositive();
+    }
+
+    private byte[] play() throws IOException {
+        CdnFile file = CdnFile.openPlayedMp4File(this.cdn.url(WEBSITE_FILE), 0, FIXED_COOKIES, null, this.playedBlocks);
+        return write(file, file.length - 1);
     }
 
     private byte[] download(ConnectionLimit limit) throws IOException {

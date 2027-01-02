@@ -44,7 +44,7 @@ val cloneAppPatch: Patch = patch(
     compatibleWith(AppCompatibilities.TERABOX)
     availability(requireStandardInstall)
 
-    val clone = cloneOptions(AppCompatibilities.TERABOX, "TeraBox")
+    val clone = cloneOptions(AppCompatibilities.TERABOX)
 
     val renames = mutableMapOf<String, String>()
 

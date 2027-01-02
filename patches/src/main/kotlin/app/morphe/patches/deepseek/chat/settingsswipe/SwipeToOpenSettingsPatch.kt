@@ -9,11 +9,14 @@ package app.morphe.patches.deepseek.chat.settingsswipe
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findAllParameterUses
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.deepseek.chat.touch.mainActivityTouchPatch
 import app.morphe.patches.deepseek.chat.touch.observeMainActivityTouches
@@ -22,12 +25,8 @@ import app.morphe.patches.deepseek.shared.markPatchApplied
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.parameterRegister
-import app.morphe.patches.shared.misc.smali.registerWidth
 import app.morphe.patches.shared.misc.smali.replaceStub
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -76,38 +75,22 @@ private data class DrawerOpenReaders(
     val openValue: FieldReference,
 )
 
-private fun Method.firstParameterRegister(): Int {
-    val registerCount = implementation!!.registerCount
-    return registerCount - parameterTypes.sumOf { it.registerWidth() }
-}
-
 private fun drawerOpenReaders(drawerStateType: String): DrawerOpenReaders {
     val constructor = classDefBy(drawerStateType).methods.firstOrNull { it.name == "<init>" }
         ?: throw PatchException("$drawerStateType has no constructor")
     val stateType = constructor.parameterTypes.firstOrNull()?.toString()
         ?: throw PatchException("$drawerStateType constructor takes no parameters")
-    val stateRegister = constructor.firstParameterRegister()
-    val instructions = constructor.implementation!!.instructions.toList()
-    val stateField = instructions.firstOrNull {
-        it.opcode == Opcode.IPUT_OBJECT && (it as TwoRegisterInstruction).registerA == stateRegister
-    }?.getReference<FieldReference>()
-        ?: throw PatchException("$drawerStateType constructor does not store its state parameter")
-    val currentValue = instructions.firstOrNull {
-        it.opcode == Opcode.INVOKE_VIRTUAL && (it as FiveRegisterInstruction).registerC == stateRegister &&
-            it.getReference<MethodReference>()?.let { call ->
-                call.definingClass == stateType && call.parameterTypes.isEmpty()
-            } == true
-    }?.getReference<MethodReference>()
-        ?: throw PatchException("$drawerStateType constructor does not read the current value of $stateType")
-    val openValue = instructions.filter { it.opcode == Opcode.SGET_OBJECT }
+    val stateStore = fieldAccess(type = stateType, opcode = Opcode.IPUT_OBJECT)
+    val stateField = constructor.findAllParameterUses(0, stateStore).first().fieldReference
+    val currentValueCall =
+        methodCall(definingClass = stateType, parameters = emptyList(), opcode = Opcode.INVOKE_VIRTUAL)
+    val currentValue = constructor.findAllParameterUses(0, currentValueCall).first().methodReference
+    val openValue = constructor.instructions.filter { it.opcode == Opcode.SGET_OBJECT }
         .mapNotNull { it.getReference<FieldReference>() }
         .filter { it.type == currentValue.returnType }
         .distinct()
         .singleOrNull()
         ?: throw PatchException("$drawerStateType constructor does not compare ${descriptor(currentValue)} with one value")
-    if (stateField.type != stateType) {
-        throw PatchException("${descriptor(stateField)} is not of type $stateType")
-    }
     return DrawerOpenReaders(stateField, currentValue, openValue)
 }
 

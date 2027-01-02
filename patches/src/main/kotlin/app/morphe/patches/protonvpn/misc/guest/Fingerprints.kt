@@ -29,18 +29,17 @@ internal object AppIdentityFingerprint : Fingerprint(
 )
 
 internal object ProtonDialogFingerprint : Fingerprint(
+    definingClass = "Lme/proton/core/presentation/ui/",
+    superclass = "Landroid/app/Dialog;",
     name = "onBackPressed",
     returnType = "V",
     parameters = listOf(),
-    custom = { _, classDef ->
-        classDef.superclass == "Landroid/app/Dialog;" && classDef.type.startsWith("Lme/proton/core/presentation/ui/")
-    },
 )
 
 internal object WelcomeScreenFingerprint : Fingerprint(
+    definingClass = "Lme/proton/core/auth/presentation/ui/",
     isStatic = false,
     returnType = "V",
     parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;"),
     strings = listOf("terms"),
-    custom = { _, classDef -> classDef.type.startsWith("Lme/proton/core/auth/presentation/ui/") },
 )

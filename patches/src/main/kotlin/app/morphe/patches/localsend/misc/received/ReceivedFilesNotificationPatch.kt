@@ -66,10 +66,10 @@ val receivedFilesNotificationPatch: Patch = patch(
             """,
         )
         val scan = ScanFileFingerprint.match()
-        val call = scan.method.implementation!!.instructions.elementAt(scan.instructionMatches.single().index)
-            as FiveRegisterInstruction
+        val (scanCall) = scan.instructionMatches
+        val call = scanCall.getInstruction<FiveRegisterInstruction>()
         scan.method.addInstruction(
-            scan.instructionMatches.single().index,
+            scanCall.index,
             "invoke-static { v${call.registerC}, v${call.registerD} }, $ON_FILE_SAVED",
         )
         val gallery = GallerySaveFingerprint.match()
