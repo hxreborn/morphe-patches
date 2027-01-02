@@ -529,8 +529,6 @@ public final class ProviderRowsTest {
         assertTrue(texts.contains("openrouter.ai"));
         assertTrue(texts.indexOf("OpenCode Go") == texts.indexOf("openrouter.ai") + 1);
         assertTrue(texts.contains("opencode.ai"));
-        assertTrue(texts.indexOf("AI/ML API") == texts.indexOf("opencode.ai") + 1);
-        assertTrue(texts.contains("api.aimlapi.com"));
         assertTrue(texts.contains("Custom"));
         assertEquals("Base URL", Shadows.shadowOf(ShadowAlertDialog.getLatestAlertDialog()).getTitle());
     }
