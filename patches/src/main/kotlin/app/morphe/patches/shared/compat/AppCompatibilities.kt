@@ -3532,6 +3532,14 @@ internal object AppCompatibilities {
         targets = listOf(AppTarget(version = "1.31", versionCode = 39, minSdk = 28)),
     )
 
+    val WIDGET_PRO = Compatibility(
+        name = "Widget Pro",
+        packageName = "com.ayman.widget",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        signatures = setOf("9b95aee94b0d6494905a5b82c0a0855a73f427e319e721b094d45aec5309ec85"),
+        targets = listOf(AppTarget(version = "4.0.2", versionCode = 146, minSdk = 24)),
+    )
+
     val WONDER_WEEKS = Compatibility(
         name = "The Wonder Weeks - Baby Leaps",
         packageName = "org.twisevictory.apps.ex",
