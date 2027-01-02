@@ -9,10 +9,13 @@ package app.morphe.patches.deepseek.chat.autocontinue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findRegisterSource
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
@@ -25,7 +28,6 @@ import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -62,9 +64,10 @@ private fun resultTypes(sink: MutableMethod): ResultTypes {
             classDefBy(getReference<TypeReference>()!!.type).interfaces.contains(resultInterface)
     }
     val holder = sink.getInstruction(holderTest).getReference<TypeReference>()!!.type
-    val holderRead = sink.indexOfFirstInstructionOrThrow(holderTest) {
-        opcode == Opcode.IGET_OBJECT && getReference<FieldReference>()!!.definingClass == holder
-    }
+    val holderRead = sink.indexOfFirstInstructionOrThrow(
+        holderTest,
+        fieldAccess(definingClass = holder, opcode = Opcode.IGET_OBJECT),
+    )
     val payload = sink.field(holderRead)
     val payloadRegister = (sink.getInstruction(holderRead) as TwoRegisterInstruction).registerA
     val successTest = sink.indexOfFirstInstructionOrThrow(holderRead) {
@@ -78,33 +81,30 @@ private fun statusGetterOf(messageType: String, statusClassGetter: MethodReferen
     val statusClass = classDefBy(messageType).methods.single {
         it.name == statusClassGetter.name && it.parameterTypes.isEmpty()
     }
-    val instructions = checkNotNull(statusClass.implementation).instructions.toList()
-    val factoryIndex = instructions.indexOfFirst {
-        it.opcode == Opcode.INVOKE_STATIC && it.getReference<MethodReference>()!!.let { call ->
-            call.returnType == statusClassGetter.returnType &&
-                call.parameterTypes.map { type -> type.toString() } == listOf(STRING, STRING)
-        }
-    }
-    if (factoryIndex < 0) {
-        throw PatchException("Message status class getter has no status factory call")
-    }
-    val firstArgument = (instructions[factoryIndex] as FiveRegisterInstruction).registerC
-    val getterIndex = (factoryIndex - 1 downTo 0).firstOrNull { index ->
-        val getter = instructions[index].takeIf { it.opcode == Opcode.INVOKE_VIRTUAL }?.getReference<MethodReference>()
-        val result = instructions[index + 1]
-        getter != null && getter.definingClass == messageType && getter.returnType == STRING &&
-            getter.parameterTypes.isEmpty() && result.opcode == Opcode.MOVE_RESULT_OBJECT &&
-            (result as OneRegisterInstruction).registerA == firstArgument
-    } ?: throw PatchException("Status factory first argument is not a message string getter")
-    return instructions[getterIndex].getReference<MethodReference>()!!
+    val factoryIndex = statusClass.indexOfFirstInstructionOrThrow(
+        methodCall(
+            parameters = listOf(STRING, STRING),
+            returnType = statusClassGetter.returnType,
+            opcode = Opcode.INVOKE_STATIC,
+        ),
+    )
+    return statusClass.findRegisterSource(
+        factoryIndex,
+        statusClass.getInstruction<FiveRegisterInstruction>(factoryIndex).registerC,
+        methodCall(
+            definingClass = messageType,
+            parameters = emptyList(),
+            returnType = STRING,
+            opcode = Opcode.INVOKE_VIRTUAL,
+        ),
+    ).methodReference
 }
 
 private fun reducerReferences(reducer: MutableMethod, marker: Int): ReducerReferences {
-    val incompleteTextIndex = reducer.indexOfFirstInstructionReversedOrThrow(marker - 1) {
-        opcode == Opcode.INVOKE_VIRTUAL && getReference<MethodReference>()!!.let { call ->
-            call.parameterTypes.isEmpty() && call.returnType == STRING
-        }
-    }
+    val incompleteTextIndex = reducer.indexOfFirstInstructionReversedOrThrow(
+        marker - 1,
+        methodCall(parameters = emptyList(), returnType = STRING, opcode = Opcode.INVOKE_VIRTUAL),
+    )
     val incompleteTextGetter = reducer.call(incompleteTextIndex)
     val messageType = incompleteTextGetter.definingClass
     val eventRead = reducer.indexOfFirstInstructionReversedOrThrow(marker - 1) {
@@ -127,16 +127,10 @@ private fun reducerReferences(reducer: MutableMethod, marker: Int): ReducerRefer
             call.definingClass == messageType && call.parameterTypes.isEmpty() && call.returnsReference()
         }
     }
-    val mapRead = reducer.indexOfFirstInstructionReversedOrThrow(marker - 1) {
-        opcode == Opcode.IGET_OBJECT && getReference<FieldReference>()!!.let { field ->
-            field.definingClass == sessionGetter.returnType && field.type == LINKED_HASH_MAP
-        }
-    }
-    val sessionIdRead = reducer.indexOfFirstInstructionReversedOrThrow(marker - 1) {
-        opcode == Opcode.IGET_OBJECT && getReference<FieldReference>()!!.let { field ->
-            field.definingClass == sessionGetter.returnType && field.type == STRING
-        }
-    }
+    fun sessionRead(type: String) = reducer.indexOfFirstInstructionReversedOrThrow(
+        marker - 1,
+        fieldAccess(definingClass = sessionGetter.returnType, type = type, opcode = Opcode.IGET_OBJECT),
+    )
     val statusGetter = statusGetterOf(messageType, reducer.call(statusClassIndex))
     val message = classDefBy(messageType)
     listOf(statusGetter, incompleteTextGetter).forEach { getter ->
@@ -150,8 +144,8 @@ private fun reducerReferences(reducer: MutableMethod, marker: Int): ReducerRefer
         eventType,
         eventConstructor,
         sessionGetter,
-        reducer.field(mapRead),
-        reducer.field(sessionIdRead),
+        reducer.field(sessionRead(LINKED_HASH_MAP)),
+        reducer.field(sessionRead(STRING)),
         statusGetter,
     )
 }

@@ -20,6 +20,7 @@ import app.morphe.patches.shared.misc.proton.literalWrittenTo
 import app.morphe.patches.shared.misc.smali.addMethod
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.forwardStub
+import app.morphe.patches.shared.misc.smali.parameterRegisterNumber
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -151,7 +152,7 @@ val spinHomeWhaleLogoPatch: Patch = patch(
 
         val pointerResult = logoMethod.getInstruction(pointerInput.index + 1)
         val composerCopy = logoMethod.getInstruction(0)
-        val composerParameter = logoMethod.implementation!!.registerCount - logoMethod.parameterTypes.size + LOGO_COMPOSER_PARAMETER
+        val composerParameter = logoMethod.parameterRegisterNumber(LOGO_COMPOSER_PARAMETER)
         val logoShapeMatches = pointerResult.opcode == Opcode.MOVE_RESULT_OBJECT &&
             (pointerResult as OneRegisterInstruction).registerA == modifierRegister &&
             composerCopy.opcode == Opcode.MOVE_OBJECT &&

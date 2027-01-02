@@ -10,7 +10,7 @@ package app.morphe.patches.deepseek.misc.wallpaper
 import app.morphe.patcher.Match.InstructionMatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.literal
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -25,7 +25,9 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.deepseekWallpaperExtensionPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.forwardStub
+import app.morphe.patches.shared.misc.smali.parameterPosition
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -33,7 +35,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val CHAT_WALLPAPER_CLASS = "Lapp/hxreborn/extension/deepseek/wallpaper/ChatWallpaper;"
@@ -83,7 +84,7 @@ private fun MutableMethod.hookColorParameter(site: String) {
     if (colorIndex < 0 || parameterTypes.count { it == "J" } != 1) {
         throw PatchException("$site does not take exactly one color parameter")
     }
-    val register = parameterTypes.take(colorIndex).sumOf { if (it == "J" || it == "D") 2 else 1 }
+    val register = parameterPosition(colorIndex)
     addInstructions(
         0,
         """
@@ -163,13 +164,7 @@ val chatWallpaperPatch: Patch = patch(
             """,
         )
         val shadow = ContentShadowFingerprint.match().method
-        shadow.instructions.withIndex()
-            .filter { (_, instruction) ->
-                instruction.opcode == Opcode.CONST_WIDE_HIGH16 &&
-                    (instruction as WideLiteralInstruction).wideLiteral == SHADOW_COLOR
-            }
-            .map { it.index }
-            .asReversed()
+        shadow.findInstructionIndicesReversedOrThrow(literal(SHADOW_COLOR, listOf(Opcode.CONST_WIDE_HIGH16)))
             .forEach { index ->
                 val register = shadow.getInstruction<OneRegisterInstruction>(index).registerA
                 shadow.addInstructions(

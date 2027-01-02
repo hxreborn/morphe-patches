@@ -11,9 +11,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findAllParameterUses
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.deepseek.chat.details.MessageRecordFingerprint
 import app.morphe.patches.deepseek.misc.settings.patchesSettingsPatch
@@ -28,8 +30,6 @@ import app.morphe.patches.shared.misc.smali.argumentRegister
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.forwardStub
 import app.morphe.patches.shared.misc.smali.parameterRegister
-import app.morphe.patches.shared.misc.smali.parameterRegisterNumber
-import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -73,12 +73,9 @@ private fun addToNewChats() {
     val prompt = constructor.parameterRegister(promptIndex)
     val parentMessage = constructor.chatRequestRegister("parent_message_id")
     val action = constructor.chatRequestRegister("action")
-    val promptRegister = constructor.parameterRegisterNumber(promptIndex)
-    val promptStore = constructor.indexOfFirstInstructionOrThrow {
-        opcode == Opcode.IPUT_OBJECT && (this as TwoRegisterInstruction).registerA == promptRegister
-    }
+    val promptStore = constructor.findAllParameterUses(promptIndex, opcode(Opcode.IPUT_OBJECT)).first()
     constructor.addInstructions(
-        promptStore,
+        promptStore.index,
         """
             invoke-static { $prompt, $parentMessage, $action }, $CUSTOM_INSTRUCTIONS_CLASS->prefix($STRING$INTEGER$STRING)$STRING
             move-result-object $prompt

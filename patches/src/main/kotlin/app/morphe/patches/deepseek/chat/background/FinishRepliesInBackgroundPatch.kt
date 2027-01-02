@@ -39,7 +39,7 @@ private const val REPLY_SERVICE = "app.hxreborn.extension.deepseek.background.Re
 private const val NOTIFICATION_ICON = "@drawable/hx_deepseek_ic_notifications"
 
 private fun MutableMethod.eventTypeCheckedBefore(index: Int) =
-    getInstruction(indexOfFirstInstructionReversedOrThrow(index) { opcode == Opcode.INSTANCE_OF })
+    getInstruction(indexOfFirstInstructionReversedOrThrow(index, Opcode.INSTANCE_OF))
         .getReference<TypeReference>()!!.type
 
 @Suppress("unused")

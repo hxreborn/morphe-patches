@@ -11,12 +11,15 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findAllParameterUses
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.deepseek.misc.settings.MainActivityCreateFingerprint
@@ -32,7 +35,9 @@ import app.morphe.patches.shared.misc.smali.forwardStub
 import app.morphe.patches.shared.misc.smali.parameterRegisterNumber
 import app.morphe.util.adoptChild
 import app.morphe.util.findElementByAttributeValueOrThrow
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.getNode
+import app.morphe.util.indexOfFirstInstruction
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -105,14 +110,9 @@ private fun Long.toSmaliLiteral() = "${if (this < 0) "-" else ""}0x${abs(this).t
 
 private fun staticArgb(field: FieldReference): Long? {
     val initializer = classDefBy(field.definingClass).methods.single { it.name == "<clinit>" }
-    val instructions = initializer.implementation!!.instructions
-    val store = instructions.indexOfFirst { instruction ->
-        instruction.opcode == Opcode.SPUT_WIDE && instruction.getReference<FieldReference>()?.let {
-            it.definingClass == field.definingClass && it.name == field.name
-        } == true
-    }
+    val store = initializer.indexOfFirstInstruction(fieldAccess(field, Opcode.SPUT_WIDE))
     if (store < 0) return null
-    return initializer.argbWrittenTo((instructions.elementAt(store) as OneRegisterInstruction).registerA, store)
+    return initializer.argbWrittenTo(initializer.getInstruction<OneRegisterInstruction>(store).registerA, store)
 }
 
 private fun Method.argbWrittenTo(register: Int, before: Int): Long? {
@@ -150,13 +150,8 @@ private fun Method.paletteArgument(constructorIndex: Int, argument: Int, expecte
     return register
 }
 
-private fun Method.colorFieldAssignedFrom(parameterIndex: Int): FieldReference {
-    val parameter = parameterRegisterNumber(parameterIndex)
-    return implementation!!.instructions.firstOrNull {
-        it.opcode == Opcode.IPUT_WIDE && (it as TwoRegisterInstruction).registerA == parameter
-    }?.getReference<FieldReference>()
-        ?: throw PatchException("${descriptor(this)} does not store palette color $parameterIndex")
-}
+private fun Method.colorFieldAssignedFrom(parameterIndex: Int): FieldReference =
+    findAllParameterUses(parameterIndex, opcode(Opcode.IPUT_WIDE)).first().fieldReference
 
 private fun MutableMethod.hookColor(index: Int, register: Int, hook: String) = addInstructions(
     index,
@@ -174,17 +169,10 @@ private fun MutableMethod.hookContainerColor() {
     hookColor(0, parameterRegisterNumber(argument), SETTINGS_PAGE_HOOK)
 }
 
-private fun MutableMethod.hookColorReads(field: FieldReference, hook: String) {
-    val reads = instructions.withIndex().filter { (_, instruction) ->
-        instruction.opcode == Opcode.IGET_WIDE && instruction.getReference<FieldReference>() == field
+private fun MutableMethod.hookColorReads(field: FieldReference, hook: String) =
+    findInstructionIndicesReversedOrThrow(fieldAccess(field, Opcode.IGET_WIDE)).forEach { index ->
+        hookColor(index + 1, getInstruction<TwoRegisterInstruction>(index).registerA, hook)
     }
-    if (reads.isEmpty()) {
-        throw PatchException("$definingClass->$name does not read ${descriptor(field)}")
-    }
-    reads.asReversed().forEach { (index, instruction) ->
-        hookColor(index + 1, (instruction as TwoRegisterInstruction).registerA, hook)
-    }
-}
 
 private fun addStockSplashStyle(): Long {
     val style = addStyle(STOCK_SPLASH_STYLE, "@style/$SPLASH_STYLE")
