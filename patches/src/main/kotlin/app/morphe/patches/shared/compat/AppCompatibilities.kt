@@ -1200,6 +1200,14 @@ internal object AppCompatibilities {
         ),
     )
 
+    val GESTOR_DE_GASTOS = Compatibility(
+        name = "Gestor de gastos",
+        packageName = "ru.innim.my_finance",
+        apkFileType = ApkFileType.APKS_REQUIRED,
+        appIconColor = 0x63A085,
+        targets = listOf(AppTarget(version = "1.17.0", versionCode = 4253, minSdk = 24)),
+    )
+
     val GIF_MAKER = Compatibility(
         name = "GIF Maker - GIF Editor",
         packageName = "com.media.zatashima.studio",
