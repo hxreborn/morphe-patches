@@ -46,7 +46,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -213,7 +212,7 @@ private fun installTargets(targetType: String, navigateType: String) {
     clinit.implementation!!.instructions.forEach { instruction ->
         when (instruction.opcode) {
             Opcode.CONST_STRING, Opcode.CONST_STRING_JUMBO -> strings[(instruction as OneRegisterInstruction).registerA] =
-                (instruction as ReferenceInstruction).reference.let { (it as StringReference).string }
+                instruction.getReference<StringReference>()!!.string
             Opcode.INVOKE_DIRECT -> {
                 val reference = instruction.getReference<MethodReference>()
                 if (reference?.name == "<init>" && reference.definingClass in setOf(targetType, "Ljava/lang/Enum;")) {

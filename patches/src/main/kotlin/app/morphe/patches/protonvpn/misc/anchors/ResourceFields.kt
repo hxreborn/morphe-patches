@@ -13,10 +13,10 @@ import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
+import app.morphe.patcher.util.getReference
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.value.IntEncodedValue
@@ -49,7 +49,7 @@ internal class ResourceFieldFilter(
         if (!super.matches(enclosingMethod, instruction)) return false
         if (instruction is WideLiteralInstruction) return instruction.wideLiteral == resourceId(type, name)
         if (instruction.opcode != Opcode.SGET) return false
-        val field = (instruction as ReferenceInstruction).reference as FieldReference
+        val field = instruction.getReference<FieldReference>()!!
         return resourceIdsByField[field.fieldKey()] == resourceId(type, name)
     }
 }

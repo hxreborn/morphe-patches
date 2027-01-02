@@ -10,7 +10,6 @@ package app.morphe.patches.protonvpn.misc.serversorting
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
@@ -141,7 +140,7 @@ private fun Match.copyFeaturesAndLoadAsTagRow(startGroup: String, endGroup: Stri
 
 private fun Match.showServerMetrics() {
     val (load, loadCall) = instructionMatches.drop(4)
-    method.addInstructionsWithLabels(
+    method.addInstructions(
         load.index,
         """
             invoke-static { p0, p$COMPOSER_PARAMETER }, $SERVER_SORTING->showServerMetrics(Ljava/lang/Object;Ljava/lang/Object;)Z

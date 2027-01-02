@@ -13,13 +13,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.p0Register
 import app.morphe.patches.protonvpn.misc.anchors.findPropertyField
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
@@ -43,7 +43,7 @@ private val MutableMethod.thisRegister
 
 private fun MutableMethod.fieldAssignment(field: FieldReference): TwoRegisterInstruction? =
     implementation!!.instructions.filterIsInstance<TwoRegisterInstruction>().singleOrNull {
-        it.opcode.name.startsWith("iput") && (it as ReferenceInstruction).reference == field &&
+        it.opcode.name.startsWith("iput") && it.getReference<FieldReference>() == field &&
             it.registerA > thisRegister
     }
 
