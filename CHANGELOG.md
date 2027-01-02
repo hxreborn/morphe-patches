@@ -1,3 +1,20 @@
+## [1.120.0-dev.5](https://github.com/hxreborn/morphe-patches/compare/v1.120.0-dev.4...v1.120.0-dev.5) (2027-01-02)
+
+### Bug Fixes
+
+* **AliExpress:** pause rewards until next app start when session expires ([cd03f78](https://github.com/hxreborn/morphe-patches/commit/cd03f782e97ddc17411933cabe651cb106e77eb8))
+* **AliExpress:** show risk mark on timed reward checks ([4a59eeb](https://github.com/hxreborn/morphe-patches/commit/4a59eebb69f3a3cc7b422e908b7757e7280addfa))
+* **Shared - Patches menu:** clear new dot on first tap or change ([6de6724](https://github.com/hxreborn/morphe-patches/commit/6de6724668d1fcc3ca40d1a6de29457e611bda0d))
+
+### New Features
+
+* **BeReal:** add Clone app patch ([1fb4113](https://github.com/hxreborn/morphe-patches/commit/1fb4113ef4a0456db649d432c3eb75dc36bcbccf))
+* **Shared - Clone app:** use `.hx` package names and original app name ([ddc04ae](https://github.com/hxreborn/morphe-patches/commit/ddc04ae93b8cb3ad4b6947db53af639cd27a748c))
+
+### Improvements
+
+* **MovieBox:** stream videos with less data ([67a1e0a](https://github.com/hxreborn/morphe-patches/commit/67a1e0a3e66a19934efd5250073af65ff8e768ea))
+
 ## [1.120.0-dev.4](https://github.com/hxreborn/morphe-patches/compare/v1.120.0-dev.3...v1.120.0-dev.4) (2027-01-02)
 
 ### Bug Fixes

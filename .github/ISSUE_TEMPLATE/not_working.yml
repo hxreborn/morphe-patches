@@ -818,11 +818,11 @@ body:
       description: Newest first.
       options:
         # generated:versions
+        - "1.120.0-dev.5"
         - "1.120.0-dev.4"
         - "1.120.0-dev.3"
         - "1.120.0-dev.2"
         - "1.120.0-dev.1"
-        - "1.119.1-dev.1"
         - "1.119.0"
         - "Older than these"
         # /generated
@@ -971,6 +971,7 @@ body:
         - "BeHisabi \u00b7 Unlock premium"
         - "BeReal \u00b7 Back up memories"
         - "BeReal \u00b7 Change download location"
+        - "BeReal \u00b7 Clone app"
         - "BeReal \u00b7 Custom BeFake header"
         - "BeReal \u00b7 Custom location"
         - "BeReal \u00b7 Custom retake count"

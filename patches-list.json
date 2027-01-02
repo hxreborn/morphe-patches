@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.120.0-dev.4",
+  "version": "1.120.0-dev.5",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -3717,7 +3717,7 @@
     },
     {
       "name": "Clone app",
-      "description": "Changes the app package name to allow installing AliExpress multiple times. By default \".clone1\" is appended to the package name. Each cloned install must use a unique package name.",
+      "description": "Changes the app package name to allow installing AliExpress multiple times. By default \".hx\" is appended to the package name. Each cloned install must use a unique package name.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -3766,19 +3766,100 @@
           "description": "Package name of this copy.",
           "required": true,
           "type": "kotlin.String",
-          "default": "com.alibaba.aliexpresshd.clone1",
+          "default": "com.alibaba.aliexpresshd.hx",
           "values": {
-            "Clone 1": "com.alibaba.aliexpresshd.clone1",
-            "Clone 2": "com.alibaba.aliexpresshd.clone2",
-            "Clone 3": "com.alibaba.aliexpresshd.clone3",
-            "Clone 4": "com.alibaba.aliexpresshd.clone4",
-            "Clone 5": "com.alibaba.aliexpresshd.clone5"
+            "Clone 1": "com.alibaba.aliexpresshd.hx",
+            "Clone 2": "com.alibaba.aliexpresshd.hx2",
+            "Clone 3": "com.alibaba.aliexpresshd.hx3",
+            "Clone 4": "com.alibaba.aliexpresshd.hx4",
+            "Clone 5": "com.alibaba.aliexpresshd.hx5",
+            "Clone 1 (old name)": "com.alibaba.aliexpresshd.clone1",
+            "Clone 2 (old name)": "com.alibaba.aliexpresshd.clone2",
+            "Clone 3 (old name)": "com.alibaba.aliexpresshd.clone3",
+            "Clone 4 (old name)": "com.alibaba.aliexpresshd.clone4",
+            "Clone 5 (old name)": "com.alibaba.aliexpresshd.clone5"
           }
         },
         {
           "key": "appName",
           "title": "App name",
-          "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty for AliExpress followed by the last part of the package name.",
+          "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty to keep the original name.",
+          "required": false,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Clone app",
+      "description": "Installs BeReal as a separate app alongside the original, with its own account. Sign in by email, with an address already linked to your account. Each copy needs a different package name.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.bereal.ft",
+          "name": "BeReal",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#000000",
+          "signatures": [
+            "2efdbd738f3fdae901ecb96ead2d7b9b1ee6d2ceab911bdf7b1a3df812f3cfc4"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.101.1",
+              "versionCodes": {
+                "ARM64_V8A": 3606462,
+                "ARMEABI_V7A": 3606462,
+                "X86_64": 3606462,
+                "X86": 3606462
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "3.105.1",
+              "versionCodes": {
+                "ARM64_V8A": 3611068,
+                "ARMEABI_V7A": 3611068,
+                "X86_64": 3611068,
+                "X86": 3611068
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "Package name of this copy.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "com.bereal.ft.hx",
+          "values": {
+            "Clone 1": "com.bereal.ft.hx",
+            "Clone 2": "com.bereal.ft.hx2",
+            "Clone 3": "com.bereal.ft.hx3",
+            "Clone 4": "com.bereal.ft.hx4",
+            "Clone 5": "com.bereal.ft.hx5",
+            "Clone 1 (old name)": "com.bereal.ft.clone1",
+            "Clone 2 (old name)": "com.bereal.ft.clone2",
+            "Clone 3 (old name)": "com.bereal.ft.clone3",
+            "Clone 4 (old name)": "com.bereal.ft.clone4",
+            "Clone 5 (old name)": "com.bereal.ft.clone5"
+          }
+        },
+        {
+          "key": "appName",
+          "title": "App name",
+          "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty to keep the original name.",
           "required": false,
           "type": "kotlin.String",
           "default": null,
@@ -3837,19 +3918,24 @@
           "description": "Package name of this copy.",
           "required": true,
           "type": "kotlin.String",
-          "default": "com.musclewiki.macro.clone1",
+          "default": "com.musclewiki.macro.hx",
           "values": {
-            "Clone 1": "com.musclewiki.macro.clone1",
-            "Clone 2": "com.musclewiki.macro.clone2",
-            "Clone 3": "com.musclewiki.macro.clone3",
-            "Clone 4": "com.musclewiki.macro.clone4",
-            "Clone 5": "com.musclewiki.macro.clone5"
+            "Clone 1": "com.musclewiki.macro.hx",
+            "Clone 2": "com.musclewiki.macro.hx2",
+            "Clone 3": "com.musclewiki.macro.hx3",
+            "Clone 4": "com.musclewiki.macro.hx4",
+            "Clone 5": "com.musclewiki.macro.hx5",
+            "Clone 1 (old name)": "com.musclewiki.macro.clone1",
+            "Clone 2 (old name)": "com.musclewiki.macro.clone2",
+            "Clone 3 (old name)": "com.musclewiki.macro.clone3",
+            "Clone 4 (old name)": "com.musclewiki.macro.clone4",
+            "Clone 5 (old name)": "com.musclewiki.macro.clone5"
           }
         },
         {
           "key": "appName",
           "title": "App name",
-          "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty for MuscleWiki followed by the last part of the package name.",
+          "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty to keep the original name.",
           "required": false,
           "type": "kotlin.String",
           "default": null,
@@ -3908,19 +3994,24 @@
           "description": "Package name of this copy.",
           "required": true,
           "type": "kotlin.String",
-          "default": "com.dubox.drive.clone1",
+          "default": "com.dubox.drive.hx",
           "values": {
-            "Clone 1": "com.dubox.drive.clone1",
-            "Clone 2": "com.dubox.drive.clone2",
-            "Clone 3": "com.dubox.drive.clone3",
-            "Clone 4": "com.dubox.drive.clone4",
-            "Clone 5": "com.dubox.drive.clone5"
+            "Clone 1": "com.dubox.drive.hx",
+            "Clone 2": "com.dubox.drive.hx2",
+            "Clone 3": "com.dubox.drive.hx3",
+            "Clone 4": "com.dubox.drive.hx4",
+            "Clone 5": "com.dubox.drive.hx5",
+            "Clone 1 (old name)": "com.dubox.drive.clone1",
+            "Clone 2 (old name)": "com.dubox.drive.clone2",
+            "Clone 3 (old name)": "com.dubox.drive.clone3",
+            "Clone 4 (old name)": "com.dubox.drive.clone4",
+            "Clone 5 (old name)": "com.dubox.drive.clone5"
           }
         },
         {
           "key": "appName",
           "title": "App name",
-          "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty for TeraBox followed by the last part of the package name.",
+          "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty to keep the original name.",
           "required": false,
           "type": "kotlin.String",
           "default": null,
@@ -3979,19 +4070,24 @@
           "description": "Package name of this copy. At most 14 characters.",
           "required": true,
           "type": "kotlin.String",
-          "default": "com.viber.voi1",
+          "default": "com.viber.vohx",
           "values": {
-            "Clone 1": "com.viber.voi1",
-            "Clone 2": "com.viber.voi2",
-            "Clone 3": "com.viber.voi3",
-            "Clone 4": "com.viber.voi4",
-            "Clone 5": "com.viber.voi5"
+            "Clone 1": "com.viber.vohx",
+            "Clone 2": "com.viber.vhx2",
+            "Clone 3": "com.viber.vhx3",
+            "Clone 4": "com.viber.vhx4",
+            "Clone 5": "com.viber.vhx5",
+            "Clone 1 (old name)": "com.viber.voi1",
+            "Clone 2 (old name)": "com.viber.voi2",
+            "Clone 3 (old name)": "com.viber.voi3",
+            "Clone 4 (old name)": "com.viber.voi4",
+            "Clone 5 (old name)": "com.viber.voi5"
           }
         },
         {
           "key": "appName",
           "title": "App name",
-          "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty for Viber followed by the last part of the package name.",
+          "description": "Name shown on the launcher, in recent apps and in Settings. Leave empty to keep the original name.",
           "required": false,
           "type": "kotlin.String",
           "default": null,

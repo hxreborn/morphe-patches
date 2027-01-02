@@ -23,7 +23,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 250+ Android apps
 ## <img src="https://raw.githubusercontent.com/hxreborn/morphe-patches/assets/aqua/icons/patches.png" height="48" align="absmiddle" alt="Patches"> Patches list
 
 <!-- PATCHES_START -->
-> **[v1.120.0-dev.4](https://github.com/hxreborn/morphe-patches/releases/tag/v1.120.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1067 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.120.0-dev.5](https://github.com/hxreborn/morphe-patches/releases/tag/v1.120.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1068 patches**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 <!--
 ### Featured apps
@@ -36,7 +36,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 250+ Android apps
 </tr>
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#outlook-commicrosoftofficeoutlook"><img src="https://publicmetadata.co.uk/com.microsoft.office.outlook" width="40" height="40" align="top" alt=""><br>Outlook</a><br><sub>17&nbsp;patches</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#bereal-comberealft"><img src="https://publicmetadata.co.uk/com.bereal.ft" width="40" height="40" align="top" alt=""><br>BeReal</a><br><sub>24&nbsp;patches</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#bereal-comberealft"><img src="https://publicmetadata.co.uk/com.bereal.ft" width="40" height="40" align="top" alt=""><br>BeReal</a><br><sub>25&nbsp;patches</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>44&nbsp;patches</sub></td>
 </tr>
 </table>
@@ -47,7 +47,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 250+ Android apps
 <table align="center">
 <tr>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#deepseek-comdeepseekchat"><img src="https://publicmetadata.co.uk/com.deepseek.chat" width="40" height="40" align="top" alt=""><br>DeepSeek</a><br><sub>2&nbsp;new&nbsp;patches<br>11&nbsp;improved<br>14&nbsp;fixed<br>2&nbsp;removed<br>1&nbsp;new&nbsp;version</sub></td>
-<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>6&nbsp;new&nbsp;patches<br>4&nbsp;improved<br>8&nbsp;fixed</sub></td>
+<td align="center" valign="top" width="100"><a href="PATCHES.md#moviebox-comcommunityoneroom"><img src="https://publicmetadata.co.uk/com.community.oneroom" width="40" height="40" align="top" alt=""><br>MovieBox</a><br><sub>6&nbsp;new&nbsp;patches<br>4&nbsp;improved<br>9&nbsp;fixed</sub></td>
 <td align="center" valign="top" width="100"><a href="PATCHES.md#viber-comvibervoip"><img src="https://publicmetadata.co.uk/com.viber.voip" width="40" height="40" align="top" alt=""><br>Viber</a><br><sub>3&nbsp;new&nbsp;patches<br>7&nbsp;improved<br>8&nbsp;fixed<br>1&nbsp;new&nbsp;version</sub></td>
 </tr>
 <tr>
@@ -93,7 +93,7 @@ AMOLED themes, ad and tracking removal and settings tweaks for 250+ Android apps
 | 27 | <img src="https://publicmetadata.co.uk/com.audiomack" width="24" height="24" align="top" alt=""> [**Audiomack**](PATCHES.md#audiomack-comaudiomack) | 4 | `8.13.0`, `8.14.0` | [`com.audiomack`](https://play.google.com/store/apps/details?id=com.audiomack) |
 | 28 | <img src="https://publicmetadata.co.uk/com.outscar.bd.bongcal" width="24" height="24" align="top" alt=""> [**Bangla Calendar**](PATCHES.md#bangla-calendar-comoutscarbdbongcal) | 2 | `3.0.01q` | [`com.outscar.bd.bongcal`](https://play.google.com/store/apps/details?id=com.outscar.bd.bongcal) |
 | 29 | <img src="https://publicmetadata.co.uk/com.neonbhoot.behisabi" width="24" height="24" align="top" alt=""> [**BeHisabi**](PATCHES.md#behisabi-comneonbhootbehisabi) | 1 | `1.0.8`, `1.0.9` | [`com.neonbhoot.behisabi`](https://play.google.com/store/apps/details?id=com.neonbhoot.behisabi) |
-| 30 | <img src="https://publicmetadata.co.uk/com.bereal.ft" width="24" height="24" align="top" alt=""> [**BeReal**](PATCHES.md#bereal-comberealft) | 24 | `3.101.1`, `3.105.1` | [`com.bereal.ft`](https://play.google.com/store/apps/details?id=com.bereal.ft) |
+| 30 | <img src="https://publicmetadata.co.uk/com.bereal.ft" width="24" height="24" align="top" alt=""> [**BeReal**](PATCHES.md#bereal-comberealft) | 25 | `3.101.1`, `3.105.1` | [`com.bereal.ft`](https://play.google.com/store/apps/details?id=com.bereal.ft) |
 | 31 | <img src="https://publicmetadata.co.uk/ipnossoft.rma.free" width="24" height="24" align="top" alt=""> [**BetterSleep**](PATCHES.md#bettersleep-ipnossoftrmafree) | 2 | `26.20` | [`ipnossoft.rma.free`](https://play.google.com/store/apps/details?id=ipnossoft.rma.free) |
 | 32 | <img src="https://publicmetadata.co.uk/com.biobird.exvee" width="24" height="24" align="top" alt=""> [**Biobird Flashcards**](PATCHES.md#biobird-flashcards-combiobirdexvee) | 2 | `3.0.0`, `4.0.0` | [`com.biobird.exvee`](https://play.google.com/store/apps/details?id=com.biobird.exvee) |
 | 33 | <img src="https://publicmetadata.co.uk/com.bittorrent.client" width="24" height="24" align="top" alt=""> [**BitTorrent**](PATCHES.md#bittorrent-combittorrentclient) | 4 | `8.4.3` | [`com.bittorrent.client`](https://play.google.com/store/apps/details?id=com.bittorrent.client) |

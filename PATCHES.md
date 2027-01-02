@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` for **v1.120.0-dev.4** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1067 patches** across **296 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
+> Generated from `patches-list.json` for **v1.120.0-dev.5** (`dev`)&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1068 patches** across **296 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;back to [README](README.md)
 
 ---
 
@@ -137,7 +137,7 @@
 |---|---|
 | <a id="aliexpress-choose-checkout-currency"></a>[**Choose checkout currency**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/checkout/ChooseCheckoutCurrencyPatch.kt) | Sends checkout and payment requests in the currency you pick and keeps the rest of the app in yours. Starts after you pick one in the Patches menu. |
 | <a id="aliexpress-claim-gogo-match-check-in"></a>[**Claim GoGo Match check-in**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/gogomatch/ClaimGoGoMatchCheckInPatch.kt) | Claims the GoGo Match daily check-in reward when you open or return to the app. Can also check on a timer. Starts after you turn it on in the Patches menu. |
-| <a id="aliexpress-clone-app"></a>[**Clone app**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/clone/CloneAppPatch.kt) | Changes the app package name to allow installing AliExpress multiple times. By default ".clone1" is appended to the package name. Each cloned install must use a unique package name.<br><sub>Options: Package name, App name</sub> |
+| <a id="aliexpress-clone-app"></a>[**Clone app**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/clone/CloneAppPatch.kt) | Changes the app package name to allow installing AliExpress multiple times. By default ".hx" is appended to the package name. Each cloned install must use a unique package name.<br><sub>Options: Package name, App name</sub> |
 | <a id="aliexpress-collect-daily-coins"></a>[**Collect daily coins**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/coins/CollectDailyCoinsPatch.kt) | Checks in for Daily coins and completes browse tasks when you open or return to the app. Can also check on a timer. Browse tasks pause when you leave the app and resume when you return. Starts after you turn it on in the Patches menu. |
 | <a id="aliexpress-disable-analytics"></a>[**Disable analytics**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/analytics/DisableAnalyticsPatch.kt) | Stops usage statistics and affiliate link reports. |
 | <a id="aliexpress-disable-update-prompts"></a>[**Disable update prompts**](patches/src/main/kotlin/app/morphe/patches/aliexpress/misc/updates/DisableUpdatePromptsPatch.kt) | Removes automatic update dialogs. The Version row in Settings still checks manually. |
@@ -521,6 +521,7 @@
 |---|---|
 | <a id="bereal-back-up-memories"></a>[**Back up memories**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/backup/BackupMemoriesPatch.kt) | Adds Back up memories to hxreborn patches. Saves every memory as separate back and front photos with the time, place and caption, plus the BTS video. Writes JSON sidecars with location, friends' usernames and comments to Download/BeReal unless a folder is picked. On a mount install, keep BeReal open until it finishes. |
 | <a id="bereal-change-download-location"></a>[**Change download location**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/download/ChangeDownloadLocationPatch.kt) | Saves downloaded BeReals to Pictures/BeReal, DCIM/BeReal or a folder you pick. Requires Android 10 or newer. |
+| <a id="bereal-clone-app"></a>[**Clone app**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/clone/CloneAppPatch.kt) | Installs BeReal as a separate app alongside the original, with its own account. Sign in by email, with an address already linked to your account. Each copy needs a different package name.<br><sub>Options: Package name, App name</sub> |
 | <a id="bereal-custom-befake-header"></a>[**Custom BeFake header**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/header/CustomBeFakeHeaderPatch.kt) | Replaces the BeReal wordmark in the top bar and posting header with BeFake. |
 | <a id="bereal-custom-location"></a>[**Custom location**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/post/CustomLocationPatch.kt) | Sets the location shown on your BeReal to a place you choose on a map or by name. |
 | <a id="bereal-custom-retake-count"></a>[**Custom retake count**](patches/src/main/kotlin/app/morphe/patches/bereal/misc/post/CustomRetakeCountPatch.kt) | Asks before each BeReal how many retakes your friends see on it. |
