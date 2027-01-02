@@ -22,12 +22,12 @@ import app.morphe.patches.shared.misc.hostedcomponents.ComponentHost
 import app.morphe.patches.shared.misc.hostedcomponents.HostedComponents
 import app.morphe.patches.shared.misc.hostedcomponents.TRANSLUCENT_THEME
 import app.morphe.patches.shared.misc.hostedcomponents.declarePublicResources
+import app.morphe.patches.shared.misc.manifest.addPrivateActivity
 import app.morphe.patches.shared.misc.patchesmenu.addAboutRow
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import org.w3c.dom.Element
 
 internal const val ONE_WEATHER_EXTENSION_PACKAGE = "Lapp/hxreborn/extension/oneweather/"
 private const val PATCH_SETTINGS_CLASS = "${ONE_WEATHER_EXTENSION_PACKAGE}PatchSettings;"
@@ -107,12 +107,7 @@ internal val patchesSettingsPatch = patch {
         addSettingsRow(declarePublicResources("drawable", listOf(SETTINGS_ROW_ICON)).getValue(SETTINGS_ROW_ICON))
 
         document("AndroidManifest.xml").use { manifest ->
-            val application = manifest.getElementsByTagName("application").item(0) as Element
-            val activity = manifest.createElement("activity")
-            activity.setAttribute("android:name", SETTINGS_ACTIVITY)
-            activity.setAttribute("android:exported", "false")
-            activity.setAttribute("android:theme", "@style/$SETTINGS_THEME")
-            application.appendChild(activity)
+            manifest.addPrivateActivity(SETTINGS_ACTIVITY, "@style/$SETTINGS_THEME")
         }
     }
 }
