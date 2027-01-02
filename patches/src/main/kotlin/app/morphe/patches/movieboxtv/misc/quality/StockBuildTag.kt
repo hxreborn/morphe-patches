@@ -8,7 +8,6 @@
 package app.morphe.patches.movieboxtv.misc.quality
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -17,7 +16,7 @@ private const val BUILD_TAG = "Lhx/gateway/TvBuildTag;"
 
 internal fun sendStockBuildTag() {
     BuildTagFingerprint.method.apply {
-        addInstructionsWithLabels(
+        addInstructions(
             0,
             """
                 invoke-static { }, $BUILD_TAG->create()$STRING

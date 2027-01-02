@@ -80,11 +80,11 @@ internal object HideKeyboardFingerprint : Fingerprint(
 )
 
 internal object LetterKeyFingerprint : Fingerprint(
+    definingClass = ADAPTER_PACKAGE,
     returnType = "Z",
     parameters = listOf("I", "L", "Landroid/view/View;", "I", "Landroid/view/KeyEvent;"),
     filters = listOf(
         literal(KEYCODE_DPAD_UP),
         literal(KEYS_PER_ROW),
     ),
-    custom = { _, classDef -> classDef.type.startsWith(ADAPTER_PACKAGE) },
 )

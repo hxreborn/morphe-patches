@@ -8,11 +8,11 @@
 package app.morphe.patches.movieboxtv.misc.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.returnBoxedBooleanEarly
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.signature.spoofCertificateHeaderPatch
@@ -25,13 +25,7 @@ private val accountBeans = setOf(
 
 private fun MutableMethod.returnBoolean(value: Boolean) {
     if (returnType == "Z") return returnEarly(value)
-    addInstructions(
-        0,
-        """
-            sget-object v0, $BOOLEAN->${value.toString().uppercase()}:$BOOLEAN
-            return-object v0
-        """,
-    )
+    returnBoxedBooleanEarly(value)
 }
 
 @Suppress("unused")

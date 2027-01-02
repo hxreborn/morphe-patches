@@ -8,6 +8,7 @@
 package app.morphe.patches.movieboxtv.misc.response
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
@@ -19,6 +20,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.extension.licenseFilesPatch
 import app.morphe.patches.shared.misc.signature.stockSigningCertificate
 import app.morphe.patches.shared.misc.smali.addStaticMethod
+import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.inputStreamFromBundledResource
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -55,8 +57,7 @@ internal fun rewriteResponses(rewriter: String) {
     if (intercept.returnType != response.type) {
         throw PatchException("Country header interceptor returns ${intercept.returnType}, expected ${response.type}")
     }
-    val returns = intercept.implementation!!.instructions.withIndex()
-        .filter { it.value.opcode == Opcode.RETURN_OBJECT }
+    val returns = intercept.findInstructionIndicesReversed(Opcode.RETURN_OBJECT)
     if (returns.size != COUNTRY_INTERCEPTOR_RETURNS) {
         throw PatchException("Country header interceptor has ${returns.size} returns, expected $COUNTRY_INTERCEPTOR_RETURNS")
     }
@@ -67,8 +68,8 @@ internal fun rewriteResponses(rewriter: String) {
         5,
         rewriteInstructions(response, request, rewriter),
     )
-    returns.reversed().forEach { (index, instruction) ->
-        val register = (instruction as OneRegisterInstruction).registerA
+    returns.forEach { index ->
+        val register = intercept.getInstruction<OneRegisterInstruction>(index).registerA
         intercept.replaceInstruction(index, "invoke-static { v$register }, $rewrite")
         intercept.addInstructions(
             index + 1,
