@@ -8,12 +8,12 @@
 package app.morphe.patches.citra.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.shared.misc.extension.citraNoteExtensionPatch
 import app.morphe.patches.shared.misc.pairip.removePairipProtectionPatch
+import app.morphe.util.addInstructionsToEnd
 
 private const val EXTENSION_CLASS = "Lapp/hxreborn/extension/citra/ads/AzaharNote;"
 
@@ -26,12 +26,9 @@ val removeAdsPatch = patch(
     dependsOn(removePairipProtectionPatch, citraNoteExtensionPatch)
 
     execute {
-        MainActivityResumeFingerprint.method.apply {
-            addInstructions(
-                instructions.lastIndex,
-                "invoke-static { p0 }, $EXTENSION_CLASS->showOnce(Landroid/app/Activity;)V",
-            )
-        }
+        MainActivityResumeFingerprint.method.addInstructionsToEnd(
+            "invoke-static { p0 }, $EXTENSION_CLASS->showOnce(Landroid/app/Activity;)V",
+        )
         AdsInitializationFingerprint.method.returnEarly()
         AdConsentFingerprint.method.addInstructions(
             0,
