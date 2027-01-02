@@ -10,7 +10,6 @@ package app.morphe.patches.protonauthenticator.misc.layout
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.protonauthenticator.misc.settings.patchesSettingsPatch
@@ -19,7 +18,6 @@ import app.morphe.patches.shared.misc.proton.markFeaturePatched
 import app.morphe.patches.shared.misc.proton.markPatchMetadata
 import app.morphe.patches.shared.misc.proton.returnVoidWhen
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val SETTINGS_SECTIONS_CLASS = "Lapp/hxreborn/extension/protonauthenticator/layout/SettingsSections;"
 private const val NEXT_INSTRUCTION = 1
@@ -54,8 +52,7 @@ val hideLayoutComponentsPatch: Patch = patch(
 
         val spreadTheWord = SpreadTheWordRowsFingerprint.match()
         val (_, _, rowsResult, sectionCall) = spreadTheWord.instructionMatches
-        val section = sectionCall.methodReference
-        mutableClassDefBy(section.definingClass).methods.single { MethodUtil.methodSignaturesMatch(it, section) }.addInstructions(
+        sectionCall.getMethodCalled().addInstructions(
             0,
             """
                 invoke-interface { p1 }, Ljava/util/List;->isEmpty()Z
