@@ -8,8 +8,6 @@
 package app.morphe.patches.ilovepdf.misc.gallery
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
@@ -18,6 +16,7 @@ import app.morphe.patches.shared.misc.extension.iLovePdfGalleryExtensionPatch
 import app.morphe.patches.shared.misc.smali.descriptor
 import app.morphe.patches.shared.misc.smali.replaceResourceIdStubs
 import app.morphe.patches.shared.misc.smali.replaceStub
+import app.morphe.util.addInstructionsToEnd
 
 private const val GALLERY_BUTTON = "Lapp/hxreborn/extension/ilovepdf/gallery/GalleryButton;"
 
@@ -71,8 +70,7 @@ val pickPicturesFromGalleryPatch = patch(
 private fun Fingerprint.addGalleryButton(addButton: String) {
     val (binding, toolbar) = instructionMatches.map { descriptor(it.fieldReference) }
     val extensions = classDef.fields.single { it.name == "extensions" }
-    method.addInstructions(
-        method.instructions.lastIndex,
+    method.addInstructionsToEnd(
         """
             iget-object v1, p0, $binding
             iget-object v1, v1, $toolbar
