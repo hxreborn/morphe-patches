@@ -78,8 +78,13 @@ jobs:
           fi
 
           echo "Using sdkmanager: $sdkmanager"
+          # `yes` gets SIGPIPE (and a nonzero exit) once sdkmanager stops
+          # reading stdin after the last prompt, even on success. With
+          # pipefail enabled that would fail this whole step, so both
+          # calls are guarded with `|| true`; the final "All SDK package
+          # licenses accepted." message is the real success signal.
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
           yes | "$sdkmanager" --licenses || true
-          yes | "$sdkmanager" --licenses
 
       - name: Cache Gradle
         uses: actions/cache@v4
