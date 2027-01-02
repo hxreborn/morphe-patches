@@ -13,19 +13,19 @@ import kotlin.test.assertNull
 
 internal class CloneStringsTest {
     private val renames = mapOf(
-        "com.example.app" to "com.example.app.clone1",
-        "com.example.app.provider.contacts" to "com.example.app.clone1.provider.contacts",
+        "com.example.app" to "com.example.app.hx",
+        "com.example.app.provider.contacts" to "com.example.app.hx.provider.contacts",
     )
 
     @Test
     fun `rename an exact match`() {
-        assertEquals("com.example.app.clone1", cloneString("com.example.app", renames))
+        assertEquals("com.example.app.hx", cloneString("com.example.app", renames))
     }
 
     @Test
     fun `rename the authority of a content uri`() {
         assertEquals(
-            "content://com.example.app.clone1.provider.contacts/calls",
+            "content://com.example.app.hx.provider.contacts/calls",
             cloneString("content://com.example.app.provider.contacts/calls", renames),
         )
     }

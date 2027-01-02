@@ -24,16 +24,12 @@ private val PACKAGE_NAME_PATTERN = Regex("^[a-z]\\w*(\\.[a-z]\\w*)+$")
 
 internal class CloneOptions(
     val originalPackageName: String,
-    private val appLabel: String,
     private val packageName: Option<String>,
     private val appName: Option<String>,
-    private val labelSuffixOf: (String) -> String = { it },
 ) {
     val clonePackageName get() = packageName.value!!
 
-    val cloneLabel
-        get() = appName.value?.trim()?.takeIf { it.isNotEmpty() }
-            ?: "$appLabel ${labelSuffixOf(clonePackageName.substringAfterLast('.'))}"
+    val cloneLabel get() = appName.value?.trim()?.takeIf { it.isNotEmpty() }
 
     fun cloneName(name: String) =
         if (name == originalPackageName || PACKAGE_SEPARATORS.any { name.startsWith("$originalPackageName$it") }) {
@@ -45,18 +41,23 @@ internal class CloneOptions(
 
 internal fun PatchBuilder<*>.cloneOptions(
     compatibility: Compatibility,
-    appLabel: String,
-    cloneNameOf: (Int) -> String = { "${compatibility.packageName}.clone$it" },
     fitOriginalLength: Boolean = false,
-    labelSuffixOf: (String) -> String = { it },
 ): CloneOptions {
     val originalPackageName = compatibility.packageName!!
     val maxPackageNameLength = if (fitOriginalLength) originalPackageName.length else Int.MAX_VALUE
 
+    fun cloneNameOf(suffix: String) =
+        if (fitOriginalLength) originalPackageName.dropLast(suffix.length) + suffix else "$originalPackageName.$suffix"
+
+    val cloneNames = (1..CLONE_COUNT).associate { "Clone $it" to cloneNameOf(if (it == 1) "hx" else "hx$it") }
+    val oldCloneNames = (1..CLONE_COUNT).associate {
+        "Clone $it (old name)" to cloneNameOf(if (fitOriginalLength) "$it" else "clone$it")
+    }
+
     val packageName = stringOption(
         key = "packageName",
-        default = cloneNameOf(1),
-        values = (1..CLONE_COUNT).associate { "Clone $it" to cloneNameOf(it) },
+        default = cloneNames.values.first(),
+        values = cloneNames + oldCloneNames,
         title = "Package name",
         description = "Package name of this copy." +
             if (fitOriginalLength) " At most ${originalPackageName.length} characters." else "",
@@ -69,12 +70,12 @@ internal fun PatchBuilder<*>.cloneOptions(
         key = "appName",
         title = "App name",
         description = "Name shown on the launcher, in recent apps and in Settings. " +
-            "Leave empty for $appLabel followed by the last part of the package name.",
+            "Leave empty to keep the original name.",
     ) {
         it.isNullOrBlank() || it.trim().first() !in "@?"
     }
 
-    return CloneOptions(originalPackageName, appLabel, packageName, appName, labelSuffixOf)
+    return CloneOptions(originalPackageName, packageName, appName)
 }
 
 internal fun Document.renameCloneManifest(
@@ -101,8 +102,9 @@ internal fun Document.renameCloneManifest(
     rename("permission", "android:name", prefixedOnly = true)
     rename("uses-permission", "android:name", prefixedOnly = true)
 
+    val cloneLabel = options.cloneLabel ?: return
     getElementsByTagName("*").asSequence()
         .filterIsInstance<Element>()
         .filter { it.getAttribute("android:label") in originalLabels }
-        .forEach { it.setAttribute("android:label", options.cloneLabel) }
+        .forEach { it.setAttribute("android:label", cloneLabel) }
 }

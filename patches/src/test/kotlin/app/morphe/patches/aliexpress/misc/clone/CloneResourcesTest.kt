@@ -19,8 +19,7 @@ import kotlin.test.assertFailsWith
 internal class CloneResourcesTest {
     private val options = CloneOptions(
         "com.example.app",
-        "Example",
-        stringOption(key = "packageName", default = "com.example.app.clone1"),
+        stringOption(key = "packageName", default = "com.example.app.hx"),
         stringOption(key = "appName"),
     )
 
@@ -35,9 +34,9 @@ internal class CloneResourcesTest {
 
         strings.renameCloneStringResources(options, setOf("@string/aa"), renames)
 
-        assertEquals("com.example.app.clone1_vendor.sync", strings.resource("aa").text)
+        assertEquals("com.example.app.hx_vendor.sync", strings.resource("aa").text)
         assertEquals("Other", strings.resource("bb").text)
-        assertEquals(mapOf("vendor.sync" to "com.example.app.clone1_vendor.sync"), renames)
+        assertEquals(mapOf("vendor.sync" to "com.example.app.hx_vendor.sync"), renames)
     }
 
     @Test
@@ -55,14 +54,14 @@ internal class CloneResourcesTest {
 
         document.renameCloneAttributes(
             mapOf(
-                "com.example.app" to "com.example.app.clone1",
-                "com.example.app.search" to "com.example.app.clone1.search",
+                "com.example.app" to "com.example.app.hx",
+                "com.example.app.search" to "com.example.app.hx.search",
             ),
         )
 
         val element = document.documentElement
-        assertEquals("com.example.app.clone1", element.getAttribute("pkg"))
-        assertEquals("content://com.example.app.clone1.search/orders", element.getAttribute("data"))
+        assertEquals("com.example.app.hx", element.getAttribute("pkg"))
+        assertEquals("content://com.example.app.hx.search/orders", element.getAttribute("data"))
         assertEquals("com.example.app.Main", element.getAttribute("target"))
     }
 }

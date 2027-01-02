@@ -58,7 +58,7 @@
   <string name="hx_patch_name_use_daily_spin">Use daily spin</string>
   <string name="hx_patch_description_choose_checkout_currency">Sends checkout and payment requests in the currency you pick and keeps the rest of the app in yours. Starts after you pick one in the Patches menu.</string>
   <string name="hx_patch_description_claim_gogo_match_check_in">Claims the GoGo Match daily check-in reward when you open or return to the app. Can also check on a timer. Starts after you turn it on in the Patches menu.</string>
-  <string name="hx_patch_description_clone_app">Changes the app package name to allow installing AliExpress multiple times. By default \".clone1\" is appended to the package name. Each cloned install must use a unique package name.</string>
+  <string name="hx_patch_description_clone_app">Changes the app package name to allow installing AliExpress multiple times. By default \".hx\" is appended to the package name. Each cloned install must use a unique package name.</string>
   <string name="hx_patch_description_collect_daily_coins">Checks in for Daily coins and completes browse tasks when you open or return to the app. Can also check on a timer. Browse tasks pause when you leave the app and resume when you return. Starts after you turn it on in the Patches menu.</string>
   <string name="hx_patch_description_disable_analytics">Stops usage statistics and affiliate link reports.</string>
   <string name="hx_patch_description_disable_update_prompts">Removes automatic update dialogs. The Version row in Settings still checks manually.</string>

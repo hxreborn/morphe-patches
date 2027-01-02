@@ -17,13 +17,12 @@ import kotlin.test.assertFalse
 
 internal class CloneManifestTest {
     private val originalPackageName = "com.example.app"
-    private val clonePackageName = "$originalPackageName.clone1"
+    private val clonePackageName = "$originalPackageName.hx"
 
-    private val options = CloneOptions(
+    private fun options(appName: String? = null) = CloneOptions(
         originalPackageName,
-        "Example",
         stringOption(key = "packageName", default = clonePackageName),
-        stringOption(key = "appName"),
+        stringOption(key = "appName", default = appName),
     )
 
     private val manifest = """
@@ -36,6 +35,7 @@ internal class CloneManifestTest {
             </queries>
             <application android:label="Example">
                 <activity android:name="$originalPackageName.MainActivity" android:label="Example"/>
+                <activity android:name="$originalPackageName.OtherActivity" android:label="Other"/>
                 <provider android:authorities="$originalPackageName.share"/>
                 <provider android:authorities="vendor.sync"/>
                 <provider android:authorities="$originalPackageName:channel"/>
@@ -44,10 +44,10 @@ internal class CloneManifestTest {
         </manifest>
     """.trimIndent()
 
-    private fun clonedManifest(): Pair<Document, Map<String, String>> {
+    private fun clonedManifest(appName: String? = null): Pair<Document, Map<String, String>> {
         val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(manifest.byteInputStream())
         val renames = mutableMapOf<String, String>()
-        document.renameCloneManifest(options, setOf("Example"), renames)
+        document.renameCloneManifest(options(appName), setOf("Example"), renames)
         return document to renames
     }
 
@@ -87,10 +87,18 @@ internal class CloneManifestTest {
     }
 
     @Test
-    fun `relabel only original labels`() {
+    fun `keep original labels without an app name`() {
         val (document, _) = clonedManifest()
 
-        assertEquals(listOf("Example clone1"), document.attributes("application", "android:label"))
-        assertEquals(listOf("Example clone1"), document.attributes("activity", "android:label"))
+        assertEquals(listOf("Example"), document.attributes("application", "android:label"))
+        assertEquals(listOf("Example", "Other"), document.attributes("activity", "android:label"))
+    }
+
+    @Test
+    fun `relabel only original labels with an app name`() {
+        val (document, _) = clonedManifest("Work")
+
+        assertEquals(listOf("Work"), document.attributes("application", "android:label"))
+        assertEquals(listOf("Work", "Other"), document.attributes("activity", "android:label"))
     }
 }

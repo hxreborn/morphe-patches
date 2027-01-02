@@ -42,7 +42,7 @@ import kotlin.test.assertNull
 
 internal class CloneAppStringsTest {
     private val originalPackageName = "com.dubox.drive"
-    private val clonePackageName = "$originalPackageName.clone1"
+    private val clonePackageName = "$originalPackageName.hx"
     private val originalAuthority = "$originalPackageName.cloudimage"
     private val renames = mapOf(originalPackageName to clonePackageName, originalAuthority to "$clonePackageName.cloudimage")
     private val classDescriptor = "Lexample/Constants;"
