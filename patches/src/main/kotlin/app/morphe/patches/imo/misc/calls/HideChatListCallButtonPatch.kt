@@ -7,7 +7,7 @@
  */
 package app.morphe.patches.imo.misc.calls
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -27,7 +27,7 @@ val hideChatListCallButtonPatch = patch(
         ChatRowEndMarginFingerprint.match().apply {
             val (_, dpToPixels, _, currentMargin) = instructionMatches
             val insertIndex = currentMargin.index + 1
-            method.addInstructionsWithLabels(
+            method.addInstructions(
                 insertIndex,
                 """
                     if-nez p1, :margin_set
@@ -43,7 +43,7 @@ val hideChatListCallButtonPatch = patch(
             val setVisibility = instructionMatches.first().methodReference
             val callButtonHolder = instructionMatches[2].methodReference
             val plainButtonIndex = instructionMatches.last().index
-            method.addInstructionsWithLabels(
+            method.addInstructions(
                 plainButtonIndex,
                 """
                     if-nez p3, :popup

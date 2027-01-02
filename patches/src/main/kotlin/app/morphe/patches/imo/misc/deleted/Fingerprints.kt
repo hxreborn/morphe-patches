@@ -52,9 +52,9 @@ internal object SenderDeletionAppliedFingerprint : Fingerprint(
 )
 
 internal object MessageDirectionFingerprint : Fingerprint(
+    superclass = "Ljava/lang/Enum;",
     name = "<clinit>",
     filters = listOf(string("SENT"), string("RECEIVED")),
-    custom = { _, classDef -> classDef.superclass == "Ljava/lang/Enum;" },
 )
 
 internal object ClockTimeFingerprint : Fingerprint(
