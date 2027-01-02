@@ -47,6 +47,11 @@ import android.util.Log;
  * against {@link PackageManager} and applies a matching {@link ActivityManager.TaskDescription}
  * to the running task, so Recents shows the same label/icon as whichever disguise is
  * currently active &mdash; without touching the app's own icon-switching logic.
+ *
+ * <p>Three code paths cover the app's full {@code minSdk} 26 range: {@code TaskDescription.Builder}
+ * on API 33+ (where it was actually added), the resource-id {@code TaskDescription} constructor
+ * on API 28-32 (adaptive-icon safe, just not wrapped in a builder yet), and a manually decoded
+ * bitmap only on API 26-27, where neither of those exists.
  */
 @SuppressWarnings("unused")
 public final class RecentsTaskDescription {
@@ -118,13 +123,26 @@ public final class RecentsTaskDescription {
 
         final String label = activity.getString(labelId);
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        // ActivityManager.TaskDescription.Builder was only added in API 33 (Tiramisu);
+        // referencing it on API 28-32 throws NoClassDefFoundError (an Error, not a
+        // RuntimeException, so it would not be caught by apply()'s catch block).
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             activity.setTaskDescription(
                 new ActivityManager.TaskDescription.Builder()
                     .setLabel(label)
                     .setIcon(iconId)
                     .build()
             );
+            return;
+        }
+
+        // API 28 (P) added a TaskDescription constructor that takes the icon as a
+        // resource id directly, which - unlike the Bitmap-based constructors below -
+        // is adaptive-icon safe. This keeps Android 9-12L on the same resource-based,
+        // non-decoded icon path as API 33+, it just isn't wrapped in Builder yet.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            //noinspection deprecation
+            activity.setTaskDescription(new ActivityManager.TaskDescription(label, iconId));
             return;
         }
 
